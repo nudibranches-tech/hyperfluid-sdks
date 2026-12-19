@@ -116,3 +116,18 @@ test("container_apps.test_image_pull", async () => {
     "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/test-image-pull",
   ]);
 });
+
+test("container_apps.list_org_harbor_external_networks", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"external_networks":[{"destinations":[{"cidr":"sample","description":"sample","name":"sample","ports":[{"port":-2147483648,"protocol":"sample"}]}],"name":"sample","ready":false,"subnet":"sample"}]}',
+  });
+  await client.containerApps.listOrgHarborExternalNetworks(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/external-networks",
+  ]);
+});

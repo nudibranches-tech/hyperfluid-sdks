@@ -172,6 +172,7 @@ class PermissionKey(StrEnum):
     API_KEY_UPDATE_ANY = "api_key:update_any"
     API_KEY_READ = "api_key:read"
     API_KEY_DELETE = "api_key:delete"
+    API_KEY_SET_DATA_TAGS = "api_key:set_data_tags"
     USER_INVITE = "user:invite"
     USER_READ = "user:read"
     USER_UPDATE = "user:update"
@@ -266,6 +267,7 @@ class PermissionKey(StrEnum):
     ARGOCD_READ = "argocd:read"
     ARGOCD_OPERATE = "argocd:operate"
     ARGOCD_DELETE = "argocd:delete"
+    EXTERNAL_NETWORK_ATTACH = "external_network:attach"
 
 
 PermissionKeyLiteral: t.TypeAlias = t.Literal[
@@ -434,6 +436,7 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "api_key:update_any",
     "api_key:read",
     "api_key:delete",
+    "api_key:set_data_tags",
     "user:invite",
     "user:read",
     "user:update",
@@ -528,5 +531,6 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "argocd:read",
     "argocd:operate",
     "argocd:delete",
+    "external_network:attach",
 ]
 """The values of :class:`PermissionKey`, which arguments take as plain strings too."""

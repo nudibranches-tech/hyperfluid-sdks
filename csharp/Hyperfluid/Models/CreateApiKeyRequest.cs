@@ -13,6 +13,17 @@ namespace Hyperfluid.Models;
 public sealed partial record CreateApiKeyRequest
 {
     /// <summary>
+    /// Data tags bound to the key (ADR-0098), for example <c>sante</c>: every call
+    /// made with the key is served only by sites that meet what the tag
+    /// requires. Each matches <c>^[a-z0-9][a-z0-9-]{0,31}$</c>, at most 8. Needs
+    /// the <c>api_key:set_data_tags</c> permission (403 without it). Whether a tag
+    /// exists is the gateway's to say: an unknown tag answers
+    /// <c>400 unknown_data_tag</c> on the first call. Absent or empty: no tag.
+    /// </summary>
+    [JsonPropertyName("data_tags")]
+    public IReadOnlyList<string>? DataTags { get; init; }
+
+    /// <summary>
     /// The lane (<c>interactive</c> or <c>batch</c>) the key's calls take when the call
     /// names none.
     /// </summary>
@@ -95,6 +106,7 @@ public sealed partial record CreateApiKeyRequest
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(CreateApiKeyRequest? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(DataTags, other.DataTags)
         && global::Hyperfluid.Equality.Equal(DefaultLane, other.DefaultLane)
         && global::Hyperfluid.Equality.Equal(ExpiresInDays, other.ExpiresInDays)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
@@ -112,6 +124,7 @@ public sealed partial record CreateApiKeyRequest
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(DataTags));
         hash.Add(global::Hyperfluid.Equality.Hash(DefaultLane));
         hash.Add(global::Hyperfluid.Equality.Hash(ExpiresInDays));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));

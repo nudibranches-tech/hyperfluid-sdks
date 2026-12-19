@@ -28,7 +28,7 @@ async fn explain() {
         .explain(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             decode::<hyperfluid::models::ExplainAccessBody>(
-                r#"{"checks":[{"action":"domain_verification:update"}]}"#,
+                r#"{"checks":[{"action":"ontology:execute"}]}"#,
             ),
         )
         .await

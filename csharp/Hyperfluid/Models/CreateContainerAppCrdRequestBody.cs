@@ -153,6 +153,10 @@ public sealed partial record CreateContainerAppCrdRequestBody
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
+    /// <summary>The <c>network</c> property.</summary>
+    [JsonPropertyName("network")]
+    public ContainerAppNetworkInput? Network { get; init; }
+
     /// <summary>
     /// Persistent volumes attached to the container. Each entry is reconciled
     /// into a <c>PersistentVolumeClaim</c> owned by the <c>ContainerApp</c>. Capped at 8
@@ -271,6 +275,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(InitContainers, other.InitContainers)
         && global::Hyperfluid.Equality.Equal(Metrics, other.Metrics)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(Network, other.Network)
         && global::Hyperfluid.Equality.Equal(Persistence, other.Persistence)
         && global::Hyperfluid.Equality.Equal(PlacementGroup, other.PlacementGroup)
         && global::Hyperfluid.Equality.Equal(Port, other.Port)
@@ -312,6 +317,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(InitContainers));
         hash.Add(global::Hyperfluid.Equality.Hash(Metrics));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(Network));
         hash.Add(global::Hyperfluid.Equality.Hash(Persistence));
         hash.Add(global::Hyperfluid.Equality.Hash(PlacementGroup));
         hash.Add(global::Hyperfluid.Equality.Hash(Port));

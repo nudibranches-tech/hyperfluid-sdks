@@ -160,6 +160,21 @@ public interface IContainerAppsApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>Calls <c>GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ListExternalNetworksResponse> ListOrgHarborExternalNetworksAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>container_apps</c> operations, returning the status and headers of the response with its body.</summary>
@@ -277,6 +292,18 @@ public interface IContainerAppsApiWithRawResponse
         Guid organizationId,
         Guid harborId,
         TestImagePullRequestBody testImagePullRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IContainerAppsApi.ListOrgHarborExternalNetworksAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ListExternalNetworksResponse>> ListOrgHarborExternalNetworksAsync(
+        Guid organizationId,
+        Guid harborId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -430,6 +457,20 @@ public sealed partial class ContainerAppsApi : IContainerAppsApi
     {
         var response = await WithRawResponse
             .TestImagePullAsync(organizationId, harborId, testImagePullRequestBody, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<ListExternalNetworksResponse> ListOrgHarborExternalNetworksAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListOrgHarborExternalNetworksAsync(organizationId, harborId, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -805,6 +846,47 @@ public sealed class ContainerAppsApiWithRawResponse : IContainerAppsApiWithRawRe
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.TestImagePullResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ListExternalNetworksResponse>> ListOrgHarborExternalNetworksAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/orgs/{organizationIdSegment}/harbors/{harborIdSegment}/external-networks",
+            "container_apps.list_org_harbor_external_networks"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ListExternalNetworksResponse,
             requestOptions,
             cancellationToken
         );

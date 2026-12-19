@@ -2,6 +2,14 @@
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateApiKeyRequest {
+    /// Data tags bound to the key (ADR-0098), for example `sante`: every call
+    /// made with the key is served only by sites that meet what the tag
+    /// requires. Each matches `^[a-z0-9][a-z0-9-]{0,31}$`, at most 8. Needs
+    /// the `api_key:set_data_tags` permission (403 without it). Whether a tag
+    /// exists is the gateway's to say: an unknown tag answers
+    /// `400 unknown_data_tag` on the first call. Absent or empty: no tag.
+    pub data_tags: Option<Option<Vec<String>>>,
+
     /// The lane (`interactive` or `batch`) the key's calls take when the call
     /// names none.
     pub default_lane: Option<Option<String>>,
@@ -56,6 +64,7 @@ impl CreateApiKeyRequest {
     #[must_use]
     pub fn new(name: impl Into<String>) -> Self {
         Self {
+            data_tags: None,
             default_lane: None,
             expires_in_days: None,
             harbor_id: None,
@@ -69,6 +78,20 @@ impl CreateApiKeyRequest {
             slot_tokens: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `data_tags`.
+    #[must_use]
+    pub fn data_tags(mut self, data_tags: impl Into<Vec<String>>) -> Self {
+        self.data_tags = Some(Some(data_tags.into()));
+        self
+    }
+
+    /// Sends `data_tags` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_data_tags(mut self) -> Self {
+        self.data_tags = Some(None);
+        self
     }
 
     /// Sets `default_lane`.
@@ -208,30 +231,32 @@ impl CreateApiKeyRequest {
 impl crate::models::codec::Decode for CreateApiKeyRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.nullable("default_lane")?;
-        let field_1 = fields.nullable("expires_in_days")?;
-        let field_2 = fields.nullable("harbor_id")?;
-        let field_3 = fields.nullable("max_llm_rpm")?;
-        let field_4 = fields.nullable("max_llm_tpm")?;
-        let field_5 = fields.nullable("month_tokens")?;
-        let field_6 = fields.required("name")?;
-        let field_7 = fields.nullable("off_peak_only")?;
-        let field_8 = fields.nullable("personal")?;
-        let field_9 = fields.optional("scopes")?;
-        let field_10 = fields.nullable("slot_tokens")?;
+        let field_0 = fields.nullable("data_tags")?;
+        let field_1 = fields.nullable("default_lane")?;
+        let field_2 = fields.nullable("expires_in_days")?;
+        let field_3 = fields.nullable("harbor_id")?;
+        let field_4 = fields.nullable("max_llm_rpm")?;
+        let field_5 = fields.nullable("max_llm_tpm")?;
+        let field_6 = fields.nullable("month_tokens")?;
+        let field_7 = fields.required("name")?;
+        let field_8 = fields.nullable("off_peak_only")?;
+        let field_9 = fields.nullable("personal")?;
+        let field_10 = fields.optional("scopes")?;
+        let field_11 = fields.nullable("slot_tokens")?;
         let rest = fields.rest()?;
         Ok(Self {
-            default_lane: field_0,
-            expires_in_days: field_1,
-            harbor_id: field_2,
-            max_llm_rpm: field_3,
-            max_llm_tpm: field_4,
-            month_tokens: field_5,
-            name: field_6,
-            off_peak_only: field_7,
-            personal: field_8,
-            scopes: field_9,
-            slot_tokens: field_10,
+            data_tags: field_0,
+            default_lane: field_1,
+            expires_in_days: field_2,
+            harbor_id: field_3,
+            max_llm_rpm: field_4,
+            max_llm_tpm: field_5,
+            month_tokens: field_6,
+            name: field_7,
+            off_peak_only: field_8,
+            personal: field_9,
+            scopes: field_10,
+            slot_tokens: field_11,
             extra: rest,
         })
     }
@@ -242,6 +267,7 @@ impl crate::models::codec::Encode for CreateApiKeyRequest {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "data_tags", &self.data_tags)?;
         crate::models::codec::put_some(out, "default_lane", &self.default_lane)?;
         crate::models::codec::put_some(out, "expires_in_days", &self.expires_in_days)?;
         crate::models::codec::put_some(out, "harbor_id", &self.harbor_id)?;

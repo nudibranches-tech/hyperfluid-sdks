@@ -10,9 +10,11 @@ import cloud.hyperfluid.models.AiUsagePrincipalType;
 import cloud.hyperfluid.models.AiUsageSummaryResponse;
 import cloud.hyperfluid.models.AiUsageTimeseriesResponse;
 import cloud.hyperfluid.models.MetricsRange;
+import cloud.hyperfluid.models.ModelSitesResponse;
 import cloud.hyperfluid.models.ModelUsage;
 import cloud.hyperfluid.models.OrgAiUsageGroupBy;
 import cloud.hyperfluid.models.PrincipalUsage;
+import cloud.hyperfluid.models.UsageBySiteResponse;
 import cloud.hyperfluid.models.UsageSource;
 import cloud.hyperfluid.models.UsageSummary;
 
@@ -63,6 +65,132 @@ public final class TokenUsage {
      */
     public TokenUsageTimeseries timeseries() {
         return timeseries;
+    }
+
+    /**
+     * The sites serving a shared model, with their certifications and whether they are the
+     * organization's own.
+     *
+     * <p>The implicit local site is listed when the model runs in the cluster and a local site name
+     * is configured.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param model the {@code model} required parameter
+     * @return the response body
+     */
+    public ModelSitesResponse listOrganizationInferenceSites(
+            final UUID organizationId, final String model) {
+        return listOrganizationInferenceSites(organizationId, model, RequestOptions.none());
+    }
+
+    /**
+     * The sites serving a shared model, with their certifications and whether they are the
+     * organization's own.
+     *
+     * <p>The implicit local site is listed when the model runs in the cluster and a local site name
+     * is configured.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param model the {@code model} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ModelSitesResponse listOrganizationInferenceSites(
+            final UUID organizationId, final String model, final RequestOptions requestOptions) {
+        return exchangeListOrganizationInferenceSites(organizationId, model, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<ModelSitesResponse> exchangeListOrganizationInferenceSites(
+            final UUID organizationId, final String model, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(model, "model");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("inference/sites");
+        url.addQueryParameter("model", model);
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "401", "403", "500")
+                .options(requestOptions)
+                .returning(ModelSitesResponse.class);
+    }
+
+    /**
+     * Tokens and requests of the organization per serving site and route reason.
+     *
+     * <p>Read from the hourly rollup, so it lags by up to an hour and covers up to the last 400
+     * days. Usage the gateway did not attribute to a site comes back as a row with neither <code>
+     * site</code> nor <code>route_reason</code>.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @return the response body
+     */
+    public UsageBySiteResponse retrieveOrganizationInferenceUsageBySite(
+            final UUID organizationId, final OffsetDateTime from, final OffsetDateTime to) {
+        return retrieveOrganizationInferenceUsageBySite(
+                organizationId, from, to, RequestOptions.none());
+    }
+
+    /**
+     * Tokens and requests of the organization per serving site and route reason.
+     *
+     * <p>Read from the hourly rollup, so it lags by up to an hour and covers up to the last 400
+     * days. Usage the gateway did not attribute to a site comes back as a row with neither <code>
+     * site</code> nor <code>route_reason</code>.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public UsageBySiteResponse retrieveOrganizationInferenceUsageBySite(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final RequestOptions requestOptions) {
+        return exchangeRetrieveOrganizationInferenceUsageBySite(
+                        organizationId, from, to, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<UsageBySiteResponse>
+            exchangeRetrieveOrganizationInferenceUsageBySite(
+                    final UUID organizationId,
+                    final OffsetDateTime from,
+                    final OffsetDateTime to,
+                    final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(from, "from");
+        Objects.requireNonNull(to, "to");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("inference/usage-by-site");
+        url.addQueryParameter("from", Utils.serializeQueryParam(from));
+        url.addQueryParameter("to", Utils.serializeQueryParam(to));
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "401", "403")
+                .options(requestOptions)
+                .returning(UsageBySiteResponse.class);
     }
 
     /**
@@ -796,6 +924,85 @@ public final class TokenUsage {
          */
         public TokenUsageTimeseries.WithRawResponse timeseries() {
             return TokenUsage.this.timeseries.withRawResponse();
+        }
+
+        /**
+         * The sites serving a shared model, with their certifications and whether they are the
+         * organization's own.
+         *
+         * <p>The implicit local site is listed when the model runs in the cluster and a local site
+         * name is configured.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param model the {@code model} required parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<ModelSitesResponse> listOrganizationInferenceSites(
+                final UUID organizationId, final String model) {
+            return listOrganizationInferenceSites(organizationId, model, RequestOptions.none());
+        }
+
+        /**
+         * The sites serving a shared model, with their certifications and whether they are the
+         * organization's own.
+         *
+         * <p>The implicit local site is listed when the model runs in the cluster and a local site
+         * name is configured.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param model the {@code model} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ModelSitesResponse> listOrganizationInferenceSites(
+                final UUID organizationId,
+                final String model,
+                final RequestOptions requestOptions) {
+            return TokenUsage.this
+                    .exchangeListOrganizationInferenceSites(organizationId, model, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Tokens and requests of the organization per serving site and route reason.
+         *
+         * <p>Read from the hourly rollup, so it lags by up to an hour and covers up to the last 400
+         * days. Usage the gateway did not attribute to a site comes back as a row with neither
+         * <code>site</code> nor <code>route_reason</code>.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<UsageBySiteResponse> retrieveOrganizationInferenceUsageBySite(
+                final UUID organizationId, final OffsetDateTime from, final OffsetDateTime to) {
+            return retrieveOrganizationInferenceUsageBySite(
+                    organizationId, from, to, RequestOptions.none());
+        }
+
+        /**
+         * Tokens and requests of the organization per serving site and route reason.
+         *
+         * <p>Read from the hourly rollup, so it lags by up to an hour and covers up to the last 400
+         * days. Usage the gateway did not attribute to a site comes back as a row with neither
+         * <code>site</code> nor <code>route_reason</code>.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<UsageBySiteResponse> retrieveOrganizationInferenceUsageBySite(
+                final UUID organizationId,
+                final OffsetDateTime from,
+                final OffsetDateTime to,
+                final RequestOptions requestOptions) {
+            return TokenUsage.this
+                    .exchangeRetrieveOrganizationInferenceUsageBySite(
+                            organizationId, from, to, requestOptions)
+                    .sendRaw();
         }
 
         /**

@@ -13,6 +13,7 @@ from ..models import (
     BucketRefInput,
     ContainerAppCrdSpecResponse,
     ContainerAppMetrics,
+    ContainerAppNetworkInput,
     ContainerAppPortInput,
     CreateContainerAppCrdRequestBody,
     CronJobInput,
@@ -50,6 +51,7 @@ if t.TYPE_CHECKING:
         AutoscalingSpecParam,
         BucketRefInputParam,
         ContainerAppMetricsParam,
+        ContainerAppNetworkInputParam,
         ContainerAppPortInputParam,
         CronJobInputParam,
         CustomDomainInputParam,
@@ -192,6 +194,10 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         | None
         | Unset = UNSET,
         metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET,
+        network: ContainerAppNetworkInput
+        | ContainerAppNetworkInputParam
+        | None
+        | Unset = UNSET,
         persistence: t.Sequence[PersistenceInput | PersistenceInputParam]
         | None
         | Unset = UNSET,
@@ -284,6 +290,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         image_tag=image_tag,
                         init_containers=init_containers,
                         metrics=metrics,
+                        network=network,
                         persistence=persistence,
                         placement=placement,
                         port=port,
@@ -375,6 +382,10 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         init_containers: t.Sequence[InitContainerInput | InitContainerInputParam]
         | None = None,
         metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET,
+        network: ContainerAppNetworkInput
+        | ContainerAppNetworkInputParam
+        | None
+        | Unset = UNSET,
         persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None = None,
         placement_group: str | None | Unset = UNSET,
         port: int | None | Unset = UNSET,
@@ -458,6 +469,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         init_containers=init_containers,
                         metrics=metrics,
                         name=name,
+                        network=network,
                         persistence=persistence,
                         placement_group=placement_group,
                         port=port,
@@ -623,6 +635,10 @@ class ContainerAppsCrd(ApiBaseSync):
         | None
         | Unset = UNSET,
         metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET,
+        network: ContainerAppNetworkInput
+        | ContainerAppNetworkInputParam
+        | None
+        | Unset = UNSET,
         persistence: t.Sequence[PersistenceInput | PersistenceInputParam]
         | None
         | Unset = UNSET,
@@ -715,6 +731,7 @@ class ContainerAppsCrd(ApiBaseSync):
                         image_tag=image_tag,
                         init_containers=init_containers,
                         metrics=metrics,
+                        network=network,
                         persistence=persistence,
                         placement=placement,
                         port=port,
@@ -806,6 +823,10 @@ class ContainerAppsCrd(ApiBaseSync):
         init_containers: t.Sequence[InitContainerInput | InitContainerInputParam]
         | None = None,
         metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET,
+        network: ContainerAppNetworkInput
+        | ContainerAppNetworkInputParam
+        | None
+        | Unset = UNSET,
         persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None = None,
         placement_group: str | None | Unset = UNSET,
         port: int | None | Unset = UNSET,
@@ -889,6 +910,7 @@ class ContainerAppsCrd(ApiBaseSync):
                         init_containers=init_containers,
                         metrics=metrics,
                         name=name,
+                        network=network,
                         persistence=persistence,
                         placement_group=placement_group,
                         port=port,

@@ -16,6 +16,12 @@ public sealed partial record CreateApiKeyResponse
     [JsonPropertyName("created_at")]
     public required DateTimeOffset CreatedAt { get; init; }
 
+    /// <summary>
+    /// The data tags bound to the key (ADR-0098).
+    /// </summary>
+    [JsonPropertyName("data_tags")]
+    public IReadOnlyList<string>? DataTags { get; init; }
+
     /// <summary>The <c>expires_at</c> property.</summary>
     [JsonPropertyName("expires_at")]
     public DateTimeOffset? ExpiresAt { get; init; }
@@ -50,6 +56,7 @@ public sealed partial record CreateApiKeyResponse
     public bool Equals(CreateApiKeyResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(DataTags, other.DataTags)
         && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Key, other.Key)
@@ -63,6 +70,7 @@ public sealed partial record CreateApiKeyResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(DataTags));
         hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Key));

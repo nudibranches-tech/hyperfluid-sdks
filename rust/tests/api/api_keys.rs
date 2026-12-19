@@ -6,7 +6,7 @@ async fn list() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_prefix":"sample","name":"sample","scopes":["sample"]}]"#,
+        r#"[{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","key_prefix":"sample","name":"sample","scopes":["sample"]}]"#,
     );
     client
         .api_keys()
@@ -24,7 +24,7 @@ async fn create() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","key":"sample","key_prefix":"sample","name":"sample","scopes":["sample"]}"#,
+        r#"{"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key":"sample","key_prefix":"sample","name":"sample","scopes":["sample"]}"#,
     );
     client
         .api_keys()
@@ -59,7 +59,7 @@ async fn update() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_prefix":"sample","name":"sample","scopes":["sample"]}"#,
+        r#"{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","key_prefix":"sample","name":"sample","scopes":["sample"]}"#,
     );
     client
         .api_keys()

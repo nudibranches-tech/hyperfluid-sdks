@@ -55,6 +55,12 @@ public final class SecurityPolicy implements ToQueryParam {
             new SecurityPolicy(
                     "virtual_machines_port_forward", Value.VIRTUAL_MACHINES_PORT_FORWARD);
 
+    /** The value {@code "virtual_machines_udp_under_strict_mesh"}. */
+    public static final SecurityPolicy VIRTUAL_MACHINES_UDP_UNDER_STRICT_MESH =
+            new SecurityPolicy(
+                    "virtual_machines_udp_under_strict_mesh",
+                    Value.VIRTUAL_MACHINES_UDP_UNDER_STRICT_MESH);
+
     /** The value {@code "container_apps_port_forward"}. */
     public static final SecurityPolicy CONTAINER_APPS_PORT_FORWARD =
             new SecurityPolicy("container_apps_port_forward", Value.CONTAINER_APPS_PORT_FORWARD);
@@ -231,6 +237,24 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy AIRFLOW_CUSTOM_EGRESS =
             new SecurityPolicy("airflow_custom_egress", Value.AIRFLOW_CUSTOM_EGRESS);
 
+    /** The value {@code "inference_overflow_federation"}. */
+    public static final SecurityPolicy INFERENCE_OVERFLOW_FEDERATION =
+            new SecurityPolicy(
+                    "inference_overflow_federation", Value.INFERENCE_OVERFLOW_FEDERATION);
+
+    /** The value {@code "inference_overflow_external"}. */
+    public static final SecurityPolicy INFERENCE_OVERFLOW_EXTERNAL =
+            new SecurityPolicy("inference_overflow_external", Value.INFERENCE_OVERFLOW_EXTERNAL);
+
+    /** The value {@code "inference_required_certifications"}. */
+    public static final SecurityPolicy INFERENCE_REQUIRED_CERTIFICATIONS =
+            new SecurityPolicy(
+                    "inference_required_certifications", Value.INFERENCE_REQUIRED_CERTIFICATIONS);
+
+    /** The value {@code "inference_client_tags"}. */
+    public static final SecurityPolicy INFERENCE_CLIENT_TAGS =
+            new SecurityPolicy("inference_client_tags", Value.INFERENCE_CLIENT_TAGS);
+
     private static final Map<String, SecurityPolicy> constants =
             Map.ofEntries(
                     Map.entry("container_apps_git_auto_sync", CONTAINER_APPS_GIT_AUTO_SYNC),
@@ -241,6 +265,9 @@ public final class SecurityPolicy implements ToQueryParam {
                             DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER),
                     Map.entry("port_forward", PORT_FORWARD),
                     Map.entry("virtual_machines_port_forward", VIRTUAL_MACHINES_PORT_FORWARD),
+                    Map.entry(
+                            "virtual_machines_udp_under_strict_mesh",
+                            VIRTUAL_MACHINES_UDP_UNDER_STRICT_MESH),
                     Map.entry("container_apps_port_forward", CONTAINER_APPS_PORT_FORWARD),
                     Map.entry("managed_postgresql_port_forward", MANAGED_POSTGRESQL_PORT_FORWARD),
                     Map.entry("key_value_caches_port_forward", KEY_VALUE_CACHES_PORT_FORWARD),
@@ -289,7 +316,12 @@ public final class SecurityPolicy implements ToQueryParam {
                             "user_pools_organization_connections",
                             USER_POOLS_ORGANIZATION_CONNECTIONS),
                     Map.entry("hfctl_device_login", HFCTL_DEVICE_LOGIN),
-                    Map.entry("airflow_custom_egress", AIRFLOW_CUSTOM_EGRESS));
+                    Map.entry("airflow_custom_egress", AIRFLOW_CUSTOM_EGRESS),
+                    Map.entry("inference_overflow_federation", INFERENCE_OVERFLOW_FEDERATION),
+                    Map.entry("inference_overflow_external", INFERENCE_OVERFLOW_EXTERNAL),
+                    Map.entry(
+                            "inference_required_certifications", INFERENCE_REQUIRED_CERTIFICATIONS),
+                    Map.entry("inference_client_tags", INFERENCE_CLIENT_TAGS));
 
     private final String value;
     private final Value variant;
@@ -388,102 +420,8 @@ public final class SecurityPolicy implements ToQueryParam {
         PORT_FORWARD,
         /** The {@code VIRTUAL_MACHINES_PORT_FORWARD} constant. */
         VIRTUAL_MACHINES_PORT_FORWARD,
-        /** The {@code CONTAINER_APPS_PORT_FORWARD} constant. */
-        CONTAINER_APPS_PORT_FORWARD,
-        /** The {@code MANAGED_POSTGRESQL_PORT_FORWARD} constant. */
-        MANAGED_POSTGRESQL_PORT_FORWARD,
-        /** The {@code KEY_VALUE_CACHES_PORT_FORWARD} constant. */
-        KEY_VALUE_CACHES_PORT_FORWARD,
-        /** The {@code RED_TEAM_ALLOWED_MODELS} constant. */
-        RED_TEAM_ALLOWED_MODELS,
-        /** The {@code VIRTUAL_DESKTOPS_CLIPBOARD} constant. */
-        VIRTUAL_DESKTOPS_CLIPBOARD,
-        /** The {@code VIRTUAL_DESKTOPS_FILE_TRANSFER} constant. */
-        VIRTUAL_DESKTOPS_FILE_TRANSFER,
-        /** The {@code VIRTUAL_DESKTOPS_RECORDING_REQUIRED} constant. */
-        VIRTUAL_DESKTOPS_RECORDING_REQUIRED,
-        /** The {@code RED_TEAM_MAX_PROFILE} constant. */
-        RED_TEAM_MAX_PROFILE,
-        /** The {@code RED_TEAM_BRANCH_RUNS} constant. */
-        RED_TEAM_BRANCH_RUNS,
-        /** The {@code RED_TEAM_SCHEDULED_RUNS} constant. */
-        RED_TEAM_SCHEDULED_RUNS,
-        /** The {@code RED_TEAM_SERVICE_ACCOUNT_RUNS} constant. */
-        RED_TEAM_SERVICE_ACCOUNT_RUNS,
-        /** The {@code RED_TEAM_PUBLIC_REPOSITORIES} constant. */
-        RED_TEAM_PUBLIC_REPOSITORIES,
-        /** The {@code RED_TEAM_FINDINGS_EXPORT} constant. */
-        RED_TEAM_FINDINGS_EXPORT,
-        /** The {@code RED_TEAM_FIX_HANDOFF} constant. */
-        RED_TEAM_FIX_HANDOFF,
-        /** The {@code VOLUME_BACKUPS_REQUIRED} constant. */
-        VOLUME_BACKUPS_REQUIRED,
-        /** The {@code HELM_CONVERSION_EXTERNAL_ENGINE} constant. */
-        HELM_CONVERSION_EXTERNAL_ENGINE,
-        /** The {@code HELM_CONVERSION_PULL_REQUESTS} constant. */
-        HELM_CONVERSION_PULL_REQUESTS,
-        /** The {@code CODE_EXTERNAL_MODEL_PROVIDERS} constant. */
-        CODE_EXTERNAL_MODEL_PROVIDERS,
-        /** The {@code CODE_SESSION_RETENTION_DAYS} constant. */
-        CODE_SESSION_RETENTION_DAYS,
-        /** The {@code ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS} constant. */
-        ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS,
-        /** The {@code ACCESS_REQUESTS_APPROVER_NAMES} constant. */
-        ACCESS_REQUESTS_APPROVER_NAMES,
-        /** The {@code ACCESS_REQUESTS_MAX_DURATION_HOURS} constant. */
-        ACCESS_REQUESTS_MAX_DURATION_HOURS,
-        /** The {@code ACCESS_REQUESTS_PERMANENT} constant. */
-        ACCESS_REQUESTS_PERMANENT,
-        /** The {@code DIRECT_ACCESS_UNDER_DUAL_APPROVAL} constant. */
-        DIRECT_ACCESS_UNDER_DUAL_APPROVAL,
-        /** The {@code ENVIRONMENT_DIRECTORY} constant. */
-        ENVIRONMENT_DIRECTORY,
-        /** The {@code MCP_ACCESS} constant. */
-        MCP_ACCESS,
-        /** The {@code MCP_WRITE_TOOLS} constant. */
-        MCP_WRITE_TOOLS,
-        /** The {@code MCP_HOSTED_AGENTS} constant. */
-        MCP_HOSTED_AGENTS,
-        /** The {@code DATABASES_INTERNET_EXPOSURE} constant. */
-        DATABASES_INTERNET_EXPOSURE,
-        /** The {@code SIGNED_IMAGES_ONLY} constant. */
-        SIGNED_IMAGES_ONLY,
-        /** The {@code CRD_DOCS} constant. */
-        CRD_DOCS,
-        /** The {@code LOG_INVESTIGATION_AGENT} constant. */
-        LOG_INVESTIGATION_AGENT,
-        /** The {@code ALLOWED_IMAGES} constant. */
-        ALLOWED_IMAGES,
-        /** The {@code ALLOWED_IMAGES_ORG_ADDITIONS} constant. */
-        ALLOWED_IMAGES_ORG_ADDITIONS,
-        /** The {@code USER_POOLS_OPEN_SIGN_UP} constant. */
-        USER_POOLS_OPEN_SIGN_UP,
-        /** The {@code USER_POOLS_WITHOUT_MFA} constant. */
-        USER_POOLS_WITHOUT_MFA,
-        /** The {@code USER_POOLS_SOCIAL_CONNECTIONS} constant. */
-        USER_POOLS_SOCIAL_CONNECTIONS,
-        /** The {@code USER_POOLS_ORGANIZATION_CONNECTIONS} constant. */
-        USER_POOLS_ORGANIZATION_CONNECTIONS,
-        /** The {@code HFCTL_DEVICE_LOGIN} constant. */
-        HFCTL_DEVICE_LOGIN,
-        /** The {@code AIRFLOW_CUSTOM_EGRESS} constant. */
-        AIRFLOW_CUSTOM_EGRESS
-    }
-
-    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
-    public enum Value {
-        /** The {@code CONTAINER_APPS_GIT_AUTO_SYNC} constant. */
-        CONTAINER_APPS_GIT_AUTO_SYNC,
-        /** The {@code CONTAINER_APPS_COMMAND_OVERRIDE} constant. */
-        CONTAINER_APPS_COMMAND_OVERRIDE,
-        /** The {@code INVITATION_LINKS} constant. */
-        INVITATION_LINKS,
-        /** The {@code DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER} constant. */
-        DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER,
-        /** The {@code PORT_FORWARD} constant. */
-        PORT_FORWARD,
-        /** The {@code VIRTUAL_MACHINES_PORT_FORWARD} constant. */
-        VIRTUAL_MACHINES_PORT_FORWARD,
+        /** The {@code VIRTUAL_MACHINES_UDP_UNDER_STRICT_MESH} constant. */
+        VIRTUAL_MACHINES_UDP_UNDER_STRICT_MESH,
         /** The {@code CONTAINER_APPS_PORT_FORWARD} constant. */
         CONTAINER_APPS_PORT_FORWARD,
         /** The {@code MANAGED_POSTGRESQL_PORT_FORWARD} constant. */
@@ -564,6 +502,120 @@ public final class SecurityPolicy implements ToQueryParam {
         HFCTL_DEVICE_LOGIN,
         /** The {@code AIRFLOW_CUSTOM_EGRESS} constant. */
         AIRFLOW_CUSTOM_EGRESS,
+        /** The {@code INFERENCE_OVERFLOW_FEDERATION} constant. */
+        INFERENCE_OVERFLOW_FEDERATION,
+        /** The {@code INFERENCE_OVERFLOW_EXTERNAL} constant. */
+        INFERENCE_OVERFLOW_EXTERNAL,
+        /** The {@code INFERENCE_REQUIRED_CERTIFICATIONS} constant. */
+        INFERENCE_REQUIRED_CERTIFICATIONS,
+        /** The {@code INFERENCE_CLIENT_TAGS} constant. */
+        INFERENCE_CLIENT_TAGS
+    }
+
+    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
+    public enum Value {
+        /** The {@code CONTAINER_APPS_GIT_AUTO_SYNC} constant. */
+        CONTAINER_APPS_GIT_AUTO_SYNC,
+        /** The {@code CONTAINER_APPS_COMMAND_OVERRIDE} constant. */
+        CONTAINER_APPS_COMMAND_OVERRIDE,
+        /** The {@code INVITATION_LINKS} constant. */
+        INVITATION_LINKS,
+        /** The {@code DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER} constant. */
+        DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER,
+        /** The {@code PORT_FORWARD} constant. */
+        PORT_FORWARD,
+        /** The {@code VIRTUAL_MACHINES_PORT_FORWARD} constant. */
+        VIRTUAL_MACHINES_PORT_FORWARD,
+        /** The {@code VIRTUAL_MACHINES_UDP_UNDER_STRICT_MESH} constant. */
+        VIRTUAL_MACHINES_UDP_UNDER_STRICT_MESH,
+        /** The {@code CONTAINER_APPS_PORT_FORWARD} constant. */
+        CONTAINER_APPS_PORT_FORWARD,
+        /** The {@code MANAGED_POSTGRESQL_PORT_FORWARD} constant. */
+        MANAGED_POSTGRESQL_PORT_FORWARD,
+        /** The {@code KEY_VALUE_CACHES_PORT_FORWARD} constant. */
+        KEY_VALUE_CACHES_PORT_FORWARD,
+        /** The {@code RED_TEAM_ALLOWED_MODELS} constant. */
+        RED_TEAM_ALLOWED_MODELS,
+        /** The {@code VIRTUAL_DESKTOPS_CLIPBOARD} constant. */
+        VIRTUAL_DESKTOPS_CLIPBOARD,
+        /** The {@code VIRTUAL_DESKTOPS_FILE_TRANSFER} constant. */
+        VIRTUAL_DESKTOPS_FILE_TRANSFER,
+        /** The {@code VIRTUAL_DESKTOPS_RECORDING_REQUIRED} constant. */
+        VIRTUAL_DESKTOPS_RECORDING_REQUIRED,
+        /** The {@code RED_TEAM_MAX_PROFILE} constant. */
+        RED_TEAM_MAX_PROFILE,
+        /** The {@code RED_TEAM_BRANCH_RUNS} constant. */
+        RED_TEAM_BRANCH_RUNS,
+        /** The {@code RED_TEAM_SCHEDULED_RUNS} constant. */
+        RED_TEAM_SCHEDULED_RUNS,
+        /** The {@code RED_TEAM_SERVICE_ACCOUNT_RUNS} constant. */
+        RED_TEAM_SERVICE_ACCOUNT_RUNS,
+        /** The {@code RED_TEAM_PUBLIC_REPOSITORIES} constant. */
+        RED_TEAM_PUBLIC_REPOSITORIES,
+        /** The {@code RED_TEAM_FINDINGS_EXPORT} constant. */
+        RED_TEAM_FINDINGS_EXPORT,
+        /** The {@code RED_TEAM_FIX_HANDOFF} constant. */
+        RED_TEAM_FIX_HANDOFF,
+        /** The {@code VOLUME_BACKUPS_REQUIRED} constant. */
+        VOLUME_BACKUPS_REQUIRED,
+        /** The {@code HELM_CONVERSION_EXTERNAL_ENGINE} constant. */
+        HELM_CONVERSION_EXTERNAL_ENGINE,
+        /** The {@code HELM_CONVERSION_PULL_REQUESTS} constant. */
+        HELM_CONVERSION_PULL_REQUESTS,
+        /** The {@code CODE_EXTERNAL_MODEL_PROVIDERS} constant. */
+        CODE_EXTERNAL_MODEL_PROVIDERS,
+        /** The {@code CODE_SESSION_RETENTION_DAYS} constant. */
+        CODE_SESSION_RETENTION_DAYS,
+        /** The {@code ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS} constant. */
+        ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS,
+        /** The {@code ACCESS_REQUESTS_APPROVER_NAMES} constant. */
+        ACCESS_REQUESTS_APPROVER_NAMES,
+        /** The {@code ACCESS_REQUESTS_MAX_DURATION_HOURS} constant. */
+        ACCESS_REQUESTS_MAX_DURATION_HOURS,
+        /** The {@code ACCESS_REQUESTS_PERMANENT} constant. */
+        ACCESS_REQUESTS_PERMANENT,
+        /** The {@code DIRECT_ACCESS_UNDER_DUAL_APPROVAL} constant. */
+        DIRECT_ACCESS_UNDER_DUAL_APPROVAL,
+        /** The {@code ENVIRONMENT_DIRECTORY} constant. */
+        ENVIRONMENT_DIRECTORY,
+        /** The {@code MCP_ACCESS} constant. */
+        MCP_ACCESS,
+        /** The {@code MCP_WRITE_TOOLS} constant. */
+        MCP_WRITE_TOOLS,
+        /** The {@code MCP_HOSTED_AGENTS} constant. */
+        MCP_HOSTED_AGENTS,
+        /** The {@code DATABASES_INTERNET_EXPOSURE} constant. */
+        DATABASES_INTERNET_EXPOSURE,
+        /** The {@code SIGNED_IMAGES_ONLY} constant. */
+        SIGNED_IMAGES_ONLY,
+        /** The {@code CRD_DOCS} constant. */
+        CRD_DOCS,
+        /** The {@code LOG_INVESTIGATION_AGENT} constant. */
+        LOG_INVESTIGATION_AGENT,
+        /** The {@code ALLOWED_IMAGES} constant. */
+        ALLOWED_IMAGES,
+        /** The {@code ALLOWED_IMAGES_ORG_ADDITIONS} constant. */
+        ALLOWED_IMAGES_ORG_ADDITIONS,
+        /** The {@code USER_POOLS_OPEN_SIGN_UP} constant. */
+        USER_POOLS_OPEN_SIGN_UP,
+        /** The {@code USER_POOLS_WITHOUT_MFA} constant. */
+        USER_POOLS_WITHOUT_MFA,
+        /** The {@code USER_POOLS_SOCIAL_CONNECTIONS} constant. */
+        USER_POOLS_SOCIAL_CONNECTIONS,
+        /** The {@code USER_POOLS_ORGANIZATION_CONNECTIONS} constant. */
+        USER_POOLS_ORGANIZATION_CONNECTIONS,
+        /** The {@code HFCTL_DEVICE_LOGIN} constant. */
+        HFCTL_DEVICE_LOGIN,
+        /** The {@code AIRFLOW_CUSTOM_EGRESS} constant. */
+        AIRFLOW_CUSTOM_EGRESS,
+        /** The {@code INFERENCE_OVERFLOW_FEDERATION} constant. */
+        INFERENCE_OVERFLOW_FEDERATION,
+        /** The {@code INFERENCE_OVERFLOW_EXTERNAL} constant. */
+        INFERENCE_OVERFLOW_EXTERNAL,
+        /** The {@code INFERENCE_REQUIRED_CERTIFICATIONS} constant. */
+        INFERENCE_REQUIRED_CERTIFICATIONS,
+        /** The {@code INFERENCE_CLIENT_TAGS} constant. */
+        INFERENCE_CLIENT_TAGS,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

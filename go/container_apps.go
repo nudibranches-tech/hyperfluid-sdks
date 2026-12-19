@@ -185,3 +185,20 @@ func (a *ContainerApps) TestImagePull(ctx context.Context, organizationID uuid.U
 	}
 	return &out, nil
 }
+
+// ListOrgHarborExternalNetworks sends GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks.
+func (a *ContainerApps) ListOrgHarborExternalNetworks(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) (*ListExternalNetworksResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out ListExternalNetworksResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}

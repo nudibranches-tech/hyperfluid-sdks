@@ -731,6 +731,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<List<ContainerAppResponse>> client.ContainerApps.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](Hyperfluid/Models/ContainerAppResponse.cs) list |
 | `Task<ContainerAppPlatformUrlResponse> client.ContainerApps.RetrievePlatformUrlAsync(Guid organizationId, Guid harborId, ContainerAppsRetrievePlatformUrlOptions options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformUrlResponse`](Hyperfluid/Models/ContainerAppPlatformUrlResponse.cs) |
 | `Task<TestImagePullResponse> client.ContainerApps.TestImagePullAsync(Guid organizationId, Guid harborId, TestImagePullRequestBody testImagePullRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](Hyperfluid/Models/TestImagePullResponse.cs) |
+| `Task<ListExternalNetworksResponse> client.ContainerApps.ListOrgHarborExternalNetworksAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks` | [`ListExternalNetworksResponse`](Hyperfluid/Models/ListExternalNetworksResponse.cs) |
 
 ### Container apps crd
 
@@ -2726,6 +2727,8 @@ the properties of the response body; enumerated, every item of every page. Model
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `Task<ModelSitesResponse> client.TokenUsage.ListOrganizationInferenceSitesAsync(Guid organizationId, TokenUsageListOrganizationInferenceSitesOptions options)` | `GET /api/v1/organizations/{organization_id}/inference/sites` | [`ModelSitesResponse`](Hyperfluid/Models/ModelSitesResponse.cs) |
+| `Task<UsageBySiteResponse> client.TokenUsage.RetrieveOrganizationInferenceUsageBySiteAsync(Guid organizationId, TokenUsageRetrieveOrganizationInferenceUsageBySiteOptions options)` | `GET /api/v1/organizations/{organization_id}/inference/usage-by-site` | [`UsageBySiteResponse`](Hyperfluid/Models/UsageBySiteResponse.cs) |
 | `Task<AiUsageBreakdownResponse> client.TokenUsage.RetrieveOrganizationSapienceAiUsageBreakdownAsync(Guid organizationId, TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions options)` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/breakdown` | [`AiUsageBreakdownResponse`](Hyperfluid/Models/AiUsageBreakdownResponse.cs) |
 | `Task<AiUsageSummaryResponse> client.TokenUsage.RetrieveOrganizationSapienceAiUsageSummaryAsync(Guid organizationId, TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions options)` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/summary` | [`AiUsageSummaryResponse`](Hyperfluid/Models/AiUsageSummaryResponse.cs) |
 | `Task<AiUsageTimeseriesResponse> client.TokenUsage.ListOrganizationSapienceAiUsageTimeseriesAsync(Guid organizationId, TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions options)` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/timeseries` | [`AiUsageTimeseriesResponse`](Hyperfluid/Models/AiUsageTimeseriesResponse.cs) |

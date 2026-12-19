@@ -37,6 +37,9 @@ public final class ApiKeyResponse {
     @JsonProperty("created_by")
     private UUID createdBy;
 
+    @JsonProperty("data_tags")
+    private List<String> dataTags;
+
     @JsonProperty("default_lane")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> defaultLane = JsonField.missing();
@@ -117,6 +120,7 @@ public final class ApiKeyResponse {
     private ApiKeyResponse(Builder builder) {
         this.createdAt = builder.createdAt;
         this.createdBy = builder.createdBy;
+        this.dataTags = Utils.copyList(builder.dataTags);
         this.defaultLane = builder.defaultLane;
         this.effectiveMaxLlmRpm = builder.effectiveMaxLlmRpm;
         this.effectiveMaxLlmTpm = builder.effectiveMaxLlmTpm;
@@ -158,6 +162,7 @@ public final class ApiKeyResponse {
         Builder builder = new Builder();
         builder.createdAt = createdAt;
         builder.createdBy = createdBy;
+        builder.dataTags = Utils.mutableList(dataTags);
         builder.defaultLane = defaultLane;
         builder.effectiveMaxLlmRpm = effectiveMaxLlmRpm;
         builder.effectiveMaxLlmTpm = effectiveMaxLlmTpm;
@@ -200,6 +205,15 @@ public final class ApiKeyResponse {
      */
     public UUID createdBy() {
         return Utils.required(createdBy, "created_by");
+    }
+
+    /**
+     * The data tags bound to the key at creation (ADR-0098). Fixed for the life of the key.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> dataTags() {
+        return Optional.ofNullable(dataTags);
     }
 
     /**
@@ -420,6 +434,7 @@ public final class ApiKeyResponse {
         ApiKeyResponse that = (ApiKeyResponse) o;
         return Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(createdBy, that.createdBy)
+                && Objects.equals(dataTags, that.dataTags)
                 && Objects.equals(defaultLane, that.defaultLane)
                 && Objects.equals(effectiveMaxLlmRpm, that.effectiveMaxLlmRpm)
                 && Objects.equals(effectiveMaxLlmTpm, that.effectiveMaxLlmTpm)
@@ -448,6 +463,7 @@ public final class ApiKeyResponse {
         return Objects.hash(
                 createdAt,
                 createdBy,
+                dataTags,
                 defaultLane,
                 effectiveMaxLlmRpm,
                 effectiveMaxLlmTpm,
@@ -478,6 +494,8 @@ public final class ApiKeyResponse {
                 + createdAt
                 + ", createdBy="
                 + createdBy
+                + ", dataTags="
+                + dataTags
                 + ", defaultLane="
                 + defaultLane
                 + ", effectiveMaxLlmRpm="
@@ -527,6 +545,7 @@ public final class ApiKeyResponse {
     public static final class Builder {
         private OffsetDateTime createdAt;
         private UUID createdBy;
+        private List<String> dataTags;
         private JsonField<String> defaultLane = JsonField.missing();
         private JsonField<Integer> effectiveMaxLlmRpm = JsonField.missing();
         private JsonField<Long> effectiveMaxLlmTpm = JsonField.missing();
@@ -572,6 +591,31 @@ public final class ApiKeyResponse {
          */
         public Builder createdBy(UUID createdBy) {
             this.createdBy = createdBy;
+            return this;
+        }
+
+        /**
+         * The data tags bound to the key at creation (ADR-0098). Fixed for the life of the key.
+         *
+         * @param dataTags the value
+         * @return this builder
+         */
+        public Builder dataTags(List<String> dataTags) {
+            this.dataTags = Utils.mutableList(dataTags);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code data_tags}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addDataTagsItem(String item) {
+            if (this.dataTags == null) {
+                this.dataTags = new ArrayList<>();
+            }
+            this.dataTags.add(item);
             return this;
         }
 

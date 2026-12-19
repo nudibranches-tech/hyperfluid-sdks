@@ -117,6 +117,54 @@ func (a *TokenUsage) Timeseries() *TokenUsageTimeseries {
 	return &TokenUsageTimeseries{client: a.client}
 }
 
+// ListOrganizationInferenceSites sends GET /api/v1/organizations/{organization_id}/inference/sites.
+//
+// The sites serving a shared model, with their certifications and whether
+// they are the organization's own.
+//
+// The implicit local site is listed when the model runs in the cluster and a
+// local site name is configured.
+func (a *TokenUsage) ListOrganizationInferenceSites(ctx context.Context, organizationID uuid.UUID, model string, opts ...RequestOption) (*ModelSitesResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/inference/sites", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetQueryParam("model", model)
+	var out ModelSitesResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetrieveOrganizationInferenceUsageBySite sends GET /api/v1/organizations/{organization_id}/inference/usage-by-site.
+//
+// Tokens and requests of the organization per serving site and route reason.
+//
+// Read from the hourly rollup, so it lags by up to an hour and covers up to
+// the last 400 days. Usage the gateway did not attribute to a site comes back
+// as a row with neither `site` nor `route_reason`.
+func (a *TokenUsage) RetrieveOrganizationInferenceUsageBySite(ctx context.Context, organizationID uuid.UUID, from time.Time, to time.Time, opts ...RequestOption) (*UsageBySiteResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/inference/usage-by-site", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+	}
+	req.SetQueryParam("from", formatTime(from))
+	req.SetQueryParam("to", formatTime(to))
+	var out UsageBySiteResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // RetrieveOrganizationSapienceAiUsageBreakdown sends GET /api/v1/organizations/{organization_id}/sapience/ai-usage/breakdown.
 //
 // The organization's AI usage over a window, one row per model or principal.

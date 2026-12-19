@@ -43,6 +43,10 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>virtual_machines_port_forward</c></summary>
     public static SecurityPolicy VirtualMachinesPortForward { get; } = new("virtual_machines_port_forward");
 
+    /// <summary><c>virtual_machines_udp_under_strict_mesh</c></summary>
+    public static SecurityPolicy VirtualMachinesUdpUnderStrictMesh { get; } =
+        new("virtual_machines_udp_under_strict_mesh");
+
     /// <summary><c>container_apps_port_forward</c></summary>
     public static SecurityPolicy ContainerAppsPortForward { get; } = new("container_apps_port_forward");
 
@@ -164,6 +168,18 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>airflow_custom_egress</c></summary>
     public static SecurityPolicy AirflowCustomEgress { get; } = new("airflow_custom_egress");
 
+    /// <summary><c>inference_overflow_federation</c></summary>
+    public static SecurityPolicy InferenceOverflowFederation { get; } = new("inference_overflow_federation");
+
+    /// <summary><c>inference_overflow_external</c></summary>
+    public static SecurityPolicy InferenceOverflowExternal { get; } = new("inference_overflow_external");
+
+    /// <summary><c>inference_required_certifications</c></summary>
+    public static SecurityPolicy InferenceRequiredCertifications { get; } = new("inference_required_certifications");
+
+    /// <summary><c>inference_client_tags</c></summary>
+    public static SecurityPolicy InferenceClientTags { get; } = new("inference_client_tags");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -173,6 +189,7 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "dev_workstations_service_link_consumer"
                 or "port_forward"
                 or "virtual_machines_port_forward"
+                or "virtual_machines_udp_under_strict_mesh"
                 or "container_apps_port_forward"
                 or "managed_postgresql_port_forward"
                 or "key_value_caches_port_forward"
@@ -212,7 +229,11 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "user_pools_social_connections"
                 or "user_pools_organization_connections"
                 or "hfctl_device_login"
-                or "airflow_custom_egress";
+                or "airflow_custom_egress"
+                or "inference_overflow_federation"
+                or "inference_overflow_external"
+                or "inference_required_certifications"
+                or "inference_client_tags";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -234,6 +255,9 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>virtual_machines_port_forward</c></summary>
         public const string VirtualMachinesPortForward = "virtual_machines_port_forward";
+
+        /// <summary><c>virtual_machines_udp_under_strict_mesh</c></summary>
+        public const string VirtualMachinesUdpUnderStrictMesh = "virtual_machines_udp_under_strict_mesh";
 
         /// <summary><c>container_apps_port_forward</c></summary>
         public const string ContainerAppsPortForward = "container_apps_port_forward";
@@ -354,6 +378,18 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>airflow_custom_egress</c></summary>
         public const string AirflowCustomEgress = "airflow_custom_egress";
+
+        /// <summary><c>inference_overflow_federation</c></summary>
+        public const string InferenceOverflowFederation = "inference_overflow_federation";
+
+        /// <summary><c>inference_overflow_external</c></summary>
+        public const string InferenceOverflowExternal = "inference_overflow_external";
+
+        /// <summary><c>inference_required_certifications</c></summary>
+        public const string InferenceRequiredCertifications = "inference_required_certifications";
+
+        /// <summary><c>inference_client_tags</c></summary>
+        public const string InferenceClientTags = "inference_client_tags";
     }
 
     static SecurityPolicy IStringEnum<SecurityPolicy>.FromValue(string value) => new(value);

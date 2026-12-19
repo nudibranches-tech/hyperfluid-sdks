@@ -8,6 +8,7 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.ContainerAppPlatformUrlResponse;
 import cloud.hyperfluid.models.ContainerAppResponse;
 import cloud.hyperfluid.models.CustomDomainAvailabilityResponse;
+import cloud.hyperfluid.models.ListExternalNetworksResponse;
 import cloud.hyperfluid.models.PatchContainerAppRequestBody;
 import cloud.hyperfluid.models.ResourceTierCatalogResponse;
 import cloud.hyperfluid.models.TestImagePullRequestBody;
@@ -614,6 +615,64 @@ public final class ContainerApps {
                 .returning(TestImagePullResponse.class);
     }
 
+    /**
+     * {@code GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public ListExternalNetworksResponse listOrgHarborExternalNetworks(
+            final UUID organizationId, final UUID harborId) {
+        return listOrgHarborExternalNetworks(organizationId, harborId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ListExternalNetworksResponse listOrgHarborExternalNetworks(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return exchangeListOrgHarborExternalNetworks(organizationId, harborId, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<ListExternalNetworksResponse>
+            exchangeListOrgHarborExternalNetworks(
+                    final UUID organizationId,
+                    final UUID harborId,
+                    final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/orgs")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("external-networks")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returning(ListExternalNetworksResponse.class);
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -942,6 +1001,35 @@ public final class ContainerApps {
             return ContainerApps.this
                     .exchangeTestImagePull(
                             organizationId, harborId, testImagePullRequestBody, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<ListExternalNetworksResponse> listOrgHarborExternalNetworks(
+                final UUID organizationId, final UUID harborId) {
+            return listOrgHarborExternalNetworks(organizationId, harborId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ListExternalNetworksResponse> listOrgHarborExternalNetworks(
+                final UUID organizationId,
+                final UUID harborId,
+                final RequestOptions requestOptions) {
+            return ContainerApps.this
+                    .exchangeListOrgHarborExternalNetworks(organizationId, harborId, requestOptions)
                     .sendRaw();
         }
     }

@@ -101,6 +101,21 @@ public sealed partial record ContainerAppCrdSpecResponse
     [JsonPropertyName("expose_to_internet")]
     public required bool ExposeToInternet { get; init; }
 
+    /// <summary>
+    /// The external networks (ADR-0093) the app is attached to, as written in
+    /// <c>spec.network.externalNetworks</c>. Absent when none.
+    /// </summary>
+    [JsonPropertyName("external_networks")]
+    public IReadOnlyList<ExternalNetworkAttachment>? ExternalNetworks { get; init; }
+
+    /// <summary>
+    /// What the operator observes of each attachment
+    /// (<c>status.externalNetworks</c>): the range carved, the pods' addresses, the
+    /// rules digest and the <c>Attached</c> condition. Absent until it reports.
+    /// </summary>
+    [JsonPropertyName("external_networks_status")]
+    public IReadOnlyList<ExternalNetworkAttachmentStatus>? ExternalNetworksStatus { get; init; }
+
     /// <summary>The <c>file_mounts</c> property.</summary>
     [JsonPropertyName("file_mounts")]
     public required IReadOnlyList<FileMountResponse> FileMounts { get; init; }
@@ -325,6 +340,8 @@ public sealed partial record ContainerAppCrdSpecResponse
         && global::Hyperfluid.Equality.Equal(EntitlementCpuMillis, other.EntitlementCpuMillis)
         && global::Hyperfluid.Equality.Equal(Env, other.Env)
         && global::Hyperfluid.Equality.Equal(ExposeToInternet, other.ExposeToInternet)
+        && global::Hyperfluid.Equality.Equal(ExternalNetworks, other.ExternalNetworks)
+        && global::Hyperfluid.Equality.Equal(ExternalNetworksStatus, other.ExternalNetworksStatus)
         && global::Hyperfluid.Equality.Equal(FileMounts, other.FileMounts)
         && global::Hyperfluid.Equality.Equal(HealthCheckPath, other.HealthCheckPath)
         && global::Hyperfluid.Equality.Equal(HealthCheckPort, other.HealthCheckPort)
@@ -377,6 +394,8 @@ public sealed partial record ContainerAppCrdSpecResponse
         hash.Add(global::Hyperfluid.Equality.Hash(EntitlementCpuMillis));
         hash.Add(global::Hyperfluid.Equality.Hash(Env));
         hash.Add(global::Hyperfluid.Equality.Hash(ExposeToInternet));
+        hash.Add(global::Hyperfluid.Equality.Hash(ExternalNetworks));
+        hash.Add(global::Hyperfluid.Equality.Hash(ExternalNetworksStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(FileMounts));
         hash.Add(global::Hyperfluid.Equality.Hash(HealthCheckPath));
         hash.Add(global::Hyperfluid.Equality.Hash(HealthCheckPort));

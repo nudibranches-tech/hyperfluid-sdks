@@ -87,6 +87,8 @@ type CreateContainerAppCrdRequestBody struct {
 	// may share one; only `slug` is unique.
 	Name string `json:"name"`
 
+	Network *ContainerAppNetworkInput `json:"network,omitempty"`
+
 	// Persistent volumes attached to the container. Each entry is reconciled
 	// into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
 	// entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
@@ -157,7 +159,7 @@ func (v *CreateContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "bucket_refs", "command", "cron_job", "custom_domains", "custom_resources", "description", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "name", "persistence", "placement_group", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs", "slug", "tags", "volume_backup")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "bucket_refs", "command", "cron_job", "custom_domains", "custom_resources", "description", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "name", "network", "persistence", "placement_group", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs", "slug", "tags", "volume_backup")
 	return nil
 }
 

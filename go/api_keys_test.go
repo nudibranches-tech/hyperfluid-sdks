@@ -10,13 +10,13 @@ import (
 import "github.com/google/uuid"
 
 func TestAPIKeys_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_prefix":"sample","name":"sample","scopes":["sample"]}]`)
+	client, requests := mock(200, "application/json", `[{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","key_prefix":"sample","name":"sample","scopes":["sample"]}]`)
 	call(t, client.APIKeys().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/api-keys")
 }
 
 func TestAPIKeys_Create(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","key":"sample","key_prefix":"sample","name":"sample","scopes":["sample"]}`)
+	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key":"sample","key_prefix":"sample","name":"sample","scopes":["sample"]}`)
 	call(t, client.APIKeys().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateAPIKeyRequest](t, `{"name":"sample"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/api-keys")
 }
@@ -28,7 +28,7 @@ func TestAPIKeys_Revoke(t *testing.T) {
 }
 
 func TestAPIKeys_Update(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_prefix":"sample","name":"sample","scopes":["sample"]}`)
+	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","key_prefix":"sample","name":"sample","scopes":["sample"]}`)
 	call(t, client.APIKeys().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateAPIKeyRequest](t, `{}`))
 	expect(t, requests, "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/api-keys/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }

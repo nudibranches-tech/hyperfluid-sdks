@@ -25,6 +25,7 @@ class SecurityPolicy(StrEnum):
     DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER = "dev_workstations_service_link_consumer"
     PORT_FORWARD = "port_forward"
     VIRTUAL_MACHINES_PORT_FORWARD = "virtual_machines_port_forward"
+    VIRTUAL_MACHINES_UDP_UNDER_STRICT_MESH = "virtual_machines_udp_under_strict_mesh"
     CONTAINER_APPS_PORT_FORWARD = "container_apps_port_forward"
     MANAGED_POSTGRESQL_PORT_FORWARD = "managed_postgresql_port_forward"
     KEY_VALUE_CACHES_PORT_FORWARD = "key_value_caches_port_forward"
@@ -65,6 +66,10 @@ class SecurityPolicy(StrEnum):
     USER_POOLS_ORGANIZATION_CONNECTIONS = "user_pools_organization_connections"
     HFCTL_DEVICE_LOGIN = "hfctl_device_login"
     AIRFLOW_CUSTOM_EGRESS = "airflow_custom_egress"
+    INFERENCE_OVERFLOW_FEDERATION = "inference_overflow_federation"
+    INFERENCE_OVERFLOW_EXTERNAL = "inference_overflow_external"
+    INFERENCE_REQUIRED_CERTIFICATIONS = "inference_required_certifications"
+    INFERENCE_CLIENT_TAGS = "inference_client_tags"
 
 
 SecurityPolicyLiteral: t.TypeAlias = t.Literal[
@@ -74,6 +79,7 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "dev_workstations_service_link_consumer",
     "port_forward",
     "virtual_machines_port_forward",
+    "virtual_machines_udp_under_strict_mesh",
     "container_apps_port_forward",
     "managed_postgresql_port_forward",
     "key_value_caches_port_forward",
@@ -114,5 +120,9 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "user_pools_organization_connections",
     "hfctl_device_login",
     "airflow_custom_egress",
+    "inference_overflow_federation",
+    "inference_overflow_external",
+    "inference_required_certifications",
+    "inference_client_tags",
 ]
 """The values of :class:`SecurityPolicy`, which arguments take as plain strings too."""

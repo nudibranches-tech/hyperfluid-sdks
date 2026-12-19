@@ -13,6 +13,7 @@ from ..models import (
     ContainerAppPlatformUrlResponse,
     ContainerAppResponse,
     CustomDomainAvailabilityResponse,
+    ListExternalNetworksResponse,
     PatchContainerAppRequestBody,
     ResourceTierCatalogResponse,
     TestImagePullRequestBody,
@@ -433,6 +434,42 @@ class AsyncContainerApps(ApiBaseAsync):
         )
         return decode_response(response, TestImagePullResponse)
 
+    async def list_org_harbor_external_networks(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ListExternalNetworksResponse:
+        """`GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ListExternalNetworksResponse)
+
 
 class AsyncContainerAppsWithRawResponse:
     """The methods of :class:`AsyncContainerApps`, returning an :class:`APIResponse`."""
@@ -454,6 +491,9 @@ class AsyncContainerAppsWithRawResponse:
             resource.retrieve_platform_url
         )
         self.test_image_pull = async_to_raw_response_wrapper(resource.test_image_pull)
+        self.list_org_harbor_external_networks = async_to_raw_response_wrapper(
+            resource.list_org_harbor_external_networks
+        )
 
     @property
     def crd(self) -> AsyncContainerAppsCrdWithRawResponse:
@@ -847,6 +887,42 @@ class ContainerApps(ApiBaseSync):
         )
         return decode_response(response, TestImagePullResponse)
 
+    def list_org_harbor_external_networks(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ListExternalNetworksResponse:
+        """`GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ListExternalNetworksResponse)
+
 
 class ContainerAppsWithRawResponse:
     """The methods of :class:`ContainerApps`, returning an :class:`APIResponse`."""
@@ -868,6 +944,9 @@ class ContainerAppsWithRawResponse:
             resource.retrieve_platform_url
         )
         self.test_image_pull = to_raw_response_wrapper(resource.test_image_pull)
+        self.list_org_harbor_external_networks = to_raw_response_wrapper(
+            resource.list_org_harbor_external_networks
+        )
 
     @property
     def crd(self) -> ContainerAppsCrdWithRawResponse:

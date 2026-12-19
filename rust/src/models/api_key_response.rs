@@ -10,6 +10,10 @@ pub struct ApiKeyResponse {
     /// `API_KEY_NOT_OWNED`), so the console compares it with the reader's.
     pub created_by: uuid::Uuid,
 
+    /// The data tags bound to the key at creation (ADR-0098). Fixed for the
+    /// life of the key.
+    pub data_tags: Option<Vec<String>>,
+
     /// The lane (`interactive` or `batch`) the key's calls take when the call
     /// names none.
     pub default_lane: Option<String>,
@@ -88,6 +92,7 @@ impl ApiKeyResponse {
         Self {
             created_at,
             created_by,
+            data_tags: None,
             default_lane: None,
             effective_max_llm_rpm: None,
             effective_max_llm_tpm: None,
@@ -118,50 +123,52 @@ impl crate::models::codec::Decode for ApiKeyResponse {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("created_at")?;
         let field_1 = fields.required("created_by")?;
-        let field_2 = fields.optional("default_lane")?;
-        let field_3 = fields.optional("effective_max_llm_rpm")?;
-        let field_4 = fields.optional("effective_max_llm_tpm")?;
-        let field_5 = fields.optional("expires_at")?;
-        let field_6 = fields.optional("harbor_id")?;
-        let field_7 = fields.required("id")?;
-        let field_8 = fields.required("key_prefix")?;
-        let field_9 = fields.optional("last_used_at")?;
-        let field_10 = fields.optional("managed")?;
-        let field_11 = fields.optional("max_llm_rpm")?;
-        let field_12 = fields.optional("max_llm_tpm")?;
-        let field_13 = fields.optional("month_tokens")?;
-        let field_14 = fields.required("name")?;
-        let field_15 = fields.optional("off_peak_only")?;
-        let field_16 = fields.optional("owner_name")?;
-        let field_17 = fields.optional("personal")?;
-        let field_18 = fields.optional("platform_max_llm_rpm")?;
-        let field_19 = fields.optional("platform_max_llm_tpm")?;
-        let field_20 = fields.required("scopes")?;
-        let field_21 = fields.optional("slot_tokens")?;
+        let field_2 = fields.optional("data_tags")?;
+        let field_3 = fields.optional("default_lane")?;
+        let field_4 = fields.optional("effective_max_llm_rpm")?;
+        let field_5 = fields.optional("effective_max_llm_tpm")?;
+        let field_6 = fields.optional("expires_at")?;
+        let field_7 = fields.optional("harbor_id")?;
+        let field_8 = fields.required("id")?;
+        let field_9 = fields.required("key_prefix")?;
+        let field_10 = fields.optional("last_used_at")?;
+        let field_11 = fields.optional("managed")?;
+        let field_12 = fields.optional("max_llm_rpm")?;
+        let field_13 = fields.optional("max_llm_tpm")?;
+        let field_14 = fields.optional("month_tokens")?;
+        let field_15 = fields.required("name")?;
+        let field_16 = fields.optional("off_peak_only")?;
+        let field_17 = fields.optional("owner_name")?;
+        let field_18 = fields.optional("personal")?;
+        let field_19 = fields.optional("platform_max_llm_rpm")?;
+        let field_20 = fields.optional("platform_max_llm_tpm")?;
+        let field_21 = fields.required("scopes")?;
+        let field_22 = fields.optional("slot_tokens")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
             created_by: field_1,
-            default_lane: field_2,
-            effective_max_llm_rpm: field_3,
-            effective_max_llm_tpm: field_4,
-            expires_at: field_5,
-            harbor_id: field_6,
-            id: field_7,
-            key_prefix: field_8,
-            last_used_at: field_9,
-            managed: field_10,
-            max_llm_rpm: field_11,
-            max_llm_tpm: field_12,
-            month_tokens: field_13,
-            name: field_14,
-            off_peak_only: field_15,
-            owner_name: field_16,
-            personal: field_17,
-            platform_max_llm_rpm: field_18,
-            platform_max_llm_tpm: field_19,
-            scopes: field_20,
-            slot_tokens: field_21,
+            data_tags: field_2,
+            default_lane: field_3,
+            effective_max_llm_rpm: field_4,
+            effective_max_llm_tpm: field_5,
+            expires_at: field_6,
+            harbor_id: field_7,
+            id: field_8,
+            key_prefix: field_9,
+            last_used_at: field_10,
+            managed: field_11,
+            max_llm_rpm: field_12,
+            max_llm_tpm: field_13,
+            month_tokens: field_14,
+            name: field_15,
+            off_peak_only: field_16,
+            owner_name: field_17,
+            personal: field_18,
+            platform_max_llm_rpm: field_19,
+            platform_max_llm_tpm: field_20,
+            scopes: field_21,
+            slot_tokens: field_22,
             extra: rest,
         })
     }
@@ -174,6 +181,7 @@ impl crate::models::codec::Encode for ApiKeyResponse {
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("created_at", &self.created_at)?;
         out.put("created_by", &self.created_by)?;
+        crate::models::codec::put_some(out, "data_tags", &self.data_tags)?;
         crate::models::codec::put_some(out, "default_lane", &self.default_lane)?;
         crate::models::codec::put_some(out, "effective_max_llm_rpm", &self.effective_max_llm_rpm)?;
         crate::models::codec::put_some(out, "effective_max_llm_tpm", &self.effective_max_llm_tpm)?;

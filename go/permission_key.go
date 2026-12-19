@@ -177,6 +177,7 @@ const (
 	PermissionKeyAPIKeyUpdateAny                 PermissionKey = "api_key:update_any"
 	PermissionKeyAPIKeyRead                      PermissionKey = "api_key:read"
 	PermissionKeyAPIKeyDelete                    PermissionKey = "api_key:delete"
+	PermissionKeyAPIKeySetDataTags               PermissionKey = "api_key:set_data_tags"
 	PermissionKeyUserInvite                      PermissionKey = "user:invite"
 	PermissionKeyUserRead                        PermissionKey = "user:read"
 	PermissionKeyUserUpdate                      PermissionKey = "user:update"
@@ -271,6 +272,7 @@ const (
 	PermissionKeyArgocdRead                      PermissionKey = "argocd:read"
 	PermissionKeyArgocdOperate                   PermissionKey = "argocd:operate"
 	PermissionKeyArgocdDelete                    PermissionKey = "argocd:delete"
+	PermissionKeyExternalNetworkAttach           PermissionKey = "external_network:attach"
 )
 
 // AllPermissionKeyValues lists every PermissionKey value known to this SDK version.
@@ -440,6 +442,7 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyAPIKeyUpdateAny,
 	PermissionKeyAPIKeyRead,
 	PermissionKeyAPIKeyDelete,
+	PermissionKeyAPIKeySetDataTags,
 	PermissionKeyUserInvite,
 	PermissionKeyUserRead,
 	PermissionKeyUserUpdate,
@@ -534,6 +537,7 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyArgocdRead,
 	PermissionKeyArgocdOperate,
 	PermissionKeyArgocdDelete,
+	PermissionKeyExternalNetworkAttach,
 }
 
 // String returns the wire representation of the value.

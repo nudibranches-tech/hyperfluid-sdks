@@ -5,6 +5,9 @@
 pub struct CreateApiKeyResponse {
     pub created_at: chrono::DateTime<chrono::Utc>,
 
+    /// The data tags bound to the key (ADR-0098).
+    pub data_tags: Option<Vec<String>>,
+
     pub expires_at: Option<chrono::DateTime<chrono::Utc>>,
 
     pub id: uuid::Uuid,
@@ -34,6 +37,7 @@ impl CreateApiKeyResponse {
     ) -> Self {
         Self {
             created_at,
+            data_tags: None,
             expires_at: None,
             id,
             key: key.into(),
@@ -49,21 +53,23 @@ impl crate::models::codec::Decode for CreateApiKeyResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("created_at")?;
-        let field_1 = fields.optional("expires_at")?;
-        let field_2 = fields.required("id")?;
-        let field_3 = fields.required("key")?;
-        let field_4 = fields.required("key_prefix")?;
-        let field_5 = fields.required("name")?;
-        let field_6 = fields.required("scopes")?;
+        let field_1 = fields.optional("data_tags")?;
+        let field_2 = fields.optional("expires_at")?;
+        let field_3 = fields.required("id")?;
+        let field_4 = fields.required("key")?;
+        let field_5 = fields.required("key_prefix")?;
+        let field_6 = fields.required("name")?;
+        let field_7 = fields.required("scopes")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
-            expires_at: field_1,
-            id: field_2,
-            key: field_3,
-            key_prefix: field_4,
-            name: field_5,
-            scopes: field_6,
+            data_tags: field_1,
+            expires_at: field_2,
+            id: field_3,
+            key: field_4,
+            key_prefix: field_5,
+            name: field_6,
+            scopes: field_7,
             extra: rest,
         })
     }
@@ -75,6 +81,7 @@ impl crate::models::codec::Encode for CreateApiKeyResponse {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("created_at", &self.created_at)?;
+        crate::models::codec::put_some(out, "data_tags", &self.data_tags)?;
         crate::models::codec::put_some(out, "expires_at", &self.expires_at)?;
         out.put("id", &self.id)?;
         out.put("key", &self.key)?;

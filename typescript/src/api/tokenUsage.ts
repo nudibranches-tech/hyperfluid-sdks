@@ -14,12 +14,20 @@ import {
   AiUsageTimeseriesResponseSerializer,
 } from "../models/aiUsageTimeseriesResponse.js";
 import type { MetricsRange } from "../models/metricsRange.js";
+import {
+  type ModelSitesResponse,
+  ModelSitesResponseSerializer,
+} from "../models/modelSitesResponse.js";
 import { type ModelUsage, ModelUsageSerializer } from "../models/modelUsage.js";
 import type { OrgAiUsageGroupBy } from "../models/orgAiUsageGroupBy.js";
 import {
   type PrincipalUsage,
   PrincipalUsageSerializer,
 } from "../models/principalUsage.js";
+import {
+  type UsageBySiteResponse,
+  UsageBySiteResponseSerializer,
+} from "../models/usageBySiteResponse.js";
 import type { UsageSource } from "../models/usageSource.js";
 import { type UsageSummary, UsageSummarySerializer } from "../models/usageSummary.js";
 import { decodeList, decodePath } from "../decode.js";
@@ -30,6 +38,20 @@ import {
   type HyperfluidRequestContext,
   type RequestOptions,
 } from "../request.js";
+
+/** The query and header parameters of `listOrganizationInferenceSites`. */
+export interface TokenUsageListOrganizationInferenceSitesOptions {
+  /** The shared model's name. */
+  model: string;
+}
+
+/** The query and header parameters of `retrieveOrganizationInferenceUsageBySite`. */
+export interface TokenUsageRetrieveOrganizationInferenceUsageBySiteOptions {
+  /** Start of the window, RFC 3339. */
+  from: Date;
+  /** End of the window (exclusive), RFC 3339, after `from`. */
+  to: Date;
+}
 
 /** The query and header parameters of `retrieveOrganizationSapienceAiUsageBreakdown`. */
 export interface TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions {
@@ -154,6 +176,59 @@ export class TokenUsage {
   public get timeseries(): TokenUsageTimeseries {
     this._timeseries ??= new TokenUsageTimeseries(this.requestCtx);
     return this._timeseries;
+  }
+
+  /**
+   * The sites serving a shared model, with their certifications and whether
+   * they are the organization's own.
+   *
+   * The implicit local site is listed when the model runs in the cluster and a
+   * local site name is configured.
+   */
+  public listOrganizationInferenceSites(
+    organizationId: string,
+    options: TokenUsageListOrganizationInferenceSitesOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<ModelSitesResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/inference/sites"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("model", options.model);
+    return request.send(
+      this.requestCtx,
+      ModelSitesResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /**
+   * Tokens and requests of the organization per serving site and route reason.
+   *
+   * Read from the hourly rollup, so it lags by up to an hour and covers up to
+   * the last 400 days. Usage the gateway did not attribute to a site comes back
+   * as a row with neither `site` nor `route_reason`.
+   */
+  public retrieveOrganizationInferenceUsageBySite(
+    organizationId: string,
+    options: TokenUsageRetrieveOrganizationInferenceUsageBySiteOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<UsageBySiteResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/inference/usage-by-site"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("from", options.from);
+    request.setQueryParam("to", options.to);
+    return request.send(
+      this.requestCtx,
+      UsageBySiteResponseSerializer.parse,
+      requestOptions
+    );
   }
 
   /**

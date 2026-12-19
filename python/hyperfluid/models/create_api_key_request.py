@@ -14,6 +14,14 @@ class CreateApiKeyRequest(BaseModel):
 
     name: str
 
+    data_tags: list[str] | None | Unset = UNSET
+    """Data tags bound to the key (ADR-0098), for example `sante`: every call
+    made with the key is served only by sites that meet what the tag
+    requires. Each matches `^[a-z0-9][a-z0-9-]{0,31}$`, at most 8. Needs
+    the `api_key:set_data_tags` permission (403 without it). Whether a tag
+    exists is the gateway's to say: an unknown tag answers
+    `400 unknown_data_tag` on the first call. Absent or empty: no tag."""
+
     default_lane: str | None | Unset = UNSET
     """The lane (`interactive` or `batch`) the key's calls take when the call
     names none."""
@@ -64,6 +72,14 @@ class _CreateApiKeyRequestParamRequired(t.TypedDict):
 
 class CreateApiKeyRequestParam(_CreateApiKeyRequestParamRequired, total=False):
     """The JSON of :class:`CreateApiKeyRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    data_tags: list[str] | None
+    """Data tags bound to the key (ADR-0098), for example `sante`: every call
+    made with the key is served only by sites that meet what the tag
+    requires. Each matches `^[a-z0-9][a-z0-9-]{0,31}$`, at most 8. Needs
+    the `api_key:set_data_tags` permission (403 without it). Whether a tag
+    exists is the gateway's to say: an unknown tag answers
+    `400 unknown_data_tag` on the first call. Absent or empty: no tag."""
 
     default_lane: str | None
     """The lane (`interactive` or `batch`) the key's calls take when the call

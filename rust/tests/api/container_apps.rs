@@ -123,3 +123,21 @@ async fn test_image_pull() {
         .unwrap();
     assert_eq!(*requests.lock().unwrap(), ["POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/test-image-pull"]);
 }
+
+#[tokio::test]
+async fn list_org_harbor_external_networks() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"external_networks":[{"destinations":[{"cidr":"sample","description":"sample","name":"sample","ports":[{"port":-2147483648,"protocol":"sample"}]}],"name":"sample","ready":false,"subnet":"sample"}]}"#,
+    );
+    client
+        .container_apps()
+        .list_org_harbor_external_networks(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/external-networks"]);
+}

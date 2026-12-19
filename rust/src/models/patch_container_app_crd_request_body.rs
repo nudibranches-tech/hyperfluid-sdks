@@ -1,10 +1,11 @@
 // this file is @generated
 use super::{
     auth_spec::AuthSpec, autoscaling_spec::AutoscalingSpec, bucket_ref_input::BucketRefInput,
-    container_app_metrics::ContainerAppMetrics, container_app_port_input::ContainerAppPortInput,
-    cron_job_input::CronJobInput, custom_domain_input::CustomDomainInput,
-    custom_resource_input::CustomResourceInput, env_var_input::EnvVarInput,
-    file_mount_input::FileMountInput, image_source::ImageSource,
+    container_app_metrics::ContainerAppMetrics,
+    container_app_network_input::ContainerAppNetworkInput,
+    container_app_port_input::ContainerAppPortInput, cron_job_input::CronJobInput,
+    custom_domain_input::CustomDomainInput, custom_resource_input::CustomResourceInput,
+    env_var_input::EnvVarInput, file_mount_input::FileMountInput, image_source::ImageSource,
     init_container_input::InitContainerInput, persistence_input::PersistenceInput,
     placement_edit_dto::PlacementEditDto, resource_mode::ResourceMode, resource_tier::ResourceTier,
     secret_ref_input::SecretRefInput, volume_backup_input::VolumeBackupInput,
@@ -124,6 +125,8 @@ pub struct PatchContainerAppCrdRequestBody {
 
     pub metrics: Option<Option<ContainerAppMetrics>>,
 
+    pub network: Option<Option<ContainerAppNetworkInput>>,
+
     /// Persistent volumes attached to the container. PATCH semantics: `null`
     /// (omit) leaves existing entries alone; an empty array removes every
     /// entry from the spec; a non-empty array replaces the full list.
@@ -215,6 +218,7 @@ impl PatchContainerAppCrdRequestBody {
             image_tag: None,
             init_containers: None,
             metrics: None,
+            network: None,
             persistence: None,
             placement: None,
             port: None,
@@ -594,6 +598,20 @@ impl PatchContainerAppCrdRequestBody {
         self
     }
 
+    /// Sets `network`.
+    #[must_use]
+    pub fn network(mut self, network: impl Into<ContainerAppNetworkInput>) -> Self {
+        self.network = Some(Some(network.into()));
+        self
+    }
+
+    /// Sends `network` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_network(mut self) -> Self {
+        self.network = Some(None);
+        self
+    }
+
     /// Sets `persistence`.
     #[must_use]
     pub fn persistence(mut self, persistence: impl Into<Vec<PersistenceInput>>) -> Self {
@@ -780,17 +798,18 @@ impl crate::models::codec::Decode for PatchContainerAppCrdRequestBody {
         let field_25 = fields.nullable("image_tag")?;
         let field_26 = fields.nullable("init_containers")?;
         let field_27 = fields.nullable("metrics")?;
-        let field_28 = fields.nullable("persistence")?;
-        let field_29 = fields.nullable("placement")?;
-        let field_30 = fields.nullable("port")?;
-        let field_31 = fields.nullable("port_forward")?;
-        let field_32 = fields.nullable("ports")?;
-        let field_33 = fields.nullable("replicas")?;
-        let field_34 = fields.nullable("resource_mode")?;
-        let field_35 = fields.nullable("resource_tier")?;
-        let field_36 = fields.nullable("resource_version")?;
-        let field_37 = fields.nullable("secret_refs")?;
-        let field_38 = fields.nullable("volume_backup")?;
+        let field_28 = fields.nullable("network")?;
+        let field_29 = fields.nullable("persistence")?;
+        let field_30 = fields.nullable("placement")?;
+        let field_31 = fields.nullable("port")?;
+        let field_32 = fields.nullable("port_forward")?;
+        let field_33 = fields.nullable("ports")?;
+        let field_34 = fields.nullable("replicas")?;
+        let field_35 = fields.nullable("resource_mode")?;
+        let field_36 = fields.nullable("resource_tier")?;
+        let field_37 = fields.nullable("resource_version")?;
+        let field_38 = fields.nullable("secret_refs")?;
+        let field_39 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -821,17 +840,18 @@ impl crate::models::codec::Decode for PatchContainerAppCrdRequestBody {
             image_tag: field_25,
             init_containers: field_26,
             metrics: field_27,
-            persistence: field_28,
-            placement: field_29,
-            port: field_30,
-            port_forward: field_31,
-            ports: field_32,
-            replicas: field_33,
-            resource_mode: field_34,
-            resource_tier: field_35,
-            resource_version: field_36,
-            secret_refs: field_37,
-            volume_backup: field_38,
+            network: field_28,
+            persistence: field_29,
+            placement: field_30,
+            port: field_31,
+            port_forward: field_32,
+            ports: field_33,
+            replicas: field_34,
+            resource_mode: field_35,
+            resource_tier: field_36,
+            resource_version: field_37,
+            secret_refs: field_38,
+            volume_backup: field_39,
             extra: rest,
         })
     }
@@ -874,6 +894,7 @@ impl crate::models::codec::Encode for PatchContainerAppCrdRequestBody {
         crate::models::codec::put_some(out, "image_tag", &self.image_tag)?;
         crate::models::codec::put_some(out, "init_containers", &self.init_containers)?;
         crate::models::codec::put_some(out, "metrics", &self.metrics)?;
+        crate::models::codec::put_some(out, "network", &self.network)?;
         crate::models::codec::put_some(out, "persistence", &self.persistence)?;
         crate::models::codec::put_some(out, "placement", &self.placement)?;
         crate::models::codec::put_some(out, "port", &self.port)?;

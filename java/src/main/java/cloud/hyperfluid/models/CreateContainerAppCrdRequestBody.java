@@ -108,6 +108,10 @@ public final class CreateContainerAppCrdRequestBody {
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("network")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ContainerAppNetworkInput> network = JsonField.missing();
+
     @JsonProperty("persistence")
     private List<PersistenceInput> persistence;
 
@@ -180,6 +184,7 @@ public final class CreateContainerAppCrdRequestBody {
         this.initContainers = Utils.copyList(builder.initContainers);
         this.metrics = builder.metrics;
         this.name = builder.name;
+        this.network = builder.network;
         this.persistence = Utils.copyList(builder.persistence);
         this.placementGroup = builder.placementGroup;
         this.port = builder.port;
@@ -234,6 +239,7 @@ public final class CreateContainerAppCrdRequestBody {
         builder.initContainers = Utils.mutableList(initContainers);
         builder.metrics = metrics;
         builder.name = name;
+        builder.network = network;
         builder.persistence = Utils.mutableList(persistence);
         builder.placementGroup = placementGroup;
         builder.port = port;
@@ -474,6 +480,15 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
+     * The {@code network} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ContainerAppNetworkInput> network() {
+        return network.asOptional();
+    }
+
+    /**
      * Persistent volumes attached to the container. Each entry is reconciled into a <code>
      * PersistentVolumeClaim</code> owned by the <code>ContainerApp</code>. Capped at 8 entries.
      * PVCs are always <code>ReadWriteOnce</code>; <code>size</code> and <code>storageClass</code>
@@ -652,6 +667,7 @@ public final class CreateContainerAppCrdRequestBody {
                 && Objects.equals(initContainers, that.initContainers)
                 && Objects.equals(metrics, that.metrics)
                 && Objects.equals(name, that.name)
+                && Objects.equals(network, that.network)
                 && Objects.equals(persistence, that.persistence)
                 && Objects.equals(placementGroup, that.placementGroup)
                 && Objects.equals(port, that.port)
@@ -693,6 +709,7 @@ public final class CreateContainerAppCrdRequestBody {
                 initContainers,
                 metrics,
                 name,
+                network,
                 persistence,
                 placementGroup,
                 port,
@@ -757,6 +774,8 @@ public final class CreateContainerAppCrdRequestBody {
                 + metrics
                 + ", name="
                 + name
+                + ", network="
+                + network
                 + ", persistence="
                 + persistence
                 + ", placementGroup="
@@ -811,6 +830,7 @@ public final class CreateContainerAppCrdRequestBody {
         private List<InitContainerInput> initContainers;
         private JsonField<ContainerAppMetrics> metrics = JsonField.missing();
         private String name;
+        private JsonField<ContainerAppNetworkInput> network = JsonField.missing();
         private List<PersistenceInput> persistence;
         private JsonField<String> placementGroup = JsonField.missing();
         private JsonField<Integer> port = JsonField.missing();
@@ -1207,6 +1227,17 @@ public final class CreateContainerAppCrdRequestBody {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * The {@code network} property.
+         *
+         * @param network the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder network(ContainerAppNetworkInput network) {
+            this.network = JsonField.ofNullable(network);
             return this;
         }
 

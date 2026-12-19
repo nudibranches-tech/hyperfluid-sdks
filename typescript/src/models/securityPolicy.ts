@@ -22,6 +22,7 @@ export const SecurityPolicy = {
   DevWorkstationsServiceLinkConsumer: "dev_workstations_service_link_consumer",
   PortForward: "port_forward",
   VirtualMachinesPortForward: "virtual_machines_port_forward",
+  VirtualMachinesUdpUnderStrictMesh: "virtual_machines_udp_under_strict_mesh",
   ContainerAppsPortForward: "container_apps_port_forward",
   ManagedPostgresqlPortForward: "managed_postgresql_port_forward",
   KeyValueCachesPortForward: "key_value_caches_port_forward",
@@ -62,6 +63,10 @@ export const SecurityPolicy = {
   UserPoolsOrganizationConnections: "user_pools_organization_connections",
   HfctlDeviceLogin: "hfctl_device_login",
   AirflowCustomEgress: "airflow_custom_egress",
+  InferenceOverflowFederation: "inference_overflow_federation",
+  InferenceOverflowExternal: "inference_overflow_external",
+  InferenceRequiredCertifications: "inference_required_certifications",
+  InferenceClientTags: "inference_client_tags",
 } as const;
 export type SecurityPolicy = (typeof SecurityPolicy)[keyof typeof SecurityPolicy];
 

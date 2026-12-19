@@ -1,10 +1,11 @@
 // this file is @generated
 use super::{
     autoscaling_spec::AutoscalingSpec, bucket_ref_input::BucketRefInput,
-    container_app_metrics::ContainerAppMetrics, container_app_port_input::ContainerAppPortInput,
-    cron_job_input::CronJobInput, custom_domain_input::CustomDomainInput,
-    custom_resource_input::CustomResourceInput, env_var_input::EnvVarInput,
-    file_mount_input::FileMountInput, image_source::ImageSource,
+    container_app_metrics::ContainerAppMetrics,
+    container_app_network_input::ContainerAppNetworkInput,
+    container_app_port_input::ContainerAppPortInput, cron_job_input::CronJobInput,
+    custom_domain_input::CustomDomainInput, custom_resource_input::CustomResourceInput,
+    env_var_input::EnvVarInput, file_mount_input::FileMountInput, image_source::ImageSource,
     init_container_input::InitContainerInput, persistence_input::PersistenceInput,
     resource_mode::ResourceMode, resource_tier::ResourceTier, secret_ref_input::SecretRefInput,
     volume_backup_input::VolumeBackupInput,
@@ -93,6 +94,8 @@ pub struct CreateContainerAppCrdRequestBody {
     /// may share one; only `slug` is unique.
     pub name: String,
 
+    pub network: Option<Option<ContainerAppNetworkInput>>,
+
     /// Persistent volumes attached to the container. Each entry is reconciled
     /// into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
     /// entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
@@ -180,6 +183,7 @@ impl CreateContainerAppCrdRequestBody {
             init_containers: None,
             metrics: None,
             name: name.into(),
+            network: None,
             persistence: None,
             placement_group: None,
             port: None,
@@ -413,6 +417,20 @@ impl CreateContainerAppCrdRequestBody {
         self
     }
 
+    /// Sets `network`.
+    #[must_use]
+    pub fn network(mut self, network: impl Into<ContainerAppNetworkInput>) -> Self {
+        self.network = Some(Some(network.into()));
+        self
+    }
+
+    /// Sends `network` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_network(mut self) -> Self {
+        self.network = Some(None);
+        self
+    }
+
     /// Sets `persistence`.
     #[must_use]
     pub fn persistence(mut self, persistence: impl Into<Vec<PersistenceInput>>) -> Self {
@@ -580,18 +598,19 @@ impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
         let field_20 = fields.optional("init_containers")?;
         let field_21 = fields.nullable("metrics")?;
         let field_22 = fields.required("name")?;
-        let field_23 = fields.optional("persistence")?;
-        let field_24 = fields.nullable("placement_group")?;
-        let field_25 = fields.nullable("port")?;
-        let field_26 = fields.nullable("port_forward")?;
-        let field_27 = fields.nullable("ports")?;
-        let field_28 = fields.optional("replicas")?;
-        let field_29 = fields.nullable("resource_mode")?;
-        let field_30 = fields.nullable("resource_tier")?;
-        let field_31 = fields.optional("secret_refs")?;
-        let field_32 = fields.nullable("slug")?;
-        let field_33 = fields.optional("tags")?;
-        let field_34 = fields.nullable("volume_backup")?;
+        let field_23 = fields.nullable("network")?;
+        let field_24 = fields.optional("persistence")?;
+        let field_25 = fields.nullable("placement_group")?;
+        let field_26 = fields.nullable("port")?;
+        let field_27 = fields.nullable("port_forward")?;
+        let field_28 = fields.nullable("ports")?;
+        let field_29 = fields.optional("replicas")?;
+        let field_30 = fields.nullable("resource_mode")?;
+        let field_31 = fields.nullable("resource_tier")?;
+        let field_32 = fields.optional("secret_refs")?;
+        let field_33 = fields.nullable("slug")?;
+        let field_34 = fields.optional("tags")?;
+        let field_35 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -617,18 +636,19 @@ impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
             init_containers: field_20,
             metrics: field_21,
             name: field_22,
-            persistence: field_23,
-            placement_group: field_24,
-            port: field_25,
-            port_forward: field_26,
-            ports: field_27,
-            replicas: field_28,
-            resource_mode: field_29,
-            resource_tier: field_30,
-            secret_refs: field_31,
-            slug: field_32,
-            tags: field_33,
-            volume_backup: field_34,
+            network: field_23,
+            persistence: field_24,
+            placement_group: field_25,
+            port: field_26,
+            port_forward: field_27,
+            ports: field_28,
+            replicas: field_29,
+            resource_mode: field_30,
+            resource_tier: field_31,
+            secret_refs: field_32,
+            slug: field_33,
+            tags: field_34,
+            volume_backup: field_35,
             extra: rest,
         })
     }
@@ -662,6 +682,7 @@ impl crate::models::codec::Encode for CreateContainerAppCrdRequestBody {
         crate::models::codec::put_some(out, "init_containers", &self.init_containers)?;
         crate::models::codec::put_some(out, "metrics", &self.metrics)?;
         out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "network", &self.network)?;
         crate::models::codec::put_some(out, "persistence", &self.persistence)?;
         crate::models::codec::put_some(out, "placement_group", &self.placement_group)?;
         crate::models::codec::put_some(out, "port", &self.port)?;

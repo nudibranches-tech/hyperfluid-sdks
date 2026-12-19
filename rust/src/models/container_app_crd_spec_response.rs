@@ -5,6 +5,8 @@ use super::{
     container_app_auth_status::ContainerAppAuthStatus, container_app_metrics::ContainerAppMetrics,
     container_app_port_response::ContainerAppPortResponse, cron_job_response::CronJobResponse,
     custom_domain_response::CustomDomainResponse, env_var_spec_response::EnvVarSpecResponse,
+    external_network_attachment::ExternalNetworkAttachment,
+    external_network_attachment_status::ExternalNetworkAttachmentStatus,
     file_mount_response::FileMountResponse, image_source::ImageSource,
     image_source_status::ImageSourceStatus, init_container_response::InitContainerResponse,
     persistence_response::PersistenceResponse, resource_mode::ResourceMode,
@@ -65,6 +67,15 @@ pub struct ContainerAppCrdSpecResponse {
     /// Whether internet-facing routes are enabled for this app. Reflects the live CRD
     /// value so the edit dialog can prefill the current state.
     pub expose_to_internet: bool,
+
+    /// The external networks (ADR-0093) the app is attached to, as written in
+    /// `spec.network.externalNetworks`. Absent when none.
+    pub external_networks: Option<Vec<ExternalNetworkAttachment>>,
+
+    /// What the operator observes of each attachment
+    /// (`status.externalNetworks`): the range carved, the pods' addresses, the
+    /// rules digest and the `Attached` condition. Absent until it reports.
+    pub external_networks_status: Option<Vec<ExternalNetworkAttachmentStatus>>,
 
     pub file_mounts: Vec<FileMountResponse>,
 
@@ -232,6 +243,8 @@ impl ContainerAppCrdSpecResponse {
             entitlement_cpu_millis: None,
             env,
             expose_to_internet,
+            external_networks: None,
+            external_networks_status: None,
             file_mounts,
             health_check_path: None,
             health_check_port: None,
@@ -286,36 +299,38 @@ impl crate::models::codec::Decode for ContainerAppCrdSpecResponse {
         let field_13 = fields.optional("entitlement_cpu_millis")?;
         let field_14 = fields.required("env")?;
         let field_15 = fields.required("expose_to_internet")?;
-        let field_16 = fields.required("file_mounts")?;
-        let field_17 = fields.optional("health_check_path")?;
-        let field_18 = fields.optional("health_check_port")?;
-        let field_19 = fields.optional("image_digest")?;
-        let field_20 = fields.required("image_pull_secrets")?;
-        let field_21 = fields.required("image_repository")?;
-        let field_22 = fields.optional("image_source")?;
-        let field_23 = fields.optional("image_source_status")?;
-        let field_24 = fields.required("image_tag")?;
-        let field_25 = fields.optional("init_containers")?;
-        let field_26 = fields.optional("memory_limit")?;
-        let field_27 = fields.optional("memory_limit_bytes")?;
-        let field_28 = fields.optional("memory_request")?;
-        let field_29 = fields.optional("memory_request_bytes")?;
-        let field_30 = fields.optional("metrics")?;
-        let field_31 = fields.required("persistence")?;
-        let field_32 = fields.optional("placement_group")?;
-        let field_33 = fields.optional("port")?;
-        let field_34 = fields.optional("port_forward")?;
-        let field_35 = fields.optional("port_forward_allowed")?;
-        let field_36 = fields.required("ports")?;
-        let field_37 = fields.required("replicas")?;
-        let field_38 = fields.required("resource_mode")?;
-        let field_39 = fields.optional("resource_tier")?;
-        let field_40 = fields.required("resource_version")?;
-        let field_41 = fields.optional("rightsizing")?;
-        let field_42 = fields.required("secret_refs")?;
-        let field_43 = fields.required("tag_is_floating")?;
-        let field_44 = fields.optional("volume_backup_enabled")?;
-        let field_45 = fields.optional("volume_backup_target")?;
+        let field_16 = fields.optional("external_networks")?;
+        let field_17 = fields.optional("external_networks_status")?;
+        let field_18 = fields.required("file_mounts")?;
+        let field_19 = fields.optional("health_check_path")?;
+        let field_20 = fields.optional("health_check_port")?;
+        let field_21 = fields.optional("image_digest")?;
+        let field_22 = fields.required("image_pull_secrets")?;
+        let field_23 = fields.required("image_repository")?;
+        let field_24 = fields.optional("image_source")?;
+        let field_25 = fields.optional("image_source_status")?;
+        let field_26 = fields.required("image_tag")?;
+        let field_27 = fields.optional("init_containers")?;
+        let field_28 = fields.optional("memory_limit")?;
+        let field_29 = fields.optional("memory_limit_bytes")?;
+        let field_30 = fields.optional("memory_request")?;
+        let field_31 = fields.optional("memory_request_bytes")?;
+        let field_32 = fields.optional("metrics")?;
+        let field_33 = fields.required("persistence")?;
+        let field_34 = fields.optional("placement_group")?;
+        let field_35 = fields.optional("port")?;
+        let field_36 = fields.optional("port_forward")?;
+        let field_37 = fields.optional("port_forward_allowed")?;
+        let field_38 = fields.required("ports")?;
+        let field_39 = fields.required("replicas")?;
+        let field_40 = fields.required("resource_mode")?;
+        let field_41 = fields.optional("resource_tier")?;
+        let field_42 = fields.required("resource_version")?;
+        let field_43 = fields.optional("rightsizing")?;
+        let field_44 = fields.required("secret_refs")?;
+        let field_45 = fields.required("tag_is_floating")?;
+        let field_46 = fields.optional("volume_backup_enabled")?;
+        let field_47 = fields.optional("volume_backup_target")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -334,36 +349,38 @@ impl crate::models::codec::Decode for ContainerAppCrdSpecResponse {
             entitlement_cpu_millis: field_13,
             env: field_14,
             expose_to_internet: field_15,
-            file_mounts: field_16,
-            health_check_path: field_17,
-            health_check_port: field_18,
-            image_digest: field_19,
-            image_pull_secrets: field_20,
-            image_repository: field_21,
-            image_source: field_22,
-            image_source_status: field_23,
-            image_tag: field_24,
-            init_containers: field_25,
-            memory_limit: field_26,
-            memory_limit_bytes: field_27,
-            memory_request: field_28,
-            memory_request_bytes: field_29,
-            metrics: field_30,
-            persistence: field_31,
-            placement_group: field_32,
-            port: field_33,
-            port_forward: field_34,
-            port_forward_allowed: field_35,
-            ports: field_36,
-            replicas: field_37,
-            resource_mode: field_38,
-            resource_tier: field_39,
-            resource_version: field_40,
-            rightsizing: field_41,
-            secret_refs: field_42,
-            tag_is_floating: field_43,
-            volume_backup_enabled: field_44,
-            volume_backup_target: field_45,
+            external_networks: field_16,
+            external_networks_status: field_17,
+            file_mounts: field_18,
+            health_check_path: field_19,
+            health_check_port: field_20,
+            image_digest: field_21,
+            image_pull_secrets: field_22,
+            image_repository: field_23,
+            image_source: field_24,
+            image_source_status: field_25,
+            image_tag: field_26,
+            init_containers: field_27,
+            memory_limit: field_28,
+            memory_limit_bytes: field_29,
+            memory_request: field_30,
+            memory_request_bytes: field_31,
+            metrics: field_32,
+            persistence: field_33,
+            placement_group: field_34,
+            port: field_35,
+            port_forward: field_36,
+            port_forward_allowed: field_37,
+            ports: field_38,
+            replicas: field_39,
+            resource_mode: field_40,
+            resource_tier: field_41,
+            resource_version: field_42,
+            rightsizing: field_43,
+            secret_refs: field_44,
+            tag_is_floating: field_45,
+            volume_backup_enabled: field_46,
+            volume_backup_target: field_47,
             extra: rest,
         })
     }
@@ -394,6 +411,12 @@ impl crate::models::codec::Encode for ContainerAppCrdSpecResponse {
         )?;
         out.put("env", &self.env)?;
         out.put("expose_to_internet", &self.expose_to_internet)?;
+        crate::models::codec::put_some(out, "external_networks", &self.external_networks)?;
+        crate::models::codec::put_some(
+            out,
+            "external_networks_status",
+            &self.external_networks_status,
+        )?;
         out.put("file_mounts", &self.file_mounts)?;
         crate::models::codec::put_some(out, "health_check_path", &self.health_check_path)?;
         crate::models::codec::put_some(out, "health_check_port", &self.health_check_port)?;

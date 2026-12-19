@@ -57,6 +57,15 @@ type ContainerAppCrdSpecResponse struct {
 	// value so the edit dialog can prefill the current state.
 	ExposeToInternet bool `json:"expose_to_internet"`
 
+	// The external networks (ADR-0093) the app is attached to, as written in
+	// `spec.network.externalNetworks`. Absent when none.
+	ExternalNetworks []ExternalNetworkAttachment `json:"external_networks,omitzero"`
+
+	// What the operator observes of each attachment
+	// (`status.externalNetworks`): the range carved, the pods' addresses, the
+	// rules digest and the `Attached` condition. Absent until it reports.
+	ExternalNetworksStatus []ExternalNetworkAttachmentStatus `json:"external_networks_status,omitzero"`
+
 	FileMounts RequiredSlice[FileMountResponse] `json:"file_mounts"`
 
 	HealthCheckPath *string `json:"health_check_path,omitempty"`
@@ -196,7 +205,7 @@ func (v *ContainerAppCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "auth", "auth_status", "autoscaling", "bonus_cpu_millis", "bucket_refs", "command", "cpu_limit", "cpu_request", "cron_job", "custom_domains", "enabled", "entitlement_cpu_millis", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_source_status", "image_tag", "init_containers", "memory_limit", "memory_limit_bytes", "memory_request", "memory_request_bytes", "metrics", "persistence", "placement_group", "port", "port_forward", "port_forward_allowed", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "rightsizing", "secret_refs", "tag_is_floating", "volume_backup_enabled", "volume_backup_target")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "auth", "auth_status", "autoscaling", "bonus_cpu_millis", "bucket_refs", "command", "cpu_limit", "cpu_request", "cron_job", "custom_domains", "enabled", "entitlement_cpu_millis", "env", "expose_to_internet", "external_networks", "external_networks_status", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_source_status", "image_tag", "init_containers", "memory_limit", "memory_limit_bytes", "memory_request", "memory_request_bytes", "metrics", "persistence", "placement_group", "port", "port_forward", "port_forward_allowed", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "rightsizing", "secret_refs", "tag_is_floating", "volume_backup_enabled", "volume_backup_target")
 	return nil
 }
 

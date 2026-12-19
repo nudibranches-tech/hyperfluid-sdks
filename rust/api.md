@@ -733,6 +733,7 @@ in [`src/models`](src/models), and the options structs next to their resource.
 | `client.container_apps().list(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<Vec<ContainerAppResponse>>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](src/models/container_app_response.rs) list |
 | `client.container_apps().retrieve_platform_url(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, options: ContainerAppsRetrievePlatformUrlOptions) -> Call<ContainerAppPlatformUrlResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformUrlResponse`](src/models/container_app_platform_url_response.rs) |
 | `client.container_apps().test_image_pull(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, test_image_pull_request_body: TestImagePullRequestBody) -> Call<TestImagePullResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](src/models/test_image_pull_response.rs) |
+| `client.container_apps().list_org_harbor_external_networks(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<ListExternalNetworksResponse>` | `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks` | [`ListExternalNetworksResponse`](src/models/list_external_networks_response.rs) |
 
 ### Container apps crd
 
@@ -2728,6 +2729,8 @@ in [`src/models`](src/models), and the options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `client.token_usage().list_organization_inference_sites(organization_id: uuid::Uuid, options: TokenUsageListOrganizationInferenceSitesOptions) -> Call<ModelSitesResponse>` | `GET /api/v1/organizations/{organization_id}/inference/sites` | [`ModelSitesResponse`](src/models/model_sites_response.rs) |
+| `client.token_usage().retrieve_organization_inference_usage_by_site(organization_id: uuid::Uuid, options: TokenUsageRetrieveOrganizationInferenceUsageBySiteOptions) -> Call<UsageBySiteResponse>` | `GET /api/v1/organizations/{organization_id}/inference/usage-by-site` | [`UsageBySiteResponse`](src/models/usage_by_site_response.rs) |
 | `client.token_usage().retrieve_organization_sapience_ai_usage_breakdown(organization_id: uuid::Uuid, options: TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions) -> Call<AiUsageBreakdownResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/breakdown` | [`AiUsageBreakdownResponse`](src/models/ai_usage_breakdown_response.rs) |
 | `client.token_usage().retrieve_organization_sapience_ai_usage_summary(organization_id: uuid::Uuid, options: TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions) -> Call<AiUsageSummaryResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/summary` | [`AiUsageSummaryResponse`](src/models/ai_usage_summary_response.rs) |
 | `client.token_usage().list_organization_sapience_ai_usage_timeseries(organization_id: uuid::Uuid, options: TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions) -> Call<AiUsageTimeseriesResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/timeseries` | [`AiUsageTimeseriesResponse`](src/models/ai_usage_timeseries_response.rs) |

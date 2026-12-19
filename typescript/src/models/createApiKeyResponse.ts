@@ -4,6 +4,8 @@ import { decodeDateTime, decodeList, decodeObject, decodeString } from "../decod
 
 export interface CreateApiKeyResponse {
   createdAt: Date;
+  /** The data tags bound to the key (ADR-0098). */
+  dataTags?: string[] | undefined;
   expiresAt?: Date | null | undefined;
   id: string;
   key: string;
@@ -19,6 +21,7 @@ export const CreateApiKeyResponseSerializer = {
     return {
       ...extraProperties(json, [
         "created_at",
+        "data_tags",
         "expires_at",
         "id",
         "key",
@@ -27,6 +30,15 @@ export const CreateApiKeyResponseSerializer = {
         "scopes",
       ]),
       createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      dataTags:
+        json["data_tags"] != null
+          ? decodeList(
+              json["data_tags"],
+              path,
+              "data_tags",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
       expiresAt:
         json["expires_at"] != null
           ? decodeDateTime(json["expires_at"], path, "expires_at")
@@ -48,6 +60,7 @@ export const CreateApiKeyResponseSerializer = {
     return {
       ...extraProperties(value, [
         "createdAt",
+        "dataTags",
         "expiresAt",
         "id",
         "key",
@@ -56,6 +69,7 @@ export const CreateApiKeyResponseSerializer = {
         "scopes",
       ]),
       created_at: value.createdAt,
+      data_tags: value.dataTags,
       expires_at: value.expiresAt,
       id: value.id,
       key: value.key,
