@@ -8,8 +8,8 @@ using Hyperfluid.Models;
 
 namespace Hyperfluid;
 
-/// <summary>Query and header parameters of <see cref="CodeSessionsApi.ListAsync"/>.</summary>
-public sealed record CodeSessionsListOptions
+/// <summary>Query and header parameters of <see cref="CodeSessionsApi.CodeListSessionsAsync"/>.</summary>
+public sealed record CodeSessionsCodeListSessionsOptions
 {
     /// <summary>The <c>scope</c> query parameter.</summary>
     public CodeSessionScope? Scope { get; init; }

@@ -44,7 +44,7 @@ impl CreateInvitationLink {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
     pub fn create_invitation_link(
         &self,
         organization_id: uuid::Uuid,

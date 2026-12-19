@@ -84,6 +84,7 @@ mod cli;
 mod code;
 mod code_profiles;
 mod code_sessions;
+mod code_sessions_access_asks;
 mod code_sessions_by_name;
 mod code_sessions_files;
 mod code_sessions_messages;
@@ -152,6 +153,7 @@ mod faker_get_tables;
 mod faker_update_table;
 mod forgejo_runners;
 mod get_data_container;
+mod get_invitation_access;
 mod get_invitation_preview;
 mod get_signup_page_copy;
 mod get_signup_page_settings;
@@ -293,6 +295,7 @@ mod token_usage;
 mod token_usage_timeseries;
 mod trino_connectors;
 mod unified_catalog;
+mod update_invitation_access;
 mod user_attributes;
 mod user_pools;
 mod user_pools_clients;
@@ -424,9 +427,11 @@ pub use self::{
     code::Code,
     code_profiles::{CodeProfiles, CodeProfilesListOptions},
     code_sessions::{
-        CodeSessions, CodeSessionsListChangesOptions, CodeSessionsListOptions,
+        CodeSessions, CodeSessionsCodeListOrganizationSessionsOptions,
+        CodeSessionsCodeListSessionsOptions, CodeSessionsListChangesOptions,
         CodeSessionsRetrieveNetworkOptions,
     },
+    code_sessions_access_asks::CodeSessionsAccessAsks,
     code_sessions_by_name::CodeSessionsByName,
     code_sessions_files::{
         CodeSessionsFiles, CodeSessionsFilesListOptions, CodeSessionsFilesRetrieveOptions,
@@ -535,6 +540,7 @@ pub use self::{
     faker_update_table::FakerUpdateTable,
     forgejo_runners::ForgejoRunners,
     get_data_container::GetDataContainer,
+    get_invitation_access::GetInvitationAccess,
     get_invitation_preview::GetInvitationPreview,
     get_signup_page_copy::GetSignupPageCopy,
     get_signup_page_settings::GetSignupPageSettings,
@@ -779,6 +785,7 @@ pub use self::{
     },
     trino_connectors::TrinoConnectors,
     unified_catalog::{UnifiedCatalog, UnifiedCatalogRetrieveOptions},
+    update_invitation_access::UpdateInvitationAccess,
     user_attributes::UserAttributes,
     user_pools::{UserPools, UserPoolsListActivityOptions},
     user_pools_clients::UserPoolsClients,

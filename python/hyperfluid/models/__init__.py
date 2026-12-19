@@ -41,6 +41,7 @@ if _t.TYPE_CHECKING:
     from .access_inventory_page import AccessInventoryPage
     from .access_inventory_sort import AccessInventorySort, AccessInventorySortLiteral
     from .access_line import AccessLine
+    from .access_mode import AccessMode, AccessModeLiteral
     from .access_origin import AccessOrigin
     from .access_origin_direct_variant import AccessOriginDirectVariant
     from .access_origin_invitation_variant import AccessOriginInvitationVariant
@@ -79,6 +80,10 @@ if _t.TYPE_CHECKING:
     from .acknowledge_changelogs_request import (
         AcknowledgeChangelogsRequest,
         AcknowledgeChangelogsRequestParam,
+    )
+    from .acknowledge_code_access_asks_request import (
+        AcknowledgeCodeAccessAsksRequest,
+        AcknowledgeCodeAccessAsksRequestParam,
     )
     from .acknowledge_direct_access_change_body import (
         AcknowledgeDirectAccessChangeBody,
@@ -271,6 +276,10 @@ if _t.TYPE_CHECKING:
     from .approval_rules_response import ApprovalRulesResponse
     from .approval_view import ApprovalView
     from .approve_change_request import ApproveChangeRequest, ApproveChangeRequestParam
+    from .approve_code_access_ask_request import (
+        ApproveCodeAccessAskRequest,
+        ApproveCodeAccessAskRequestParam,
+    )
     from .approver import Approver, ApproverParam
     from .approver_app_owner_variant import (
         ApproverAppOwnerVariant,
@@ -396,8 +405,11 @@ if _t.TYPE_CHECKING:
     )
     from .ask_ai_agent_request import AskAiAgentRequest, AskAiAgentRequestParam
     from .ask_ai_agent_response import AskAiAgentResponse
+    from .asked_permission import AskedPermission, AskedPermissionParam
     from .assignee import Assignee
     from .assignee_kind import AssigneeKind, AssigneeKindLiteral
+    from .assignment_scope_view import AssignmentScopeView
+    from .assignment_view import AssignmentView
     from .assistant_answer import AssistantAnswer
     from .assistant_request import AssistantRequest, AssistantRequestParam
     from .assistant_state import AssistantState
@@ -917,6 +929,11 @@ if _t.TYPE_CHECKING:
         CloneIcebergTableRequestBodyParam,
     )
     from .code_abort_response import CodeAbortResponse
+    from .code_access_ask import CodeAccessAsk
+    from .code_access_ask_state_dto import (
+        CodeAccessAskStateDto,
+        CodeAccessAskStateDtoLiteral,
+    )
     from .code_always_allowed_dto import (
         CodeAlwaysAllowedDto,
         CodeAlwaysAllowedDtoLiteral,
@@ -993,6 +1010,7 @@ if _t.TYPE_CHECKING:
         CodeSessionActivityDtoLiteral,
     )
     from .code_session_condition_dto import CodeSessionConditionDto
+    from .code_session_environment_dto import CodeSessionEnvironmentDto
     from .code_session_network import CodeSessionNetwork
     from .code_session_phase_dto import CodeSessionPhaseDto, CodeSessionPhaseDtoLiteral
     from .code_session_purpose_dto import (
@@ -1639,6 +1657,10 @@ if _t.TYPE_CHECKING:
     from .delete_preview_response import DeletePreviewResponse
     from .delete_warning import DeleteWarning
     from .delta_op import DeltaOp, DeltaOpLiteral
+    from .deny_code_access_ask_request import (
+        DenyCodeAccessAskRequest,
+        DenyCodeAccessAskRequestParam,
+    )
     from .deployment_event import DeploymentEvent
     from .deployment_place import DeploymentPlace, DeploymentPlaceLiteral
     from .describe_area import DescribeArea, DescribeAreaLiteral
@@ -1866,6 +1888,10 @@ if _t.TYPE_CHECKING:
     from .feature_request import FeatureRequest, FeatureRequestParam
     from .field import Field, FieldParam
     from .field_kind import FieldKind, FieldKindLiteral
+    from .file_code_access_ask_request import (
+        FileCodeAccessAskRequest,
+        FileCodeAccessAskRequestParam,
+    )
     from .file_column import FileColumn, FileColumnParam
     from .file_content import FileContent
     from .file_diff import FileDiff
@@ -2021,6 +2047,7 @@ if _t.TYPE_CHECKING:
     from .group import Group
     from .group_member import GroupMember
     from .group_ref import GroupRef
+    from .group_view import GroupView
     from .harbor import Harbor
     from .harbor_budget_cell import HarborBudgetCell
     from .harbor_budget_response import HarborBudgetResponse
@@ -2254,16 +2281,36 @@ if _t.TYPE_CHECKING:
     )
     from .investigation_subject_view import InvestigationSubjectView
     from .invitation import Invitation
+    from .invitation_access_request import (
+        InvitationAccessRequest,
+        InvitationAccessRequestParam,
+    )
+    from .invitation_access_summary import InvitationAccessSummary
+    from .invitation_access_view import InvitationAccessView
     from .invitation_create import InvitationCreate, InvitationCreateParam
     from .invitation_delivery import InvitationDelivery, InvitationDeliveryLiteral
     from .invitation_email_status import (
         InvitationEmailStatus,
         InvitationEmailStatusLiteral,
     )
+    from .invitation_environment_ref import InvitationEnvironmentRef
     from .invitation_identity_provider import InvitationIdentityProvider
     from .invitation_kind import InvitationKind, InvitationKindLiteral
     from .invitation_link import InvitationLink
     from .invitation_preview import InvitationPreview
+    from .invitation_role_assignment import (
+        InvitationRoleAssignment,
+        InvitationRoleAssignmentParam,
+    )
+    from .invitation_scope import InvitationScope, InvitationScopeParam
+    from .invitation_scope_environments_variant import (
+        InvitationScopeEnvironmentsVariant,
+        InvitationScopeEnvironmentsVariantParam,
+    )
+    from .invitation_scope_organization_variant import (
+        InvitationScopeOrganizationVariant,
+        InvitationScopeOrganizationVariantParam,
+    )
     from .issue_s3_key_request import IssueS3KeyRequest, IssueS3KeyRequestParam
     from .issue_scoped_s3_key_request import (
         IssueScopedS3KeyRequest,
@@ -2494,6 +2541,14 @@ if _t.TYPE_CHECKING:
     from .mcp_tool_call_outcome import McpToolCallOutcome, McpToolCallOutcomeLiteral
     from .medallion_tier import MedallionTier, MedallionTierLiteral
     from .member_add import MemberAdd, MemberAddParam
+    from .member_role_binding import MemberRoleBinding
+    from .member_role_group import MemberRoleGroup
+    from .member_role_scope import MemberRoleScope
+    from .member_role_scope_environment_variant import MemberRoleScopeEnvironmentVariant
+    from .member_role_scope_organization_variant import (
+        MemberRoleScopeOrganizationVariant,
+    )
+    from .member_role_scope_other_variant import MemberRoleScopeOtherVariant
     from .member_roles import MemberRoles, MemberRolesParam
     from .message_attachment import MessageAttachment, MessageAttachmentParam
     from .message_author_kind import MessageAuthorKind, MessageAuthorKindLiteral
@@ -3376,7 +3431,9 @@ if _t.TYPE_CHECKING:
     from .scm_secret_scope import ScmSecretScope, ScmSecretScopeLiteral
     from .scm_token_verification import ScmTokenVerification
     from .scope_budget import ScopeBudget
+    from .scope_kind import ScopeKind, ScopeKindLiteral
     from .scoped_bucket_request import ScopedBucketRequest, ScopedBucketRequestParam
+    from .scoped_role_summary import ScopedRoleSummary
     from .scored_reason import ScoredReason
     from .screen import Screen, ScreenParam
     from .screen_change import ScreenChange
@@ -3647,6 +3704,7 @@ if _t.TYPE_CHECKING:
     from .style_version import StyleVersion
     from .style_version_summary import StyleVersionSummary
     from .suggested_fix import SuggestedFix
+    from .summary_role import SummaryRole
     from .support_ticket_event_response import SupportTicketEventResponse
     from .support_ticket_message_response import SupportTicketMessageResponse
     from .support_ticket_response import SupportTicketResponse
@@ -4055,6 +4113,7 @@ if _t.TYPE_CHECKING:
         UpdateWorkstationTemplateRequest,
         UpdateWorkstationTemplateRequestParam,
     )
+    from .updated_invitation_access import UpdatedInvitationAccess
     from .upgrade_edit import UpgradeEdit
     from .upgrade_target import UpgradeTarget, UpgradeTargetLiteral
     from .upload_managed_postgresql_import_response import (
@@ -4333,6 +4392,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AccessInventorySort": "access_inventory_sort",
     "AccessInventorySortLiteral": "access_inventory_sort",
     "AccessLine": "access_line",
+    "AccessMode": "access_mode",
+    "AccessModeLiteral": "access_mode",
     "AccessOrigin": "access_origin",
     "AccessOriginDirectVariant": "access_origin_direct_variant",
     "AccessOriginInvitationVariant": "access_origin_invitation_variant",
@@ -4369,6 +4430,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AccountSession": "account_session",
     "AcknowledgeChangelogsRequest": "acknowledge_changelogs_request",
     "AcknowledgeChangelogsRequestParam": "acknowledge_changelogs_request",
+    "AcknowledgeCodeAccessAsksRequest": "acknowledge_code_access_asks_request",
+    "AcknowledgeCodeAccessAsksRequestParam": "acknowledge_code_access_asks_request",
     "AcknowledgeDirectAccessChangeBody": "acknowledge_direct_access_change_body",
     "AcknowledgeDirectAccessChangeBodyParam": "acknowledge_direct_access_change_body",
     "Acknowledgement": "acknowledgement",
@@ -4542,6 +4605,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ApprovalView": "approval_view",
     "ApproveChangeRequest": "approve_change_request",
     "ApproveChangeRequestParam": "approve_change_request",
+    "ApproveCodeAccessAskRequest": "approve_code_access_ask_request",
+    "ApproveCodeAccessAskRequestParam": "approve_code_access_ask_request",
     "Approver": "approver",
     "ApproverParam": "approver",
     "ApproverAppOwnerVariant": "approver_app_owner_variant",
@@ -4648,9 +4713,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AskAiAgentRequest": "ask_ai_agent_request",
     "AskAiAgentRequestParam": "ask_ai_agent_request",
     "AskAiAgentResponse": "ask_ai_agent_response",
+    "AskedPermission": "asked_permission",
+    "AskedPermissionParam": "asked_permission",
     "Assignee": "assignee",
     "AssigneeKind": "assignee_kind",
     "AssigneeKindLiteral": "assignee_kind",
+    "AssignmentScopeView": "assignment_scope_view",
+    "AssignmentView": "assignment_view",
     "AssistantAnswer": "assistant_answer",
     "AssistantRequest": "assistant_request",
     "AssistantRequestParam": "assistant_request",
@@ -4997,6 +5066,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CloneIcebergTableRequestBody": "clone_iceberg_table_request_body",
     "CloneIcebergTableRequestBodyParam": "clone_iceberg_table_request_body",
     "CodeAbortResponse": "code_abort_response",
+    "CodeAccessAsk": "code_access_ask",
+    "CodeAccessAskStateDto": "code_access_ask_state_dto",
+    "CodeAccessAskStateDtoLiteral": "code_access_ask_state_dto",
     "CodeAlwaysAllowedDto": "code_always_allowed_dto",
     "CodeAlwaysAllowedDtoLiteral": "code_always_allowed_dto",
     "CodeBlockedDestination": "code_blocked_destination",
@@ -5060,6 +5132,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CodeSessionActivityDto": "code_session_activity_dto",
     "CodeSessionActivityDtoLiteral": "code_session_activity_dto",
     "CodeSessionConditionDto": "code_session_condition_dto",
+    "CodeSessionEnvironmentDto": "code_session_environment_dto",
     "CodeSessionNetwork": "code_session_network",
     "CodeSessionPhaseDto": "code_session_phase_dto",
     "CodeSessionPhaseDtoLiteral": "code_session_phase_dto",
@@ -5550,6 +5623,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DeleteWarning": "delete_warning",
     "DeltaOp": "delta_op",
     "DeltaOpLiteral": "delta_op",
+    "DenyCodeAccessAskRequest": "deny_code_access_ask_request",
+    "DenyCodeAccessAskRequestParam": "deny_code_access_ask_request",
     "DeploymentEvent": "deployment_event",
     "DeploymentPlace": "deployment_place",
     "DeploymentPlaceLiteral": "deployment_place",
@@ -5808,6 +5883,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "FieldParam": "field",
     "FieldKind": "field_kind",
     "FieldKindLiteral": "field_kind",
+    "FileCodeAccessAskRequest": "file_code_access_ask_request",
+    "FileCodeAccessAskRequestParam": "file_code_access_ask_request",
     "FileColumn": "file_column",
     "FileColumnParam": "file_column",
     "FileContent": "file_content",
@@ -5932,6 +6009,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "Group": "group",
     "GroupMember": "group_member",
     "GroupRef": "group_ref",
+    "GroupView": "group_view",
     "HfBucketDetail": "hf_bucket_detail",
     "HfBucketView": "hf_bucket_view",
     "Harbor": "harbor",
@@ -6133,17 +6211,30 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "InvestigationSubjectOrganizationVariantParam": "investigation_subject_organization_variant",
     "InvestigationSubjectView": "investigation_subject_view",
     "Invitation": "invitation",
+    "InvitationAccessRequest": "invitation_access_request",
+    "InvitationAccessRequestParam": "invitation_access_request",
+    "InvitationAccessSummary": "invitation_access_summary",
+    "InvitationAccessView": "invitation_access_view",
     "InvitationCreate": "invitation_create",
     "InvitationCreateParam": "invitation_create",
     "InvitationDelivery": "invitation_delivery",
     "InvitationDeliveryLiteral": "invitation_delivery",
     "InvitationEmailStatus": "invitation_email_status",
     "InvitationEmailStatusLiteral": "invitation_email_status",
+    "InvitationEnvironmentRef": "invitation_environment_ref",
     "InvitationIdentityProvider": "invitation_identity_provider",
     "InvitationKind": "invitation_kind",
     "InvitationKindLiteral": "invitation_kind",
     "InvitationLink": "invitation_link",
     "InvitationPreview": "invitation_preview",
+    "InvitationRoleAssignment": "invitation_role_assignment",
+    "InvitationRoleAssignmentParam": "invitation_role_assignment",
+    "InvitationScope": "invitation_scope",
+    "InvitationScopeParam": "invitation_scope",
+    "InvitationScopeEnvironmentsVariant": "invitation_scope_environments_variant",
+    "InvitationScopeEnvironmentsVariantParam": "invitation_scope_environments_variant",
+    "InvitationScopeOrganizationVariant": "invitation_scope_organization_variant",
+    "InvitationScopeOrganizationVariantParam": "invitation_scope_organization_variant",
     "IssueS3KeyRequest": "issue_s3_key_request",
     "IssueS3KeyRequestParam": "issue_s3_key_request",
     "IssueScopedS3KeyRequest": "issue_scoped_s3_key_request",
@@ -6335,6 +6426,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MedallionTierLiteral": "medallion_tier",
     "MemberAdd": "member_add",
     "MemberAddParam": "member_add",
+    "MemberRoleBinding": "member_role_binding",
+    "MemberRoleGroup": "member_role_group",
+    "MemberRoleScope": "member_role_scope",
+    "MemberRoleScopeEnvironmentVariant": "member_role_scope_environment_variant",
+    "MemberRoleScopeOrganizationVariant": "member_role_scope_organization_variant",
+    "MemberRoleScopeOtherVariant": "member_role_scope_other_variant",
     "MemberRoles": "member_roles",
     "MemberRolesParam": "member_roles",
     "MessageAttachment": "message_attachment",
@@ -7215,8 +7312,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ScmSecretScopeLiteral": "scm_secret_scope",
     "ScmTokenVerification": "scm_token_verification",
     "ScopeBudget": "scope_budget",
+    "ScopeKind": "scope_kind",
+    "ScopeKindLiteral": "scope_kind",
     "ScopedBucketRequest": "scoped_bucket_request",
     "ScopedBucketRequestParam": "scoped_bucket_request",
+    "ScopedRoleSummary": "scoped_role_summary",
     "ScoredReason": "scored_reason",
     "Screen": "screen",
     "ScreenParam": "screen",
@@ -7487,6 +7587,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "StyleVersion": "style_version",
     "StyleVersionSummary": "style_version_summary",
     "SuggestedFix": "suggested_fix",
+    "SummaryRole": "summary_role",
     "SupportTicketEventResponse": "support_ticket_event_response",
     "SupportTicketMessageResponse": "support_ticket_message_response",
     "SupportTicketResponse": "support_ticket_response",
@@ -7785,6 +7886,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateWorkstationSkillRegistriesRequestParam": "update_workstation_skill_registries_request",
     "UpdateWorkstationTemplateRequest": "update_workstation_template_request",
     "UpdateWorkstationTemplateRequestParam": "update_workstation_template_request",
+    "UpdatedInvitationAccess": "updated_invitation_access",
     "UpgradeEdit": "upgrade_edit",
     "UpgradeTarget": "upgrade_target",
     "UpgradeTargetLiteral": "upgrade_target",
@@ -8053,6 +8155,8 @@ __all__ = [
     "AccessInventorySort",
     "AccessInventorySortLiteral",
     "AccessLine",
+    "AccessMode",
+    "AccessModeLiteral",
     "AccessOrigin",
     "AccessOriginDirectVariant",
     "AccessOriginInvitationVariant",
@@ -8089,6 +8193,8 @@ __all__ = [
     "AccountSession",
     "AcknowledgeChangelogsRequest",
     "AcknowledgeChangelogsRequestParam",
+    "AcknowledgeCodeAccessAsksRequest",
+    "AcknowledgeCodeAccessAsksRequestParam",
     "AcknowledgeDirectAccessChangeBody",
     "AcknowledgeDirectAccessChangeBodyParam",
     "Acknowledgement",
@@ -8262,6 +8368,8 @@ __all__ = [
     "ApprovalView",
     "ApproveChangeRequest",
     "ApproveChangeRequestParam",
+    "ApproveCodeAccessAskRequest",
+    "ApproveCodeAccessAskRequestParam",
     "Approver",
     "ApproverParam",
     "ApproverAppOwnerVariant",
@@ -8368,9 +8476,13 @@ __all__ = [
     "AskAiAgentRequest",
     "AskAiAgentRequestParam",
     "AskAiAgentResponse",
+    "AskedPermission",
+    "AskedPermissionParam",
     "Assignee",
     "AssigneeKind",
     "AssigneeKindLiteral",
+    "AssignmentScopeView",
+    "AssignmentView",
     "AssistantAnswer",
     "AssistantRequest",
     "AssistantRequestParam",
@@ -8717,6 +8829,9 @@ __all__ = [
     "CloneIcebergTableRequestBody",
     "CloneIcebergTableRequestBodyParam",
     "CodeAbortResponse",
+    "CodeAccessAsk",
+    "CodeAccessAskStateDto",
+    "CodeAccessAskStateDtoLiteral",
     "CodeAlwaysAllowedDto",
     "CodeAlwaysAllowedDtoLiteral",
     "CodeBlockedDestination",
@@ -8780,6 +8895,7 @@ __all__ = [
     "CodeSessionActivityDto",
     "CodeSessionActivityDtoLiteral",
     "CodeSessionConditionDto",
+    "CodeSessionEnvironmentDto",
     "CodeSessionNetwork",
     "CodeSessionPhaseDto",
     "CodeSessionPhaseDtoLiteral",
@@ -9270,6 +9386,8 @@ __all__ = [
     "DeleteWarning",
     "DeltaOp",
     "DeltaOpLiteral",
+    "DenyCodeAccessAskRequest",
+    "DenyCodeAccessAskRequestParam",
     "DeploymentEvent",
     "DeploymentPlace",
     "DeploymentPlaceLiteral",
@@ -9528,6 +9646,8 @@ __all__ = [
     "FieldParam",
     "FieldKind",
     "FieldKindLiteral",
+    "FileCodeAccessAskRequest",
+    "FileCodeAccessAskRequestParam",
     "FileColumn",
     "FileColumnParam",
     "FileContent",
@@ -9652,6 +9772,7 @@ __all__ = [
     "Group",
     "GroupMember",
     "GroupRef",
+    "GroupView",
     "HfBucketDetail",
     "HfBucketView",
     "Harbor",
@@ -9853,17 +9974,30 @@ __all__ = [
     "InvestigationSubjectOrganizationVariantParam",
     "InvestigationSubjectView",
     "Invitation",
+    "InvitationAccessRequest",
+    "InvitationAccessRequestParam",
+    "InvitationAccessSummary",
+    "InvitationAccessView",
     "InvitationCreate",
     "InvitationCreateParam",
     "InvitationDelivery",
     "InvitationDeliveryLiteral",
     "InvitationEmailStatus",
     "InvitationEmailStatusLiteral",
+    "InvitationEnvironmentRef",
     "InvitationIdentityProvider",
     "InvitationKind",
     "InvitationKindLiteral",
     "InvitationLink",
     "InvitationPreview",
+    "InvitationRoleAssignment",
+    "InvitationRoleAssignmentParam",
+    "InvitationScope",
+    "InvitationScopeParam",
+    "InvitationScopeEnvironmentsVariant",
+    "InvitationScopeEnvironmentsVariantParam",
+    "InvitationScopeOrganizationVariant",
+    "InvitationScopeOrganizationVariantParam",
     "IssueS3KeyRequest",
     "IssueS3KeyRequestParam",
     "IssueScopedS3KeyRequest",
@@ -10055,6 +10189,12 @@ __all__ = [
     "MedallionTierLiteral",
     "MemberAdd",
     "MemberAddParam",
+    "MemberRoleBinding",
+    "MemberRoleGroup",
+    "MemberRoleScope",
+    "MemberRoleScopeEnvironmentVariant",
+    "MemberRoleScopeOrganizationVariant",
+    "MemberRoleScopeOtherVariant",
     "MemberRoles",
     "MemberRolesParam",
     "MessageAttachment",
@@ -10935,8 +11075,11 @@ __all__ = [
     "ScmSecretScopeLiteral",
     "ScmTokenVerification",
     "ScopeBudget",
+    "ScopeKind",
+    "ScopeKindLiteral",
     "ScopedBucketRequest",
     "ScopedBucketRequestParam",
+    "ScopedRoleSummary",
     "ScoredReason",
     "Screen",
     "ScreenParam",
@@ -11207,6 +11350,7 @@ __all__ = [
     "StyleVersion",
     "StyleVersionSummary",
     "SuggestedFix",
+    "SummaryRole",
     "SupportTicketEventResponse",
     "SupportTicketMessageResponse",
     "SupportTicketResponse",
@@ -11505,6 +11649,7 @@ __all__ = [
     "UpdateWorkstationSkillRegistriesRequestParam",
     "UpdateWorkstationTemplateRequest",
     "UpdateWorkstationTemplateRequestParam",
+    "UpdatedInvitationAccess",
     "UpgradeEdit",
     "UpgradeTarget",
     "UpgradeTargetLiteral",

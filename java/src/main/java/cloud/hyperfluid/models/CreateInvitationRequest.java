@@ -28,6 +28,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateInvitationRequest {
+    @JsonProperty("access")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<InvitationAccessRequest> access = JsonField.missing();
+
     @JsonProperty("delivery")
     private InvitationDelivery delivery;
 
@@ -43,6 +47,7 @@ public final class CreateInvitationRequest {
     private CreateInvitationRequest() {}
 
     private CreateInvitationRequest(Builder builder) {
+        this.access = builder.access;
         this.delivery = builder.delivery;
         this.email = builder.email;
         this.roleId = builder.roleId;
@@ -65,11 +70,21 @@ public final class CreateInvitationRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.access = access;
         builder.delivery = delivery;
         builder.email = email;
         builder.roleId = roleId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code access} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<InvitationAccessRequest> access() {
+        return access.asOptional();
     }
 
     /**
@@ -91,7 +106,8 @@ public final class CreateInvitationRequest {
     }
 
     /**
-     * The {@code role_id} property.
+     * Deprecated, sent only when <code>access</code> is absent: the one organization-wide role of
+     * the previous format, or the default role when empty. With <code>access</code> it is a 422.
      *
      * @return the value, empty when unset or null
      */
@@ -127,7 +143,8 @@ public final class CreateInvitationRequest {
             return false;
         }
         CreateInvitationRequest that = (CreateInvitationRequest) o;
-        return Objects.equals(delivery, that.delivery)
+        return Objects.equals(access, that.access)
+                && Objects.equals(delivery, that.delivery)
                 && Objects.equals(email, that.email)
                 && Objects.equals(roleId, that.roleId)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -135,13 +152,15 @@ public final class CreateInvitationRequest {
 
     @Override
     public int hashCode() {
-        return Objects.hash(delivery, email, roleId, additionalProperties);
+        return Objects.hash(access, delivery, email, roleId, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "CreateInvitationRequest{"
-                + "delivery="
+                + "access="
+                + access
+                + ", delivery="
                 + delivery
                 + ", email="
                 + email
@@ -154,12 +173,24 @@ public final class CreateInvitationRequest {
 
     /** Builds {@link CreateInvitationRequest}. */
     public static final class Builder {
+        private JsonField<InvitationAccessRequest> access = JsonField.missing();
         private InvitationDelivery delivery;
         private String email;
         private JsonField<UUID> roleId = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code access} property.
+         *
+         * @param access the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder access(InvitationAccessRequest access) {
+            this.access = JsonField.ofNullable(access);
+            return this;
+        }
 
         /**
          * The {@code delivery} property.
@@ -184,7 +215,9 @@ public final class CreateInvitationRequest {
         }
 
         /**
-         * The {@code role_id} property.
+         * Deprecated, sent only when <code>access</code> is absent: the one organization-wide role
+         * of the previous format, or the default role when empty. With <code>access</code> it is a
+         * 422.
          *
          * @param roleId the value, null to send an explicit {@code null}
          * @return this builder

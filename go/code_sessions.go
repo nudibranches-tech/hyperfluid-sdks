@@ -9,9 +9,15 @@ import (
 	"github.com/google/uuid"
 )
 
-// CodeSessionsListOptions carries the optional query and header parameters of
-// [CodeSessions.List]. Leave a field nil to omit it.
-type CodeSessionsListOptions struct {
+// CodeSessionsCodeListOrganizationSessionsOptions carries the optional query and header parameters of
+// [CodeSessions.CodeListOrganizationSessions]. Leave a field nil to omit it.
+type CodeSessionsCodeListOrganizationSessionsOptions struct {
+	Scope *CodeSessionScope
+}
+
+// CodeSessionsCodeListSessionsOptions carries the optional query and header parameters of
+// [CodeSessions.CodeListSessions]. Leave a field nil to omit it.
+type CodeSessionsCodeListSessionsOptions struct {
 	Scope *CodeSessionScope
 }
 
@@ -32,6 +38,11 @@ type CodeSessionsRetrieveNetworkOptions struct {
 // CodeSessions groups the code sessions operations of the Hyperfluid API.
 type CodeSessions struct {
 	client *Client
+}
+
+// AccessAsks returns the access asks API.
+func (a *CodeSessions) AccessAsks() *CodeSessionsAccessAsks {
+	return &CodeSessionsAccessAsks{client: a.client}
 }
 
 // ByName returns the by name API.
@@ -64,8 +75,25 @@ func (a *CodeSessions) Queue() *CodeSessionsQueue {
 	return &CodeSessionsQueue{client: a.client}
 }
 
-// List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions.
-func (a *CodeSessions) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *CodeSessionsListOptions, opts ...RequestOption) ([]CodeSessionSummary, error) {
+// CodeListOrganizationSessions sends GET /api/v1/organizations/{organization_id}/code/sessions.
+func (a *CodeSessions) CodeListOrganizationSessions(ctx context.Context, organizationID uuid.UUID, options *CodeSessionsCodeListOrganizationSessionsOptions, opts ...RequestOption) ([]CodeSessionSummary, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/code/sessions", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Scope != nil {
+		req.SetQueryParam("scope", formatValue(*options.Scope))
+	}
+	var out []CodeSessionSummary
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CodeListSessions sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions.
+func (a *CodeSessions) CodeListSessions(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *CodeSessionsCodeListSessionsOptions, opts ...RequestOption) ([]CodeSessionSummary, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)

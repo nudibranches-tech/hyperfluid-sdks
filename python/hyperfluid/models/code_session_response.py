@@ -14,6 +14,7 @@ if t.TYPE_CHECKING:
     from .code_repository_dto import CodeRepositoryDto
     from .code_session_access_dto import CodeSessionAccessDto
     from .code_session_activity_dto import CodeSessionActivityDto
+    from .code_session_environment_dto import CodeSessionEnvironmentDto
     from .code_session_phase_dto import CodeSessionPhaseDto
     from .code_session_purpose_dto import CodeSessionPurposeDto
     from .code_setup_dto import CodeSetupDto
@@ -77,6 +78,8 @@ class CodeSessionResponse(BaseModel):
     most two minutes): the phase still shows the failure."""
 
     activity: CodeSessionActivityDto | None = None
+
+    environment: CodeSessionEnvironmentDto | None = None
 
     expires_at: datetime | None = None
     """When the organization's retention rule deletes the session if nothing

@@ -540,6 +540,7 @@ public sealed class HarborsApiWithRawResponse : IHarborsApiWithRawResponse
         };
         request.AddQuery("name", options?.Name);
         request.AddQuery("slug", options?.Slug);
+        request.AddQuery("q", options?.Q);
         request.AddQuery("limit", options?.Limit);
         request.AddQuery("offset", options?.Offset);
         return _transport.SendJsonAsync(

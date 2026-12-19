@@ -4,15 +4,45 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
-/// Query and header parameters of [`CodeSessions::list`].
+/// Query and header parameters of [`CodeSessions::code_list_organization_sessions`].
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
-pub struct CodeSessionsListOptions {
+pub struct CodeSessionsCodeListOrganizationSessionsOptions {
     /// The `scope` query parameter.
     pub scope: Option<CodeSessionScope>,
 }
 
-impl CodeSessionsListOptions {
+impl CodeSessionsCodeListOrganizationSessionsOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self { scope: None }
+    }
+
+    /// Sets the `scope` query parameter.
+    #[must_use]
+    pub fn scope(mut self, scope: impl Into<CodeSessionScope>) -> Self {
+        self.scope = Some(scope.into());
+        self
+    }
+
+    /// Sets the `scope` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_scope(mut self, scope: Option<CodeSessionScope>) -> Self {
+        self.scope = scope;
+        self
+    }
+}
+
+/// Query and header parameters of [`CodeSessions::code_list_sessions`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct CodeSessionsCodeListSessionsOptions {
+    /// The `scope` query parameter.
+    pub scope: Option<CodeSessionScope>,
+}
+
+impl CodeSessionsCodeListSessionsOptions {
     /// Options with no parameter set.
     #[must_use]
     pub fn new() -> Self {
@@ -126,6 +156,12 @@ impl CodeSessions {
         self
     }
 
+    /// The access asks API, with the options of this one.
+    #[must_use]
+    pub fn access_asks(&self) -> super::CodeSessionsAccessAsks {
+        super::CodeSessionsAccessAsks::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// The by name API, with the options of this one.
     #[must_use]
     pub fn by_name(&self) -> super::CodeSessionsByName {
@@ -162,18 +198,41 @@ impl CodeSessions {
         super::CodeSessionsQueue::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
+    /// `GET /api/v1/organizations/{organization_id}/code/sessions`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    pub fn code_list_organization_sessions(
+        &self,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<CodeSessionsCodeListOrganizationSessionsOptions>>,
+    ) -> crate::api::Call<Vec<crate::models::CodeSessionSummary>> {
+        let CodeSessionsCodeListOrganizationSessionsOptions { scope } =
+            options.into().unwrap_or_default();
+
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/code/sessions",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_optional_query_param("scope", scope)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions`.
     ///
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn list(
+    pub fn code_list_sessions(
         &self,
         organization_id: uuid::Uuid,
         harbor_id: uuid::Uuid,
-        options: impl Into<Option<CodeSessionsListOptions>>,
+        options: impl Into<Option<CodeSessionsCodeListSessionsOptions>>,
     ) -> crate::api::Call<Vec<crate::models::CodeSessionSummary>> {
-        let CodeSessionsListOptions { scope } = options.into().unwrap_or_default();
+        let CodeSessionsCodeListSessionsOptions { scope } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,

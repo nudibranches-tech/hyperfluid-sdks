@@ -515,6 +515,12 @@ impl Hyperfluid {
         super::GetDataContainer::new(self.cfg.clone())
     }
 
+    /// The get invitation access API.
+    #[must_use]
+    pub fn get_invitation_access(&self) -> super::GetInvitationAccess {
+        super::GetInvitationAccess::new(self.cfg.clone())
+    }
+
     /// The get invitation preview API.
     #[must_use]
     pub fn get_invitation_preview(&self) -> super::GetInvitationPreview {
@@ -1017,6 +1023,12 @@ impl Hyperfluid {
     #[must_use]
     pub fn unified_catalog(&self) -> super::UnifiedCatalog {
         super::UnifiedCatalog::new(self.cfg.clone())
+    }
+
+    /// The update invitation access API.
+    #[must_use]
+    pub fn update_invitation_access(&self) -> super::UpdateInvitationAccess {
+        super::UpdateInvitationAccess::new(self.cfg.clone())
     }
 
     /// The user attributes API.

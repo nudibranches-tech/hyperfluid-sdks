@@ -17,6 +17,7 @@ import cloud.hyperfluid.models.Grant;
 import cloud.hyperfluid.models.Group;
 import cloud.hyperfluid.models.GroupMember;
 import cloud.hyperfluid.models.ListRolesResponseData;
+import cloud.hyperfluid.models.MemberRoleBinding;
 import cloud.hyperfluid.models.OrganizationPolicy;
 import cloud.hyperfluid.models.PermissionCatalogEntry;
 import cloud.hyperfluid.models.ResolvedGrant;
@@ -2045,6 +2046,60 @@ public final class Authorization {
     }
 
     /**
+     * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body
+     */
+    public List<MemberRoleBinding> listOrganizationUserRoleBindings(
+            final UUID userId, final UUID organizationId) {
+        return listOrganizationUserRoleBindings(userId, organizationId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<MemberRoleBinding> listOrganizationUserRoleBindings(
+            final UUID userId, final UUID organizationId, final RequestOptions requestOptions) {
+        return exchangeListOrganizationUserRoleBindings(userId, organizationId, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<List<MemberRoleBinding>> exchangeListOrganizationUserRoleBindings(
+            final UUID userId, final UUID organizationId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(userId, "user_id");
+        Objects.requireNonNull(organizationId, "organization_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("users")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "user_id",
+                                        Utils.encodePathParam("user_id", userId, "simple", false)))
+                        .addPathSegments("role-bindings")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returning(new TypeReference<List<MemberRoleBinding>>() {});
+    }
+
+    /**
      * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/roles}.
      *
      * @param userId the {@code user_id} path parameter
@@ -3943,6 +3998,34 @@ public final class Authorization {
             return Authorization.this
                     .exchangeCreateOrganizationUserGrant(
                             organizationId, userId, createGrantRequestBody, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<MemberRoleBinding>> listOrganizationUserRoleBindings(
+                final UUID userId, final UUID organizationId) {
+            return listOrganizationUserRoleBindings(userId, organizationId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<MemberRoleBinding>> listOrganizationUserRoleBindings(
+                final UUID userId, final UUID organizationId, final RequestOptions requestOptions) {
+            return Authorization.this
+                    .exchangeListOrganizationUserRoleBindings(
+                            userId, organizationId, requestOptions)
                     .sendRaw();
         }
 

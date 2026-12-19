@@ -6,11 +6,14 @@ import cloud.hyperfluid.models.CodeSessionScope;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Optional parameters of {@code list}, immutable: build them with {@link #builder()}. */
-public final class CodeSessionsListOptions {
+/**
+ * Optional parameters of {@code codeListOrganizationSessions}, immutable: build them with {@link
+ * #builder()}.
+ */
+public final class CodeSessionsCodeListOrganizationSessionsOptions {
     private final CodeSessionScope scope;
 
-    private CodeSessionsListOptions(Builder builder) {
+    private CodeSessionsCodeListOrganizationSessionsOptions(Builder builder) {
         this.scope = builder.scope;
     }
 
@@ -28,7 +31,7 @@ public final class CodeSessionsListOptions {
      *
      * @return empty parameters
      */
-    public static CodeSessionsListOptions none() {
+    public static CodeSessionsCodeListOrganizationSessionsOptions none() {
         return builder().build();
     }
 
@@ -60,7 +63,8 @@ public final class CodeSessionsListOptions {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        CodeSessionsListOptions that = (CodeSessionsListOptions) o;
+        CodeSessionsCodeListOrganizationSessionsOptions that =
+                (CodeSessionsCodeListOrganizationSessionsOptions) o;
         return Objects.equals(scope, that.scope);
     }
 
@@ -71,10 +75,10 @@ public final class CodeSessionsListOptions {
 
     @Override
     public String toString() {
-        return "CodeSessionsListOptions{" + "scope=" + scope + "}";
+        return "CodeSessionsCodeListOrganizationSessionsOptions{" + "scope=" + scope + "}";
     }
 
-    /** Builds {@link CodeSessionsListOptions}. */
+    /** Builds {@link CodeSessionsCodeListOrganizationSessionsOptions}. */
     public static final class Builder {
         private CodeSessionScope scope;
 
@@ -96,8 +100,8 @@ public final class CodeSessionsListOptions {
          *
          * @return immutable parameters
          */
-        public CodeSessionsListOptions build() {
-            return new CodeSessionsListOptions(this);
+        public CodeSessionsCodeListOrganizationSessionsOptions build() {
+            return new CodeSessionsCodeListOrganizationSessionsOptions(this);
         }
     }
 }

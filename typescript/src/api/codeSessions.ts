@@ -60,6 +60,7 @@ import {
   UpdateCodeSessionRequestSerializer,
 } from "../models/updateCodeSessionRequest.js";
 import { decodeList, decodePath } from "../decode.js";
+import { CodeSessionsAccessAsks } from "./codeSessionsAccessAsks.js";
 import { CodeSessionsByName } from "./codeSessionsByName.js";
 import { CodeSessionsFiles } from "./codeSessionsFiles.js";
 import { CodeSessionsMessages } from "./codeSessionsMessages.js";
@@ -73,8 +74,13 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The query and header parameters of `list`. */
-export interface CodeSessionsListOptions {
+/** The query and header parameters of `codeListOrganizationSessions`. */
+export interface CodeSessionsCodeListOrganizationSessionsOptions {
+  scope?: CodeSessionScope | undefined;
+}
+
+/** The query and header parameters of `codeListSessions`. */
+export interface CodeSessionsCodeListSessionsOptions {
   scope?: CodeSessionScope | undefined;
 }
 
@@ -95,6 +101,7 @@ export interface CodeSessionsRetrieveNetworkOptions {
  * from `createHyperfluidContext(options)`, which bundles no other API.
  */
 export class CodeSessions {
+  private _accessAsks?: CodeSessionsAccessAsks;
   private _byName?: CodeSessionsByName;
   private _files?: CodeSessionsFiles;
   private _messages?: CodeSessionsMessages;
@@ -102,6 +109,12 @@ export class CodeSessions {
   private _questions?: CodeSessionsQuestions;
   private _queue?: CodeSessionsQueue;
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The access asks operations. */
+  public get accessAsks(): CodeSessionsAccessAsks {
+    this._accessAsks ??= new CodeSessionsAccessAsks(this.requestCtx);
+    return this._accessAsks;
+  }
 
   /** The by name operations. */
   public get byName(): CodeSessionsByName {
@@ -139,11 +152,34 @@ export class CodeSessions {
     return this._queue;
   }
 
+  /** `GET /api/v1/organizations/{organization_id}/code/sessions`. */
+  public codeListOrganizationSessions(
+    organizationId: string,
+    options?: CodeSessionsCodeListOrganizationSessionsOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<CodeSessionSummary[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/code/sessions"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("scope", options?.scope);
+    return request.send(
+      this.requestCtx,
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          CodeSessionSummarySerializer.parse(item, decodePath(p, i))
+        ),
+      requestOptions
+    );
+  }
+
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions`. */
-  public list(
+  public codeListSessions(
     organizationId: string,
     harborId: string,
-    options?: CodeSessionsListOptions,
+    options?: CodeSessionsCodeListSessionsOptions,
     requestOptions?: RequestOptions
   ): APIPromise<CodeSessionSummary[]> {
     const request = new HyperfluidRequest(

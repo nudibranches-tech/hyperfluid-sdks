@@ -10,10 +10,14 @@ import (
 
 // CreateInvitationRequest is the CreateInvitationRequest object of the Hyperfluid API.
 type CreateInvitationRequest struct {
+	Access *InvitationAccessRequest `json:"access,omitempty"`
+
 	Delivery *InvitationDelivery `json:"delivery,omitempty"`
 
 	Email string `json:"email"`
 
+	// Deprecated, sent only when `access` is absent: the one organization-wide role of the
+	// previous format, or the default role when empty. With `access` it is a 422.
 	RoleID *uuid.UUID `json:"role_id,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -31,7 +35,7 @@ func (v *CreateInvitationRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "delivery", "email", "role_id")
+	v.ExtraFields = extraFields(fields, "access", "delivery", "email", "role_id")
 	return nil
 }
 

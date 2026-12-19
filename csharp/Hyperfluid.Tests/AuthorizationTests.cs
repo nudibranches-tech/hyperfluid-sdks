@@ -519,6 +519,27 @@ public class AuthorizationTests
     }
 
     [Fact]
+    public async Task ListOrganizationUserRoleBindings()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "[{\"role_id\":\"00000000-0000-0000-0000-000000000000\",\"role_is_system\":true,\"role_name\":\"sample\",\"scope\":{\"type\":\"organization\"},\"source\":\"sample\"}]"
+        );
+        await mock.Client.Authorization.ListOrganizationUserRoleBindingsAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/role-bindings",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task ListOrganizationUserRoles()
     {
         using var mock = new PerseidMock(

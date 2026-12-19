@@ -9,6 +9,7 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     CreateInvitationRequest,
+    InvitationAccessRequest,
     InvitationDelivery,
     InvitationDeliveryLiteral,
     IssuedInvitation,
@@ -25,7 +26,9 @@ from .common import (
 )
 
 if t.TYPE_CHECKING:
-    pass
+    from ..models import (
+        InvitationAccessRequestParam,
+    )
 
 
 class AsyncCreateInvitation(ApiBaseAsync):
@@ -41,6 +44,10 @@ class AsyncCreateInvitation(ApiBaseAsync):
         organization_id: UUID,
         *,
         email: str,
+        access: InvitationAccessRequest
+        | InvitationAccessRequestParam
+        | None
+        | Unset = UNSET,
         delivery: InvitationDelivery | InvitationDeliveryLiteral | None = None,
         role_id: UUID | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -49,7 +56,9 @@ class AsyncCreateInvitation(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> IssuedInvitation:
-        """`POST /api/v1/organizations/{organization_id}/invitations`."""
+        """`POST /api/v1/organizations/{organization_id}/invitations`.
+
+        :param role_id: Deprecated, sent only when `access` is absent: the one organization-wide role of the previous format, or the default role when empty. With `access` it is a 422."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -61,6 +70,7 @@ class AsyncCreateInvitation(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateInvitationRequest(
+                        access=access,
                         delivery=delivery,
                         email=email,
                         role_id=role_id,
@@ -102,6 +112,10 @@ class CreateInvitation(ApiBaseSync):
         organization_id: UUID,
         *,
         email: str,
+        access: InvitationAccessRequest
+        | InvitationAccessRequestParam
+        | None
+        | Unset = UNSET,
         delivery: InvitationDelivery | InvitationDeliveryLiteral | None = None,
         role_id: UUID | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -110,7 +124,9 @@ class CreateInvitation(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> IssuedInvitation:
-        """`POST /api/v1/organizations/{organization_id}/invitations`."""
+        """`POST /api/v1/organizations/{organization_id}/invitations`.
+
+        :param role_id: Deprecated, sent only when `access` is absent: the one organization-wide role of the previous format, or the default role when empty. With `access` it is a 422."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -122,6 +138,7 @@ class CreateInvitation(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateInvitationRequest(
+                        access=access,
                         delivery=delivery,
                         email=email,
                         role_id=role_id,

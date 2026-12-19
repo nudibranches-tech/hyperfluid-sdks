@@ -20,6 +20,14 @@ namespace Hyperfluid.Models;
 /// </remarks>
 public sealed partial record OrganizationInvitation
 {
+    /// <summary>The <c>access_mode</c> property.</summary>
+    [JsonPropertyName("access_mode")]
+    public AccessMode? AccessMode { get; init; }
+
+    /// <summary>The <c>access_summary</c> property.</summary>
+    [JsonPropertyName("access_summary")]
+    public InvitationAccessSummary? AccessSummary { get; init; }
+
     /// <summary>The <c>created_at</c> property.</summary>
     [JsonPropertyName("created_at")]
     public required DateTimeOffset CreatedAt { get; init; }
@@ -105,6 +113,8 @@ public sealed partial record OrganizationInvitation
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(OrganizationInvitation? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AccessMode, other.AccessMode)
+        && global::Hyperfluid.Equality.Equal(AccessSummary, other.AccessSummary)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(Delivery, other.Delivery)
         && global::Hyperfluid.Equality.Equal(Email, other.Email)
@@ -127,6 +137,8 @@ public sealed partial record OrganizationInvitation
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AccessMode));
+        hash.Add(global::Hyperfluid.Equality.Hash(AccessSummary));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Delivery));
         hash.Add(global::Hyperfluid.Equality.Hash(Email));

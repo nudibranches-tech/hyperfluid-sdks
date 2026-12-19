@@ -12,6 +12,10 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>CreateInvitationRequest</c> object.</summary>
 public sealed partial record CreateInvitationRequest
 {
+    /// <summary>The <c>access</c> property.</summary>
+    [JsonPropertyName("access")]
+    public InvitationAccessRequest? Access { get; init; }
+
     /// <summary>The <c>delivery</c> property.</summary>
     [JsonPropertyName("delivery")]
     public InvitationDelivery? Delivery { get; init; }
@@ -20,7 +24,10 @@ public sealed partial record CreateInvitationRequest
     [JsonPropertyName("email")]
     public required string Email { get; init; }
 
-    /// <summary>The <c>role_id</c> property.</summary>
+    /// <summary>
+    /// Deprecated, sent only when <c>access</c> is absent: the one organization-wide role of the
+    /// previous format, or the default role when empty. With <c>access</c> it is a 422.
+    /// </summary>
     [JsonPropertyName("role_id")]
     public Guid? RoleId { get; init; }
 
@@ -33,6 +40,7 @@ public sealed partial record CreateInvitationRequest
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(CreateInvitationRequest? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Access, other.Access)
         && global::Hyperfluid.Equality.Equal(Delivery, other.Delivery)
         && global::Hyperfluid.Equality.Equal(Email, other.Email)
         && global::Hyperfluid.Equality.Equal(RoleId, other.RoleId)
@@ -42,6 +50,7 @@ public sealed partial record CreateInvitationRequest
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Access));
         hash.Add(global::Hyperfluid.Equality.Hash(Delivery));
         hash.Add(global::Hyperfluid.Equality.Hash(Email));
         hash.Add(global::Hyperfluid.Equality.Hash(RoleId));

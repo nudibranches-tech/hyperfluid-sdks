@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -17,6 +18,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -26,6 +28,10 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class InvitationPreview {
+    @JsonProperty("access_summary")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<InvitationAccessSummary> accessSummary = JsonField.missing();
+
     @JsonProperty("email")
     private String email;
 
@@ -55,6 +61,7 @@ public final class InvitationPreview {
     private InvitationPreview() {}
 
     private InvitationPreview(Builder builder) {
+        this.accessSummary = builder.accessSummary;
         this.email = builder.email;
         this.expiresAt = builder.expiresAt;
         this.inviterName = builder.inviterName;
@@ -82,6 +89,7 @@ public final class InvitationPreview {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.accessSummary = accessSummary;
         builder.email = email;
         builder.expiresAt = expiresAt;
         builder.inviterName = inviterName;
@@ -92,6 +100,15 @@ public final class InvitationPreview {
         builder.organizationSlug = organizationSlug;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code access_summary} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<InvitationAccessSummary> accessSummary() {
+        return accessSummary.asOptional();
     }
 
     /**
@@ -194,7 +211,8 @@ public final class InvitationPreview {
             return false;
         }
         InvitationPreview that = (InvitationPreview) o;
-        return Objects.equals(email, that.email)
+        return Objects.equals(accessSummary, that.accessSummary)
+                && Objects.equals(email, that.email)
                 && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(inviterName, that.inviterName)
                 && Objects.equals(isAccepted, that.isAccepted)
@@ -208,6 +226,7 @@ public final class InvitationPreview {
     @Override
     public int hashCode() {
         return Objects.hash(
+                accessSummary,
                 email,
                 expiresAt,
                 inviterName,
@@ -222,7 +241,9 @@ public final class InvitationPreview {
     @Override
     public String toString() {
         return "InvitationPreview{"
-                + "email="
+                + "accessSummary="
+                + accessSummary
+                + ", email="
                 + email
                 + ", expiresAt="
                 + expiresAt
@@ -245,6 +266,7 @@ public final class InvitationPreview {
 
     /** Builds {@link InvitationPreview}. */
     public static final class Builder {
+        private JsonField<InvitationAccessSummary> accessSummary = JsonField.missing();
         private String email;
         private OffsetDateTime expiresAt;
         private String inviterName;
@@ -256,6 +278,17 @@ public final class InvitationPreview {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code access_summary} property.
+         *
+         * @param accessSummary the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder accessSummary(InvitationAccessSummary accessSummary) {
+            this.accessSummary = JsonField.ofNullable(accessSummary);
+            return this;
+        }
 
         /**
          * The {@code email} property.

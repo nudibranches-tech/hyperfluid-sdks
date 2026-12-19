@@ -32,6 +32,8 @@ public final class CodeSessionsAsync {
     private final CodeSessions sync;
     private final WithRawResponse withRawResponse;
 
+    private final CodeSessionsAccessAsksAsync accessAsks;
+
     private final CodeSessionsByNameAsync byName;
 
     private final CodeSessionsFilesAsync files;
@@ -53,6 +55,8 @@ public final class CodeSessionsAsync {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
 
+        this.accessAsks = new CodeSessionsAccessAsksAsync(sync.accessAsks());
+
         this.byName = new CodeSessionsByNameAsync(sync.byName());
 
         this.files = new CodeSessionsFilesAsync(sync.files());
@@ -73,6 +77,15 @@ public final class CodeSessionsAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code access_asks} operations.
+     *
+     * @return the operations
+     */
+    public CodeSessionsAccessAsksAsync accessAsks() {
+        return accessAsks;
     }
 
     /**
@@ -130,16 +143,77 @@ public final class CodeSessionsAsync {
     }
 
     /**
+     * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<CodeSessionSummary>> codeListOrganizationSessions(
+            final UUID organizationId) {
+        return codeListOrganizationSessions(
+                organizationId,
+                CodeSessionsCodeListOrganizationSessionsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<CodeSessionSummary>> codeListOrganizationSessions(
+            final UUID organizationId,
+            final CodeSessionsCodeListOrganizationSessionsOptions options) {
+        return codeListOrganizationSessions(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<CodeSessionSummary>> codeListOrganizationSessions(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return codeListOrganizationSessions(
+                organizationId,
+                CodeSessionsCodeListOrganizationSessionsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<CodeSessionSummary>> codeListOrganizationSessions(
+            final UUID organizationId,
+            final CodeSessionsCodeListOrganizationSessionsOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeCodeListOrganizationSessions(organizationId, options, requestOptions)
+                .sendAsync();
+    }
+
+    /**
      * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
      * @return the response body, once received
      */
-    public CompletableFuture<List<CodeSessionSummary>> list(
+    public CompletableFuture<List<CodeSessionSummary>> codeListSessions(
             final UUID organizationId, final UUID harborId) {
-        return list(
-                organizationId, harborId, CodeSessionsListOptions.none(), RequestOptions.none());
+        return codeListSessions(
+                organizationId,
+                harborId,
+                CodeSessionsCodeListSessionsOptions.none(),
+                RequestOptions.none());
     }
 
     /**
@@ -150,39 +224,46 @@ public final class CodeSessionsAsync {
      * @param options the optional parameters
      * @return the response body, once received
      */
-    public CompletableFuture<List<CodeSessionSummary>> list(
-            final UUID organizationId, final UUID harborId, final CodeSessionsListOptions options) {
-        return list(organizationId, harborId, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<CodeSessionSummary>> list(
-            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
-        return list(organizationId, harborId, CodeSessionsListOptions.none(), requestOptions);
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<CodeSessionSummary>> list(
+    public CompletableFuture<List<CodeSessionSummary>> codeListSessions(
             final UUID organizationId,
             final UUID harborId,
-            final CodeSessionsListOptions options,
+            final CodeSessionsCodeListSessionsOptions options) {
+        return codeListSessions(organizationId, harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<CodeSessionSummary>> codeListSessions(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return codeListSessions(
+                organizationId,
+                harborId,
+                CodeSessionsCodeListSessionsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<CodeSessionSummary>> codeListSessions(
+            final UUID organizationId,
+            final UUID harborId,
+            final CodeSessionsCodeListSessionsOptions options,
             final RequestOptions requestOptions) {
-        return sync.exchangeList(organizationId, harborId, options, requestOptions).sendAsync();
+        return sync.exchangeCodeListSessions(organizationId, harborId, options, requestOptions)
+                .sendAsync();
     }
 
     /**
@@ -887,6 +968,15 @@ public final class CodeSessionsAsync {
         private WithRawResponse() {}
 
         /**
+         * The {@code access_asks} operations.
+         *
+         * @return the operations
+         */
+        public CodeSessionsAccessAsksAsync.WithRawResponse accessAsks() {
+            return CodeSessionsAsync.this.accessAsks.withRawResponse();
+        }
+
+        /**
          * The {@code by_name} operations.
          *
          * @return the operations
@@ -941,18 +1031,80 @@ public final class CodeSessionsAsync {
         }
 
         /**
+         * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>>
+                codeListOrganizationSessions(final UUID organizationId) {
+            return codeListOrganizationSessions(
+                    organizationId,
+                    CodeSessionsCodeListOrganizationSessionsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>>
+                codeListOrganizationSessions(
+                        final UUID organizationId,
+                        final CodeSessionsCodeListOrganizationSessionsOptions options) {
+            return codeListOrganizationSessions(organizationId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>>
+                codeListOrganizationSessions(
+                        final UUID organizationId, final RequestOptions requestOptions) {
+            return codeListOrganizationSessions(
+                    organizationId,
+                    CodeSessionsCodeListOrganizationSessionsOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>>
+                codeListOrganizationSessions(
+                        final UUID organizationId,
+                        final CodeSessionsCodeListOrganizationSessionsOptions options,
+                        final RequestOptions requestOptions) {
+            return sync.exchangeCodeListOrganizationSessions(
+                            organizationId, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
          * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>> list(
+        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>> codeListSessions(
                 final UUID organizationId, final UUID harborId) {
-            return list(
+            return codeListSessions(
                     organizationId,
                     harborId,
-                    CodeSessionsListOptions.none(),
+                    CodeSessionsCodeListSessionsOptions.none(),
                     RequestOptions.none());
         }
 
@@ -964,11 +1116,11 @@ public final class CodeSessionsAsync {
          * @param options the optional parameters
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>> list(
+        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>> codeListSessions(
                 final UUID organizationId,
                 final UUID harborId,
-                final CodeSessionsListOptions options) {
-            return list(organizationId, harborId, options, RequestOptions.none());
+                final CodeSessionsCodeListSessionsOptions options) {
+            return codeListSessions(organizationId, harborId, options, RequestOptions.none());
         }
 
         /**
@@ -979,11 +1131,15 @@ public final class CodeSessionsAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>> list(
+        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>> codeListSessions(
                 final UUID organizationId,
                 final UUID harborId,
                 final RequestOptions requestOptions) {
-            return list(organizationId, harborId, CodeSessionsListOptions.none(), requestOptions);
+            return codeListSessions(
+                    organizationId,
+                    harborId,
+                    CodeSessionsCodeListSessionsOptions.none(),
+                    requestOptions);
         }
 
         /**
@@ -995,12 +1151,12 @@ public final class CodeSessionsAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>> list(
+        public CompletableFuture<ApiResponse<List<CodeSessionSummary>>> codeListSessions(
                 final UUID organizationId,
                 final UUID harborId,
-                final CodeSessionsListOptions options,
+                final CodeSessionsCodeListSessionsOptions options,
                 final RequestOptions requestOptions) {
-            return sync.exchangeList(organizationId, harborId, options, requestOptions)
+            return sync.exchangeCodeListSessions(organizationId, harborId, options, requestOptions)
                     .sendRawAsync();
         }
 

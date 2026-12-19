@@ -437,6 +437,12 @@ if t.TYPE_CHECKING:
         GetDataContainer,
         GetDataContainerWithRawResponse,
     )
+    from .get_invitation_access import (
+        AsyncGetInvitationAccess,
+        AsyncGetInvitationAccessWithRawResponse,
+        GetInvitationAccess,
+        GetInvitationAccessWithRawResponse,
+    )
     from .get_invitation_preview import (
         AsyncGetInvitationPreview,
         AsyncGetInvitationPreviewWithRawResponse,
@@ -934,6 +940,12 @@ if t.TYPE_CHECKING:
         AsyncUnifiedCatalogWithRawResponse,
         UnifiedCatalog,
         UnifiedCatalogWithRawResponse,
+    )
+    from .update_invitation_access import (
+        AsyncUpdateInvitationAccess,
+        AsyncUpdateInvitationAccessWithRawResponse,
+        UpdateInvitationAccess,
+        UpdateInvitationAccessWithRawResponse,
     )
     from .user_attributes import (
         AsyncUserAttributes,
@@ -1659,6 +1671,13 @@ class Hyperfluid:
         return GetDataContainer(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def get_invitation_access(self) -> GetInvitationAccess:
+        """The get invitation access API."""
+        from .get_invitation_access import GetInvitationAccess
+
+        return GetInvitationAccess(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def get_invitation_preview(self) -> GetInvitationPreview:
         """The get invitation preview API."""
         from .get_invitation_preview import GetInvitationPreview
@@ -2250,6 +2269,13 @@ class Hyperfluid:
         from .unified_catalog import UnifiedCatalog
 
         return UnifiedCatalog(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def update_invitation_access(self) -> UpdateInvitationAccess:
+        """The update invitation access API."""
+        from .update_invitation_access import UpdateInvitationAccess
+
+        return UpdateInvitationAccess(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def user_attributes(self) -> UserAttributes:
@@ -2913,6 +2939,13 @@ class HyperfluidWithRawResponse:
         return GetDataContainerWithRawResponse(self._client.get_data_container)
 
     @property
+    def get_invitation_access(self) -> GetInvitationAccessWithRawResponse:
+        """The get invitation access API."""
+        from .get_invitation_access import GetInvitationAccessWithRawResponse
+
+        return GetInvitationAccessWithRawResponse(self._client.get_invitation_access)
+
+    @property
     def get_invitation_preview(self) -> GetInvitationPreviewWithRawResponse:
         """The get invitation preview API."""
         from .get_invitation_preview import GetInvitationPreviewWithRawResponse
@@ -3554,6 +3587,15 @@ class HyperfluidWithRawResponse:
         from .unified_catalog import UnifiedCatalogWithRawResponse
 
         return UnifiedCatalogWithRawResponse(self._client.unified_catalog)
+
+    @property
+    def update_invitation_access(self) -> UpdateInvitationAccessWithRawResponse:
+        """The update invitation access API."""
+        from .update_invitation_access import UpdateInvitationAccessWithRawResponse
+
+        return UpdateInvitationAccessWithRawResponse(
+            self._client.update_invitation_access
+        )
 
     @property
     def user_attributes(self) -> UserAttributesWithRawResponse:
@@ -4255,6 +4297,13 @@ class AsyncHyperfluid:
         return AsyncGetDataContainer(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def get_invitation_access(self) -> AsyncGetInvitationAccess:
+        """The get invitation access API."""
+        from .get_invitation_access import AsyncGetInvitationAccess
+
+        return AsyncGetInvitationAccess(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def get_invitation_preview(self) -> AsyncGetInvitationPreview:
         """The get invitation preview API."""
         from .get_invitation_preview import AsyncGetInvitationPreview
@@ -4850,6 +4899,13 @@ class AsyncHyperfluid:
         from .unified_catalog import AsyncUnifiedCatalog
 
         return AsyncUnifiedCatalog(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def update_invitation_access(self) -> AsyncUpdateInvitationAccess:
+        """The update invitation access API."""
+        from .update_invitation_access import AsyncUpdateInvitationAccess
+
+        return AsyncUpdateInvitationAccess(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def user_attributes(self) -> AsyncUserAttributes:
@@ -5533,6 +5589,15 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncGetDataContainerWithRawResponse(self._client.get_data_container)
 
     @property
+    def get_invitation_access(self) -> AsyncGetInvitationAccessWithRawResponse:
+        """The get invitation access API."""
+        from .get_invitation_access import AsyncGetInvitationAccessWithRawResponse
+
+        return AsyncGetInvitationAccessWithRawResponse(
+            self._client.get_invitation_access
+        )
+
+    @property
     def get_invitation_preview(self) -> AsyncGetInvitationPreviewWithRawResponse:
         """The get invitation preview API."""
         from .get_invitation_preview import AsyncGetInvitationPreviewWithRawResponse
@@ -6204,6 +6269,15 @@ class AsyncHyperfluidWithRawResponse:
         from .unified_catalog import AsyncUnifiedCatalogWithRawResponse
 
         return AsyncUnifiedCatalogWithRawResponse(self._client.unified_catalog)
+
+    @property
+    def update_invitation_access(self) -> AsyncUpdateInvitationAccessWithRawResponse:
+        """The update invitation access API."""
+        from .update_invitation_access import AsyncUpdateInvitationAccessWithRawResponse
+
+        return AsyncUpdateInvitationAccessWithRawResponse(
+            self._client.update_invitation_access
+        )
 
     @property
     def user_attributes(self) -> AsyncUserAttributesWithRawResponse:

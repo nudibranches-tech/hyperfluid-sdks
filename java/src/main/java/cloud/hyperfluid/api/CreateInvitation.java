@@ -97,6 +97,7 @@ public final class CreateInvitation {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500")
                 .options(requestOptions)
                 .returning(IssuedInvitation.class);

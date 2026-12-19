@@ -1,6 +1,11 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeDateTime, decodeObject, decodePath, decodeString } from "../decode.js";
+import { type AccessMode, AccessModeSerializer } from "./accessMode.js";
+import {
+  type InvitationAccessSummary,
+  InvitationAccessSummarySerializer,
+} from "./invitationAccessSummary.js";
 import {
   type InvitationDelivery,
   InvitationDeliverySerializer,
@@ -19,6 +24,8 @@ import { type InvitationKind, InvitationKindSerializer } from "./invitationKind.
  * org-viewer-gated list endpoint from ever exposing a usable token.
  */
 export interface OrganizationInvitation {
+  accessMode?: (AccessMode | (string & {})) | undefined;
+  accessSummary?: InvitationAccessSummary | null | undefined;
   createdAt: Date;
   delivery?: (InvitationDelivery | (string & {})) | undefined;
   email: string;
@@ -54,6 +61,8 @@ export const OrganizationInvitationSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "access_mode",
+        "access_summary",
         "created_at",
         "delivery",
         "email",
@@ -71,6 +80,20 @@ export const OrganizationInvitationSerializer = {
         "role_id",
         "status",
       ]),
+      accessMode:
+        json["access_mode"] != null
+          ? AccessModeSerializer.parse(
+              json["access_mode"],
+              decodePath(path, "access_mode")
+            )
+          : undefined,
+      accessSummary:
+        json["access_summary"] != null
+          ? InvitationAccessSummarySerializer.parse(
+              json["access_summary"],
+              decodePath(path, "access_summary")
+            )
+          : json["access_summary"],
       createdAt: decodeDateTime(json["created_at"], path, "created_at"),
       delivery:
         json["delivery"] != null
@@ -126,6 +149,8 @@ export const OrganizationInvitationSerializer = {
   serialize(value: OrganizationInvitation): any {
     return {
       ...extraProperties(value, [
+        "accessMode",
+        "accessSummary",
         "createdAt",
         "delivery",
         "email",
@@ -143,6 +168,14 @@ export const OrganizationInvitationSerializer = {
         "roleId",
         "status",
       ]),
+      access_mode:
+        value.accessMode != null
+          ? AccessModeSerializer.serialize(value.accessMode)
+          : undefined,
+      access_summary:
+        value.accessSummary != null
+          ? InvitationAccessSummarySerializer.serialize(value.accessSummary)
+          : value.accessSummary,
       created_at: value.createdAt,
       delivery:
         value.delivery != null

@@ -430,6 +430,21 @@ test("authorization.create_organization_user_grant", async () => {
   ]);
 });
 
+test("authorization.list_organization_user_role_bindings", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '[{"role_id":"00000000-0000-0000-0000-000000000000","role_is_system":true,"role_name":"sample","scope":{"type":"organization"},"source":"sample"}]',
+  });
+  await client.authorization.listOrganizationUserRoleBindings(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/role-bindings",
+  ]);
+});
+
 test("authorization.list_organization_user_roles", async () => {
   const { client, requests } = mock({
     status: 200,

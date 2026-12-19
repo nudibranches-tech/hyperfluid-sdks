@@ -71,6 +71,7 @@ import cloud.hyperfluid.api.FakerGetTables;
 import cloud.hyperfluid.api.FakerUpdateTable;
 import cloud.hyperfluid.api.ForgejoRunners;
 import cloud.hyperfluid.api.GetDataContainer;
+import cloud.hyperfluid.api.GetInvitationAccess;
 import cloud.hyperfluid.api.GetInvitationPreview;
 import cloud.hyperfluid.api.GetSignupPageCopy;
 import cloud.hyperfluid.api.GetSignupPageSettings;
@@ -154,6 +155,7 @@ import cloud.hyperfluid.api.TerraformRegistry;
 import cloud.hyperfluid.api.TokenUsage;
 import cloud.hyperfluid.api.TrinoConnectors;
 import cloud.hyperfluid.api.UnifiedCatalog;
+import cloud.hyperfluid.api.UpdateInvitationAccess;
 import cloud.hyperfluid.api.UserAttributes;
 import cloud.hyperfluid.api.UserPools;
 import cloud.hyperfluid.api.VerifySignupRequest;
@@ -270,6 +272,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final FakerUpdateTable fakerUpdateTable;
     private final ForgejoRunners forgejoRunners;
     private final GetDataContainer getDataContainer;
+    private final GetInvitationAccess getInvitationAccess;
     private final GetInvitationPreview getInvitationPreview;
     private final GetSignupPageCopy getSignupPageCopy;
     private final GetSignupPageSettings getSignupPageSettings;
@@ -353,6 +356,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final TokenUsage tokenUsage;
     private final TrinoConnectors trinoConnectors;
     private final UnifiedCatalog unifiedCatalog;
+    private final UpdateInvitationAccess updateInvitationAccess;
     private final UserAttributes userAttributes;
     private final UserPools userPools;
     private final VerifySignupRequest verifySignupRequest;
@@ -494,6 +498,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.fakerUpdateTable = new FakerUpdateTable(httpClient);
         this.forgejoRunners = new ForgejoRunners(httpClient);
         this.getDataContainer = new GetDataContainer(httpClient);
+        this.getInvitationAccess = new GetInvitationAccess(httpClient);
         this.getInvitationPreview = new GetInvitationPreview(httpClient);
         this.getSignupPageCopy = new GetSignupPageCopy(httpClient);
         this.getSignupPageSettings = new GetSignupPageSettings(httpClient);
@@ -579,6 +584,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.tokenUsage = new TokenUsage(httpClient);
         this.trinoConnectors = new TrinoConnectors(httpClient);
         this.unifiedCatalog = new UnifiedCatalog(httpClient);
+        this.updateInvitationAccess = new UpdateInvitationAccess(httpClient);
         this.userAttributes = new UserAttributes(httpClient);
         this.userPools = new UserPools(httpClient);
         this.verifySignupRequest = new VerifySignupRequest(httpClient);
@@ -1268,6 +1274,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public GetDataContainer getDataContainer() {
         return getDataContainer;
+    }
+
+    /**
+     * The {@code get_invitation_access} operations.
+     *
+     * @return the operations
+     */
+    public GetInvitationAccess getInvitationAccess() {
+        return getInvitationAccess;
     }
 
     /**
@@ -2015,6 +2030,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public UnifiedCatalog unifiedCatalog() {
         return unifiedCatalog;
+    }
+
+    /**
+     * The {@code update_invitation_access} operations.
+     *
+     * @return the operations
+     */
+    public UpdateInvitationAccess updateInvitationAccess() {
+        return updateInvitationAccess;
     }
 
     /**
@@ -2766,6 +2790,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code get_invitation_access} operations.
+         *
+         * @return the operations
+         */
+        public GetInvitationAccess.WithRawResponse getInvitationAccess() {
+            return getInvitationAccess.withRawResponse();
+        }
+
+        /**
          * The {@code get_invitation_preview} operations.
          *
          * @return the operations
@@ -3513,6 +3546,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public UnifiedCatalog.WithRawResponse unifiedCatalog() {
             return unifiedCatalog.withRawResponse();
+        }
+
+        /**
+         * The {@code update_invitation_access} operations.
+         *
+         * @return the operations
+         */
+        public UpdateInvitationAccess.WithRawResponse updateInvitationAccess() {
+            return updateInvitationAccess.withRawResponse();
         }
 
         /**

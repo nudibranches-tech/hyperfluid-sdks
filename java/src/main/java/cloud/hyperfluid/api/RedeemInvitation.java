@@ -66,7 +66,13 @@ public final class RedeemInvitation {
                         .addPathSegments("redeem")
                         .build();
         return client.call("POST", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "500")
                 .options(requestOptions)
                 .returningNothing();
     }

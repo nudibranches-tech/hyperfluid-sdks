@@ -9,6 +9,8 @@ import (
 
 // InvitationPreview is the InvitationPreview object of the Hyperfluid API.
 type InvitationPreview struct {
+	AccessSummary *InvitationAccessSummary `json:"access_summary,omitempty"`
+
 	Email string `json:"email"`
 
 	// RFC 3339 timestamp.
@@ -41,7 +43,7 @@ func (v *InvitationPreview) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "email", "expires_at", "inviter_name", "is_accepted", "is_declined", "is_expired", "organization_name", "organization_slug")
+	v.ExtraFields = extraFields(fields, "access_summary", "email", "expires_at", "inviter_name", "is_accepted", "is_declined", "is_expired", "organization_name", "organization_slug")
 	return nil
 }
 

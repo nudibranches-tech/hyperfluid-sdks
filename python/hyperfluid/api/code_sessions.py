@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import builtins
 import functools
 import typing as t
 from uuid import UUID
@@ -39,6 +38,12 @@ from ..models import (
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from .code_sessions_access_asks import (
+    AsyncCodeSessionsAccessAsks,
+    AsyncCodeSessionsAccessAsksWithRawResponse,
+    CodeSessionsAccessAsks,
+    CodeSessionsAccessAsksWithRawResponse,
+)
 from .code_sessions_by_name import (
     AsyncCodeSessionsByName,
     AsyncCodeSessionsByNameWithRawResponse,
@@ -103,6 +108,11 @@ class AsyncCodeSessions(ApiBaseAsync):
         return AsyncCodeSessionsWithRawResponse(self)
 
     @functools.cached_property
+    def access_asks(self) -> AsyncCodeSessionsAccessAsks:
+        """The access asks API."""
+        return AsyncCodeSessionsAccessAsks(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def by_name(self) -> AsyncCodeSessionsByName:
         """The by name API."""
         return AsyncCodeSessionsByName(self._cfg, self._httpx_client)
@@ -132,7 +142,45 @@ class AsyncCodeSessions(ApiBaseAsync):
         """The queue API."""
         return AsyncCodeSessionsQueue(self._cfg, self._httpx_client)
 
-    async def list(
+    async def code_list_organization_sessions(
+        self,
+        organization_id: UUID,
+        *,
+        scope: CodeSessionScope | CodeSessionScopeLiteral | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> list[CodeSessionSummary]:
+        """`GET /api/v1/organizations/{organization_id}/code/sessions`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/code/sessions",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "scope": scope,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[CodeSessionSummary])
+
+    async def code_list_sessions(
         self,
         organization_id: UUID,
         harbor_id: UUID,
@@ -143,7 +191,7 @@ class AsyncCodeSessions(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> builtins.list[CodeSessionSummary]:
+    ) -> list[CodeSessionSummary]:
         """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions`."""
         response = await self._request(
             ApiRequest(
@@ -440,7 +488,7 @@ class AsyncCodeSessions(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> builtins.list[AgentMode]:
+    ) -> list[AgentMode]:
         """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/agents`."""
         response = await self._request(
             ApiRequest(
@@ -528,7 +576,7 @@ class AsyncCodeSessions(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> builtins.list[CodeSlashCommand]:
+    ) -> list[CodeSlashCommand]:
         """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/commands`."""
         response = await self._request(
             ApiRequest(
@@ -976,7 +1024,12 @@ class AsyncCodeSessionsWithRawResponse:
 
     def __init__(self, resource: AsyncCodeSessions) -> None:
         self._resource = resource
-        self.list = async_to_raw_response_wrapper(resource.list)
+        self.code_list_organization_sessions = async_to_raw_response_wrapper(
+            resource.code_list_organization_sessions
+        )
+        self.code_list_sessions = async_to_raw_response_wrapper(
+            resource.code_list_sessions
+        )
         self.create = async_to_raw_response_wrapper(resource.create)
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
         self.delete = async_to_raw_response_wrapper(resource.delete)
@@ -996,6 +1049,11 @@ class AsyncCodeSessionsWithRawResponse:
         self.pull_request = async_to_raw_response_wrapper(resource.pull_request)
         self.list_resources = async_to_raw_response_wrapper(resource.list_resources)
         self.retry = async_to_raw_response_wrapper(resource.retry)
+
+    @property
+    def access_asks(self) -> AsyncCodeSessionsAccessAsksWithRawResponse:
+        """The access asks API."""
+        return AsyncCodeSessionsAccessAsksWithRawResponse(self._resource.access_asks)
 
     @property
     def by_name(self) -> AsyncCodeSessionsByNameWithRawResponse:
@@ -1037,6 +1095,11 @@ class CodeSessions(ApiBaseSync):
         return CodeSessionsWithRawResponse(self)
 
     @functools.cached_property
+    def access_asks(self) -> CodeSessionsAccessAsks:
+        """The access asks API."""
+        return CodeSessionsAccessAsks(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def by_name(self) -> CodeSessionsByName:
         """The by name API."""
         return CodeSessionsByName(self._cfg, self._httpx_client)
@@ -1066,7 +1129,45 @@ class CodeSessions(ApiBaseSync):
         """The queue API."""
         return CodeSessionsQueue(self._cfg, self._httpx_client)
 
-    def list(
+    def code_list_organization_sessions(
+        self,
+        organization_id: UUID,
+        *,
+        scope: CodeSessionScope | CodeSessionScopeLiteral | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> list[CodeSessionSummary]:
+        """`GET /api/v1/organizations/{organization_id}/code/sessions`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/code/sessions",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "scope": scope,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[CodeSessionSummary])
+
+    def code_list_sessions(
         self,
         organization_id: UUID,
         harbor_id: UUID,
@@ -1077,7 +1178,7 @@ class CodeSessions(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> builtins.list[CodeSessionSummary]:
+    ) -> list[CodeSessionSummary]:
         """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions`."""
         response = self._request(
             ApiRequest(
@@ -1374,7 +1475,7 @@ class CodeSessions(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> builtins.list[AgentMode]:
+    ) -> list[AgentMode]:
         """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/agents`."""
         response = self._request(
             ApiRequest(
@@ -1462,7 +1563,7 @@ class CodeSessions(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> builtins.list[CodeSlashCommand]:
+    ) -> list[CodeSlashCommand]:
         """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/commands`."""
         response = self._request(
             ApiRequest(
@@ -1910,7 +2011,10 @@ class CodeSessionsWithRawResponse:
 
     def __init__(self, resource: CodeSessions) -> None:
         self._resource = resource
-        self.list = to_raw_response_wrapper(resource.list)
+        self.code_list_organization_sessions = to_raw_response_wrapper(
+            resource.code_list_organization_sessions
+        )
+        self.code_list_sessions = to_raw_response_wrapper(resource.code_list_sessions)
         self.create = to_raw_response_wrapper(resource.create)
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
         self.delete = to_raw_response_wrapper(resource.delete)
@@ -1930,6 +2034,11 @@ class CodeSessionsWithRawResponse:
         self.pull_request = to_raw_response_wrapper(resource.pull_request)
         self.list_resources = to_raw_response_wrapper(resource.list_resources)
         self.retry = to_raw_response_wrapper(resource.retry)
+
+    @property
+    def access_asks(self) -> CodeSessionsAccessAsksWithRawResponse:
+        """The access asks API."""
+        return CodeSessionsAccessAsksWithRawResponse(self._resource.access_asks)
 
     @property
     def by_name(self) -> CodeSessionsByNameWithRawResponse:

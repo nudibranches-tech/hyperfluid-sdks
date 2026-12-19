@@ -1,5 +1,6 @@
 // this file is @generated
 use super::{
+    access_mode::AccessMode, invitation_access_summary::InvitationAccessSummary,
     invitation_delivery::InvitationDelivery, invitation_email_status::InvitationEmailStatus,
     invitation_kind::InvitationKind,
 };
@@ -9,6 +10,10 @@ use super::{
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct IssuedInvitation {
+    pub access_mode: Option<AccessMode>,
+
+    pub access_summary: Option<InvitationAccessSummary>,
+
     pub created_at: chrono::DateTime<chrono::Utc>,
 
     pub delivery: Option<InvitationDelivery>,
@@ -67,6 +72,8 @@ impl IssuedInvitation {
         status: impl Into<String>,
     ) -> Self {
         Self {
+            access_mode: None,
+            access_summary: None,
             created_at,
             delivery: None,
             email: email.into(),
@@ -92,42 +99,46 @@ impl IssuedInvitation {
 impl crate::models::codec::Decode for IssuedInvitation {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("created_at")?;
-        let field_1 = fields.optional("delivery")?;
-        let field_2 = fields.required("email")?;
-        let field_3 = fields.optional("email_error")?;
-        let field_4 = fields.optional("email_last_attempt_at")?;
-        let field_5 = fields.required("email_status")?;
-        let field_6 = fields.required("expires_at")?;
-        let field_7 = fields.required("id")?;
-        let field_8 = fields.optional("invited_by")?;
-        let field_9 = fields.optional("kind")?;
-        let field_10 = fields.optional("link_generated_at")?;
-        let field_11 = fields.optional("link_generated_by")?;
-        let field_12 = fields.required("organization_id")?;
-        let field_13 = fields.optional("responded_at")?;
-        let field_14 = fields.optional("role_id")?;
-        let field_15 = fields.required("status")?;
-        let field_16 = fields.optional("invite_url")?;
+        let field_0 = fields.optional("access_mode")?;
+        let field_1 = fields.optional("access_summary")?;
+        let field_2 = fields.required("created_at")?;
+        let field_3 = fields.optional("delivery")?;
+        let field_4 = fields.required("email")?;
+        let field_5 = fields.optional("email_error")?;
+        let field_6 = fields.optional("email_last_attempt_at")?;
+        let field_7 = fields.required("email_status")?;
+        let field_8 = fields.required("expires_at")?;
+        let field_9 = fields.required("id")?;
+        let field_10 = fields.optional("invited_by")?;
+        let field_11 = fields.optional("kind")?;
+        let field_12 = fields.optional("link_generated_at")?;
+        let field_13 = fields.optional("link_generated_by")?;
+        let field_14 = fields.required("organization_id")?;
+        let field_15 = fields.optional("responded_at")?;
+        let field_16 = fields.optional("role_id")?;
+        let field_17 = fields.required("status")?;
+        let field_18 = fields.optional("invite_url")?;
         let rest = fields.rest()?;
         Ok(Self {
-            created_at: field_0,
-            delivery: field_1,
-            email: field_2,
-            email_error: field_3,
-            email_last_attempt_at: field_4,
-            email_status: field_5,
-            expires_at: field_6,
-            id: field_7,
-            invited_by: field_8,
-            kind: field_9,
-            link_generated_at: field_10,
-            link_generated_by: field_11,
-            organization_id: field_12,
-            responded_at: field_13,
-            role_id: field_14,
-            status: field_15,
-            invite_url: field_16,
+            access_mode: field_0,
+            access_summary: field_1,
+            created_at: field_2,
+            delivery: field_3,
+            email: field_4,
+            email_error: field_5,
+            email_last_attempt_at: field_6,
+            email_status: field_7,
+            expires_at: field_8,
+            id: field_9,
+            invited_by: field_10,
+            kind: field_11,
+            link_generated_at: field_12,
+            link_generated_by: field_13,
+            organization_id: field_14,
+            responded_at: field_15,
+            role_id: field_16,
+            status: field_17,
+            invite_url: field_18,
             extra: rest,
         })
     }
@@ -138,6 +149,8 @@ impl crate::models::codec::Encode for IssuedInvitation {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "access_mode", &self.access_mode)?;
+        crate::models::codec::put_some(out, "access_summary", &self.access_summary)?;
         out.put("created_at", &self.created_at)?;
         crate::models::codec::put_some(out, "delivery", &self.delivery)?;
         out.put("email", &self.email)?;

@@ -8,12 +8,14 @@ import java.util.Optional;
 public final class HarborsListOptions {
     private final String name;
     private final String slug;
+    private final String q;
     private final Long limit;
     private final Long offset;
 
     private HarborsListOptions(Builder builder) {
         this.name = builder.name;
         this.slug = builder.slug;
+        this.q = builder.q;
         this.limit = builder.limit;
         this.offset = builder.offset;
     }
@@ -45,13 +47,14 @@ public final class HarborsListOptions {
         Builder builder = new Builder();
         builder.name = name;
         builder.slug = slug;
+        builder.q = q;
         builder.limit = limit;
         builder.offset = offset;
         return builder;
     }
 
     /**
-     * The {@code name} parameter.
+     * Exact name.
      *
      * @return the value, empty when unset
      */
@@ -60,12 +63,21 @@ public final class HarborsListOptions {
     }
 
     /**
-     * The {@code slug} parameter.
+     * Exact slug.
      *
      * @return the value, empty when unset
      */
     public Optional<String> slug() {
         return Optional.ofNullable(slug);
+    }
+
+    /**
+     * A substring of the name or the slug, case-insensitive. Combines with the exact filters.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<String> q() {
+        return Optional.ofNullable(q);
     }
 
     /**
@@ -97,13 +109,14 @@ public final class HarborsListOptions {
         HarborsListOptions that = (HarborsListOptions) o;
         return Objects.equals(name, that.name)
                 && Objects.equals(slug, that.slug)
+                && Objects.equals(q, that.q)
                 && Objects.equals(limit, that.limit)
                 && Objects.equals(offset, that.offset);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, slug, limit, offset);
+        return Objects.hash(name, slug, q, limit, offset);
     }
 
     @Override
@@ -113,6 +126,8 @@ public final class HarborsListOptions {
                 + name
                 + ", slug="
                 + slug
+                + ", q="
+                + q
                 + ", limit="
                 + limit
                 + ", offset="
@@ -124,13 +139,14 @@ public final class HarborsListOptions {
     public static final class Builder {
         private String name;
         private String slug;
+        private String q;
         private Long limit;
         private Long offset;
 
         private Builder() {}
 
         /**
-         * The {@code name} parameter.
+         * Exact name.
          *
          * @param name the value, null to leave it out
          * @return this builder
@@ -141,13 +157,24 @@ public final class HarborsListOptions {
         }
 
         /**
-         * The {@code slug} parameter.
+         * Exact slug.
          *
          * @param slug the value, null to leave it out
          * @return this builder
          */
         public Builder slug(String slug) {
             this.slug = slug;
+            return this;
+        }
+
+        /**
+         * A substring of the name or the slug, case-insensitive. Combines with the exact filters.
+         *
+         * @param q the value, null to leave it out
+         * @return this builder
+         */
+        public Builder q(String q) {
+            this.q = q;
             return this;
         }
 

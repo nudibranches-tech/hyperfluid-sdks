@@ -46,8 +46,12 @@ export interface HarborsListDataDocksOptions {
 
 /** The query and header parameters of `list`. */
 export interface HarborsListOptions {
+  /** Exact name. */
   name?: string | undefined;
+  /** Exact slug. */
   slug?: string | undefined;
+  /** A substring of the name or the slug, case-insensitive. Combines with the exact filters. */
+  q?: string | undefined;
   limit?: number | undefined;
   offset?: number | undefined;
 }
@@ -147,6 +151,7 @@ export class Harbors {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("name", options?.name);
     request.setQueryParam("slug", options?.slug);
+    request.setQueryParam("q", options?.q);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("offset", options?.offset);
     return request.send(

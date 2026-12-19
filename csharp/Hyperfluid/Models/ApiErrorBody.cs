@@ -38,6 +38,10 @@ public sealed partial record ApiErrorBody
     [JsonPropertyName("organization_id")]
     public string? OrganizationId { get; init; }
 
+    /// <summary>The <c>organization_wide</c> property.</summary>
+    [JsonPropertyName("organization_wide")]
+    public bool? OrganizationWide { get; init; }
+
     /// <summary>The <c>required_permission</c> property.</summary>
     [JsonPropertyName("required_permission")]
     public string? RequiredPermission { get; init; }
@@ -60,6 +64,7 @@ public sealed partial record ApiErrorBody
         && global::Hyperfluid.Equality.Equal(Errors, other.Errors)
         && global::Hyperfluid.Equality.Equal(Message, other.Message)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
+        && global::Hyperfluid.Equality.Equal(OrganizationWide, other.OrganizationWide)
         && global::Hyperfluid.Equality.Equal(RequiredPermission, other.RequiredPermission)
         && global::Hyperfluid.Equality.Equal(Resource, other.Resource)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -73,6 +78,7 @@ public sealed partial record ApiErrorBody
         hash.Add(global::Hyperfluid.Equality.Hash(Errors));
         hash.Add(global::Hyperfluid.Equality.Hash(Message));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
+        hash.Add(global::Hyperfluid.Equality.Hash(OrganizationWide));
         hash.Add(global::Hyperfluid.Equality.Hash(RequiredPermission));
         hash.Add(global::Hyperfluid.Equality.Hash(Resource));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

@@ -38,10 +38,12 @@ impl HarborsListDataDocksOptions {
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct HarborsListOptions {
-    /// The `name` query parameter.
+    /// Exact name.
     pub name: Option<String>,
-    /// The `slug` query parameter.
+    /// Exact slug.
     pub slug: Option<String>,
+    /// A substring of the name or the slug, case-insensitive. Combines with the exact filters.
+    pub q: Option<String>,
     /// The `limit` query parameter.
     pub limit: Option<i64>,
     /// The `offset` query parameter.
@@ -55,6 +57,7 @@ impl HarborsListOptions {
         Self {
             name: None,
             slug: None,
+            q: None,
             limit: None,
             offset: None,
         }
@@ -85,6 +88,20 @@ impl HarborsListOptions {
     #[must_use]
     pub fn maybe_slug(mut self, slug: Option<String>) -> Self {
         self.slug = slug;
+        self
+    }
+
+    /// Sets the `q` query parameter.
+    #[must_use]
+    pub fn q(mut self, q: impl Into<String>) -> Self {
+        self.q = Some(q.into());
+        self
+    }
+
+    /// Sets the `q` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_q(mut self, q: Option<String>) -> Self {
+        self.q = q;
         self
     }
 
@@ -228,6 +245,7 @@ impl Harbors {
         let HarborsListOptions {
             name,
             slug,
+            q,
             limit,
             offset,
         } = options.into().unwrap_or_default();
@@ -239,6 +257,7 @@ impl Harbors {
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("name", name)
         .with_optional_query_param("slug", slug)
+        .with_optional_query_param("q", q)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
         .with_options(&self.options)

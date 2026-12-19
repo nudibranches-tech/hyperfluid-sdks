@@ -20,6 +20,8 @@ export const IssuedInvitationSerializer = {
     return {
       ...extraProperties(json, [
         "invite_url",
+        "access_mode",
+        "access_summary",
         "created_at",
         "delivery",
         "email",
@@ -38,6 +40,8 @@ export const IssuedInvitationSerializer = {
         "status",
       ]),
       ...pickProperties(OrganizationInvitationSerializer.parse(json, path), [
+        "accessMode",
+        "accessSummary",
         "createdAt",
         "delivery",
         "email",
@@ -66,6 +70,8 @@ export const IssuedInvitationSerializer = {
     return {
       ...extraProperties(value, [
         "inviteUrl",
+        "accessMode",
+        "accessSummary",
         "createdAt",
         "delivery",
         "email",
@@ -84,6 +90,8 @@ export const IssuedInvitationSerializer = {
         "status",
       ]),
       ...pickProperties(OrganizationInvitationSerializer.serialize(value), [
+        "access_mode",
+        "access_summary",
         "created_at",
         "delivery",
         "email",

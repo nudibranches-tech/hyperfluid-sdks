@@ -14,14 +14,31 @@ from perseid_mock import call, decode, mock
 
 
 class CodeSessionsTest(unittest.TestCase):
-    def test_list(self) -> None:
+    def test_code_list_organization_sessions(self) -> None:
         client, requests = mock(
             200,
             "application/json",
-            '[{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_owner":false,"last_activity_at":"2024-03-15T10:30:45.123+02:00","name":"sample","owner":{"kind":"service_account","name":"sample"},"permission_mode":"ask","phase":"failed","purpose":"general","repositories":[{"cloned":false,"name":"sample","provider":"forgejo","url":"sample"}],"suspended":false,"title":"sample","title_source":"auto","visibility":"team_view"}]',
+            '[{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","is_owner":true,"last_activity_at":"2023-12-31T23:59:59.999-05:30","name":"sample","owner":{"kind":"user","name":"sample"},"permission_mode":"auto","phase":"suspended","purpose":"automated","repositories":[{"cloned":true,"name":"sample","provider":"gitlab","url":"sample"}],"suspended":false,"title":"sample","title_source":"agent","visibility":"team_view"}]',
         )
         call(
-            client.code.sessions.list,
+            client.code.sessions.code_list_organization_sessions,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions"
+            ],
+        )
+
+    def test_code_list_sessions(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '[{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","is_owner":true,"last_activity_at":"2023-12-31T23:59:59.999-05:30","name":"sample","owner":{"kind":"user","name":"sample"},"permission_mode":"auto","phase":"suspended","purpose":"automated","repositories":[{"cloned":true,"name":"sample","provider":"gitlab","url":"sample"}],"suspended":false,"title":"sample","title_source":"agent","visibility":"team_view"}]',
+        )
+        call(
+            client.code.sessions.code_list_sessions,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
         )
@@ -36,7 +53,7 @@ class CodeSessionsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_owner":false,"last_activity_at":"2024-03-15T10:30:45.123+02:00","name":"sample","owner":{"kind":"service_account","name":"sample"},"permission_mode":"ask","phase":"failed","purpose":"general","repositories":[{"cloned":false,"name":"sample","provider":"forgejo","url":"sample"}],"suspended":false,"title":"sample","title_source":"auto","visibility":"team_view","failed_prompts":-9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":false}',
+            '{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","is_owner":true,"last_activity_at":"2023-12-31T23:59:59.999-05:30","name":"sample","owner":{"kind":"user","name":"sample"},"permission_mode":"auto","phase":"suspended","purpose":"automated","repositories":[{"cloned":true,"name":"sample","provider":"gitlab","url":"sample"}],"suspended":false,"title":"sample","title_source":"agent","visibility":"team_view","failed_prompts":9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":true}',
         )
         call(
             client.code.sessions.create,
@@ -55,7 +72,7 @@ class CodeSessionsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_owner":false,"last_activity_at":"2024-03-15T10:30:45.123+02:00","name":"sample","owner":{"kind":"service_account","name":"sample"},"permission_mode":"ask","phase":"failed","purpose":"general","repositories":[{"cloned":false,"name":"sample","provider":"forgejo","url":"sample"}],"suspended":false,"title":"sample","title_source":"auto","visibility":"team_view","failed_prompts":-9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":false}',
+            '{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","is_owner":true,"last_activity_at":"2023-12-31T23:59:59.999-05:30","name":"sample","owner":{"kind":"user","name":"sample"},"permission_mode":"auto","phase":"suspended","purpose":"automated","repositories":[{"cloned":true,"name":"sample","provider":"gitlab","url":"sample"}],"suspended":false,"title":"sample","title_source":"agent","visibility":"team_view","failed_prompts":9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":true}',
         )
         call(
             client.code.sessions.retrieve,
@@ -89,7 +106,7 @@ class CodeSessionsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_owner":false,"last_activity_at":"2024-03-15T10:30:45.123+02:00","name":"sample","owner":{"kind":"service_account","name":"sample"},"permission_mode":"ask","phase":"failed","purpose":"general","repositories":[{"cloned":false,"name":"sample","provider":"forgejo","url":"sample"}],"suspended":false,"title":"sample","title_source":"auto","visibility":"team_view","failed_prompts":-9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":false}',
+            '{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","is_owner":true,"last_activity_at":"2023-12-31T23:59:59.999-05:30","name":"sample","owner":{"kind":"user","name":"sample"},"permission_mode":"auto","phase":"suspended","purpose":"automated","repositories":[{"cloned":true,"name":"sample","provider":"gitlab","url":"sample"}],"suspended":false,"title":"sample","title_source":"agent","visibility":"team_view","failed_prompts":9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":true}',
         )
         call(
             client.code.sessions.update,
@@ -215,7 +232,7 @@ class CodeSessionsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_owner":false,"last_activity_at":"2024-03-15T10:30:45.123+02:00","name":"sample","owner":{"kind":"service_account","name":"sample"},"permission_mode":"ask","phase":"failed","purpose":"general","repositories":[{"cloned":false,"name":"sample","provider":"forgejo","url":"sample"}],"suspended":false,"title":"sample","title_source":"auto","visibility":"team_view","failed_prompts":-9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":false}',
+            '{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","is_owner":true,"last_activity_at":"2023-12-31T23:59:59.999-05:30","name":"sample","owner":{"kind":"user","name":"sample"},"permission_mode":"auto","phase":"suspended","purpose":"automated","repositories":[{"cloned":true,"name":"sample","provider":"gitlab","url":"sample"}],"suspended":false,"title":"sample","title_source":"agent","visibility":"team_view","failed_prompts":9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":true}',
         )
         call(
             client.code.sessions.fork,
@@ -326,7 +343,7 @@ class CodeSessionsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_owner":false,"last_activity_at":"2024-03-15T10:30:45.123+02:00","name":"sample","owner":{"kind":"service_account","name":"sample"},"permission_mode":"ask","phase":"failed","purpose":"general","repositories":[{"cloned":false,"name":"sample","provider":"forgejo","url":"sample"}],"suspended":false,"title":"sample","title_source":"auto","visibility":"team_view","failed_prompts":-9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":false}',
+            '{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","is_owner":true,"last_activity_at":"2023-12-31T23:59:59.999-05:30","name":"sample","owner":{"kind":"user","name":"sample"},"permission_mode":"auto","phase":"suspended","purpose":"automated","repositories":[{"cloned":true,"name":"sample","provider":"gitlab","url":"sample"}],"suspended":false,"title":"sample","title_source":"agent","visibility":"team_view","failed_prompts":9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":true}',
         )
         call(
             client.code.sessions.retry,

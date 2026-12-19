@@ -16,6 +16,8 @@ pub struct ApiErrorBody {
 
     pub organization_id: Option<String>,
 
+    pub organization_wide: Option<bool>,
+
     pub required_permission: Option<String>,
 
     pub resource: Option<String>,
@@ -34,6 +36,7 @@ impl ApiErrorBody {
             errors: None,
             message: None,
             organization_id: None,
+            organization_wide: None,
             required_permission: None,
             resource: None,
             extra: serde_json::Map::new(),
@@ -49,8 +52,9 @@ impl crate::models::codec::Decode for ApiErrorBody {
         let field_2 = fields.optional("errors")?;
         let field_3 = fields.optional("message")?;
         let field_4 = fields.optional("organization_id")?;
-        let field_5 = fields.optional("required_permission")?;
-        let field_6 = fields.optional("resource")?;
+        let field_5 = fields.optional("organization_wide")?;
+        let field_6 = fields.optional("required_permission")?;
+        let field_7 = fields.optional("resource")?;
         let rest = fields.rest()?;
         Ok(Self {
             code: field_0,
@@ -58,8 +62,9 @@ impl crate::models::codec::Decode for ApiErrorBody {
             errors: field_2,
             message: field_3,
             organization_id: field_4,
-            required_permission: field_5,
-            resource: field_6,
+            organization_wide: field_5,
+            required_permission: field_6,
+            resource: field_7,
             extra: rest,
         })
     }
@@ -75,6 +80,7 @@ impl crate::models::codec::Encode for ApiErrorBody {
         crate::models::codec::put_some(out, "errors", &self.errors)?;
         crate::models::codec::put_some(out, "message", &self.message)?;
         crate::models::codec::put_some(out, "organization_id", &self.organization_id)?;
+        crate::models::codec::put_some(out, "organization_wide", &self.organization_wide)?;
         crate::models::codec::put_some(out, "required_permission", &self.required_permission)?;
         crate::models::codec::put_some(out, "resource", &self.resource)?;
         crate::models::codec::flatten(out, &self.extra)

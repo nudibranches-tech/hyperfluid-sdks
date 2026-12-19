@@ -578,6 +578,23 @@ func (a *Authorization) CreateOrganizationUserGrant(ctx context.Context, organiz
 	return &out, nil
 }
 
+// ListOrganizationUserRoleBindings sends GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings.
+func (a *Authorization) ListOrganizationUserRoleBindings(ctx context.Context, userID uuid.UUID, organizationID uuid.UUID, opts ...RequestOption) ([]MemberRoleBinding, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/users/{user_id}/role-bindings", opts)
+	req.SetStyledPathParam("user_id", userID, "simple", false)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out []MemberRoleBinding
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListOrganizationUserRoles sends GET /api/v1/organizations/{organization_id}/users/{user_id}/roles.
 func (a *Authorization) ListOrganizationUserRoles(ctx context.Context, userID uuid.UUID, organizationID uuid.UUID, opts ...RequestOption) ([]Role, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/users/{user_id}/roles", opts)

@@ -39,6 +39,8 @@ public final class CodeSessions {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final CodeSessionsAccessAsks accessAsks;
+
     private final CodeSessionsByName byName;
 
     private final CodeSessionsFiles files;
@@ -60,6 +62,8 @@ public final class CodeSessions {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
 
+        this.accessAsks = new CodeSessionsAccessAsks(client);
+
         this.byName = new CodeSessionsByName(client);
 
         this.files = new CodeSessionsFiles(client);
@@ -80,6 +84,15 @@ public final class CodeSessions {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code access_asks} operations.
+     *
+     * @return the operations
+     */
+    public CodeSessionsAccessAsks accessAsks() {
+        return accessAsks;
     }
 
     /**
@@ -137,64 +150,158 @@ public final class CodeSessions {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
+     * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
      * @return the response body
      */
-    public List<CodeSessionSummary> list(final UUID organizationId, final UUID harborId) {
-        return list(
-                organizationId, harborId, CodeSessionsListOptions.none(), RequestOptions.none());
+    public List<CodeSessionSummary> codeListOrganizationSessions(final UUID organizationId) {
+        return codeListOrganizationSessions(
+                organizationId,
+                CodeSessionsCodeListOrganizationSessionsOptions.none(),
+                RequestOptions.none());
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
+     * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
      * @param options the optional parameters
      * @return the response body
      */
-    public List<CodeSessionSummary> list(
-            final UUID organizationId, final UUID harborId, final CodeSessionsListOptions options) {
-        return list(organizationId, harborId, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<CodeSessionSummary> list(
-            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
-        return list(organizationId, harborId, CodeSessionsListOptions.none(), requestOptions);
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<CodeSessionSummary> list(
+    public List<CodeSessionSummary> codeListOrganizationSessions(
             final UUID organizationId,
-            final UUID harborId,
-            final CodeSessionsListOptions options,
+            final CodeSessionsCodeListOrganizationSessionsOptions options) {
+        return codeListOrganizationSessions(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<CodeSessionSummary> codeListOrganizationSessions(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return codeListOrganizationSessions(
+                organizationId,
+                CodeSessionsCodeListOrganizationSessionsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<CodeSessionSummary> codeListOrganizationSessions(
+            final UUID organizationId,
+            final CodeSessionsCodeListOrganizationSessionsOptions options,
             final RequestOptions requestOptions) {
-        return exchangeList(organizationId, harborId, options, requestOptions).send();
+        return exchangeCodeListOrganizationSessions(organizationId, options, requestOptions).send();
     }
 
-    HyperfluidHttpClient.Exchange<List<CodeSessionSummary>> exchangeList(
+    HyperfluidHttpClient.Exchange<List<CodeSessionSummary>> exchangeCodeListOrganizationSessions(
+            final UUID organizationId,
+            final CodeSessionsCodeListOrganizationSessionsOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("code/sessions");
+        CodeSessionScope value1 = options.scope().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("scope", Utils.serializeQueryParam(value1));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .options(requestOptions)
+                .returning(new TypeReference<List<CodeSessionSummary>>() {});
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public List<CodeSessionSummary> codeListSessions(
+            final UUID organizationId, final UUID harborId) {
+        return codeListSessions(
+                organizationId,
+                harborId,
+                CodeSessionsCodeListSessionsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public List<CodeSessionSummary> codeListSessions(
             final UUID organizationId,
             final UUID harborId,
-            final CodeSessionsListOptions options,
+            final CodeSessionsCodeListSessionsOptions options) {
+        return codeListSessions(organizationId, harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<CodeSessionSummary> codeListSessions(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return codeListSessions(
+                organizationId,
+                harborId,
+                CodeSessionsCodeListSessionsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<CodeSessionSummary> codeListSessions(
+            final UUID organizationId,
+            final UUID harborId,
+            final CodeSessionsCodeListSessionsOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeCodeListSessions(organizationId, harborId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<List<CodeSessionSummary>> exchangeCodeListSessions(
+            final UUID organizationId,
+            final UUID harborId,
+            final CodeSessionsCodeListSessionsOptions options,
             final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         Objects.requireNonNull(harborId, "harbor_id");
@@ -1599,6 +1706,15 @@ public final class CodeSessions {
         private WithRawResponse() {}
 
         /**
+         * The {@code access_asks} operations.
+         *
+         * @return the operations
+         */
+        public CodeSessionsAccessAsks.WithRawResponse accessAsks() {
+            return CodeSessions.this.accessAsks.withRawResponse();
+        }
+
+        /**
          * The {@code by_name} operations.
          *
          * @return the operations
@@ -1653,18 +1769,77 @@ public final class CodeSessions {
         }
 
         /**
+         * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<CodeSessionSummary>> codeListOrganizationSessions(
+                final UUID organizationId) {
+            return codeListOrganizationSessions(
+                    organizationId,
+                    CodeSessionsCodeListOrganizationSessionsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<CodeSessionSummary>> codeListOrganizationSessions(
+                final UUID organizationId,
+                final CodeSessionsCodeListOrganizationSessionsOptions options) {
+            return codeListOrganizationSessions(organizationId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<CodeSessionSummary>> codeListOrganizationSessions(
+                final UUID organizationId, final RequestOptions requestOptions) {
+            return codeListOrganizationSessions(
+                    organizationId,
+                    CodeSessionsCodeListOrganizationSessionsOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/code/sessions}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<CodeSessionSummary>> codeListOrganizationSessions(
+                final UUID organizationId,
+                final CodeSessionsCodeListOrganizationSessionsOptions options,
+                final RequestOptions requestOptions) {
+            return CodeSessions.this
+                    .exchangeCodeListOrganizationSessions(organizationId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
          * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions}.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
          * @return the status, headers and body
          */
-        public ApiResponse<List<CodeSessionSummary>> list(
+        public ApiResponse<List<CodeSessionSummary>> codeListSessions(
                 final UUID organizationId, final UUID harborId) {
-            return list(
+            return codeListSessions(
                     organizationId,
                     harborId,
-                    CodeSessionsListOptions.none(),
+                    CodeSessionsCodeListSessionsOptions.none(),
                     RequestOptions.none());
         }
 
@@ -1676,11 +1851,11 @@ public final class CodeSessions {
          * @param options the optional parameters
          * @return the status, headers and body
          */
-        public ApiResponse<List<CodeSessionSummary>> list(
+        public ApiResponse<List<CodeSessionSummary>> codeListSessions(
                 final UUID organizationId,
                 final UUID harborId,
-                final CodeSessionsListOptions options) {
-            return list(organizationId, harborId, options, RequestOptions.none());
+                final CodeSessionsCodeListSessionsOptions options) {
+            return codeListSessions(organizationId, harborId, options, RequestOptions.none());
         }
 
         /**
@@ -1691,11 +1866,15 @@ public final class CodeSessions {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<List<CodeSessionSummary>> list(
+        public ApiResponse<List<CodeSessionSummary>> codeListSessions(
                 final UUID organizationId,
                 final UUID harborId,
                 final RequestOptions requestOptions) {
-            return list(organizationId, harborId, CodeSessionsListOptions.none(), requestOptions);
+            return codeListSessions(
+                    organizationId,
+                    harborId,
+                    CodeSessionsCodeListSessionsOptions.none(),
+                    requestOptions);
         }
 
         /**
@@ -1707,13 +1886,13 @@ public final class CodeSessions {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<List<CodeSessionSummary>> list(
+        public ApiResponse<List<CodeSessionSummary>> codeListSessions(
                 final UUID organizationId,
                 final UUID harborId,
-                final CodeSessionsListOptions options,
+                final CodeSessionsCodeListSessionsOptions options,
                 final RequestOptions requestOptions) {
             return CodeSessions.this
-                    .exchangeList(organizationId, harborId, options, requestOptions)
+                    .exchangeCodeListSessions(organizationId, harborId, options, requestOptions)
                     .sendRaw();
         }
 

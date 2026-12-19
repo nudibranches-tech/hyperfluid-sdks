@@ -222,6 +222,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>get_data_container</c> operations.</summary>
     IGetDataContainerApi GetDataContainer { get; }
 
+    /// <summary>The <c>get_invitation_access</c> operations.</summary>
+    IGetInvitationAccessApi GetInvitationAccess { get; }
+
     /// <summary>The <c>get_invitation_preview</c> operations.</summary>
     IGetInvitationPreviewApi GetInvitationPreview { get; }
 
@@ -471,6 +474,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>unified_catalog</c> operations.</summary>
     IUnifiedCatalogApi UnifiedCatalog { get; }
 
+    /// <summary>The <c>update_invitation_access</c> operations.</summary>
+    IUpdateInvitationAccessApi UpdateInvitationAccess { get; }
+
     /// <summary>The <c>user_attributes</c> operations.</summary>
     IUserAttributesApi UserAttributes { get; }
 
@@ -604,6 +610,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         FakerUpdateTable = new(_transport);
         ForgejoRunners = new(_transport);
         GetDataContainer = new(_transport);
+        GetInvitationAccess = new(_transport);
         GetInvitationPreview = new(_transport);
         GetSignupPageCopy = new(_transport);
         GetSignupPageSettings = new(_transport);
@@ -687,6 +694,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         TokenUsage = new(_transport);
         TrinoConnectors = new(_transport);
         UnifiedCatalog = new(_transport);
+        UpdateInvitationAccess = new(_transport);
         UserAttributes = new(_transport);
         UserPools = new(_transport);
         VerifySignupRequest = new(_transport);
@@ -782,6 +790,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         FakerUpdateTable = new(_transport);
         ForgejoRunners = new(_transport);
         GetDataContainer = new(_transport);
+        GetInvitationAccess = new(_transport);
         GetInvitationPreview = new(_transport);
         GetSignupPageCopy = new(_transport);
         GetSignupPageSettings = new(_transport);
@@ -865,6 +874,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         TokenUsage = new(_transport);
         TrinoConnectors = new(_transport);
         UnifiedCatalog = new(_transport);
+        UpdateInvitationAccess = new(_transport);
         UserAttributes = new(_transport);
         UserPools = new(_transport);
         VerifySignupRequest = new(_transport);
@@ -1243,6 +1253,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public GetDataContainerApi GetDataContainer { get; }
 
     IGetDataContainerApi IHyperfluidClient.GetDataContainer => GetDataContainer;
+
+    /// <summary>The <c>get_invitation_access</c> operations.</summary>
+    public GetInvitationAccessApi GetInvitationAccess { get; }
+
+    IGetInvitationAccessApi IHyperfluidClient.GetInvitationAccess => GetInvitationAccess;
 
     /// <summary>The <c>get_invitation_preview</c> operations.</summary>
     public GetInvitationPreviewApi GetInvitationPreview { get; }
@@ -1662,6 +1677,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public UnifiedCatalogApi UnifiedCatalog { get; }
 
     IUnifiedCatalogApi IHyperfluidClient.UnifiedCatalog => UnifiedCatalog;
+
+    /// <summary>The <c>update_invitation_access</c> operations.</summary>
+    public UpdateInvitationAccessApi UpdateInvitationAccess { get; }
+
+    IUpdateInvitationAccessApi IHyperfluidClient.UpdateInvitationAccess => UpdateInvitationAccess;
 
     /// <summary>The <c>user_attributes</c> operations.</summary>
     public UserAttributesApi UserAttributes { get; }

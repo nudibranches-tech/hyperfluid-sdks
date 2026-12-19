@@ -9,14 +9,31 @@ namespace Hyperfluid.Tests;
 public class CodeSessionsTests
 {
     [Fact]
-    public async Task List()
+    public async Task CodeListOrganizationSessions()
     {
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"is_owner\":false,\"last_activity_at\":\"2024-03-15T10:30:45.123+02:00\",\"name\":\"sample\",\"owner\":{\"kind\":\"service_account\",\"name\":\"sample\"},\"permission_mode\":\"ask\",\"phase\":\"failed\",\"purpose\":\"general\",\"repositories\":[{\"cloned\":false,\"name\":\"sample\",\"provider\":\"forgejo\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"auto\",\"visibility\":\"team_view\"}]"
+            "[{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"is_owner\":true,\"last_activity_at\":\"2023-12-31T23:59:59.999-05:30\",\"name\":\"sample\",\"owner\":{\"kind\":\"user\",\"name\":\"sample\"},\"permission_mode\":\"auto\",\"phase\":\"suspended\",\"purpose\":\"automated\",\"repositories\":[{\"cloned\":true,\"name\":\"sample\",\"provider\":\"gitlab\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"agent\",\"visibility\":\"team_view\"}]"
         );
-        await mock.Client.Code.Sessions.ListAsync(
+        await mock.Client.Code.Sessions.CodeListOrganizationSessionsAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[] { "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task CodeListSessions()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "[{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"is_owner\":true,\"last_activity_at\":\"2023-12-31T23:59:59.999-05:30\",\"name\":\"sample\",\"owner\":{\"kind\":\"user\",\"name\":\"sample\"},\"permission_mode\":\"auto\",\"phase\":\"suspended\",\"purpose\":\"automated\",\"repositories\":[{\"cloned\":true,\"name\":\"sample\",\"provider\":\"gitlab\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"agent\",\"visibility\":\"team_view\"}]"
+        );
+        await mock.Client.Code.Sessions.CodeListSessionsAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
         );
@@ -35,7 +52,7 @@ public class CodeSessionsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"is_owner\":false,\"last_activity_at\":\"2024-03-15T10:30:45.123+02:00\",\"name\":\"sample\",\"owner\":{\"kind\":\"service_account\",\"name\":\"sample\"},\"permission_mode\":\"ask\",\"phase\":\"failed\",\"purpose\":\"general\",\"repositories\":[{\"cloned\":false,\"name\":\"sample\",\"provider\":\"forgejo\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"auto\",\"visibility\":\"team_view\",\"failed_prompts\":-9007199254740993,\"queued_prompts\":-9007199254740993,\"retry_pending\":false}"
+            "{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"is_owner\":true,\"last_activity_at\":\"2023-12-31T23:59:59.999-05:30\",\"name\":\"sample\",\"owner\":{\"kind\":\"user\",\"name\":\"sample\"},\"permission_mode\":\"auto\",\"phase\":\"suspended\",\"purpose\":\"automated\",\"repositories\":[{\"cloned\":true,\"name\":\"sample\",\"provider\":\"gitlab\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"agent\",\"visibility\":\"team_view\",\"failed_prompts\":9007199254740993,\"queued_prompts\":-9007199254740993,\"retry_pending\":true}"
         );
         await mock.Client.Code.Sessions.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -57,7 +74,7 @@ public class CodeSessionsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"is_owner\":false,\"last_activity_at\":\"2024-03-15T10:30:45.123+02:00\",\"name\":\"sample\",\"owner\":{\"kind\":\"service_account\",\"name\":\"sample\"},\"permission_mode\":\"ask\",\"phase\":\"failed\",\"purpose\":\"general\",\"repositories\":[{\"cloned\":false,\"name\":\"sample\",\"provider\":\"forgejo\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"auto\",\"visibility\":\"team_view\",\"failed_prompts\":-9007199254740993,\"queued_prompts\":-9007199254740993,\"retry_pending\":false}"
+            "{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"is_owner\":true,\"last_activity_at\":\"2023-12-31T23:59:59.999-05:30\",\"name\":\"sample\",\"owner\":{\"kind\":\"user\",\"name\":\"sample\"},\"permission_mode\":\"auto\",\"phase\":\"suspended\",\"purpose\":\"automated\",\"repositories\":[{\"cloned\":true,\"name\":\"sample\",\"provider\":\"gitlab\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"agent\",\"visibility\":\"team_view\",\"failed_prompts\":9007199254740993,\"queued_prompts\":-9007199254740993,\"retry_pending\":true}"
         );
         await mock.Client.Code.Sessions.RetrieveAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -97,7 +114,7 @@ public class CodeSessionsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"is_owner\":false,\"last_activity_at\":\"2024-03-15T10:30:45.123+02:00\",\"name\":\"sample\",\"owner\":{\"kind\":\"service_account\",\"name\":\"sample\"},\"permission_mode\":\"ask\",\"phase\":\"failed\",\"purpose\":\"general\",\"repositories\":[{\"cloned\":false,\"name\":\"sample\",\"provider\":\"forgejo\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"auto\",\"visibility\":\"team_view\",\"failed_prompts\":-9007199254740993,\"queued_prompts\":-9007199254740993,\"retry_pending\":false}"
+            "{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"is_owner\":true,\"last_activity_at\":\"2023-12-31T23:59:59.999-05:30\",\"name\":\"sample\",\"owner\":{\"kind\":\"user\",\"name\":\"sample\"},\"permission_mode\":\"auto\",\"phase\":\"suspended\",\"purpose\":\"automated\",\"repositories\":[{\"cloned\":true,\"name\":\"sample\",\"provider\":\"gitlab\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"agent\",\"visibility\":\"team_view\",\"failed_prompts\":9007199254740993,\"queued_prompts\":-9007199254740993,\"retry_pending\":true}"
         );
         await mock.Client.Code.Sessions.UpdateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -244,7 +261,7 @@ public class CodeSessionsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"is_owner\":false,\"last_activity_at\":\"2024-03-15T10:30:45.123+02:00\",\"name\":\"sample\",\"owner\":{\"kind\":\"service_account\",\"name\":\"sample\"},\"permission_mode\":\"ask\",\"phase\":\"failed\",\"purpose\":\"general\",\"repositories\":[{\"cloned\":false,\"name\":\"sample\",\"provider\":\"forgejo\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"auto\",\"visibility\":\"team_view\",\"failed_prompts\":-9007199254740993,\"queued_prompts\":-9007199254740993,\"retry_pending\":false}"
+            "{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"is_owner\":true,\"last_activity_at\":\"2023-12-31T23:59:59.999-05:30\",\"name\":\"sample\",\"owner\":{\"kind\":\"user\",\"name\":\"sample\"},\"permission_mode\":\"auto\",\"phase\":\"suspended\",\"purpose\":\"automated\",\"repositories\":[{\"cloned\":true,\"name\":\"sample\",\"provider\":\"gitlab\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"agent\",\"visibility\":\"team_view\",\"failed_prompts\":9007199254740993,\"queued_prompts\":-9007199254740993,\"retry_pending\":true}"
         );
         await mock.Client.Code.Sessions.ForkAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -375,7 +392,7 @@ public class CodeSessionsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"is_owner\":false,\"last_activity_at\":\"2024-03-15T10:30:45.123+02:00\",\"name\":\"sample\",\"owner\":{\"kind\":\"service_account\",\"name\":\"sample\"},\"permission_mode\":\"ask\",\"phase\":\"failed\",\"purpose\":\"general\",\"repositories\":[{\"cloned\":false,\"name\":\"sample\",\"provider\":\"forgejo\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"auto\",\"visibility\":\"team_view\",\"failed_prompts\":-9007199254740993,\"queued_prompts\":-9007199254740993,\"retry_pending\":false}"
+            "{\"access\":{\"can_delete\":false,\"can_fork\":false,\"can_manage\":true,\"can_prompt\":true,\"can_read_transcript\":false},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"is_owner\":true,\"last_activity_at\":\"2023-12-31T23:59:59.999-05:30\",\"name\":\"sample\",\"owner\":{\"kind\":\"user\",\"name\":\"sample\"},\"permission_mode\":\"auto\",\"phase\":\"suspended\",\"purpose\":\"automated\",\"repositories\":[{\"cloned\":true,\"name\":\"sample\",\"provider\":\"gitlab\",\"url\":\"sample\"}],\"suspended\":false,\"title\":\"sample\",\"title_source\":\"agent\",\"visibility\":\"team_view\",\"failed_prompts\":9007199254740993,\"queued_prompts\":-9007199254740993,\"retry_pending\":true}"
         );
         await mock.Client.Code.Sessions.RetryAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

@@ -473,6 +473,24 @@ class AuthorizationTest {
     }
 
     @Test
+    void listOrganizationUserRoleBindings() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "[{\"role_id\":\"00000000-0000-0000-0000-000000000000\",\"role_is_system\":true,\"role_name\":\"sample\",\"scope\":{\"type\":\"organization\"},\"source\":\"sample\"}]");
+        mock.client
+                .authorization()
+                .listOrganizationUserRoleBindings(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of(
+                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/role-bindings"),
+                mock.requests);
+    }
+
+    @Test
     void listOrganizationUserRoles() throws Exception {
         PerseidMock mock =
                 new PerseidMock(

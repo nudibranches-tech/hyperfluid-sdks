@@ -19,6 +19,8 @@ type APIErrorBody struct {
 
 	OrganizationID *string `json:"organization_id,omitempty"`
 
+	OrganizationWide *bool `json:"organization_wide,omitempty"`
+
 	RequiredPermission *string `json:"required_permission,omitempty"`
 
 	Resource *string `json:"resource,omitempty"`
@@ -38,7 +40,7 @@ func (v *APIErrorBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "code", "error", "errors", "message", "organization_id", "required_permission", "resource")
+	v.ExtraFields = extraFields(fields, "code", "error", "errors", "message", "organization_id", "organization_wide", "required_permission", "resource")
 	return nil
 }
 
