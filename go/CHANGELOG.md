@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.23.3](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/go/v0.23.2...go/v0.23.3) (2026-12-19)
+
+
+### Features
+
+* **api:** add `GET /api/v1/organizations/{organization_id}/inference/sites`, `GET /api/v1/organizations/{organization_id}/inference/usage-by-site`, `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks` ([8b8f10d](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/8b8f10db58f69fa56bbbb55a52abaf1b52d91ef2))
+* **api:** update `GET /api/v1/organizations/{organization_id}/api-keys`, `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`, `GET /api/v1/orgs/{organization_id}/security-policies`, `PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}`, `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` and 4 more ([8b8f10d](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/8b8f10db58f69fa56bbbb55a52abaf1b52d91ef2))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#84](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/84)) ([8b8f10d](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/8b8f10db58f69fa56bbbb55a52abaf1b52d91ef2))
+
 ## [0.23.2](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/go/v0.23.1...go/v0.23.2) (2026-12-19)
 
 
