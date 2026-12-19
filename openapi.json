@@ -22994,7 +22994,7 @@
             }
           },
           "400": {
-            "description": "The name is empty, too long or reserved for platform-managed keys, a scope is not `model:*` or `model:<name>`, a ceiling or the lane is invalid, harbor_id is not an environment of the organization the caller can read, or it is missing while the organization has environment token budgets",
+            "description": "The name is empty, too long or reserved for platform-managed keys, a scope is not `model:*` or `model:<name>`, a ceiling or the lane is invalid, a data tag is malformed or there are more than 8, harbor_id is not an environment of the organization the caller can read, or it is missing while the organization has environment token budgets",
             "content": {
               "application/json": {
                 "schema": {
@@ -23004,7 +23004,7 @@
             }
           },
           "403": {
-            "description": "Not a member, quota reached, or the organization does not have the AI Gateway",
+            "description": "Not a member, quota reached, the organization does not have the AI Gateway, or data tags were sent without the api_key:set_data_tags permission",
             "content": {
               "application/json": {
                 "schema": {
@@ -24990,7 +24990,7 @@
             }
           },
           "422": {
-            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue; or a `placement` group that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or that a volume's storage does not serve (`STORAGE_NOT_SERVING`, also on `persistence` for a new volume)",
+            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue; or a `placement` group that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or that a volume's storage does not serve (`STORAGE_NOT_SERVING`, also on `persistence` for a new volume); or `network.external_networks` naming a network that does not exist (`EXTERNAL_NETWORK_NOT_FOUND`), is closed to the environment (`EXTERNAL_NETWORK_NOT_ALLOWED`), does not offer a destination (`EXTERNAL_NETWORK_DESTINATION_NOT_OFFERED`), is listed twice (`EXTERNAL_NETWORK_DUPLICATE`) or needs the Kata runtime (`EXTERNAL_NETWORK_REQUIRES_KATA`); or a scale-up past the range an attached network already gave the app (`EXTERNAL_NETWORK_RANGE_TOO_SMALL`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -34386,7 +34386,7 @@
             }
           },
           "403": {
-            "description": "Organization capacity quota exceeded, or the volume backend is not granted to the environment; or `port_forward: true` while the platform keeps port forwarding off for container apps (code `PORT_FORWARD_DISABLED`); or `restore_from` without `volume_backup:restore`, naming another user's workstation point, naming a point of another app the caller may not update (`container_app:update` on it), or naming a point of the source control forge or of an app installed from a template",
+            "description": "Organization capacity quota exceeded, or the volume backend is not granted to the environment; or `port_forward: true` while the platform keeps port forwarding off for container apps (code `PORT_FORWARD_DISABLED`); or `restore_from` without `volume_backup:restore`, naming another user's workstation point, naming a point of another app the caller may not update (`container_app:update` on it), or naming a point of the source control forge or of an app installed from a template; or `network.external_networks` without `external_network:attach` on the environment (code `EXTERNAL_NETWORK_ATTACH_FORBIDDEN`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -34416,7 +34416,7 @@
             }
           },
           "422": {
-            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue; or a `placement_group` that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or whose storage would not serve it (`STORAGE_NOT_SERVING`)",
+            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue; or a `placement_group` that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or whose storage would not serve it (`STORAGE_NOT_SERVING`); or `network.external_networks` naming a network that does not exist (`EXTERNAL_NETWORK_NOT_FOUND`), is closed to the environment (`EXTERNAL_NETWORK_NOT_ALLOWED`), does not offer a destination (`EXTERNAL_NETWORK_DESTINATION_NOT_OFFERED`), is listed twice (`EXTERNAL_NETWORK_DUPLICATE`) or needs the Kata runtime (`EXTERNAL_NETWORK_REQUIRES_KATA`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -45357,7 +45357,7 @@
             }
           },
           "422": {
-            "description": "Invalid `name` (1 to 60 characters, a lowercase DNS label, codes `length` and `regex`; code `ambiguous_name` when it ends with `-cd` or `-importer` or contains `-cd-`, which would make its objects' names those of another virtual machine, when a virtual machine of the environment named `<name>-cd`, `<name>-importer` or `<name>-cd-…` exists, or when a volume of the environment adopted the root disk of an earlier virtual machine of that name) or `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`, `reserved_port`); `root_disk_volume_backend` is not ready (`VolumeBackendNotReady`), does not exist or does not serve virtual machines; or a `placement_group` that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or whose storage would not serve it (`STORAGE_NOT_SERVING`); or a `desktop` with `user_data_secret_name` (`DESKTOP_USER_DATA_CONFLICT`), an installer image (`DESKTOP_IMAGE_NOT_DISK`), `network_ports` or `port_forward: true` (`DESKTOP_NETWORK_MANAGED`), or a channel its security rule forbids (`DESKTOP_POLICY_FORBIDS`)",
+            "description": "Invalid `name` (1 to 60 characters, a lowercase DNS label, codes `length` and `regex`; code `ambiguous_name` when it ends with `-cd` or `-importer` or contains `-cd-`, which would make its objects' names those of another virtual machine, when a virtual machine of the environment named `<name>-cd`, `<name>-importer` or `<name>-cd-…` exists, or when a volume of the environment adopted the root disk of an earlier virtual machine of that name) or `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`, `reserved_port`, `reserved_udp_port`); `root_disk_volume_backend` is not ready (`VolumeBackendNotReady`), does not exist or does not serve virtual machines; or a `placement_group` that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or whose storage would not serve it (`STORAGE_NOT_SERVING`); or a `desktop` with `user_data_secret_name` (`DESKTOP_USER_DATA_CONFLICT`), an installer image (`DESKTOP_IMAGE_NOT_DISK`), `network_ports` or `port_forward: true` (`DESKTOP_NETWORK_MANAGED`), or a channel its security rule forbids (`DESKTOP_POLICY_FORBIDS`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -58297,6 +58297,171 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/inference/sites": {
+      "get": {
+        "tags": [
+          "Token Usage"
+        ],
+        "summary": "The sites serving a shared model, with their certifications and whether\nthey are the organization's own.",
+        "description": "The implicit local site is listed when the model runs in the cluster and a\nlocal site name is configured.",
+        "operationId": "list_model_sites",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "description": "The shared model's name.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelSitesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No model given",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have the AI Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The federation's sites could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/inference/usage-by-site": {
+      "get": {
+        "tags": [
+          "Token Usage"
+        ],
+        "summary": "Tokens and requests of the organization per serving site and route reason.",
+        "description": "Read from the hourly rollup, so it lags by up to an hour and covers up to\nthe last 400 days. Usage the gateway did not attribute to a site comes back\nas a row with neither `site` nor `route_reason`.",
+        "operationId": "get_usage_by_site",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Start of the window, RFC 3339.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "End of the window (exclusive), RFC 3339, after `from`.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageBySiteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed window (`from` not before `to`, or more than 5 minutes ahead)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -79738,7 +79903,7 @@
             }
           },
           "422": {
-            "description": "Invalid `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`, `reserved_port`), or invalid `resources` (`resources.cpu`: `invalid_cpu`; `resources.memory`: `invalid_memory`; `resources.disk`: `invalid_disk` (also any disk change once the root disk was handed over to a volume), `disk_shrink`), or a root disk growth on a backend that cannot expand a volume, or invalid `media` (`too_many_media`, `invalid_media_name`, `reserved_media_name` (also for a new name whose import objects a virtual machine `<vm>-cd-<media>` or `<vm>-cd-<media>-importer` of the environment holds), `duplicate_media_name`, `not_an_iso`, `image_not_available`, `media_in_use`), `boot_order` (`invalid_boot_order`) or `boot_disk.volume_name` (`boot_disk_is_data_disk`), or a `placement` group that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or that a volume's storage does not serve, or a volume bound inside machines the group does not have, cannot follow (`STORAGE_NOT_SERVING`); or any `network_ports` / `port_forward: true` on a virtual desktop (code `DESKTOP_NETWORK_MANAGED`)",
+            "description": "Invalid `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`, `reserved_port`, `reserved_udp_port`), or invalid `resources` (`resources.cpu`: `invalid_cpu`; `resources.memory`: `invalid_memory`; `resources.disk`: `invalid_disk` (also any disk change once the root disk was handed over to a volume), `disk_shrink`), or a root disk growth on a backend that cannot expand a volume, or invalid `media` (`too_many_media`, `invalid_media_name`, `reserved_media_name` (also for a new name whose import objects a virtual machine `<vm>-cd-<media>` or `<vm>-cd-<media>-importer` of the environment holds), `duplicate_media_name`, `not_an_iso`, `image_not_available`, `media_in_use`), `boot_order` (`invalid_boot_order`) or `boot_disk.volume_name` (`boot_disk_is_data_disk`), or a `placement` group that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or that a volume's storage does not serve, or a volume bound inside machines the group does not have, cannot follow (`STORAGE_NOT_SERVING`); or any `network_ports` / `port_forward: true` on a virtual desktop (code `DESKTOP_NETWORK_MANAGED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -82848,6 +83013,76 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks": {
+      "get": {
+        "tags": [
+          "ContainerApps"
+        ],
+        "operationId": "list_external_networks",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The external networks this environment may attach container apps to, with the destinations each offers. Never the VLAN, the parent interface or the nodes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListExternalNetworksResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: needs `external_network:attach` on the environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization or environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -93395,6 +93630,13 @@
             "type": "string",
             "format": "uuid",
             "description": "The Keycloak subject of the member who created the key. Only the\ncreator may ask for a higher limit on it (ADR-0077,\n`API_KEY_NOT_OWNED`), so the console compares it with the reader's."
+          },
+          "data_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The data tags bound to the key at creation (ADR-0098). Fixed for the\nlife of the key."
           },
           "default_lane": {
             "type": "string",
@@ -106195,6 +106437,22 @@
             "type": "boolean",
             "description": "Whether internet-facing routes are enabled for this app. Reflects the live CRD\nvalue so the edit dialog can prefill the current state."
           },
+          "external_networks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalNetworkAttachment"
+            },
+            "description": "The external networks (ADR-0093) the app is attached to, as written in\n`spec.network.externalNetworks`. Absent when none.",
+            "nullable": true
+          },
+          "external_networks_status": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalNetworkAttachmentStatus"
+            },
+            "description": "What the operator observes of each attachment\n(`status.externalNetworks`): the range carved, the pods' addresses, the\nrules digest and the `Attached` condition. Absent until it reports.",
+            "nullable": true
+          },
           "file_mounts": {
             "type": "array",
             "items": {
@@ -106402,6 +106660,20 @@
           "port": {
             "type": "string",
             "description": "Name of the `network.ports` entry serving the metrics endpoint\n(e.g. `metrics`). Must be a declared port; the operator resolves it to\nthe container port number."
+          }
+        }
+      },
+      "ContainerAppNetworkInput": {
+        "type": "object",
+        "description": "The `network` object of a create or patch request. Only the external\nnetworks live here; the other network fields of the request stay flat.",
+        "properties": {
+          "external_networks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalNetworkAttachment"
+            },
+            "description": "The external networks (ADR-0093) the app is attached to, with the\ndestinations of each it may reach. Needs `external_network:attach` on\nthe environment whenever it is set or changed. On create, absent or\nempty means none. On patch, absent leaves the attachments untouched and\nan empty list detaches every network. Refused with 422\n`EXTERNAL_NETWORK_NOT_FOUND`, `EXTERNAL_NETWORK_NOT_ALLOWED`,\n`EXTERNAL_NETWORK_DESTINATION_NOT_OFFERED`, `EXTERNAL_NETWORK_DUPLICATE`\nor `EXTERNAL_NETWORK_REQUIRES_KATA`.",
+            "nullable": true
           }
         }
       },
@@ -108150,6 +108422,14 @@
           "name"
         ],
         "properties": {
+          "data_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Data tags bound to the key (ADR-0098), for example `sante`: every call\nmade with the key is served only by sites that meet what the tag\nrequires. Each matches `^[a-z0-9][a-z0-9-]{0,31}$`, at most 8. Needs\nthe `api_key:set_data_tags` permission (403 without it). Whether a tag\nexists is the gateway's to say: an unknown tag answers\n`400 unknown_data_tag` on the first call. Absent or empty: no tag.",
+            "nullable": true
+          },
           "default_lane": {
             "type": "string",
             "description": "The lane (`interactive` or `batch`) the key's calls take when the call\nnames none.",
@@ -108227,6 +108507,13 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "data_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The data tags bound to the key (ADR-0098)."
           },
           "expires_at": {
             "type": "string",
@@ -108670,6 +108957,10 @@
           "name": {
             "type": "string",
             "description": "Display name shown in the console, at most 255 characters. Several apps\nmay share one; only `slug` is unique."
+          },
+          "network": {
+            "$ref": "#/components/schemas/ContainerAppNetworkInput",
+            "nullable": true
           },
           "persistence": {
             "type": "array",
@@ -119062,6 +119353,52 @@
           }
         }
       },
+      "ExternalDestinationPortResponse": {
+        "type": "object",
+        "description": "One port a destination is reachable on.",
+        "required": [
+          "port",
+          "protocol"
+        ],
+        "properties": {
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "protocol": {
+            "type": "string",
+            "description": "Always `TCP`."
+          }
+        }
+      },
+      "ExternalDestinationResponse": {
+        "type": "object",
+        "description": "One destination of a network an app may be allowed to reach.",
+        "required": [
+          "name",
+          "cidr",
+          "ports",
+          "description"
+        ],
+        "properties": {
+          "cidr": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalDestinationPortResponse"
+            }
+          }
+        }
+      },
       "ExternalEgressPathResponse": {
         "type": "object",
         "description": "One custom egress host's path, as the operator rendered it: open or\nclosed, and why (`EgressOpen`, `DisabledBySecurityRule`,\n`SecurityRuleUnknown`, `ClusterAddress`, `NodeAddress`,\n`ClusterAddressesUnknown`, `TaskNamespacePending`, `HostRefused`,\n`PortsRefused`, `DuplicateHost`).",
@@ -119088,6 +119425,122 @@
           },
           "reason": {
             "type": "string"
+          }
+        }
+      },
+      "ExternalNetworkAttachment": {
+        "type": "object",
+        "description": "One attachment of a container app to an external network\n(`spec.network.externalNetworks[]`). Absent or empty list means none.",
+        "required": [
+          "network"
+        ],
+        "properties": {
+          "destinations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of the destinations of that network the app may reach. Absent or\nempty: none, the app gets an address and reaches nothing.\nDistinct: a list set, enforced by the apiserver at no CEL cost."
+          },
+          "network": {
+            "type": "string",
+            "description": "`metadata.name` of the `ExternalNetwork`."
+          }
+        }
+      },
+      "ExternalNetworkAttachmentStatus": {
+        "type": "object",
+        "description": "Observed state of one attachment (`status.externalNetworks[]`), written by\nthe operator only.",
+        "required": [
+          "network"
+        ],
+        "properties": {
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "`Attached`, with the reasons of `conditions::reasons`.",
+            "nullable": true
+          },
+          "network": {
+            "type": "string"
+          },
+          "pods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalNetworkPodAddress"
+            },
+            "description": "Pods holding an address, as the agent's leases report.",
+            "nullable": true
+          },
+          "range": {
+            "type": "string",
+            "description": "The CIDR carved for the app. Absent until an allocation exists.",
+            "nullable": true
+          },
+          "rulesDigest": {
+            "type": "string",
+            "description": "Digest of the rules rendered in the NAD (`sha256:<hex>`).",
+            "nullable": true
+          }
+        }
+      },
+      "ExternalNetworkPodAddress": {
+        "type": "object",
+        "description": "One address a pod of the app holds on the network.",
+        "required": [
+          "name",
+          "address",
+          "mac"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "mac": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ExternalNetworkResponse": {
+        "type": "object",
+        "description": "An external network the environment may attach apps to.",
+        "required": [
+          "name",
+          "subnet",
+          "destinations",
+          "ready"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "destinations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalDestinationResponse"
+            }
+          },
+          "display_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "The network id: what `network.external_networks[].network` names."
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "Whether the platform declared the network usable now."
+          },
+          "subnet": {
+            "type": "string",
+            "description": "The VLAN's IPv4 subnet."
           }
         }
       },
@@ -128746,6 +129199,20 @@
           }
         }
       },
+      "ListExternalNetworksResponse": {
+        "type": "object",
+        "required": [
+          "external_networks"
+        ],
+        "properties": {
+          "external_networks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalNetworkResponse"
+            }
+          }
+        }
+      },
       "ListMyVirtualDesktopsResponse": {
         "type": "object",
         "required": [
@@ -132415,6 +132882,83 @@
             "format": "int32",
             "description": "Total desired replicas",
             "minimum": 0
+          }
+        }
+      },
+      "ModelSiteView": {
+        "type": "object",
+        "description": "Wire shape of [`ModelSite`] with the share as a percentage, so the console\ndoes not format a fraction.",
+        "required": [
+          "site",
+          "home",
+          "certifications",
+          "backends_ready",
+          "backends_total",
+          "reachable"
+        ],
+        "properties": {
+          "backends_ready": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "backends_total": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "certifications": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "display_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "home": {
+            "type": "boolean"
+          },
+          "lendable_percent": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Percent of the site's capacity other organizations may hold, 0 to 100.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "reachable": {
+            "type": "boolean"
+          },
+          "region": {
+            "type": "string",
+            "nullable": true
+          },
+          "site": {
+            "type": "string"
+          }
+        }
+      },
+      "ModelSitesResponse": {
+        "type": "object",
+        "description": "The organization's own certifications are not an input: the response only\never reports what the platform asserted on a site.",
+        "required": [
+          "model",
+          "sites"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelSiteView"
+            }
           }
         }
       },
@@ -136836,6 +137380,10 @@
             "$ref": "#/components/schemas/ContainerAppMetrics",
             "nullable": true
           },
+          "network": {
+            "$ref": "#/components/schemas/ContainerAppNetworkInput",
+            "nullable": true
+          },
           "persistence": {
             "type": "array",
             "items": {
@@ -137652,6 +138200,7 @@
           "api_key:update_any",
           "api_key:read",
           "api_key:delete",
+          "api_key:set_data_tags",
           "user:invite",
           "user:read",
           "user:update",
@@ -137745,7 +138294,8 @@
           "sql_engine_table:drop",
           "argocd:read",
           "argocd:operate",
-          "argocd:delete"
+          "argocd:delete",
+          "external_network:attach"
         ]
       },
       "PermissionLevel": {
@@ -150574,6 +151124,7 @@
           "dev_workstations_service_link_consumer",
           "port_forward",
           "virtual_machines_port_forward",
+          "virtual_machines_udp_under_strict_mesh",
           "container_apps_port_forward",
           "managed_postgresql_port_forward",
           "key_value_caches_port_forward",
@@ -150613,7 +151164,11 @@
           "user_pools_social_connections",
           "user_pools_organization_connections",
           "hfctl_device_login",
-          "airflow_custom_egress"
+          "airflow_custom_egress",
+          "inference_overflow_federation",
+          "inference_overflow_external",
+          "inference_required_certifications",
+          "inference_client_tags"
         ]
       },
       "SecurityPolicyValue": {
@@ -153350,6 +153905,39 @@
           "label": {
             "type": "string",
             "description": "1 to 60 characters."
+          }
+        }
+      },
+      "SiteUsage": {
+        "type": "object",
+        "description": "Tokens and requests served by one site for one reason, in a window.",
+        "required": [
+          "input_tokens",
+          "output_tokens",
+          "request_count"
+        ],
+        "properties": {
+          "input_tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "output_tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "request_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "route_reason": {
+            "type": "string",
+            "description": "`home`, `overflow_saturated`, `overflow_unhealthy`, `constraint` or\n`fallback`. Absent like `site`.",
+            "nullable": true
+          },
+          "site": {
+            "type": "string",
+            "description": "The site's public alias. Absent: usage the gateway did not attribute to\na site (federation off, or before it was turned on).",
+            "nullable": true
           }
         }
       },
@@ -160149,6 +160737,30 @@
           },
           "suspend": {
             "type": "boolean"
+          }
+        }
+      },
+      "UsageBySiteResponse": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "rows"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SiteUsage"
+            }
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
