@@ -16086,6 +16086,16 @@
               }
             }
           },
+          "409": {
+            "description": "The invitation's access can no longer be given (`INVITATION_ACCESS_WITHDRAWN`), was edited meanwhile (`INVITATION_ACCESS_CHANGED`), or the organization has no owner yet (`ORGANIZATION_HAS_NO_OWNER`); the invitation stays pending",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -16348,6 +16358,16 @@
               }
             }
           },
+          "409": {
+            "description": "The invitation's access can no longer be given (`INVITATION_ACCESS_WITHDRAWN`), was edited meanwhile (`INVITATION_ACCESS_CHANGED`), or the organization has no owner yet (`ORGANIZATION_HAS_NO_OWNER`); the invitation stays pending",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -16428,7 +16448,7 @@
             }
           },
           "409": {
-            "description": "User with this email already exists, please log in to accept",
+            "description": "User with this email already exists, please log in to accept; or the invitation's access can no longer be given (`INVITATION_ACCESS_WITHDRAWN`), was edited meanwhile (`INVITATION_ACCESS_CHANGED`), or the organization has no owner yet (`ORGANIZATION_HAS_NO_OWNER`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -23981,6 +24001,59 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/code/sessions": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_list_organization_sessions",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CodeSessionScope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The sessions of every environment where the caller holds `code_session:read`, as each environment's own listing returns them, each with its `environment`; newest activity first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CodeSessionSummary"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/compute-docks/{compute_dock_id}/ssh/sign": {
       "post": {
         "tags": [
@@ -28065,6 +28138,7 @@
           {
             "name": "name",
             "in": "query",
+            "description": "Exact name.",
             "required": false,
             "schema": {
               "type": "string",
@@ -28074,6 +28148,17 @@
           {
             "name": "slug",
             "in": "query",
+            "description": "Exact slug.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "A substring of the name or the slug, case-insensitive. Combines with the exact filters.",
             "required": false,
             "schema": {
               "type": "string",
@@ -31151,6 +31236,466 @@
           },
           "404": {
             "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_list_access_asks",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "What the session's agent asked for, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CodeAccessAsk"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_file_access_ask",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileCodeAccessAskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Every permission was already asked and is waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CodeAccessAsk"
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Asked; permissions already waiting keep their open ask",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CodeAccessAsk"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown permission, invalid scope or reason, or no permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the session's own service account asks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Too many asks waiting (`TOO_MANY_PENDING_ASKS`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/acknowledge": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_acknowledge_access_asks",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcknowledgeCodeAccessAsksRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "The messages still queued under these ids are withdrawn; an id no longer current is ignored"
+          },
+          "403": {
+            "description": "Not the session's own account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/approve": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_approve_access_ask",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "ask_id",
+            "in": "path",
+            "description": "Access ask id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveCodeAccessAskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Granted to the session's identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeAccessAsk"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A scope wider than asked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not the owner, a permission never given to an agent, or the owner does not hold the access themselves (`OWNER_LACKS_ACCESS`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session or ask",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already decided (`ASK_ALREADY_DECIDED`), asked by an account the session no longer runs as (`ASK_IDENTITY_CHANGED`), held through a grant managed in IAM (`GRANT_MANAGED_ELSEWHERE`), or revoked while granted because the owner lost it (`ASK_REVOKED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/deny": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_deny_access_ask",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "ask_id",
+            "in": "path",
+            "description": "Access ask id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DenyCodeAccessAskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeAccessAsk"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not the owner",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session or ask",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already decided (`ASK_ALREADY_DECIDED`) or asked by an account the session no longer runs as (`ASK_IDENTITY_CHANGED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -57866,7 +58411,7 @@
             }
           },
           "403": {
-            "description": "Not allowed to invite members to this organization, `delivery: link` while the organization's `invitation_links` security policy is off, or the inviter does not hold the access of the invited role (`DELEGATION_NOT_HELD`)",
+            "description": "Not allowed to invite members to this organization, `delivery: link` while the organization's `invitation_links` security policy is off, an `access` with roles needs `user:update` and with groups `group:update` on top of `user:invite`, or the inviter does not hold the access they hand out (`DELEGATION_NOT_HELD`, naming the role and environment)",
             "content": {
               "application/json": {
                 "schema": {
@@ -57886,7 +58431,17 @@
             }
           },
           "409": {
-            "description": "User is already a member of the organization",
+            "description": "User is already a member of the organization, or an invitation to this email is already pending (`INVITATION_ALREADY_PENDING`: `fields[1]` is the pending invitation's id)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`access` is refused: `INVITATION_ACCESS_EMPTY` (no role and no group without `allow_empty`), `INVITATION_ACCESS_INVALID` (shape, caps, an id outside the organization), `OWNER_ORGANIZATION_ONLY`, `ROLE_INERT_ON_ENVIRONMENT`; `role_id` together with `access`; an unknown field",
             "content": {
               "application/json": {
                 "schema": {
@@ -57973,6 +58528,181 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/invitations/{invitation_id}/access": {
+      "get": {
+        "tags": [
+          "get_invitation_access"
+        ],
+        "summary": "What an invitation will give, whole: every environment of every role, with its id, name\nand slug, and every group. A legacy invitation shows its `role_id` as one\norganization-wide row.",
+        "operationId": "get_invitation_access",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "invitation_id",
+            "in": "path",
+            "description": "Invitation id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The invitation's access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationAccessView"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed to read this organization's members",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invitation not found in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "update_invitation_access"
+        ],
+        "summary": "Replaces the whole access of a pending invitation. Rows that stay keep their author;\nremoving a row is always allowed, adding one needs the rights to give it. A legacy\ninvitation becomes explicit: the list sent is all it will give from then on.",
+        "description": "Widening a `link` invitation (a row, an environment or a group added) replaces its token:\nthe old link stops working, and `invite_url` carries the new one when the editor may hand\nout every row, otherwise it is `null` and `token_rotated` is true.",
+        "operationId": "update_invitation_access",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "invitation_id",
+            "in": "path",
+            "description": "Invitation id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitationAccessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The invitation with its new access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatedInvitationAccess"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed to invite members, a role or a group of the request needs `user:update` or `group:update`, or the editor does not hold a row they added (`DELEGATION_NOT_HELD`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invitation not found in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The invitation is not pending (`INVITATION_NOT_PENDING`), or it was edited while this edit was being judged, more than once in a row: try again (`INVITATION_ACCESS_CHANGED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The access is refused (see `POST .../invitations`), or the invitation is the owner invitation (`OWNER_INVITATION_NOT_EDITABLE`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/invitations/{invitation_id}/link": {
       "post": {
         "tags": [
@@ -58014,7 +58744,7 @@
             }
           },
           "403": {
-            "description": "Not allowed to invite members to this organization, or the organization's `invitation_links` security policy is off",
+            "description": "Not allowed to invite members to this organization, the organization's `invitation_links` security policy is off, the actor does not hold every row of an explicit invitation (`DELEGATION_NOT_HELD`: remove the row with Edit access), or the invitation is the platform's owner invitation",
             "content": {
               "application/json": {
                 "schema": {
@@ -58025,6 +58755,16 @@
           },
           "404": {
             "description": "Invitation not found, already accepted, or declined (re-send it by email)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The invitation was edited while its access was being checked, more than once in a row: try again (`INVITATION_ACCESS_CHANGED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -58086,7 +58826,7 @@
             }
           },
           "403": {
-            "description": "Only owners can resend invitations",
+            "description": "Not allowed to invite members, the actor does not hold every row of an explicit invitation (`DELEGATION_NOT_HELD`: remove the row with Edit access), or the invitation is the platform's owner invitation",
             "content": {
               "application/json": {
                 "schema": {
@@ -58097,6 +58837,16 @@
           },
           "404": {
             "description": "Invitation not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The invitation was edited while its access was being checked, more than once in a row: try again (`INVITATION_ACCESS_CHANGED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -78221,6 +78971,79 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/users/{user_id}/role-bindings": {
+      "get": {
+        "tags": [
+          "Authorization"
+        ],
+        "operationId": "list_user_role_bindings",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One row per role binding of the member: organization-wide roles, roles on one environment, and roles reached through a group, with where each comes from (direct, invitation or group)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MemberRoleBinding"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the user is not in the organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/users/{user_id}/roles": {
       "get": {
         "tags": [
@@ -88129,6 +88952,14 @@
           }
         }
       },
+      "AccessMode": {
+        "type": "string",
+        "description": "How accepting an invitation gives access.",
+        "enum": [
+          "legacy",
+          "explicit"
+        ]
+      },
       "AccessOrigin": {
         "oneOf": [
           {
@@ -89512,6 +90343,23 @@
             "description": "1 to 100 entry ids. Ids that are not published entries are ignored.",
             "maxItems": 100,
             "minItems": 1
+          }
+        }
+      },
+      "AcknowledgeCodeAccessAsksRequest": {
+        "type": "object",
+        "description": "The resume messages the session's agent has read the decisions of.",
+        "required": [
+          "resume_ids"
+        ],
+        "properties": {
+          "resume_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "`resume_id`s of the asks whose decisions the agent read itself."
           }
         }
       },
@@ -93373,6 +94221,23 @@
           }
         }
       },
+      "ApproveCodeAccessAskRequest": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Narrower scopes than the one asked for, one grant each; absent keeps\nthe scope asked for.",
+            "nullable": true
+          }
+        }
+      },
       "Approver": {
         "oneOf": [
           {
@@ -95181,6 +96046,23 @@
           }
         }
       },
+      "AskedPermission": {
+        "type": "object",
+        "required": [
+          "permission"
+        ],
+        "properties": {
+          "permission": {
+            "type": "string",
+            "description": "The permission key a 403 named (`required_permission`)."
+          },
+          "scope": {
+            "type": "string",
+            "description": "The scope path the 403 named (`resource`); absent or blank is\norganization-wide.",
+            "nullable": true
+          }
+        }
+      },
       "Assignee": {
         "type": "object",
         "description": "Who must act: a person, a team, a role (with the team that holds it), or the AI on behalf of a\nperson.",
@@ -95217,6 +96099,61 @@
           "product_role",
           "ai"
         ]
+      },
+      "AssignmentScopeView": {
+        "type": "object",
+        "required": [
+          "type",
+          "environments"
+        ],
+        "properties": {
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvitationEnvironmentRef"
+            },
+            "description": "Every environment of the assignment; empty for the whole organization."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ScopeKind"
+          }
+        }
+      },
+      "AssignmentView": {
+        "type": "object",
+        "required": [
+          "role_id",
+          "role_name",
+          "scope",
+          "by_platform",
+          "from_legacy"
+        ],
+        "properties": {
+          "added_by": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Who put the role there (the earliest author when the rows of its environments differ).",
+            "nullable": true
+          },
+          "by_platform": {
+            "type": "boolean",
+            "description": "A platform administrator put it there."
+          },
+          "from_legacy": {
+            "type": "boolean",
+            "description": "Converted from a legacy `role_id` by an edit."
+          },
+          "role_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role_name": {
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/AssignmentScopeView"
+          }
+        }
       },
       "AssistFileForm": {
         "type": "object",
@@ -102348,6 +103285,97 @@
           }
         }
       },
+      "CodeAccessAsk": {
+        "type": "object",
+        "description": "One permission a session's agent asked its owner for, and what became of it.",
+        "required": [
+          "id",
+          "session_id",
+          "group_id",
+          "permission",
+          "reason",
+          "state",
+          "created_at"
+        ],
+        "properties": {
+          "agent_not_told": {
+            "type": "boolean",
+            "description": "On a decision's answer: the agent could not be told of it, the owner\nshould write to it.",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decided_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "decision_note": {
+            "type": "string",
+            "description": "The owner's note to the agent.",
+            "nullable": true
+          },
+          "granted_scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "On a granted ask, the scopes granted, the one asked for or narrower\nones; empty is organization-wide. The access lasts until the session is\ndeleted.",
+            "nullable": true
+          },
+          "group_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Shared by the permissions the agent asked for together."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner_can_grant": {
+            "type": "boolean",
+            "description": "On a pending ask listed by the session's owner who may decide it:\nwhether they hold the permission on the scope asked for, so they can\ngive it as asked.",
+            "nullable": true
+          },
+          "permission": {
+            "type": "string",
+            "description": "The permission key (`container_app:read`)."
+          },
+          "reason": {
+            "type": "string"
+          },
+          "resume_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The queued message that resumes the agent with its group's decisions,\nuntil delivered: the agent acknowledges it once it read them itself.",
+            "nullable": true
+          },
+          "scope": {
+            "type": "string",
+            "description": "The scope asked for; absent is organization-wide.",
+            "nullable": true
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "$ref": "#/components/schemas/CodeAccessAskStateDto"
+          }
+        }
+      },
+      "CodeAccessAskStateDto": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "granted",
+          "denied",
+          "cancelled",
+          "revoked"
+        ]
+      },
       "CodeAgentEvent": {
         "allOf": [
           {
@@ -103744,6 +104772,27 @@
           }
         }
       },
+      "CodeSessionEnvironmentDto": {
+        "type": "object",
+        "description": "The environment a listed session lives in.",
+        "required": [
+          "id",
+          "slug",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        }
+      },
       "CodeSessionNetwork": {
         "type": "object",
         "description": "The sandbox's network: what its profile opens and what was refused.",
@@ -103945,6 +104994,10 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "environment": {
+            "$ref": "#/components/schemas/CodeSessionEnvironmentDto",
+            "nullable": true
           },
           "expires_at": {
             "type": "string",
@@ -108793,6 +109846,10 @@
           "email"
         ],
         "properties": {
+          "access": {
+            "$ref": "#/components/schemas/InvitationAccessRequest",
+            "nullable": true
+          },
           "delivery": {
             "$ref": "#/components/schemas/InvitationDelivery"
           },
@@ -108802,6 +109859,7 @@
           "role_id": {
             "type": "string",
             "format": "uuid",
+            "description": "Deprecated, sent only when `access` is absent: the one organization-wide role of the\nprevious format, or the default role when empty. With `access` it is a 422.",
             "nullable": true
           }
         }
@@ -113426,6 +114484,16 @@
           "modify",
           "remove"
         ]
+      },
+      "DenyCodeAccessAskRequest": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "Told to the agent.",
+            "nullable": true
+          }
+        }
       },
       "DeploymentEvent": {
         "type": "object",
@@ -118344,6 +119412,26 @@
           "ref"
         ]
       },
+      "FileCodeAccessAskRequest": {
+        "type": "object",
+        "required": [
+          "permissions",
+          "reason"
+        ],
+        "properties": {
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AskedPermission"
+            },
+            "description": "The permissions asked for together, 1 to 10."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the agent needs them, shown to the owner. 1 to 2000 characters."
+          }
+        }
+      },
       "FileColumn": {
         "type": "object",
         "description": "A column of the file: its header as written, the id a field would take, and the kind of value\nit holds.",
@@ -120859,6 +121947,31 @@
           "name": {
             "type": "string",
             "nullable": true
+          }
+        }
+      },
+      "GroupView": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "by_platform"
+        ],
+        "properties": {
+          "added_by": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "by_platform": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -125884,6 +126997,96 @@
           }
         }
       },
+      "InvitationAccessRequest": {
+        "type": "object",
+        "description": "What an invitation gives, as the client writes it.",
+        "properties": {
+          "allow_empty": {
+            "type": "boolean",
+            "description": "Must be true to send no role and no group: an invitation that gives nothing is a\nmember with no access."
+          },
+          "assignments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvitationRoleAssignment"
+            },
+            "description": "At most 20; a role appears at most once."
+          },
+          "group_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "At most 20 groups of the organization."
+          }
+        },
+        "additionalProperties": false
+      },
+      "InvitationAccessSummary": {
+        "type": "object",
+        "description": "What an invitation will give, for the list and the public preview.",
+        "required": [
+          "mode",
+          "roles",
+          "group_count"
+        ],
+        "properties": {
+          "group_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "group_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every group, by name: at most `MAX_GROUPS`. Empty on the public preview."
+          },
+          "mode": {
+            "$ref": "#/components/schemas/AccessMode"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SummaryRole"
+            }
+          }
+        }
+      },
+      "InvitationAccessView": {
+        "type": "object",
+        "description": "Everything the editor needs to show and change the access of a pending invitation.",
+        "required": [
+          "mode",
+          "assignments",
+          "groups"
+        ],
+        "properties": {
+          "assignments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssignmentView"
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupView"
+            }
+          },
+          "legacy_role_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The `role_id` of a legacy invitation.",
+            "nullable": true
+          },
+          "mode": {
+            "$ref": "#/components/schemas/AccessMode"
+          }
+        }
+      },
       "InvitationCreate": {
         "type": "object",
         "required": [
@@ -125918,6 +127121,27 @@
           "failed",
           "not_configured"
         ]
+      },
+      "InvitationEnvironmentRef": {
+        "type": "object",
+        "description": "The environment of an assignment, with what the editor needs to show it.",
+        "required": [
+          "id",
+          "slug",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        }
       },
       "InvitationIdentityProvider": {
         "type": "object",
@@ -125978,6 +127202,10 @@
           "is_declined"
         ],
         "properties": {
+          "access_summary": {
+            "$ref": "#/components/schemas/InvitationAccessSummary",
+            "nullable": true
+          },
           "email": {
             "type": "string"
           },
@@ -126004,6 +127232,65 @@
             "type": "string"
           }
         }
+      },
+      "InvitationRoleAssignment": {
+        "type": "object",
+        "required": [
+          "role_id",
+          "scope"
+        ],
+        "properties": {
+          "role_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/InvitationScope"
+          }
+        },
+        "additionalProperties": false
+      },
+      "InvitationScope": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "organization"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "1 to 500 environments of the organization.",
+            "required": [
+              "harbor_ids",
+              "type"
+            ],
+            "properties": {
+              "harbor_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "environments"
+                ]
+              }
+            }
+          }
+        ],
+        "description": "Where a role applies. The client names environments by id only: the server reads the\nslug it binds to from the environment itself."
       },
       "IssueS3KeyRequest": {
         "type": "object",
@@ -130115,6 +131402,152 @@
             "type": "string"
           }
         }
+      },
+      "MemberRoleBinding": {
+        "type": "object",
+        "description": "One role binding of a member of an organization.",
+        "required": [
+          "source",
+          "role_id",
+          "role_name",
+          "role_is_system",
+          "scope"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "created_by": {
+            "type": "string",
+            "description": "Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or\n`system`; `None` when unknown.",
+            "nullable": true
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the binding ends; `None` lasts until revoked.",
+            "nullable": true
+          },
+          "grant_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The grant row; `None` for a `user_roles` membership that has no grant.",
+            "nullable": true
+          },
+          "group": {
+            "$ref": "#/components/schemas/MemberRoleGroup",
+            "nullable": true
+          },
+          "invitation_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The invitation that gave the binding, when one did.",
+            "nullable": true
+          },
+          "role_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role_is_system": {
+            "type": "boolean"
+          },
+          "role_name": {
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/MemberRoleScope"
+          },
+          "source": {
+            "type": "string",
+            "description": "`user_role` (an organization-wide role, with its mirror grant),\n`role_binding` (a role bound to the user at a scope) or\n`group_role_binding` (a role bound to a group the user belongs to)."
+          }
+        }
+      },
+      "MemberRoleGroup": {
+        "type": "object",
+        "description": "The group a role binding comes through.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "MemberRoleScope": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "The whole organization.",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "organization"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "One environment.",
+            "required": [
+              "id",
+              "slug",
+              "name",
+              "type"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "environment"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A scope path that names no environment of the organization.",
+            "required": [
+              "scope_path",
+              "type"
+            ],
+            "properties": {
+              "scope_path": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "other"
+                ]
+              }
+            }
+          }
+        ],
+        "description": "Where a role binding of a member applies."
       },
       "MemberRoles": {
         "type": "object",
@@ -134404,6 +135837,13 @@
           "email_status"
         ],
         "properties": {
+          "access_mode": {
+            "$ref": "#/components/schemas/AccessMode"
+          },
+          "access_summary": {
+            "$ref": "#/components/schemas/InvitationAccessSummary",
+            "nullable": true
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -148502,6 +149942,13 @@
           }
         }
       },
+      "ScopeKind": {
+        "type": "string",
+        "enum": [
+          "organization",
+          "environments"
+        ]
+      },
       "ScopedBucketRequest": {
         "type": "object",
         "required": [
@@ -148517,6 +149964,37 @@
               "type": "string"
             },
             "description": "Object-key prefixes the key is confined to within `bucket`. Empty means\nthe whole bucket. One grant set is written per prefix."
+          }
+        }
+      },
+      "ScopedRoleSummary": {
+        "type": "object",
+        "description": "A role a member holds on environments, for the members lists: the role, how many\nenvironments it applies to and the first few by name.",
+        "required": [
+          "role_id",
+          "role_name",
+          "environment_count",
+          "environment_names"
+        ],
+        "properties": {
+          "environment_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "environment_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The first three, by name."
+          },
+          "role_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role_name": {
+            "type": "string"
           }
         }
       },
@@ -153499,6 +154977,41 @@
           }
         }
       },
+      "SummaryRole": {
+        "type": "object",
+        "description": "One line of an invitation's summary: small, no ids.",
+        "required": [
+          "role_name",
+          "scope",
+          "environment_count",
+          "environment_names"
+        ],
+        "properties": {
+          "environment_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Environments the role applies to; 0 for the whole organization.",
+            "minimum": 0
+          },
+          "environment_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The first three, by name. Empty on the public preview."
+          },
+          "implicit_default": {
+            "type": "boolean",
+            "description": "The role is the default one of a legacy invitation that named none."
+          },
+          "role_name": {
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/ScopeKind"
+          }
+        }
+      },
       "SupportTicketEventResponse": {
         "type": "object",
         "description": "One timeline entry.\n\nOn the tenant plane `actor_display` has already been redacted to a generic\nlabel for a platform actor, and assignment rows are absent entirely — both\nin SQL, by `list_events_for_tenant`. Which member of the platform team\nacted is internal routing, exactly as it is on [`SupportTicketResponse`];\nthe timeline is the one surface where that could otherwise leak, because\n`PlatformAdminIdentity::actor()` is an email address.",
@@ -158413,6 +159926,35 @@
           }
         }
       },
+      "UpdatedInvitationAccess": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OrganizationInvitation"
+          },
+          {
+            "type": "object",
+            "required": [
+              "widened",
+              "token_rotated"
+            ],
+            "properties": {
+              "invite_url": {
+                "type": "string",
+                "nullable": true
+              },
+              "token_rotated": {
+                "type": "boolean",
+                "description": "The token changed: a link shared before no longer works."
+              },
+              "widened": {
+                "type": "boolean",
+                "description": "A row, an environment or a group was added."
+              }
+            }
+          }
+        ],
+        "description": "The answer of an edit of a pending invitation's access.\n\n`invite_url` is the new link of a `link` invitation whose token was rotated because the\nedit widened it, and only when the editor may hand out every row of the result."
+      },
       "UpgradeEdit": {
         "type": "object",
         "description": "\"Upgrade Yggdrasil UI 1.0 → 1.1\": a version the platform offers over the one the product's\n`yggdrasil.yaml` names, proposed with a product-wide look. It writes no Spec item: kept, it\nbecomes part of the Task the instruction builds.",
@@ -159087,14 +160629,38 @@
           {
             "type": "object",
             "required": [
-              "roles"
+              "roles",
+              "scoped_roles",
+              "group_count",
+              "group_names"
             ],
             "properties": {
+              "group_count": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Groups of the organization the member belongs to. A member with no role, no scoped\nrole and no group has no access.",
+                "minimum": 0
+              },
+              "group_names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The names of those groups, sorted."
+              },
               "roles": {
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/Role"
-                }
+                },
+                "description": "The member's organization-wide roles."
+              },
+              "scoped_roles": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ScopedRoleSummary"
+                },
+                "description": "The roles the member holds on environments only: each with how many environments it\napplies to and the first three by name."
               }
             }
           }
@@ -162927,6 +164493,10 @@
           },
           "resource": {
             "type": "string",
+            "nullable": true
+          },
+          "organization_wide": {
+            "type": "boolean",
             "nullable": true
           },
           "errors": {
