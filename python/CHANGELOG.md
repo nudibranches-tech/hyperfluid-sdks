@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.1](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/python/v0.18.0...python/v0.18.1) (2026-12-19)
+
+
+### Features
+
+* **api:** update `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}`, `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}`, `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}`, `DELETE /api/dev/workstations/{id}`, `DELETE /api/dev/workstations/{id}/agent/file` and 3308 more ([b432ed1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/b432ed11ee80fcf24917922adfeaa4ff70919cc1))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#82](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/82)) ([b432ed1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/b432ed11ee80fcf24917922adfeaa4ff70919cc1))
+
 ## [0.18.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/python/v0.17.0...python/v0.18.0) (2026-12-17)
 
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.23.2](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/go/v0.23.1...go/v0.23.2) (2026-12-19)
+
+
+### Features
+
+* **api:** update `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}`, `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}`, `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}`, `DELETE /api/dev/workstations/{id}`, `DELETE /api/dev/workstations/{id}/agent/file` and 3308 more ([b432ed1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/b432ed11ee80fcf24917922adfeaa4ff70919cc1))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#82](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/82)) ([b432ed1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/b432ed11ee80fcf24917922adfeaa4ff70919cc1))
+
 ## [0.23.1](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/go/v0.23.0...go/v0.23.1) (2026-12-18)
 
 
