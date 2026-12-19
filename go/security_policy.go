@@ -36,6 +36,7 @@ const (
 	SecurityPolicyDevWorkstationsServiceLinkConsumer  SecurityPolicy = "dev_workstations_service_link_consumer"
 	SecurityPolicyPortForward                         SecurityPolicy = "port_forward"
 	SecurityPolicyVirtualMachinesPortForward          SecurityPolicy = "virtual_machines_port_forward"
+	SecurityPolicyVirtualMachinesUDPUnderStrictMesh   SecurityPolicy = "virtual_machines_udp_under_strict_mesh"
 	SecurityPolicyContainerAppsPortForward            SecurityPolicy = "container_apps_port_forward"
 	SecurityPolicyManagedPostgresqlPortForward        SecurityPolicy = "managed_postgresql_port_forward"
 	SecurityPolicyKeyValueCachesPortForward           SecurityPolicy = "key_value_caches_port_forward"
@@ -76,6 +77,10 @@ const (
 	SecurityPolicyUserPoolsOrganizationConnections    SecurityPolicy = "user_pools_organization_connections"
 	SecurityPolicyHfctlDeviceLogin                    SecurityPolicy = "hfctl_device_login"
 	SecurityPolicyAirflowCustomEgress                 SecurityPolicy = "airflow_custom_egress"
+	SecurityPolicyInferenceOverflowFederation         SecurityPolicy = "inference_overflow_federation"
+	SecurityPolicyInferenceOverflowExternal           SecurityPolicy = "inference_overflow_external"
+	SecurityPolicyInferenceRequiredCertifications     SecurityPolicy = "inference_required_certifications"
+	SecurityPolicyInferenceClientTags                 SecurityPolicy = "inference_client_tags"
 )
 
 // AllSecurityPolicyValues lists every SecurityPolicy value known to this SDK version.
@@ -86,6 +91,7 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyDevWorkstationsServiceLinkConsumer,
 	SecurityPolicyPortForward,
 	SecurityPolicyVirtualMachinesPortForward,
+	SecurityPolicyVirtualMachinesUDPUnderStrictMesh,
 	SecurityPolicyContainerAppsPortForward,
 	SecurityPolicyManagedPostgresqlPortForward,
 	SecurityPolicyKeyValueCachesPortForward,
@@ -126,6 +132,10 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyUserPoolsOrganizationConnections,
 	SecurityPolicyHfctlDeviceLogin,
 	SecurityPolicyAirflowCustomEgress,
+	SecurityPolicyInferenceOverflowFederation,
+	SecurityPolicyInferenceOverflowExternal,
+	SecurityPolicyInferenceRequiredCertifications,
+	SecurityPolicyInferenceClientTags,
 }
 
 // String returns the wire representation of the value.

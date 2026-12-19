@@ -22,6 +22,51 @@ public interface ITokenUsageApi
     ITokenUsageTimeseriesApi Timeseries { get; }
 
     /// <summary>
+    /// The sites serving a shared model, with their certifications and whether
+    /// they are the organization's own.
+    /// </summary>
+    /// <remarks>
+    /// The implicit local site is listed when the model runs in the cluster and a
+    /// local site name is configured.
+    /// </remarks>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ModelSitesResponse> ListOrganizationInferenceSitesAsync(
+        Guid organizationId,
+        TokenUsageListOrganizationInferenceSitesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Tokens and requests of the organization per serving site and route reason.
+    /// </summary>
+    /// <remarks>
+    /// Read from the hourly rollup, so it lags by up to an hour and covers up to
+    /// the last 400 days. Usage the gateway did not attribute to a site comes back
+    /// as a row with neither <c>site</c> nor <c>route_reason</c>.
+    /// </remarks>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<UsageBySiteResponse> RetrieveOrganizationInferenceUsageBySiteAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationInferenceUsageBySiteOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// The organization's AI usage over a window, one row per model or principal.
     /// </summary>
     /// <remarks>
@@ -147,6 +192,30 @@ public interface ITokenUsageApiWithRawResponse
     /// <summary>The <c>timeseries</c> operations, returning the status and headers of the response with its body.</summary>
     ITokenUsageTimeseriesApiWithRawResponse Timeseries { get; }
 
+    /// <summary><see cref="ITokenUsageApi.ListOrganizationInferenceSitesAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ModelSitesResponse>> ListOrganizationInferenceSitesAsync(
+        Guid organizationId,
+        TokenUsageListOrganizationInferenceSitesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="ITokenUsageApi.RetrieveOrganizationInferenceUsageBySiteAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<UsageBySiteResponse>> RetrieveOrganizationInferenceUsageBySiteAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationInferenceUsageBySiteOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary><see cref="ITokenUsageApi.RetrieveOrganizationSapienceAiUsageBreakdownAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -238,6 +307,34 @@ public sealed partial class TokenUsageApi : ITokenUsageApi
     public TokenUsageTimeseriesApi Timeseries { get; }
 
     ITokenUsageTimeseriesApi ITokenUsageApi.Timeseries => Timeseries;
+
+    /// <inheritdoc/>
+    public async Task<ModelSitesResponse> ListOrganizationInferenceSitesAsync(
+        Guid organizationId,
+        TokenUsageListOrganizationInferenceSitesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListOrganizationInferenceSitesAsync(organizationId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<UsageBySiteResponse> RetrieveOrganizationInferenceUsageBySiteAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationInferenceUsageBySiteOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveOrganizationInferenceUsageBySiteAsync(organizationId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 
     /// <inheritdoc/>
     public async Task<AiUsageBreakdownResponse> RetrieveOrganizationSapienceAiUsageBreakdownAsync(
@@ -344,6 +441,82 @@ public sealed class TokenUsageApiWithRawResponse : ITokenUsageApiWithRawResponse
     public TokenUsageTimeseriesApiWithRawResponse Timeseries { get; }
 
     ITokenUsageTimeseriesApiWithRawResponse ITokenUsageApiWithRawResponse.Timeseries => Timeseries;
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ModelSitesResponse>> ListOrganizationInferenceSitesAsync(
+        Guid organizationId,
+        TokenUsageListOrganizationInferenceSitesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/inference/sites",
+            "token_usage.list_organization_inference_sites"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("model", options.Model);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ModelSitesResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<UsageBySiteResponse>> RetrieveOrganizationInferenceUsageBySiteAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationInferenceUsageBySiteOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/inference/usage-by-site",
+            "token_usage.retrieve_organization_inference_usage_by_site"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("from", options.From);
+        request.AddQuery("to", options.To);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.UsageBySiteResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
 
     /// <inheritdoc/>
     public Task<ApiResponse<AiUsageBreakdownResponse>> RetrieveOrganizationSapienceAiUsageBreakdownAsync(

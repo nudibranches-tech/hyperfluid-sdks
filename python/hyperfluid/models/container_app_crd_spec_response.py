@@ -16,6 +16,8 @@ if t.TYPE_CHECKING:
     from .cron_job_response import CronJobResponse
     from .custom_domain_response import CustomDomainResponse
     from .env_var_spec_response import EnvVarSpecResponse
+    from .external_network_attachment import ExternalNetworkAttachment
+    from .external_network_attachment_status import ExternalNetworkAttachmentStatus
     from .file_mount_response import FileMountResponse
     from .image_source import ImageSource
     from .image_source_status import ImageSourceStatus
@@ -128,6 +130,15 @@ class ContainerAppCrdSpecResponse(BaseModel):
     doesn't match any tier on the table exactly) — self-sufficient for the detail
     screen so it never has to invent a sold number from the catalog (#3631).
     `None` only when the live spec itself failed to parse."""
+
+    external_networks: list[ExternalNetworkAttachment] | None = None
+    """The external networks (ADR-0093) the app is attached to, as written in
+    `spec.network.externalNetworks`. Absent when none."""
+
+    external_networks_status: list[ExternalNetworkAttachmentStatus] | None = None
+    """What the operator observes of each attachment
+    (`status.externalNetworks`): the range carved, the pods' addresses, the
+    rules digest and the `Attached` condition. Absent until it reports."""
 
     health_check_path: str | None = None
 

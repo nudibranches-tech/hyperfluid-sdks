@@ -36,6 +36,14 @@ import {
   EnvVarSpecResponseSerializer,
 } from "./envVarSpecResponse.js";
 import {
+  type ExternalNetworkAttachment,
+  ExternalNetworkAttachmentSerializer,
+} from "./externalNetworkAttachment.js";
+import {
+  type ExternalNetworkAttachmentStatus,
+  ExternalNetworkAttachmentStatusSerializer,
+} from "./externalNetworkAttachmentStatus.js";
+import {
   type FileMountResponse,
   FileMountResponseSerializer,
 } from "./fileMountResponse.js";
@@ -107,6 +115,17 @@ export interface ContainerAppCrdSpecResponse {
    * value so the edit dialog can prefill the current state.
    */
   exposeToInternet: boolean;
+  /**
+   * The external networks (ADR-0093) the app is attached to, as written in
+   * `spec.network.externalNetworks`. Absent when none.
+   */
+  externalNetworks?: ExternalNetworkAttachment[] | null | undefined;
+  /**
+   * What the operator observes of each attachment
+   * (`status.externalNetworks`): the range carved, the pods' addresses, the
+   * rules digest and the `Attached` condition. Absent until it reports.
+   */
+  externalNetworksStatus?: ExternalNetworkAttachmentStatus[] | null | undefined;
   fileMounts: FileMountResponse[];
   healthCheckPath?: string | null | undefined;
   healthCheckPort?: number | null | undefined;
@@ -251,6 +270,8 @@ export const ContainerAppCrdSpecResponseSerializer = {
         "entitlement_cpu_millis",
         "env",
         "expose_to_internet",
+        "external_networks",
+        "external_networks_status",
         "file_mounts",
         "health_check_path",
         "health_check_port",
@@ -365,6 +386,26 @@ export const ContainerAppCrdSpecResponseSerializer = {
         path,
         "expose_to_internet"
       ),
+      externalNetworks:
+        json["external_networks"] != null
+          ? decodeList(
+              json["external_networks"],
+              path,
+              "external_networks",
+              (item: any, p: string, i: number) =>
+                ExternalNetworkAttachmentSerializer.parse(item, decodePath(p, i))
+            )
+          : json["external_networks"],
+      externalNetworksStatus:
+        json["external_networks_status"] != null
+          ? decodeList(
+              json["external_networks_status"],
+              path,
+              "external_networks_status",
+              (item: any, p: string, i: number) =>
+                ExternalNetworkAttachmentStatusSerializer.parse(item, decodePath(p, i))
+            )
+          : json["external_networks_status"],
       fileMounts: decodeList(
         json["file_mounts"],
         path,
@@ -521,6 +562,8 @@ export const ContainerAppCrdSpecResponseSerializer = {
         "entitlementCpuMillis",
         "env",
         "exposeToInternet",
+        "externalNetworks",
+        "externalNetworksStatus",
         "fileMounts",
         "healthCheckPath",
         "healthCheckPort",
@@ -581,6 +624,18 @@ export const ContainerAppCrdSpecResponseSerializer = {
       entitlement_cpu_millis: value.entitlementCpuMillis,
       env: value.env.map((item: any) => EnvVarSpecResponseSerializer.serialize(item)),
       expose_to_internet: value.exposeToInternet,
+      external_networks:
+        value.externalNetworks != null
+          ? value.externalNetworks.map((item: any) =>
+              ExternalNetworkAttachmentSerializer.serialize(item)
+            )
+          : value.externalNetworks,
+      external_networks_status:
+        value.externalNetworksStatus != null
+          ? value.externalNetworksStatus.map((item: any) =>
+              ExternalNetworkAttachmentStatusSerializer.serialize(item)
+            )
+          : value.externalNetworksStatus,
       file_mounts: value.fileMounts.map((item: any) =>
         FileMountResponseSerializer.serialize(item)
       ),

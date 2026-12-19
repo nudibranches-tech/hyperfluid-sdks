@@ -43,7 +43,7 @@ class AccessRequestsRequestsTest {
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.ExplainAccessBody.class,
-                                "{\"checks\":[{\"action\":\"domain_verification:update\"}]}"));
+                                "{\"checks\":[{\"action\":\"ontology:execute\"}]}"));
         assertEquals(
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/requests/explain"),

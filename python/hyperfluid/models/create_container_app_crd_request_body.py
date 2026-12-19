@@ -10,6 +10,10 @@ if t.TYPE_CHECKING:
     from .autoscaling_spec import AutoscalingSpec, AutoscalingSpecParam
     from .bucket_ref_input import BucketRefInput, BucketRefInputParam
     from .container_app_metrics import ContainerAppMetrics, ContainerAppMetricsParam
+    from .container_app_network_input import (
+        ContainerAppNetworkInput,
+        ContainerAppNetworkInputParam,
+    )
     from .container_app_port_input import (
         ContainerAppPortInput,
         ContainerAppPortInputParam,
@@ -116,6 +120,10 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     volumes by default. Capped at 4 entries."""
 
     metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET
+
+    network: ContainerAppNetworkInput | ContainerAppNetworkInputParam | None | Unset = (
+        UNSET
+    )
 
     persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None = None
     """Persistent volumes attached to the container. Each entry is reconciled
@@ -262,6 +270,8 @@ class CreateContainerAppCrdRequestBodyParam(
     volumes by default. Capped at 4 entries."""
 
     metrics: ContainerAppMetrics | ContainerAppMetricsParam | None
+
+    network: ContainerAppNetworkInput | ContainerAppNetworkInputParam | None
 
     persistence: t.Sequence[PersistenceInput | PersistenceInputParam]
     """Persistent volumes attached to the container. Each entry is reconciled

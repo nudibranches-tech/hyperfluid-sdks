@@ -774,7 +774,9 @@ pub use self::{
     terraform_registry::TerraformRegistry,
     token_usage::{
         TokenUsage, TokenUsageListByModelOptions, TokenUsageListByPrincipalOptions,
+        TokenUsageListOrganizationInferenceSitesOptions,
         TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions,
+        TokenUsageRetrieveOrganizationInferenceUsageBySiteOptions,
         TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions,
         TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions,
         TokenUsageRetrieveSummaryOptions,

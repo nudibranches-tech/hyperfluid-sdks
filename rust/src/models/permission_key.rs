@@ -172,6 +172,7 @@ pub enum PermissionKey {
     ApiKeyUpdateAny,
     ApiKeyRead,
     ApiKeyDelete,
+    ApiKeySetDataTags,
     UserInvite,
     UserRead,
     UserUpdate,
@@ -266,6 +267,7 @@ pub enum PermissionKey {
     ArgocdRead,
     ArgocdOperate,
     ArgocdDelete,
+    ExternalNetworkAttach,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -440,6 +442,7 @@ impl PermissionKey {
             Self::ApiKeyUpdateAny => "api_key:update_any",
             Self::ApiKeyRead => "api_key:read",
             Self::ApiKeyDelete => "api_key:delete",
+            Self::ApiKeySetDataTags => "api_key:set_data_tags",
             Self::UserInvite => "user:invite",
             Self::UserRead => "user:read",
             Self::UserUpdate => "user:update",
@@ -534,6 +537,7 @@ impl PermissionKey {
             Self::ArgocdRead => "argocd:read",
             Self::ArgocdOperate => "argocd:operate",
             Self::ArgocdDelete => "argocd:delete",
+            Self::ExternalNetworkAttach => "external_network:attach",
             Self::Unknown(value) => value,
         }
     }
@@ -707,6 +711,7 @@ impl From<&str> for PermissionKey {
             "api_key:update_any" => Self::ApiKeyUpdateAny,
             "api_key:read" => Self::ApiKeyRead,
             "api_key:delete" => Self::ApiKeyDelete,
+            "api_key:set_data_tags" => Self::ApiKeySetDataTags,
             "user:invite" => Self::UserInvite,
             "user:read" => Self::UserRead,
             "user:update" => Self::UserUpdate,
@@ -801,6 +806,7 @@ impl From<&str> for PermissionKey {
             "argocd:read" => Self::ArgocdRead,
             "argocd:operate" => Self::ArgocdOperate,
             "argocd:delete" => Self::ArgocdDelete,
+            "external_network:attach" => Self::ExternalNetworkAttach,
             other => Self::Unknown(other.to_owned()),
         }
     }

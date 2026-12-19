@@ -34,6 +34,9 @@ public final class CreateApiKeyResponse {
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
 
+    @JsonProperty("data_tags")
+    private List<String> dataTags;
+
     @JsonProperty("expires_at")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
@@ -59,6 +62,7 @@ public final class CreateApiKeyResponse {
 
     private CreateApiKeyResponse(Builder builder) {
         this.createdAt = builder.createdAt;
+        this.dataTags = Utils.copyList(builder.dataTags);
         this.expiresAt = builder.expiresAt;
         this.id = builder.id;
         this.key = builder.key;
@@ -85,6 +89,7 @@ public final class CreateApiKeyResponse {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.createdAt = createdAt;
+        builder.dataTags = Utils.mutableList(dataTags);
         builder.expiresAt = expiresAt;
         builder.id = id;
         builder.key = key;
@@ -102,6 +107,15 @@ public final class CreateApiKeyResponse {
      */
     public OffsetDateTime createdAt() {
         return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * The data tags bound to the key (ADR-0098).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> dataTags() {
+        return Optional.ofNullable(dataTags);
     }
 
     /**
@@ -187,6 +201,7 @@ public final class CreateApiKeyResponse {
         }
         CreateApiKeyResponse that = (CreateApiKeyResponse) o;
         return Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(dataTags, that.dataTags)
                 && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(id, that.id)
                 && Objects.equals(key, that.key)
@@ -199,7 +214,15 @@ public final class CreateApiKeyResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
-                createdAt, expiresAt, id, key, keyPrefix, name, scopes, additionalProperties);
+                createdAt,
+                dataTags,
+                expiresAt,
+                id,
+                key,
+                keyPrefix,
+                name,
+                scopes,
+                additionalProperties);
     }
 
     @Override
@@ -207,6 +230,8 @@ public final class CreateApiKeyResponse {
         return "CreateApiKeyResponse{"
                 + "createdAt="
                 + createdAt
+                + ", dataTags="
+                + dataTags
                 + ", expiresAt="
                 + expiresAt
                 + ", id="
@@ -227,6 +252,7 @@ public final class CreateApiKeyResponse {
     /** Builds {@link CreateApiKeyResponse}. */
     public static final class Builder {
         private OffsetDateTime createdAt;
+        private List<String> dataTags;
         private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
         private UUID id;
         private String key;
@@ -245,6 +271,31 @@ public final class CreateApiKeyResponse {
          */
         public Builder createdAt(OffsetDateTime createdAt) {
             this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * The data tags bound to the key (ADR-0098).
+         *
+         * @param dataTags the value
+         * @return this builder
+         */
+        public Builder dataTags(List<String> dataTags) {
+            this.dataTags = Utils.mutableList(dataTags);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code data_tags}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addDataTagsItem(String item) {
+            if (this.dataTags == null) {
+                this.dataTags = new ArrayList<>();
+            }
+            this.dataTags.add(item);
             return this;
         }
 

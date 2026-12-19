@@ -30,6 +30,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateApiKeyRequest {
+    @JsonProperty("data_tags")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<String>> dataTags = JsonField.missing();
+
     @JsonProperty("default_lane")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> defaultLane = JsonField.missing();
@@ -77,6 +81,7 @@ public final class CreateApiKeyRequest {
     private CreateApiKeyRequest() {}
 
     private CreateApiKeyRequest(Builder builder) {
+        this.dataTags = builder.dataTags.map(Utils::copyList);
         this.defaultLane = builder.defaultLane;
         this.expiresInDays = builder.expiresInDays;
         this.harborId = builder.harborId;
@@ -107,6 +112,7 @@ public final class CreateApiKeyRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.dataTags = dataTags.map(Utils::mutableList);
         builder.defaultLane = defaultLane;
         builder.expiresInDays = expiresInDays;
         builder.harborId = harborId;
@@ -120,6 +126,19 @@ public final class CreateApiKeyRequest {
         builder.slotTokens = slotTokens;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Data tags bound to the key (ADR-0098), for example <code>sante</code>: every call made with
+     * the key is served only by sites that meet what the tag requires. Each matches <code>
+     * ^[a-z0-9][a-z0-9-]{0,31}$</code>, at most 8. Needs the <code>api_key:set_data_tags</code>
+     * permission (403 without it). Whether a tag exists is the gateway's to say: an unknown tag
+     * answers <code>400 unknown_data_tag</code> on the first call. Absent or empty: no tag.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<String>> dataTags() {
+        return dataTags.asOptional();
     }
 
     /**
@@ -262,7 +281,8 @@ public final class CreateApiKeyRequest {
             return false;
         }
         CreateApiKeyRequest that = (CreateApiKeyRequest) o;
-        return Objects.equals(defaultLane, that.defaultLane)
+        return Objects.equals(dataTags, that.dataTags)
+                && Objects.equals(defaultLane, that.defaultLane)
                 && Objects.equals(expiresInDays, that.expiresInDays)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(maxLlmRpm, that.maxLlmRpm)
@@ -279,6 +299,7 @@ public final class CreateApiKeyRequest {
     @Override
     public int hashCode() {
         return Objects.hash(
+                dataTags,
                 defaultLane,
                 expiresInDays,
                 harborId,
@@ -296,7 +317,9 @@ public final class CreateApiKeyRequest {
     @Override
     public String toString() {
         return "CreateApiKeyRequest{"
-                + "defaultLane="
+                + "dataTags="
+                + dataTags
+                + ", defaultLane="
                 + defaultLane
                 + ", expiresInDays="
                 + expiresInDays
@@ -325,6 +348,7 @@ public final class CreateApiKeyRequest {
 
     /** Builds {@link CreateApiKeyRequest}. */
     public static final class Builder {
+        private JsonField<List<String>> dataTags = JsonField.missing();
         private JsonField<String> defaultLane = JsonField.missing();
         private JsonField<Integer> expiresInDays = JsonField.missing();
         private JsonField<UUID> harborId = JsonField.missing();
@@ -339,6 +363,37 @@ public final class CreateApiKeyRequest {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Data tags bound to the key (ADR-0098), for example <code>sante</code>: every call made
+         * with the key is served only by sites that meet what the tag requires. Each matches <code>
+         * ^[a-z0-9][a-z0-9-]{0,31}$</code>, at most 8. Needs the <code>api_key:set_data_tags</code>
+         * permission (403 without it). Whether a tag exists is the gateway's to say: an unknown tag
+         * answers <code>400 unknown_data_tag</code> on the first call. Absent or empty: no tag.
+         *
+         * @param dataTags the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder dataTags(List<String> dataTags) {
+            this.dataTags = JsonField.ofNullable(Utils.mutableList(dataTags));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code data_tags}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addDataTagsItem(String item) {
+            List<String> items = this.dataTags.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.dataTags = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
 
         /**
          * The lane (<code>interactive</code> or <code>batch</code>) the key's calls take when the

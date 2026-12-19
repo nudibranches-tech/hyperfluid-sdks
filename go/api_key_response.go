@@ -19,6 +19,10 @@ type APIKeyResponse struct {
 	// `API_KEY_NOT_OWNED`), so the console compares it with the reader's.
 	CreatedBy uuid.UUID `json:"created_by"`
 
+	// The data tags bound to the key at creation (ADR-0098). Fixed for the
+	// life of the key.
+	DataTags []string `json:"data_tags,omitzero"`
+
 	// The lane (`interactive` or `batch`) the key's calls take when the call
 	// names none.
 	DefaultLane *string `json:"default_lane,omitempty"`
@@ -96,7 +100,7 @@ func (v *APIKeyResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "created_by", "default_lane", "effective_max_llm_rpm", "effective_max_llm_tpm", "expires_at", "harbor_id", "id", "key_prefix", "last_used_at", "managed", "max_llm_rpm", "max_llm_tpm", "month_tokens", "name", "off_peak_only", "owner_name", "personal", "platform_max_llm_rpm", "platform_max_llm_tpm", "scopes", "slot_tokens")
+	v.ExtraFields = extraFields(fields, "created_at", "created_by", "data_tags", "default_lane", "effective_max_llm_rpm", "effective_max_llm_tpm", "expires_at", "harbor_id", "id", "key_prefix", "last_used_at", "managed", "max_llm_rpm", "max_llm_tpm", "month_tokens", "name", "off_peak_only", "owner_name", "personal", "platform_max_llm_rpm", "platform_max_llm_tpm", "scopes", "slot_tokens")
 	return nil
 }
 

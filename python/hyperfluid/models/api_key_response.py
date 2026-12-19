@@ -27,6 +27,10 @@ class ApiKeyResponse(BaseModel):
 
     scopes: list[str]
 
+    data_tags: list[str] | None = None
+    """The data tags bound to the key at creation (ADR-0098). Fixed for the
+    life of the key."""
+
     default_lane: str | None = None
     """The lane (`interactive` or `batch`) the key's calls take when the call
     names none."""

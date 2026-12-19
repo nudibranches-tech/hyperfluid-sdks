@@ -10,6 +10,14 @@ import (
 
 // CreateAPIKeyRequest is the CreateApiKeyRequest object of the Hyperfluid API.
 type CreateAPIKeyRequest struct {
+	// Data tags bound to the key (ADR-0098), for example `sante`: every call
+	// made with the key is served only by sites that meet what the tag
+	// requires. Each matches `^[a-z0-9][a-z0-9-]{0,31}$`, at most 8. Needs
+	// the `api_key:set_data_tags` permission (403 without it). Whether a tag
+	// exists is the gateway's to say: an unknown tag answers
+	// `400 unknown_data_tag` on the first call. Absent or empty: no tag.
+	DataTags []string `json:"data_tags,omitzero"`
+
 	// The lane (`interactive` or `batch`) the key's calls take when the call
 	// names none.
 	DefaultLane *string `json:"default_lane,omitempty"`
@@ -70,7 +78,7 @@ func (v *CreateAPIKeyRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "default_lane", "expires_in_days", "harbor_id", "max_llm_rpm", "max_llm_tpm", "month_tokens", "name", "off_peak_only", "personal", "scopes", "slot_tokens")
+	v.ExtraFields = extraFields(fields, "data_tags", "default_lane", "expires_in_days", "harbor_id", "max_llm_rpm", "max_llm_tpm", "month_tokens", "name", "off_peak_only", "personal", "scopes", "slot_tokens")
 	return nil
 }
 

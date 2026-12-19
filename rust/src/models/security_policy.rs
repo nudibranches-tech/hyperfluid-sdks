@@ -25,6 +25,7 @@ pub enum SecurityPolicy {
     DevWorkstationsServiceLinkConsumer,
     PortForward,
     VirtualMachinesPortForward,
+    VirtualMachinesUdpUnderStrictMesh,
     ContainerAppsPortForward,
     ManagedPostgresqlPortForward,
     KeyValueCachesPortForward,
@@ -65,6 +66,10 @@ pub enum SecurityPolicy {
     UserPoolsOrganizationConnections,
     HfctlDeviceLogin,
     AirflowCustomEgress,
+    InferenceOverflowFederation,
+    InferenceOverflowExternal,
+    InferenceRequiredCertifications,
+    InferenceClientTags,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -80,6 +85,7 @@ impl SecurityPolicy {
             Self::DevWorkstationsServiceLinkConsumer => "dev_workstations_service_link_consumer",
             Self::PortForward => "port_forward",
             Self::VirtualMachinesPortForward => "virtual_machines_port_forward",
+            Self::VirtualMachinesUdpUnderStrictMesh => "virtual_machines_udp_under_strict_mesh",
             Self::ContainerAppsPortForward => "container_apps_port_forward",
             Self::ManagedPostgresqlPortForward => "managed_postgresql_port_forward",
             Self::KeyValueCachesPortForward => "key_value_caches_port_forward",
@@ -120,6 +126,10 @@ impl SecurityPolicy {
             Self::UserPoolsOrganizationConnections => "user_pools_organization_connections",
             Self::HfctlDeviceLogin => "hfctl_device_login",
             Self::AirflowCustomEgress => "airflow_custom_egress",
+            Self::InferenceOverflowFederation => "inference_overflow_federation",
+            Self::InferenceOverflowExternal => "inference_overflow_external",
+            Self::InferenceRequiredCertifications => "inference_required_certifications",
+            Self::InferenceClientTags => "inference_client_tags",
             Self::Unknown(value) => value,
         }
     }
@@ -134,6 +144,7 @@ impl From<&str> for SecurityPolicy {
             "dev_workstations_service_link_consumer" => Self::DevWorkstationsServiceLinkConsumer,
             "port_forward" => Self::PortForward,
             "virtual_machines_port_forward" => Self::VirtualMachinesPortForward,
+            "virtual_machines_udp_under_strict_mesh" => Self::VirtualMachinesUdpUnderStrictMesh,
             "container_apps_port_forward" => Self::ContainerAppsPortForward,
             "managed_postgresql_port_forward" => Self::ManagedPostgresqlPortForward,
             "key_value_caches_port_forward" => Self::KeyValueCachesPortForward,
@@ -174,6 +185,10 @@ impl From<&str> for SecurityPolicy {
             "user_pools_organization_connections" => Self::UserPoolsOrganizationConnections,
             "hfctl_device_login" => Self::HfctlDeviceLogin,
             "airflow_custom_egress" => Self::AirflowCustomEgress,
+            "inference_overflow_federation" => Self::InferenceOverflowFederation,
+            "inference_overflow_external" => Self::InferenceOverflowExternal,
+            "inference_required_certifications" => Self::InferenceRequiredCertifications,
+            "inference_client_tags" => Self::InferenceClientTags,
             other => Self::Unknown(other.to_owned()),
         }
     }

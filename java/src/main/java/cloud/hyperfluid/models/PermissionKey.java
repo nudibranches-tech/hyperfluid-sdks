@@ -693,6 +693,10 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey API_KEY_DELETE =
             new PermissionKey("api_key:delete", Value.API_KEY_DELETE);
 
+    /** The value {@code "api_key:set_data_tags"}. */
+    public static final PermissionKey API_KEY_SET_DATA_TAGS =
+            new PermissionKey("api_key:set_data_tags", Value.API_KEY_SET_DATA_TAGS);
+
     /** The value {@code "user:invite"}. */
     public static final PermissionKey USER_INVITE =
             new PermissionKey("user:invite", Value.USER_INVITE);
@@ -1068,6 +1072,10 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey ARGOCD_DELETE =
             new PermissionKey("argocd:delete", Value.ARGOCD_DELETE);
 
+    /** The value {@code "external_network:attach"}. */
+    public static final PermissionKey EXTERNAL_NETWORK_ATTACH =
+            new PermissionKey("external_network:attach", Value.EXTERNAL_NETWORK_ATTACH);
+
     private static final Map<String, PermissionKey> constants =
             Map.ofEntries(
                     Map.entry("organization:read", ORGANIZATION_READ),
@@ -1237,6 +1245,7 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("api_key:update_any", API_KEY_UPDATE_ANY),
                     Map.entry("api_key:read", API_KEY_READ),
                     Map.entry("api_key:delete", API_KEY_DELETE),
+                    Map.entry("api_key:set_data_tags", API_KEY_SET_DATA_TAGS),
                     Map.entry("user:invite", USER_INVITE),
                     Map.entry("user:read", USER_READ),
                     Map.entry("user:update", USER_UPDATE),
@@ -1332,7 +1341,8 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("sql_engine_table:drop", SQL_ENGINE_TABLE_DROP),
                     Map.entry("argocd:read", ARGOCD_READ),
                     Map.entry("argocd:operate", ARGOCD_OPERATE),
-                    Map.entry("argocd:delete", ARGOCD_DELETE));
+                    Map.entry("argocd:delete", ARGOCD_DELETE),
+                    Map.entry("external_network:attach", EXTERNAL_NETWORK_ATTACH));
 
     private final String value;
     private final Value variant;
@@ -1749,6 +1759,8 @@ public final class PermissionKey implements ToQueryParam {
         API_KEY_READ,
         /** The {@code API_KEY_DELETE} constant. */
         API_KEY_DELETE,
+        /** The {@code API_KEY_SET_DATA_TAGS} constant. */
+        API_KEY_SET_DATA_TAGS,
         /** The {@code USER_INVITE} constant. */
         USER_INVITE,
         /** The {@code USER_READ} constant. */
@@ -1936,7 +1948,9 @@ public final class PermissionKey implements ToQueryParam {
         /** The {@code ARGOCD_OPERATE} constant. */
         ARGOCD_OPERATE,
         /** The {@code ARGOCD_DELETE} constant. */
-        ARGOCD_DELETE
+        ARGOCD_DELETE,
+        /** The {@code EXTERNAL_NETWORK_ATTACH} constant. */
+        EXTERNAL_NETWORK_ATTACH
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -2271,6 +2285,8 @@ public final class PermissionKey implements ToQueryParam {
         API_KEY_READ,
         /** The {@code API_KEY_DELETE} constant. */
         API_KEY_DELETE,
+        /** The {@code API_KEY_SET_DATA_TAGS} constant. */
+        API_KEY_SET_DATA_TAGS,
         /** The {@code USER_INVITE} constant. */
         USER_INVITE,
         /** The {@code USER_READ} constant. */
@@ -2459,6 +2475,8 @@ public final class PermissionKey implements ToQueryParam {
         ARGOCD_OPERATE,
         /** The {@code ARGOCD_DELETE} constant. */
         ARGOCD_DELETE,
+        /** The {@code EXTERNAL_NETWORK_ATTACH} constant. */
+        EXTERNAL_NETWORK_ATTACH,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

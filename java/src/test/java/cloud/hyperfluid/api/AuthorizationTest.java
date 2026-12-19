@@ -15,14 +15,14 @@ class AuthorizationTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"action\":\"airflow:operate\",\"allowed\":true,\"resource_id\":\"sample\"}]");
+                        "[{\"action\":\"forgejo_runner:manage\",\"allowed\":true,\"resource_id\":\"sample\"}]");
         mock.client
                 .authorization()
                 .checkAccess(
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.AccessCheckRequestBody.class,
-                                "{\"checks\":[{\"action\":\"domain_verification:update\"}]}"));
+                                "{\"checks\":[{\"action\":\"ontology:execute\"}]}"));
         assertEquals(
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/access/check"),

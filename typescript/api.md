@@ -737,6 +737,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.containerApps.list(organizationId: string, harborId: string): APIPromise<ContainerAppResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](src/models/containerAppResponse.ts) list |
 | `client.containerApps.retrievePlatformUrl(organizationId: string, harborId: string, options: ContainerAppsRetrievePlatformUrlOptions): APIPromise<ContainerAppPlatformUrlResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformUrlResponse`](src/models/containerAppPlatformUrlResponse.ts) |
 | `client.containerApps.testImagePull(organizationId: string, harborId: string, testImagePullRequestBody: TestImagePullRequestBody): APIPromise<TestImagePullResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](src/models/testImagePullResponse.ts) |
+| `client.containerApps.listOrgHarborExternalNetworks(organizationId: string, harborId: string): APIPromise<ListExternalNetworksResponse>` | `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks` | [`ListExternalNetworksResponse`](src/models/listExternalNetworksResponse.ts) |
 
 ### Container apps crd
 
@@ -2732,6 +2733,8 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `client.tokenUsage.listOrganizationInferenceSites(organizationId: string, options: TokenUsageListOrganizationInferenceSitesOptions): APIPromise<ModelSitesResponse>` | `GET /api/v1/organizations/{organization_id}/inference/sites` | [`ModelSitesResponse`](src/models/modelSitesResponse.ts) |
+| `client.tokenUsage.retrieveOrganizationInferenceUsageBySite(organizationId: string, options: TokenUsageRetrieveOrganizationInferenceUsageBySiteOptions): APIPromise<UsageBySiteResponse>` | `GET /api/v1/organizations/{organization_id}/inference/usage-by-site` | [`UsageBySiteResponse`](src/models/usageBySiteResponse.ts) |
 | `client.tokenUsage.retrieveOrganizationSapienceAiUsageBreakdown(organizationId: string, options: TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions): APIPromise<AiUsageBreakdownResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/breakdown` | [`AiUsageBreakdownResponse`](src/models/aiUsageBreakdownResponse.ts) |
 | `client.tokenUsage.retrieveOrganizationSapienceAiUsageSummary(organizationId: string, options: TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions): APIPromise<AiUsageSummaryResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/summary` | [`AiUsageSummaryResponse`](src/models/aiUsageSummaryResponse.ts) |
 | `client.tokenUsage.listOrganizationSapienceAiUsageTimeseries(organizationId: string, options: TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions): APIPromise<AiUsageTimeseriesResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/timeseries` | [`AiUsageTimeseriesResponse`](src/models/aiUsageTimeseriesResponse.ts) |

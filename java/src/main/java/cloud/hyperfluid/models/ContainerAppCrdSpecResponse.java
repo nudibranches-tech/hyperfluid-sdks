@@ -86,6 +86,15 @@ public final class ContainerAppCrdSpecResponse {
     @JsonProperty("expose_to_internet")
     private Boolean exposeToInternet;
 
+    @JsonProperty("external_networks")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<ExternalNetworkAttachment>> externalNetworks = JsonField.missing();
+
+    @JsonProperty("external_networks_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<ExternalNetworkAttachmentStatus>> externalNetworksStatus =
+            JsonField.missing();
+
     @JsonProperty("file_mounts")
     private List<FileMountResponse> fileMounts;
 
@@ -212,6 +221,8 @@ public final class ContainerAppCrdSpecResponse {
         this.entitlementCpuMillis = builder.entitlementCpuMillis;
         this.env = Utils.copyList(builder.env);
         this.exposeToInternet = builder.exposeToInternet;
+        this.externalNetworks = builder.externalNetworks.map(Utils::copyList);
+        this.externalNetworksStatus = builder.externalNetworksStatus.map(Utils::copyList);
         this.fileMounts = Utils.copyList(builder.fileMounts);
         this.healthCheckPath = builder.healthCheckPath;
         this.healthCheckPort = builder.healthCheckPort;
@@ -277,6 +288,8 @@ public final class ContainerAppCrdSpecResponse {
         builder.entitlementCpuMillis = entitlementCpuMillis;
         builder.env = Utils.mutableList(env);
         builder.exposeToInternet = exposeToInternet;
+        builder.externalNetworks = externalNetworks.map(Utils::mutableList);
+        builder.externalNetworksStatus = externalNetworksStatus.map(Utils::mutableList);
         builder.fileMounts = Utils.mutableList(fileMounts);
         builder.healthCheckPath = healthCheckPath;
         builder.healthCheckPort = healthCheckPort;
@@ -464,6 +477,27 @@ public final class ContainerAppCrdSpecResponse {
      */
     public Boolean exposeToInternet() {
         return Utils.required(exposeToInternet, "expose_to_internet");
+    }
+
+    /**
+     * The external networks (ADR-0093) the app is attached to, as written in <code>
+     * spec.network.externalNetworks</code>. Absent when none.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<ExternalNetworkAttachment>> externalNetworks() {
+        return externalNetworks.asOptional();
+    }
+
+    /**
+     * What the operator observes of each attachment (<code>status.externalNetworks</code>): the
+     * range carved, the pods' addresses, the rules digest and the <code>Attached</code> condition.
+     * Absent until it reports.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<ExternalNetworkAttachmentStatus>> externalNetworksStatus() {
+        return externalNetworksStatus.asOptional();
     }
 
     /**
@@ -821,6 +855,8 @@ public final class ContainerAppCrdSpecResponse {
                 && Objects.equals(entitlementCpuMillis, that.entitlementCpuMillis)
                 && Objects.equals(env, that.env)
                 && Objects.equals(exposeToInternet, that.exposeToInternet)
+                && Objects.equals(externalNetworks, that.externalNetworks)
+                && Objects.equals(externalNetworksStatus, that.externalNetworksStatus)
                 && Objects.equals(fileMounts, that.fileMounts)
                 && Objects.equals(healthCheckPath, that.healthCheckPath)
                 && Objects.equals(healthCheckPort, that.healthCheckPort)
@@ -873,6 +909,8 @@ public final class ContainerAppCrdSpecResponse {
                 entitlementCpuMillis,
                 env,
                 exposeToInternet,
+                externalNetworks,
+                externalNetworksStatus,
                 fileMounts,
                 healthCheckPath,
                 healthCheckPort,
@@ -941,6 +979,10 @@ public final class ContainerAppCrdSpecResponse {
                 + env
                 + ", exposeToInternet="
                 + exposeToInternet
+                + ", externalNetworks="
+                + externalNetworks
+                + ", externalNetworksStatus="
+                + externalNetworksStatus
                 + ", fileMounts="
                 + fileMounts
                 + ", healthCheckPath="
@@ -1024,6 +1066,9 @@ public final class ContainerAppCrdSpecResponse {
         private JsonField<Long> entitlementCpuMillis = JsonField.missing();
         private List<EnvVarSpecResponse> env;
         private Boolean exposeToInternet;
+        private JsonField<List<ExternalNetworkAttachment>> externalNetworks = JsonField.missing();
+        private JsonField<List<ExternalNetworkAttachmentStatus>> externalNetworksStatus =
+                JsonField.missing();
         private List<FileMountResponse> fileMounts;
         private JsonField<String> healthCheckPath = JsonField.missing();
         private JsonField<Integer> healthCheckPort = JsonField.missing();
@@ -1314,6 +1359,65 @@ public final class ContainerAppCrdSpecResponse {
          */
         public Builder exposeToInternet(Boolean exposeToInternet) {
             this.exposeToInternet = exposeToInternet;
+            return this;
+        }
+
+        /**
+         * The external networks (ADR-0093) the app is attached to, as written in <code>
+         * spec.network.externalNetworks</code>. Absent when none.
+         *
+         * @param externalNetworks the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder externalNetworks(List<ExternalNetworkAttachment> externalNetworks) {
+            this.externalNetworks = JsonField.ofNullable(Utils.mutableList(externalNetworks));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code external_networks}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addExternalNetworksItem(ExternalNetworkAttachment item) {
+            List<ExternalNetworkAttachment> items = this.externalNetworks.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.externalNetworks = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
+
+        /**
+         * What the operator observes of each attachment (<code>status.externalNetworks</code>): the
+         * range carved, the pods' addresses, the rules digest and the <code>Attached</code>
+         * condition. Absent until it reports.
+         *
+         * @param externalNetworksStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder externalNetworksStatus(
+                List<ExternalNetworkAttachmentStatus> externalNetworksStatus) {
+            this.externalNetworksStatus =
+                    JsonField.ofNullable(Utils.mutableList(externalNetworksStatus));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code external_networks_status}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addExternalNetworksStatusItem(ExternalNetworkAttachmentStatus item) {
+            List<ExternalNetworkAttachmentStatus> items = this.externalNetworksStatus.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.externalNetworksStatus = JsonField.ofNullable(items);
+            }
+            items.add(item);
             return this;
         }
 

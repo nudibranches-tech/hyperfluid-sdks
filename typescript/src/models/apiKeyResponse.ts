@@ -18,6 +18,11 @@ export interface ApiKeyResponse {
    */
   createdBy: string;
   /**
+   * The data tags bound to the key at creation (ADR-0098). Fixed for the
+   * life of the key.
+   */
+  dataTags?: string[] | undefined;
+  /**
    * The lane (`interactive` or `batch`) the key's calls take when the call
    * names none.
    */
@@ -81,6 +86,7 @@ export const ApiKeyResponseSerializer = {
       ...extraProperties(json, [
         "created_at",
         "created_by",
+        "data_tags",
         "default_lane",
         "effective_max_llm_rpm",
         "effective_max_llm_tpm",
@@ -104,6 +110,15 @@ export const ApiKeyResponseSerializer = {
       ]),
       createdAt: decodeDateTime(json["created_at"], path, "created_at"),
       createdBy: decodeString(json["created_by"], path, "created_by"),
+      dataTags:
+        json["data_tags"] != null
+          ? decodeList(
+              json["data_tags"],
+              path,
+              "data_tags",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
       defaultLane:
         json["default_lane"] != null
           ? decodeString(json["default_lane"], path, "default_lane")
@@ -185,6 +200,7 @@ export const ApiKeyResponseSerializer = {
       ...extraProperties(value, [
         "createdAt",
         "createdBy",
+        "dataTags",
         "defaultLane",
         "effectiveMaxLlmRpm",
         "effectiveMaxLlmTpm",
@@ -208,6 +224,7 @@ export const ApiKeyResponseSerializer = {
       ]),
       created_at: value.createdAt,
       created_by: value.createdBy,
+      data_tags: value.dataTags,
       default_lane: value.defaultLane,
       effective_max_llm_rpm: value.effectiveMaxLlmRpm,
       effective_max_llm_tpm: value.effectiveMaxLlmTpm,

@@ -13,6 +13,10 @@ import {
   CustomDomainAvailabilityResponseSerializer,
 } from "../models/customDomainAvailabilityResponse.js";
 import {
+  type ListExternalNetworksResponse,
+  ListExternalNetworksResponseSerializer,
+} from "../models/listExternalNetworksResponse.js";
+import {
   type PatchContainerAppRequestBody,
   PatchContainerAppRequestBodySerializer,
 } from "../models/patchContainerAppRequestBody.js";
@@ -265,6 +269,26 @@ export class ContainerApps {
     return request.send(
       this.requestCtx,
       TestImagePullResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks`. */
+  public listOrgHarborExternalNetworks(
+    organizationId: string,
+    harborId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<ListExternalNetworksResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      ListExternalNetworksResponseSerializer.parse,
       requestOptions
     );
   }

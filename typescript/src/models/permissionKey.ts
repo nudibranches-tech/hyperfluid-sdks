@@ -167,6 +167,7 @@ export const PermissionKey = {
   ApiKeyUpdateAny: "api_key:update_any",
   ApiKeyRead: "api_key:read",
   ApiKeyDelete: "api_key:delete",
+  ApiKeySetDataTags: "api_key:set_data_tags",
   UserInvite: "user:invite",
   UserRead: "user:read",
   UserUpdate: "user:update",
@@ -261,6 +262,7 @@ export const PermissionKey = {
   ArgocdRead: "argocd:read",
   ArgocdOperate: "argocd:operate",
   ArgocdDelete: "argocd:delete",
+  ExternalNetworkAttach: "external_network:attach",
 } as const;
 export type PermissionKey = (typeof PermissionKey)[keyof typeof PermissionKey];
 

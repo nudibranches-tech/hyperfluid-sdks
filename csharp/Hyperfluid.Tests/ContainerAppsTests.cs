@@ -140,4 +140,25 @@ public class ContainerAppsTests
             mock.Requests
         );
     }
+
+    [Fact]
+    public async Task ListOrgHarborExternalNetworks()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"external_networks\":[{\"destinations\":[{\"cidr\":\"sample\",\"description\":\"sample\",\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}]}],\"name\":\"sample\",\"ready\":false,\"subnet\":\"sample\"}]}"
+        );
+        await mock.Client.ContainerApps.ListOrgHarborExternalNetworksAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/external-networks",
+            },
+            mock.Requests
+        );
+    }
 }

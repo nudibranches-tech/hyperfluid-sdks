@@ -16,6 +16,10 @@ import {
   ContainerAppMetricsSerializer,
 } from "./containerAppMetrics.js";
 import {
+  type ContainerAppNetworkInput,
+  ContainerAppNetworkInputSerializer,
+} from "./containerAppNetworkInput.js";
+import {
   type ContainerAppPortInput,
   ContainerAppPortInputSerializer,
 } from "./containerAppPortInput.js";
@@ -160,6 +164,7 @@ export interface PatchContainerAppCrdRequestBody {
    */
   initContainers?: InitContainerInput[] | null | undefined;
   metrics?: ContainerAppMetrics | null | undefined;
+  network?: ContainerAppNetworkInput | null | undefined;
   /**
    * Persistent volumes attached to the container. PATCH semantics: `null`
    * (omit) leaves existing entries alone; an empty array removes every
@@ -249,6 +254,7 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "image_tag",
         "init_containers",
         "metrics",
+        "network",
         "persistence",
         "placement",
         "port",
@@ -427,6 +433,13 @@ export const PatchContainerAppCrdRequestBodySerializer = {
               decodePath(path, "metrics")
             )
           : json["metrics"],
+      network:
+        json["network"] != null
+          ? ContainerAppNetworkInputSerializer.parse(
+              json["network"],
+              decodePath(path, "network")
+            )
+          : json["network"],
       persistence:
         json["persistence"] != null
           ? decodeList(
@@ -529,6 +542,7 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "imageTag",
         "initContainers",
         "metrics",
+        "network",
         "persistence",
         "placement",
         "port",
@@ -603,6 +617,10 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         value.metrics != null
           ? ContainerAppMetricsSerializer.serialize(value.metrics)
           : value.metrics,
+      network:
+        value.network != null
+          ? ContainerAppNetworkInputSerializer.serialize(value.network)
+          : value.network,
       persistence:
         value.persistence != null
           ? value.persistence.map((item: any) =>

@@ -11,6 +11,10 @@ if t.TYPE_CHECKING:
     from .autoscaling_spec import AutoscalingSpec, AutoscalingSpecParam
     from .bucket_ref_input import BucketRefInput, BucketRefInputParam
     from .container_app_metrics import ContainerAppMetrics, ContainerAppMetricsParam
+    from .container_app_network_input import (
+        ContainerAppNetworkInput,
+        ContainerAppNetworkInputParam,
+    )
     from .container_app_port_input import (
         ContainerAppPortInput,
         ContainerAppPortInputParam,
@@ -151,6 +155,10 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     array clears every entry; a non-empty array replaces the full list."""
 
     metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET
+
+    network: ContainerAppNetworkInput | ContainerAppNetworkInputParam | None | Unset = (
+        UNSET
+    )
 
     persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None | Unset = (
         UNSET
@@ -325,6 +333,8 @@ class PatchContainerAppCrdRequestBodyParam(t.TypedDict, total=False):
     array clears every entry; a non-empty array replaces the full list."""
 
     metrics: ContainerAppMetrics | ContainerAppMetricsParam | None
+
+    network: ContainerAppNetworkInput | ContainerAppNetworkInputParam | None
 
     persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None
     """Persistent volumes attached to the container. PATCH semantics: `null`

@@ -25,6 +25,13 @@ public sealed partial record ApiKeyResponse
     public required Guid CreatedBy { get; init; }
 
     /// <summary>
+    /// The data tags bound to the key at creation (ADR-0098). Fixed for the
+    /// life of the key.
+    /// </summary>
+    [JsonPropertyName("data_tags")]
+    public IReadOnlyList<string>? DataTags { get; init; }
+
+    /// <summary>
     /// The lane (<c>interactive</c> or <c>batch</c>) the key's calls take when the call
     /// names none.
     /// </summary>
@@ -146,6 +153,7 @@ public sealed partial record ApiKeyResponse
         other is not null
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(CreatedBy, other.CreatedBy)
+        && global::Hyperfluid.Equality.Equal(DataTags, other.DataTags)
         && global::Hyperfluid.Equality.Equal(DefaultLane, other.DefaultLane)
         && global::Hyperfluid.Equality.Equal(EffectiveMaxLlmRpm, other.EffectiveMaxLlmRpm)
         && global::Hyperfluid.Equality.Equal(EffectiveMaxLlmTpm, other.EffectiveMaxLlmTpm)
@@ -174,6 +182,7 @@ public sealed partial record ApiKeyResponse
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedBy));
+        hash.Add(global::Hyperfluid.Equality.Hash(DataTags));
         hash.Add(global::Hyperfluid.Equality.Hash(DefaultLane));
         hash.Add(global::Hyperfluid.Equality.Hash(EffectiveMaxLlmRpm));
         hash.Add(global::Hyperfluid.Equality.Hash(EffectiveMaxLlmTpm));

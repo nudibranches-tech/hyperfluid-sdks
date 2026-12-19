@@ -734,6 +734,7 @@ in the `hyperfluid` package.
 | `client.ContainerApps().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]ContainerAppResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](container_app_response.go) list |
 | `client.ContainerApps().RetrievePlatformURL(ctx, organizationID uuid.UUID, harborID uuid.UUID, name string) (*ContainerAppPlatformURLResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformURLResponse`](container_app_platform_url_response.go) |
 | `client.ContainerApps().TestImagePull(ctx, organizationID uuid.UUID, harborID uuid.UUID, testImagePullRequestBody TestImagePullRequestBody) (*TestImagePullResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](test_image_pull_response.go) |
+| `client.ContainerApps().ListOrgHarborExternalNetworks(ctx, organizationID uuid.UUID, harborID uuid.UUID) (*ListExternalNetworksResponse, error)` | `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks` | [`ListExternalNetworksResponse`](list_external_networks_response.go) |
 
 ### Container apps crd
 
@@ -2742,6 +2743,8 @@ in the `hyperfluid` package.
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `client.TokenUsage().ListOrganizationInferenceSites(ctx, organizationID uuid.UUID, model string) (*ModelSitesResponse, error)` | `GET /api/v1/organizations/{organization_id}/inference/sites` | [`ModelSitesResponse`](model_sites_response.go) |
+| `client.TokenUsage().RetrieveOrganizationInferenceUsageBySite(ctx, organizationID uuid.UUID, from time.Time, to time.Time) (*UsageBySiteResponse, error)` | `GET /api/v1/organizations/{organization_id}/inference/usage-by-site` | [`UsageBySiteResponse`](usage_by_site_response.go) |
 | `client.TokenUsage().RetrieveOrganizationSapienceAiUsageBreakdown(ctx, organizationID uuid.UUID, from time.Time, to time.Time, groupBy OrgAiUsageGroupBy, options *TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions) (*AiUsageBreakdownResponse, error)` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/breakdown` | [`AiUsageBreakdownResponse`](ai_usage_breakdown_response.go) |
 | `client.TokenUsage().RetrieveOrganizationSapienceAiUsageSummary(ctx, organizationID uuid.UUID, from time.Time, to time.Time, options *TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions) (*AiUsageSummaryResponse, error)` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/summary` | [`AiUsageSummaryResponse`](ai_usage_summary_response.go) |
 | `client.TokenUsage().ListOrganizationSapienceAiUsageTimeseries(ctx, organizationID uuid.UUID, from time.Time, to time.Time, groupBy OrgAiUsageGroupBy, options *TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions) (*AiUsageTimeseriesResponse, error)` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/timeseries` | [`AiUsageTimeseriesResponse`](ai_usage_timeseries_response.go) |

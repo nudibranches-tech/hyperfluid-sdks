@@ -6,9 +6,11 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.AiUsageBreakdownResponse;
 import cloud.hyperfluid.models.AiUsageSummaryResponse;
 import cloud.hyperfluid.models.AiUsageTimeseriesResponse;
+import cloud.hyperfluid.models.ModelSitesResponse;
 import cloud.hyperfluid.models.ModelUsage;
 import cloud.hyperfluid.models.OrgAiUsageGroupBy;
 import cloud.hyperfluid.models.PrincipalUsage;
+import cloud.hyperfluid.models.UsageBySiteResponse;
 import cloud.hyperfluid.models.UsageSummary;
 
 import java.time.OffsetDateTime;
@@ -54,6 +56,81 @@ public final class TokenUsageAsync {
      */
     public TokenUsageTimeseriesAsync timeseries() {
         return timeseries;
+    }
+
+    /**
+     * The sites serving a shared model, with their certifications and whether they are the
+     * organization's own.
+     *
+     * <p>The implicit local site is listed when the model runs in the cluster and a local site name
+     * is configured.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param model the {@code model} required parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<ModelSitesResponse> listOrganizationInferenceSites(
+            final UUID organizationId, final String model) {
+        return listOrganizationInferenceSites(organizationId, model, RequestOptions.none());
+    }
+
+    /**
+     * The sites serving a shared model, with their certifications and whether they are the
+     * organization's own.
+     *
+     * <p>The implicit local site is listed when the model runs in the cluster and a local site name
+     * is configured.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param model the {@code model} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ModelSitesResponse> listOrganizationInferenceSites(
+            final UUID organizationId, final String model, final RequestOptions requestOptions) {
+        return sync.exchangeListOrganizationInferenceSites(organizationId, model, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * Tokens and requests of the organization per serving site and route reason.
+     *
+     * <p>Read from the hourly rollup, so it lags by up to an hour and covers up to the last 400
+     * days. Usage the gateway did not attribute to a site comes back as a row with neither <code>
+     * site</code> nor <code>route_reason</code>.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<UsageBySiteResponse> retrieveOrganizationInferenceUsageBySite(
+            final UUID organizationId, final OffsetDateTime from, final OffsetDateTime to) {
+        return retrieveOrganizationInferenceUsageBySite(
+                organizationId, from, to, RequestOptions.none());
+    }
+
+    /**
+     * Tokens and requests of the organization per serving site and route reason.
+     *
+     * <p>Read from the hourly rollup, so it lags by up to an hour and covers up to the last 400
+     * days. Usage the gateway did not attribute to a site comes back as a row with neither <code>
+     * site</code> nor <code>route_reason</code>.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<UsageBySiteResponse> retrieveOrganizationInferenceUsageBySite(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveOrganizationInferenceUsageBySite(
+                        organizationId, from, to, requestOptions)
+                .sendAsync();
     }
 
     /**
@@ -524,6 +601,88 @@ public final class TokenUsageAsync {
          */
         public TokenUsageTimeseriesAsync.WithRawResponse timeseries() {
             return TokenUsageAsync.this.timeseries.withRawResponse();
+        }
+
+        /**
+         * The sites serving a shared model, with their certifications and whether they are the
+         * organization's own.
+         *
+         * <p>The implicit local site is listed when the model runs in the cluster and a local site
+         * name is configured.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param model the {@code model} required parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ModelSitesResponse>> listOrganizationInferenceSites(
+                final UUID organizationId, final String model) {
+            return listOrganizationInferenceSites(organizationId, model, RequestOptions.none());
+        }
+
+        /**
+         * The sites serving a shared model, with their certifications and whether they are the
+         * organization's own.
+         *
+         * <p>The implicit local site is listed when the model runs in the cluster and a local site
+         * name is configured.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param model the {@code model} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ModelSitesResponse>> listOrganizationInferenceSites(
+                final UUID organizationId,
+                final String model,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListOrganizationInferenceSites(
+                            organizationId, model, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Tokens and requests of the organization per serving site and route reason.
+         *
+         * <p>Read from the hourly rollup, so it lags by up to an hour and covers up to the last 400
+         * days. Usage the gateway did not attribute to a site comes back as a row with neither
+         * <code>site</code> nor <code>route_reason</code>.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<UsageBySiteResponse>>
+                retrieveOrganizationInferenceUsageBySite(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to) {
+            return retrieveOrganizationInferenceUsageBySite(
+                    organizationId, from, to, RequestOptions.none());
+        }
+
+        /**
+         * Tokens and requests of the organization per serving site and route reason.
+         *
+         * <p>Read from the hourly rollup, so it lags by up to an hour and covers up to the last 400
+         * days. Usage the gateway did not attribute to a site comes back as a row with neither
+         * <code>site</code> nor <code>route_reason</code>.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<UsageBySiteResponse>>
+                retrieveOrganizationInferenceUsageBySite(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveOrganizationInferenceUsageBySite(
+                            organizationId, from, to, requestOptions)
+                    .sendRawAsync();
         }
 
         /**

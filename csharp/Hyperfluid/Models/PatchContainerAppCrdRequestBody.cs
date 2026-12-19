@@ -255,6 +255,12 @@ public sealed partial record PatchContainerAppCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<ContainerAppMetrics?>))]
     public MaybeUnset<ContainerAppMetrics?> Metrics { get; init; }
 
+    /// <summary>The <c>network</c> property.</summary>
+    [JsonPropertyName("network")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<ContainerAppNetworkInput?>))]
+    public MaybeUnset<ContainerAppNetworkInput?> Network { get; init; }
+
     /// <summary>
     /// Persistent volumes attached to the container. PATCH semantics: <c>null</c>
     /// (omit) leaves existing entries alone; an empty array removes every
@@ -399,6 +405,7 @@ public sealed partial record PatchContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(ImageTag, other.ImageTag)
         && global::Hyperfluid.Equality.Equal(InitContainers, other.InitContainers)
         && global::Hyperfluid.Equality.Equal(Metrics, other.Metrics)
+        && global::Hyperfluid.Equality.Equal(Network, other.Network)
         && global::Hyperfluid.Equality.Equal(Persistence, other.Persistence)
         && global::Hyperfluid.Equality.Equal(Placement, other.Placement)
         && global::Hyperfluid.Equality.Equal(Port, other.Port)
@@ -444,6 +451,7 @@ public sealed partial record PatchContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(ImageTag));
         hash.Add(global::Hyperfluid.Equality.Hash(InitContainers));
         hash.Add(global::Hyperfluid.Equality.Hash(Metrics));
+        hash.Add(global::Hyperfluid.Equality.Hash(Network));
         hash.Add(global::Hyperfluid.Equality.Hash(Persistence));
         hash.Add(global::Hyperfluid.Equality.Hash(Placement));
         hash.Add(global::Hyperfluid.Equality.Hash(Port));

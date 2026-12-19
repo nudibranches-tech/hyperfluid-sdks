@@ -645,6 +645,7 @@ pub mod container_app_auth_status;
 pub mod container_app_crd_spec_response;
 pub mod container_app_image_synced_log;
 pub mod container_app_metrics;
+pub mod container_app_network_input;
 pub mod container_app_platform_url_response;
 pub mod container_app_pod_info;
 pub mod container_app_port_input;
@@ -1066,7 +1067,13 @@ pub mod extension_ensure;
 pub mod extension_phase;
 pub mod extension_request_item;
 pub mod extension_status;
+pub mod external_destination_port_response;
+pub mod external_destination_response;
 pub mod external_egress_path_response;
+pub mod external_network_attachment;
+pub mod external_network_attachment_status;
+pub mod external_network_pod_address;
+pub mod external_network_response;
 pub mod external_s3_bucket;
 pub mod fact_held;
 pub mod fact_origin;
@@ -1382,6 +1389,7 @@ pub mod list_changelogs_response;
 pub mod list_connectors_response;
 pub mod list_context_providers_response;
 pub mod list_contextual_restrictions_response;
+pub mod list_external_networks_response;
 pub mod list_my_virtual_desktops_response;
 pub mod list_quota_profiles_response;
 pub mod list_roles_response_data;
@@ -1515,6 +1523,8 @@ pub mod model_runtime;
 pub mod model_service_class;
 pub mod model_serving_phase;
 pub mod model_serving_response;
+pub mod model_site_view;
+pub mod model_sites_response;
 pub mod model_type;
 pub mod model_usage;
 pub mod model_usage_time_point;
@@ -2223,6 +2233,7 @@ pub mod signal_thresholds_dto;
 pub mod signup_field_mode;
 pub mod signup_intended_use_option;
 pub mod signup_requester_kind_option;
+pub mod site_usage;
 pub mod skill_file_dto;
 pub mod skill_registry_catalog_entry;
 pub mod skill_registry_ref_dto;
@@ -2469,6 +2480,7 @@ pub mod upgrade_target;
 pub mod upload_managed_postgresql_import_response;
 pub mod upsert_code_profile_request;
 pub mod upsert_optimize_config_request;
+pub mod usage_by_site_response;
 pub mod usage_source;
 pub mod usage_summary;
 pub mod user;
@@ -3055,6 +3067,7 @@ pub use self::{
     container_app_crd_spec_response::ContainerAppCrdSpecResponse,
     container_app_image_synced_log::ContainerAppImageSyncedLog,
     container_app_metrics::ContainerAppMetrics,
+    container_app_network_input::ContainerAppNetworkInput,
     container_app_platform_url_response::ContainerAppPlatformUrlResponse,
     container_app_pod_info::ContainerAppPodInfo, container_app_port_input::ContainerAppPortInput,
     container_app_port_response::ContainerAppPortResponse,
@@ -3343,13 +3356,18 @@ pub use self::{
     extension_catalog_item::ExtensionCatalogItem, extension_chain::ExtensionChain,
     extension_ensure::ExtensionEnsure, extension_phase::ExtensionPhase,
     extension_request_item::ExtensionRequestItem, extension_status::ExtensionStatus,
+    external_destination_port_response::ExternalDestinationPortResponse,
+    external_destination_response::ExternalDestinationResponse,
     external_egress_path_response::ExternalEgressPathResponse,
-    external_s3_bucket::ExternalS3Bucket, fact_held::FactHeld, fact_origin::FactOrigin,
-    fact_source::FactSource, faker_field_type::FakerFieldType,
-    faker_schema_overview::FakerSchemaOverview, faker_table_field_options::FakerTableFieldOptions,
-    faker_table_fields::FakerTableFields, faker_table_overview::FakerTableOverview,
-    faker_table_template::FakerTableTemplate, feature_ref::FeatureRef,
-    feature_request::FeatureRequest, field::Field, field_kind::FieldKind,
+    external_network_attachment::ExternalNetworkAttachment,
+    external_network_attachment_status::ExternalNetworkAttachmentStatus,
+    external_network_pod_address::ExternalNetworkPodAddress,
+    external_network_response::ExternalNetworkResponse, external_s3_bucket::ExternalS3Bucket,
+    fact_held::FactHeld, fact_origin::FactOrigin, fact_source::FactSource,
+    faker_field_type::FakerFieldType, faker_schema_overview::FakerSchemaOverview,
+    faker_table_field_options::FakerTableFieldOptions, faker_table_fields::FakerTableFields,
+    faker_table_overview::FakerTableOverview, faker_table_template::FakerTableTemplate,
+    feature_ref::FeatureRef, feature_request::FeatureRequest, field::Field, field_kind::FieldKind,
     file_code_access_ask_request::FileCodeAccessAskRequest, file_column::FileColumn,
     file_content::FileContent, file_diff::FileDiff, file_import_result::FileImportResult,
     file_mount_input::FileMountInput, file_mount_response::FileMountResponse,
@@ -3536,6 +3554,7 @@ pub use self::{
     list_connectors_response::ListConnectorsResponse,
     list_context_providers_response::ListContextProvidersResponse,
     list_contextual_restrictions_response::ListContextualRestrictionsResponse,
+    list_external_networks_response::ListExternalNetworksResponse,
     list_my_virtual_desktops_response::ListMyVirtualDesktopsResponse,
     list_quota_profiles_response::ListQuotaProfilesResponse,
     list_roles_response_data::ListRolesResponseData, list_runs_response::ListRunsResponse,
@@ -3623,7 +3642,8 @@ pub use self::{
     model_option::ModelOption, model_owner::ModelOwner, model_protocol::ModelProtocol,
     model_resources::ModelResources, model_runtime::ModelRuntime,
     model_service_class::ModelServiceClass, model_serving_phase::ModelServingPhase,
-    model_serving_response::ModelServingResponse, model_type::ModelType, model_usage::ModelUsage,
+    model_serving_response::ModelServingResponse, model_site_view::ModelSiteView,
+    model_sites_response::ModelSitesResponse, model_type::ModelType, model_usage::ModelUsage,
     model_usage_time_point::ModelUsageTimePoint,
     move_workstation_path_request::MoveWorkstationPathRequest,
     multipart_part_url::MultipartPartUrl, narrow_access_request_body::NarrowAccessRequestBody,
@@ -4039,8 +4059,8 @@ pub use self::{
     sign_up_spec::SignUpSpec, signal_bindings_dto::SignalBindingsDto,
     signal_thresholds_dto::SignalThresholdsDto, signup_field_mode::SignupFieldMode,
     signup_intended_use_option::SignupIntendedUseOption,
-    signup_requester_kind_option::SignupRequesterKindOption, skill_file_dto::SkillFileDto,
-    skill_registry_catalog_entry::SkillRegistryCatalogEntry,
+    signup_requester_kind_option::SignupRequesterKindOption, site_usage::SiteUsage,
+    skill_file_dto::SkillFileDto, skill_registry_catalog_entry::SkillRegistryCatalogEntry,
     skill_registry_ref_dto::SkillRegistryRefDto, skill_registry_response::SkillRegistryResponse,
     skill_registry_scope_dto::SkillRegistryScopeDto, skill_response::SkillResponse,
     skip_reason::SkipReason, skipped_preview_port::SkippedPreviewPort, slot_history::SlotHistory,
@@ -4208,7 +4228,8 @@ pub use self::{
     upgrade_target::UpgradeTarget,
     upload_managed_postgresql_import_response::UploadManagedPostgresqlImportResponse,
     upsert_code_profile_request::UpsertCodeProfileRequest,
-    upsert_optimize_config_request::UpsertOptimizeConfigRequest, usage_source::UsageSource,
+    upsert_optimize_config_request::UpsertOptimizeConfigRequest,
+    usage_by_site_response::UsageBySiteResponse, usage_source::UsageSource,
     usage_summary::UsageSummary, user::User, user_attributes_entry::UserAttributesEntry,
     user_context_response::UserContextResponse, user_denial_count::UserDenialCount,
     user_invite::UserInvite, user_message_kind::UserMessageKind,

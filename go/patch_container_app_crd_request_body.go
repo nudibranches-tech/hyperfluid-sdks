@@ -118,6 +118,8 @@ type PatchContainerAppCrdRequestBody struct {
 
 	Metrics *Nullable[ContainerAppMetrics] `json:"metrics,omitempty"`
 
+	Network *Nullable[ContainerAppNetworkInput] `json:"network,omitempty"`
+
 	// Persistent volumes attached to the container. PATCH semantics: `null`
 	// (omit) leaves existing entries alone; an empty array removes every
 	// entry from the spec; a non-empty array replaces the full list.
@@ -187,7 +189,7 @@ func (v *PatchContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "auth", "autoscaling", "bucket_refs", "clear_auth", "clear_autoscaling", "clear_cron_job", "clear_health_check", "clear_metrics", "command", "confirm_volume_deletion", "cron_job", "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "persistence", "placement", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs", "volume_backup")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "auth", "autoscaling", "bucket_refs", "clear_auth", "clear_autoscaling", "clear_cron_job", "clear_health_check", "clear_metrics", "command", "confirm_volume_deletion", "cron_job", "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "network", "persistence", "placement", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs", "volume_backup")
 	return nil
 }
 

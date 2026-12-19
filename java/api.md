@@ -736,6 +736,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `List<ContainerAppResponse> client.containerApps().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](src/main/java/cloud/hyperfluid/models/ContainerAppResponse.java) list |
 | `ContainerAppPlatformUrlResponse client.containerApps().retrievePlatformUrl(UUID organizationId, UUID harborId, String name)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformUrlResponse`](src/main/java/cloud/hyperfluid/models/ContainerAppPlatformUrlResponse.java) |
 | `TestImagePullResponse client.containerApps().testImagePull(UUID organizationId, UUID harborId, TestImagePullRequestBody testImagePullRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](src/main/java/cloud/hyperfluid/models/TestImagePullResponse.java) |
+| `ListExternalNetworksResponse client.containerApps().listOrgHarborExternalNetworks(UUID organizationId, UUID harborId)` | `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks` | [`ListExternalNetworksResponse`](src/main/java/cloud/hyperfluid/models/ListExternalNetworksResponse.java) |
 
 ### Container apps crd
 
@@ -2731,6 +2732,8 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `ModelSitesResponse client.tokenUsage().listOrganizationInferenceSites(UUID organizationId, String model)` | `GET /api/v1/organizations/{organization_id}/inference/sites` | [`ModelSitesResponse`](src/main/java/cloud/hyperfluid/models/ModelSitesResponse.java) |
+| `UsageBySiteResponse client.tokenUsage().retrieveOrganizationInferenceUsageBySite(UUID organizationId, OffsetDateTime from, OffsetDateTime to)` | `GET /api/v1/organizations/{organization_id}/inference/usage-by-site` | [`UsageBySiteResponse`](src/main/java/cloud/hyperfluid/models/UsageBySiteResponse.java) |
 | `AiUsageBreakdownResponse client.tokenUsage().retrieveOrganizationSapienceAiUsageBreakdown(UUID organizationId, OffsetDateTime from, OffsetDateTime to, OrgAiUsageGroupBy groupBy, [TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions options])` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/breakdown` | [`AiUsageBreakdownResponse`](src/main/java/cloud/hyperfluid/models/AiUsageBreakdownResponse.java) |
 | `AiUsageSummaryResponse client.tokenUsage().retrieveOrganizationSapienceAiUsageSummary(UUID organizationId, OffsetDateTime from, OffsetDateTime to, [TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions options])` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/summary` | [`AiUsageSummaryResponse`](src/main/java/cloud/hyperfluid/models/AiUsageSummaryResponse.java) |
 | `AiUsageTimeseriesResponse client.tokenUsage().listOrganizationSapienceAiUsageTimeseries(UUID organizationId, OffsetDateTime from, OffsetDateTime to, OrgAiUsageGroupBy groupBy, [TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions options])` | `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/timeseries` | [`AiUsageTimeseriesResponse`](src/main/java/cloud/hyperfluid/models/AiUsageTimeseriesResponse.java) |

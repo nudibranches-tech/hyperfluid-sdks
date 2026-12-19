@@ -141,6 +141,10 @@ public final class PatchContainerAppCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<ContainerAppMetrics> metrics = JsonField.missing();
 
+    @JsonProperty("network")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ContainerAppNetworkInput> network = JsonField.missing();
+
     @JsonProperty("persistence")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<List<PersistenceInput>> persistence = JsonField.missing();
@@ -218,6 +222,7 @@ public final class PatchContainerAppCrdRequestBody {
         this.imageTag = builder.imageTag;
         this.initContainers = builder.initContainers.map(Utils::copyList);
         this.metrics = builder.metrics;
+        this.network = builder.network;
         this.persistence = builder.persistence.map(Utils::copyList);
         this.placement = builder.placement;
         this.port = builder.port;
@@ -276,6 +281,7 @@ public final class PatchContainerAppCrdRequestBody {
         builder.imageTag = imageTag;
         builder.initContainers = initContainers.map(Utils::mutableList);
         builder.metrics = metrics;
+        builder.network = network;
         builder.persistence = persistence.map(Utils::mutableList);
         builder.placement = placement;
         builder.port = port;
@@ -577,6 +583,15 @@ public final class PatchContainerAppCrdRequestBody {
     }
 
     /**
+     * The {@code network} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ContainerAppNetworkInput> network() {
+        return network.asOptional();
+    }
+
+    /**
      * Persistent volumes attached to the container. PATCH semantics: <code>null</code> (omit)
      * leaves existing entries alone; an empty array removes every entry from the spec; a non-empty
      * array replaces the full list.
@@ -755,6 +770,7 @@ public final class PatchContainerAppCrdRequestBody {
                 && Objects.equals(imageTag, that.imageTag)
                 && Objects.equals(initContainers, that.initContainers)
                 && Objects.equals(metrics, that.metrics)
+                && Objects.equals(network, that.network)
                 && Objects.equals(persistence, that.persistence)
                 && Objects.equals(placement, that.placement)
                 && Objects.equals(port, that.port)
@@ -800,6 +816,7 @@ public final class PatchContainerAppCrdRequestBody {
                 imageTag,
                 initContainers,
                 metrics,
+                network,
                 persistence,
                 placement,
                 port,
@@ -873,6 +890,8 @@ public final class PatchContainerAppCrdRequestBody {
                 + initContainers
                 + ", metrics="
                 + metrics
+                + ", network="
+                + network
                 + ", persistence="
                 + persistence
                 + ", placement="
@@ -930,6 +949,7 @@ public final class PatchContainerAppCrdRequestBody {
         private JsonField<String> imageTag = JsonField.missing();
         private JsonField<List<InitContainerInput>> initContainers = JsonField.missing();
         private JsonField<ContainerAppMetrics> metrics = JsonField.missing();
+        private JsonField<ContainerAppNetworkInput> network = JsonField.missing();
         private JsonField<List<PersistenceInput>> persistence = JsonField.missing();
         private JsonField<PlacementEditDto> placement = JsonField.missing();
         private JsonField<Integer> port = JsonField.missing();
@@ -1415,6 +1435,17 @@ public final class PatchContainerAppCrdRequestBody {
          */
         public Builder metrics(ContainerAppMetrics metrics) {
             this.metrics = JsonField.ofNullable(metrics);
+            return this;
+        }
+
+        /**
+         * The {@code network} property.
+         *
+         * @param network the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder network(ContainerAppNetworkInput network) {
+            this.network = JsonField.ofNullable(network);
             return this;
         }
 

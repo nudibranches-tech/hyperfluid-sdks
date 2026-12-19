@@ -15,7 +15,7 @@ class ApiKeysTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"created_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"key_prefix\":\"sample\",\"name\":\"sample\",\"scopes\":[\"sample\"]}]");
+                        "[{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"created_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"key_prefix\":\"sample\",\"name\":\"sample\",\"scopes\":[\"sample\"]}]");
         mock.client
                 .apiKeys()
                 .list(java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
@@ -30,7 +30,7 @@ class ApiKeysTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"key\":\"sample\",\"key_prefix\":\"sample\",\"name\":\"sample\",\"scopes\":[\"sample\"]}");
+                        "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"key\":\"sample\",\"key_prefix\":\"sample\",\"name\":\"sample\",\"scopes\":[\"sample\"]}");
         mock.client
                 .apiKeys()
                 .create(
@@ -64,7 +64,7 @@ class ApiKeysTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"created_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"key_prefix\":\"sample\",\"name\":\"sample\",\"scopes\":[\"sample\"]}");
+                        "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"created_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"key_prefix\":\"sample\",\"name\":\"sample\",\"scopes\":[\"sample\"]}");
         mock.client
                 .apiKeys()
                 .update(

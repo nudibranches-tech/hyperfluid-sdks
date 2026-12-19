@@ -6,6 +6,7 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.ContainerAppPlatformUrlResponse;
 import cloud.hyperfluid.models.ContainerAppResponse;
 import cloud.hyperfluid.models.CustomDomainAvailabilityResponse;
+import cloud.hyperfluid.models.ListExternalNetworksResponse;
 import cloud.hyperfluid.models.PatchContainerAppRequestBody;
 import cloud.hyperfluid.models.ResourceTierCatalogResponse;
 import cloud.hyperfluid.models.TestImagePullRequestBody;
@@ -366,6 +367,32 @@ public final class ContainerAppsAsync {
                 .sendAsync();
     }
 
+    /**
+     * {@code GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<ListExternalNetworksResponse> listOrgHarborExternalNetworks(
+            final UUID organizationId, final UUID harborId) {
+        return listOrgHarborExternalNetworks(organizationId, harborId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ListExternalNetworksResponse> listOrgHarborExternalNetworks(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return sync.exchangeListOrgHarborExternalNetworks(organizationId, harborId, requestOptions)
+                .sendAsync();
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -689,6 +716,36 @@ public final class ContainerAppsAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeTestImagePull(
                             organizationId, harborId, testImagePullRequestBody, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ListExternalNetworksResponse>>
+                listOrgHarborExternalNetworks(final UUID organizationId, final UUID harborId) {
+            return listOrgHarborExternalNetworks(organizationId, harborId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ListExternalNetworksResponse>>
+                listOrgHarborExternalNetworks(
+                        final UUID organizationId,
+                        final UUID harborId,
+                        final RequestOptions requestOptions) {
+            return sync.exchangeListOrgHarborExternalNetworks(
+                            organizationId, harborId, requestOptions)
                     .sendRawAsync();
         }
     }

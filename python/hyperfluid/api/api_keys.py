@@ -74,6 +74,7 @@ class AsyncApiKeys(ApiBaseAsync):
         organization_id: UUID,
         *,
         name: str,
+        data_tags: builtins.list[str] | None | Unset = UNSET,
         default_lane: str | None | Unset = UNSET,
         expires_in_days: int | None | Unset = UNSET,
         harbor_id: UUID | None | Unset = UNSET,
@@ -92,6 +93,7 @@ class AsyncApiKeys(ApiBaseAsync):
     ) -> CreateApiKeyResponse:
         """`POST /api/v1/organizations/{organization_id}/api-keys`.
 
+        :param data_tags: Data tags bound to the key (ADR-0098), for example `sante`: every call made with the key is served only by sites that meet what the tag requires. Each matches `^[a-z0-9][a-z0-9-]{0,31}$`, at most 8. Needs the `api_key:set_data_tags` permission (403 without it). Whether a tag exists is the gateway's to say: an unknown tag answers `400 unknown_data_tag` on the first call. Absent or empty: no tag.
         :param default_lane: The lane (`interactive` or `batch`) the key's calls take when the call names none.
         :param harbor_id: The environment (harbor) the key is bound to, for the LLM token budgets (ADR-0084 D14). It must belong to the organization, is fixed at creation, and is REQUIRED once the organization has an environment-scoped token budget: an unbound key would otherwise be a way out of it. Absent on an organization with no such budget: the key counts under the `unassigned` environment.
         :param max_llm_rpm: Optional per-key inference rate ceilings (ADR-0040) — how much of the organization's own rate this key may use. Absent = no key-level ceiling; the org's ceiling and the platform policy still apply.
@@ -110,6 +112,7 @@ class AsyncApiKeys(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateApiKeyRequest(
+                        data_tags=data_tags,
                         default_lane=default_lane,
                         expires_in_days=expires_in_days,
                         harbor_id=harbor_id,
@@ -289,6 +292,7 @@ class ApiKeys(ApiBaseSync):
         organization_id: UUID,
         *,
         name: str,
+        data_tags: builtins.list[str] | None | Unset = UNSET,
         default_lane: str | None | Unset = UNSET,
         expires_in_days: int | None | Unset = UNSET,
         harbor_id: UUID | None | Unset = UNSET,
@@ -307,6 +311,7 @@ class ApiKeys(ApiBaseSync):
     ) -> CreateApiKeyResponse:
         """`POST /api/v1/organizations/{organization_id}/api-keys`.
 
+        :param data_tags: Data tags bound to the key (ADR-0098), for example `sante`: every call made with the key is served only by sites that meet what the tag requires. Each matches `^[a-z0-9][a-z0-9-]{0,31}$`, at most 8. Needs the `api_key:set_data_tags` permission (403 without it). Whether a tag exists is the gateway's to say: an unknown tag answers `400 unknown_data_tag` on the first call. Absent or empty: no tag.
         :param default_lane: The lane (`interactive` or `batch`) the key's calls take when the call names none.
         :param harbor_id: The environment (harbor) the key is bound to, for the LLM token budgets (ADR-0084 D14). It must belong to the organization, is fixed at creation, and is REQUIRED once the organization has an environment-scoped token budget: an unbound key would otherwise be a way out of it. Absent on an organization with no such budget: the key counts under the `unassigned` environment.
         :param max_llm_rpm: Optional per-key inference rate ceilings (ADR-0040) — how much of the organization's own rate this key may use. Absent = no key-level ceiling; the org's ceiling and the platform policy still apply.
@@ -325,6 +330,7 @@ class ApiKeys(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateApiKeyRequest(
+                        data_tags=data_tags,
                         default_lane=default_lane,
                         expires_in_days=expires_in_days,
                         harbor_id=harbor_id,

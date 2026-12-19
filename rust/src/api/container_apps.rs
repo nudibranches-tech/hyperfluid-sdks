@@ -282,4 +282,24 @@ impl ContainerApps {
             .with_options(&self.options)
         .json(&self.cfg)
     }
+
+    /// `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn list_org_harbor_external_networks(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::ListExternalNetworksResponse> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
 }

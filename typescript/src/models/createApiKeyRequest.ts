@@ -10,6 +10,15 @@ import {
 
 export interface CreateApiKeyRequest {
   /**
+   * Data tags bound to the key (ADR-0098), for example `sante`: every call
+   * made with the key is served only by sites that meet what the tag
+   * requires. Each matches `^[a-z0-9][a-z0-9-]{0,31}$`, at most 8. Needs
+   * the `api_key:set_data_tags` permission (403 without it). Whether a tag
+   * exists is the gateway's to say: an unknown tag answers
+   * `400 unknown_data_tag` on the first call. Absent or empty: no tag.
+   */
+  dataTags?: string[] | null | undefined;
+  /**
    * The lane (`interactive` or `batch`) the key's calls take when the call
    * names none.
    */
@@ -63,6 +72,7 @@ export const CreateApiKeyRequestSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "data_tags",
         "default_lane",
         "expires_in_days",
         "harbor_id",
@@ -75,6 +85,15 @@ export const CreateApiKeyRequestSerializer = {
         "scopes",
         "slot_tokens",
       ]),
+      dataTags:
+        json["data_tags"] != null
+          ? decodeList(
+              json["data_tags"],
+              path,
+              "data_tags",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["data_tags"],
       defaultLane:
         json["default_lane"] != null
           ? decodeString(json["default_lane"], path, "default_lane")
@@ -127,6 +146,7 @@ export const CreateApiKeyRequestSerializer = {
   serialize(value: CreateApiKeyRequest): any {
     return {
       ...extraProperties(value, [
+        "dataTags",
         "defaultLane",
         "expiresInDays",
         "harborId",
@@ -139,6 +159,7 @@ export const CreateApiKeyRequestSerializer = {
         "scopes",
         "slotTokens",
       ]),
+      data_tags: value.dataTags,
       default_lane: value.defaultLane,
       expires_in_days: value.expiresInDays,
       harbor_id: value.harborId,

@@ -15,6 +15,10 @@ import {
   ContainerAppMetricsSerializer,
 } from "./containerAppMetrics.js";
 import {
+  type ContainerAppNetworkInput,
+  ContainerAppNetworkInputSerializer,
+} from "./containerAppNetworkInput.js";
+import {
   type ContainerAppPortInput,
   ContainerAppPortInputSerializer,
 } from "./containerAppPortInput.js";
@@ -124,6 +128,7 @@ export interface CreateContainerAppCrdRequestBody {
    * may share one; only `slug` is unique.
    */
   name: string;
+  network?: ContainerAppNetworkInput | null | undefined;
   /**
    * Persistent volumes attached to the container. Each entry is reconciled
    * into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
@@ -210,6 +215,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "init_containers",
         "metrics",
         "name",
+        "network",
         "persistence",
         "placement_group",
         "port",
@@ -359,6 +365,13 @@ export const CreateContainerAppCrdRequestBodySerializer = {
             )
           : json["metrics"],
       name: decodeString(json["name"], path, "name"),
+      network:
+        json["network"] != null
+          ? ContainerAppNetworkInputSerializer.parse(
+              json["network"],
+              decodePath(path, "network")
+            )
+          : json["network"],
       persistence:
         json["persistence"] != null
           ? decodeList(
@@ -457,6 +470,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "initContainers",
         "metrics",
         "name",
+        "network",
         "persistence",
         "placementGroup",
         "port",
@@ -527,6 +541,10 @@ export const CreateContainerAppCrdRequestBodySerializer = {
           ? ContainerAppMetricsSerializer.serialize(value.metrics)
           : value.metrics,
       name: value.name,
+      network:
+        value.network != null
+          ? ContainerAppNetworkInputSerializer.serialize(value.network)
+          : value.network,
       persistence:
         value.persistence != null
           ? value.persistence.map((item: any) =>

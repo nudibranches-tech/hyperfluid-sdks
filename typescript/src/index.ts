@@ -658,6 +658,8 @@ export { SupportTicketsMessages } from "./api/supportTicketsMessages.js";
 export { TableClassifications } from "./api/tableClassifications.js";
 export { TerraformRegistry } from "./api/terraformRegistry.js";
 export { TokenUsage } from "./api/tokenUsage.js";
+export type { TokenUsageListOrganizationInferenceSitesOptions } from "./api/tokenUsage.js";
+export type { TokenUsageRetrieveOrganizationInferenceUsageBySiteOptions } from "./api/tokenUsage.js";
 export type { TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions } from "./api/tokenUsage.js";
 export type { TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions } from "./api/tokenUsage.js";
 export type { TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions } from "./api/tokenUsage.js";

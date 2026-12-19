@@ -17,10 +17,12 @@ from ..models import (
     AiUsageTimeseriesResponse,
     MetricsRange,
     MetricsRangeLiteral,
+    ModelSitesResponse,
     ModelUsage,
     OrgAiUsageGroupBy,
     OrgAiUsageGroupByLiteral,
     PrincipalUsage,
+    UsageBySiteResponse,
     UsageSource,
     UsageSourceLiteral,
     UsageSummary,
@@ -56,6 +58,97 @@ class AsyncTokenUsage(ApiBaseAsync):
     def timeseries(self) -> AsyncTokenUsageTimeseries:
         """The timeseries API."""
         return AsyncTokenUsageTimeseries(self._cfg, self._httpx_client)
+
+    async def list_organization_inference_sites(
+        self,
+        organization_id: UUID,
+        *,
+        model: str,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ModelSitesResponse:
+        """The sites serving a shared model, with their certifications and whether
+        they are the organization's own.
+
+        The implicit local site is listed when the model runs in the cluster and a
+        local site name is configured.
+
+        :param model: The shared model's name."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/inference/sites",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "model": model,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ModelSitesResponse)
+
+    async def retrieve_organization_inference_usage_by_site(
+        self,
+        organization_id: UUID,
+        *,
+        from_: datetime,
+        to: datetime,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> UsageBySiteResponse:
+        """Tokens and requests of the organization per serving site and route reason.
+
+        Read from the hourly rollup, so it lags by up to an hour and covers up to
+        the last 400 days. Usage the gateway did not attribute to a site comes back
+        as a row with neither `site` nor `route_reason`.
+
+        :param from_: Start of the window, RFC 3339.
+        :param to: End of the window (exclusive), RFC 3339, after `from`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/inference/usage-by-site",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "from": from_,
+                        "to": to,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, UsageBySiteResponse)
 
     async def retrieve_organization_sapience_ai_usage_breakdown(
         self,
@@ -390,6 +483,14 @@ class AsyncTokenUsageWithRawResponse:
 
     def __init__(self, resource: AsyncTokenUsage) -> None:
         self._resource = resource
+        self.list_organization_inference_sites = async_to_raw_response_wrapper(
+            resource.list_organization_inference_sites
+        )
+        self.retrieve_organization_inference_usage_by_site = (
+            async_to_raw_response_wrapper(
+                resource.retrieve_organization_inference_usage_by_site
+            )
+        )
         self.retrieve_organization_sapience_ai_usage_breakdown = (
             async_to_raw_response_wrapper(
                 resource.retrieve_organization_sapience_ai_usage_breakdown
@@ -429,6 +530,97 @@ class TokenUsage(ApiBaseSync):
     def timeseries(self) -> TokenUsageTimeseries:
         """The timeseries API."""
         return TokenUsageTimeseries(self._cfg, self._httpx_client)
+
+    def list_organization_inference_sites(
+        self,
+        organization_id: UUID,
+        *,
+        model: str,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ModelSitesResponse:
+        """The sites serving a shared model, with their certifications and whether
+        they are the organization's own.
+
+        The implicit local site is listed when the model runs in the cluster and a
+        local site name is configured.
+
+        :param model: The shared model's name."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/inference/sites",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "model": model,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ModelSitesResponse)
+
+    def retrieve_organization_inference_usage_by_site(
+        self,
+        organization_id: UUID,
+        *,
+        from_: datetime,
+        to: datetime,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> UsageBySiteResponse:
+        """Tokens and requests of the organization per serving site and route reason.
+
+        Read from the hourly rollup, so it lags by up to an hour and covers up to
+        the last 400 days. Usage the gateway did not attribute to a site comes back
+        as a row with neither `site` nor `route_reason`.
+
+        :param from_: Start of the window, RFC 3339.
+        :param to: End of the window (exclusive), RFC 3339, after `from`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/inference/usage-by-site",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "from": from_,
+                        "to": to,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, UsageBySiteResponse)
 
     def retrieve_organization_sapience_ai_usage_breakdown(
         self,
@@ -763,6 +955,12 @@ class TokenUsageWithRawResponse:
 
     def __init__(self, resource: TokenUsage) -> None:
         self._resource = resource
+        self.list_organization_inference_sites = to_raw_response_wrapper(
+            resource.list_organization_inference_sites
+        )
+        self.retrieve_organization_inference_usage_by_site = to_raw_response_wrapper(
+            resource.retrieve_organization_inference_usage_by_site
+        )
         self.retrieve_organization_sapience_ai_usage_breakdown = (
             to_raw_response_wrapper(
                 resource.retrieve_organization_sapience_ai_usage_breakdown

@@ -1092,6 +1092,10 @@ if _t.TYPE_CHECKING:
     from .container_app_crd_spec_response import ContainerAppCrdSpecResponse
     from .container_app_image_synced_log import ContainerAppImageSyncedLog
     from .container_app_metrics import ContainerAppMetrics, ContainerAppMetricsParam
+    from .container_app_network_input import (
+        ContainerAppNetworkInput,
+        ContainerAppNetworkInputParam,
+    )
     from .container_app_platform_url_response import ContainerAppPlatformUrlResponse
     from .container_app_pod_info import ContainerAppPodInfo
     from .container_app_port_input import (
@@ -1870,7 +1874,16 @@ if _t.TYPE_CHECKING:
     from .extension_phase import ExtensionPhase, ExtensionPhaseLiteral
     from .extension_request_item import ExtensionRequestItem, ExtensionRequestItemParam
     from .extension_status import ExtensionStatus
+    from .external_destination_port_response import ExternalDestinationPortResponse
+    from .external_destination_response import ExternalDestinationResponse
     from .external_egress_path_response import ExternalEgressPathResponse
+    from .external_network_attachment import (
+        ExternalNetworkAttachment,
+        ExternalNetworkAttachmentParam,
+    )
+    from .external_network_attachment_status import ExternalNetworkAttachmentStatus
+    from .external_network_pod_address import ExternalNetworkPodAddress
+    from .external_network_response import ExternalNetworkResponse
     from .external_s3_bucket import ExternalS3Bucket, ExternalS3BucketParam
     from .fact_held import FactHeld
     from .fact_origin import FactOrigin
@@ -2387,6 +2400,7 @@ if _t.TYPE_CHECKING:
     from .list_contextual_restrictions_response import (
         ListContextualRestrictionsResponse,
     )
+    from .list_external_networks_response import ListExternalNetworksResponse
     from .list_my_virtual_desktops_response import ListMyVirtualDesktopsResponse
     from .list_quota_profiles_response import ListQuotaProfilesResponse
     from .list_roles_response_data import ListRolesResponseData
@@ -2589,6 +2603,8 @@ if _t.TYPE_CHECKING:
     from .model_service_class import ModelServiceClass
     from .model_serving_phase import ModelServingPhase, ModelServingPhaseLiteral
     from .model_serving_response import ModelServingResponse
+    from .model_site_view import ModelSiteView
+    from .model_sites_response import ModelSitesResponse
     from .model_type import ModelType, ModelTypeLiteral
     from .model_usage import ModelUsage
     from .model_usage_time_point import ModelUsageTimePoint
@@ -3634,6 +3650,7 @@ if _t.TYPE_CHECKING:
     from .signup_field_mode import SignupFieldMode, SignupFieldModeLiteral
     from .signup_intended_use_option import SignupIntendedUseOption
     from .signup_requester_kind_option import SignupRequesterKindOption
+    from .site_usage import SiteUsage
     from .skill_file_dto import SkillFileDto, SkillFileDtoParam
     from .skill_registry_catalog_entry import SkillRegistryCatalogEntry
     from .skill_registry_ref_dto import SkillRegistryRefDto, SkillRegistryRefDtoParam
@@ -4127,6 +4144,7 @@ if _t.TYPE_CHECKING:
         UpsertOptimizeConfigRequest,
         UpsertOptimizeConfigRequestParam,
     )
+    from .usage_by_site_response import UsageBySiteResponse
     from .usage_source import UsageSource, UsageSourceLiteral
     from .usage_summary import UsageSummary
     from .user import User
@@ -5221,6 +5239,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ContainerAppImageSyncedLog": "container_app_image_synced_log",
     "ContainerAppMetrics": "container_app_metrics",
     "ContainerAppMetricsParam": "container_app_metrics",
+    "ContainerAppNetworkInput": "container_app_network_input",
+    "ContainerAppNetworkInputParam": "container_app_network_input",
     "ContainerAppPlatformUrlResponse": "container_app_platform_url_response",
     "ContainerAppPodInfo": "container_app_pod_info",
     "ContainerAppPortInput": "container_app_port_input",
@@ -5861,7 +5881,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ExtensionRequestItem": "extension_request_item",
     "ExtensionRequestItemParam": "extension_request_item",
     "ExtensionStatus": "extension_status",
+    "ExternalDestinationPortResponse": "external_destination_port_response",
+    "ExternalDestinationResponse": "external_destination_response",
     "ExternalEgressPathResponse": "external_egress_path_response",
+    "ExternalNetworkAttachment": "external_network_attachment",
+    "ExternalNetworkAttachmentParam": "external_network_attachment",
+    "ExternalNetworkAttachmentStatus": "external_network_attachment_status",
+    "ExternalNetworkPodAddress": "external_network_pod_address",
+    "ExternalNetworkResponse": "external_network_response",
     "ExternalS3Bucket": "external_s3_bucket",
     "ExternalS3BucketParam": "external_s3_bucket",
     "FactHeld": "fact_held",
@@ -6308,6 +6335,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ListConnectorsResponse": "list_connectors_response",
     "ListContextProvidersResponse": "list_context_providers_response",
     "ListContextualRestrictionsResponse": "list_contextual_restrictions_response",
+    "ListExternalNetworksResponse": "list_external_networks_response",
     "ListMyVirtualDesktopsResponse": "list_my_virtual_desktops_response",
     "ListQuotaProfilesResponse": "list_quota_profiles_response",
     "ListRolesResponseData": "list_roles_response_data",
@@ -6485,6 +6513,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ModelServingPhase": "model_serving_phase",
     "ModelServingPhaseLiteral": "model_serving_phase",
     "ModelServingResponse": "model_serving_response",
+    "ModelSiteView": "model_site_view",
+    "ModelSitesResponse": "model_sites_response",
     "ModelType": "model_type",
     "ModelTypeLiteral": "model_type",
     "ModelUsage": "model_usage",
@@ -7509,6 +7539,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SignupFieldModeLiteral": "signup_field_mode",
     "SignupIntendedUseOption": "signup_intended_use_option",
     "SignupRequesterKindOption": "signup_requester_kind_option",
+    "SiteUsage": "site_usage",
     "SkillFileDto": "skill_file_dto",
     "SkillFileDtoParam": "skill_file_dto",
     "SkillRegistryCatalogEntry": "skill_registry_catalog_entry",
@@ -7895,6 +7926,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpsertCodeProfileRequestParam": "upsert_code_profile_request",
     "UpsertOptimizeConfigRequest": "upsert_optimize_config_request",
     "UpsertOptimizeConfigRequestParam": "upsert_optimize_config_request",
+    "UsageBySiteResponse": "usage_by_site_response",
     "UsageSource": "usage_source",
     "UsageSourceLiteral": "usage_source",
     "UsageSummary": "usage_summary",
@@ -8984,6 +9016,8 @@ __all__ = [
     "ContainerAppImageSyncedLog",
     "ContainerAppMetrics",
     "ContainerAppMetricsParam",
+    "ContainerAppNetworkInput",
+    "ContainerAppNetworkInputParam",
     "ContainerAppPlatformUrlResponse",
     "ContainerAppPodInfo",
     "ContainerAppPortInput",
@@ -9624,7 +9658,14 @@ __all__ = [
     "ExtensionRequestItem",
     "ExtensionRequestItemParam",
     "ExtensionStatus",
+    "ExternalDestinationPortResponse",
+    "ExternalDestinationResponse",
     "ExternalEgressPathResponse",
+    "ExternalNetworkAttachment",
+    "ExternalNetworkAttachmentParam",
+    "ExternalNetworkAttachmentStatus",
+    "ExternalNetworkPodAddress",
+    "ExternalNetworkResponse",
     "ExternalS3Bucket",
     "ExternalS3BucketParam",
     "FactHeld",
@@ -10071,6 +10112,7 @@ __all__ = [
     "ListConnectorsResponse",
     "ListContextProvidersResponse",
     "ListContextualRestrictionsResponse",
+    "ListExternalNetworksResponse",
     "ListMyVirtualDesktopsResponse",
     "ListQuotaProfilesResponse",
     "ListRolesResponseData",
@@ -10248,6 +10290,8 @@ __all__ = [
     "ModelServingPhase",
     "ModelServingPhaseLiteral",
     "ModelServingResponse",
+    "ModelSiteView",
+    "ModelSitesResponse",
     "ModelType",
     "ModelTypeLiteral",
     "ModelUsage",
@@ -11272,6 +11316,7 @@ __all__ = [
     "SignupFieldModeLiteral",
     "SignupIntendedUseOption",
     "SignupRequesterKindOption",
+    "SiteUsage",
     "SkillFileDto",
     "SkillFileDtoParam",
     "SkillRegistryCatalogEntry",
@@ -11658,6 +11703,7 @@ __all__ = [
     "UpsertCodeProfileRequestParam",
     "UpsertOptimizeConfigRequest",
     "UpsertOptimizeConfigRequestParam",
+    "UsageBySiteResponse",
     "UsageSource",
     "UsageSourceLiteral",
     "UsageSummary",
