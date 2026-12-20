@@ -48,6 +48,7 @@ const (
 	ConsoleConfigFeatureFlagArgocdEnabled              ConsoleConfigFeatureFlag = "argocd_enabled"
 	ConsoleConfigFeatureFlagShowSignupPage             ConsoleConfigFeatureFlag = "show_signup_page"
 	ConsoleConfigFeatureFlagYggdrasilEnabled           ConsoleConfigFeatureFlag = "yggdrasil_enabled"
+	ConsoleConfigFeatureFlagLlmAsyncEnabled            ConsoleConfigFeatureFlag = "llm_async_enabled"
 )
 
 // AllConsoleConfigFeatureFlagValues lists every ConsoleConfigFeatureFlag value known to this SDK version.
@@ -90,6 +91,7 @@ var AllConsoleConfigFeatureFlagValues = []ConsoleConfigFeatureFlag{
 	ConsoleConfigFeatureFlagArgocdEnabled,
 	ConsoleConfigFeatureFlagShowSignupPage,
 	ConsoleConfigFeatureFlagYggdrasilEnabled,
+	ConsoleConfigFeatureFlagLlmAsyncEnabled,
 }
 
 // String returns the wire representation of the value.

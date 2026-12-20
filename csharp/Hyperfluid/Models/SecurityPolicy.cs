@@ -180,6 +180,9 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>inference_client_tags</c></summary>
     public static SecurityPolicy InferenceClientTags { get; } = new("inference_client_tags");
 
+    /// <summary><c>llm_async_retention_hours</c></summary>
+    public static SecurityPolicy LlmAsyncRetentionHours { get; } = new("llm_async_retention_hours");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -233,7 +236,8 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "inference_overflow_federation"
                 or "inference_overflow_external"
                 or "inference_required_certifications"
-                or "inference_client_tags";
+                or "inference_client_tags"
+                or "llm_async_retention_hours";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -390,6 +394,9 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>inference_client_tags</c></summary>
         public const string InferenceClientTags = "inference_client_tags";
+
+        /// <summary><c>llm_async_retention_hours</c></summary>
+        public const string LlmAsyncRetentionHours = "llm_async_retention_hours";
     }
 
     static SecurityPolicy IStringEnum<SecurityPolicy>.FromValue(string value) => new(value);

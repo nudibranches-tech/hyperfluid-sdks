@@ -2797,6 +2797,24 @@ export type { ListUserAttributesResponse } from "./listUserAttributesResponse.js
 export { ListUserAttributesResponseSerializer } from "./listUserAttributesResponse.js";
 export type { LiveAuditLog } from "./liveAuditLog.js";
 export { LiveAuditLogSerializer } from "./liveAuditLog.js";
+export type { LlmAsyncFileList } from "./llmAsyncFileList.js";
+export { LlmAsyncFileListSerializer } from "./llmAsyncFileList.js";
+export {
+  LlmAsyncFilePurpose,
+  LlmAsyncFilePurposeSerializer,
+} from "./llmAsyncFilePurpose.js";
+export { LlmAsyncFileState, LlmAsyncFileStateSerializer } from "./llmAsyncFileState.js";
+export type { LlmAsyncFileView } from "./llmAsyncFileView.js";
+export { LlmAsyncFileViewSerializer } from "./llmAsyncFileView.js";
+export { LlmAsyncJobKind, LlmAsyncJobKindSerializer } from "./llmAsyncJobKind.js";
+export type { LlmAsyncJobList } from "./llmAsyncJobList.js";
+export { LlmAsyncJobListSerializer } from "./llmAsyncJobList.js";
+export { LlmAsyncJobState, LlmAsyncJobStateSerializer } from "./llmAsyncJobState.js";
+export type { LlmAsyncJobView } from "./llmAsyncJobView.js";
+export { LlmAsyncJobViewSerializer } from "./llmAsyncJobView.js";
+export { LlmAsyncRunWindow, LlmAsyncRunWindowSerializer } from "./llmAsyncRunWindow.js";
+export type { LlmAsyncUsageView } from "./llmAsyncUsageView.js";
+export { LlmAsyncUsageViewSerializer } from "./llmAsyncUsageView.js";
 export type { LlmKeyLimit } from "./llmKeyLimit.js";
 export { LlmKeyLimitSerializer } from "./llmKeyLimit.js";
 export type { LlmKeyLimitBudgetVariant } from "./llmKeyLimitBudgetVariant.js";
@@ -4906,6 +4924,8 @@ export type { UserUpdate } from "./userUpdate.js";
 export { UserUpdateSerializer } from "./userUpdate.js";
 export type { UserWithRoles } from "./userWithRoles.js";
 export { UserWithRolesSerializer } from "./userWithRoles.js";
+export type { ValidationError } from "./validationError.js";
+export { ValidationErrorSerializer } from "./validationError.js";
 export type { ValidationPlan } from "./validationPlan.js";
 export { ValidationPlanSerializer } from "./validationPlan.js";
 export type { Value } from "./value.js";

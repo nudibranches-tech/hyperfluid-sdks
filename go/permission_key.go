@@ -178,6 +178,8 @@ const (
 	PermissionKeyAPIKeyRead                      PermissionKey = "api_key:read"
 	PermissionKeyAPIKeyDelete                    PermissionKey = "api_key:delete"
 	PermissionKeyAPIKeySetDataTags               PermissionKey = "api_key:set_data_tags"
+	PermissionKeyLlmAsyncJobRead                 PermissionKey = "llm_async_job:read"
+	PermissionKeyLlmAsyncJobCancel               PermissionKey = "llm_async_job:cancel"
 	PermissionKeyUserInvite                      PermissionKey = "user:invite"
 	PermissionKeyUserRead                        PermissionKey = "user:read"
 	PermissionKeyUserUpdate                      PermissionKey = "user:update"
@@ -443,6 +445,8 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyAPIKeyRead,
 	PermissionKeyAPIKeyDelete,
 	PermissionKeyAPIKeySetDataTags,
+	PermissionKeyLlmAsyncJobRead,
+	PermissionKeyLlmAsyncJobCancel,
 	PermissionKeyUserInvite,
 	PermissionKeyUserRead,
 	PermissionKeyUserUpdate,

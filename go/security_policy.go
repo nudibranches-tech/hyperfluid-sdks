@@ -81,6 +81,7 @@ const (
 	SecurityPolicyInferenceOverflowExternal           SecurityPolicy = "inference_overflow_external"
 	SecurityPolicyInferenceRequiredCertifications     SecurityPolicy = "inference_required_certifications"
 	SecurityPolicyInferenceClientTags                 SecurityPolicy = "inference_client_tags"
+	SecurityPolicyLlmAsyncRetentionHours              SecurityPolicy = "llm_async_retention_hours"
 )
 
 // AllSecurityPolicyValues lists every SecurityPolicy value known to this SDK version.
@@ -136,6 +137,7 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyInferenceOverflowExternal,
 	SecurityPolicyInferenceRequiredCertifications,
 	SecurityPolicyInferenceClientTags,
+	SecurityPolicyLlmAsyncRetentionHours,
 }
 
 // String returns the wire representation of the value.

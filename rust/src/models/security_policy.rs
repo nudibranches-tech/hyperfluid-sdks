@@ -70,6 +70,7 @@ pub enum SecurityPolicy {
     InferenceOverflowExternal,
     InferenceRequiredCertifications,
     InferenceClientTags,
+    LlmAsyncRetentionHours,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -130,6 +131,7 @@ impl SecurityPolicy {
             Self::InferenceOverflowExternal => "inference_overflow_external",
             Self::InferenceRequiredCertifications => "inference_required_certifications",
             Self::InferenceClientTags => "inference_client_tags",
+            Self::LlmAsyncRetentionHours => "llm_async_retention_hours",
             Self::Unknown(value) => value,
         }
     }
@@ -189,6 +191,7 @@ impl From<&str> for SecurityPolicy {
             "inference_overflow_external" => Self::InferenceOverflowExternal,
             "inference_required_certifications" => Self::InferenceRequiredCertifications,
             "inference_client_tags" => Self::InferenceClientTags,
+            "llm_async_retention_hours" => Self::LlmAsyncRetentionHours,
             other => Self::Unknown(other.to_owned()),
         }
     }

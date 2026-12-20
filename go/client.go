@@ -246,6 +246,11 @@ func (c *Client) DeclineInvitation() *DeclineInvitation {
 	return &DeclineInvitation{client: c}
 }
 
+// DeferredInference returns the deferred inference API.
+func (c *Client) DeferredInference() *DeferredInference {
+	return &DeferredInference{client: c}
+}
+
 // DevWorkstations returns the dev workstations API.
 func (c *Client) DevWorkstations() *DevWorkstations {
 	return &DevWorkstations{client: c}

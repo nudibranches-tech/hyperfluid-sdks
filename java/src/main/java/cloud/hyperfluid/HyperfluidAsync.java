@@ -40,6 +40,7 @@ import cloud.hyperfluid.api.DashboardsAsync;
 import cloud.hyperfluid.api.DataDocksAsync;
 import cloud.hyperfluid.api.DecisionsAsync;
 import cloud.hyperfluid.api.DeclineInvitationAsync;
+import cloud.hyperfluid.api.DeferredInferenceAsync;
 import cloud.hyperfluid.api.DevWorkstationsAgentChatAsync;
 import cloud.hyperfluid.api.DevWorkstationsAiAsync;
 import cloud.hyperfluid.api.DevWorkstationsAsync;
@@ -218,6 +219,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final DataDocksAsync dataDocks;
     private final DecisionsAsync decisions;
     private final DeclineInvitationAsync declineInvitation;
+    private final DeferredInferenceAsync deferredInference;
     private final DevWorkstationsAsync devWorkstations;
     private final DevWorkstationsAgentChatAsync devWorkstationsAgentChat;
     private final DevWorkstationsAiAsync devWorkstationsAi;
@@ -394,6 +396,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.dataDocks = new DataDocksAsync(sync.dataDocks());
         this.decisions = new DecisionsAsync(sync.decisions());
         this.declineInvitation = new DeclineInvitationAsync(sync.declineInvitation());
+        this.deferredInference = new DeferredInferenceAsync(sync.deferredInference());
         this.devWorkstations = new DevWorkstationsAsync(sync.devWorkstations());
         this.devWorkstationsAgentChat =
                 new DevWorkstationsAgentChatAsync(sync.devWorkstationsAgentChat());
@@ -926,6 +929,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public DeclineInvitationAsync declineInvitation() {
         return declineInvitation;
+    }
+
+    /**
+     * The {@code deferred_inference} operations.
+     *
+     * @return the operations
+     */
+    public DeferredInferenceAsync deferredInference() {
+        return deferredInference;
     }
 
     /**
@@ -2445,6 +2457,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public DeclineInvitationAsync.WithRawResponse declineInvitation() {
             return declineInvitation.withRawResponse();
+        }
+
+        /**
+         * The {@code deferred_inference} operations.
+         *
+         * @return the operations
+         */
+        public DeferredInferenceAsync.WithRawResponse deferredInference() {
+            return deferredInference.withRawResponse();
         }
 
         /**

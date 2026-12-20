@@ -244,6 +244,15 @@ if _t.TYPE_CHECKING:
     from .data_docks_catalog import AsyncDataDocksCatalog, DataDocksCatalog
     from .decisions import AsyncDecisions, Decisions
     from .decline_invitation import AsyncDeclineInvitation, DeclineInvitation
+    from .deferred_inference import AsyncDeferredInference, DeferredInference
+    from .deferred_inference_async_files import (
+        AsyncDeferredInferenceAsyncFiles,
+        DeferredInferenceAsyncFiles,
+    )
+    from .deferred_inference_async_jobs import (
+        AsyncDeferredInferenceAsyncJobs,
+        DeferredInferenceAsyncJobs,
+    )
     from .dev_workstations import AsyncDevWorkstations, DevWorkstations
     from .dev_workstations_agent_chat import (
         AsyncDevWorkstationsAgentChat,
@@ -886,6 +895,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "Decisions": "decisions",
     "AsyncDeclineInvitation": "decline_invitation",
     "DeclineInvitation": "decline_invitation",
+    "AsyncDeferredInference": "deferred_inference",
+    "DeferredInference": "deferred_inference",
+    "AsyncDeferredInferenceAsyncFiles": "deferred_inference_async_files",
+    "DeferredInferenceAsyncFiles": "deferred_inference_async_files",
+    "AsyncDeferredInferenceAsyncJobs": "deferred_inference_async_jobs",
+    "DeferredInferenceAsyncJobs": "deferred_inference_async_jobs",
     "AsyncDevWorkstations": "dev_workstations",
     "DevWorkstations": "dev_workstations",
     "AsyncDevWorkstationsTerminals": "dev_workstations_terminals",
@@ -1590,6 +1605,12 @@ __all__ = [
     "Decisions",
     "AsyncDeclineInvitation",
     "DeclineInvitation",
+    "AsyncDeferredInference",
+    "DeferredInference",
+    "AsyncDeferredInferenceAsyncFiles",
+    "DeferredInferenceAsyncFiles",
+    "AsyncDeferredInferenceAsyncJobs",
+    "DeferredInferenceAsyncJobs",
     "AsyncDevWorkstations",
     "DevWorkstations",
     "AsyncDevWorkstationsTerminals",

@@ -47,7 +47,8 @@ class AccessRequestsRequestsTest(unittest.TestCase):
             client.access_requests.requests.explain,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
-                ExplainAccessBody, '{"checks":[{"action":"ontology:execute"}]}'
+                ExplainAccessBody,
+                '{"checks":[{"action":"managed_postgresql_backup:delete"}]}',
             ),
         )
         self.assertEqual(

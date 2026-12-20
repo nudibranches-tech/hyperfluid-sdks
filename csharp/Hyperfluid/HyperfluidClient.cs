@@ -129,6 +129,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>decline_invitation</c> operations.</summary>
     IDeclineInvitationApi DeclineInvitation { get; }
 
+    /// <summary>The <c>deferred_inference</c> operations.</summary>
+    IDeferredInferenceApi DeferredInference { get; }
+
     /// <summary>The <c>dev_workstations</c> operations.</summary>
     IDevWorkstationsApi DevWorkstations { get; }
 
@@ -579,6 +582,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         DataDocks = new(_transport);
         Decisions = new(_transport);
         DeclineInvitation = new(_transport);
+        DeferredInference = new(_transport);
         DevWorkstations = new(_transport);
         DevWorkstationsAgentChat = new(_transport);
         DevWorkstationsAi = new(_transport);
@@ -759,6 +763,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         DataDocks = new(_transport);
         Decisions = new(_transport);
         DeclineInvitation = new(_transport);
+        DeferredInference = new(_transport);
         DevWorkstations = new(_transport);
         DevWorkstationsAgentChat = new(_transport);
         DevWorkstationsAi = new(_transport);
@@ -1096,6 +1101,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public DeclineInvitationApi DeclineInvitation { get; }
 
     IDeclineInvitationApi IHyperfluidClient.DeclineInvitation => DeclineInvitation;
+
+    /// <summary>The <c>deferred_inference</c> operations.</summary>
+    public DeferredInferenceApi DeferredInference { get; }
+
+    IDeferredInferenceApi IHyperfluidClient.DeferredInference => DeferredInference;
 
     /// <summary>The <c>dev_workstations</c> operations.</summary>
     public DevWorkstationsApi DevWorkstations { get; }

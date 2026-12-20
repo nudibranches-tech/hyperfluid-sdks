@@ -49,6 +49,7 @@ class OrgFeature(StrEnum):
     ARGOCD_ENABLED = "argocd_enabled"
     YGGDRASIL_ENABLED = "yggdrasil_enabled"
     USER_POOLS_ENABLED = "user_pools_enabled"
+    LLM_ASYNC_ENABLED = "llm_async_enabled"
 
 
 OrgFeatureLiteral: t.TypeAlias = t.Literal[
@@ -87,5 +88,6 @@ OrgFeatureLiteral: t.TypeAlias = t.Literal[
     "argocd_enabled",
     "yggdrasil_enabled",
     "user_pools_enabled",
+    "llm_async_enabled",
 ]
 """The values of :class:`OrgFeature`, which arguments take as plain strings too."""

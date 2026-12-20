@@ -113,6 +113,9 @@ mod data_docks;
 mod data_docks_catalog;
 mod decisions;
 mod decline_invitation;
+mod deferred_inference;
+mod deferred_inference_async_files;
+mod deferred_inference_async_jobs;
 mod dev_workstations;
 mod dev_workstations_agent_chat;
 mod dev_workstations_agent_chat_files;
@@ -471,6 +474,13 @@ pub use self::{
     data_docks_catalog::DataDocksCatalog,
     decisions::Decisions,
     decline_invitation::DeclineInvitation,
+    deferred_inference::DeferredInference,
+    deferred_inference_async_files::{
+        DeferredInferenceAsyncFiles, DeferredInferenceAsyncFilesListOptions,
+    },
+    deferred_inference_async_jobs::{
+        DeferredInferenceAsyncJobs, DeferredInferenceAsyncJobsListOptions,
+    },
     dev_workstations::{DevWorkstations, DevWorkstationsDeleteDevWorkstationOptions},
     dev_workstations_agent_chat::DevWorkstationsAgentChat,
     dev_workstations_agent_chat_files::{

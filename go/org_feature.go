@@ -54,6 +54,7 @@ const (
 	OrgFeatureArgocdEnabled              OrgFeature = "argocd_enabled"
 	OrgFeatureYggdrasilEnabled           OrgFeature = "yggdrasil_enabled"
 	OrgFeatureUserPoolsEnabled           OrgFeature = "user_pools_enabled"
+	OrgFeatureLlmAsyncEnabled            OrgFeature = "llm_async_enabled"
 )
 
 // AllOrgFeatureValues lists every OrgFeature value known to this SDK version.
@@ -93,6 +94,7 @@ var AllOrgFeatureValues = []OrgFeature{
 	OrgFeatureArgocdEnabled,
 	OrgFeatureYggdrasilEnabled,
 	OrgFeatureUserPoolsEnabled,
+	OrgFeatureLlmAsyncEnabled,
 }
 
 // String returns the wire representation of the value.

@@ -44,6 +44,7 @@ pub enum ConsoleConfigFeatureFlag {
     ArgocdEnabled,
     ShowSignupPage,
     YggdrasilEnabled,
+    LlmAsyncEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -91,6 +92,7 @@ impl ConsoleConfigFeatureFlag {
             Self::ArgocdEnabled => "argocd_enabled",
             Self::ShowSignupPage => "show_signup_page",
             Self::YggdrasilEnabled => "yggdrasil_enabled",
+            Self::LlmAsyncEnabled => "llm_async_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -137,6 +139,7 @@ impl From<&str> for ConsoleConfigFeatureFlag {
             "argocd_enabled" => Self::ArgocdEnabled,
             "show_signup_page" => Self::ShowSignupPage,
             "yggdrasil_enabled" => Self::YggdrasilEnabled,
+            "llm_async_enabled" => Self::LlmAsyncEnabled,
             other => Self::Unknown(other.to_owned()),
         }
     }

@@ -67,6 +67,7 @@ export const SecurityPolicy = {
   InferenceOverflowExternal: "inference_overflow_external",
   InferenceRequiredCertifications: "inference_required_certifications",
   InferenceClientTags: "inference_client_tags",
+  LlmAsyncRetentionHours: "llm_async_retention_hours",
 } as const;
 export type SecurityPolicy = (typeof SecurityPolicy)[keyof typeof SecurityPolicy];
 

@@ -329,6 +329,12 @@ impl Hyperfluid {
         super::DeclineInvitation::new(self.cfg.clone())
     }
 
+    /// The deferred inference API.
+    #[must_use]
+    pub fn deferred_inference(&self) -> super::DeferredInference {
+        super::DeferredInference::new(self.cfg.clone())
+    }
+
     /// The dev workstations API.
     #[must_use]
     pub fn dev_workstations(&self) -> super::DevWorkstations {
