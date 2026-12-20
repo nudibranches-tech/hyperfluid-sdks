@@ -73727,6 +73727,395 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/sapience/async-files": {
+      "get": {
+        "tags": [
+          "Deferred inference"
+        ],
+        "summary": "Files of the organization: batch inputs, and the outputs and error files of finished batches.",
+        "operationId": "list_llm_async_files",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LlmAsyncFilePurpose"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "description": "`id` of the last file of the previous page.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, 1 to 100, default 20.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmAsyncFileList"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have deferred inference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/sapience/async-files/{file_id}": {
+      "get": {
+        "tags": [
+          "Deferred inference"
+        ],
+        "summary": "One file's metadata. Its content is downloaded through the public `/v1/files` API.",
+        "operationId": "get_llm_async_file",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmAsyncFileView"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have deferred inference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/sapience/async-jobs": {
+      "get": {
+        "tags": [
+          "Deferred inference"
+        ],
+        "summary": "Batches and async requests of the organization, newest first.",
+        "description": "Metadata only. `kind` separates batches from async requests; `state` narrows to one state.\nPass the last `id` as `after` for the next page.",
+        "operationId": "list_llm_async_jobs",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Only jobs in this state.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LlmAsyncJobState"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "description": "Only batches, or only async requests.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LlmAsyncJobKind"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "description": "`id` of the last job of the previous page.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, 1 to 100, default 20.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmAsyncJobList"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have deferred inference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/sapience/async-jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "Deferred inference"
+        ],
+        "summary": "One batch or async request: progress counters, tokens, errors of a rejected batch and the\nids of its files.",
+        "operationId": "get_llm_async_job",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmAsyncJobView"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have deferred inference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such job in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/sapience/async-jobs/{job_id}/cancel": {
+      "post": {
+        "tags": [
+          "Deferred inference"
+        ],
+        "summary": "Ask a batch or an async request to stop. Requires `llm_async_job:cancel`.",
+        "description": "Items not started are cancelled; items already running finish and are kept. Asking again, or\nasking for a job that already stopped, answers the job as it is.",
+        "operationId": "cancel_llm_async_job",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmAsyncJobView"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have deferred inference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such job in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The job changed state while it was being cancelled; retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/sapience/async-usage": {
+      "get": {
+        "tags": [
+          "Deferred inference"
+        ],
+        "summary": "Stored bytes and queued items of the organization against the platform's limits.",
+        "operationId": "get_llm_async_usage",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmAsyncUsageView"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have deferred inference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/sapience/availability": {
       "get": {
         "tags": [
@@ -106270,7 +106659,8 @@
           "transcription_models_enabled",
           "argocd_enabled",
           "show_signup_page",
-          "yggdrasil_enabled"
+          "yggdrasil_enabled",
+          "llm_async_enabled"
         ]
       },
       "ConsoleSessionPhase": {
@@ -129382,6 +129772,427 @@
           }
         }
       },
+      "LlmAsyncFileList": {
+        "type": "object",
+        "description": "One page of files, newest first.",
+        "required": [
+          "data",
+          "has_more"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LlmAsyncFileView"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LlmAsyncFilePurpose": {
+        "type": "string",
+        "description": "`batch` for an upload, `batch_output` for a batch's output and error files.",
+        "enum": [
+          "batch",
+          "batch_output"
+        ]
+      },
+      "LlmAsyncFileState": {
+        "type": "string",
+        "description": "State of a file row.",
+        "enum": [
+          "uploading",
+          "uploaded",
+          "deleted"
+        ]
+      },
+      "LlmAsyncFileView": {
+        "type": "object",
+        "description": "A file of an organization: an uploaded batch input, or a batch's output or error file.",
+        "required": [
+          "id",
+          "public_id",
+          "organization_id",
+          "api_key_id",
+          "purpose",
+          "state",
+          "filename",
+          "bytes",
+          "site",
+          "created_at",
+          "expires_at"
+        ],
+        "properties": {
+          "api_key_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "api_key_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Plaintext size; zero while the file is uploading.",
+            "minimum": 0
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deleted_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Output and error files: the batch that wrote them.",
+            "nullable": true
+          },
+          "line_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "public_id": {
+            "type": "string",
+            "description": "The id the public API shows: `file-<hex>`."
+          },
+          "purged_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/LlmAsyncFilePurpose"
+          },
+          "site": {
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/LlmAsyncFileState"
+          },
+          "uploaded_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "LlmAsyncJobKind": {
+        "type": "string",
+        "description": "A batch or one async request.",
+        "enum": [
+          "batch",
+          "request"
+        ]
+      },
+      "LlmAsyncJobList": {
+        "type": "object",
+        "description": "One page of jobs, newest first. The next page passes the last `id` as `after`.",
+        "required": [
+          "data",
+          "has_more"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LlmAsyncJobView"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LlmAsyncJobState": {
+        "type": "string",
+        "description": "State of a job (section 4).",
+        "enum": [
+          "validating",
+          "queued",
+          "in_progress",
+          "finalizing",
+          "completed",
+          "failed",
+          "cancelling",
+          "cancelled",
+          "expired"
+        ]
+      },
+      "LlmAsyncJobView": {
+        "type": "object",
+        "description": "A batch or an async request of an organization.",
+        "required": [
+          "id",
+          "public_id",
+          "organization_id",
+          "api_key_id",
+          "kind",
+          "endpoint",
+          "state",
+          "site",
+          "completion_window_secs",
+          "run_window",
+          "data_tags",
+          "required_certifications",
+          "total_items",
+          "completed_items",
+          "failed_items",
+          "expired_items",
+          "cancelled_items",
+          "input_tokens",
+          "output_tokens",
+          "validation_errors",
+          "created_at",
+          "expires_at"
+        ],
+        "properties": {
+          "api_key_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "api_key_name": {
+            "type": "string",
+            "description": "The key's name; absent once the key is deleted.",
+            "nullable": true
+          },
+          "cancel_requested_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "cancelled_items": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "completed_items": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "completion_window_secs": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "data_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "endpoint": {
+            "type": "string",
+            "description": "Registry path without the leading slash, for example `v1/chat/completions`."
+          },
+          "error_code": {
+            "type": "string",
+            "description": "Job-level failure code (`invalid_batch_file`, `validation_failed`, ...).",
+            "nullable": true
+          },
+          "error_file_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "expired_items": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "failed_items": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "finalizing_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "in_progress_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "input_file_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "input_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "kind": {
+            "$ref": "#/components/schemas/LlmAsyncJobKind"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "The batch's `metadata`: at most 16 string pairs.",
+            "nullable": true
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "output_file_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "output_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "public_id": {
+            "type": "string",
+            "description": "The id the public API shows: `batch_<hex>` or `async_<hex>`."
+          },
+          "purge_after": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the content is deleted from the payload store.",
+            "nullable": true
+          },
+          "purged_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Set once the content is gone; the row stays as metadata until the retention ends.",
+            "nullable": true
+          },
+          "required_certifications": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "run_window": {
+            "$ref": "#/components/schemas/LlmAsyncRunWindow"
+          },
+          "site": {
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/LlmAsyncJobState"
+          },
+          "terminal_state": {
+            "$ref": "#/components/schemas/LlmAsyncJobState",
+            "nullable": true
+          },
+          "total_items": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "validation_errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "description": "At most 100 file-level or line-level errors of a rejected batch; `line` is 0-based."
+          }
+        }
+      },
+      "LlmAsyncRunWindow": {
+        "type": "string",
+        "description": "When a job's items may run: any time, or only inside the off-peak windows (ADR-0084).",
+        "enum": [
+          "any",
+          "off_peak"
+        ]
+      },
+      "LlmAsyncUsageView": {
+        "type": "object",
+        "description": "What an organization holds in the plane, against its limits.",
+        "required": [
+          "stored_bytes",
+          "stored_bytes_limit",
+          "queued_items",
+          "queued_items_limit",
+          "active_jobs",
+          "retention_hours_default"
+        ],
+        "properties": {
+          "active_jobs": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Jobs in a non-terminal state.",
+            "minimum": 0
+          },
+          "queued_items": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Items `pending` or `running`.",
+            "minimum": 0
+          },
+          "queued_items_limit": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "retention_hours_default": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The retention rule's built-in value in hours (the organization's own rule applies to\njobs finishing after it changed).",
+            "minimum": 0
+          },
+          "stored_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Ciphertext and reserved bytes of its files and jobs not yet purged.",
+            "minimum": 0
+          },
+          "stored_bytes_limit": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
       "LlmKeyLimit": {
         "oneOf": [
           {
@@ -135851,7 +136662,8 @@
           "transcription_models_enabled",
           "argocd_enabled",
           "yggdrasil_enabled",
-          "user_pools_enabled"
+          "user_pools_enabled",
+          "llm_async_enabled"
         ]
       },
       "OrgFeatureState": {
@@ -138201,6 +139013,8 @@
           "api_key:read",
           "api_key:delete",
           "api_key:set_data_tags",
+          "llm_async_job:read",
+          "llm_async_job:cancel",
           "user:invite",
           "user:read",
           "user:update",
@@ -151168,7 +151982,8 @@
           "inference_overflow_federation",
           "inference_overflow_external",
           "inference_required_certifications",
-          "inference_client_tags"
+          "inference_client_tags",
+          "llm_async_retention_hours"
         ]
       },
       "SecurityPolicyValue": {
@@ -161278,6 +162093,28 @@
           }
         ]
       },
+      "ValidationError": {
+        "type": "object",
+        "description": "One line-level error of a rejected batch (at most `VALIDATION_ERRORS_MAX`). `line` is 0-based;\n`None` for a file-level error.",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
       "ValidationPlan": {
         "type": "object",
         "properties": {
@@ -165410,6 +166247,10 @@
     {
       "name": "LLM token budgets",
       "description": "Token budgets, self-limits, slot history and GPU availability of an organization"
+    },
+    {
+      "name": "Deferred inference",
+      "description": "Batches, async requests and files of deferred inference: metadata, usage and cancel"
     },
     {
       "name": "Red Team",
