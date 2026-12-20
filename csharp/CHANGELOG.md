@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.22.4](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/csharp/v0.22.3...csharp/v0.22.4) (2026-12-20)
+
+
+### Features
+
+* **api:** add `GET /api/v1/organizations/{organization_id}/sapience/async-files`, `GET /api/v1/organizations/{organization_id}/sapience/async-files/{file_id}`, `GET /api/v1/organizations/{organization_id}/sapience/async-jobs`, `GET /api/v1/organizations/{organization_id}/sapience/async-jobs/{job_id}`, `GET /api/v1/organizations/{organization_id}/sapience/async-usage` and 1 more ([e98e170](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/e98e170ba2721db289958cbccd25241d7a15f03f))
+* **api:** update `GET /api/v1/config`, `GET /api/v1/organizations/{organization_id}/requests/mine`, `GET /api/v1/organizations/{organization_id}/requests/register`, `GET /api/v1/organizations/{organization_id}/requests/to-review`, `GET /api/v1/organizations/{organization_id}/requests/{request_id}` and 15 more ([e98e170](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/e98e170ba2721db289958cbccd25241d7a15f03f))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#86](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/86)) ([e98e170](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/e98e170ba2721db289958cbccd25241d7a15f03f))
+
 ## [0.22.3](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/csharp/v0.22.2...csharp/v0.22.3) (2026-12-19)
 
 
