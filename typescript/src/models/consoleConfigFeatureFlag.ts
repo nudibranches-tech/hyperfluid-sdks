@@ -40,6 +40,7 @@ export const ConsoleConfigFeatureFlag = {
   ArgocdEnabled: "argocd_enabled",
   ShowSignupPage: "show_signup_page",
   YggdrasilEnabled: "yggdrasil_enabled",
+  LlmAsyncEnabled: "llm_async_enabled",
 } as const;
 export type ConsoleConfigFeatureFlag =
   (typeof ConsoleConfigFeatureFlag)[keyof typeof ConsoleConfigFeatureFlag];

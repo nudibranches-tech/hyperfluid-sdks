@@ -255,6 +255,10 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy INFERENCE_CLIENT_TAGS =
             new SecurityPolicy("inference_client_tags", Value.INFERENCE_CLIENT_TAGS);
 
+    /** The value {@code "llm_async_retention_hours"}. */
+    public static final SecurityPolicy LLM_ASYNC_RETENTION_HOURS =
+            new SecurityPolicy("llm_async_retention_hours", Value.LLM_ASYNC_RETENTION_HOURS);
+
     private static final Map<String, SecurityPolicy> constants =
             Map.ofEntries(
                     Map.entry("container_apps_git_auto_sync", CONTAINER_APPS_GIT_AUTO_SYNC),
@@ -321,7 +325,8 @@ public final class SecurityPolicy implements ToQueryParam {
                     Map.entry("inference_overflow_external", INFERENCE_OVERFLOW_EXTERNAL),
                     Map.entry(
                             "inference_required_certifications", INFERENCE_REQUIRED_CERTIFICATIONS),
-                    Map.entry("inference_client_tags", INFERENCE_CLIENT_TAGS));
+                    Map.entry("inference_client_tags", INFERENCE_CLIENT_TAGS),
+                    Map.entry("llm_async_retention_hours", LLM_ASYNC_RETENTION_HOURS));
 
     private final String value;
     private final Value variant;
@@ -509,7 +514,9 @@ public final class SecurityPolicy implements ToQueryParam {
         /** The {@code INFERENCE_REQUIRED_CERTIFICATIONS} constant. */
         INFERENCE_REQUIRED_CERTIFICATIONS,
         /** The {@code INFERENCE_CLIENT_TAGS} constant. */
-        INFERENCE_CLIENT_TAGS
+        INFERENCE_CLIENT_TAGS,
+        /** The {@code LLM_ASYNC_RETENTION_HOURS} constant. */
+        LLM_ASYNC_RETENTION_HOURS
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -616,6 +623,8 @@ public final class SecurityPolicy implements ToQueryParam {
         INFERENCE_REQUIRED_CERTIFICATIONS,
         /** The {@code INFERENCE_CLIENT_TAGS} constant. */
         INFERENCE_CLIENT_TAGS,
+        /** The {@code LLM_ASYNC_RETENTION_HOURS} constant. */
+        LLM_ASYNC_RETENTION_HOURS,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

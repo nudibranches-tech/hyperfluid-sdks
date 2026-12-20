@@ -1400,6 +1400,16 @@ pub mod list_service_accounts_response_data;
 pub mod list_table_classifications_response;
 pub mod list_user_attributes_response;
 pub mod live_audit_log;
+pub mod llm_async_file_list;
+pub mod llm_async_file_purpose;
+pub mod llm_async_file_state;
+pub mod llm_async_file_view;
+pub mod llm_async_job_kind;
+pub mod llm_async_job_list;
+pub mod llm_async_job_state;
+pub mod llm_async_job_view;
+pub mod llm_async_run_window;
+pub mod llm_async_usage_view;
 pub mod llm_key_limit;
 pub mod llm_key_limit_budget_variant;
 pub mod llm_key_limit_rate_variant;
@@ -2501,6 +2511,7 @@ pub mod user_pool_status;
 pub mod user_pool_view;
 pub mod user_update;
 pub mod user_with_roles;
+pub mod validation_error;
 pub mod validation_plan;
 pub mod value;
 pub mod value_format;
@@ -3563,6 +3574,11 @@ pub use self::{
     list_service_accounts_response_data::ListServiceAccountsResponseData,
     list_table_classifications_response::ListTableClassificationsResponse,
     list_user_attributes_response::ListUserAttributesResponse, live_audit_log::LiveAuditLog,
+    llm_async_file_list::LlmAsyncFileList, llm_async_file_purpose::LlmAsyncFilePurpose,
+    llm_async_file_state::LlmAsyncFileState, llm_async_file_view::LlmAsyncFileView,
+    llm_async_job_kind::LlmAsyncJobKind, llm_async_job_list::LlmAsyncJobList,
+    llm_async_job_state::LlmAsyncJobState, llm_async_job_view::LlmAsyncJobView,
+    llm_async_run_window::LlmAsyncRunWindow, llm_async_usage_view::LlmAsyncUsageView,
     llm_key_limit::LlmKeyLimit, llm_key_limit_budget_variant::LlmKeyLimitBudgetVariant,
     llm_key_limit_rate_variant::LlmKeyLimitRateVariant, llm_key_limit_request::LlmKeyLimitRequest,
     load_cell::LoadCell, local_check::LocalCheck, log_entry_dto::LogEntryDto,
@@ -4238,8 +4254,9 @@ pub use self::{
     user_pool_client_status::UserPoolClientStatus, user_pool_client_view::UserPoolClientView,
     user_pool_phase::UserPoolPhase, user_pool_policy::UserPoolPolicy, user_pool_spec::UserPoolSpec,
     user_pool_status::UserPoolStatus, user_pool_view::UserPoolView, user_update::UserUpdate,
-    user_with_roles::UserWithRoles, validation_plan::ValidationPlan, value::Value,
-    value_format::ValueFormat, verdict::Verdict, verdict_evidence::VerdictEvidence,
+    user_with_roles::UserWithRoles, validation_error::ValidationError,
+    validation_plan::ValidationPlan, value::Value, value_format::ValueFormat, verdict::Verdict,
+    verdict_evidence::VerdictEvidence,
     verdict_evidence_catalogue_sweep_variant::VerdictEvidenceCatalogueSweepVariant,
     verdict_evidence_looping_agent_variant::VerdictEvidenceLoopingAgentVariant,
     verdict_rule::VerdictRule, verify_scm_token_request::VerifyScmTokenRequest,

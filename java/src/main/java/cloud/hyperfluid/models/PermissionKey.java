@@ -697,6 +697,14 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey API_KEY_SET_DATA_TAGS =
             new PermissionKey("api_key:set_data_tags", Value.API_KEY_SET_DATA_TAGS);
 
+    /** The value {@code "llm_async_job:read"}. */
+    public static final PermissionKey LLM_ASYNC_JOB_READ =
+            new PermissionKey("llm_async_job:read", Value.LLM_ASYNC_JOB_READ);
+
+    /** The value {@code "llm_async_job:cancel"}. */
+    public static final PermissionKey LLM_ASYNC_JOB_CANCEL =
+            new PermissionKey("llm_async_job:cancel", Value.LLM_ASYNC_JOB_CANCEL);
+
     /** The value {@code "user:invite"}. */
     public static final PermissionKey USER_INVITE =
             new PermissionKey("user:invite", Value.USER_INVITE);
@@ -1246,6 +1254,8 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("api_key:read", API_KEY_READ),
                     Map.entry("api_key:delete", API_KEY_DELETE),
                     Map.entry("api_key:set_data_tags", API_KEY_SET_DATA_TAGS),
+                    Map.entry("llm_async_job:read", LLM_ASYNC_JOB_READ),
+                    Map.entry("llm_async_job:cancel", LLM_ASYNC_JOB_CANCEL),
                     Map.entry("user:invite", USER_INVITE),
                     Map.entry("user:read", USER_READ),
                     Map.entry("user:update", USER_UPDATE),
@@ -1761,6 +1771,10 @@ public final class PermissionKey implements ToQueryParam {
         API_KEY_DELETE,
         /** The {@code API_KEY_SET_DATA_TAGS} constant. */
         API_KEY_SET_DATA_TAGS,
+        /** The {@code LLM_ASYNC_JOB_READ} constant. */
+        LLM_ASYNC_JOB_READ,
+        /** The {@code LLM_ASYNC_JOB_CANCEL} constant. */
+        LLM_ASYNC_JOB_CANCEL,
         /** The {@code USER_INVITE} constant. */
         USER_INVITE,
         /** The {@code USER_READ} constant. */
@@ -2287,6 +2301,10 @@ public final class PermissionKey implements ToQueryParam {
         API_KEY_DELETE,
         /** The {@code API_KEY_SET_DATA_TAGS} constant. */
         API_KEY_SET_DATA_TAGS,
+        /** The {@code LLM_ASYNC_JOB_READ} constant. */
+        LLM_ASYNC_JOB_READ,
+        /** The {@code LLM_ASYNC_JOB_CANCEL} constant. */
+        LLM_ASYNC_JOB_CANCEL,
         /** The {@code USER_INVITE} constant. */
         USER_INVITE,
         /** The {@code USER_READ} constant. */

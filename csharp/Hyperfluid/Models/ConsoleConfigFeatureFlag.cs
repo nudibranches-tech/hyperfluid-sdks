@@ -125,6 +125,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
     /// <summary><c>yggdrasil_enabled</c></summary>
     public static ConsoleConfigFeatureFlag YggdrasilEnabled { get; } = new("yggdrasil_enabled");
 
+    /// <summary><c>llm_async_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag LlmAsyncEnabled { get; } = new("llm_async_enabled");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -165,7 +168,8 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
                 or "transcription_models_enabled"
                 or "argocd_enabled"
                 or "show_signup_page"
-                or "yggdrasil_enabled";
+                or "yggdrasil_enabled"
+                or "llm_async_enabled";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -283,6 +287,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
 
         /// <summary><c>yggdrasil_enabled</c></summary>
         public const string YggdrasilEnabled = "yggdrasil_enabled";
+
+        /// <summary><c>llm_async_enabled</c></summary>
+        public const string LlmAsyncEnabled = "llm_async_enabled";
     }
 
     static ConsoleConfigFeatureFlag IStringEnum<ConsoleConfigFeatureFlag>.FromValue(string value) => new(value);

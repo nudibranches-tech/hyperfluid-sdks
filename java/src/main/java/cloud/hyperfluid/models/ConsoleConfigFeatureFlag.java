@@ -173,6 +173,10 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     public static final ConsoleConfigFeatureFlag YGGDRASIL_ENABLED =
             new ConsoleConfigFeatureFlag("yggdrasil_enabled", Value.YGGDRASIL_ENABLED);
 
+    /** The value {@code "llm_async_enabled"}. */
+    public static final ConsoleConfigFeatureFlag LLM_ASYNC_ENABLED =
+            new ConsoleConfigFeatureFlag("llm_async_enabled", Value.LLM_ASYNC_ENABLED);
+
     private static final Map<String, ConsoleConfigFeatureFlag> constants =
             Map.ofEntries(
                     Map.entry("show_demo_banner", SHOW_DEMO_BANNER),
@@ -212,7 +216,8 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
                     Map.entry("transcription_models_enabled", TRANSCRIPTION_MODELS_ENABLED),
                     Map.entry("argocd_enabled", ARGOCD_ENABLED),
                     Map.entry("show_signup_page", SHOW_SIGNUP_PAGE),
-                    Map.entry("yggdrasil_enabled", YGGDRASIL_ENABLED));
+                    Map.entry("yggdrasil_enabled", YGGDRASIL_ENABLED),
+                    Map.entry("llm_async_enabled", LLM_ASYNC_ENABLED));
 
     private final String value;
     private final Value variant;
@@ -375,7 +380,9 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         /** The {@code SHOW_SIGNUP_PAGE} constant. */
         SHOW_SIGNUP_PAGE,
         /** The {@code YGGDRASIL_ENABLED} constant. */
-        YGGDRASIL_ENABLED
+        YGGDRASIL_ENABLED,
+        /** The {@code LLM_ASYNC_ENABLED} constant. */
+        LLM_ASYNC_ENABLED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -456,6 +463,8 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         SHOW_SIGNUP_PAGE,
         /** The {@code YGGDRASIL_ENABLED} constant. */
         YGGDRASIL_ENABLED,
+        /** The {@code LLM_ASYNC_ENABLED} constant. */
+        LLM_ASYNC_ENABLED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

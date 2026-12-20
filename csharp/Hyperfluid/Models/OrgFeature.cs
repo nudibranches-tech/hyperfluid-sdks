@@ -124,6 +124,9 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
     /// <summary><c>user_pools_enabled</c></summary>
     public static OrgFeature UserPoolsEnabled { get; } = new("user_pools_enabled");
 
+    /// <summary><c>llm_async_enabled</c></summary>
+    public static OrgFeature LlmAsyncEnabled { get; } = new("llm_async_enabled");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -161,7 +164,8 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
                 or "transcription_models_enabled"
                 or "argocd_enabled"
                 or "yggdrasil_enabled"
-                or "user_pools_enabled";
+                or "user_pools_enabled"
+                or "llm_async_enabled";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -270,6 +274,9 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
 
         /// <summary><c>user_pools_enabled</c></summary>
         public const string UserPoolsEnabled = "user_pools_enabled";
+
+        /// <summary><c>llm_async_enabled</c></summary>
+        public const string LlmAsyncEnabled = "llm_async_enabled";
     }
 
     static OrgFeature IStringEnum<OrgFeature>.FromValue(string value) => new(value);

@@ -70,6 +70,7 @@ class SecurityPolicy(StrEnum):
     INFERENCE_OVERFLOW_EXTERNAL = "inference_overflow_external"
     INFERENCE_REQUIRED_CERTIFICATIONS = "inference_required_certifications"
     INFERENCE_CLIENT_TAGS = "inference_client_tags"
+    LLM_ASYNC_RETENTION_HOURS = "llm_async_retention_hours"
 
 
 SecurityPolicyLiteral: t.TypeAlias = t.Literal[
@@ -124,5 +125,6 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "inference_overflow_external",
     "inference_required_certifications",
     "inference_client_tags",
+    "llm_async_retention_hours",
 ]
 """The values of :class:`SecurityPolicy`, which arguments take as plain strings too."""

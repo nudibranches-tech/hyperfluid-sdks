@@ -40,6 +40,7 @@ import cloud.hyperfluid.api.Dashboards;
 import cloud.hyperfluid.api.DataDocks;
 import cloud.hyperfluid.api.Decisions;
 import cloud.hyperfluid.api.DeclineInvitation;
+import cloud.hyperfluid.api.DeferredInference;
 import cloud.hyperfluid.api.DevWorkstations;
 import cloud.hyperfluid.api.DevWorkstationsAgentChat;
 import cloud.hyperfluid.api.DevWorkstationsAi;
@@ -241,6 +242,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final DataDocks dataDocks;
     private final Decisions decisions;
     private final DeclineInvitation declineInvitation;
+    private final DeferredInference deferredInference;
     private final DevWorkstations devWorkstations;
     private final DevWorkstationsAgentChat devWorkstationsAgentChat;
     private final DevWorkstationsAi devWorkstationsAi;
@@ -467,6 +469,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.dataDocks = new DataDocks(httpClient);
         this.decisions = new Decisions(httpClient);
         this.declineInvitation = new DeclineInvitation(httpClient);
+        this.deferredInference = new DeferredInference(httpClient);
         this.devWorkstations = new DevWorkstations(httpClient);
         this.devWorkstationsAgentChat = new DevWorkstationsAgentChat(httpClient);
         this.devWorkstationsAi = new DevWorkstationsAi(httpClient);
@@ -995,6 +998,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public DeclineInvitation declineInvitation() {
         return declineInvitation;
+    }
+
+    /**
+     * The {@code deferred_inference} operations.
+     *
+     * @return the operations
+     */
+    public DeferredInference deferredInference() {
+        return deferredInference;
     }
 
     /**
@@ -2508,6 +2520,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public DeclineInvitation.WithRawResponse declineInvitation() {
             return declineInvitation.withRawResponse();
+        }
+
+        /**
+         * The {@code deferred_inference} operations.
+         *
+         * @return the operations
+         */
+        public DeferredInference.WithRawResponse deferredInference() {
+            return deferredInference.withRawResponse();
         }
 
         /**

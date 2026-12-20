@@ -38,6 +38,7 @@ import { Dashboards } from "./api/dashboards.js";
 import { DataDocks } from "./api/dataDocks.js";
 import { Decisions } from "./api/decisions.js";
 import { DeclineInvitation } from "./api/declineInvitation.js";
+import { DeferredInference } from "./api/deferredInference.js";
 import { DevWorkstations } from "./api/devWorkstations.js";
 import { DevWorkstationsAgentChat } from "./api/devWorkstationsAgentChat.js";
 import { DevWorkstationsAi } from "./api/devWorkstationsAi.js";
@@ -356,6 +357,11 @@ export { DataDocks } from "./api/dataDocks.js";
 export { DataDocksCatalog } from "./api/dataDocksCatalog.js";
 export { Decisions } from "./api/decisions.js";
 export { DeclineInvitation } from "./api/declineInvitation.js";
+export { DeferredInference } from "./api/deferredInference.js";
+export { DeferredInferenceAsyncFiles } from "./api/deferredInferenceAsyncFiles.js";
+export type { DeferredInferenceAsyncFilesListOptions } from "./api/deferredInferenceAsyncFiles.js";
+export { DeferredInferenceAsyncJobs } from "./api/deferredInferenceAsyncJobs.js";
+export type { DeferredInferenceAsyncJobsListOptions } from "./api/deferredInferenceAsyncJobs.js";
 export { DevWorkstations } from "./api/devWorkstations.js";
 export type { DevWorkstationsDeleteDevWorkstationOptions } from "./api/devWorkstations.js";
 export { DevWorkstationsTerminals } from "./api/devWorkstationsTerminals.js";
@@ -897,6 +903,7 @@ export class Hyperfluid {
   private _dataDocks?: DataDocks;
   private _decisions?: Decisions;
   private _declineInvitation?: DeclineInvitation;
+  private _deferredInference?: DeferredInference;
   private _devWorkstations?: DevWorkstations;
   private _devWorkstationsAgentChat?: DevWorkstationsAgentChat;
   private _devWorkstationsAi?: DevWorkstationsAi;
@@ -1278,6 +1285,12 @@ export class Hyperfluid {
   public get declineInvitation(): DeclineInvitation {
     this._declineInvitation ??= new DeclineInvitation(this.requestCtx);
     return this._declineInvitation;
+  }
+
+  /** The deferred inference API. */
+  public get deferredInference(): DeferredInference {
+    this._deferredInference ??= new DeferredInference(this.requestCtx);
+    return this._deferredInference;
   }
 
   /** The dev workstations API. */

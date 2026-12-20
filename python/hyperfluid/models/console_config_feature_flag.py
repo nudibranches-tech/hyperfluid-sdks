@@ -45,6 +45,7 @@ class ConsoleConfigFeatureFlag(StrEnum):
     ARGOCD_ENABLED = "argocd_enabled"
     SHOW_SIGNUP_PAGE = "show_signup_page"
     YGGDRASIL_ENABLED = "yggdrasil_enabled"
+    LLM_ASYNC_ENABLED = "llm_async_enabled"
 
 
 ConsoleConfigFeatureFlagLiteral: t.TypeAlias = t.Literal[
@@ -86,5 +87,6 @@ ConsoleConfigFeatureFlagLiteral: t.TypeAlias = t.Literal[
     "argocd_enabled",
     "show_signup_page",
     "yggdrasil_enabled",
+    "llm_async_enabled",
 ]
 """The values of :class:`ConsoleConfigFeatureFlag`, which arguments take as plain strings too."""

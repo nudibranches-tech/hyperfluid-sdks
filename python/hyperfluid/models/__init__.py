@@ -2411,6 +2411,16 @@ if _t.TYPE_CHECKING:
     from .list_table_classifications_response import ListTableClassificationsResponse
     from .list_user_attributes_response import ListUserAttributesResponse
     from .live_audit_log import LiveAuditLog
+    from .llm_async_file_list import LlmAsyncFileList
+    from .llm_async_file_purpose import LlmAsyncFilePurpose, LlmAsyncFilePurposeLiteral
+    from .llm_async_file_state import LlmAsyncFileState, LlmAsyncFileStateLiteral
+    from .llm_async_file_view import LlmAsyncFileView
+    from .llm_async_job_kind import LlmAsyncJobKind, LlmAsyncJobKindLiteral
+    from .llm_async_job_list import LlmAsyncJobList
+    from .llm_async_job_state import LlmAsyncJobState, LlmAsyncJobStateLiteral
+    from .llm_async_job_view import LlmAsyncJobView
+    from .llm_async_run_window import LlmAsyncRunWindow, LlmAsyncRunWindowLiteral
+    from .llm_async_usage_view import LlmAsyncUsageView
     from .llm_key_limit import LlmKeyLimit, LlmKeyLimitParam
     from .llm_key_limit_budget_variant import (
         LlmKeyLimitBudgetVariant,
@@ -4165,6 +4175,7 @@ if _t.TYPE_CHECKING:
     from .user_pool_view import UserPoolView
     from .user_update import UserUpdate, UserUpdateParam
     from .user_with_roles import UserWithRoles
+    from .validation_error import ValidationError
     from .validation_plan import ValidationPlan
     from .value import Value
     from .value_format import ValueFormat, ValueFormatLiteral
@@ -6346,6 +6357,21 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ListTableClassificationsResponse": "list_table_classifications_response",
     "ListUserAttributesResponse": "list_user_attributes_response",
     "LiveAuditLog": "live_audit_log",
+    "LlmAsyncFileList": "llm_async_file_list",
+    "LlmAsyncFilePurpose": "llm_async_file_purpose",
+    "LlmAsyncFilePurposeLiteral": "llm_async_file_purpose",
+    "LlmAsyncFileState": "llm_async_file_state",
+    "LlmAsyncFileStateLiteral": "llm_async_file_state",
+    "LlmAsyncFileView": "llm_async_file_view",
+    "LlmAsyncJobKind": "llm_async_job_kind",
+    "LlmAsyncJobKindLiteral": "llm_async_job_kind",
+    "LlmAsyncJobList": "llm_async_job_list",
+    "LlmAsyncJobState": "llm_async_job_state",
+    "LlmAsyncJobStateLiteral": "llm_async_job_state",
+    "LlmAsyncJobView": "llm_async_job_view",
+    "LlmAsyncRunWindow": "llm_async_run_window",
+    "LlmAsyncRunWindowLiteral": "llm_async_run_window",
+    "LlmAsyncUsageView": "llm_async_usage_view",
     "LlmKeyLimit": "llm_key_limit",
     "LlmKeyLimitParam": "llm_key_limit",
     "LlmKeyLimitBudgetVariant": "llm_key_limit_budget_variant",
@@ -7954,6 +7980,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UserUpdate": "user_update",
     "UserUpdateParam": "user_update",
     "UserWithRoles": "user_with_roles",
+    "ValidationError": "validation_error",
     "ValidationPlan": "validation_plan",
     "Value": "value",
     "ValueFormat": "value_format",
@@ -10123,6 +10150,21 @@ __all__ = [
     "ListTableClassificationsResponse",
     "ListUserAttributesResponse",
     "LiveAuditLog",
+    "LlmAsyncFileList",
+    "LlmAsyncFilePurpose",
+    "LlmAsyncFilePurposeLiteral",
+    "LlmAsyncFileState",
+    "LlmAsyncFileStateLiteral",
+    "LlmAsyncFileView",
+    "LlmAsyncJobKind",
+    "LlmAsyncJobKindLiteral",
+    "LlmAsyncJobList",
+    "LlmAsyncJobState",
+    "LlmAsyncJobStateLiteral",
+    "LlmAsyncJobView",
+    "LlmAsyncRunWindow",
+    "LlmAsyncRunWindowLiteral",
+    "LlmAsyncUsageView",
     "LlmKeyLimit",
     "LlmKeyLimitParam",
     "LlmKeyLimitBudgetVariant",
@@ -11731,6 +11773,7 @@ __all__ = [
     "UserUpdate",
     "UserUpdateParam",
     "UserWithRoles",
+    "ValidationError",
     "ValidationPlan",
     "Value",
     "ValueFormat",

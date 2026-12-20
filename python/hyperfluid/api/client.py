@@ -251,6 +251,12 @@ if t.TYPE_CHECKING:
         DeclineInvitation,
         DeclineInvitationWithRawResponse,
     )
+    from .deferred_inference import (
+        AsyncDeferredInference,
+        AsyncDeferredInferenceWithRawResponse,
+        DeferredInference,
+        DeferredInferenceWithRawResponse,
+    )
     from .dev_workstations import (
         AsyncDevWorkstations,
         AsyncDevWorkstationsWithRawResponse,
@@ -1452,6 +1458,13 @@ class Hyperfluid:
         from .decline_invitation import DeclineInvitation
 
         return DeclineInvitation(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def deferred_inference(self) -> DeferredInference:
+        """The deferred inference API."""
+        from .deferred_inference import DeferredInference
+
+        return DeferredInference(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def dev_workstations(self) -> DevWorkstations:
@@ -2660,6 +2673,13 @@ class HyperfluidWithRawResponse:
         from .decline_invitation import DeclineInvitationWithRawResponse
 
         return DeclineInvitationWithRawResponse(self._client.decline_invitation)
+
+    @property
+    def deferred_inference(self) -> DeferredInferenceWithRawResponse:
+        """The deferred inference API."""
+        from .deferred_inference import DeferredInferenceWithRawResponse
+
+        return DeferredInferenceWithRawResponse(self._client.deferred_inference)
 
     @property
     def dev_workstations(self) -> DevWorkstationsWithRawResponse:
@@ -4074,6 +4094,13 @@ class AsyncHyperfluid:
         return AsyncDeclineInvitation(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def deferred_inference(self) -> AsyncDeferredInference:
+        """The deferred inference API."""
+        from .deferred_inference import AsyncDeferredInference
+
+        return AsyncDeferredInference(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def dev_workstations(self) -> AsyncDevWorkstations:
         """The dev workstations API."""
         from .dev_workstations import AsyncDevWorkstations
@@ -5292,6 +5319,13 @@ class AsyncHyperfluidWithRawResponse:
         from .decline_invitation import AsyncDeclineInvitationWithRawResponse
 
         return AsyncDeclineInvitationWithRawResponse(self._client.decline_invitation)
+
+    @property
+    def deferred_inference(self) -> AsyncDeferredInferenceWithRawResponse:
+        """The deferred inference API."""
+        from .deferred_inference import AsyncDeferredInferenceWithRawResponse
+
+        return AsyncDeferredInferenceWithRawResponse(self._client.deferred_inference)
 
     @property
     def dev_workstations(self) -> AsyncDevWorkstationsWithRawResponse:
