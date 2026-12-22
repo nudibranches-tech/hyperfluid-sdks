@@ -73727,6 +73727,48 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/sapience/async-counts": {
+      "get": {
+        "tags": [
+          "Deferred inference"
+        ],
+        "summary": "How many batches, async requests and files the organization has: the totals of the three\nlists of the Deferred page.",
+        "operationId": "get_llm_async_counts",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmAsyncCounts"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have deferred inference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/sapience/async-files": {
       "get": {
         "tags": [
@@ -74063,6 +74105,119 @@
           },
           "409": {
             "description": "The job changed state while it was being cancelled; retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/sapience/async-retention": {
+      "get": {
+        "tags": [
+          "Deferred inference"
+        ],
+        "summary": "How long the organization keeps the content of its batches and async requests after they end:\nthe value in force, where it comes from, and the bounds of a new value.",
+        "operationId": "get_llm_async_retention",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmAsyncRetentionView"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have deferred inference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Deferred inference"
+        ],
+        "summary": "Set how long the organization keeps the content of its batches and async requests after they\nend. Requires `llm_async_job:set_retention`.",
+        "description": "Whole hours within the rule's bounds (1 to 720). Applies to jobs that end after the change: a\njob already ended keeps the date it was given. The change is recorded in the organization's\naudit log.",
+        "operationId": "set_llm_async_retention",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetLlmAsyncRetentionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmAsyncRetentionView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The hours are outside the rule's bounds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have deferred inference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The rule cannot be set by the organization on this platform (deferred inference does not run here, or a rule it requires is off)",
             "content": {
               "application/json": {
                 "schema": {
@@ -99664,6 +99819,25 @@
                 ]
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "A member changed one of the organization's own security rules from the console (the\nretention of deferred inference, ADR-0100). Written after the change, best-effort like\nthe other rows that follow a write already made. The actor is the request's `oauth_id`.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/SecurityRuleChangedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "security_rule_changed"
+                ]
+              }
+            }
           }
         ]
       },
@@ -99771,7 +99945,8 @@
           "argocd_auto_sync_resumed",
           "argocd_revision_changed",
           "argocd_application_deleted",
-          "mcp_tool_call"
+          "mcp_tool_call",
+          "security_rule_changed"
         ]
       },
       "AuditLogFreshness": {
@@ -129772,6 +129947,32 @@
           }
         }
       },
+      "LlmAsyncCounts": {
+        "type": "object",
+        "description": "How many batches, async requests and files an organization has: the totals of the three\nlists of the Deferred page, which show every row still stored (a row whose content is\ndeleted stays as metadata until the metadata retention ends, and still counts).",
+        "required": [
+          "batches",
+          "requests",
+          "files"
+        ],
+        "properties": {
+          "batches": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "files": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "requests": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
       "LlmAsyncFileList": {
         "type": "object",
         "description": "One page of files, newest first.",
@@ -130128,12 +130329,138 @@
             "format": "int32",
             "minimum": 0
           },
+          "validated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When a batch passed validation and was queued. Absent for an async request (never\nvalidated), a batch still validating or rejected, and batches validated before the\nconsole recorded it.",
+            "nullable": true
+          },
           "validation_errors": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ValidationError"
             },
             "description": "At most 100 file-level or line-level errors of a rejected batch; `line` is 0-based."
+          }
+        }
+      },
+      "LlmAsyncLimits": {
+        "type": "object",
+        "description": "The limits the plane runs under, as the console config holds them. Read-only here: the\nconsole shows them next to the live counts. `Default` is the fallback values only.",
+        "required": [
+          "max_file_bytes",
+          "max_batch_lines",
+          "max_completion_window_hours",
+          "max_stored_bytes_per_org",
+          "max_queued_items_per_org",
+          "per_org_in_flight",
+          "metadata_retention_days"
+        ],
+        "properties": {
+          "max_batch_lines": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "max_completion_window_hours": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "max_file_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "max_queued_items_per_org": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "max_stored_bytes_per_org": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "metadata_retention_days": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "per_org_in_flight": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "LlmAsyncRetentionSource": {
+        "type": "string",
+        "description": "Where the value in force comes from.",
+        "enum": [
+          "built_in",
+          "platform",
+          "organization"
+        ]
+      },
+      "LlmAsyncRetentionView": {
+        "type": "object",
+        "description": "The retention of deferred content for one organization: what applies, where it comes from,\nand the bounds a new value must stay within.",
+        "required": [
+          "hours",
+          "source",
+          "default_hours",
+          "min_hours",
+          "max_hours",
+          "available"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Whether the plane runs on this platform: off, the rule cannot be set."
+          },
+          "default_hours": {
+            "type": "integer",
+            "format": "int32",
+            "description": "What applies without the organization's value: the platform default, else the built-in\nvalue.",
+            "minimum": 0
+          },
+          "hours": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Hours the content of a batch or an async request is kept after it ends, for jobs that end\nfrom now on.",
+            "minimum": 0
+          },
+          "max_hours": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "min_hours": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "organization_hours": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The organization's own value, when it set one.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/LlmAsyncRetentionSource"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the organization's value was last set.",
+            "nullable": true
+          },
+          "updated_by": {
+            "type": "string",
+            "description": "Who set the organization's value (an email, or a service account's client id).",
+            "nullable": true
           }
         }
       },
@@ -130154,7 +130481,8 @@
           "queued_items",
           "queued_items_limit",
           "active_jobs",
-          "retention_hours_default"
+          "retention_hours_default",
+          "limits"
         ],
         "properties": {
           "active_jobs": {
@@ -130162,6 +130490,9 @@
             "format": "int64",
             "description": "Jobs in a non-terminal state.",
             "minimum": 0
+          },
+          "limits": {
+            "$ref": "#/components/schemas/LlmAsyncLimits"
           },
           "queued_items": {
             "type": "integer",
@@ -139015,6 +139346,7 @@
           "api_key:set_data_tags",
           "llm_async_job:read",
           "llm_async_job:cancel",
+          "llm_async_job:set_retention",
           "user:invite",
           "user:read",
           "user:update",
@@ -152077,6 +152409,29 @@
           "column"
         ]
       },
+      "SecurityRuleChangedLog": {
+        "type": "object",
+        "description": "Audit payload for a change of one of the organization's own security rules. Values are\nwritten as text (`24`, `true`…) so the event enum keeps its `Eq` derive.",
+        "required": [
+          "rule",
+          "value",
+          "previous"
+        ],
+        "properties": {
+          "previous": {
+            "type": "string",
+            "description": "The value that applied before the change (the organization's, the platform default or\nthe built-in one)."
+          },
+          "rule": {
+            "type": "string",
+            "description": "The rule's key, for example `llm_async_retention_hours`."
+          },
+          "value": {
+            "type": "string",
+            "description": "The organization's own value after the change."
+          }
+        }
+      },
       "SecuritySummaryResponse": {
         "type": "object",
         "required": [
@@ -153089,6 +153444,21 @@
           },
           "window": {
             "$ref": "#/components/schemas/SpendWindow"
+          }
+        }
+      },
+      "SetLlmAsyncRetentionBody": {
+        "type": "object",
+        "description": "The organization's new retention.",
+        "required": [
+          "hours"
+        ],
+        "properties": {
+          "hours": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Whole hours, within the rule's bounds (1 to 720).",
+            "minimum": 0
           }
         }
       },
