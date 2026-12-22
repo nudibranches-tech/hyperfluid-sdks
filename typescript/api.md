@@ -922,6 +922,9 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `client.deferredInference.listOrganizationSapienceAsyncCounts(organizationId: string): APIPromise<LlmAsyncCounts>` | `GET /api/v1/organizations/{organization_id}/sapience/async-counts` | [`LlmAsyncCounts`](src/models/llmAsyncCounts.ts) |
+| `client.deferredInference.retrieveOrganizationSapienceAsyncRetention(organizationId: string): APIPromise<LlmAsyncRetentionView>` | `GET /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](src/models/llmAsyncRetentionView.ts) |
+| `client.deferredInference.updateOrganizationSapienceAsyncRetention(organizationId: string, setLlmAsyncRetentionBody: SetLlmAsyncRetentionBody): APIPromise<LlmAsyncRetentionView>` | `PUT /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](src/models/llmAsyncRetentionView.ts) |
 | `client.deferredInference.retrieveOrganizationSapienceAsyncUsage(organizationId: string): APIPromise<LlmAsyncUsageView>` | `GET /api/v1/organizations/{organization_id}/sapience/async-usage` | [`LlmAsyncUsageView`](src/models/llmAsyncUsageView.ts) |
 
 ### Deferred inference async files

@@ -32,6 +32,9 @@ public final class LlmAsyncUsageView {
     @JsonProperty("active_jobs")
     private Long activeJobs;
 
+    @JsonProperty("limits")
+    private LlmAsyncLimits limits;
+
     @JsonProperty("queued_items")
     private Long queuedItems;
 
@@ -53,6 +56,7 @@ public final class LlmAsyncUsageView {
 
     private LlmAsyncUsageView(Builder builder) {
         this.activeJobs = builder.activeJobs;
+        this.limits = builder.limits;
         this.queuedItems = builder.queuedItems;
         this.queuedItemsLimit = builder.queuedItemsLimit;
         this.retentionHoursDefault = builder.retentionHoursDefault;
@@ -78,6 +82,7 @@ public final class LlmAsyncUsageView {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.activeJobs = activeJobs;
+        builder.limits = limits;
         builder.queuedItems = queuedItems;
         builder.queuedItemsLimit = queuedItemsLimit;
         builder.retentionHoursDefault = retentionHoursDefault;
@@ -94,6 +99,15 @@ public final class LlmAsyncUsageView {
      */
     public Long activeJobs() {
         return Utils.required(activeJobs, "active_jobs");
+    }
+
+    /**
+     * The {@code limits} property.
+     *
+     * @return the value, never null
+     */
+    public LlmAsyncLimits limits() {
+        return Utils.required(limits, "limits");
     }
 
     /**
@@ -171,6 +185,7 @@ public final class LlmAsyncUsageView {
         }
         LlmAsyncUsageView that = (LlmAsyncUsageView) o;
         return Objects.equals(activeJobs, that.activeJobs)
+                && Objects.equals(limits, that.limits)
                 && Objects.equals(queuedItems, that.queuedItems)
                 && Objects.equals(queuedItemsLimit, that.queuedItemsLimit)
                 && Objects.equals(retentionHoursDefault, that.retentionHoursDefault)
@@ -183,6 +198,7 @@ public final class LlmAsyncUsageView {
     public int hashCode() {
         return Objects.hash(
                 activeJobs,
+                limits,
                 queuedItems,
                 queuedItemsLimit,
                 retentionHoursDefault,
@@ -196,6 +212,8 @@ public final class LlmAsyncUsageView {
         return "LlmAsyncUsageView{"
                 + "activeJobs="
                 + activeJobs
+                + ", limits="
+                + limits
                 + ", queuedItems="
                 + queuedItems
                 + ", queuedItemsLimit="
@@ -214,6 +232,7 @@ public final class LlmAsyncUsageView {
     /** Builds {@link LlmAsyncUsageView}. */
     public static final class Builder {
         private Long activeJobs;
+        private LlmAsyncLimits limits;
         private Long queuedItems;
         private Long queuedItemsLimit;
         private Integer retentionHoursDefault;
@@ -231,6 +250,17 @@ public final class LlmAsyncUsageView {
          */
         public Builder activeJobs(Long activeJobs) {
             this.activeJobs = activeJobs;
+            return this;
+        }
+
+        /**
+         * The {@code limits} property.
+         *
+         * @param limits the value
+         * @return this builder
+         */
+        public Builder limits(LlmAsyncLimits limits) {
+            this.limits = limits;
             return this;
         }
 
@@ -332,6 +362,7 @@ public final class LlmAsyncUsageView {
          */
         public LlmAsyncUsageView build() {
             Utils.checkRequired(activeJobs, "active_jobs");
+            Utils.checkRequired(limits, "limits");
             Utils.checkRequired(queuedItems, "queued_items");
             Utils.checkRequired(queuedItemsLimit, "queued_items_limit");
             Utils.checkRequired(retentionHoursDefault, "retention_hours_default");

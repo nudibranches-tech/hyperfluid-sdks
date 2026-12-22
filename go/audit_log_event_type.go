@@ -112,6 +112,7 @@ const (
 	AuditLogEventTypeArgocdRevisionChanged              AuditLogEventType = "argocd_revision_changed"
 	AuditLogEventTypeArgocdApplicationDeleted           AuditLogEventType = "argocd_application_deleted"
 	AuditLogEventTypeMcpToolCall                        AuditLogEventType = "mcp_tool_call"
+	AuditLogEventTypeSecurityRuleChanged                AuditLogEventType = "security_rule_changed"
 )
 
 // AllAuditLogEventTypeValues lists every AuditLogEventType value known to this SDK version.
@@ -218,6 +219,7 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeArgocdRevisionChanged,
 	AuditLogEventTypeArgocdApplicationDeleted,
 	AuditLogEventTypeMcpToolCall,
+	AuditLogEventTypeSecurityRuleChanged,
 }
 
 // String returns the wire representation of the value.

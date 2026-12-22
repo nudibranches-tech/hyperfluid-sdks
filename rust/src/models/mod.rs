@@ -374,6 +374,7 @@ pub mod audit_log_event_s3_gateway_gate_denied_variant;
 pub mod audit_log_event_s3_gateway_session_issued_variant;
 pub mod audit_log_event_scm_credential_changed_variant;
 pub mod audit_log_event_security_decision_variant;
+pub mod audit_log_event_security_rule_changed_variant;
 pub mod audit_log_event_service_account_credentials_issued_variant;
 pub mod audit_log_event_service_account_sponsor_changed_variant;
 pub mod audit_log_event_service_account_sponsor_lost_variant;
@@ -1400,6 +1401,7 @@ pub mod list_service_accounts_response_data;
 pub mod list_table_classifications_response;
 pub mod list_user_attributes_response;
 pub mod live_audit_log;
+pub mod llm_async_counts;
 pub mod llm_async_file_list;
 pub mod llm_async_file_purpose;
 pub mod llm_async_file_state;
@@ -1408,6 +1410,9 @@ pub mod llm_async_job_kind;
 pub mod llm_async_job_list;
 pub mod llm_async_job_state;
 pub mod llm_async_job_view;
+pub mod llm_async_limits;
+pub mod llm_async_retention_source;
+pub mod llm_async_retention_view;
 pub mod llm_async_run_window;
 pub mod llm_async_usage_view;
 pub mod llm_key_limit;
@@ -2147,6 +2152,7 @@ pub mod security_policy_value_choice_variant;
 pub mod security_policy_value_integer_variant;
 pub mod security_policy_value_string_list_variant;
 pub mod security_resource_type;
+pub mod security_rule_changed_log;
 pub mod security_summary_response;
 pub mod seed_from;
 pub mod selected_log_line;
@@ -2183,6 +2189,7 @@ pub mod set_builder_egress_request;
 pub mod set_draft_request;
 pub mod set_harbor_network_isolation_request;
 pub mod set_key_budget_body;
+pub mod set_llm_async_retention_body;
 pub mod set_managed_postgresql_extensions_request_body;
 pub mod set_org_settings_body;
 pub mod set_organization_logs_retention_request_body;
@@ -2909,6 +2916,7 @@ pub use self::{
     audit_log_event_s3_gateway_session_issued_variant::AuditLogEventS3GatewaySessionIssuedVariant,
     audit_log_event_scm_credential_changed_variant::AuditLogEventScmCredentialChangedVariant,
     audit_log_event_security_decision_variant::AuditLogEventSecurityDecisionVariant,
+    audit_log_event_security_rule_changed_variant::AuditLogEventSecurityRuleChangedVariant,
     audit_log_event_service_account_credentials_issued_variant::AuditLogEventServiceAccountCredentialsIssuedVariant,
     audit_log_event_service_account_sponsor_changed_variant::AuditLogEventServiceAccountSponsorChangedVariant,
     audit_log_event_service_account_sponsor_lost_variant::AuditLogEventServiceAccountSponsorLostVariant,
@@ -3574,12 +3582,15 @@ pub use self::{
     list_service_accounts_response_data::ListServiceAccountsResponseData,
     list_table_classifications_response::ListTableClassificationsResponse,
     list_user_attributes_response::ListUserAttributesResponse, live_audit_log::LiveAuditLog,
-    llm_async_file_list::LlmAsyncFileList, llm_async_file_purpose::LlmAsyncFilePurpose,
-    llm_async_file_state::LlmAsyncFileState, llm_async_file_view::LlmAsyncFileView,
-    llm_async_job_kind::LlmAsyncJobKind, llm_async_job_list::LlmAsyncJobList,
-    llm_async_job_state::LlmAsyncJobState, llm_async_job_view::LlmAsyncJobView,
-    llm_async_run_window::LlmAsyncRunWindow, llm_async_usage_view::LlmAsyncUsageView,
-    llm_key_limit::LlmKeyLimit, llm_key_limit_budget_variant::LlmKeyLimitBudgetVariant,
+    llm_async_counts::LlmAsyncCounts, llm_async_file_list::LlmAsyncFileList,
+    llm_async_file_purpose::LlmAsyncFilePurpose, llm_async_file_state::LlmAsyncFileState,
+    llm_async_file_view::LlmAsyncFileView, llm_async_job_kind::LlmAsyncJobKind,
+    llm_async_job_list::LlmAsyncJobList, llm_async_job_state::LlmAsyncJobState,
+    llm_async_job_view::LlmAsyncJobView, llm_async_limits::LlmAsyncLimits,
+    llm_async_retention_source::LlmAsyncRetentionSource,
+    llm_async_retention_view::LlmAsyncRetentionView, llm_async_run_window::LlmAsyncRunWindow,
+    llm_async_usage_view::LlmAsyncUsageView, llm_key_limit::LlmKeyLimit,
+    llm_key_limit_budget_variant::LlmKeyLimitBudgetVariant,
     llm_key_limit_rate_variant::LlmKeyLimitRateVariant, llm_key_limit_request::LlmKeyLimitRequest,
     load_cell::LoadCell, local_check::LocalCheck, log_entry_dto::LogEntryDto,
     log_investigation_action::LogInvestigationAction,
@@ -4017,6 +4028,7 @@ pub use self::{
     security_policy_value_integer_variant::SecurityPolicyValueIntegerVariant,
     security_policy_value_string_list_variant::SecurityPolicyValueStringListVariant,
     security_resource_type::SecurityResourceType,
+    security_rule_changed_log::SecurityRuleChangedLog,
     security_summary_response::SecuritySummaryResponse, seed_from::SeedFrom,
     selected_log_line::SelectedLogLine, self_limit::SelfLimit, self_limit_input::SelfLimitInput,
     self_limits::SelfLimits, sender_pattern::SenderPattern, sensitivity_level::SensitivityLevel,
@@ -4039,7 +4051,7 @@ pub use self::{
     set_bucket_versioning_request::SetBucketVersioningRequest,
     set_builder_egress_request::SetBuilderEgressRequest, set_draft_request::SetDraftRequest,
     set_harbor_network_isolation_request::SetHarborNetworkIsolationRequest,
-    set_key_budget_body::SetKeyBudgetBody,
+    set_key_budget_body::SetKeyBudgetBody, set_llm_async_retention_body::SetLlmAsyncRetentionBody,
     set_managed_postgresql_extensions_request_body::SetManagedPostgresqlExtensionsRequestBody,
     set_org_settings_body::SetOrgSettingsBody,
     set_organization_logs_retention_request_body::SetOrganizationLogsRetentionRequestBody,

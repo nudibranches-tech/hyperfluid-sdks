@@ -1,4 +1,5 @@
 // this file is @generated
+use super::llm_async_limits::LlmAsyncLimits;
 
 /// What an organization holds in the plane, against its limits.
 #[derive(Clone, Debug, PartialEq)]
@@ -6,6 +7,8 @@
 pub struct LlmAsyncUsageView {
     /// Jobs in a non-terminal state.
     pub active_jobs: i64,
+
+    pub limits: LlmAsyncLimits,
 
     /// Items `pending` or `running`.
     pub queued_items: i64,
@@ -30,6 +33,7 @@ impl LlmAsyncUsageView {
     #[must_use]
     pub fn new(
         active_jobs: i64,
+        limits: LlmAsyncLimits,
         queued_items: i64,
         queued_items_limit: i64,
         retention_hours_default: i32,
@@ -38,6 +42,7 @@ impl LlmAsyncUsageView {
     ) -> Self {
         Self {
             active_jobs,
+            limits,
             queued_items,
             queued_items_limit,
             retention_hours_default,
@@ -52,19 +57,21 @@ impl crate::models::codec::Decode for LlmAsyncUsageView {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("active_jobs")?;
-        let field_1 = fields.required("queued_items")?;
-        let field_2 = fields.required("queued_items_limit")?;
-        let field_3 = fields.required("retention_hours_default")?;
-        let field_4 = fields.required("stored_bytes")?;
-        let field_5 = fields.required("stored_bytes_limit")?;
+        let field_1 = fields.required("limits")?;
+        let field_2 = fields.required("queued_items")?;
+        let field_3 = fields.required("queued_items_limit")?;
+        let field_4 = fields.required("retention_hours_default")?;
+        let field_5 = fields.required("stored_bytes")?;
+        let field_6 = fields.required("stored_bytes_limit")?;
         let rest = fields.rest()?;
         Ok(Self {
             active_jobs: field_0,
-            queued_items: field_1,
-            queued_items_limit: field_2,
-            retention_hours_default: field_3,
-            stored_bytes: field_4,
-            stored_bytes_limit: field_5,
+            limits: field_1,
+            queued_items: field_2,
+            queued_items_limit: field_3,
+            retention_hours_default: field_4,
+            stored_bytes: field_5,
+            stored_bytes_limit: field_6,
             extra: rest,
         })
     }
@@ -76,6 +83,7 @@ impl crate::models::codec::Encode for LlmAsyncUsageView {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("active_jobs", &self.active_jobs)?;
+        out.put("limits", &self.limits)?;
         out.put("queued_items", &self.queued_items)?;
         out.put("queued_items_limit", &self.queued_items_limit)?;
         out.put("retention_hours_default", &self.retention_hours_default)?;

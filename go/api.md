@@ -920,6 +920,9 @@ in the `hyperfluid` package.
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `client.DeferredInference().ListOrganizationSapienceAsyncCounts(ctx, organizationID uuid.UUID) (*LlmAsyncCounts, error)` | `GET /api/v1/organizations/{organization_id}/sapience/async-counts` | [`LlmAsyncCounts`](llm_async_counts.go) |
+| `client.DeferredInference().RetrieveOrganizationSapienceAsyncRetention(ctx, organizationID uuid.UUID) (*LlmAsyncRetentionView, error)` | `GET /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](llm_async_retention_view.go) |
+| `client.DeferredInference().UpdateOrganizationSapienceAsyncRetention(ctx, organizationID uuid.UUID, setLlmAsyncRetentionBody SetLlmAsyncRetentionBody) (*LlmAsyncRetentionView, error)` | `PUT /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](llm_async_retention_view.go) |
 | `client.DeferredInference().RetrieveOrganizationSapienceAsyncUsage(ctx, organizationID uuid.UUID) (*LlmAsyncUsageView, error)` | `GET /api/v1/organizations/{organization_id}/sapience/async-usage` | [`LlmAsyncUsageView`](llm_async_usage_view.go) |
 
 ### Deferred inference async files

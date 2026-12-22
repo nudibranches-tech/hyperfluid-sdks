@@ -108,6 +108,7 @@ pub enum AuditLogEventType {
     ArgocdRevisionChanged,
     ArgocdApplicationDeleted,
     McpToolCall,
+    SecurityRuleChanged,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -219,6 +220,7 @@ impl AuditLogEventType {
             Self::ArgocdRevisionChanged => "argocd_revision_changed",
             Self::ArgocdApplicationDeleted => "argocd_application_deleted",
             Self::McpToolCall => "mcp_tool_call",
+            Self::SecurityRuleChanged => "security_rule_changed",
             Self::Unknown(value) => value,
         }
     }
@@ -329,6 +331,7 @@ impl From<&str> for AuditLogEventType {
             "argocd_revision_changed" => Self::ArgocdRevisionChanged,
             "argocd_application_deleted" => Self::ArgocdApplicationDeleted,
             "mcp_tool_call" => Self::McpToolCall,
+            "security_rule_changed" => Self::SecurityRuleChanged,
             other => Self::Unknown(other.to_owned()),
         }
     }

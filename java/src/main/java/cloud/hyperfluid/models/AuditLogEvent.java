@@ -309,7 +309,10 @@ import java.util.Objects;
     @JsonSubTypes.Type(
             value = AuditLogEvent.ArgocdApplicationDeleted.class,
             name = "argocd_application_deleted"),
-    @JsonSubTypes.Type(value = AuditLogEvent.McpToolCall.class, name = "mcp_tool_call")
+    @JsonSubTypes.Type(value = AuditLogEvent.McpToolCall.class, name = "mcp_tool_call"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.SecurityRuleChanged.class,
+            name = "security_rule_changed")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -2596,6 +2599,28 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code security_rule_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isSecurityRuleChanged() {
+        return this instanceof SecurityRuleChanged;
+    }
+
+    /**
+     * This value as the {@code security_rule_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final SecurityRuleChanged asSecurityRuleChanged() {
+        if (this instanceof SecurityRuleChanged) {
+            return (SecurityRuleChanged) this;
+        }
+        throw new IllegalStateException("not the security_rule_changed variant: " + type());
+    }
+
+    /**
      * Whether this is a variant this version of the SDK does not know.
      *
      * @return whether it is
@@ -3463,6 +3488,14 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitMcpToolCall(AuditLogEventMcpToolCallVariant value);
+
+        /**
+         * Visits the {@code security_rule_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitSecurityRuleChanged(AuditLogEventSecurityRuleChangedVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -10784,6 +10817,77 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitMcpToolCall(data);
+        }
+    }
+
+    /** The {@code security_rule_changed} variant. */
+    @JsonTypeName("security_rule_changed")
+    public static final class SecurityRuleChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventSecurityRuleChangedVariant data;
+
+        private SecurityRuleChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public SecurityRuleChanged(AuditLogEventSecurityRuleChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static SecurityRuleChanged of(AuditLogEventSecurityRuleChangedVariant data) {
+            return new SecurityRuleChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "security_rule_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventSecurityRuleChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            SecurityRuleChanged that = (SecurityRuleChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "SecurityRuleChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitSecurityRuleChanged(data);
         }
     }
 

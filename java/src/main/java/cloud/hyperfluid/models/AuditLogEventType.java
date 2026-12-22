@@ -453,6 +453,10 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType MCP_TOOL_CALL =
             new AuditLogEventType("mcp_tool_call", Value.MCP_TOOL_CALL);
 
+    /** The value {@code "security_rule_changed"}. */
+    public static final AuditLogEventType SECURITY_RULE_CHANGED =
+            new AuditLogEventType("security_rule_changed", Value.SECURITY_RULE_CHANGED);
+
     private static final Map<String, AuditLogEventType> constants =
             Map.ofEntries(
                     Map.entry("data_dock_opa_evaluation", DATA_DOCK_OPA_EVALUATION),
@@ -577,7 +581,8 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("argocd_auto_sync_resumed", ARGOCD_AUTO_SYNC_RESUMED),
                     Map.entry("argocd_revision_changed", ARGOCD_REVISION_CHANGED),
                     Map.entry("argocd_application_deleted", ARGOCD_APPLICATION_DELETED),
-                    Map.entry("mcp_tool_call", MCP_TOOL_CALL));
+                    Map.entry("mcp_tool_call", MCP_TOOL_CALL),
+                    Map.entry("security_rule_changed", SECURITY_RULE_CHANGED));
 
     private final String value;
     private final Value variant;
@@ -868,7 +873,9 @@ public final class AuditLogEventType implements ToQueryParam {
         /** The {@code ARGOCD_APPLICATION_DELETED} constant. */
         ARGOCD_APPLICATION_DELETED,
         /** The {@code MCP_TOOL_CALL} constant. */
-        MCP_TOOL_CALL
+        MCP_TOOL_CALL,
+        /** The {@code SECURITY_RULE_CHANGED} constant. */
+        SECURITY_RULE_CHANGED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -1077,6 +1084,8 @@ public final class AuditLogEventType implements ToQueryParam {
         ARGOCD_APPLICATION_DELETED,
         /** The {@code MCP_TOOL_CALL} constant. */
         MCP_TOOL_CALL,
+        /** The {@code SECURITY_RULE_CHANGED} constant. */
+        SECURITY_RULE_CHANGED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

@@ -301,6 +301,10 @@ import {
   AuditLogEventSecurityDecisionVariantSerializer,
 } from "./auditLogEventSecurityDecisionVariant.js";
 import {
+  type AuditLogEventSecurityRuleChangedVariant,
+  AuditLogEventSecurityRuleChangedVariantSerializer,
+} from "./auditLogEventSecurityRuleChangedVariant.js";
+import {
   type AuditLogEventServiceAccountCredentialsIssuedVariant,
   AuditLogEventServiceAccountCredentialsIssuedVariantSerializer,
 } from "./auditLogEventServiceAccountCredentialsIssuedVariant.js";
@@ -810,6 +814,10 @@ export interface AuditLogEventArgocdApplicationDeleted
 export interface AuditLogEventMcpToolCall extends AuditLogEventMcpToolCallVariant {
   type: "mcp_tool_call";
 }
+export interface AuditLogEventSecurityRuleChanged
+  extends AuditLogEventSecurityRuleChangedVariant {
+  type: "security_rule_changed";
+}
 
 export type AuditLogEvent =
   | AuditLogEventDataDockOpaEvaluation
@@ -913,7 +921,8 @@ export type AuditLogEvent =
   | AuditLogEventArgocdAutoSyncResumed
   | AuditLogEventArgocdRevisionChanged
   | AuditLogEventArgocdApplicationDeleted
-  | AuditLogEventMcpToolCall;
+  | AuditLogEventMcpToolCall
+  | AuditLogEventSecurityRuleChanged;
 
 /** Converts `AuditLogEvent` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventSerializer = {
@@ -1478,6 +1487,11 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventMcpToolCallVariantSerializer.parse(json, path),
           type: "mcp_tool_call",
         };
+      case "security_rule_changed":
+        return {
+          ...AuditLogEventSecurityRuleChangedVariantSerializer.parse(json, path),
+          type: "security_rule_changed",
+        };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
         return json;
@@ -2017,6 +2031,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventMcpToolCallVariantSerializer.serialize(value),
           type: "mcp_tool_call",
+        };
+      case "security_rule_changed":
+        return {
+          ...AuditLogEventSecurityRuleChangedVariantSerializer.serialize(value),
+          type: "security_rule_changed",
         };
       default:
         return value;

@@ -20,6 +20,10 @@ public sealed partial record LlmAsyncUsageView
     [JsonPropertyName("active_jobs")]
     public required long ActiveJobs { get; init; }
 
+    /// <summary>The <c>limits</c> property.</summary>
+    [JsonPropertyName("limits")]
+    public required LlmAsyncLimits Limits { get; init; }
+
     /// <summary>
     /// Items <c>pending</c> or <c>running</c>.
     /// </summary>
@@ -57,6 +61,7 @@ public sealed partial record LlmAsyncUsageView
     public bool Equals(LlmAsyncUsageView? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(ActiveJobs, other.ActiveJobs)
+        && global::Hyperfluid.Equality.Equal(Limits, other.Limits)
         && global::Hyperfluid.Equality.Equal(QueuedItems, other.QueuedItems)
         && global::Hyperfluid.Equality.Equal(QueuedItemsLimit, other.QueuedItemsLimit)
         && global::Hyperfluid.Equality.Equal(RetentionHoursDefault, other.RetentionHoursDefault)
@@ -69,6 +74,7 @@ public sealed partial record LlmAsyncUsageView
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(ActiveJobs));
+        hash.Add(global::Hyperfluid.Equality.Hash(Limits));
         hash.Add(global::Hyperfluid.Equality.Hash(QueuedItems));
         hash.Add(global::Hyperfluid.Equality.Hash(QueuedItemsLimit));
         hash.Add(global::Hyperfluid.Equality.Hash(RetentionHoursDefault));

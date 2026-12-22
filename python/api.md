@@ -920,6 +920,9 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `client.deferred_inference.list_organization_sapience_async_counts(organization_id: UUID) -> LlmAsyncCounts` | `GET /api/v1/organizations/{organization_id}/sapience/async-counts` | [`LlmAsyncCounts`](hyperfluid/models/llm_async_counts.py) |
+| `client.deferred_inference.retrieve_organization_sapience_async_retention(organization_id: UUID) -> LlmAsyncRetentionView` | `GET /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](hyperfluid/models/llm_async_retention_view.py) |
+| `client.deferred_inference.update_organization_sapience_async_retention(organization_id: UUID, *, hours: int) -> LlmAsyncRetentionView` | `PUT /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](hyperfluid/models/llm_async_retention_view.py) |
 | `client.deferred_inference.retrieve_organization_sapience_async_usage(organization_id: UUID) -> LlmAsyncUsageView` | `GET /api/v1/organizations/{organization_id}/sapience/async-usage` | [`LlmAsyncUsageView`](hyperfluid/models/llm_async_usage_view.py) |
 
 ### Deferred inference async files

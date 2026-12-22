@@ -23,14 +23,13 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"action":"ontology:delete","allowed":true,"resource_id":"sample"}]',
+            '[{"action":"vauban_rule:delete","allowed":true,"resource_id":"sample"}]',
         )
         call(
             client.authorization.check_access,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
-                AccessCheckRequestBody,
-                '{"checks":[{"action":"managed_postgresql_backup:delete"}]}',
+                AccessCheckRequestBody, '{"checks":[{"action":"helm_conversion:run"}]}'
             ),
         )
         self.assertEqual(

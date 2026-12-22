@@ -165,6 +165,14 @@ public sealed partial record LlmAsyncJobView
     public required int TotalItems { get; init; }
 
     /// <summary>
+    /// When a batch passed validation and was queued. Absent for an async request (never
+    /// validated), a batch still validating or rejected, and batches validated before the
+    /// console recorded it.
+    /// </summary>
+    [JsonPropertyName("validated_at")]
+    public DateTimeOffset? ValidatedAt { get; init; }
+
+    /// <summary>
     /// At most 100 file-level or line-level errors of a rejected batch; <c>line</c> is 0-based.
     /// </summary>
     [JsonPropertyName("validation_errors")]
@@ -213,6 +221,7 @@ public sealed partial record LlmAsyncJobView
         && global::Hyperfluid.Equality.Equal(State, other.State)
         && global::Hyperfluid.Equality.Equal(TerminalState, other.TerminalState)
         && global::Hyperfluid.Equality.Equal(TotalItems, other.TotalItems)
+        && global::Hyperfluid.Equality.Equal(ValidatedAt, other.ValidatedAt)
         && global::Hyperfluid.Equality.Equal(ValidationErrors, other.ValidationErrors)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -254,6 +263,7 @@ public sealed partial record LlmAsyncJobView
         hash.Add(global::Hyperfluid.Equality.Hash(State));
         hash.Add(global::Hyperfluid.Equality.Hash(TerminalState));
         hash.Add(global::Hyperfluid.Equality.Hash(TotalItems));
+        hash.Add(global::Hyperfluid.Equality.Hash(ValidatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(ValidationErrors));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

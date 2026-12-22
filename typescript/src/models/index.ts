@@ -739,6 +739,8 @@ export type { AuditLogEventScmCredentialChangedVariant } from "./auditLogEventSc
 export { AuditLogEventScmCredentialChangedVariantSerializer } from "./auditLogEventScmCredentialChangedVariant.js";
 export type { AuditLogEventSecurityDecisionVariant } from "./auditLogEventSecurityDecisionVariant.js";
 export { AuditLogEventSecurityDecisionVariantSerializer } from "./auditLogEventSecurityDecisionVariant.js";
+export type { AuditLogEventSecurityRuleChangedVariant } from "./auditLogEventSecurityRuleChangedVariant.js";
+export { AuditLogEventSecurityRuleChangedVariantSerializer } from "./auditLogEventSecurityRuleChangedVariant.js";
 export type { AuditLogEventServiceAccountCredentialsIssuedVariant } from "./auditLogEventServiceAccountCredentialsIssuedVariant.js";
 export { AuditLogEventServiceAccountCredentialsIssuedVariantSerializer } from "./auditLogEventServiceAccountCredentialsIssuedVariant.js";
 export type { AuditLogEventServiceAccountSponsorChangedVariant } from "./auditLogEventServiceAccountSponsorChangedVariant.js";
@@ -2797,6 +2799,8 @@ export type { ListUserAttributesResponse } from "./listUserAttributesResponse.js
 export { ListUserAttributesResponseSerializer } from "./listUserAttributesResponse.js";
 export type { LiveAuditLog } from "./liveAuditLog.js";
 export { LiveAuditLogSerializer } from "./liveAuditLog.js";
+export type { LlmAsyncCounts } from "./llmAsyncCounts.js";
+export { LlmAsyncCountsSerializer } from "./llmAsyncCounts.js";
 export type { LlmAsyncFileList } from "./llmAsyncFileList.js";
 export { LlmAsyncFileListSerializer } from "./llmAsyncFileList.js";
 export {
@@ -2812,6 +2816,14 @@ export { LlmAsyncJobListSerializer } from "./llmAsyncJobList.js";
 export { LlmAsyncJobState, LlmAsyncJobStateSerializer } from "./llmAsyncJobState.js";
 export type { LlmAsyncJobView } from "./llmAsyncJobView.js";
 export { LlmAsyncJobViewSerializer } from "./llmAsyncJobView.js";
+export type { LlmAsyncLimits } from "./llmAsyncLimits.js";
+export { LlmAsyncLimitsSerializer } from "./llmAsyncLimits.js";
+export {
+  LlmAsyncRetentionSource,
+  LlmAsyncRetentionSourceSerializer,
+} from "./llmAsyncRetentionSource.js";
+export type { LlmAsyncRetentionView } from "./llmAsyncRetentionView.js";
+export { LlmAsyncRetentionViewSerializer } from "./llmAsyncRetentionView.js";
 export { LlmAsyncRunWindow, LlmAsyncRunWindowSerializer } from "./llmAsyncRunWindow.js";
 export type { LlmAsyncUsageView } from "./llmAsyncUsageView.js";
 export { LlmAsyncUsageViewSerializer } from "./llmAsyncUsageView.js";
@@ -4217,6 +4229,8 @@ export {
   SecurityResourceType,
   SecurityResourceTypeSerializer,
 } from "./securityResourceType.js";
+export type { SecurityRuleChangedLog } from "./securityRuleChangedLog.js";
+export { SecurityRuleChangedLogSerializer } from "./securityRuleChangedLog.js";
 export type { SecuritySummaryResponse } from "./securitySummaryResponse.js";
 export { SecuritySummaryResponseSerializer } from "./securitySummaryResponse.js";
 export { SeedFrom, SeedFromSerializer } from "./seedFrom.js";
@@ -4288,6 +4302,8 @@ export type { SetHarborNetworkIsolationRequest } from "./setHarborNetworkIsolati
 export { SetHarborNetworkIsolationRequestSerializer } from "./setHarborNetworkIsolationRequest.js";
 export type { SetKeyBudgetBody } from "./setKeyBudgetBody.js";
 export { SetKeyBudgetBodySerializer } from "./setKeyBudgetBody.js";
+export type { SetLlmAsyncRetentionBody } from "./setLlmAsyncRetentionBody.js";
+export { SetLlmAsyncRetentionBodySerializer } from "./setLlmAsyncRetentionBody.js";
 export type { SetManagedPostgresqlExtensionsRequestBody } from "./setManagedPostgresqlExtensionsRequestBody.js";
 export { SetManagedPostgresqlExtensionsRequestBodySerializer } from "./setManagedPostgresqlExtensionsRequestBody.js";
 export type { SetOrgSettingsBody } from "./setOrgSettingsBody.js";

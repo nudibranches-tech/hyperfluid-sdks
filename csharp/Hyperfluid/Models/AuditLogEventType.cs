@@ -324,6 +324,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>mcp_tool_call</c></summary>
     public static AuditLogEventType McpToolCall { get; } = new("mcp_tool_call");
 
+    /// <summary><c>security_rule_changed</c></summary>
+    public static AuditLogEventType SecurityRuleChanged { get; } = new("security_rule_changed");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -428,7 +431,8 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "argocd_auto_sync_resumed"
                 or "argocd_revision_changed"
                 or "argocd_application_deleted"
-                or "mcp_tool_call";
+                or "mcp_tool_call"
+                or "security_rule_changed";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -738,6 +742,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>mcp_tool_call</c></summary>
         public const string McpToolCall = "mcp_tool_call";
+
+        /// <summary><c>security_rule_changed</c></summary>
+        public const string SecurityRuleChanged = "security_rule_changed";
     }
 
     static AuditLogEventType IStringEnum<AuditLogEventType>.FromValue(string value) => new(value);

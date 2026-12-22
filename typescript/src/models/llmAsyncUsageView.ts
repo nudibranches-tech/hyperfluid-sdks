@@ -1,10 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeObject } from "../decode.js";
+import { decodeInteger, decodeObject, decodePath } from "../decode.js";
+import { type LlmAsyncLimits, LlmAsyncLimitsSerializer } from "./llmAsyncLimits.js";
 /** What an organization holds in the plane, against its limits. */
 export interface LlmAsyncUsageView {
   /** Jobs in a non-terminal state. */
   activeJobs: number;
+  limits: LlmAsyncLimits;
   /** Items `pending` or `running`. */
   queuedItems: number;
   queuedItemsLimit: number;
@@ -25,6 +27,7 @@ export const LlmAsyncUsageViewSerializer = {
     return {
       ...extraProperties(json, [
         "active_jobs",
+        "limits",
         "queued_items",
         "queued_items_limit",
         "retention_hours_default",
@@ -32,6 +35,7 @@ export const LlmAsyncUsageViewSerializer = {
         "stored_bytes_limit",
       ]),
       activeJobs: decodeInteger(json["active_jobs"], path, "active_jobs"),
+      limits: LlmAsyncLimitsSerializer.parse(json["limits"], decodePath(path, "limits")),
       queuedItems: decodeInteger(json["queued_items"], path, "queued_items"),
       queuedItemsLimit: decodeInteger(
         json["queued_items_limit"],
@@ -56,6 +60,7 @@ export const LlmAsyncUsageViewSerializer = {
     return {
       ...extraProperties(value, [
         "activeJobs",
+        "limits",
         "queuedItems",
         "queuedItemsLimit",
         "retentionHoursDefault",
@@ -63,6 +68,7 @@ export const LlmAsyncUsageViewSerializer = {
         "storedBytesLimit",
       ]),
       active_jobs: value.activeJobs,
+      limits: LlmAsyncLimitsSerializer.serialize(value.limits),
       queued_items: value.queuedItems,
       queued_items_limit: value.queuedItemsLimit,
       retention_hours_default: value.retentionHoursDefault,

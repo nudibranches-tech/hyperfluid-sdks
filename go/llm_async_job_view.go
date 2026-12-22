@@ -96,6 +96,12 @@ type LlmAsyncJobView struct {
 
 	TotalItems int32 `json:"total_items"`
 
+	// When a batch passed validation and was queued. Absent for an async request (never
+	// validated), a batch still validating or rejected, and batches validated before the
+	// console recorded it.
+	// RFC 3339 timestamp.
+	ValidatedAt *time.Time `json:"validated_at,omitempty"`
+
 	// At most 100 file-level or line-level errors of a rejected batch; `line` is 0-based.
 	ValidationErrors RequiredSlice[ValidationError] `json:"validation_errors"`
 
@@ -114,7 +120,7 @@ func (v *LlmAsyncJobView) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "api_key_id", "api_key_name", "cancel_requested_at", "cancelled_items", "completed_items", "completion_window_secs", "created_at", "data_tags", "endpoint", "error_code", "error_file_id", "expired_items", "expires_at", "failed_items", "finalizing_at", "finished_at", "id", "in_progress_at", "input_file_id", "input_tokens", "kind", "metadata", "organization_id", "output_file_id", "output_tokens", "public_id", "purge_after", "purged_at", "required_certifications", "run_window", "site", "state", "terminal_state", "total_items", "validation_errors")
+	v.ExtraFields = extraFields(fields, "api_key_id", "api_key_name", "cancel_requested_at", "cancelled_items", "completed_items", "completion_window_secs", "created_at", "data_tags", "endpoint", "error_code", "error_file_id", "expired_items", "expires_at", "failed_items", "finalizing_at", "finished_at", "id", "in_progress_at", "input_file_id", "input_tokens", "kind", "metadata", "organization_id", "output_file_id", "output_tokens", "public_id", "purge_after", "purged_at", "required_certifications", "run_window", "site", "state", "terminal_state", "total_items", "validated_at", "validation_errors")
 	return nil
 }
 

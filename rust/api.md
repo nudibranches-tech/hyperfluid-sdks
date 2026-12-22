@@ -918,6 +918,9 @@ in [`src/models`](src/models), and the options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `client.deferred_inference().list_organization_sapience_async_counts(organization_id: uuid::Uuid) -> Call<LlmAsyncCounts>` | `GET /api/v1/organizations/{organization_id}/sapience/async-counts` | [`LlmAsyncCounts`](src/models/llm_async_counts.rs) |
+| `client.deferred_inference().retrieve_organization_sapience_async_retention(organization_id: uuid::Uuid) -> Call<LlmAsyncRetentionView>` | `GET /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](src/models/llm_async_retention_view.rs) |
+| `client.deferred_inference().update_organization_sapience_async_retention(organization_id: uuid::Uuid, set_llm_async_retention_body: SetLlmAsyncRetentionBody) -> Call<LlmAsyncRetentionView>` | `PUT /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](src/models/llm_async_retention_view.rs) |
 | `client.deferred_inference().retrieve_organization_sapience_async_usage(organization_id: uuid::Uuid) -> Call<LlmAsyncUsageView>` | `GET /api/v1/organizations/{organization_id}/sapience/async-usage` | [`LlmAsyncUsageView`](src/models/llm_async_usage_view.rs) |
 
 ### Deferred inference async files

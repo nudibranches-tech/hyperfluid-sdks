@@ -916,6 +916,9 @@ the properties of the response body; enumerated, every item of every page. Model
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `Task<LlmAsyncCounts> client.DeferredInference.ListOrganizationSapienceAsyncCountsAsync(Guid organizationId)` | `GET /api/v1/organizations/{organization_id}/sapience/async-counts` | [`LlmAsyncCounts`](Hyperfluid/Models/LlmAsyncCounts.cs) |
+| `Task<LlmAsyncRetentionView> client.DeferredInference.RetrieveOrganizationSapienceAsyncRetentionAsync(Guid organizationId)` | `GET /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](Hyperfluid/Models/LlmAsyncRetentionView.cs) |
+| `Task<LlmAsyncRetentionView> client.DeferredInference.UpdateOrganizationSapienceAsyncRetentionAsync(Guid organizationId, SetLlmAsyncRetentionBody setLlmAsyncRetentionBody)` | `PUT /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](Hyperfluid/Models/LlmAsyncRetentionView.cs) |
 | `Task<LlmAsyncUsageView> client.DeferredInference.RetrieveOrganizationSapienceAsyncUsageAsync(Guid organizationId)` | `GET /api/v1/organizations/{organization_id}/sapience/async-usage` | [`LlmAsyncUsageView`](Hyperfluid/Models/LlmAsyncUsageView.cs) |
 
 ### Deferred inference async files

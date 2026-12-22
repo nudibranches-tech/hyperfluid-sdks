@@ -104,6 +104,7 @@ export const AuditLogEventType = {
   ArgocdRevisionChanged: "argocd_revision_changed",
   ArgocdApplicationDeleted: "argocd_application_deleted",
   McpToolCall: "mcp_tool_call",
+  SecurityRuleChanged: "security_rule_changed",
 } as const;
 export type AuditLogEventType =
   (typeof AuditLogEventType)[keyof typeof AuditLogEventType];
