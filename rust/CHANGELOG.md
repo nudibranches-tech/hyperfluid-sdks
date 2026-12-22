@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.19.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.18.4...rust/v0.19.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#88](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/88))
+* **api:** `GET /api/v1/audit-logs`: added `subschema #103` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #103` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #103` to the `data/items/event` response property `oneOf` list for the response status `200`
+
+### Features
+
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#103](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/103)` to the `data/items/event` response property `oneOf` list for the response status `200` ([38fe57e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/38fe57e008c85217ea952afa7d53f7688782085b))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#103](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/103)` to the `data/items/event` response property `oneOf` list for the response status `200` ([38fe57e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/38fe57e008c85217ea952afa7d53f7688782085b))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#103](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/103)` to the `data/items/event` response property `oneOf` list for the response status `200` ([38fe57e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/38fe57e008c85217ea952afa7d53f7688782085b))
+* **api:** add `GET /api/v1/organizations/{organization_id}/sapience/async-counts`, `GET /api/v1/organizations/{organization_id}/sapience/async-retention`, `PUT /api/v1/organizations/{organization_id}/sapience/async-retention` ([38fe57e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/38fe57e008c85217ea952afa7d53f7688782085b))
+* **api:** update `GET /api/v1/audit-logs`, `GET /api/v1/organizations/{organization_id}/sapience/async-jobs`, `GET /api/v1/organizations/{organization_id}/sapience/async-jobs/{job_id}`, `GET /api/v1/organizations/{organization_id}/sapience/async-usage`, `GET /api/v1/orgs/{organization_id}/audit-log` and 4 more ([38fe57e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/38fe57e008c85217ea952afa7d53f7688782085b))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#88](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/88)) ([38fe57e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/38fe57e008c85217ea952afa7d53f7688782085b))
+
 ## [0.18.4](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.18.3...rust/v0.18.4) (2026-12-20)
 
 
