@@ -170,6 +170,7 @@ export const PermissionKey = {
   ApiKeySetDataTags: "api_key:set_data_tags",
   LlmAsyncJobRead: "llm_async_job:read",
   LlmAsyncJobCancel: "llm_async_job:cancel",
+  LlmAsyncJobSetRetention: "llm_async_job:set_retention",
   UserInvite: "user:invite",
   UserRead: "user:read",
   UserUpdate: "user:update",

@@ -705,6 +705,10 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey LLM_ASYNC_JOB_CANCEL =
             new PermissionKey("llm_async_job:cancel", Value.LLM_ASYNC_JOB_CANCEL);
 
+    /** The value {@code "llm_async_job:set_retention"}. */
+    public static final PermissionKey LLM_ASYNC_JOB_SET_RETENTION =
+            new PermissionKey("llm_async_job:set_retention", Value.LLM_ASYNC_JOB_SET_RETENTION);
+
     /** The value {@code "user:invite"}. */
     public static final PermissionKey USER_INVITE =
             new PermissionKey("user:invite", Value.USER_INVITE);
@@ -1256,6 +1260,7 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("api_key:set_data_tags", API_KEY_SET_DATA_TAGS),
                     Map.entry("llm_async_job:read", LLM_ASYNC_JOB_READ),
                     Map.entry("llm_async_job:cancel", LLM_ASYNC_JOB_CANCEL),
+                    Map.entry("llm_async_job:set_retention", LLM_ASYNC_JOB_SET_RETENTION),
                     Map.entry("user:invite", USER_INVITE),
                     Map.entry("user:read", USER_READ),
                     Map.entry("user:update", USER_UPDATE),
@@ -1775,6 +1780,8 @@ public final class PermissionKey implements ToQueryParam {
         LLM_ASYNC_JOB_READ,
         /** The {@code LLM_ASYNC_JOB_CANCEL} constant. */
         LLM_ASYNC_JOB_CANCEL,
+        /** The {@code LLM_ASYNC_JOB_SET_RETENTION} constant. */
+        LLM_ASYNC_JOB_SET_RETENTION,
         /** The {@code USER_INVITE} constant. */
         USER_INVITE,
         /** The {@code USER_READ} constant. */
@@ -2305,6 +2312,8 @@ public final class PermissionKey implements ToQueryParam {
         LLM_ASYNC_JOB_READ,
         /** The {@code LLM_ASYNC_JOB_CANCEL} constant. */
         LLM_ASYNC_JOB_CANCEL,
+        /** The {@code LLM_ASYNC_JOB_SET_RETENTION} constant. */
+        LLM_ASYNC_JOB_SET_RETENTION,
         /** The {@code USER_INVITE} constant. */
         USER_INVITE,
         /** The {@code USER_READ} constant. */

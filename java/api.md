@@ -921,6 +921,9 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `LlmAsyncCounts client.deferredInference().listOrganizationSapienceAsyncCounts(UUID organizationId)` | `GET /api/v1/organizations/{organization_id}/sapience/async-counts` | [`LlmAsyncCounts`](src/main/java/cloud/hyperfluid/models/LlmAsyncCounts.java) |
+| `LlmAsyncRetentionView client.deferredInference().retrieveOrganizationSapienceAsyncRetention(UUID organizationId)` | `GET /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](src/main/java/cloud/hyperfluid/models/LlmAsyncRetentionView.java) |
+| `LlmAsyncRetentionView client.deferredInference().updateOrganizationSapienceAsyncRetention(UUID organizationId, SetLlmAsyncRetentionBody setLlmAsyncRetentionBody)` | `PUT /api/v1/organizations/{organization_id}/sapience/async-retention` | [`LlmAsyncRetentionView`](src/main/java/cloud/hyperfluid/models/LlmAsyncRetentionView.java) |
 | `LlmAsyncUsageView client.deferredInference().retrieveOrganizationSapienceAsyncUsage(UUID organizationId)` | `GET /api/v1/organizations/{organization_id}/sapience/async-usage` | [`LlmAsyncUsageView`](src/main/java/cloud/hyperfluid/models/LlmAsyncUsageView.java) |
 
 ### Deferred inference async files

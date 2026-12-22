@@ -671,6 +671,9 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_security_decision_variant import (
         AuditLogEventSecurityDecisionVariant,
     )
+    from .audit_log_event_security_rule_changed_variant import (
+        AuditLogEventSecurityRuleChangedVariant,
+    )
     from .audit_log_event_service_account_credentials_issued_variant import (
         AuditLogEventServiceAccountCredentialsIssuedVariant,
     )
@@ -2411,6 +2414,7 @@ if _t.TYPE_CHECKING:
     from .list_table_classifications_response import ListTableClassificationsResponse
     from .list_user_attributes_response import ListUserAttributesResponse
     from .live_audit_log import LiveAuditLog
+    from .llm_async_counts import LlmAsyncCounts
     from .llm_async_file_list import LlmAsyncFileList
     from .llm_async_file_purpose import LlmAsyncFilePurpose, LlmAsyncFilePurposeLiteral
     from .llm_async_file_state import LlmAsyncFileState, LlmAsyncFileStateLiteral
@@ -2419,6 +2423,12 @@ if _t.TYPE_CHECKING:
     from .llm_async_job_list import LlmAsyncJobList
     from .llm_async_job_state import LlmAsyncJobState, LlmAsyncJobStateLiteral
     from .llm_async_job_view import LlmAsyncJobView
+    from .llm_async_limits import LlmAsyncLimits
+    from .llm_async_retention_source import (
+        LlmAsyncRetentionSource,
+        LlmAsyncRetentionSourceLiteral,
+    )
+    from .llm_async_retention_view import LlmAsyncRetentionView
     from .llm_async_run_window import LlmAsyncRunWindow, LlmAsyncRunWindowLiteral
     from .llm_async_usage_view import LlmAsyncUsageView
     from .llm_key_limit import LlmKeyLimit, LlmKeyLimitParam
@@ -3499,6 +3509,7 @@ if _t.TYPE_CHECKING:
         SecurityResourceType,
         SecurityResourceTypeLiteral,
     )
+    from .security_rule_changed_log import SecurityRuleChangedLog
     from .security_summary_response import SecuritySummaryResponse
     from .seed_from import SeedFrom, SeedFromLiteral
     from .selected_log_line import SelectedLogLine, SelectedLogLineParam
@@ -3561,6 +3572,10 @@ if _t.TYPE_CHECKING:
         SetHarborNetworkIsolationRequestParam,
     )
     from .set_key_budget_body import SetKeyBudgetBody, SetKeyBudgetBodyParam
+    from .set_llm_async_retention_body import (
+        SetLlmAsyncRetentionBody,
+        SetLlmAsyncRetentionBodyParam,
+    )
     from .set_managed_postgresql_extensions_request_body import (
         SetManagedPostgresqlExtensionsRequestBody,
         SetManagedPostgresqlExtensionsRequestBodyParam,
@@ -4868,6 +4883,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventS3GatewaySessionIssuedVariant": "audit_log_event_s3_gateway_session_issued_variant",
     "AuditLogEventScmCredentialChangedVariant": "audit_log_event_scm_credential_changed_variant",
     "AuditLogEventSecurityDecisionVariant": "audit_log_event_security_decision_variant",
+    "AuditLogEventSecurityRuleChangedVariant": "audit_log_event_security_rule_changed_variant",
     "AuditLogEventServiceAccountCredentialsIssuedVariant": "audit_log_event_service_account_credentials_issued_variant",
     "AuditLogEventServiceAccountSponsorChangedVariant": "audit_log_event_service_account_sponsor_changed_variant",
     "AuditLogEventServiceAccountSponsorLostVariant": "audit_log_event_service_account_sponsor_lost_variant",
@@ -6357,6 +6373,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ListTableClassificationsResponse": "list_table_classifications_response",
     "ListUserAttributesResponse": "list_user_attributes_response",
     "LiveAuditLog": "live_audit_log",
+    "LlmAsyncCounts": "llm_async_counts",
     "LlmAsyncFileList": "llm_async_file_list",
     "LlmAsyncFilePurpose": "llm_async_file_purpose",
     "LlmAsyncFilePurposeLiteral": "llm_async_file_purpose",
@@ -6369,6 +6386,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "LlmAsyncJobState": "llm_async_job_state",
     "LlmAsyncJobStateLiteral": "llm_async_job_state",
     "LlmAsyncJobView": "llm_async_job_view",
+    "LlmAsyncLimits": "llm_async_limits",
+    "LlmAsyncRetentionSource": "llm_async_retention_source",
+    "LlmAsyncRetentionSourceLiteral": "llm_async_retention_source",
+    "LlmAsyncRetentionView": "llm_async_retention_view",
     "LlmAsyncRunWindow": "llm_async_run_window",
     "LlmAsyncRunWindowLiteral": "llm_async_run_window",
     "LlmAsyncUsageView": "llm_async_usage_view",
@@ -7420,6 +7441,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SecurityPolicyValueStringListVariant": "security_policy_value_string_list_variant",
     "SecurityResourceType": "security_resource_type",
     "SecurityResourceTypeLiteral": "security_resource_type",
+    "SecurityRuleChangedLog": "security_rule_changed_log",
     "SecuritySummaryResponse": "security_summary_response",
     "SeedFrom": "seed_from",
     "SeedFromLiteral": "seed_from",
@@ -7475,6 +7497,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetHarborNetworkIsolationRequestParam": "set_harbor_network_isolation_request",
     "SetKeyBudgetBody": "set_key_budget_body",
     "SetKeyBudgetBodyParam": "set_key_budget_body",
+    "SetLlmAsyncRetentionBody": "set_llm_async_retention_body",
+    "SetLlmAsyncRetentionBodyParam": "set_llm_async_retention_body",
     "SetManagedPostgresqlExtensionsRequestBody": "set_managed_postgresql_extensions_request_body",
     "SetManagedPostgresqlExtensionsRequestBodyParam": "set_managed_postgresql_extensions_request_body",
     "SetOrgSettingsBody": "set_org_settings_body",
@@ -8661,6 +8685,7 @@ __all__ = [
     "AuditLogEventS3GatewaySessionIssuedVariant",
     "AuditLogEventScmCredentialChangedVariant",
     "AuditLogEventSecurityDecisionVariant",
+    "AuditLogEventSecurityRuleChangedVariant",
     "AuditLogEventServiceAccountCredentialsIssuedVariant",
     "AuditLogEventServiceAccountSponsorChangedVariant",
     "AuditLogEventServiceAccountSponsorLostVariant",
@@ -10150,6 +10175,7 @@ __all__ = [
     "ListTableClassificationsResponse",
     "ListUserAttributesResponse",
     "LiveAuditLog",
+    "LlmAsyncCounts",
     "LlmAsyncFileList",
     "LlmAsyncFilePurpose",
     "LlmAsyncFilePurposeLiteral",
@@ -10162,6 +10188,10 @@ __all__ = [
     "LlmAsyncJobState",
     "LlmAsyncJobStateLiteral",
     "LlmAsyncJobView",
+    "LlmAsyncLimits",
+    "LlmAsyncRetentionSource",
+    "LlmAsyncRetentionSourceLiteral",
+    "LlmAsyncRetentionView",
     "LlmAsyncRunWindow",
     "LlmAsyncRunWindowLiteral",
     "LlmAsyncUsageView",
@@ -11213,6 +11243,7 @@ __all__ = [
     "SecurityPolicyValueStringListVariant",
     "SecurityResourceType",
     "SecurityResourceTypeLiteral",
+    "SecurityRuleChangedLog",
     "SecuritySummaryResponse",
     "SeedFrom",
     "SeedFromLiteral",
@@ -11268,6 +11299,8 @@ __all__ = [
     "SetHarborNetworkIsolationRequestParam",
     "SetKeyBudgetBody",
     "SetKeyBudgetBodyParam",
+    "SetLlmAsyncRetentionBody",
+    "SetLlmAsyncRetentionBodyParam",
     "SetManagedPostgresqlExtensionsRequestBody",
     "SetManagedPostgresqlExtensionsRequestBodyParam",
     "SetOrgSettingsBody",

@@ -175,6 +175,7 @@ class PermissionKey(StrEnum):
     API_KEY_SET_DATA_TAGS = "api_key:set_data_tags"
     LLM_ASYNC_JOB_READ = "llm_async_job:read"
     LLM_ASYNC_JOB_CANCEL = "llm_async_job:cancel"
+    LLM_ASYNC_JOB_SET_RETENTION = "llm_async_job:set_retention"
     USER_INVITE = "user:invite"
     USER_READ = "user:read"
     USER_UPDATE = "user:update"
@@ -441,6 +442,7 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "api_key:set_data_tags",
     "llm_async_job:read",
     "llm_async_job:cancel",
+    "llm_async_job:set_retention",
     "user:invite",
     "user:read",
     "user:update",

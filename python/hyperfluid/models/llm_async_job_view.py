@@ -96,3 +96,8 @@ class LlmAsyncJobView(BaseModel):
     """Set once the content is gone; the row stays as metadata until the retention ends."""
 
     terminal_state: LlmAsyncJobState | None = None
+
+    validated_at: datetime | None = None
+    """When a batch passed validation and was queued. Absent for an async request (never
+    validated), a batch still validating or rejected, and batches validated before the
+    console recorded it."""

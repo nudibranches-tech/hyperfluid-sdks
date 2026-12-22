@@ -2,8 +2,12 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .llm_async_limits import LlmAsyncLimits
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -12,6 +16,8 @@ class LlmAsyncUsageView(BaseModel):
 
     active_jobs: int
     """Jobs in a non-terminal state."""
+
+    limits: LlmAsyncLimits
 
     queued_items: int
     """Items `pending` or `running`."""

@@ -77,6 +77,7 @@ use super::{
     audit_log_event_s3_gateway_session_issued_variant::AuditLogEventS3GatewaySessionIssuedVariant,
     audit_log_event_scm_credential_changed_variant::AuditLogEventScmCredentialChangedVariant,
     audit_log_event_security_decision_variant::AuditLogEventSecurityDecisionVariant,
+    audit_log_event_security_rule_changed_variant::AuditLogEventSecurityRuleChangedVariant,
     audit_log_event_service_account_credentials_issued_variant::AuditLogEventServiceAccountCredentialsIssuedVariant,
     audit_log_event_service_account_sponsor_changed_variant::AuditLogEventServiceAccountSponsorChangedVariant,
     audit_log_event_service_account_sponsor_lost_variant::AuditLogEventServiceAccountSponsorLostVariant,
@@ -213,6 +214,7 @@ pub enum AuditLogEvent {
     ArgocdRevisionChanged(AuditLogEventArgocdRevisionChangedVariant),
     ArgocdApplicationDeleted(AuditLogEventArgocdApplicationDeletedVariant),
     McpToolCall(AuditLogEventMcpToolCallVariant),
+    SecurityRuleChanged(AuditLogEventSecurityRuleChangedVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -330,6 +332,7 @@ impl AuditLogEvent {
             Self::ArgocdRevisionChanged(_) => Some("argocd_revision_changed"),
             Self::ArgocdApplicationDeleted(_) => Some("argocd_application_deleted"),
             Self::McpToolCall(_) => Some("mcp_tool_call"),
+            Self::SecurityRuleChanged(_) => Some("security_rule_changed"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -947,6 +950,12 @@ impl From<AuditLogEventMcpToolCallVariant> for AuditLogEvent {
     }
 }
 
+impl From<AuditLogEventSecurityRuleChangedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventSecurityRuleChangedVariant) -> Self {
+        Self::SecurityRuleChanged(value)
+    }
+}
+
 impl Serialize for AuditLogEvent {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
@@ -1322,6 +1331,9 @@ impl Serialize for AuditLogEvent {
             Self::McpToolCall(value) => {
                 codec::internally_tagged(serializer, "type", "mcp_tool_call", value)
             }
+            Self::SecurityRuleChanged(value) => {
+                codec::internally_tagged(serializer, "type", "security_rule_changed", value)
+            }
             Self::Unknown(value) => value.serialize(serializer),
         }
     }
@@ -1505,6 +1517,7 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
                 Self::ArgocdApplicationDeleted(codec::from_value(value)?)
             }
             "mcp_tool_call" => Self::McpToolCall(codec::from_value(value)?),
+            "security_rule_changed" => Self::SecurityRuleChanged(codec::from_value(value)?),
             _ => Self::Unknown(value),
         })
     }

@@ -221,6 +221,9 @@ from .audit_log_event_scm_credential_changed_variant import (
 from .audit_log_event_security_decision_variant import (
     AuditLogEventSecurityDecisionVariant,
 )
+from .audit_log_event_security_rule_changed_variant import (
+    AuditLogEventSecurityRuleChangedVariant,
+)
 from .audit_log_event_service_account_credentials_issued_variant import (
     AuditLogEventServiceAccountCredentialsIssuedVariant,
 )
@@ -400,6 +403,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventArgocdRevisionChangedVariant
     | AuditLogEventArgocdApplicationDeletedVariant
     | AuditLogEventMcpToolCallVariant
+    | AuditLogEventSecurityRuleChangedVariant
     | UnknownVariant,
     Discriminator(
         "type",
@@ -506,6 +510,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "argocd_revision_changed": AuditLogEventArgocdRevisionChangedVariant,
             "argocd_application_deleted": AuditLogEventArgocdApplicationDeletedVariant,
             "mcp_tool_call": AuditLogEventMcpToolCallVariant,
+            "security_rule_changed": AuditLogEventSecurityRuleChangedVariant,
         },
     ),
 ]

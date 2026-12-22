@@ -109,6 +109,7 @@ class AuditLogEventType(StrEnum):
     ARGOCD_REVISION_CHANGED = "argocd_revision_changed"
     ARGOCD_APPLICATION_DELETED = "argocd_application_deleted"
     MCP_TOOL_CALL = "mcp_tool_call"
+    SECURITY_RULE_CHANGED = "security_rule_changed"
 
 
 AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
@@ -214,5 +215,6 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "argocd_revision_changed",
     "argocd_application_deleted",
     "mcp_tool_call",
+    "security_rule_changed",
 ]
 """The values of :class:`AuditLogEventType`, which arguments take as plain strings too."""

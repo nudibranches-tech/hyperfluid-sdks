@@ -28,7 +28,7 @@ async fn explain() {
         .explain(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             decode::<hyperfluid::models::ExplainAccessBody>(
-                r#"{"checks":[{"action":"managed_postgresql_backup:delete"}]}"#,
+                r#"{"checks":[{"action":"helm_conversion:run"}]}"#,
             ),
         )
         .await

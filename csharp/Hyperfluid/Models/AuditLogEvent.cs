@@ -1368,6 +1368,19 @@ public abstract partial record AuditLogEvent
     /// <param name="value">The fields of the variant.</param>
     public static implicit operator AuditLogEvent(AuditLogEventMcpToolCallVariant value) => new McpToolCall(value);
 
+    /// <summary>The <c>security_rule_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record SecurityRuleChanged(AuditLogEventSecurityRuleChangedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "security_rule_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SecurityRuleChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventSecurityRuleChangedVariant value) =>
+        new SecurityRuleChanged(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -1702,6 +1715,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "mcp_tool_call" => new AuditLogEvent.McpToolCall(
                 Json.Deserialize<AuditLogEventMcpToolCallVariant>(root, options)
             ),
+            "security_rule_changed" => new AuditLogEvent.SecurityRuleChanged(
+                Json.Deserialize<AuditLogEventSecurityRuleChangedVariant>(root, options)
+            ),
             var tag => new AuditLogEvent.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -2020,6 +2036,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.McpToolCall variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.SecurityRuleChanged variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

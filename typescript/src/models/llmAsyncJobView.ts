@@ -59,6 +59,12 @@ export interface LlmAsyncJobView {
   state: LlmAsyncJobState | (string & {});
   terminalState?: (LlmAsyncJobState | (string & {})) | null | undefined;
   totalItems: number;
+  /**
+   * When a batch passed validation and was queued. Absent for an async request (never
+   * validated), a batch still validating or rejected, and batches validated before the
+   * console recorded it.
+   */
+  validatedAt?: Date | null | undefined;
   /** At most 100 file-level or line-level errors of a rejected batch; `line` is 0-based. */
   validationErrors: ValidationError[];
 }
@@ -103,6 +109,7 @@ export const LlmAsyncJobViewSerializer = {
         "state",
         "terminal_state",
         "total_items",
+        "validated_at",
         "validation_errors",
       ]),
       apiKeyId: decodeString(json["api_key_id"], path, "api_key_id"),
@@ -198,6 +205,10 @@ export const LlmAsyncJobViewSerializer = {
             )
           : json["terminal_state"],
       totalItems: decodeInteger(json["total_items"], path, "total_items"),
+      validatedAt:
+        json["validated_at"] != null
+          ? decodeDateTime(json["validated_at"], path, "validated_at")
+          : json["validated_at"],
       validationErrors: decodeList(
         json["validation_errors"],
         path,
@@ -245,6 +256,7 @@ export const LlmAsyncJobViewSerializer = {
         "state",
         "terminalState",
         "totalItems",
+        "validatedAt",
         "validationErrors",
       ]),
       api_key_id: value.apiKeyId,
@@ -284,6 +296,7 @@ export const LlmAsyncJobViewSerializer = {
           ? LlmAsyncJobStateSerializer.serialize(value.terminalState)
           : value.terminalState,
       total_items: value.totalItems,
+      validated_at: value.validatedAt,
       validation_errors: value.validationErrors.map((item: any) =>
         ValidationErrorSerializer.serialize(item)
       ),

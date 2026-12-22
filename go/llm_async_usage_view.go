@@ -11,6 +11,8 @@ type LlmAsyncUsageView struct {
 	// Jobs in a non-terminal state.
 	ActiveJobs int64 `json:"active_jobs"`
 
+	Limits LlmAsyncLimits `json:"limits"`
+
 	// Items `pending` or `running`.
 	QueuedItems int64 `json:"queued_items"`
 
@@ -36,11 +38,11 @@ func (v *LlmAsyncUsageView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "LlmAsyncUsageView", "active_jobs", "queued_items", "queued_items_limit", "retention_hours_default", "stored_bytes", "stored_bytes_limit")
+	fields, err := objectFields(data, "LlmAsyncUsageView", "active_jobs", "limits", "queued_items", "queued_items_limit", "retention_hours_default", "stored_bytes", "stored_bytes_limit")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "active_jobs", "queued_items", "queued_items_limit", "retention_hours_default", "stored_bytes", "stored_bytes_limit")
+	v.ExtraFields = extraFields(fields, "active_jobs", "limits", "queued_items", "queued_items_limit", "retention_hours_default", "stored_bytes", "stored_bytes_limit")
 	return nil
 }
 

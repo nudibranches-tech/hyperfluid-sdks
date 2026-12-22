@@ -150,6 +150,10 @@ public final class LlmAsyncJobView {
     @JsonProperty("total_items")
     private Integer totalItems;
 
+    @JsonProperty("validated_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> validatedAt = JsonField.missing();
+
     @JsonProperty("validation_errors")
     private List<ValidationError> validationErrors;
 
@@ -192,6 +196,7 @@ public final class LlmAsyncJobView {
         this.state = builder.state;
         this.terminalState = builder.terminalState;
         this.totalItems = builder.totalItems;
+        this.validatedAt = builder.validatedAt;
         this.validationErrors = Utils.copyList(builder.validationErrors);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -246,6 +251,7 @@ public final class LlmAsyncJobView {
         builder.state = state;
         builder.terminalState = terminalState;
         builder.totalItems = totalItems;
+        builder.validatedAt = validatedAt;
         builder.validationErrors = Utils.mutableList(validationErrors);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -560,6 +566,16 @@ public final class LlmAsyncJobView {
     }
 
     /**
+     * When a batch passed validation and was queued. Absent for an async request (never validated),
+     * a batch still validating or rejected, and batches validated before the console recorded it.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> validatedAt() {
+        return validatedAt.asOptional();
+    }
+
+    /**
      * At most 100 file-level or line-level errors of a rejected batch; <code>line</code> is
      * 0-based.
      *
@@ -631,6 +647,7 @@ public final class LlmAsyncJobView {
                 && Objects.equals(state, that.state)
                 && Objects.equals(terminalState, that.terminalState)
                 && Objects.equals(totalItems, that.totalItems)
+                && Objects.equals(validatedAt, that.validatedAt)
                 && Objects.equals(validationErrors, that.validationErrors)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -672,6 +689,7 @@ public final class LlmAsyncJobView {
                 state,
                 terminalState,
                 totalItems,
+                validatedAt,
                 validationErrors,
                 additionalProperties);
     }
@@ -747,6 +765,8 @@ public final class LlmAsyncJobView {
                 + terminalState
                 + ", totalItems="
                 + totalItems
+                + ", validatedAt="
+                + validatedAt
                 + ", validationErrors="
                 + validationErrors
                 + ", additionalProperties="
@@ -790,6 +810,7 @@ public final class LlmAsyncJobView {
         private LlmAsyncJobState state;
         private JsonField<LlmAsyncJobState> terminalState = JsonField.missing();
         private Integer totalItems;
+        private JsonField<OffsetDateTime> validatedAt = JsonField.missing();
         private List<ValidationError> validationErrors;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -1213,6 +1234,19 @@ public final class LlmAsyncJobView {
          */
         public Builder totalItems(Integer totalItems) {
             this.totalItems = totalItems;
+            return this;
+        }
+
+        /**
+         * When a batch passed validation and was queued. Absent for an async request (never
+         * validated), a batch still validating or rejected, and batches validated before the
+         * console recorded it.
+         *
+         * @param validatedAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder validatedAt(OffsetDateTime validatedAt) {
+            this.validatedAt = JsonField.ofNullable(validatedAt);
             return this;
         }
 

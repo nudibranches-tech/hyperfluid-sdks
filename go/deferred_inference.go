@@ -24,6 +24,64 @@ func (a *DeferredInference) AsyncJobs() *DeferredInferenceAsyncJobs {
 	return &DeferredInferenceAsyncJobs{client: a.client}
 }
 
+// ListOrganizationSapienceAsyncCounts sends GET /api/v1/organizations/{organization_id}/sapience/async-counts.
+//
+// How many batches, async requests and files the organization has: the totals of the three
+// lists of the Deferred page.
+func (a *DeferredInference) ListOrganizationSapienceAsyncCounts(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*LlmAsyncCounts, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/async-counts", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+	}
+	var out LlmAsyncCounts
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetrieveOrganizationSapienceAsyncRetention sends GET /api/v1/organizations/{organization_id}/sapience/async-retention.
+//
+// How long the organization keeps the content of its batches and async requests after they end:
+// the value in force, where it comes from, and the bounds of a new value.
+func (a *DeferredInference) RetrieveOrganizationSapienceAsyncRetention(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*LlmAsyncRetentionView, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/async-retention", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+	}
+	var out LlmAsyncRetentionView
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateOrganizationSapienceAsyncRetention sends PUT /api/v1/organizations/{organization_id}/sapience/async-retention.
+//
+// Set how long the organization keeps the content of its batches and async requests after they
+// end. Requires `llm_async_job:set_retention`.
+//
+// Whole hours within the rule's bounds (1 to 720). Applies to jobs that end after the change: a
+// job already ended keeps the date it was given. The change is recorded in the organization's
+// audit log.
+func (a *DeferredInference) UpdateOrganizationSapienceAsyncRetention(ctx context.Context, organizationID uuid.UUID, setLlmAsyncRetentionBody SetLlmAsyncRetentionBody, opts ...RequestOption) (*LlmAsyncRetentionView, error) {
+	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/sapience/async-retention", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(setLlmAsyncRetentionBody)
+	var out LlmAsyncRetentionView
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // RetrieveOrganizationSapienceAsyncUsage sends GET /api/v1/organizations/{organization_id}/sapience/async-usage.
 //
 // Stored bytes and queued items of the organization against the platform's limits.

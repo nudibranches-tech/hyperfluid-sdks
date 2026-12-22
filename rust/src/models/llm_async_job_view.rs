@@ -83,6 +83,11 @@ pub struct LlmAsyncJobView {
 
     pub total_items: i32,
 
+    /// When a batch passed validation and was queued. Absent for an async request (never
+    /// validated), a batch still validating or rejected, and batches validated before the
+    /// console recorded it.
+    pub validated_at: Option<chrono::DateTime<chrono::Utc>>,
+
     /// At most 100 file-level or line-level errors of a rejected batch; `line` is 0-based.
     pub validation_errors: Vec<ValidationError>,
 
@@ -152,6 +157,7 @@ impl LlmAsyncJobView {
             state: state.into(),
             terminal_state: None,
             total_items,
+            validated_at: None,
             validation_errors,
             extra: serde_json::Map::new(),
         }
@@ -195,7 +201,8 @@ impl crate::models::codec::Decode for LlmAsyncJobView {
         let field_31 = fields.required("state")?;
         let field_32 = fields.optional("terminal_state")?;
         let field_33 = fields.required("total_items")?;
-        let field_34 = fields.required("validation_errors")?;
+        let field_34 = fields.optional("validated_at")?;
+        let field_35 = fields.required("validation_errors")?;
         let rest = fields.rest()?;
         Ok(Self {
             api_key_id: field_0,
@@ -232,7 +239,8 @@ impl crate::models::codec::Decode for LlmAsyncJobView {
             state: field_31,
             terminal_state: field_32,
             total_items: field_33,
-            validation_errors: field_34,
+            validated_at: field_34,
+            validation_errors: field_35,
             extra: rest,
         })
     }
@@ -277,6 +285,7 @@ impl crate::models::codec::Encode for LlmAsyncJobView {
         out.put("state", &self.state)?;
         crate::models::codec::put_some(out, "terminal_state", &self.terminal_state)?;
         out.put("total_items", &self.total_items)?;
+        crate::models::codec::put_some(out, "validated_at", &self.validated_at)?;
         out.put("validation_errors", &self.validation_errors)?;
         crate::models::codec::flatten(out, &self.extra)
     }
