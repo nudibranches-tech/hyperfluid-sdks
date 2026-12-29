@@ -23,13 +23,14 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"action":"vauban_rule:delete","allowed":true,"resource_id":"sample"}]',
+            '[{"action":"argocd:read","allowed":true,"resource_id":"sample"}]',
         )
         call(
             client.authorization.check_access,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
-                AccessCheckRequestBody, '{"checks":[{"action":"helm_conversion:run"}]}'
+                AccessCheckRequestBody,
+                '{"checks":[{"action":"workload_security:read"}]}',
             ),
         )
         self.assertEqual(

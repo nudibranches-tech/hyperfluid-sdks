@@ -25,7 +25,7 @@ class DraftSpec(BaseModel):
     """The ordered steps a Role takes through Needs and Screens (`project.md`'s Journeys)."""
 
     roles: list[SpecRole] | None = None
-    """Who uses the product (`project.md`'s Roles, ADR-0060 D14)."""
+    """Who uses the product (the Roles of `project.md`)."""
 
     terms: list[Term] | None = None
     """The words of the product (`project.md`'s Vocabulary)."""
@@ -33,7 +33,7 @@ class DraftSpec(BaseModel):
     versions: list[DraftVersion] | None = None
     """The versions the draft is sliced into ("Choose a first version"): version 1 first. Not
     written to the repository: a product is created from one version, the others are kept
-    beside it ([`super::versions::NextVersion`])."""
+    beside it (`NextVersion`)."""
 
 
 class _DraftSpecParamRequired(t.TypedDict):
@@ -47,7 +47,7 @@ class DraftSpecParam(_DraftSpecParamRequired, total=False):
     """The ordered steps a Role takes through Needs and Screens (`project.md`'s Journeys)."""
 
     roles: t.Sequence[SpecRole | SpecRoleParam]
-    """Who uses the product (`project.md`'s Roles, ADR-0060 D14)."""
+    """Who uses the product (the Roles of `project.md`)."""
 
     terms: t.Sequence[Term | TermParam]
     """The words of the product (`project.md`'s Vocabulary)."""
@@ -55,4 +55,4 @@ class DraftSpecParam(_DraftSpecParamRequired, total=False):
     versions: t.Sequence[DraftVersion | DraftVersionParam]
     """The versions the draft is sliced into ("Choose a first version"): version 1 first. Not
     written to the repository: a product is created from one version, the others are kept
-    beside it ([`super::versions::NextVersion`])."""
+    beside it (`NextVersion`)."""

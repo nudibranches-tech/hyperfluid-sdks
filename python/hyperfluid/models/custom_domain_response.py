@@ -19,16 +19,16 @@ class CustomDomainResponse(BaseModel):
     """Live TLS Secret backing the route (either user-provided or cert-manager-issued)."""
 
     message: str | None = None
-    """Operator-supplied explanation for every non-`ready` state."""
+    """Platform-supplied explanation for every non-`ready` state."""
 
     observed_addresses: list[str] | None = None
-    """Addresses this FQDN currently resolves to, as last observed by the operator.
+    """Addresses this FQDN currently resolves to, as last observed by the platform.
     Populated when the entry is stuck in `pendingDns`."""
 
     state: str | None = None
-    """Per-domain lifecycle from `status.customDomains[]`. One of
-    `pendingVerification`, `conflict`, `pendingDns`, `provisioning`, `ready`,
-    `error`. `None` until the operator has reconciled this entry."""
+    """Per-domain lifecycle from `status.customDomains[]`. One of `pendingVerification`,
+    `conflict`, `pendingDns`, `provisioning`, `ready`, `error`. Absent until the platform has
+    handled this entry."""
 
     target: str | None = None
     """IPv4 address the user must point this FQDN at with an `A` record."""

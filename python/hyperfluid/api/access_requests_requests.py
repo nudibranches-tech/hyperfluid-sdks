@@ -490,11 +490,6 @@ class AsyncAccessRequestsRequests(ApiBaseAsync):
         once (`ALREADY_APPROVED`). Once the number of approvers the rule asks for is
         reached, the request is applied within seconds.
 
-        A decision needs a recent login (`STEP_UP_REQUIRED` when the token's
-        `auth_time` is older than the window the impact states) and, for a request
-        for access, the `impact_hash` of the impact the caller read (`IMPACT_CHANGED`
-        when it is stale).
-
         :param comment: An optional note kept with the approval, at most 2000 characters.
         :param impact_hash: The `impact_hash` of the impact you read for this request (`GET .../impact`). The decision is refused with `IMPACT_CHANGED` when the request, or what approving it would do, is no longer what it was. Required for a request for access; a request of another kind has no impact and ignores it."""
         response = await self._request(
@@ -1409,11 +1404,6 @@ class AccessRequestsRequests(ApiBaseSync):
         otherwise) and cannot be the requester (`SELF_APPROVAL`). Each approver counts
         once (`ALREADY_APPROVED`). Once the number of approvers the rule asks for is
         reached, the request is applied within seconds.
-
-        A decision needs a recent login (`STEP_UP_REQUIRED` when the token's
-        `auth_time` is older than the window the impact states) and, for a request
-        for access, the `impact_hash` of the impact the caller read (`IMPACT_CHANGED`
-        when it is stale).
 
         :param comment: An optional note kept with the approval, at most 2000 characters.
         :param impact_hash: The `impact_hash` of the impact you read for this request (`GET .../impact`). The decision is refused with `IMPACT_CHANGED` when the request, or what approving it would do, is no longer what it was. Required for a request for access; a request of another kind has no impact and ignores it."""

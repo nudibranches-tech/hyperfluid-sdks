@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class StoredValidationError(BaseModel):
-    """The stored and served form of a [`ValidationError`] (the run row's
+    """The stored and served form of a `ValidationError` (the run row's
     `validation_errors`): the same two strings, readable back."""
 
     pointer: str

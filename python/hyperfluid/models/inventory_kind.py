@@ -34,6 +34,8 @@ class InventoryKind(StrEnum):
     GITHUB_RUNNER = "github_runner"
     FORGEJO_RUNNER = "forgejo_runner"
     USER_POOL = "user_pool"
+    FLINK_DEPLOYMENT = "flink_deployment"
+    STREAM_CONNECTOR = "stream_connector"
 
 
 InventoryKindLiteral: t.TypeAlias = t.Literal[
@@ -64,5 +66,7 @@ InventoryKindLiteral: t.TypeAlias = t.Literal[
     "github_runner",
     "forgejo_runner",
     "user_pool",
+    "flink_deployment",
+    "stream_connector",
 ]
 """The values of :class:`InventoryKind`, which arguments take as plain strings too."""

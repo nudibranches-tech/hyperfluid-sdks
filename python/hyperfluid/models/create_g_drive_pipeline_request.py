@@ -27,7 +27,7 @@ class CreateGDrivePipelineRequest(BaseModel):
     source: GDriveSourceConfig
 
     bucket_name: str | None = None
-    """HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+    """Name of the destination bucket (must be Ready). Exactly one of `bucket_name` and
     `external_destination` is required."""
 
     decision: DecideStepConfig | None = None

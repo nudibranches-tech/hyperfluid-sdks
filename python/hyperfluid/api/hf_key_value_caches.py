@@ -14,6 +14,7 @@ from ..models import (
     HfKeyValueCacheResponse,
     PatchHfKeyValueCacheCrdRequestBody,
     ResourceRequirementsSpec,
+    WorkloadEgress,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -24,11 +25,13 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
+    serialize_query_params,
 )
 
 if t.TYPE_CHECKING:
     from ..models import (
         ResourceRequirementsSpecParam,
+        WorkloadEgressParam,
     )
 
 
@@ -45,13 +48,16 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[HfKeyValueCacheResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -64,6 +70,11 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -83,6 +94,7 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
         *,
         name: str,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
@@ -100,13 +112,13 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
     ) -> HfKeyValueCacheResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd`.
 
-        :param description: Optional description (DB-only).
-        :param image: Valkey container image. Omit to track the platform default, which is resolved at reconcile time — do NOT materialise it here, or the value is persisted into the CRD spec and frozen (see CLAUDE.md).
+        :param description: Optional description.
+        :param image: Valkey container image. Omit to use the platform's image, and to follow it when it changes.
         :param maxmemory: Valkey maxmemory setting (e.g. "256mb").
         :param maxmemory_policy: Valkey eviction policy.
         :param name: Must be a valid RFC 1035 label: lowercase, starts with a letter, ends with a letter or digit, only letters/digits/hyphens in between.
-        :param port_forward: Port forwarding (ADR-0062): `true` lets principals holding `hf_key_value_cache:port_forward` on this cache open tunnels to its port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to keep it off (it is never defaulted). `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
-        :param tags: User-defined tags (DB-only)."""
+        :param port_forward: Port forwarding: `true` lets principals holding `hf_key_value_cache:port_forward` on this cache open tunnels to its port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to keep it off (it is never defaulted). `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
+        :param tags: User-defined tags."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -122,6 +134,7 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateHfKeyValueCacheCrdRequestBody(
                         description=description,
+                        egress=egress,
                         image=image,
                         maxmemory=maxmemory,
                         maxmemory_policy=maxmemory_policy,
@@ -257,6 +270,7 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
         cache_id: UUID,
         *,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
@@ -274,12 +288,12 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd`.
 
-        :param description: Optional description (DB-only, not in CRD).
+        :param description: Optional description.
         :param image: Valkey container image.
         :param maxmemory: Valkey maxmemory setting.
         :param maxmemory_policy: Valkey eviction policy.
-        :param port_forward: Port forwarding (ADR-0062). `Some(v)` sets `spec.portForward` to `v` (`false` is written, not dropped); absent leaves it as it is. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
-        :param tags: User-defined tags (DB-only, not in CRD)."""
+        :param port_forward: Port forwarding. `v` sets `spec.portForward` to `v` (`false` is written, not dropped); absent leaves it as it is. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
+        :param tags: User-defined tags."""
         await self._request(
             ApiRequest(
                 method="patch",
@@ -295,6 +309,7 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
                 json_body=to_json_value(
                     PatchHfKeyValueCacheCrdRequestBody(
                         description=description,
+                        egress=egress,
                         image=image,
                         maxmemory=maxmemory,
                         maxmemory_policy=maxmemory_policy,
@@ -341,13 +356,16 @@ class HfKeyValueCaches(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[HfKeyValueCacheResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -360,6 +378,11 @@ class HfKeyValueCaches(ApiBaseSync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -379,6 +402,7 @@ class HfKeyValueCaches(ApiBaseSync):
         *,
         name: str,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
@@ -396,13 +420,13 @@ class HfKeyValueCaches(ApiBaseSync):
     ) -> HfKeyValueCacheResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd`.
 
-        :param description: Optional description (DB-only).
-        :param image: Valkey container image. Omit to track the platform default, which is resolved at reconcile time — do NOT materialise it here, or the value is persisted into the CRD spec and frozen (see CLAUDE.md).
+        :param description: Optional description.
+        :param image: Valkey container image. Omit to use the platform's image, and to follow it when it changes.
         :param maxmemory: Valkey maxmemory setting (e.g. "256mb").
         :param maxmemory_policy: Valkey eviction policy.
         :param name: Must be a valid RFC 1035 label: lowercase, starts with a letter, ends with a letter or digit, only letters/digits/hyphens in between.
-        :param port_forward: Port forwarding (ADR-0062): `true` lets principals holding `hf_key_value_cache:port_forward` on this cache open tunnels to its port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to keep it off (it is never defaulted). `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
-        :param tags: User-defined tags (DB-only)."""
+        :param port_forward: Port forwarding: `true` lets principals holding `hf_key_value_cache:port_forward` on this cache open tunnels to its port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to keep it off (it is never defaulted). `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
+        :param tags: User-defined tags."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -418,6 +442,7 @@ class HfKeyValueCaches(ApiBaseSync):
                 json_body=to_json_value(
                     CreateHfKeyValueCacheCrdRequestBody(
                         description=description,
+                        egress=egress,
                         image=image,
                         maxmemory=maxmemory,
                         maxmemory_policy=maxmemory_policy,
@@ -553,6 +578,7 @@ class HfKeyValueCaches(ApiBaseSync):
         cache_id: UUID,
         *,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
@@ -570,12 +596,12 @@ class HfKeyValueCaches(ApiBaseSync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd`.
 
-        :param description: Optional description (DB-only, not in CRD).
+        :param description: Optional description.
         :param image: Valkey container image.
         :param maxmemory: Valkey maxmemory setting.
         :param maxmemory_policy: Valkey eviction policy.
-        :param port_forward: Port forwarding (ADR-0062). `Some(v)` sets `spec.portForward` to `v` (`false` is written, not dropped); absent leaves it as it is. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
-        :param tags: User-defined tags (DB-only, not in CRD)."""
+        :param port_forward: Port forwarding. `v` sets `spec.portForward` to `v` (`false` is written, not dropped); absent leaves it as it is. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
+        :param tags: User-defined tags."""
         self._request(
             ApiRequest(
                 method="patch",
@@ -591,6 +617,7 @@ class HfKeyValueCaches(ApiBaseSync):
                 json_body=to_json_value(
                     PatchHfKeyValueCacheCrdRequestBody(
                         description=description,
+                        egress=egress,
                         image=image,
                         maxmemory=maxmemory,
                         maxmemory_policy=maxmemory_policy,

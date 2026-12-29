@@ -26,7 +26,7 @@ class CreateDecisionScanPipelineRequest(BaseModel):
     source: MetadataStorageConfig
 
     url: str
-    """Per-model gateway URL, as in [`DecideStepConfig::url`]."""
+    """Per-model gateway URL, as in `url`."""
 
     sample_rows: int | None = None
     """Sampled values per column (absent means 20, at most 200)."""

@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class PlacementDefaults(BaseModel):
-    """The defaults an organization has set (D5), per product and level."""
+    """The defaults an organization has set, per product and level."""
 
     items: list[PlacementDefaultItem]
     """Sorted by product, organization level first, then harbor."""

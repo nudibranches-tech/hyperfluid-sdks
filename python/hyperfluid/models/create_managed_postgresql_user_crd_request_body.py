@@ -16,25 +16,21 @@ class CreateManagedPostgresqlUserCrdRequestBody(BaseModel):
 
     username: str
     """Postgres role name. Lowercase letters, digits and underscores; must start
-    with a letter or underscore. The CRD `metadata.name` is derived by
-    replacing `_` with `-`, so the same identifier shows up in the UI, the
-    Postgres cluster, and Kubernetes."""
+    with a letter or underscore."""
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only)."""
+    """Optional description."""
 
     permission_level: PermissionLevel | PermissionLevelLiteral | None = None
 
     tags: list[str] | None = None
-    """User-defined tags (DB-only)."""
+    """User-defined tags."""
 
 
 class _CreateManagedPostgresqlUserCrdRequestBodyParamRequired(t.TypedDict):
     username: str
     """Postgres role name. Lowercase letters, digits and underscores; must start
-    with a letter or underscore. The CRD `metadata.name` is derived by
-    replacing `_` with `-`, so the same identifier shows up in the UI, the
-    Postgres cluster, and Kubernetes."""
+    with a letter or underscore."""
 
 
 class CreateManagedPostgresqlUserCrdRequestBodyParam(
@@ -43,9 +39,9 @@ class CreateManagedPostgresqlUserCrdRequestBodyParam(
     """The JSON of :class:`CreateManagedPostgresqlUserCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
     description: str | None
-    """Optional description (DB-only)."""
+    """Optional description."""
 
     permission_level: PermissionLevel | PermissionLevelLiteral
 
     tags: list[str]
-    """User-defined tags (DB-only)."""
+    """User-defined tags."""

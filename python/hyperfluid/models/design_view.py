@@ -48,6 +48,6 @@ class DesignView(BaseModel):
     design_system: DesignSystemFact | None = None
 
     discovered_pages: int | None = None
-    """Pages the last crawl of the app found (Describe what's built); `None`: never crawled."""
+    """Pages the last crawl of the app found (Describe what's built); absent: never crawled."""
 
     template: TemplateFact | None = None

@@ -41,11 +41,7 @@ class AsyncGetSignupPageCopy(ApiBaseAsync):
         """The platform's copy overrides for the public pages, shaped as i18next
         resource bundles the SPA merges over its own.
 
-        Unauthenticated by construction: this is what an anonymous visitor reads
-        before any account exists. It returns nothing but copy a platform admin
-        deliberately published, and an empty object on a deployment that never
-        customised it — in which case the pages render the wording shipped in the
-        bundle, which is also what happens if this call fails."""
+        Unauthenticated. Returns an empty object when the copy was never customised."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -97,11 +93,7 @@ class GetSignupPageCopy(ApiBaseSync):
         """The platform's copy overrides for the public pages, shaped as i18next
         resource bundles the SPA merges over its own.
 
-        Unauthenticated by construction: this is what an anonymous visitor reads
-        before any account exists. It returns nothing but copy a platform admin
-        deliberately published, and an empty object on a deployment that never
-        customised it — in which case the pages render the wording shipped in the
-        bundle, which is also what happens if this call fails."""
+        Unauthenticated. Returns an empty object when the copy was never customised."""
         response = self._request(
             ApiRequest(
                 method="get",

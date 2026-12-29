@@ -70,13 +70,17 @@ class AsyncAlertingSettings(ApiBaseAsync):
         organization_id: UUID,
         *,
         limit: int | None = None,
+        before: UUID | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> list[AlertEventDto]:
-        """`GET /api/v1/organizations/{organization_id}/alerting/events`."""
+        """`GET /api/v1/organizations/{organization_id}/alerting/events`.
+
+        :param limit: Page size, 50 by default and at most 500.
+        :param before: Id of the last event of the previous page: returns the events older than it. Omit for the newest ones."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -89,6 +93,7 @@ class AsyncAlertingSettings(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "limit": limit,
+                        "before": before,
                     },
                 ),
                 error_types={
@@ -157,13 +162,17 @@ class AlertingSettings(ApiBaseSync):
         organization_id: UUID,
         *,
         limit: int | None = None,
+        before: UUID | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> list[AlertEventDto]:
-        """`GET /api/v1/organizations/{organization_id}/alerting/events`."""
+        """`GET /api/v1/organizations/{organization_id}/alerting/events`.
+
+        :param limit: Page size, 50 by default and at most 500.
+        :param before: Id of the last event of the previous page: returns the events older than it. Omit for the newest ones."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -176,6 +185,7 @@ class AlertingSettings(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "limit": limit,
+                        "before": before,
                     },
                 ),
                 error_types={

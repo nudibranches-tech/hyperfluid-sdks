@@ -20,8 +20,8 @@ class ManifestResult(BaseModel):
     outcome: ManifestOutcome
 
     code: str | None = None
-    """Why a document is refused: a lint rule (`HC001` to `HC011`), the create
-    handler's own code, or a guard's (`forbidden`, `feature_disabled`)."""
+    """Why a document is refused: a lint rule (`HC001` to `HC011`), the code the resource's own
+    create route answers, or an access refusal (`forbidden`, `feature_disabled`)."""
 
     kind: str | None = None
     """The document's kind, when it is one of the five."""

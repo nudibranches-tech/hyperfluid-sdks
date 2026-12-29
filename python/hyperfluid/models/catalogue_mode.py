@@ -5,8 +5,8 @@ from ..serialization import StrEnum
 
 
 class CatalogueMode(StrEnum):
-    """Whether the catalogue drives placement (ADR-0056 D8). One switch, from the
-    Helm value `volumeStorage.catalogue`, read by the operator, the console
+    """Whether the catalogue drives placement. One switch, from the
+    Helm value `volumeStorage.catalogue`, read by the platform, the console
     and the cockpit."""
 
     OFF = "Off"

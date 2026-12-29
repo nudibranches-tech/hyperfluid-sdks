@@ -105,7 +105,7 @@ class AsyncYggdrasilSettings(ApiBaseAsync):
         `model` removes the model.
 
         :param forge_org: The organization on the forge that holds its repositories.
-        :param parallel_workers: Whether the Builder may split its work across parallel worker sub-agents. Absent until the catalog sets it, which is off: a model served one request at a time only queues them. Stored as NULL when unset and resolved ([`CatalogSettings::parallel_workers`]) when a run starts."""
+        :param parallel_workers: Whether the Builder may split its work across parallel worker sub-agents. Absent until the catalog sets it, which is off: a model served one request at a time only queues them. Stored as NULL when unset and resolved (`parallel_workers`) when a run starts."""
         response = await self._request(
             ApiRequest(
                 method="put",
@@ -275,7 +275,7 @@ class YggdrasilSettings(ApiBaseSync):
         `model` removes the model.
 
         :param forge_org: The organization on the forge that holds its repositories.
-        :param parallel_workers: Whether the Builder may split its work across parallel worker sub-agents. Absent until the catalog sets it, which is off: a model served one request at a time only queues them. Stored as NULL when unset and resolved ([`CatalogSettings::parallel_workers`]) when a run starts."""
+        :param parallel_workers: Whether the Builder may split its work across parallel worker sub-agents. Absent until the catalog sets it, which is off: a model served one request at a time only queues them. Stored as NULL when unset and resolved (`parallel_workers`) when a run starts."""
         response = self._request(
             ApiRequest(
                 method="put",

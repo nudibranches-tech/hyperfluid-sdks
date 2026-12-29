@@ -13,7 +13,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventWorkstationTerminalCommandVariant(BaseModel):
     """A command line submitted in a dev workstation terminal. Same audience
-    and same exclusion as [`Self::WorkstationAgentRequest`]."""
+    and same exclusion as `WorkstationAgentRequest`."""
 
     data: WorkstationTerminalCommandLog
 

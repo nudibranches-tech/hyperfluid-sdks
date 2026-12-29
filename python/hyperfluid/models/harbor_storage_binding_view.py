@@ -35,10 +35,8 @@ class HarborStorageBindingView(BaseModel):
     """Storage zone this tenant lives in (`"default"` for the primary)."""
 
     conditions: list[ConditionView] | None = None
-    """Full set of `.status.conditions` from the HarborStorageBinding CRD,
-    surfaced to the UI so operators can see per-subsystem state
-    (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady,
-    OwnerIamCapsRevoked)."""
+    """Conditions of the environment's storage, one per part of it (OrgStorageReady, TenantEnsured,
+    OwnerUserEnsured, StsRoleReady, OwnerIamCapsRevoked)."""
 
     last_message: str | None = None
 
@@ -49,6 +47,5 @@ class HarborStorageBindingView(BaseModel):
     rgw_user: str | None = None
 
     sts_role_arn: str | None = None
-    """ARN of the per-Harbor STS IAM role registered in RGW. The console
-    uses this to call `AssumeRoleWithWebIdentity` on behalf of users;
-    surfacing it makes "is STS ready?" trivially diagnosable from the UI."""
+    """ARN of the environment's STS role, the one to pass to `AssumeRoleWithWebIdentity`. Absent
+    until the role is ready."""

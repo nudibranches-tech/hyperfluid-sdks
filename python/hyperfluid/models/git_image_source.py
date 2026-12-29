@@ -15,10 +15,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class GitImageSource(BaseModel):
-    """A repository file (`hyperfluid.toml`) that declares the app's image.
-
-    Every optional field is a platform default when absent, resolved at
-    reconcile and never written into the spec."""
+    """A repository file (`hyperfluid.toml`) that declares the app's image."""
 
     _JSON_KEYS: t.ClassVar[t.Mapping[str, str]] = {
         "base_url": "baseUrl",

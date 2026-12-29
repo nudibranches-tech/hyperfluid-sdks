@@ -33,14 +33,6 @@ CopyS3SourceConfig: t.TypeAlias = t.Annotated[
 ]
 """S3 source configuration for S3-to-S3 copy.
 
-Two variants are accepted:
-
-* **`DataContainer`** (legacy) — a `DataContainerBucket` UUID from Postgres.
-  Behaves identically to `FileSorterSourceConfig::DataContainer`.
-
-* **`HarborBucket`** (ADR-0008) — an `HFBucket` CRD name under a Harbor UUID.
-  The bucket must exist and be Ready. No legacy fallback.
-
 Told apart by `type`; a variant this SDK version does not know is an `UnknownVariant`."""
 
 CopyS3SourceConfigParam: t.TypeAlias = (

@@ -9,7 +9,7 @@ from ..serialization import UNSET, BaseModel, Unset
 
 @dataclasses.dataclass(kw_only=True)
 class ApplyStyle(BaseModel):
-    """Apply a published Style to a product: `None` is the latest version."""
+    """Apply a published Style to a product: absent is the latest version."""
 
     version: int | None | Unset = UNSET
 

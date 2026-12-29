@@ -14,7 +14,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class PlatformUplinkEventLog(BaseModel):
-    """Audit payload of the platform uplink (ADR-0071). Rows carry no
+    """Audit payload of the platform uplink. Rows carry no
     organization and the nil `oauth_id`: the actor is here."""
 
     action: PlatformUplinkAction
@@ -55,7 +55,7 @@ class PlatformUplinkEventLog(BaseModel):
     part_count: int | None = None
 
     reason: str | None = None
-    """`UplinkFailure::as_str()`."""
+    """Why the link failed."""
 
     revision: int | None = None
 

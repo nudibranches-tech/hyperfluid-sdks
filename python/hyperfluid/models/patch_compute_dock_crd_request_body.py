@@ -19,29 +19,24 @@ class PatchComputeDockCrdRequestBody(BaseModel):
     auto_suspend: AutoSuspendInput | AutoSuspendInputParam | None | Unset = UNSET
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only, not stored in CRD)."""
+    """Optional description."""
 
     enabled: bool | None | Unset = UNSET
-    """Suspend (`false`) or resume (`true`) the cluster. `None` leaves it as-is."""
+    """Suspend (`false`) or resume (`true`) the cluster. Absent leaves it as-is."""
 
     home_size: str | None | Unset = UNSET
-    """Replace the shared `/home` size (K8s `Quantity`). `None` leaves it as-is."""
+    """Replace the shared `/home` size (K8s `Quantity`). Absent leaves it as-is."""
 
     partitions: t.Sequence[PartitionInput | PartitionInputParam] | None | Unset = UNSET
-    """Replace the partition set (full replace). `None` leaves it as-is; an
-    empty array is rejected — a dock must keep at least one partition.
-
-    Note: dropping a name does NOT delete its NodeSet — the compute nodes
-    keep running (and billing) until the operator prunes the now-
-    unreferenced NodeSet on its own schedule. The response's
-    `orphaned_partitions` lists every name this call dropped so the caller
-    never mistakes "removed from spec" for "torn down"."""
+    """Replace the partition set (full replace). Absent leaves it as-is; an
+    empty array is rejected — a dock must keep at least one partition."""
 
     tags: list[str] | None | Unset = UNSET
-    """User-defined tags (DB-only, not stored in CRD)."""
+    """User-defined tags, under the platform tag
+    rule; a tag already stored on the dock is accepted as it is."""
 
     version: str | None | Unset = UNSET
-    """Replace the Slinky image tag. `None` leaves it as-is."""
+    """Replace the Slurm image tag. Absent leaves it as-is."""
 
     volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
 
@@ -52,28 +47,23 @@ class PatchComputeDockCrdRequestBodyParam(t.TypedDict, total=False):
     auto_suspend: AutoSuspendInput | AutoSuspendInputParam | None
 
     description: str | None
-    """Optional description (DB-only, not stored in CRD)."""
+    """Optional description."""
 
     enabled: bool | None
-    """Suspend (`false`) or resume (`true`) the cluster. `None` leaves it as-is."""
+    """Suspend (`false`) or resume (`true`) the cluster. Absent leaves it as-is."""
 
     home_size: str | None
-    """Replace the shared `/home` size (K8s `Quantity`). `None` leaves it as-is."""
+    """Replace the shared `/home` size (K8s `Quantity`). Absent leaves it as-is."""
 
     partitions: t.Sequence[PartitionInput | PartitionInputParam] | None
-    """Replace the partition set (full replace). `None` leaves it as-is; an
-    empty array is rejected — a dock must keep at least one partition.
-
-    Note: dropping a name does NOT delete its NodeSet — the compute nodes
-    keep running (and billing) until the operator prunes the now-
-    unreferenced NodeSet on its own schedule. The response's
-    `orphaned_partitions` lists every name this call dropped so the caller
-    never mistakes "removed from spec" for "torn down"."""
+    """Replace the partition set (full replace). Absent leaves it as-is; an
+    empty array is rejected — a dock must keep at least one partition."""
 
     tags: list[str] | None
-    """User-defined tags (DB-only, not stored in CRD)."""
+    """User-defined tags, under the platform tag
+    rule; a tag already stored on the dock is accepted as it is."""
 
     version: str | None
-    """Replace the Slinky image tag. `None` leaves it as-is."""
+    """Replace the Slurm image tag. Absent leaves it as-is."""
 
     volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

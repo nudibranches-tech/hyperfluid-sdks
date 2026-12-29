@@ -27,7 +27,7 @@ class CodeRepositoryInput(BaseModel):
 
     branch: str | None | Unset = UNSET
     """The working branch, created from `base_ref` when it does not exist
-    yet; absent = a branch the operator generates. A git ref: letters,
+    yet; absent = a branch the platform generates. A git ref: letters,
     digits, `.`, `_`, `-` and `/`, at most 255 characters, not starting
     with `-`, not holding `..`, not ending in `.lock` or `/`."""
 
@@ -52,7 +52,7 @@ class CodeRepositoryInputParam(_CodeRepositoryInputParamRequired, total=False):
 
     branch: str | None
     """The working branch, created from `base_ref` when it does not exist
-    yet; absent = a branch the operator generates. A git ref: letters,
+    yet; absent = a branch the platform generates. A git ref: letters,
     digits, `.`, `_`, `-` and `/`, at most 255 characters, not starting
     with `-`, not holding `..`, not ending in `.lock` or `/`."""
 

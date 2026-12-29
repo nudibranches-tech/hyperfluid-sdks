@@ -38,14 +38,14 @@ class Dashboard(BaseModel):
 
     container_app_id: UUID | None = None
     """The Container App this dashboard belongs to, when it charts its custom
-    metrics (issue #4727)."""
+    metrics."""
 
     description: str | None = None
 
     harbor_id: UUID | None = None
 
     refresh_interval_seconds: int | None = None
-    """Auto-refresh cadence in seconds; `None` = manual only (issue #2958)."""
+    """Auto-refresh cadence in seconds; absent = manual only."""
 
     variables: list[DashboardVariable] | None = None
-    """Dashboard-level filters (issue #2948)."""
+    """Dashboard-level filters."""

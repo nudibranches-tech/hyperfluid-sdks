@@ -34,13 +34,13 @@ class MemberRoleBinding(BaseModel):
 
     created_by: str | None = None
     """Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or
-    `system`; `None` when unknown."""
+    `system`; absent when unknown."""
 
     expires_at: datetime | None = None
-    """When the binding ends; `None` lasts until revoked."""
+    """When the binding ends; absent lasts until revoked."""
 
     grant_id: UUID | None = None
-    """The grant row; `None` for a `user_roles` membership that has no grant."""
+    """The grant row; absent for a `user_roles` membership that has no grant."""
 
     group: MemberRoleGroup | None = None
 

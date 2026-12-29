@@ -50,7 +50,7 @@ class ImageScanDetail(BaseModel):
     scanned_at: datetime | None = None
 
     scanner: str | None = None
-    """`trivy` | `grype` — the backend of the last scan (ADR-0055 §4)."""
+    """`trivy` | `grype` — the backend of the last scan."""
 
     scanner_version: str | None = None
 

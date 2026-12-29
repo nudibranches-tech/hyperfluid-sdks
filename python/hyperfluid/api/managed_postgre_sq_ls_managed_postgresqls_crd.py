@@ -20,6 +20,7 @@ from ..models import (
     PatchManagedPostgresqlCrdRequestBody,
     PitrRequest,
     PlacementEditDto,
+    WorkloadEgress,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -36,6 +37,7 @@ if t.TYPE_CHECKING:
     from ..models import (
         PitrRequestParam,
         PlacementEditDtoParam,
+        WorkloadEgressParam,
     )
 
 
@@ -136,7 +138,9 @@ class AsyncManagedPostgreSqLsManagedPostgresqlsCrd(ApiBaseAsync):
         | None
         | Unset = UNSET,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         expose_to_internet: bool | None | Unset = UNSET,
+        identity_login: bool | None | Unset = UNSET,
         node_tier: NodeTier | NodeTierLiteral | None | Unset = UNSET,
         pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET,
         placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET,
@@ -151,12 +155,13 @@ class AsyncManagedPostgreSqLsManagedPostgresqlsCrd(ApiBaseAsync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd`.
 
-        :param backup_target_id: Attach a backup target (by id) to a database that has none yet, which enables its backups. Refused with 409 once it archives somewhere: moving it would strand its backups on the old target. Re-sending the current target is a no-op. `None` leaves the current target unchanged.
-        :param description: Optional description (DB-only, not stored in CRD)
+        :param backup_target_id: Attach a backup target (by id) to a database that has none yet, which enables its backups. Refused with 409 once it archives somewhere: moving it would strand its backups on the old target. Re-sending the current target is a no-op. Absent leaves the current target unchanged.
+        :param description: Optional description
         :param expose_to_internet: When false, no external NodePort Service is created and no public endpoint is published. Flippable after creation.
-        :param port_forward: ADR-0062: `true` lets principals holding `managed_postgresql:port_forward` on this database open `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it off (written to the resource as `false`). `None` leaves it unchanged. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `managed_postgresql_port_forward` security rule off; `false` is always accepted.
+        :param identity_login: `true` lets the organization's members who hold `managed_postgresql:sql_read` or `managed_postgresql:sql_write` on this database sign in to it with their own account; `false` takes the field off the resource. Either way the instances restart one at a time. Absent leaves it unchanged. `true` needs PostgreSQL or PostGIS 18 and the organization's `managed_postgresql_identity_login` security rule; `false` is always accepted.
+        :param port_forward: `true` lets principals holding `managed_postgresql:port_forward` on this database open `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it off (written to the resource as `false`). Absent leaves it unchanged. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `managed_postgresql_port_forward` security rule off; `false` is always accepted.
         :param storage_capacity: Storage capacity in GB (1-30)
-        :param tags: User-defined tags (DB-only, not stored in CRD)"""
+        :param tags: User-defined tags"""
         await self._request(
             ApiRequest(
                 method="patch",
@@ -176,7 +181,9 @@ class AsyncManagedPostgreSqLsManagedPostgresqlsCrd(ApiBaseAsync):
                         backup_target_id=backup_target_id,
                         configuration=configuration,
                         description=description,
+                        egress=egress,
                         expose_to_internet=expose_to_internet,
+                        identity_login=identity_login,
                         node_tier=node_tier,
                         pitr=pitr,
                         placement=placement,
@@ -340,7 +347,9 @@ class ManagedPostgreSqLsManagedPostgresqlsCrd(ApiBaseSync):
         | None
         | Unset = UNSET,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         expose_to_internet: bool | None | Unset = UNSET,
+        identity_login: bool | None | Unset = UNSET,
         node_tier: NodeTier | NodeTierLiteral | None | Unset = UNSET,
         pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET,
         placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET,
@@ -355,12 +364,13 @@ class ManagedPostgreSqLsManagedPostgresqlsCrd(ApiBaseSync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd`.
 
-        :param backup_target_id: Attach a backup target (by id) to a database that has none yet, which enables its backups. Refused with 409 once it archives somewhere: moving it would strand its backups on the old target. Re-sending the current target is a no-op. `None` leaves the current target unchanged.
-        :param description: Optional description (DB-only, not stored in CRD)
+        :param backup_target_id: Attach a backup target (by id) to a database that has none yet, which enables its backups. Refused with 409 once it archives somewhere: moving it would strand its backups on the old target. Re-sending the current target is a no-op. Absent leaves the current target unchanged.
+        :param description: Optional description
         :param expose_to_internet: When false, no external NodePort Service is created and no public endpoint is published. Flippable after creation.
-        :param port_forward: ADR-0062: `true` lets principals holding `managed_postgresql:port_forward` on this database open `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it off (written to the resource as `false`). `None` leaves it unchanged. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `managed_postgresql_port_forward` security rule off; `false` is always accepted.
+        :param identity_login: `true` lets the organization's members who hold `managed_postgresql:sql_read` or `managed_postgresql:sql_write` on this database sign in to it with their own account; `false` takes the field off the resource. Either way the instances restart one at a time. Absent leaves it unchanged. `true` needs PostgreSQL or PostGIS 18 and the organization's `managed_postgresql_identity_login` security rule; `false` is always accepted.
+        :param port_forward: `true` lets principals holding `managed_postgresql:port_forward` on this database open `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it off (written to the resource as `false`). Absent leaves it unchanged. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `managed_postgresql_port_forward` security rule off; `false` is always accepted.
         :param storage_capacity: Storage capacity in GB (1-30)
-        :param tags: User-defined tags (DB-only, not stored in CRD)"""
+        :param tags: User-defined tags"""
         self._request(
             ApiRequest(
                 method="patch",
@@ -380,7 +390,9 @@ class ManagedPostgreSqLsManagedPostgresqlsCrd(ApiBaseSync):
                         backup_target_id=backup_target_id,
                         configuration=configuration,
                         description=description,
+                        egress=egress,
                         expose_to_internet=expose_to_internet,
+                        identity_login=identity_login,
                         node_tier=node_tier,
                         pitr=pitr,
                         placement=placement,

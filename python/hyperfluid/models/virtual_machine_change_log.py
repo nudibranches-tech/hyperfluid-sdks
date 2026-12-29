@@ -13,7 +13,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class VirtualMachineChangeLog(BaseModel):
-    """A change of a VM's configuration made through the console (ADR-0079)."""
+    """A change of a VM's configuration made through the console."""
 
     action: VirtualMachineChangeAction
 
@@ -31,7 +31,8 @@ class VirtualMachineChangeLog(BaseModel):
     after: t.Any = None
 
     before: t.Any = None
-    """The staged fields before the write (`{cpu, memory, disk}`, `{media, bootOrder, bootDisk}`)."""
+    """The changed fields before the write (`{cpu, memory, disk}`, `{media, bootOrder, bootDisk}`,
+    `{clipboard, fileTransfer}` with `null` for a flag that was absent)."""
 
     volume_name: str | None = None
     """The adopting volume of `root_disk_released`."""

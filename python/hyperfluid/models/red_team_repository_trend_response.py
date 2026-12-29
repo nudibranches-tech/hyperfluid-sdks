@@ -14,7 +14,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class RedTeamRepositoryTrendResponse(BaseModel):
     """A repository's history: its tracked runs that stored results, newest
-    first. Ad hoc runs never count (D9)."""
+    first. Ad hoc runs never count."""
 
     points: list[RedTeamTrendPoint]
 

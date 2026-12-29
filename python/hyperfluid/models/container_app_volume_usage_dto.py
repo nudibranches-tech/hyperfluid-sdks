@@ -34,7 +34,7 @@ class ContainerAppVolumeUsageDto(BaseModel):
     filesystem keeps its own overhead. `null` without a recent sample."""
 
     effective_storage_class: str | None = None
-    """The class the volume is actually on: the class the operator recorded
+    """The class the volume is actually on: the class the platform recorded
     for it (`status.volumes`), else the cluster default's name when the
     volume took it, else `storage_class`. `null` when none is known."""
 

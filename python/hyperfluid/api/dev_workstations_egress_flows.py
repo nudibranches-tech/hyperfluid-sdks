@@ -45,7 +45,7 @@ class AsyncDevWorkstationsEgressFlows(ApiBaseAsync):
     ) -> DevWorkstationEgressFlowsResponse:
         """`GET /api/dev/workstations/{id}/egress/flows`.
 
-        :param since_secs: Lookback window in seconds. Default 900 (15 min), clamped to [`MAX_SINCE_SECS`].
+        :param since_secs: Lookback window in seconds. Default 900 (15 min), at most 3600.
         :param verdict: `all` (default) | `forwarded` | `dropped`. Any other value is a 400."""
         response = await self._request(
             ApiRequest(
@@ -104,7 +104,7 @@ class DevWorkstationsEgressFlows(ApiBaseSync):
     ) -> DevWorkstationEgressFlowsResponse:
         """`GET /api/dev/workstations/{id}/egress/flows`.
 
-        :param since_secs: Lookback window in seconds. Default 900 (15 min), clamped to [`MAX_SINCE_SECS`].
+        :param since_secs: Lookback window in seconds. Default 900 (15 min), at most 3600.
         :param verdict: `all` (default) | `forwarded` | `dropped`. Any other value is a 400."""
         response = self._request(
             ApiRequest(

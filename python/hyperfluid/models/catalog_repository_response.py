@@ -21,5 +21,5 @@ class CatalogRepositoryResponse(BaseModel):
     """The `<project-name>` segment (the logical project this repo lives under)."""
 
     repository: str
-    """Full repository path `<harbor-slug>/<project-name>/<image>` (the org is
-    in the registry Host, not the path — ADR-0014 §Scoping amendment)."""
+    """Full repository path `<harbor-slug>/<project-name>/<image>`. The organization is in the
+    registry host, not in the path."""

@@ -128,7 +128,7 @@ class AsyncDevWorkstationsScmCredential(ApiBaseAsync):
     ) -> WorkstationScmCredentialRefreshResponse:
         """`POST /api/dev/workstations/{id}/scm-credential/refresh`.
 
-        :param remint: Mint a new Forgejo token instead of re-applying the stored one. Minted credentials only; the previous token stays valid (#3603)."""
+        :param remint: Mint a new Forgejo token instead of re-applying the stored one. Minted credentials only; the previous token stays valid."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -335,7 +335,7 @@ class DevWorkstationsScmCredential(ApiBaseSync):
     ) -> WorkstationScmCredentialRefreshResponse:
         """`POST /api/dev/workstations/{id}/scm-credential/refresh`.
 
-        :param remint: Mint a new Forgejo token instead of re-applying the stored one. Minted credentials only; the previous token stays valid (#3603)."""
+        :param remint: Mint a new Forgejo token instead of re-applying the stored one. Minted credentials only; the previous token stays valid."""
         response = self._request(
             ApiRequest(
                 method="post",

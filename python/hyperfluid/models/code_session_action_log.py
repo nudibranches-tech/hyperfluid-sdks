@@ -10,7 +10,7 @@ from ..serialization import BaseModel
 @dataclasses.dataclass(kw_only=True)
 class CodeSessionActionLog(BaseModel):
     """Audit payload for a write on a Code session by someone other than its
-    owner (ADR-0074)."""
+    owner."""
 
     action: str
     """`delete`, `fork`."""

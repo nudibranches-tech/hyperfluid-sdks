@@ -14,8 +14,7 @@ class IssuedS3Key(BaseModel):
     access_key_id: str
 
     endpoint: str
-    """A long-lived key is only valid at the gateway; presenting it to RGW
-    answers `InvalidAccessKeyId`."""
+    """The S3 endpoint the key is valid at. No other endpoint accepts it."""
 
     id: UUID
 

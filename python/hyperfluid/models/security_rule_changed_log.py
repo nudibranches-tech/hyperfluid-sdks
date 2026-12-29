@@ -9,7 +9,7 @@ from ..serialization import BaseModel
 @dataclasses.dataclass(kw_only=True)
 class SecurityRuleChangedLog(BaseModel):
     """Audit payload for a change of one of the organization's own security rules. Values are
-    written as text (`24`, `true`…) so the event enum keeps its `Eq` derive."""
+    written as text (`24`, `true`…)."""
 
     previous: str
     """The value that applied before the change (the organization's, the platform default or

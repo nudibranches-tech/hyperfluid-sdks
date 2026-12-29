@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class SftpAccess(StrEnum):
-    """What an account's login may do in its home. Stored as text, and mapped to
-    bucket grants by the extension (`hf_console_sftp::domain::access_grants`)."""
+    """What an account's login may do in its home."""
 
     UPLOAD_ONLY = "upload_only"
     READ_ONLY = "read_only"

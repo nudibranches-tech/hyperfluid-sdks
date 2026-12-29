@@ -26,4 +26,9 @@ class PagePoolUserItemsItem(BaseModel):
 
     first_name: str | None = None
 
+    has_password: bool | None = None
+    """Whether the user has a password credential. Only set when a single
+    user is read; absent from list results, which would need one extra
+    call per user."""
+
     last_name: str | None = None

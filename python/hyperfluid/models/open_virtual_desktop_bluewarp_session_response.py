@@ -11,6 +11,7 @@ from ..serialization import BaseModel
 if t.TYPE_CHECKING:
     from .bluewarp_grant import BluewarpGrant
     from .bluewarp_output import BluewarpOutput
+    from .channels_summary import ChannelsSummary
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -19,6 +20,8 @@ class OpenVirtualDesktopBluewarpSessionResponse(BaseModel):
     username, no password: the token is bound to the client's key and verified
     by the host. Sent with `Cache-Control: no-store`; its `Debug` never prints
     the token, the ticket or the relay URL (which carries the ticket)."""
+
+    channels: ChannelsSummary
 
     expires_at: datetime
 

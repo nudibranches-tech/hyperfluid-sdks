@@ -15,6 +15,8 @@ if t.TYPE_CHECKING:
     from .virtual_machine_disk_dto import VirtualMachineDiskDto
     from .virtual_machine_media_dto import VirtualMachineMediaDto
     from .virtual_machine_network_response import VirtualMachineNetworkResponse
+    from .workload_egress import WorkloadEgress
+    from .workload_egress_status import WorkloadEgressStatus
     from .workload_placement_view import WorkloadPlacementView
 
 
@@ -29,7 +31,7 @@ class VirtualMachineResponse(BaseModel):
     disk: str
 
     disks: list[VirtualMachineDiskDto]
-    """The volumes attached as extra disks, in the order the operator reports
+    """The volumes attached as extra disks, in the order the platform reports
     them. Always present: a VM with no data disk has an empty list."""
 
     harbor_id: UUID
@@ -59,9 +61,8 @@ class VirtualMachineResponse(BaseModel):
     applied: VirtualMachineAppliedDto | None = None
 
     boot_disk: str | None = None
-    """The volume the virtual machine asks to boot from instead of its root
-    disk (`spec.bootDisk`, ADR-0079 D6), applied at the next restart. Set
-    by the single-VM read only; absent means the root disk."""
+    """The volume the virtual machine asks to boot from instead of its root disk (`spec.bootDisk`),
+    applied at the next restart. Set by the single-VM read only; absent means the root disk."""
 
     boot_order: list[str] | None = None
     """The boot order the virtual machine asks for (`spec.bootOrder`),
@@ -70,14 +71,18 @@ class VirtualMachineResponse(BaseModel):
 
     capabilities: t.Any = None
     """Observed guest capabilities: which consoles are attached, whether the
-    guest agent is connected, and the guest OS when it reports one. `None`
-    until the operator has seen a `VirtualMachineInstance`."""
+    guest agent is connected, and the guest OS when it reports one. Absent
+    until the platform has seen a `VirtualMachineInstance`."""
 
     conditions: t.Any = None
 
     description: str | None = None
 
     desktop: VirtualMachineDesktopResponse | None = None
+
+    egress: WorkloadEgress | None = None
+
+    egress_status: WorkloadEgressStatus | None = None
 
     import_progress: int | None = None
     """Percentage of the root disk imported so far; present only while the
@@ -101,10 +106,9 @@ class VirtualMachineResponse(BaseModel):
     placement: WorkloadPlacementView | None = None
 
     port_forward: bool | None = None
-    """Whether the owner turned port forwarding on for this VM
-    (`spec.portForward`, ADR-0062), as the operator last reported it.
-    Tunnels open only while the platform's rules allow them too. Absent
-    (an older console) reads as off."""
+    """Whether the owner turned port forwarding on for this VM (`spec.portForward`), as the
+    platform last reported it. Tunnels open only while the platform's rules allow them too.
+    Absent reads as off."""
 
     port_forward_allowed: bool | None = None
     """Whether the platform allows port forwarding for this VM's organization:
@@ -115,9 +119,8 @@ class VirtualMachineResponse(BaseModel):
     An older console does not send it."""
 
     root_disk_released: bool | None = None
-    """Whether the root disk was handed over to a volume
-    (`spec.rootDisk.released`, ADR-0079 D7). Set by the single-VM read
-    only; absent means the virtual machine still owns its root disk."""
+    """Whether the root disk was handed over to a volume (`spec.rootDisk.released`). Set by the
+    single-VM read only; absent means the virtual machine still owns its root disk."""
 
     user_data_secret_name: str | None = None
 

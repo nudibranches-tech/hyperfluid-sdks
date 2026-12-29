@@ -17,6 +17,28 @@ class AccountTest(unittest.TestCase):
         call(client.account.retrieve)
         self.assertEqual(requests, ["GET /api/v1/users/me/account"])
 
+    def test_list_users_connected_apps(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '[{"id":"hfctl","sessions":[{"current":true,"id":"sample","last_access_at":"2023-12-31T23:59:59.999-05:30","started_at":"2023-12-31T23:59:59.999-05:30"}]}]',
+        )
+        call(client.account.list_users_connected_apps)
+        self.assertEqual(requests, ["GET /api/v1/users/me/connected-apps"])
+
+    def test_disconnect_my_app(self) -> None:
+        client, requests = mock(204, None, "")
+        call(client.account.disconnect_my_app, "app_id")
+        self.assertEqual(requests, ["DELETE /api/v1/users/me/connected-apps/app_id"])
+
+    def test_delete_user_connected_app_session(self) -> None:
+        client, requests = mock(204, None, "")
+        call(client.account.delete_user_connected_app_session, "app_id", "session_id")
+        self.assertEqual(
+            requests,
+            ["DELETE /api/v1/users/me/connected-apps/app_id/sessions/session_id"],
+        )
+
     def test_unlink_my_identity_provider(self) -> None:
         client, requests = mock(204, None, "")
         call(client.account.unlink_my_identity_provider, "alias")

@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class VirtualMachineDiskState(StrEnum):
-    """Where one attachment stands. Closed on the wire: the operator's status
+    """Where one attachment stands. Closed on the wire: the platform's status
     carries an open state, and a state this console does not know reads as
     `Waiting` (not settled) rather than failing the decode of the VM."""
 

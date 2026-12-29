@@ -11,7 +11,8 @@ class AccountIdentityProvider(BaseModel):
     """The `AccountIdentityProvider` object."""
 
     alias: str
-    """Alias in the organization's realm, the argument of Keycloak's `idp_link` action."""
+    """Alias of the provider in the organization's realm, the argument of the `idp_link` account
+    action."""
 
     display_name: str
 

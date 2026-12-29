@@ -9,7 +9,7 @@ from ..serialization import BaseModel
 @dataclasses.dataclass(kw_only=True)
 class GpuAvailabilityResponse(BaseModel):
     """What the deploy surface needs to decide whether to offer the form at all,
-    and how big a GPU count it may offer (#3710)."""
+    and how big a GPU count it may offer."""
 
     budget: int
     """Effective `max_gpus` for the org; `-1` = unlimited."""

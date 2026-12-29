@@ -80,11 +80,7 @@ class DevWorkstationsTest(unittest.TestCase):
         )
 
     def test_retrieve_dev_workstation_egress(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '{"effective_fqdns":["sample"],"network":{"allowlists":["sample"],"egress_profile":"sample","extra_fqdns":["sample"],"llm_providers":["sample"]},"pending":false}',
-        )
+        client, requests = mock(200, "application/json", "{}")
         call(
             client.dev_workstations.retrieve_dev_workstation_egress,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -95,11 +91,7 @@ class DevWorkstationsTest(unittest.TestCase):
         )
 
     def test_update_dev_workstation_network(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '{"effective_fqdns":["sample"],"network":{"allowlists":["sample"],"egress_profile":"sample","extra_fqdns":["sample"],"llm_providers":["sample"]},"pending":false}',
-        )
+        client, requests = mock(200, "application/json", "{}")
         call(
             client.dev_workstations.update_dev_workstation_network,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

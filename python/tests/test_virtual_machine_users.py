@@ -3,7 +3,10 @@
 import unittest
 from uuid import UUID
 
-from hyperfluid.models import CreateVirtualMachineUserCrdRequestBody
+from hyperfluid.models import (
+    CreateVirtualMachineUserCrdRequestBody,
+    PatchVirtualMachineUserRequestBody,
+)
 
 from perseid_mock import call, decode, mock
 
@@ -78,6 +81,26 @@ class VirtualMachineUsersTest(unittest.TestCase):
             requests,
             [
                 "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6"
+            ],
+        )
+
+    def test_update_organization_virtual_machine_user(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"created_at":"2024-03-15T10:30:45.123+02:00","has_password":false,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","username":"sample","virtual_machine_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}',
+        )
+        call(
+            client.virtual_machine_users.update_organization_virtual_machine_user,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            body=decode(PatchVirtualMachineUserRequestBody, "{}"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6"
             ],
         )
 

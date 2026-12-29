@@ -15,6 +15,11 @@ class CustomLimitField(StrEnum):
     MAX_API_KEYS = "max_api_keys"
     MAX_SERVICE_ACCOUNTS = "max_service_accounts"
     MAX_KAFKA_SERVICES = "max_kafka_services"
+    MAX_KAFKA_CLIENTS = "max_kafka_clients"
+    MAX_STREAM_CONNECTORS = "max_stream_connectors"
+    MAX_KAFKA_REPLICATIONS = "max_kafka_replications"
+    MAX_FLINK_DEPLOYMENTS = "max_flink_deployments"
+    MAX_KAFKA_GATEWAY_PORTS = "max_kafka_gateway_ports"
     MAX_NEXTFLOW_ENVIRONMENTS = "max_nextflow_environments"
     MAX_STORAGE_GB = "max_storage_gb"
     MAX_VCPU = "max_vcpu"
@@ -38,6 +43,11 @@ CustomLimitFieldLiteral: t.TypeAlias = t.Literal[
     "max_api_keys",
     "max_service_accounts",
     "max_kafka_services",
+    "max_kafka_clients",
+    "max_stream_connectors",
+    "max_kafka_replications",
+    "max_flink_deployments",
+    "max_kafka_gateway_ports",
     "max_nextflow_environments",
     "max_storage_gb",
     "max_vcpu",

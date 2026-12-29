@@ -3,7 +3,7 @@
 import unittest
 from uuid import UUID
 
-from hyperfluid.models import CreateDataDockCatalogRequest
+from hyperfluid.models import CreateDataDockCatalogRequest, PatchDataDockCatalogRequest
 
 from perseid_mock import call, decode, mock
 
@@ -32,7 +32,7 @@ class SuperCatalogHandlersTest(unittest.TestCase):
             client.super_catalog_handlers.create_data_dock_catalog,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
-                CreateDataDockCatalogRequest, '{"kind":"Faker","name":"sample"}'
+                CreateDataDockCatalogRequest, '{"kind":"Tpcds","name":"sample"}'
             ),
         )
         self.assertEqual(
@@ -51,5 +51,22 @@ class SuperCatalogHandlersTest(unittest.TestCase):
             requests,
             [
                 "DELETE /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs/catalog_name"
+            ],
+        )
+
+    def test_update_data_dock_catalog(self) -> None:
+        client, requests = mock(
+            200, "application/json", '{"kind":"sample","name":"sample"}'
+        )
+        call(
+            client.super_catalog_handlers.update_data_dock_catalog,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "catalog_name",
+            body=decode(PatchDataDockCatalogRequest, "{}"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "PATCH /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs/catalog_name"
             ],
         )

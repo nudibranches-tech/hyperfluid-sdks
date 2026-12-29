@@ -15,5 +15,9 @@ class MessagePartReasoningVariant(BaseModel):
 
     text: str
 
+    duration_ms: int | None = None
+    """How long it took, in milliseconds; absent while it runs and on
+    engines that do not say."""
+
     id: str | None = None
-    """opencode part id (`prt_...`); see `Text::id`."""
+    """Id of the part (`prt_...`)."""

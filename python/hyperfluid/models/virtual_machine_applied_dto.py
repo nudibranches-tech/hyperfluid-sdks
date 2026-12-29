@@ -13,8 +13,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class VirtualMachineAppliedDto(BaseModel):
-    """The configuration the guest booted with (ADR-0079 §C8), as the operator
-    mirrors it in the CR's `status.applied`."""
+    """The configuration the virtual machine booted with."""
 
     cpu: str
 

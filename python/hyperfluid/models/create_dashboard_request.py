@@ -20,7 +20,7 @@ class CreateDashboardRequest(BaseModel):
 
     container_app_id: UUID | None | Unset = UNSET
     """Attach the dashboard to a Container App of the same organization and
-    Harbor (issue #4727)."""
+    Harbor."""
 
     description: str | None | Unset = UNSET
 
@@ -40,7 +40,7 @@ class CreateDashboardRequestParam(_CreateDashboardRequestParamRequired, total=Fa
 
     container_app_id: UUID | None
     """Attach the dashboard to a Container App of the same organization and
-    Harbor (issue #4727)."""
+    Harbor."""
 
     description: str | None
 

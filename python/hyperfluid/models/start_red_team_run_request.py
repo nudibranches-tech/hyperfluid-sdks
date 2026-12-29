@@ -9,12 +9,12 @@ from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
     from .red_team_profile import RedTeamProfile, RedTeamProfileLiteral
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
 class StartRedTeamRunRequest(BaseModel):
-    """`POST /runs`. `budget` and `model` stay absent unless chosen: the operator
-    resolves them at reconcile, and the CR never carries a default."""
+    """`POST /runs`. `budget` and `model` take the platform default when absent."""
 
     profile: RedTeamProfile | RedTeamProfileLiteral
 
@@ -24,6 +24,8 @@ class StartRedTeamRunRequest(BaseModel):
     """Agent invocations. Absent: the profile's default."""
 
     diff_base: str | None | Unset = UNSET
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     model: str | None | Unset = UNSET
     """The model the audit runs on. Absent: the environment's audit model,
@@ -50,6 +52,8 @@ class StartRedTeamRunRequestParam(_StartRedTeamRunRequestParamRequired, total=Fa
     """Agent invocations. Absent: the profile's default."""
 
     diff_base: str | None
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     model: str | None
     """The model the audit runs on. Absent: the environment's audit model,

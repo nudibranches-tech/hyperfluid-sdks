@@ -79,7 +79,7 @@ class AsyncDashboards(ApiBaseAsync):
     ) -> builtins.list[DashboardSummary]:
         """`GET /api/v1/harbors/{harbor_id}/dashboards`.
 
-        :param container_app_id: Only dashboards attached to this Container App (issue #4727)."""
+        :param container_app_id: Only dashboards attached to this Container App."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -124,7 +124,7 @@ class AsyncDashboards(ApiBaseAsync):
     ) -> Dashboard:
         """`POST /api/v1/harbors/{harbor_id}/dashboards`.
 
-        :param container_app_id: Attach the dashboard to a Container App of the same organization and Harbor (issue #4727)."""
+        :param container_app_id: Attach the dashboard to a Container App of the same organization and Harbor."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -179,8 +179,8 @@ class AsyncDashboards(ApiBaseAsync):
         SELECT-only before they ever reach the client.
 
         :param data_dock_id: Data Dock whose schema grounds the generation.
-        :param existing_widget_titles: Titles of widgets already on the dashboard, so the copilot avoids duplicates and builds complementary ones (issue #2955).
-        :param history: Prior conversation turns for context (issue #2955). Bounded server-side.
+        :param existing_widget_titles: Titles of widgets already on the dashboard, so the copilot avoids duplicates and builds complementary ones.
+        :param history: Prior conversation turns for context. Bounded server-side.
         :param model: Model override; defaults to the platform's generation model.
         :param prompt: The user's natural-language ask ("bed occupancy by service, monthly"). May be empty when `repair` drives the request."""
         response = await self._request(
@@ -308,9 +308,9 @@ class AsyncDashboards(ApiBaseAsync):
     ) -> Dashboard:
         """`PUT /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}`.
 
-        :param container_app_id: Attach the dashboard to a Container App (issue #4727). Omit to leave unchanged; like the refresh interval, it cannot be cleared through this request.
-        :param refresh_interval_seconds: Set to `Some(None)` semantics via a sentinel is avoided — send the new interval, or omit to leave unchanged (issue #2958).
-        :param variables: Full replacement of the variable list when present (issue #2948).
+        :param container_app_id: Attach the dashboard to a Container App. Omit to leave unchanged; like the refresh interval, it cannot be cleared through this request.
+        :param refresh_interval_seconds: The new refresh interval; omit it to leave it unchanged. It cannot be cleared.
+        :param variables: Full replacement of the variable list when present.
         :param widgets: Full replacement of the widget list when present (the spec is one document; partial widget patches are a client-side concern)."""
         response = await self._request(
             ApiRequest(
@@ -595,7 +595,7 @@ class Dashboards(ApiBaseSync):
     ) -> builtins.list[DashboardSummary]:
         """`GET /api/v1/harbors/{harbor_id}/dashboards`.
 
-        :param container_app_id: Only dashboards attached to this Container App (issue #4727)."""
+        :param container_app_id: Only dashboards attached to this Container App."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -640,7 +640,7 @@ class Dashboards(ApiBaseSync):
     ) -> Dashboard:
         """`POST /api/v1/harbors/{harbor_id}/dashboards`.
 
-        :param container_app_id: Attach the dashboard to a Container App of the same organization and Harbor (issue #4727)."""
+        :param container_app_id: Attach the dashboard to a Container App of the same organization and Harbor."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -695,8 +695,8 @@ class Dashboards(ApiBaseSync):
         SELECT-only before they ever reach the client.
 
         :param data_dock_id: Data Dock whose schema grounds the generation.
-        :param existing_widget_titles: Titles of widgets already on the dashboard, so the copilot avoids duplicates and builds complementary ones (issue #2955).
-        :param history: Prior conversation turns for context (issue #2955). Bounded server-side.
+        :param existing_widget_titles: Titles of widgets already on the dashboard, so the copilot avoids duplicates and builds complementary ones.
+        :param history: Prior conversation turns for context. Bounded server-side.
         :param model: Model override; defaults to the platform's generation model.
         :param prompt: The user's natural-language ask ("bed occupancy by service, monthly"). May be empty when `repair` drives the request."""
         response = self._request(
@@ -824,9 +824,9 @@ class Dashboards(ApiBaseSync):
     ) -> Dashboard:
         """`PUT /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}`.
 
-        :param container_app_id: Attach the dashboard to a Container App (issue #4727). Omit to leave unchanged; like the refresh interval, it cannot be cleared through this request.
-        :param refresh_interval_seconds: Set to `Some(None)` semantics via a sentinel is avoided — send the new interval, or omit to leave unchanged (issue #2958).
-        :param variables: Full replacement of the variable list when present (issue #2948).
+        :param container_app_id: Attach the dashboard to a Container App. Omit to leave unchanged; like the refresh interval, it cannot be cleared through this request.
+        :param refresh_interval_seconds: The new refresh interval; omit it to leave it unchanged. It cannot be cleared.
+        :param variables: Full replacement of the variable list when present.
         :param widgets: Full replacement of the widget list when present (the spec is one document; partial widget patches are a client-side concern)."""
         response = self._request(
             ApiRequest(

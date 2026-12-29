@@ -13,10 +13,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class ServiceAccountCredentialsIssuedLog(BaseModel):
-    """Audit payload for a service account's credentials taken or renewed. The
-    enclosing request's `oauth_id` is the caller's Keycloak subject.
-
-    Never carries the secret: only who took which account's."""
+    """Audit payload for a service account's credentials taken or renewed. The caller is the enclosing
+    request's `oauth_id`."""
 
     action: ServiceAccountCredentialsAction
 

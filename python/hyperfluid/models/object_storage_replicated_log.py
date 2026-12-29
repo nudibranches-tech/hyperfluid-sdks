@@ -33,7 +33,7 @@ class ObjectStorageReplicatedLog(BaseModel):
     objects_copied: int
 
     principal: str
-    """Always [`OBJECT_REPLICATION_PRINCIPAL`]."""
+    """Always `replication-manager`."""
 
     run: str
     """The run's Job name."""

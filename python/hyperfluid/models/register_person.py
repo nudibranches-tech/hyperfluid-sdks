@@ -22,4 +22,4 @@ class RegisterPerson(BaseModel):
     register, so it is always shown here."""
 
     user_id: UUID | None = None
-    """`None` once the account was deleted."""
+    """Absent once the account was deleted."""

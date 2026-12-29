@@ -18,9 +18,7 @@ class IcebergTableResponseData(BaseModel):
     """The `IcebergTableResponseData` object."""
 
     annotations: dict[str, str]
-    """Metadata annotations copied from the CRD when `source = Crd`. The UI
-    surfaces well-known keys (e.g. `hyperfluid.nudibranches.tech/source`,
-    `hyperfluid.nudibranches.tech/pipeline`) as coloured badges."""
+    """Annotations of the table when `source = Crd`."""
 
     created_at: datetime
 

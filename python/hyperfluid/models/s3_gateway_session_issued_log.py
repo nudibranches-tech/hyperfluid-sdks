@@ -8,8 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class S3GatewaySessionIssuedLog(BaseModel):
-    """Never add `SecretAccessKey` or `SessionToken` here — the same line
-    `outbound::sts_service::redact::SECRET_ELEMENTS` draws."""
+    """S3 session credentials were issued. The secret and the session token are never recorded."""
 
     access_key_id: str
 
@@ -23,8 +22,7 @@ class S3GatewaySessionIssuedLog(BaseModel):
     filter (`event->'data'->>'resource_id'`) reaches this event."""
 
     subject_key: str
-    """The prefixed bundle subject key (`user:<oidc sub>` / `sa:<keycloak client id>`),
-    as the gateway's decision records key it."""
+    """The subject the session was issued to: `user:<oidc sub>` or `sa:<client id>`."""
 
     tenant: str
 

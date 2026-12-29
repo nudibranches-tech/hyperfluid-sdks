@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class SftpSessionEventKind(StrEnum):
-    """The connection-level event kinds of the SFTP front (s0 ADR-014 D13)."""
+    """The kinds of connection event of the SFTP endpoint."""
 
     PREAUTH_REJECTED = "preauth_rejected"
     AUTH_FAILED = "auth_failed"

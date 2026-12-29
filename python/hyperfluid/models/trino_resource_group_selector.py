@@ -9,11 +9,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class TrinoResourceGroupSelector(BaseModel):
-    """One selector, matching a query against a group.
-
-    Every criterion is optional and they combine with AND. A selector with no
-    criterion at all matches everything, which is what makes the catch-all
-    work — and why a user-authored one would swallow every selector after it."""
+    """One selector, matching a query against a group."""
 
     _JSON_KEYS: t.ClassVar[t.Mapping[str, str]] = {
         "client_tags": "clientTags",

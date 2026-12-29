@@ -14,7 +14,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class NodeSeed(BaseModel):
-    """What a new product starts from (ADR-0060 D13.2, the v4 journey's New product)."""
+    """What a new product starts from."""
 
     spec: DraftSpec | DraftSpecParam
 

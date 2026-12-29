@@ -66,14 +66,8 @@ class AsyncRegistryViews(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> CatalogResponse:
-        """List the repositories under the harbor's registry, **filtered by the caller's
-        Hyperfluid org role**.
-
-        Any org member (viewer / editor / owner) can see ALL projects in the org's
-        registry (access is now determined solely by org role, not per-project
-        membership). A caller with no org role sees an empty list. This mirrors how
-        caas / dbaas / buckets are gated — a single org-level role, no per-project
-        membership table."""
+        """List the repositories of the harbor's registry, every project included.
+        Requires `registry:read` on the harbor."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -109,8 +103,7 @@ class AsyncRegistryViews(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> GcStatusResponse:
-        """Get the GC schedule and last-run status for the harbor's registry. Reads
-        the Registry CR directly (no DB). Member role."""
+        """Get the GC schedule and last-run status for the harbor's registry. Requires `registry:read` on the harbor."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -146,9 +139,8 @@ class AsyncRegistryViews(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """Trigger a manual GC run on the harbor's registry. Patches the Registry CR
-        annotation `hyperfluid.nudibranches.tech/gc-requested-at` to the current
-        RFC3339 time; the operator reconciler creates a one-shot Job. Editor role."""
+        """Trigger a manual GC run on the harbor's registry.
+        Requires `registry:manage` on the harbor."""
         await self._request(
             ApiRequest(
                 method="post",
@@ -185,10 +177,7 @@ class AsyncRegistryViews(ApiBaseAsync):
     ) -> RegistryUsageResponse:
         """The usage / quota read view for the harbor's registry.
 
-        Any org member (viewer / editor / owner) can see all project usage. A caller
-        with no org role receives an empty usage response. This mirrors how caas /
-        dbaas / buckets are gated — a single org-level role, no per-project
-        membership table."""
+        Covers every project. Requires `registry:read` on the harbor."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -276,14 +265,8 @@ class RegistryViews(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> CatalogResponse:
-        """List the repositories under the harbor's registry, **filtered by the caller's
-        Hyperfluid org role**.
-
-        Any org member (viewer / editor / owner) can see ALL projects in the org's
-        registry (access is now determined solely by org role, not per-project
-        membership). A caller with no org role sees an empty list. This mirrors how
-        caas / dbaas / buckets are gated — a single org-level role, no per-project
-        membership table."""
+        """List the repositories of the harbor's registry, every project included.
+        Requires `registry:read` on the harbor."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -319,8 +302,7 @@ class RegistryViews(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> GcStatusResponse:
-        """Get the GC schedule and last-run status for the harbor's registry. Reads
-        the Registry CR directly (no DB). Member role."""
+        """Get the GC schedule and last-run status for the harbor's registry. Requires `registry:read` on the harbor."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -356,9 +338,8 @@ class RegistryViews(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """Trigger a manual GC run on the harbor's registry. Patches the Registry CR
-        annotation `hyperfluid.nudibranches.tech/gc-requested-at` to the current
-        RFC3339 time; the operator reconciler creates a one-shot Job. Editor role."""
+        """Trigger a manual GC run on the harbor's registry.
+        Requires `registry:manage` on the harbor."""
         self._request(
             ApiRequest(
                 method="post",
@@ -395,10 +376,7 @@ class RegistryViews(ApiBaseSync):
     ) -> RegistryUsageResponse:
         """The usage / quota read view for the harbor's registry.
 
-        Any org member (viewer / editor / owner) can see all project usage. A caller
-        with no org role receives an empty usage response. This mirrors how caas /
-        dbaas / buckets are gated — a single org-level role, no per-project
-        membership table."""
+        Covers every project. Requires `registry:read` on the harbor."""
         response = self._request(
             ApiRequest(
                 method="get",

@@ -27,6 +27,8 @@ if t.TYPE_CHECKING:
     from .resource_tier import ResourceTier
     from .rightsizing_suggestion_response import RightsizingSuggestionResponse
     from .secret_ref_spec_response import SecretRefSpecResponse
+    from .workload_egress import WorkloadEgress
+    from .workload_egress_status import WorkloadEgressStatus
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -42,8 +44,7 @@ class ContainerAppCrdSpecResponse(BaseModel):
     env: list[EnvVarSpecResponse]
 
     expose_to_internet: bool
-    """Whether internet-facing routes are enabled for this app. Reflects the live CRD
-    value so the edit dialog can prefill the current state."""
+    """Whether internet-facing routes are enabled for this app."""
 
     file_mounts: list[FileMountResponse]
 
@@ -69,18 +70,7 @@ class ContainerAppCrdSpecResponse(BaseModel):
     resource_version: str
     """Opaque concurrency token for this object's **spec**, to be round-tripped
     verbatim as `resource_version` in PATCH requests; the server returns 409
-    Conflict when someone else has edited the spec in the meantime.
-
-    It carries `metadata.generation`, not `metadata.resourceVersion`, and
-    the difference is the whole point: the operator writes `.status` on
-    every reconcile, which bumps `resourceVersion` without touching the
-    spec. Keying the check on `resourceVersion` meant a busy app — a
-    crashlooping one reconciles every few seconds — invalidated the token
-    between the read and the user pressing Save, so the edit was rejected
-    as a conflict with a change that had never happened. `generation`
-    advances only when `.spec` does, which is exactly the thing two editors
-    can race on. The field name is kept for wire compatibility; treat the
-    value as opaque."""
+    Conflict when someone else has edited the spec in the meantime."""
 
     secret_refs: list[SecretRefSpecResponse]
 
@@ -109,7 +99,7 @@ class ContainerAppCrdSpecResponse(BaseModel):
     """The free burst above the sold envelope, in millicores
     (`cpu_limit millis - entitlement_cpu_millis`), read directly off the live
     `cpu_limit`/entitlement — not re-derived from `CaasTierConfig` ratios, which
-    would be undefined for a `resource_tier: null` app. `None` when the spec
+    would be undefined for a `resource_tier: null` app. Absent when the spec
     renders no explicit CPU limit (nothing to compute a ceiling from) or failed
     to parse."""
 
@@ -122,21 +112,20 @@ class ContainerAppCrdSpecResponse(BaseModel):
 
     cron_job: CronJobResponse | None = None
 
+    egress: WorkloadEgress | None = None
+
+    egress_status: WorkloadEgressStatus | None = None
+
     entitlement_cpu_millis: int | None = None
-    """What this app's live CRD spec sells, in millicores — `resources.entitlement.cpu`
-    via `footprint_from_spec` (ADR-0012 `× replicas`), with the same pre-#3628
-    fallback to `resources.requests.cpu` `footprint_from_spec` applies. Populated
-    even when `resource_tier` is `None` (a legacy CRD or a custom entitlement that
-    doesn't match any tier on the table exactly) — self-sufficient for the detail
-    screen so it never has to invent a sold number from the catalog (#3631).
-    `None` only when the live spec itself failed to parse."""
+    """CPU this app is sold, in millicores, for all its replicas. Set even when `resource_tier` is
+    absent. Absent only when the live spec cannot be read."""
 
     external_networks: list[ExternalNetworkAttachment] | None = None
-    """The external networks (ADR-0093) the app is attached to, as written in
+    """The external networks the app is attached to, as written in
     `spec.network.externalNetworks`. Absent when none."""
 
     external_networks_status: list[ExternalNetworkAttachmentStatus] | None = None
-    """What the operator observes of each attachment
+    """What the platform observes of each attachment
     (`status.externalNetworks`): the range carved, the pods' addresses, the
     rules digest and the `Attached` condition. Absent until it reports."""
 
@@ -152,10 +141,8 @@ class ContainerAppCrdSpecResponse(BaseModel):
     image_source_status: ImageSourceStatus | None = None
 
     init_containers: list[InitContainerResponse] | None = None
-    """Init containers, run to completion (in order) before the main
-    container starts. Defaults to empty so a newer hfctl (or any other
-    generated client) talking to a server that predates this field does
-    not fail to deserialize the response."""
+    """Init containers, run to completion (in order) before the main container starts. Empty when
+    there is none."""
 
     memory_limit: str | None = None
 
@@ -164,7 +151,7 @@ class ContainerAppCrdSpecResponse(BaseModel):
     Equal to `memory_request_bytes` for every tier (RAM gets no burst
     headroom: it is incompressible, so headroom above the reservation
     would only make the pod evictable under pressure); reported separately
-    so a spec where the two do differ is shown as it is. `None` when the
+    so a spec where the two do differ is shown as it is. Absent when the
     spec declares no memory limit or the quantity failed to parse."""
 
     memory_request: str | None = None
@@ -175,14 +162,14 @@ class ContainerAppCrdSpecResponse(BaseModel):
     Same rationale as `entitlement_cpu_millis`: the detail screen draws
     live working-set bytes against this figure, so it is handed over in
     the metric's own unit instead of as a `"256Mi"` string the frontend
-    would have to parse. `None` when the spec declares no memory request
+    would have to parse. Absent when the spec declares no memory request
     or the quantity failed to parse."""
 
     metrics: ContainerAppMetrics | None = None
 
     placement_group: str | None = None
-    """The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
-    `None`: the app takes the defaults (where it runs is in the app's
+    """The placement group the owner chose, `spec.placementGroup`.
+    Absent: the app takes the defaults (where it runs is in the app's
     `placement`)."""
 
     port: int | None = None
@@ -191,11 +178,9 @@ class ContainerAppCrdSpecResponse(BaseModel):
     exists — a raw TCP/UDP app has no port to single out."""
 
     port_forward: bool | None = None
-    """Whether port forwarding (`spec.portForward`, ADR-0062) is on for this
-    app: principals holding `container_app:port_forward` on it can open
-    tunnels to its TCP ports. Tunnels open only while the platform's rules
-    allow them too (`port_forward_allowed`). Absent (an older console)
-    reads as off."""
+    """Whether port forwarding (`spec.portForward`) is on for this app: principals holding
+    `container_app:port_forward` on it can open tunnels to its TCP ports. Tunnels open only
+    while the platform's rules allow them too (`port_forward_allowed`). Absent reads as off."""
 
     port_forward_allowed: bool | None = None
     """Whether the platform allows port forwarding for this app's
@@ -210,7 +195,7 @@ class ContainerAppCrdSpecResponse(BaseModel):
     rightsizing: RightsizingSuggestionResponse | None = None
 
     volume_backup_enabled: bool | None = None
-    """Whether the app's volumes are backed up (ADR-0063 D2): its `volumeBackup` choice, or
+    """Whether the app's volumes are backed up: its `volumeBackup` choice, or
     always for the source-control forge."""
 
     volume_backup_target: str | None = None

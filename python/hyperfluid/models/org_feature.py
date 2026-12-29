@@ -5,14 +5,7 @@ from ..serialization import StrEnum
 
 
 class OrgFeature(StrEnum):
-    """The per-org sellable feature entitlements.
-
-    Every variant maps 1:1 onto a [`ConsoleConfigFeatureFlag`] variant — the
-    deployment-wide Helm flag stays the kill switch and the org entitlement
-    decides within it (`effective = global AND org`). Deployment-posture flags
-    (`ShowMarketing`, `ShowDemoBanner`) deliberately have no
-    counterpart here: they are unauthenticated-bootstrap state, not
-    entitlements."""
+    """The per-org sellable feature entitlements."""
 
     AIRFLOW_ENABLED = "airflow_enabled"
     SAPIENCE_AGENT_ENABLED = "sapience_agent_enabled"
@@ -50,6 +43,9 @@ class OrgFeature(StrEnum):
     YGGDRASIL_ENABLED = "yggdrasil_enabled"
     USER_POOLS_ENABLED = "user_pools_enabled"
     LLM_ASYNC_ENABLED = "llm_async_enabled"
+    MCP_GATEWAY_ENABLED = "mcp_gateway_enabled"
+    STREAM_CONNECT_ENABLED = "stream_connect_enabled"
+    FLINK_ENABLED = "flink_enabled"
 
 
 OrgFeatureLiteral: t.TypeAlias = t.Literal[
@@ -89,5 +85,8 @@ OrgFeatureLiteral: t.TypeAlias = t.Literal[
     "yggdrasil_enabled",
     "user_pools_enabled",
     "llm_async_enabled",
+    "mcp_gateway_enabled",
+    "stream_connect_enabled",
+    "flink_enabled",
 ]
 """The values of :class:`OrgFeature`, which arguments take as plain strings too."""

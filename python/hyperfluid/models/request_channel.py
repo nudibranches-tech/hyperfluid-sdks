@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class RequestChannel(StrEnum):
-    """How a request reached the API (ADR-0077 cycle 2, B10)."""
+    """How a request reached the API."""
 
     CONSOLE = "console"
     CLI = "cli"

@@ -20,5 +20,5 @@ class LiveAuditLog(BaseModel):
 
     complete_as_of: datetime | None = None
     """The durable log's watermark; rows start one rollup overlap before it, so the newest few
-    minutes of the durable log also appear here. `None` when no rollup has run yet, in which
+    minutes of the durable log also appear here. Absent when no rollup has run yet, in which
     case the tail is bounded to the last hour instead."""

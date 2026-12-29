@@ -95,7 +95,7 @@ class AsyncAlertRulesRules(ApiBaseAsync):
 
         :param channel_ids: Notification channels of the organization this rule delivers to. Omitted: unchanged on update, none on create. `[]`: the rule follows its signal's routing again.
         :param for_seconds: Mirrors the column's own default: vmalert-style rules are usually left at five minutes unless a customer has a reason to tighten or loosen it.
-        :param panel_id: `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see `GET /alertable-panels`.
+        :param panel_id: Id of the panel in the catalog, e.g. `trino_queued_queries`. The list comes from `GET /alertable-panels`.
         :param resource_ref: The console-side identity of the watched resource — the same value the Monitoring page resolves to a `MonitoringTarget` for this kind."""
         response = await self._request(
             ApiRequest(
@@ -158,7 +158,7 @@ class AsyncAlertRulesRules(ApiBaseAsync):
 
         :param channel_ids: Notification channels of the organization this rule delivers to. Omitted: unchanged on update, none on create. `[]`: the rule follows its signal's routing again.
         :param for_seconds: Mirrors the column's own default: vmalert-style rules are usually left at five minutes unless a customer has a reason to tighten or loosen it.
-        :param panel_id: `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see `GET /alertable-panels`.
+        :param panel_id: Id of the panel in the catalog, e.g. `trino_queued_queries`. The list comes from `GET /alertable-panels`.
         :param resource_ref: The console-side identity of the watched resource — the same value the Monitoring page resolves to a `MonitoringTarget` for this kind."""
         response = await self._request(
             ApiRequest(
@@ -305,7 +305,7 @@ class AlertRulesRules(ApiBaseSync):
 
         :param channel_ids: Notification channels of the organization this rule delivers to. Omitted: unchanged on update, none on create. `[]`: the rule follows its signal's routing again.
         :param for_seconds: Mirrors the column's own default: vmalert-style rules are usually left at five minutes unless a customer has a reason to tighten or loosen it.
-        :param panel_id: `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see `GET /alertable-panels`.
+        :param panel_id: Id of the panel in the catalog, e.g. `trino_queued_queries`. The list comes from `GET /alertable-panels`.
         :param resource_ref: The console-side identity of the watched resource — the same value the Monitoring page resolves to a `MonitoringTarget` for this kind."""
         response = self._request(
             ApiRequest(
@@ -368,7 +368,7 @@ class AlertRulesRules(ApiBaseSync):
 
         :param channel_ids: Notification channels of the organization this rule delivers to. Omitted: unchanged on update, none on create. `[]`: the rule follows its signal's routing again.
         :param for_seconds: Mirrors the column's own default: vmalert-style rules are usually left at five minutes unless a customer has a reason to tighten or loosen it.
-        :param panel_id: `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see `GET /alertable-panels`.
+        :param panel_id: Id of the panel in the catalog, e.g. `trino_queued_queries`. The list comes from `GET /alertable-panels`.
         :param resource_ref: The console-side identity of the watched resource — the same value the Monitoring page resolves to a `MonitoringTarget` for this kind."""
         response = self._request(
             ApiRequest(

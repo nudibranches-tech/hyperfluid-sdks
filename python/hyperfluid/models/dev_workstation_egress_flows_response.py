@@ -12,8 +12,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class DevWorkstationEgressFlowsResponse(BaseModel):
-    """Aggregated egress flows for a workstation pod. Best-effort: Hubble
-    Relay's ring buffer, not a complete historical record — see the module doc."""
+    """Aggregated egress flows for a workstation pod. Best-effort: recent flows only, not a complete
+    historical record."""
 
     flows: list[EgressFlowSummaryDto]
 

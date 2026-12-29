@@ -255,9 +255,7 @@ class AsyncIcebergOptimize(ApiBaseAsync):
     ) -> IcebergOptimizeSummary:
         """Rolling outcome of this catalog's maintenance.
 
-        Read from the runs the console recorded, not from the metrics store: the
-        runner is a batch pod that is gone by the time anyone looks, so what it did
-        is reported to us and kept rather than scraped."""
+        Computed from the recorded maintenance runs."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -548,9 +546,7 @@ class IcebergOptimize(ApiBaseSync):
     ) -> IcebergOptimizeSummary:
         """Rolling outcome of this catalog's maintenance.
 
-        Read from the runs the console recorded, not from the metrics store: the
-        runner is a batch pod that is gone by the time anyone looks, so what it did
-        is reported to us and kept rather than scraped."""
+        Computed from the recorded maintenance runs."""
         response = self._request(
             ApiRequest(
                 method="get",

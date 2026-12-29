@@ -12,11 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AiAgentDecisionsDto(BaseModel):
-    """Decision models the agent consults (decision-models.md section 6.2).
-
-    `routing` is accepted on a routing agent only, `grounding` on an agent that can
-    retrieve content (`search` or `query`). A threshold left out is the runtime's
-    constant (routing 0.80, grounding 0.50) and is never filled in here."""
+    """Decision models the agent consults (decision-models.md section 6.2)."""
 
     grounding: AgentDecisionUseDto | None = None
 

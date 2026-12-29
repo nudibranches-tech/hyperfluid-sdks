@@ -48,16 +48,16 @@ class IcebergOptimizeRun(BaseModel):
     history list; read the run itself for it."""
 
     metrics: t.Any = None
-    """Run-level outcome totals — see [`OptimizeRunMetrics`]."""
+    """Run-level outcome totals — see `OptimizeRunMetrics`."""
 
     namespace: str | None = None
 
     pod_name: str | None = None
     """Pod that executed the run, as it reported itself. Scopes the log query;
-    `None` means the run never got far enough to register."""
+    absent means the run never got far enough to register."""
 
     table_results: t.Any = None
-    """Per-table results — see [`OptimizeTableResult`]. Always `null` in the
+    """Per-table results — see `OptimizeTableResult`. Always `null` in the
     history list; read the run itself for it."""
 
     tables_failed: int | None = None

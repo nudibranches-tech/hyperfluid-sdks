@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class ScanStatus(StrEnum):
-    """Lifecycle of an image scan row (DB `scan_status` ENUM). Mirrors the
-    `registry_role` mapping pattern (`sqlx::Type` + `#[sqlx(type_name = ...)]`)."""
+    """Lifecycle of an image scan."""
 
     PENDING = "pending"
     RUNNING = "running"

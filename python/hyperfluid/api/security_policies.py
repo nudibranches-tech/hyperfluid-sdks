@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
@@ -20,6 +21,12 @@ from .common import (
     decode_response,
     encode_path_param,
 )
+from .security_policies_inference_rules import (
+    AsyncSecurityPoliciesInferenceRules,
+    AsyncSecurityPoliciesInferenceRulesWithRawResponse,
+    SecurityPoliciesInferenceRules,
+    SecurityPoliciesInferenceRulesWithRawResponse,
+)
 
 
 class AsyncSecurityPolicies(ApiBaseAsync):
@@ -29,6 +36,11 @@ class AsyncSecurityPolicies(ApiBaseAsync):
     def with_raw_response(self) -> AsyncSecurityPoliciesWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncSecurityPoliciesWithRawResponse(self)
+
+    @functools.cached_property
+    def inference_rules(self) -> AsyncSecurityPoliciesInferenceRules:
+        """The inference rules API."""
+        return AsyncSecurityPoliciesInferenceRules(self._cfg, self._httpx_client)
 
     async def list(
         self,
@@ -67,7 +79,15 @@ class AsyncSecurityPoliciesWithRawResponse:
     """The methods of :class:`AsyncSecurityPolicies`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncSecurityPolicies) -> None:
+        self._resource = resource
         self.list = async_to_raw_response_wrapper(resource.list)
+
+    @property
+    def inference_rules(self) -> AsyncSecurityPoliciesInferenceRulesWithRawResponse:
+        """The inference rules API."""
+        return AsyncSecurityPoliciesInferenceRulesWithRawResponse(
+            self._resource.inference_rules
+        )
 
 
 class SecurityPolicies(ApiBaseSync):
@@ -77,6 +97,11 @@ class SecurityPolicies(ApiBaseSync):
     def with_raw_response(self) -> SecurityPoliciesWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return SecurityPoliciesWithRawResponse(self)
+
+    @functools.cached_property
+    def inference_rules(self) -> SecurityPoliciesInferenceRules:
+        """The inference rules API."""
+        return SecurityPoliciesInferenceRules(self._cfg, self._httpx_client)
 
     def list(
         self,
@@ -115,4 +140,12 @@ class SecurityPoliciesWithRawResponse:
     """The methods of :class:`SecurityPolicies`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: SecurityPolicies) -> None:
+        self._resource = resource
         self.list = to_raw_response_wrapper(resource.list)
+
+    @property
+    def inference_rules(self) -> SecurityPoliciesInferenceRulesWithRawResponse:
+        """The inference rules API."""
+        return SecurityPoliciesInferenceRulesWithRawResponse(
+            self._resource.inference_rules
+        )

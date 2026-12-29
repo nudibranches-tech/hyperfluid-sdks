@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class Visibility(StrEnum):
-    """Who may use an Interface (ADR-0060 D5, invariant I2)."""
+    """Who may use an Interface."""
 
     PRODUCT = "product"
     GROUP = "group"

@@ -12,9 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class IcebergOptimizeRunsPage(BaseModel):
-    """One page of `GET /data-containers/{data_container_id}/optimize/history`.
-
-    Same pagination contract as `PipelinesPage` (`data`/`total`/`page`/`limit`)."""
+    """One page of `GET /data-containers/{data_container_id}/optimize/history`."""
 
     data: list[IcebergOptimizeRun]
     """Newest first. Each run comes without its heavy fields (`error_details`,

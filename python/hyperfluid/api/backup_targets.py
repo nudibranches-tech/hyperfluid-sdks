@@ -25,6 +25,7 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
+    serialize_query_params,
 )
 
 if t.TYPE_CHECKING:
@@ -245,13 +246,16 @@ class AsyncBackupTargets(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[BackupTargetResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -264,6 +268,11 @@ class AsyncBackupTargets(ApiBaseAsync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -295,11 +304,11 @@ class AsyncBackupTargets(ApiBaseAsync):
     ) -> BackupTargetResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets/crd`.
 
-        :param description: Optional description (DB-only, not stored in CRD)
+        :param description: Optional description
         :param insecure: Skip TLS certificate verification when probing the S3 endpoint. Intended for development (self-signed certs). Defaults to false. Ignored for `internal` source, which is reached through the bucket's own in-cluster storage gateway.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
         :param retention_days: Days of backups and WAL archives to keep before expiring them, 1..=35. Omitted means the platform default (7 days).
-        :param tags: User-defined tags (DB-only, not stored in CRD)"""
+        :param tags: User-defined tags"""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -563,13 +572,16 @@ class BackupTargets(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[BackupTargetResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -582,6 +594,11 @@ class BackupTargets(ApiBaseSync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -613,11 +630,11 @@ class BackupTargets(ApiBaseSync):
     ) -> BackupTargetResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets/crd`.
 
-        :param description: Optional description (DB-only, not stored in CRD)
+        :param description: Optional description
         :param insecure: Skip TLS certificate verification when probing the S3 endpoint. Intended for development (self-signed certs). Defaults to false. Ignored for `internal` source, which is reached through the bucket's own in-cluster storage gateway.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
         :param retention_days: Days of backups and WAL archives to keep before expiring them, 1..=35. Omitted means the platform default (7 days).
-        :param tags: User-defined tags (DB-only, not stored in CRD)"""
+        :param tags: User-defined tags"""
         response = self._request(
             ApiRequest(
                 method="post",

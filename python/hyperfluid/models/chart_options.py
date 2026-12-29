@@ -24,13 +24,13 @@ class ChartOptions(BaseModel):
     """Stack the y series instead of grouping them."""
 
     target: float | None = None
-    """Target line drawn on cartesian charts (issue #2959)."""
+    """Target line drawn on cartesian charts."""
 
     text: str | None = None
-    """Markdown body for a `text` widget (issue #2959)."""
+    """Markdown body for a `text` widget."""
 
     thresholds: list[KpiThreshold] | None = None
-    """KPI thresholds for a `stat` widget, ascending by `at` (issue #2959)."""
+    """KPI thresholds for a `stat` widget, ascending by `at`."""
 
     unit: str | None = None
     """Unit suffix rendered next to values (e.g. "€", "ms", "%")."""
@@ -51,13 +51,13 @@ class ChartOptionsParam(t.TypedDict, total=False):
     """Stack the y series instead of grouping them."""
 
     target: float | None
-    """Target line drawn on cartesian charts (issue #2959)."""
+    """Target line drawn on cartesian charts."""
 
     text: str | None
-    """Markdown body for a `text` widget (issue #2959)."""
+    """Markdown body for a `text` widget."""
 
     thresholds: t.Sequence[KpiThreshold | KpiThresholdParam]
-    """KPI thresholds for a `stat` widget, ascending by `at` (issue #2959)."""
+    """KPI thresholds for a `stat` widget, ascending by `at`."""
 
     unit: str | None
     """Unit suffix rendered next to values (e.g. "€", "ms", "%")."""

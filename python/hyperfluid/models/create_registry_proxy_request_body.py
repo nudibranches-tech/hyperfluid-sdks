@@ -8,6 +8,7 @@ from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
     from .mirror_body import MirrorBody, MirrorBodyParam
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -27,6 +28,8 @@ class CreateRegistryProxyRequestBody(BaseModel):
     upstream credentials: a `json` secret `{"username": …, "password": …}`.
     The caller must be allowed to read it, and the upstream must be
     `https://`. Absent: anonymous pulls."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     mirror: MirrorBody | MirrorBodyParam | None | Unset = UNSET
 
@@ -56,6 +59,8 @@ class CreateRegistryProxyRequestBodyParam(
     upstream credentials: a `json` secret `{"username": …, "password": …}`.
     The caller must be allowed to read it, and the upstream must be
     `https://`. Absent: anonymous pulls."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     mirror: MirrorBody | MirrorBodyParam | None
 

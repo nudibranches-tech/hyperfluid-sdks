@@ -84,7 +84,7 @@ class AsyncSecrets(ApiBaseAsync):
 
         :param tag: One tag to keep, the single-valued form of `tags`: a secret matches when it carries this tag or any of `tags`.
         :param prefix: Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it; its sub-folders come back as `common_prefixes`.
-        :param origin: `user` keeps the secrets people created; `platform` keeps the credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail). Omitted = both.
+        :param origin: `user` keeps the secrets people created; `platform` keeps the credentials provisioned for platform services (databases, object storage, KV cache, mail). Omitted = both.
         :param sort: Column to order the secrets by. Absent keeps the default, by name. Folders (`common_prefixes`) are not sorted by it.
         :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`.
         :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
@@ -151,7 +151,7 @@ class AsyncSecrets(ApiBaseAsync):
     ) -> SecretMetadataResponse:
         """`POST /api/v1/organizations/{organization_id}/secrets`.
 
-        :param name: Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10 segments of at least 3 characters each.  With `scope: user` this is a **leaf**: the stored name becomes `users/<your oidc sub>/<name>`, so the budget left for it is 212 characters and 8 segments. `users` is a reserved top-level segment and is refused in either scope. Every response echoes the full stored name.
+        :param name: Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10 segments of at least 3 characters each.
         :param value: The value itself, in the shape `secret_type` calls for: a JSON string for `plaintext`, any JSON document for `json`, `{auths: {<registry>: {username, password, auth}}}` for `oci_registry_config`, and `{provider, token, username?, base_url?}` for `scm_credential`. A value of another shape is refused with a `400`. Not the `{type, value}` object the value endpoint answers with: that form is still accepted for `plaintext` and `json`, for clients written against it, and stored as the bare value."""
         response = await self._request(
             ApiRequest(
@@ -205,7 +205,7 @@ class AsyncSecrets(ApiBaseAsync):
 
         :param tag: One tag to keep, the single-valued form of `tags`: a secret counts when it carries this tag or any of `tags`.
         :param prefix: Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, not those of its sub-folders.
-        :param origin: `user` counts the secrets people created; `platform` the credentials the operator provisions. Omitted = both. Same filters, same semantics as `list_secrets`'s `total`.
+        :param origin: `user` counts the secrets people created; `platform` the credentials provisioned for platform services. Omitted = both. Same filters, same semantics as `list_secrets`'s `total`.
         :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
         response = await self._request(
             ApiRequest(
@@ -294,7 +294,7 @@ class AsyncSecrets(ApiBaseAsync):
         """`GET /api/v1/organizations/{organization_id}/secrets/tags`.
 
         :param prefix: Folder whose secrets' tags to read (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, as `list_secrets` lists them. Ignored for a caller without org-wide `secret:read`, whose listing is flat.
-        :param origin: `user`: the tags of the secrets people created; `platform`: of the credentials the operator provisions. Omitted = both."""
+        :param origin: `user`: the tags of the secrets people created; `platform`: of the credentials provisioned for platform services. Omitted = both."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -531,7 +531,7 @@ class Secrets(ApiBaseSync):
 
         :param tag: One tag to keep, the single-valued form of `tags`: a secret matches when it carries this tag or any of `tags`.
         :param prefix: Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it; its sub-folders come back as `common_prefixes`.
-        :param origin: `user` keeps the secrets people created; `platform` keeps the credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail). Omitted = both.
+        :param origin: `user` keeps the secrets people created; `platform` keeps the credentials provisioned for platform services (databases, object storage, KV cache, mail). Omitted = both.
         :param sort: Column to order the secrets by. Absent keeps the default, by name. Folders (`common_prefixes`) are not sorted by it.
         :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`.
         :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
@@ -596,7 +596,7 @@ class Secrets(ApiBaseSync):
     ) -> SecretMetadataResponse:
         """`POST /api/v1/organizations/{organization_id}/secrets`.
 
-        :param name: Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10 segments of at least 3 characters each.  With `scope: user` this is a **leaf**: the stored name becomes `users/<your oidc sub>/<name>`, so the budget left for it is 212 characters and 8 segments. `users` is a reserved top-level segment and is refused in either scope. Every response echoes the full stored name.
+        :param name: Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10 segments of at least 3 characters each.
         :param value: The value itself, in the shape `secret_type` calls for: a JSON string for `plaintext`, any JSON document for `json`, `{auths: {<registry>: {username, password, auth}}}` for `oci_registry_config`, and `{provider, token, username?, base_url?}` for `scm_credential`. A value of another shape is refused with a `400`. Not the `{type, value}` object the value endpoint answers with: that form is still accepted for `plaintext` and `json`, for clients written against it, and stored as the bare value."""
         response = self._request(
             ApiRequest(
@@ -650,7 +650,7 @@ class Secrets(ApiBaseSync):
 
         :param tag: One tag to keep, the single-valued form of `tags`: a secret counts when it carries this tag or any of `tags`.
         :param prefix: Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, not those of its sub-folders.
-        :param origin: `user` counts the secrets people created; `platform` the credentials the operator provisions. Omitted = both. Same filters, same semantics as `list_secrets`'s `total`.
+        :param origin: `user` counts the secrets people created; `platform` the credentials provisioned for platform services. Omitted = both. Same filters, same semantics as `list_secrets`'s `total`.
         :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
         response = self._request(
             ApiRequest(
@@ -739,7 +739,7 @@ class Secrets(ApiBaseSync):
         """`GET /api/v1/organizations/{organization_id}/secrets/tags`.
 
         :param prefix: Folder whose secrets' tags to read (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, as `list_secrets` lists them. Ignored for a caller without org-wide `secret:read`, whose listing is flat.
-        :param origin: `user`: the tags of the secrets people created; `platform`: of the credentials the operator provisions. Omitted = both."""
+        :param origin: `user`: the tags of the secrets people created; `platform`: of the credentials provisioned for platform services. Omitted = both."""
         response = self._request(
             ApiRequest(
                 method="get",

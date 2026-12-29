@@ -10,7 +10,7 @@ from ..serialization import BaseModel
 @dataclasses.dataclass(kw_only=True)
 class EarlierRecoveryWindow(BaseModel):
     """What an archive a database wrote before its current one can restore, kept
-    until `expires_at` (ADR-0047 D8)."""
+    until `expires_at`."""
 
     end: datetime
 

@@ -25,4 +25,4 @@ class LocalCheck(BaseModel):
     reviewed_paths: list[str]
 
     artifact: str | None = None
-    """Always `null` in v1 (`method: "source"`); serialized as `null`."""
+    """Always `null` in v1 (`method: "source"`)."""

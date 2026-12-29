@@ -9,8 +9,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class MatrixBotReloginRequestedLog(BaseModel):
-    """Audit payload for a Matrix re-login request on an organization's alert bot
-    (ADR-0069). The actor is the enclosing request's `oauth_id`."""
+    """Audit payload for a Matrix re-login request on an organization's alert bot. The actor is the enclosing request's `oauth_id`."""
 
     bot: str
     """The bot's display name."""

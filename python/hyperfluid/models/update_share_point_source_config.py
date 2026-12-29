@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class UpdateSharePointSourceConfig(BaseModel):
-    """[`SharePointSourceConfig`], loosened for an update: the credential pair is
+    """`SharePointSourceConfig`, loosened for an update: the credential pair is
     optional (omit both to keep the existing one) instead of exactly one being
     required."""
 

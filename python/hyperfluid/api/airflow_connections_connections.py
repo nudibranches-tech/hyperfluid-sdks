@@ -9,12 +9,12 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
+    AirflowConnectionPermissionLevel,
+    AirflowConnectionPermissionLevelLiteral,
     AirflowConnectionResponse,
     AirflowConnectionS3Session,
     CreateAirflowConnectionRequest,
     PatchAirflowConnectionRequest,
-    PermissionLevel,
-    PermissionLevelLiteral,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -84,8 +84,8 @@ class AsyncAirflowConnectionsConnections(ApiBaseAsync):
         bucket_ref: str | None | Unset = UNSET,
         catalog: str | None | Unset = UNSET,
         managed_postgresql_ref: str | None | Unset = UNSET,
-        permission_level: PermissionLevel
-        | PermissionLevelLiteral
+        permission_level: AirflowConnectionPermissionLevel
+        | AirflowConnectionPermissionLevelLiteral
         | None
         | Unset = UNSET,
         trino_ref: str | None | Unset = UNSET,
@@ -98,7 +98,7 @@ class AsyncAirflowConnectionsConnections(ApiBaseAsync):
         """`POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/connections`.
 
         :param bucket_ref: Name of the `HFBucket` to connect to, for a bucket connection.
-        :param catalog: The Trino catalog every session on the connection opens against. REQUIRED with `trino_ref`, and refused with either other target.  The session **default** for unqualified table names, and not a scope: OPA decides every statement against the catalog of the table being touched, so a DAG that writes `other_catalog.schema.table` in full reaches it, bounded by the grants the environment's service account already holds. Two connections on one dock naming different catalogs therefore carry identical authority — this field is ergonomics, not isolation.  Required rather than defaulted because `TrinoHook` falls back to `catalog="hive"`, which exists on no Hyperfluid dock: a row without one aims every query at something that is not there. The platform cannot pick for the user either — a dock carries as many catalogs as the harbor has data containers.  The charset is the CRD's own (`^[A-Za-z0-9_-]{1,63}$`) because the value leaves as the `X-Trino-Catalog` header, and it is answered here with a `400` rather than deferred to the Kubernetes API server: a `catalog` the CEL rule refuses — `hive.default`, say, which is what a caller reaching for `catalog.schema` writes first — comes back as a field error naming the rule instead of an opaque failure.
+        :param catalog: The Trino catalog every session on the connection opens against. REQUIRED with `trino_ref`, and refused with either other target.
         :param managed_postgresql_ref: Name of the `ManagedPostgreSQL` to connect to, for a Postgres connection. Exactly one of this, `bucket_ref` and `trino_ref` is given, and which one it is decides the connection's type.
         :param trino_ref: Name of the Trino `DataDock` to connect to, for a Trino connection. Requires `catalog` beside it."""
         response = await self._request(
@@ -220,8 +220,8 @@ class AsyncAirflowConnectionsConnections(ApiBaseAsync):
         bucket_ref: str | None | Unset = UNSET,
         catalog: str | None | Unset = UNSET,
         managed_postgresql_ref: str | None | Unset = UNSET,
-        permission_level: PermissionLevel
-        | PermissionLevelLiteral
+        permission_level: AirflowConnectionPermissionLevel
+        | AirflowConnectionPermissionLevelLiteral
         | None
         | Unset = UNSET,
         takeover_challenge: UUID | None | Unset = UNSET,
@@ -234,8 +234,8 @@ class AsyncAirflowConnectionsConnections(ApiBaseAsync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/airflows/{instance_id}/connections/{connection_name}`.
 
-        :param catalog: Travels with `trino_ref`, never alone: a target edit replaces the whole payload (see the `PATCH` handler), so changing the catalog of a Trino connection names its dock again in the same request. The console form reads both back from the projection, so it always has them to send.  Same charset as the create body's, and checked for the same reason.
-        :param takeover_challenge: A collision challenge copied from the current safe projection. The controller consumes it once after its own final observation."""
+        :param catalog: Travels with `trino_ref`, never alone: an edit replaces the whole target, so changing the catalog of a Trino connection names its dock again in the same request.
+        :param takeover_challenge: A collision challenge copied from the current safe projection, usable once."""
         await self._request(
             ApiRequest(
                 method="patch",
@@ -283,29 +283,11 @@ class AsyncAirflowConnectionsConnections(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> AirflowConnectionS3Session:
-        """The environment identity asking is not the identity the session is minted
-        for, and that separation is the whole design.
+        """Mint a short-lived S3 session scoped to one Airflow connection. Called by the
+        environment's own service account.
 
-        A task pod authenticates as the environment's data-plane service account —
-        the one ADR-0020 §3 makes every DAG act as, whose credentials already sit in
-        the reserved `hyperfluid_default` row. That proves *which environment* is
-        asking. What it gets is a session for the **connection's own** scoped
-        identity, so the access level stays a property of the declaration (D2) and
-        two connections on one environment still differ.
-
-        Three checks, none of them redundant:
-
-        1. the caller is a service account, and it is *this* environment's
-           (`Airflow.status.dataPlaneIdentity`, published by the operator so the
-           derivation lives in one binary);
-        2. the declaration is bound to this environment — `scoped_connection`
-           compares the CR's `airflowRef.uid`, so a same-named replacement does not
-           inherit it;
-        3. the principal the declaration names is a platform identity owned by that
-           very declaration. Without this, a forged `status.objectStorePrincipal`
-           would be a request to mint a session for any subject at all; with it, a
-           forged value names an account whose managed owner is not this connection
-           and the mint never happens."""
+        The environment identity asking is not the identity the session is minted
+        for, and that separation is the whole design."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -399,8 +381,8 @@ class AirflowConnectionsConnections(ApiBaseSync):
         bucket_ref: str | None | Unset = UNSET,
         catalog: str | None | Unset = UNSET,
         managed_postgresql_ref: str | None | Unset = UNSET,
-        permission_level: PermissionLevel
-        | PermissionLevelLiteral
+        permission_level: AirflowConnectionPermissionLevel
+        | AirflowConnectionPermissionLevelLiteral
         | None
         | Unset = UNSET,
         trino_ref: str | None | Unset = UNSET,
@@ -413,7 +395,7 @@ class AirflowConnectionsConnections(ApiBaseSync):
         """`POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/connections`.
 
         :param bucket_ref: Name of the `HFBucket` to connect to, for a bucket connection.
-        :param catalog: The Trino catalog every session on the connection opens against. REQUIRED with `trino_ref`, and refused with either other target.  The session **default** for unqualified table names, and not a scope: OPA decides every statement against the catalog of the table being touched, so a DAG that writes `other_catalog.schema.table` in full reaches it, bounded by the grants the environment's service account already holds. Two connections on one dock naming different catalogs therefore carry identical authority — this field is ergonomics, not isolation.  Required rather than defaulted because `TrinoHook` falls back to `catalog="hive"`, which exists on no Hyperfluid dock: a row without one aims every query at something that is not there. The platform cannot pick for the user either — a dock carries as many catalogs as the harbor has data containers.  The charset is the CRD's own (`^[A-Za-z0-9_-]{1,63}$`) because the value leaves as the `X-Trino-Catalog` header, and it is answered here with a `400` rather than deferred to the Kubernetes API server: a `catalog` the CEL rule refuses — `hive.default`, say, which is what a caller reaching for `catalog.schema` writes first — comes back as a field error naming the rule instead of an opaque failure.
+        :param catalog: The Trino catalog every session on the connection opens against. REQUIRED with `trino_ref`, and refused with either other target.
         :param managed_postgresql_ref: Name of the `ManagedPostgreSQL` to connect to, for a Postgres connection. Exactly one of this, `bucket_ref` and `trino_ref` is given, and which one it is decides the connection's type.
         :param trino_ref: Name of the Trino `DataDock` to connect to, for a Trino connection. Requires `catalog` beside it."""
         response = self._request(
@@ -535,8 +517,8 @@ class AirflowConnectionsConnections(ApiBaseSync):
         bucket_ref: str | None | Unset = UNSET,
         catalog: str | None | Unset = UNSET,
         managed_postgresql_ref: str | None | Unset = UNSET,
-        permission_level: PermissionLevel
-        | PermissionLevelLiteral
+        permission_level: AirflowConnectionPermissionLevel
+        | AirflowConnectionPermissionLevelLiteral
         | None
         | Unset = UNSET,
         takeover_challenge: UUID | None | Unset = UNSET,
@@ -549,8 +531,8 @@ class AirflowConnectionsConnections(ApiBaseSync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/airflows/{instance_id}/connections/{connection_name}`.
 
-        :param catalog: Travels with `trino_ref`, never alone: a target edit replaces the whole payload (see the `PATCH` handler), so changing the catalog of a Trino connection names its dock again in the same request. The console form reads both back from the projection, so it always has them to send.  Same charset as the create body's, and checked for the same reason.
-        :param takeover_challenge: A collision challenge copied from the current safe projection. The controller consumes it once after its own final observation."""
+        :param catalog: Travels with `trino_ref`, never alone: an edit replaces the whole target, so changing the catalog of a Trino connection names its dock again in the same request.
+        :param takeover_challenge: A collision challenge copied from the current safe projection, usable once."""
         self._request(
             ApiRequest(
                 method="patch",
@@ -598,29 +580,11 @@ class AirflowConnectionsConnections(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> AirflowConnectionS3Session:
-        """The environment identity asking is not the identity the session is minted
-        for, and that separation is the whole design.
+        """Mint a short-lived S3 session scoped to one Airflow connection. Called by the
+        environment's own service account.
 
-        A task pod authenticates as the environment's data-plane service account —
-        the one ADR-0020 §3 makes every DAG act as, whose credentials already sit in
-        the reserved `hyperfluid_default` row. That proves *which environment* is
-        asking. What it gets is a session for the **connection's own** scoped
-        identity, so the access level stays a property of the declaration (D2) and
-        two connections on one environment still differ.
-
-        Three checks, none of them redundant:
-
-        1. the caller is a service account, and it is *this* environment's
-           (`Airflow.status.dataPlaneIdentity`, published by the operator so the
-           derivation lives in one binary);
-        2. the declaration is bound to this environment — `scoped_connection`
-           compares the CR's `airflowRef.uid`, so a same-named replacement does not
-           inherit it;
-        3. the principal the declaration names is a platform identity owned by that
-           very declaration. Without this, a forged `status.objectStorePrincipal`
-           would be a request to mint a session for any subject at all; with it, a
-           forged value names an account whose managed owner is not this connection
-           and the mint never happens."""
+        The environment identity asking is not the identity the session is minted
+        for, and that separation is the whole design."""
         response = self._request(
             ApiRequest(
                 method="post",

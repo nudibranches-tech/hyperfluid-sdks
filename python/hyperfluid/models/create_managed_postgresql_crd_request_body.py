@@ -15,6 +15,7 @@ if t.TYPE_CHECKING:
     from .node_tier import NodeTier, NodeTierLiteral
     from .pitr_request import PitrRequest, PitrRequestParam
     from .restore_from_backup import RestoreFromBackup, RestoreFromBackupParam
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -42,11 +43,13 @@ class CreateManagedPostgresqlCrdRequestBody(BaseModel):
     description: str | None | Unset = UNSET
     """Optional description for this database instance"""
 
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
+
     engine: Engine | EngineLiteral | None | Unset = UNSET
 
     expose_to_internet: bool | None = None
-    """When true, the operator creates an external NodePort Service and publishes
-    the endpoint. Defaults to false — clusters are private (in-cluster only)
+    """When true, the instance gets an external endpoint, published in its status.
+    Defaults to false — clusters are private (in-cluster only)
     unless explicitly opted in."""
 
     extensions: list[str] | None = None
@@ -59,7 +62,7 @@ class CreateManagedPostgresqlCrdRequestBody(BaseModel):
     pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET
 
     placement_group: str | None | Unset = UNSET
-    """The placement group to run in (ADR-0070), `shared-pool` included: id
+    """The placement group to run in, `shared-pool` included: id
     from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes
     the defaults, resolved by the platform when the database is created and
     never written into it. The instances and the connection pooler run
@@ -69,7 +72,7 @@ class CreateManagedPostgresqlCrdRequestBody(BaseModel):
     land on storage not serving the group with 422 `STORAGE_NOT_SERVING`."""
 
     port_forward: bool | None | Unset = UNSET
-    """ADR-0062: lets principals holding `managed_postgresql:port_forward` on
+    """Lets principals holding `managed_postgresql:port_forward` on
     this database open `hfctl port-forward` tunnels to its PostgreSQL port.
     Absent is off, and the field stays absent in the resource: it is never
     defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
@@ -88,13 +91,11 @@ class CreateManagedPostgresqlCrdRequestBody(BaseModel):
     """PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life."""
 
     volume_backend: str | None | Unset = UNSET
-    """Volume backend (a `VolumeBackend` id, from
-    `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`)
-    to place the database volume on, WAL included. Absent, the platform
-    resolves the default (environment, organization, then platform) when
-    the database is reconciled, and nothing is stored in the resource; a
-    restore does not inherit the source's backend. `403` when the backend
-    is not granted to the environment, `422` when it is not ready."""
+    """Volume backend (a `VolumeBackend` id, from `GET
+    /organizations/{id}/volume-backends?product=ManagedPostgreSQL`) to place the database volume
+    on, WAL included. Absent, the platform applies the default of the environment, else of the
+    organization, else its own. A restore does not take the source's backend. `403` when the
+    backend is not granted to the environment, `422` when it is not ready."""
 
 
 class _CreateManagedPostgresqlCrdRequestBodyParamRequired(t.TypedDict):
@@ -125,11 +126,13 @@ class CreateManagedPostgresqlCrdRequestBodyParam(
     description: str | None
     """Optional description for this database instance"""
 
+    egress: WorkloadEgress | WorkloadEgressParam | None
+
     engine: Engine | EngineLiteral | None
 
     expose_to_internet: bool
-    """When true, the operator creates an external NodePort Service and publishes
-    the endpoint. Defaults to false — clusters are private (in-cluster only)
+    """When true, the instance gets an external endpoint, published in its status.
+    Defaults to false — clusters are private (in-cluster only)
     unless explicitly opted in."""
 
     extensions: list[str]
@@ -142,7 +145,7 @@ class CreateManagedPostgresqlCrdRequestBodyParam(
     pitr: PitrRequest | PitrRequestParam | None
 
     placement_group: str | None
-    """The placement group to run in (ADR-0070), `shared-pool` included: id
+    """The placement group to run in, `shared-pool` included: id
     from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes
     the defaults, resolved by the platform when the database is created and
     never written into it. The instances and the connection pooler run
@@ -152,7 +155,7 @@ class CreateManagedPostgresqlCrdRequestBodyParam(
     land on storage not serving the group with 422 `STORAGE_NOT_SERVING`."""
 
     port_forward: bool | None
-    """ADR-0062: lets principals holding `managed_postgresql:port_forward` on
+    """Lets principals holding `managed_postgresql:port_forward` on
     this database open `hfctl port-forward` tunnels to its PostgreSQL port.
     Absent is off, and the field stays absent in the resource: it is never
     defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
@@ -171,10 +174,8 @@ class CreateManagedPostgresqlCrdRequestBodyParam(
     """PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life."""
 
     volume_backend: str | None
-    """Volume backend (a `VolumeBackend` id, from
-    `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`)
-    to place the database volume on, WAL included. Absent, the platform
-    resolves the default (environment, organization, then platform) when
-    the database is reconciled, and nothing is stored in the resource; a
-    restore does not inherit the source's backend. `403` when the backend
-    is not granted to the environment, `422` when it is not ready."""
+    """Volume backend (a `VolumeBackend` id, from `GET
+    /organizations/{id}/volume-backends?product=ManagedPostgreSQL`) to place the database volume
+    on, WAL included. Absent, the platform applies the default of the environment, else of the
+    organization, else its own. A restore does not take the source's backend. `403` when the
+    backend is not granted to the environment, `422` when it is not ready."""

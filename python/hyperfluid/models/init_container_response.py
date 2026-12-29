@@ -21,6 +21,6 @@ class InitContainerResponse(BaseModel):
     name: str
 
     image_repository: str | None = None
-    """`None` when this init container follows the app's own image."""
+    """Absent when this init container follows the app's own image."""
 
     image_tag: str | None = None

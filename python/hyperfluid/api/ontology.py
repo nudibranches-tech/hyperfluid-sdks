@@ -145,13 +145,9 @@ class AsyncOntology(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> AssistantAnswer:
-        """Natural-language Q&A over the org's semantic model. Grounds the LLM on the
-        ontology DEFINITIONS only (object types, properties, links, actions — pure
-        console-DB metadata, no Trino), so it answers "how do X and Y relate?" /
-        "what can I do to Z?" and returns validated `api_name` pointers the UI turns
-        into one-click chips. Invented suggestions are dropped server-side.
+        """Natural-language Q&A over the org's semantic model. Invented suggestions are dropped server-side.
 
-        :param model: Model override, same contract as [`GenerateOntologyRequest::model`]; `None` uses the deployment's configured copilot model."""
+        :param model: Model override, same contract as `model`; absent uses the deployment's configured copilot model."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -359,13 +355,9 @@ class Ontology(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> AssistantAnswer:
-        """Natural-language Q&A over the org's semantic model. Grounds the LLM on the
-        ontology DEFINITIONS only (object types, properties, links, actions — pure
-        console-DB metadata, no Trino), so it answers "how do X and Y relate?" /
-        "what can I do to Z?" and returns validated `api_name` pointers the UI turns
-        into one-click chips. Invented suggestions are dropped server-side.
+        """Natural-language Q&A over the org's semantic model. Invented suggestions are dropped server-side.
 
-        :param model: Model override, same contract as [`GenerateOntologyRequest::model`]; `None` uses the deployment's configured copilot model."""
+        :param model: Model override, same contract as `model`; absent uses the deployment's configured copilot model."""
         response = self._request(
             ApiRequest(
                 method="post",

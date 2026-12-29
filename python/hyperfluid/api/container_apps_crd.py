@@ -32,6 +32,7 @@ from ..models import (
     ResourceTierLiteral,
     SecretRefInput,
     VolumeBackupInput,
+    WorkloadEgress,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -64,6 +65,7 @@ if t.TYPE_CHECKING:
         PlacementEditDtoParam,
         SecretRefInputParam,
         VolumeBackupInputParam,
+        WorkloadEgressParam,
     )
 
 
@@ -123,7 +125,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
     ) -> None:
         """`DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`.
 
-        :param skip_final_backup: Delete the app without taking the final restore point of its volumes (ADR-0063 D9). The volumes are lost with the app. Audited. Defaults to `false`."""
+        :param skip_final_backup: Delete the app without taking the final restore point of its volumes. The volumes are lost with the app. Audited. Defaults to `false`."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -177,6 +179,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         | CustomResourceInputParam
         | None
         | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         enabled: bool | None | Unset = UNSET,
         env: t.Sequence[EnvVarInput | EnvVarInputParam] | None | Unset = UNSET,
         expose_to_internet: bool | None | Unset = UNSET,
@@ -245,9 +248,9 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         :param image_repository: Refused with 409 while a Git source is attached: Git owns the image.
         :param image_tag: Refused with 409 while a Git source is attached: Git owns the image.
         :param init_containers: Init containers. PATCH semantics: `null` (omit) leaves existing entries alone, which is what protects a template-provisioned init container (e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty array clears every entry; a non-empty array replaces the full list.
-        :param persistence: Persistent volumes attached to the container. PATCH semantics: `null` (omit) leaves existing entries alone; an empty array removes every entry from the spec; a non-empty array replaces the full list.  Note: removing an entry does NOT delete the underlying PVC. The operator surfaces `PersistenceReady=False` (`OrphanPersistenceVolumes`) listing the now-unreferenced PVCs and leaves them intact so data is never lost by accident. The only way to release the volumes is to delete the `ContainerApp` itself, at which point owner-reference GC releases the underlying PVs per the StorageClass `reclaimPolicy`.  `size` and `storageClass` are immutable per entry — the operator surfaces `PersistenceReady=False` (`ImmutablePersistenceChanged`) and refuses to apply the workload until the change is reverted. Adding or removing entries is allowed (subject to the orphan behavior above).
-        :param port: **Deprecated — use `ports`.** On an app without `ports` it becomes the app's single `http` port; once the app has `ports` it is ignored. It is never written to the CR itself.
-        :param port_forward: Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this app: while on, principals holding `container_app:port_forward` on it can open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit to leave it unchanged. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps the `container_apps_port_forward` rule off, and with 400 for an app that backs a dev workstation; `false` is always accepted.
+        :param persistence: Persistent volumes attached to the container. PATCH semantics: `null` (omit) leaves existing entries alone; an empty array removes every entry from the spec; a non-empty array replaces the full list.
+        :param port: **Deprecated — use `ports`.** On an app without `ports` it becomes the app's single `http` port; once the app has `ports` it is ignored. It is never stored on the app itself.
+        :param port_forward: Turn port forwarding on (`true`) or off (`false`) for this app: while on, principals holding `container_app:port_forward` on it can open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit to leave it unchanged. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps the `container_apps_port_forward` rule off, and with 400 for an app that backs a dev workstation; `false` is always accepted.
         :param ports: Ports the container listens on. PATCH semantics: `null` (omit) leaves existing entries alone; an array replaces the full list and drops the deprecated `port`, an empty one leaving the app listening on no port, which no other application or internet visitor can reach.
         :param resource_version: If set, the patch will be rejected with 409 Conflict when the live object's resourceVersion differs. Recommended for any UI-driven edit to prevent silent last-write-wins on concurrent modifications."""
         await self._request(
@@ -277,6 +280,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         cron_job=cron_job,
                         custom_domains=custom_domains,
                         custom_resources=custom_resources,
+                        egress=egress,
                         enabled=enabled,
                         env=env,
                         expose_to_internet=expose_to_internet,
@@ -369,6 +373,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         | None
         | Unset = UNSET,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         env: t.Sequence[EnvVarInput | EnvVarInputParam] | None = None,
         expose_to_internet: bool | None = None,
         file_mounts: t.Sequence[FileMountInput | FileMountInputParam] | None = None,
@@ -413,11 +418,11 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
 
         :param alert_on_sync_failure: With `image_source`: whether to create the default "Git sync failed" alert rule. Absent means yes.
         :param args: Arguments passed to the main container's entrypoint. Empty (or omitted) keeps the image's CMD.
-        :param bucket_refs: Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See [`BucketRefInput`].
+        :param bucket_refs: Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See `BucketRefInput`.
         :param command: Entrypoint of the main container. Empty (or omitted) keeps the image's ENTRYPOINT.
-        :param custom_domains: Bring-your-own custom domains. Each FQDN's apex must have a `Verified` `DomainVerification` for the operator to provision a route + cert; otherwise the per-domain status sits in `PendingVerification` until the user completes ownership verification.
+        :param custom_domains: Bring-your-own custom domains. Each FQDN's apex must have a `Verified` `DomainVerification` for the platform to provision a route + cert; otherwise the per-domain status sits in `PendingVerification` until the user completes ownership verification.
         :param description: Free-text description, at most 1000 characters. A blank value is the same as leaving it out.
-        :param expose_to_internet: Whether to create internet-facing routes (platform host route and custom-domain routes) for this app. Defaults to `false` — new apps are private by default. When `false`, the operator keeps the ClusterIP Service so the app is still reachable in-cluster. Set to `true` to opt into a public endpoint explicitly.
+        :param expose_to_internet: Whether to create internet-facing routes (platform host route and custom-domain routes) for this app. Defaults to `false` — new apps are private by default. When `false`, the platform keeps the ClusterIP Service so the app is still reachable in-cluster. Set to `true` to opt into a public endpoint explicitly.
         :param file_mounts: Files to mount into the container at startup. Each entry is either an inline literal or a reference to a platform secret. Inline content is hard-capped at 8 KiB per file and 32 KiB total across all entries — file mounts are for small configs, not data.
         :param image_digest: Content digest (`sha256:<64 lowercase hex>`) that pins the literal image: the pod runs `image_repository:image_tag@image_digest`, so what runs is exactly what was built even if the tag moves. Refused with `image_source`, whose digest comes from `hyperfluid.toml`. Absent leaves the spec without a digest.
         :param image_pull_secrets: Names of secrets from the secret store to use as image pull secrets.
@@ -425,13 +430,13 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         :param image_tag: Required unless `image_source` is set, and refused with it.
         :param init_containers: Init containers, run to completion (in order) before the main container starts. Each inherits the app's resolved env and persistent volumes by default. Capped at 4 entries.
         :param name: Display name shown in the console, at most 255 characters. Several apps may share one; only `slug` is unique.
-        :param persistence: Persistent volumes attached to the container. Each entry is reconciled into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8 entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are immutable after creation in v1 — volume expansion is not yet supported.
-        :param placement_group: The placement group to run in (ADR-0070), `shared-pool` included: id from `GET .../placement-groups?product=ContainerApp`. Absent takes the defaults, resolved by the platform when the app is created and never written into the app. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
-        :param port: **Deprecated — use `ports`.** With `ports` omitted, it becomes the app's single `http` port; it is never written to the CR itself.
-        :param port_forward: Port forwarding (ADR-0062): `true` lets principals holding `container_app:port_forward` on this app open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `container_apps_port_forward` rule off.
+        :param persistence: Persistent volumes attached to the container. Capped at 8 entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are immutable after creation in v1 — volume expansion is not yet supported.
+        :param placement_group: The placement group to run in, `shared-pool` included: id from `GET .../placement-groups?product=ContainerApp`. Absent takes the defaults, resolved by the platform when the app is created and never written into the app. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+        :param port: **Deprecated — use `ports`.** With `ports` omitted, it becomes the app's single `http` port; it is never stored on the app itself.
+        :param port_forward: Port forwarding: `true` lets principals holding `container_app:port_forward` on this app open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `container_apps_port_forward` rule off.
         :param ports: Ports the container listens on. When present this replaces `port`. Omitted along with `port`, or empty, the app listens on no port, which no other application or internet visitor can reach; an empty array is refused beside `port`, and either is refused with a health check that has no port to probe. Only the primary port gets a public route; the others are reachable in-cluster through the app's Service.
         :param slug: The app's identifier, unique in its environment, used in its URL and Kubernetes resource names; it cannot change later. Lowercase letters, digits and single hyphens, not starting or ending with a hyphen, at most 49 characters. Derived from `name` when omitted, so a `name` that is already a valid slug is used as is.
-        :param tags: Tags shown on the app: at most 20, none blank, each at most 64 characters."""
+        :param tags: Tags shown on the app, under the platform tag rule: at most 20, none blank, each at most 64 bytes, none reserved for the platform."""
         await self._request(
             ApiRequest(
                 method="post",
@@ -455,6 +460,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         custom_domains=custom_domains,
                         custom_resources=custom_resources,
                         description=description,
+                        egress=egress,
                         enabled=enabled,
                         env=env,
                         expose_to_internet=expose_to_internet,
@@ -564,7 +570,7 @@ class ContainerAppsCrd(ApiBaseSync):
     ) -> None:
         """`DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`.
 
-        :param skip_final_backup: Delete the app without taking the final restore point of its volumes (ADR-0063 D9). The volumes are lost with the app. Audited. Defaults to `false`."""
+        :param skip_final_backup: Delete the app without taking the final restore point of its volumes. The volumes are lost with the app. Audited. Defaults to `false`."""
         self._request(
             ApiRequest(
                 method="delete",
@@ -618,6 +624,7 @@ class ContainerAppsCrd(ApiBaseSync):
         | CustomResourceInputParam
         | None
         | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         enabled: bool | None | Unset = UNSET,
         env: t.Sequence[EnvVarInput | EnvVarInputParam] | None | Unset = UNSET,
         expose_to_internet: bool | None | Unset = UNSET,
@@ -686,9 +693,9 @@ class ContainerAppsCrd(ApiBaseSync):
         :param image_repository: Refused with 409 while a Git source is attached: Git owns the image.
         :param image_tag: Refused with 409 while a Git source is attached: Git owns the image.
         :param init_containers: Init containers. PATCH semantics: `null` (omit) leaves existing entries alone, which is what protects a template-provisioned init container (e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty array clears every entry; a non-empty array replaces the full list.
-        :param persistence: Persistent volumes attached to the container. PATCH semantics: `null` (omit) leaves existing entries alone; an empty array removes every entry from the spec; a non-empty array replaces the full list.  Note: removing an entry does NOT delete the underlying PVC. The operator surfaces `PersistenceReady=False` (`OrphanPersistenceVolumes`) listing the now-unreferenced PVCs and leaves them intact so data is never lost by accident. The only way to release the volumes is to delete the `ContainerApp` itself, at which point owner-reference GC releases the underlying PVs per the StorageClass `reclaimPolicy`.  `size` and `storageClass` are immutable per entry — the operator surfaces `PersistenceReady=False` (`ImmutablePersistenceChanged`) and refuses to apply the workload until the change is reverted. Adding or removing entries is allowed (subject to the orphan behavior above).
-        :param port: **Deprecated — use `ports`.** On an app without `ports` it becomes the app's single `http` port; once the app has `ports` it is ignored. It is never written to the CR itself.
-        :param port_forward: Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this app: while on, principals holding `container_app:port_forward` on it can open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit to leave it unchanged. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps the `container_apps_port_forward` rule off, and with 400 for an app that backs a dev workstation; `false` is always accepted.
+        :param persistence: Persistent volumes attached to the container. PATCH semantics: `null` (omit) leaves existing entries alone; an empty array removes every entry from the spec; a non-empty array replaces the full list.
+        :param port: **Deprecated — use `ports`.** On an app without `ports` it becomes the app's single `http` port; once the app has `ports` it is ignored. It is never stored on the app itself.
+        :param port_forward: Turn port forwarding on (`true`) or off (`false`) for this app: while on, principals holding `container_app:port_forward` on it can open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit to leave it unchanged. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps the `container_apps_port_forward` rule off, and with 400 for an app that backs a dev workstation; `false` is always accepted.
         :param ports: Ports the container listens on. PATCH semantics: `null` (omit) leaves existing entries alone; an array replaces the full list and drops the deprecated `port`, an empty one leaving the app listening on no port, which no other application or internet visitor can reach.
         :param resource_version: If set, the patch will be rejected with 409 Conflict when the live object's resourceVersion differs. Recommended for any UI-driven edit to prevent silent last-write-wins on concurrent modifications."""
         self._request(
@@ -718,6 +725,7 @@ class ContainerAppsCrd(ApiBaseSync):
                         cron_job=cron_job,
                         custom_domains=custom_domains,
                         custom_resources=custom_resources,
+                        egress=egress,
                         enabled=enabled,
                         env=env,
                         expose_to_internet=expose_to_internet,
@@ -810,6 +818,7 @@ class ContainerAppsCrd(ApiBaseSync):
         | None
         | Unset = UNSET,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         env: t.Sequence[EnvVarInput | EnvVarInputParam] | None = None,
         expose_to_internet: bool | None = None,
         file_mounts: t.Sequence[FileMountInput | FileMountInputParam] | None = None,
@@ -854,11 +863,11 @@ class ContainerAppsCrd(ApiBaseSync):
 
         :param alert_on_sync_failure: With `image_source`: whether to create the default "Git sync failed" alert rule. Absent means yes.
         :param args: Arguments passed to the main container's entrypoint. Empty (or omitted) keeps the image's CMD.
-        :param bucket_refs: Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See [`BucketRefInput`].
+        :param bucket_refs: Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See `BucketRefInput`.
         :param command: Entrypoint of the main container. Empty (or omitted) keeps the image's ENTRYPOINT.
-        :param custom_domains: Bring-your-own custom domains. Each FQDN's apex must have a `Verified` `DomainVerification` for the operator to provision a route + cert; otherwise the per-domain status sits in `PendingVerification` until the user completes ownership verification.
+        :param custom_domains: Bring-your-own custom domains. Each FQDN's apex must have a `Verified` `DomainVerification` for the platform to provision a route + cert; otherwise the per-domain status sits in `PendingVerification` until the user completes ownership verification.
         :param description: Free-text description, at most 1000 characters. A blank value is the same as leaving it out.
-        :param expose_to_internet: Whether to create internet-facing routes (platform host route and custom-domain routes) for this app. Defaults to `false` — new apps are private by default. When `false`, the operator keeps the ClusterIP Service so the app is still reachable in-cluster. Set to `true` to opt into a public endpoint explicitly.
+        :param expose_to_internet: Whether to create internet-facing routes (platform host route and custom-domain routes) for this app. Defaults to `false` — new apps are private by default. When `false`, the platform keeps the ClusterIP Service so the app is still reachable in-cluster. Set to `true` to opt into a public endpoint explicitly.
         :param file_mounts: Files to mount into the container at startup. Each entry is either an inline literal or a reference to a platform secret. Inline content is hard-capped at 8 KiB per file and 32 KiB total across all entries — file mounts are for small configs, not data.
         :param image_digest: Content digest (`sha256:<64 lowercase hex>`) that pins the literal image: the pod runs `image_repository:image_tag@image_digest`, so what runs is exactly what was built even if the tag moves. Refused with `image_source`, whose digest comes from `hyperfluid.toml`. Absent leaves the spec without a digest.
         :param image_pull_secrets: Names of secrets from the secret store to use as image pull secrets.
@@ -866,13 +875,13 @@ class ContainerAppsCrd(ApiBaseSync):
         :param image_tag: Required unless `image_source` is set, and refused with it.
         :param init_containers: Init containers, run to completion (in order) before the main container starts. Each inherits the app's resolved env and persistent volumes by default. Capped at 4 entries.
         :param name: Display name shown in the console, at most 255 characters. Several apps may share one; only `slug` is unique.
-        :param persistence: Persistent volumes attached to the container. Each entry is reconciled into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8 entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are immutable after creation in v1 — volume expansion is not yet supported.
-        :param placement_group: The placement group to run in (ADR-0070), `shared-pool` included: id from `GET .../placement-groups?product=ContainerApp`. Absent takes the defaults, resolved by the platform when the app is created and never written into the app. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
-        :param port: **Deprecated — use `ports`.** With `ports` omitted, it becomes the app's single `http` port; it is never written to the CR itself.
-        :param port_forward: Port forwarding (ADR-0062): `true` lets principals holding `container_app:port_forward` on this app open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `container_apps_port_forward` rule off.
+        :param persistence: Persistent volumes attached to the container. Capped at 8 entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are immutable after creation in v1 — volume expansion is not yet supported.
+        :param placement_group: The placement group to run in, `shared-pool` included: id from `GET .../placement-groups?product=ContainerApp`. Absent takes the defaults, resolved by the platform when the app is created and never written into the app. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+        :param port: **Deprecated — use `ports`.** With `ports` omitted, it becomes the app's single `http` port; it is never stored on the app itself.
+        :param port_forward: Port forwarding: `true` lets principals holding `container_app:port_forward` on this app open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `container_apps_port_forward` rule off.
         :param ports: Ports the container listens on. When present this replaces `port`. Omitted along with `port`, or empty, the app listens on no port, which no other application or internet visitor can reach; an empty array is refused beside `port`, and either is refused with a health check that has no port to probe. Only the primary port gets a public route; the others are reachable in-cluster through the app's Service.
         :param slug: The app's identifier, unique in its environment, used in its URL and Kubernetes resource names; it cannot change later. Lowercase letters, digits and single hyphens, not starting or ending with a hyphen, at most 49 characters. Derived from `name` when omitted, so a `name` that is already a valid slug is used as is.
-        :param tags: Tags shown on the app: at most 20, none blank, each at most 64 characters."""
+        :param tags: Tags shown on the app, under the platform tag rule: at most 20, none blank, each at most 64 bytes, none reserved for the platform."""
         self._request(
             ApiRequest(
                 method="post",
@@ -896,6 +905,7 @@ class ContainerAppsCrd(ApiBaseSync):
                         custom_domains=custom_domains,
                         custom_resources=custom_resources,
                         description=description,
+                        egress=egress,
                         enabled=enabled,
                         env=env,
                         expose_to_internet=expose_to_internet,

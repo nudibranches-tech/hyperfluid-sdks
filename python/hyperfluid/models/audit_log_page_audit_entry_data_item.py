@@ -45,17 +45,17 @@ class AuditLogPageAuditEntryDataItem(BaseModel):
     """When the action happened (a query's start, an event's original timestamp)."""
 
     action: str | None = None
-    """The OPA operation for an event (`GetObject`, …); `None` for a query row."""
+    """The authorized operation for an event (`GetObject`, …); absent for a query row."""
 
     allow: bool | None = None
-    """Overall verdict; `None` when no boolean decision contributed one (filter-only)."""
+    """Overall verdict; absent when no boolean decision contributed one (filter-only)."""
 
     client_source: str | None = None
     """`context.source` — the client that submitted the query (`trino-cli`, `bifrost`, …)."""
 
     client_trace_tag: str | None = None
     """The submitting Hyperfluid client's own id for the statement (tinyQuery
-    history id, Bifrost access-event `query_id`); `None` for other clients."""
+    history id, Bifrost access-event `query_id`); absent for other clients."""
 
     completed_at: datetime | None = None
 
@@ -64,7 +64,7 @@ class AuditLogPageAuditEntryDataItem(BaseModel):
     data_dock_id: str | None = None
 
     decision_count: int | None = None
-    """Number of OPA decisions compacted into a query row; `None` for events."""
+    """Number of access decisions compacted into a query row; absent for events."""
 
     error_code: str | None = None
 
@@ -87,8 +87,8 @@ class AuditLogPageAuditEntryDataItem(BaseModel):
     peak_memory_bytes: int | None = None
 
     platform_client_id: str | None = None
-    """Set only when `actor_kind` is `platform` — the provisioned client's
-    Keycloak `client_id` (`<dock>-bifrost-sa`, `<org>-storage-sa`, …)."""
+    """Set only when `actor_kind` is `platform`: the client id of the platform component
+    (`<dock>-bifrost-sa`, `<org>-storage-sa`, …)."""
 
     query_state: str | None = None
     """`FINISHED` / `FAILED` (Trino's own `QueryState`, passed through verbatim)."""
@@ -109,8 +109,8 @@ class AuditLogPageAuditEntryDataItem(BaseModel):
 
     sql: str | None = None
     """The rest of this block is populated only once the Trino query-completion
-    listener's event has landed for this query (ADR-0040 roadmap item 4) —
-    `None`/empty on a query row until then, and always `None`/empty on an
+    listener's event has landed for this query —
+    absent/empty on a query row until then, and always absent/empty on an
     event row (the `access_events` branch of the union projects NULLs)."""
 
     sql_truncated: bool | None = None

@@ -26,7 +26,7 @@ class MatrixBotBody(BaseModel):
     """Plaintext secret holding the recovery key the account showed at setup."""
 
     user_id: str
-    """The bot's MXID, e.g. `@bot-alerts:agent.dinum.tchap.gouv.fr`."""
+    """The bot's MXID, e.g. `@bot-alerts:agent.example.tchap.gouv.fr`."""
 
     allow_unencrypted_rooms: bool | None = None
     """Whether the bot may post into a room that is not end-to-end encrypted. Off unless set."""
@@ -48,7 +48,7 @@ class _MatrixBotBodyParamRequired(t.TypedDict):
     """Plaintext secret holding the recovery key the account showed at setup."""
 
     user_id: str
-    """The bot's MXID, e.g. `@bot-alerts:agent.dinum.tchap.gouv.fr`."""
+    """The bot's MXID, e.g. `@bot-alerts:agent.example.tchap.gouv.fr`."""
 
 
 class MatrixBotBodyParam(_MatrixBotBodyParamRequired, total=False):

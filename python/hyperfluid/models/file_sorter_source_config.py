@@ -33,18 +33,6 @@ FileSorterSourceConfig: t.TypeAlias = t.Annotated[
 ]
 """FileSorter source configuration (S3 bucket for unsorted files).
 
-Two variants are accepted:
-
-* **`DataContainer`** (legacy) — a `DataContainerBucket` UUID from Postgres.
-  The DataDock that owns the container is resolved automatically, and the
-  shared-RGW path is attempted first with a fallback to the legacy per-DataDock
-  Vault credentials.
-
-* **`HarborBucket`** (ADR-0008) — an `HFBucket` CRD name under a Harbor UUID.
-  The bucket must exist and be Ready in the cluster. **No legacy fallback** —
-  if the Harbor has no `HarborStorageBinding` pointing at a Ready `OrgStorage`,
-  the request fails immediately with a clear error.
-
 Told apart by `type`; a variant this SDK version does not know is an `UnknownVariant`."""
 
 FileSorterSourceConfigParam: t.TypeAlias = (

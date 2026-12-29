@@ -17,12 +17,7 @@ class UpdatePipelineRequest(BaseModel):
     max_duration_minutes: int | None | Unset = UNSET
     """Wall-clock budget for one run, in minutes (1..=1440), or `null` to hand
     the budget back to the schedule — three times its interval, clamped into
-    15 minutes ..= 6 hours.
-
-    Applied as stated rather than as a patch, like `suspend` beside it: this
-    is the value the pipeline should end up with. An omitted field therefore
-    means "automatic", which is what every pipeline had before the column
-    existed, so a caller written against the older shape is unaffected."""
+    15 minutes ..= 6 hours."""
 
 
 class _UpdatePipelineRequestParamRequired(t.TypedDict):
@@ -36,9 +31,4 @@ class UpdatePipelineRequestParam(_UpdatePipelineRequestParamRequired, total=Fals
     max_duration_minutes: int | None
     """Wall-clock budget for one run, in minutes (1..=1440), or `null` to hand
     the budget back to the schedule — three times its interval, clamped into
-    15 minutes ..= 6 hours.
-
-    Applied as stated rather than as a patch, like `suspend` beside it: this
-    is the value the pipeline should end up with. An omitted field therefore
-    means "automatic", which is what every pipeline had before the column
-    existed, so a caller written against the older shape is unaffected."""
+    15 minutes ..= 6 hours."""

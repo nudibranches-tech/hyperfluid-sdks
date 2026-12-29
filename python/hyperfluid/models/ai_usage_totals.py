@@ -24,6 +24,12 @@ class AiUsageTotals(BaseModel):
 
     total_tokens: int
 
+    cached_input_tokens: int | None = None
+    """Prompt tokens the engines served from their prefix cache,
+    from `llm_gateway_cached_prompt_tokens`. `null` when the window has no
+    such series (no engine reported), never `0`; `null` on the hourly
+    source. Billing does not read it."""
+
     client_error_count: int | None = None
     """The part of `error_count` the caller caused: a 4xx, a guardrail block
     included. `null` on the hourly source."""

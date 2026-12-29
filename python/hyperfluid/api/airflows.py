@@ -191,11 +191,11 @@ class AsyncAirflows(ApiBaseAsync):
         """`PATCH /api/v1/organizations/{organization_id}/airflows/{instance_id}/crd`.
 
         :param config: Replace the `airflow.cfg` overrides. Omitted = unchanged; an empty map clears them. Platform-owned keys are refused with a 400 listing them.
-        :param description: Optional description (DB-only, not stored in the CRD).
+        :param description: Optional description.
         :param egress_generation: The `generation` of the `GET .../crd` the egress form was filled from. With `egress`, the `PATCH` is refused with `409` (`fields: ["AIRFLOW_EGRESS_CHANGED"]`) when the environment's spec changed since, so a stale form never re-adds what someone else just removed. Ignored without `egress`; omitted = no check.
         :param runtime_image: Override the platform Airflow runtime image. Omitted = unchanged; `null` (or an empty string) clears the pin back to the platform default.
         :param sleep_mode: Sleep mode: scale all components to 0.
-        :param tags: User-defined tags (DB-only, not stored in the CRD).
+        :param tags: User-defined tags.
         :param task_quota_max_pods: Replace the task namespace's `count/pods` ceiling. Omitted = unchanged; `0` clears it back to the platform default.
         :param triggerer_enabled: Deferrable-operator (triggerer) support."""
         await self._request(
@@ -357,13 +357,16 @@ class AsyncAirflows(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[AirflowResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -376,6 +379,11 @@ class AsyncAirflows(ApiBaseAsync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -414,15 +422,15 @@ class AsyncAirflows(ApiBaseAsync):
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows/crd`.
 
         :param config: `airflow.cfg` overrides as `section.key` → value (rendered as `AIRFLOW__SECTION__KEY`). Platform-owned keys — executor, auth, execution API, database, remote logging, secrets backend — are refused with a 400 listing them.
-        :param dag_bucket_ref: Name of an existing bucket (in the Harbor namespace) to use for DAG delivery. When omitted, the operator provisions a dedicated HFBucket `{name}-airflow` (ADR-0021 §1).
-        :param description: Optional description (DB-only, not stored in the CRD).
+        :param dag_bucket_ref: Name of an existing bucket (in the Harbor namespace) to use for DAG delivery. When omitted, the platform provisions a dedicated HFBucket `{name}-airflow`.
+        :param description: Optional description.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
-        :param postgres_ref: Name of an existing `ManagedPostgreSQL` (in the Harbor namespace) to host Airflow's metadata DB. When omitted, the operator provisions a dedicated `ManagedPostgreSQL`.
-        :param runtime_image: Override the platform Airflow runtime image. When omitted, the operator-default image is used.
+        :param postgres_ref: Name of an existing managed PostgreSQL of the environment to host Airflow's metadata database. When omitted, a dedicated one is provisioned.
+        :param runtime_image: Override the platform Airflow runtime image. When omitted, the platform's image is used.
         :param sleep_mode: Sleep mode: scale all components to 0 (schedules stop firing).
-        :param tags: User-defined tags (DB-only, not stored in the CRD).
+        :param tags: User-defined tags.
         :param task_quota_max_pods: `count/pods` ceiling for the environment's task namespace. Omitted or `0` leaves the platform default in charge (nothing is persisted).
-        :param triggerer_enabled: Deferrable-operator (triggerer) support. Defaults to enabled (ADR-0019 §2)."""
+        :param triggerer_enabled: Deferrable-operator (triggerer) support. Defaults to enabled."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -630,11 +638,11 @@ class Airflows(ApiBaseSync):
         """`PATCH /api/v1/organizations/{organization_id}/airflows/{instance_id}/crd`.
 
         :param config: Replace the `airflow.cfg` overrides. Omitted = unchanged; an empty map clears them. Platform-owned keys are refused with a 400 listing them.
-        :param description: Optional description (DB-only, not stored in the CRD).
+        :param description: Optional description.
         :param egress_generation: The `generation` of the `GET .../crd` the egress form was filled from. With `egress`, the `PATCH` is refused with `409` (`fields: ["AIRFLOW_EGRESS_CHANGED"]`) when the environment's spec changed since, so a stale form never re-adds what someone else just removed. Ignored without `egress`; omitted = no check.
         :param runtime_image: Override the platform Airflow runtime image. Omitted = unchanged; `null` (or an empty string) clears the pin back to the platform default.
         :param sleep_mode: Sleep mode: scale all components to 0.
-        :param tags: User-defined tags (DB-only, not stored in the CRD).
+        :param tags: User-defined tags.
         :param task_quota_max_pods: Replace the task namespace's `count/pods` ceiling. Omitted = unchanged; `0` clears it back to the platform default.
         :param triggerer_enabled: Deferrable-operator (triggerer) support."""
         self._request(
@@ -796,13 +804,16 @@ class Airflows(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[AirflowResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -815,6 +826,11 @@ class Airflows(ApiBaseSync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -853,15 +869,15 @@ class Airflows(ApiBaseSync):
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows/crd`.
 
         :param config: `airflow.cfg` overrides as `section.key` → value (rendered as `AIRFLOW__SECTION__KEY`). Platform-owned keys — executor, auth, execution API, database, remote logging, secrets backend — are refused with a 400 listing them.
-        :param dag_bucket_ref: Name of an existing bucket (in the Harbor namespace) to use for DAG delivery. When omitted, the operator provisions a dedicated HFBucket `{name}-airflow` (ADR-0021 §1).
-        :param description: Optional description (DB-only, not stored in the CRD).
+        :param dag_bucket_ref: Name of an existing bucket (in the Harbor namespace) to use for DAG delivery. When omitted, the platform provisions a dedicated HFBucket `{name}-airflow`.
+        :param description: Optional description.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
-        :param postgres_ref: Name of an existing `ManagedPostgreSQL` (in the Harbor namespace) to host Airflow's metadata DB. When omitted, the operator provisions a dedicated `ManagedPostgreSQL`.
-        :param runtime_image: Override the platform Airflow runtime image. When omitted, the operator-default image is used.
+        :param postgres_ref: Name of an existing managed PostgreSQL of the environment to host Airflow's metadata database. When omitted, a dedicated one is provisioned.
+        :param runtime_image: Override the platform Airflow runtime image. When omitted, the platform's image is used.
         :param sleep_mode: Sleep mode: scale all components to 0 (schedules stop firing).
-        :param tags: User-defined tags (DB-only, not stored in the CRD).
+        :param tags: User-defined tags.
         :param task_quota_max_pods: `count/pods` ceiling for the environment's task namespace. Omitted or `0` leaves the platform default in charge (nothing is persisted).
-        :param triggerer_enabled: Deferrable-operator (triggerer) support. Defaults to enabled (ADR-0019 §2)."""
+        :param triggerer_enabled: Deferrable-operator (triggerer) support. Defaults to enabled."""
         response = self._request(
             ApiRequest(
                 method="post",

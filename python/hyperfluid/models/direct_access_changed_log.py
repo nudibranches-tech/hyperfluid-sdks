@@ -10,17 +10,18 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class DirectAccessChangedLog(BaseModel):
-    """Access was changed outside an access request (ADR-0077 cycle 2, D-C2-5):
+    """Access was changed outside an access request:
     one record per change, whether or not it stepped around a two-approver rule
-    ([`DirectAccessChangeBypassedRuleLog`] says that). Grants, revocations, role
+    (`DirectAccessChangeBypassedRuleLog` says that). Grants, revocations, role
     bindings, group members, role edits, invitation roles, attribute writes and
     guardrail removals all land here, so a change made without a request leaves
     the same kind of evidence as one made with it."""
 
     change: str
     """What changed: `grant`, `revoke`, `role_bind`, `role_unbind`, `member_add`,
-    `member_remove`, `role_widen`, `role_narrow`, `org_role_assign`,
-    `invitation_role`, `deny_lifted`, `attribute_set` or `guardrail_removed`."""
+    `member_remove`, `org_member_remove`, `role_widen`, `role_narrow`,
+    `org_role_assign`, `invitation_role`, `deny_lifted`, `attribute_set` or
+    `guardrail_removed`."""
 
     organization_id: UUID
 
@@ -44,6 +45,9 @@ class DirectAccessChangedLog(BaseModel):
     reason: str | None = None
 
     role_id: UUID | None = None
+
+    rule_unsatisfiable: bool | None = None
+    """The change passed a two-approver rule nobody could satisfy."""
 
     scope_path: str | None = None
 

@@ -47,7 +47,7 @@ class AsyncCreateSignupRequest(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> CreateSignupRequestResponse:
-        """Submit a public trial-signup request (ADR-0026 signup-v1). Sends a 6-digit
+        """Submit a public trial-signup request. Sends a 6-digit
         email verification code; the id returned here is used by
         `/signup-requests/{id}/verify`.
 
@@ -117,7 +117,7 @@ class CreateSignupRequest(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> CreateSignupRequestResponse:
-        """Submit a public trial-signup request (ADR-0026 signup-v1). Sends a 6-digit
+        """Submit a public trial-signup request. Sends a 6-digit
         email verification code; the id returned here is used by
         `/signup-requests/{id}/verify`.
 

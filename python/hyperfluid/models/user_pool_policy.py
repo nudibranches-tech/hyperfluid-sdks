@@ -11,7 +11,7 @@ class UserPoolPolicy(BaseModel):
     """The `UserPoolPolicy` object."""
 
     enabled: bool
-    """`OrgFeature::UserPoolsEnabled`, deployment kill switch included."""
+    """Whether user pools are available to the organization."""
 
     open_sign_up: bool
 

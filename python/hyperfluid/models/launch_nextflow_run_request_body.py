@@ -19,7 +19,7 @@ class LaunchNextflowRunRequestBody(BaseModel):
     """Delete intermediate work files when the run succeeds."""
 
     name: str | None | Unset = UNSET
-    """The run's name (also the `NextflowRun` CR name). When omitted, one is
+    """The run's name. When omitted, one is
     generated from the pipeline's repository slug plus a short random
     suffix."""
 
@@ -56,7 +56,7 @@ class LaunchNextflowRunRequestBodyParam(
     """Delete intermediate work files when the run succeeds."""
 
     name: str | None
-    """The run's name (also the `NextflowRun` CR name). When omitted, one is
+    """The run's name. When omitted, one is
     generated from the pipeline's repository slug plus a short random
     suffix."""
 

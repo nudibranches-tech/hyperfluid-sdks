@@ -11,6 +11,7 @@ if t.TYPE_CHECKING:
         ResourceRequirementsSpec,
         ResourceRequirementsSpecParam,
     )
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -18,7 +19,9 @@ class PatchHfKeyValueCacheCrdRequestBody(BaseModel):
     """The `PatchHfKeyValueCacheCrdRequestBody` object."""
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only, not in CRD)."""
+    """Optional description."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     image: str | None | Unset = UNSET
     """Valkey container image."""
@@ -30,7 +33,7 @@ class PatchHfKeyValueCacheCrdRequestBody(BaseModel):
     """Valkey eviction policy."""
 
     port_forward: bool | None | Unset = UNSET
-    """Port forwarding (ADR-0062). `Some(v)` sets `spec.portForward` to `v`
+    """Port forwarding. `v` sets `spec.portForward` to `v`
     (`false` is written, not dropped); absent leaves it as it is. `true` is
     refused with 403 `PORT_FORWARD_DISABLED` while the platform
     administrator keeps the `key_value_caches_port_forward` rule off."""
@@ -40,14 +43,16 @@ class PatchHfKeyValueCacheCrdRequestBody(BaseModel):
     ) = UNSET
 
     tags: list[str] | None | Unset = UNSET
-    """User-defined tags (DB-only, not in CRD)."""
+    """User-defined tags."""
 
 
 class PatchHfKeyValueCacheCrdRequestBodyParam(t.TypedDict, total=False):
     """The JSON of :class:`PatchHfKeyValueCacheCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
     description: str | None
-    """Optional description (DB-only, not in CRD)."""
+    """Optional description."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     image: str | None
     """Valkey container image."""
@@ -59,7 +64,7 @@ class PatchHfKeyValueCacheCrdRequestBodyParam(t.TypedDict, total=False):
     """Valkey eviction policy."""
 
     port_forward: bool | None
-    """Port forwarding (ADR-0062). `Some(v)` sets `spec.portForward` to `v`
+    """Port forwarding. `v` sets `spec.portForward` to `v`
     (`false` is written, not dropped); absent leaves it as it is. `true` is
     refused with 403 `PORT_FORWARD_DISABLED` while the platform
     administrator keeps the `key_value_caches_port_forward` rule off."""
@@ -67,4 +72,4 @@ class PatchHfKeyValueCacheCrdRequestBodyParam(t.TypedDict, total=False):
     resources: ResourceRequirementsSpec | ResourceRequirementsSpecParam | None
 
     tags: list[str] | None
-    """User-defined tags (DB-only, not in CRD)."""
+    """User-defined tags."""

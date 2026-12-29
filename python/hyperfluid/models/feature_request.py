@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class FeatureRequest(BaseModel):
-    """A product (an [`OrgFeature`]) the organization does not have yet."""
+    """A product (an `OrgFeature`) the organization does not have yet."""
 
     feature: OrgFeature
 

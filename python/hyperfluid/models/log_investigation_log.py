@@ -31,7 +31,7 @@ class LogInvestigationLog(BaseModel):
     `oauth_id` names them; the run's owner for a run-scoped action."""
 
     run_id: UUID | None = None
-    """`None` for a purge, which names no single run."""
+    """Absent for a purge, which names no single run."""
 
     subject_kind: str | None = None
     """`container_app`, `managed_postgresql`, `organization`."""

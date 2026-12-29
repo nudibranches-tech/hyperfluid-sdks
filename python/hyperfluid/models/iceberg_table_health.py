@@ -14,20 +14,12 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class IcebergTableHealth(BaseModel):
-    """One table, measured and graded.
-
-    The raw measurement travels with the verdict on purpose: a badge nobody can
-    check is a badge nobody believes, and the numbers are what make "compact
-    this" an argument rather than an instruction."""
+    """One table, measured and graded."""
 
     findings: list[TableHealthFinding]
 
     in_maintenance_scope: bool
-    """Whether the catalog's maintenance schedule would touch this table.
-
-    A fragmented table its own schedule excludes is the finding nobody goes
-    looking for: the maintenance page says everything succeeded, because
-    everything it was allowed to touch did."""
+    """Whether the catalog's maintenance schedule would touch this table."""
 
     measured_at: datetime
 

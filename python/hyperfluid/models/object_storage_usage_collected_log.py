@@ -29,6 +29,6 @@ class ObjectStorageUsageCollectedLog(BaseModel):
     finished_at: datetime
 
     principal: str
-    """Always [`OBJECT_STORAGE_USAGE_COLLECTOR_PRINCIPAL`]."""
+    """Always `object-storage-usage-collector`."""
 
     started_at: datetime

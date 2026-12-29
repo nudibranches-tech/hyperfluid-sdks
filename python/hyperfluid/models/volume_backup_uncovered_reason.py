@@ -6,7 +6,7 @@ from ..serialization import StrEnum
 
 class VolumeBackupUncoveredReason(StrEnum):
     """Why a volume is not backed up, in the tenant's terms: every reason the platform has to fix
-    is `PausedByPlatform`, so no operator detail (classes, repositories) leaks."""
+    is `PausedByPlatform`."""
 
     NOT_ENABLED = "NotEnabled"
     DATABASE_VOLUME = "DatabaseVolume"

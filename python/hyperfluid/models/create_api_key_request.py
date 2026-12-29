@@ -15,7 +15,7 @@ class CreateApiKeyRequest(BaseModel):
     name: str
 
     data_tags: list[str] | None | Unset = UNSET
-    """Data tags bound to the key (ADR-0098), for example `sante`: every call
+    """Data tags bound to the key, for example `sante`: every call
     made with the key is served only by sites that meet what the tag
     requires. Each matches `^[a-z0-9][a-z0-9-]{0,31}$`, at most 8. Needs
     the `api_key:set_data_tags` permission (403 without it). Whether a tag
@@ -29,15 +29,14 @@ class CreateApiKeyRequest(BaseModel):
     expires_in_days: int | None | Unset = UNSET
 
     harbor_id: UUID | None | Unset = UNSET
-    """The environment (harbor) the key is bound to, for the LLM token budgets
-    (ADR-0084 D14). It must belong to the organization, is fixed at creation,
+    """The environment (harbor) the key is bound to, for the LLM token budgets. It must belong to the organization, is fixed at creation,
     and is REQUIRED once the organization has an environment-scoped token
     budget: an unbound key would otherwise be a way out of it. Absent on an
     organization with no such budget: the key counts under the
     `unassigned` environment."""
 
     max_llm_rpm: int | None | Unset = UNSET
-    """Optional per-key inference rate ceilings (ADR-0040) — how much of the
+    """Optional per-key inference rate ceilings — how much of the
     organization's own rate this key may use. Absent = no key-level ceiling;
     the org's ceiling and the platform policy still apply."""
 
@@ -61,7 +60,7 @@ class CreateApiKeyRequest(BaseModel):
 
     slot_tokens: int | None | Unset = UNSET
     """Tokens an organization key may count per 2h slot, stored as the
-    organization's own `api_key` budget (ADR-0084). Positive, not above the
+    organization's own `api_key` budget. Positive, not above the
     contract, its environment's budget nor the organization budget. Refused
     on a personal key, which draws on its owner's user limit."""
 
@@ -74,7 +73,7 @@ class CreateApiKeyRequestParam(_CreateApiKeyRequestParamRequired, total=False):
     """The JSON of :class:`CreateApiKeyRequest` as a dict, keyed by its JSON names: methods take either."""
 
     data_tags: list[str] | None
-    """Data tags bound to the key (ADR-0098), for example `sante`: every call
+    """Data tags bound to the key, for example `sante`: every call
     made with the key is served only by sites that meet what the tag
     requires. Each matches `^[a-z0-9][a-z0-9-]{0,31}$`, at most 8. Needs
     the `api_key:set_data_tags` permission (403 without it). Whether a tag
@@ -88,15 +87,14 @@ class CreateApiKeyRequestParam(_CreateApiKeyRequestParamRequired, total=False):
     expires_in_days: int | None
 
     harbor_id: UUID | None
-    """The environment (harbor) the key is bound to, for the LLM token budgets
-    (ADR-0084 D14). It must belong to the organization, is fixed at creation,
+    """The environment (harbor) the key is bound to, for the LLM token budgets. It must belong to the organization, is fixed at creation,
     and is REQUIRED once the organization has an environment-scoped token
     budget: an unbound key would otherwise be a way out of it. Absent on an
     organization with no such budget: the key counts under the
     `unassigned` environment."""
 
     max_llm_rpm: int | None
-    """Optional per-key inference rate ceilings (ADR-0040) — how much of the
+    """Optional per-key inference rate ceilings — how much of the
     organization's own rate this key may use. Absent = no key-level ceiling;
     the org's ceiling and the platform policy still apply."""
 
@@ -120,6 +118,6 @@ class CreateApiKeyRequestParam(_CreateApiKeyRequestParamRequired, total=False):
 
     slot_tokens: int | None
     """Tokens an organization key may count per 2h slot, stored as the
-    organization's own `api_key` budget (ADR-0084). Positive, not above the
+    organization's own `api_key` budget. Positive, not above the
     contract, its environment's budget nor the organization budget. Refused
     on a personal key, which draws on its owner's user limit."""

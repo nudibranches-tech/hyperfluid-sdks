@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class RedTeamLineage(StrEnum):
-    """Decided at admission and stored (D9)."""
+    """Decided at admission and stored."""
 
     TRACKED = "tracked"
     AD_HOC = "ad_hoc"

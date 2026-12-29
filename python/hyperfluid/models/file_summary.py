@@ -28,7 +28,7 @@ class FileSummary(BaseModel):
     """The first rows, one value per column of `columns` (`null` for an empty cell)."""
 
     more_columns: int | None = None
-    """Columns left out of `columns` (a sheet wider than [`COLUMNS_MAX`])."""
+    """Columns left out of `columns` (a sheet wider than 40)."""
 
     sheet: str | None = None
     """The worksheet read, for a workbook (its first one)."""
@@ -52,7 +52,7 @@ class FileSummaryParam(_FileSummaryParamRequired, total=False):
     """The JSON of :class:`FileSummary` as a dict, keyed by its JSON names: methods take either."""
 
     more_columns: int
-    """Columns left out of `columns` (a sheet wider than [`COLUMNS_MAX`])."""
+    """Columns left out of `columns` (a sheet wider than 40)."""
 
     sheet: str | None
     """The worksheet read, for a workbook (its first one)."""

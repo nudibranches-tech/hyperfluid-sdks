@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class WorkstationFileOp(StrEnum):
-    """Which IDE file operation a [`WorkstationFileAccessLog`] records."""
+    """Which IDE file operation a `WorkstationFileAccessLog` records."""
 
     READ = "read"
     WRITE = "write"

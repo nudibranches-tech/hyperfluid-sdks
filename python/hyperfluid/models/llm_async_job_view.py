@@ -87,6 +87,10 @@ class LlmAsyncJobView(BaseModel):
     metadata: dict[str, t.Any] | None = None
     """The batch's `metadata`: at most 16 string pairs."""
 
+    metadata_sealed: bool | None = None
+    """The metadata is sealed (a job that requires `hds`): only the gateway can open it, so
+    `metadata` is absent and the console shows it as protected."""
+
     output_file_id: UUID | None = None
 
     purge_after: datetime | None = None

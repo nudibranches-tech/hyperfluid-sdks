@@ -11,6 +11,8 @@ from ..serialization import BaseModel
 if t.TYPE_CHECKING:
     from .off_peak_mode import OffPeakMode
     from .pipeline_detail_group import PipelineDetailGroup
+    from .workload_egress import WorkloadEgress
+    from .workload_egress_status import WorkloadEgressStatus
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -41,5 +43,9 @@ class PipelineDetailResponse(BaseModel):
     destination_prefix: str | None = None
     """The destination prefix applied to all files written to the destination bucket.
     Used to construct the correct S3 browser path from a source-relative ref key."""
+
+    egress: WorkloadEgress | None = None
+
+    egress_status: WorkloadEgressStatus | None = None
 
     off_peak: OffPeakMode | None = None

@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class VolumeLifecycleAction(StrEnum):
-    """What happened to a volume (ADR-0060 D-K)."""
+    """What happened to a volume."""
 
     CREATED = "created"
     RESIZED = "resized"

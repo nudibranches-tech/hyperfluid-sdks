@@ -21,6 +21,6 @@ class ContainerAppArgocdResponse(BaseModel):
     application: ArgocdApplicationDetail | None = None
 
     tracked_instance: str | None = None
-    """Read from the ContainerApp CR, with no call to Argo CD."""
+    """Name of the Argo CD application that tracks this app. Absent when none does."""
 
     unresolved_reason: ArgocdUnresolvedReason | None = None

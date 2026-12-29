@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventAccessRequestCreatedVariant(BaseModel):
-    """A member opened an access request (ADR-0077)."""
+    """A member opened an access request."""
 
     data: AccessRequestCreatedLog
 

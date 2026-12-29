@@ -236,12 +236,6 @@ class AsyncMonitoringBifrost(ApiBaseAsync):
         """Get Bifrost data-consumption top-N breakdown by table, principal,
         protocol, or sensitivity tier.
 
-        `dimension=tier` is NOT a LogsQL grouping (Bifrost events carry no
-        sensitivity tier — classification lives in Console/Vauban, not Bifrost):
-        this handler runs the `table` grouping and joins each table's tier from
-        `table_classifications_service` at read time (ADR-0022), bucketing any
-        table with no classification row as `"unclassified"` — never fabricated.
-
         :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
         :param from_: Start of an explicit window, RFC 3339. Given with `to`.
         :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
@@ -474,12 +468,6 @@ class MonitoringBifrost(ApiBaseSync):
     ) -> BifrostTopResponse:
         """Get Bifrost data-consumption top-N breakdown by table, principal,
         protocol, or sensitivity tier.
-
-        `dimension=tier` is NOT a LogsQL grouping (Bifrost events carry no
-        sensitivity tier — classification lives in Console/Vauban, not Bifrost):
-        this handler runs the `table` grouping and joins each table's tier from
-        `table_classifications_service` at read time (ADR-0022), bucketing any
-        table with no classification row as `"unclassified"` — never fabricated.
 
         :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
         :param from_: Start of an explicit window, RFC 3339. Given with `to`.

@@ -33,4 +33,4 @@ class CodeCompare(BaseModel):
     """The product's directory in the repository; empty at its root."""
 
     base: str | None = None
-    """The commit compared from; `None` for a repository's first commit, which has no parent."""
+    """The commit compared from; absent for a repository's first commit, which has no parent."""

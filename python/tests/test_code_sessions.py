@@ -252,7 +252,7 @@ class CodeSessionsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"access":"limited","allowed":["sample"],"always_allowed":["platform_api"],"blocked":[{"count":-9007199254740993,"destination":"sample","last_seen":"2024-03-15T10:30:45.123+02:00"}],"blocked_available":false,"package_managers":true,"window_secs":-9007199254740993}',
+            '{"always_allowed":["platform_api"],"blocked":[{"count":-9007199254740993,"destination":"sample","last_seen":"2023-12-31T23:59:59.999-05:30"}],"blocked_available":false,"lists":["sample"],"window_secs":9007199254740993}',
         )
         call(
             client.code.sessions.retrieve_network,
@@ -355,5 +355,25 @@ class CodeSessionsTest(unittest.TestCase):
             requests,
             [
                 "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/retry"
+            ],
+        )
+
+    def test_retrieve_shell_output(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"cursor":-9007199254740993,"output":"sample","skipped":false}',
+        )
+        call(
+            client.code.sessions.retrieve_shell_output,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "command_id",
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/shell/command_id/output"
             ],
         )

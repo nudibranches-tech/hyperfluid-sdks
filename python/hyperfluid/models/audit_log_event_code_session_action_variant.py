@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventCodeSessionActionVariant(BaseModel):
-    """A member acted on a Code session they do not own (ADR-0074): an
+    """A member acted on a Code session they do not own: an
     environment owner deleting it, a teammate forking it. Ids and the
     action only; the actor is the enclosing request's `oauth_id`."""
 

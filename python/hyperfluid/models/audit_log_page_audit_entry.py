@@ -25,4 +25,4 @@ class AuditLogPageAuditEntry(BaseModel):
     Rows older than this were not searched."""
 
     next_cursor: str | None = None
-    """Pass back as `cursor` for the next page; `None` on the last page."""
+    """Pass back as `cursor` for the next page; absent on the last page."""

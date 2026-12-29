@@ -91,7 +91,7 @@ class AsyncAlertingMatrixBots(ApiBaseAsync):
         :param homeserver_url: Generic preset only (`https://…`); refused with Tchap, whose homeserver follows from the MXID.
         :param password_secret_id: Plaintext secret holding the bot account's password.
         :param recovery_key_secret_id: Plaintext secret holding the recovery key the account showed at setup.
-        :param user_id: The bot's MXID, e.g. `@bot-alerts:agent.dinum.tchap.gouv.fr`."""
+        :param user_id: The bot's MXID, e.g. `@bot-alerts:agent.example.tchap.gouv.fr`."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -183,7 +183,7 @@ class AsyncAlertingMatrixBots(ApiBaseAsync):
         :param homeserver_url: Generic preset only (`https://…`); refused with Tchap, whose homeserver follows from the MXID.
         :param password_secret_id: Plaintext secret holding the bot account's password.
         :param recovery_key_secret_id: Plaintext secret holding the recovery key the account showed at setup.
-        :param user_id: The bot's MXID, e.g. `@bot-alerts:agent.dinum.tchap.gouv.fr`."""
+        :param user_id: The bot's MXID, e.g. `@bot-alerts:agent.example.tchap.gouv.fr`."""
         response = await self._request(
             ApiRequest(
                 method="put",
@@ -373,7 +373,7 @@ class AlertingMatrixBots(ApiBaseSync):
         :param homeserver_url: Generic preset only (`https://…`); refused with Tchap, whose homeserver follows from the MXID.
         :param password_secret_id: Plaintext secret holding the bot account's password.
         :param recovery_key_secret_id: Plaintext secret holding the recovery key the account showed at setup.
-        :param user_id: The bot's MXID, e.g. `@bot-alerts:agent.dinum.tchap.gouv.fr`."""
+        :param user_id: The bot's MXID, e.g. `@bot-alerts:agent.example.tchap.gouv.fr`."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -465,7 +465,7 @@ class AlertingMatrixBots(ApiBaseSync):
         :param homeserver_url: Generic preset only (`https://…`); refused with Tchap, whose homeserver follows from the MXID.
         :param password_secret_id: Plaintext secret holding the bot account's password.
         :param recovery_key_secret_id: Plaintext secret holding the recovery key the account showed at setup.
-        :param user_id: The bot's MXID, e.g. `@bot-alerts:agent.dinum.tchap.gouv.fr`."""
+        :param user_id: The bot's MXID, e.g. `@bot-alerts:agent.example.tchap.gouv.fr`."""
         response = self._request(
             ApiRequest(
                 method="put",

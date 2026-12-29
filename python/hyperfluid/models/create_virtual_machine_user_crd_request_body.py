@@ -22,7 +22,7 @@ class CreateVirtualMachineUserCrdRequestBody(BaseModel):
     the account."""
 
     tags: list[str] | None = None
-    """User-defined tags (DB-only)."""
+    """User-defined tags, under the platform tag rule."""
 
 
 class _CreateVirtualMachineUserCrdRequestBodyParamRequired(t.TypedDict):
@@ -43,4 +43,4 @@ class CreateVirtualMachineUserCrdRequestBodyParam(
     the account."""
 
     tags: list[str]
-    """User-defined tags (DB-only)."""
+    """User-defined tags, under the platform tag rule."""

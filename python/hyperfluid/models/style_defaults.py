@@ -8,7 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class StyleDefaults(BaseModel):
-    """What the Yggdrasil UI ships, parsed from its `tokens.css` ([`values::StyleDefaults::shipped`])."""
+    """What the Yggdrasil UI ships, parsed from its `tokens.css` (`shipped`)."""
 
     colors: dict[str, str]
 

@@ -111,7 +111,7 @@ class AsyncNextflowRuns(ApiBaseAsync):
         """`POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs`.
 
         :param cleanup: Delete intermediate work files when the run succeeds.
-        :param name: The run's name (also the `NextflowRun` CR name). When omitted, one is generated from the pipeline's repository slug plus a short random suffix.
+        :param name: The run's name. When omitted, one is generated from the pipeline's repository slug plus a short random suffix.
         :param params: Pipeline parameters as a JSON object, passed with `-params-file`.
         :param pipeline: A hosted-project shorthand (`nf-core/rnaseq`) or an `https://` repository URL.
         :param profiles: Config profiles (`-profile`).
@@ -404,7 +404,7 @@ class NextflowRuns(ApiBaseSync):
         """`POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs`.
 
         :param cleanup: Delete intermediate work files when the run succeeds.
-        :param name: The run's name (also the `NextflowRun` CR name). When omitted, one is generated from the pipeline's repository slug plus a short random suffix.
+        :param name: The run's name. When omitted, one is generated from the pipeline's repository slug plus a short random suffix.
         :param params: Pipeline parameters as a JSON object, passed with `-params-file`.
         :param pipeline: A hosted-project shorthand (`nf-core/rnaseq`) or an `https://` repository URL.
         :param profiles: Config profiles (`-profile`).

@@ -108,10 +108,8 @@ class AsyncDevWorkstationsFiles(ApiBaseAsync):
     ) -> WorkstationSearchResponse:
         """Search the text of the files of one clone.
 
-        One read-exec permit per workstation is held for the whole search; a
-        request waits up to 5 s for it before it is answered 429, so a fan-out over
-        several clones queues instead of failing. The clone must still be the
-        registered repository.
+        A request waits up to 5 s while another one reads the same workstation, then is
+        answered 429. The clone must still be a registered repository.
 
         :param q: The text to find: 1 to 256 characters, no line break. A plain string unless `regex` is set.
         :param repo: Clone directory of the repository to search, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary one.
@@ -243,10 +241,8 @@ class DevWorkstationsFiles(ApiBaseSync):
     ) -> WorkstationSearchResponse:
         """Search the text of the files of one clone.
 
-        One read-exec permit per workstation is held for the whole search; a
-        request waits up to 5 s for it before it is answered 429, so a fan-out over
-        several clones queues instead of failing. The clone must still be the
-        registered repository.
+        A request waits up to 5 s while another one reads the same workstation, then is
+        answered 429. The clone must still be a registered repository.
 
         :param q: The text to find: 1 to 256 characters, no line break. A plain string unless `regex` is set.
         :param repo: Clone directory of the repository to search, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary one.

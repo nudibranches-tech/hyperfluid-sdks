@@ -8,6 +8,8 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .mirror_state_response import MirrorStateResponse
+    from .workload_egress import WorkloadEgress
+    from .workload_egress_status import WorkloadEgressStatus
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -23,16 +25,20 @@ class RegistryProxyResponse(BaseModel):
 
     credentials_secret: str | None = None
 
+    egress: WorkloadEgress | None = None
+
+    egress_status: WorkloadEgressStatus | None = None
+
     message: str | None = None
-    """Why the proxy is not ready, or the last reconcile message."""
+    """Why the proxy is not ready, or its last status message."""
 
     mirror: MirrorStateResponse | None = None
 
     outbound_proxy_url: str | None = None
 
     pull_prefix: str | None = None
-    """The reference prefix clients pull through, once reconciled:
+    """The reference prefix clients pull through, once the proxy is ready:
     `<org>.rg.<base>/<harbor>/proxy-<name>/`."""
 
     reference_host: str | None = None
-    """Host the upstream's images are named with (`docker.io`), once reconciled."""
+    """Host the upstream's images are named with (`docker.io`), once the proxy is ready."""

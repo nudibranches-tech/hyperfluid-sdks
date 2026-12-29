@@ -19,8 +19,8 @@ class SpecRole(BaseModel):
     """One to five short phrases."""
 
     devices: list[str] | None = None
-    """`desktop`, `tablet`, `phone`. None written reads desktop and tablet; that default is never
-    written into the file."""
+    """`desktop`, `tablet`, `phone`. When none is written, the Screen has desktop and tablet; that
+    default is never written into the file."""
 
     group: str | None = None
     """The directory group its people are in: informative until the template has sign-in."""
@@ -39,8 +39,8 @@ class SpecRoleParam(_SpecRoleParamRequired, total=False):
     """One to five short phrases."""
 
     devices: list[str]
-    """`desktop`, `tablet`, `phone`. None written reads desktop and tablet; that default is never
-    written into the file."""
+    """`desktop`, `tablet`, `phone`. When none is written, the Screen has desktop and tablet; that
+    default is never written into the file."""
 
     group: str | None
     """The directory group its people are in: informative until the template has sign-in."""

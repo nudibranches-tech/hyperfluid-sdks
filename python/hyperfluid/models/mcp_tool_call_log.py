@@ -16,7 +16,7 @@ class McpToolCallLog(BaseModel):
     """An agent called a tool on the organization's MCP server."""
 
     actor: UUID
-    """The signed-in user's Keycloak subject."""
+    """The signed-in user's identity subject."""
 
     arguments: dict[str, t.Any]
     """The tool's arguments, redacted."""

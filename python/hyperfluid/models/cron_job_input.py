@@ -18,10 +18,7 @@ class CronJobInput(BaseModel):
     """Runs the app's container to completion on a schedule, instead of serving
     traffic. Setting it makes the app a CronJob: it must listen on no port, not
     be exposed to the internet, and have neither autoscaling, custom domains, a
-    health check nor metrics.
-
-    Every field but `schedule` is optional and, when left out, takes the platform
-    default at reconcile time (`Forbid`, 1 retry, no deadline, not suspended)."""
+    health check nor metrics."""
 
     schedule: str
     """Cron expression with five fields (minute hour day-of-month month

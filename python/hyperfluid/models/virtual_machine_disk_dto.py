@@ -32,4 +32,4 @@ class VirtualMachineDiskDto(BaseModel):
     """Why the attachment is in this state, when it has a reason."""
 
     volume_id: UUID | None = None
-    """The volume's console id, once the operator has registered it."""
+    """The volume's console id, once the platform has registered it."""

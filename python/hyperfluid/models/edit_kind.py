@@ -6,7 +6,7 @@ from ..serialization import StrEnum
 
 class EditKind(StrEnum):
     """The kinds an in-place edit writes: the functional items the drafted Spec carries, and on the
-    technical half the entities (with their fields) and the decisions (UX revision W3-E)."""
+    technical half the entities (with their fields) and the decisions."""
 
     NEED = "need"
     RULE = "rule"

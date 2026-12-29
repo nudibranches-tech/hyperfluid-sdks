@@ -10,11 +10,7 @@ from ..serialization import BaseModel
 @dataclasses.dataclass(kw_only=True)
 class Finding(BaseModel):
     """One compacted finding — the shape both `compact_findings` callers (the
-    console's `WorkloadVulnerability` DTO, and any future consumer) mirror.
-
-    The scoring fields (ADR-0055 §1) are optional on the wire: rows written
-    before they existed, and scanners that do not report them, read back as
-    `None`/empty rather than failing to deserialize."""
+    console's `WorkloadVulnerability` DTO, and any future consumer) mirror."""
 
     id: str
     """`VulnerabilityID`, e.g. `CVE-2024-12345`."""
@@ -31,8 +27,7 @@ class Finding(BaseModel):
     from — the enclosing `Results[]` entry's `Target`, not per-finding."""
 
     cvss_score: float | None = None
-    """Highest relevant CVSS base score (v4 or v3), see
-    [`crate::workload_security::scan_report`] for the source order."""
+    """Highest relevant CVSS base score (v4 or v3)."""
 
     cvss_vector: str | None = None
     """The vector that score came from, e.g. `CVSS:3.1/AV:N/AC:L/PR:N/…`."""

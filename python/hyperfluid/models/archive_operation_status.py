@@ -11,9 +11,10 @@ class ArchiveOperationStatus(StrEnum):
     PROCESSING = "processing"
     COMPLETED = "completed"
     FAILED = "failed"
+    EXPIRED = "expired"
 
 
 ArchiveOperationStatusLiteral: t.TypeAlias = t.Literal[
-    "pending", "processing", "completed", "failed"
+    "pending", "processing", "completed", "failed", "expired"
 ]
 """The values of :class:`ArchiveOperationStatus`, which arguments take as plain strings too."""

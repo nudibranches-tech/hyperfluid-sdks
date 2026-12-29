@@ -9,9 +9,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class Harbor(BaseModel):
-    """A harbor is a collection of [DataDocks](super::datadock::Datadock)
-    Each harbor belongs to an [Org](super::org::Org)
-    Each harbor has an owner who is a [User](super::user::User)"""
+    """An environment: it groups data docks, belongs to an organization and has an owner."""
 
     id: UUID
 

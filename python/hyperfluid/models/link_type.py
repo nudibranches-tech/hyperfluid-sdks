@@ -17,7 +17,7 @@ class LinkType(BaseModel):
     api_name: str
 
     cardinality: str
-    """One of [`LINK_CARDINALITIES`]."""
+    """`one_to_one`, `one_to_many` or `many_to_many`."""
 
     created_at: datetime
 

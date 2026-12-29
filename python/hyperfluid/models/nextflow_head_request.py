@@ -9,7 +9,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class NextflowHeadRequest(BaseModel):
-    """Head pod sizing. `None` fields resolve to the platform default."""
+    """Head pod sizing. Absent fields resolve to the platform default."""
 
     cpu: str | None = None
 

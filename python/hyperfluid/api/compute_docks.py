@@ -31,6 +31,7 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
+    serialize_query_params,
 )
 
 if t.TYPE_CHECKING:
@@ -227,12 +228,12 @@ class AsyncComputeDocks(ApiBaseAsync):
     ) -> PatchComputeDockCrdResponse:
         """`PATCH /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd`.
 
-        :param description: Optional description (DB-only, not stored in CRD).
-        :param enabled: Suspend (`false`) or resume (`true`) the cluster. `None` leaves it as-is.
-        :param home_size: Replace the shared `/home` size (K8s `Quantity`). `None` leaves it as-is.
-        :param partitions: Replace the partition set (full replace). `None` leaves it as-is; an empty array is rejected — a dock must keep at least one partition.  Note: dropping a name does NOT delete its NodeSet — the compute nodes keep running (and billing) until the operator prunes the now- unreferenced NodeSet on its own schedule. The response's `orphaned_partitions` lists every name this call dropped so the caller never mistakes "removed from spec" for "torn down".
-        :param tags: User-defined tags (DB-only, not stored in CRD).
-        :param version: Replace the Slinky image tag. `None` leaves it as-is."""
+        :param description: Optional description.
+        :param enabled: Suspend (`false`) or resume (`true`) the cluster. Absent leaves it as-is.
+        :param home_size: Replace the shared `/home` size (K8s `Quantity`). Absent leaves it as-is.
+        :param partitions: Replace the partition set (full replace). Absent leaves it as-is; an empty array is rejected — a dock must keep at least one partition.
+        :param tags: User-defined tags, under the platform tag rule; a tag already stored on the dock is accepted as it is.
+        :param version: Replace the Slurm image tag. Absent leaves it as-is."""
         response = await self._request(
             ApiRequest(
                 method="patch",
@@ -275,13 +276,16 @@ class AsyncComputeDocks(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[ComputeDockResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -294,6 +298,11 @@ class AsyncComputeDocks(ApiBaseAsync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -340,21 +349,21 @@ class AsyncComputeDocks(ApiBaseAsync):
     ) -> ComputeDockResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks/crd`.
 
-        :param accounting_enabled: Whether to run `slurmdbd` accounting (`sacct` history). Off by default, and only honoured on a cluster whose operator is configured with an accounting database (ADR-0040).
-        :param description: Optional description (DB-only, not stored in the CRD).
-        :param enabled: When false, the operator suspends the cluster. Defaults to true.
+        :param accounting_enabled: Whether to run `slurmdbd` accounting (`sacct` history). Off by default, and only honoured where the platform has an accounting database.
+        :param description: Optional description.
+        :param enabled: When false, the cluster is created suspended. Defaults to true.
         :param home_size: Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`).
-        :param home_storage_class: RWX StorageClass for `/home`. Falls back to the operator default. Under the `Enforced` volume catalogue the class must belong to a backend granted to the environment (else 422); prefer `volume_backend`. Mutually exclusive with `volume_backend`.
+        :param home_storage_class: RWX StorageClass for `/home`. Falls back to the platform default. Under the `Enforced` volume catalogue the class must belong to a backend granted to the environment (else 422); prefer `volume_backend`. Mutually exclusive with `volume_backend`.
         :param login_enabled: Whether to run an SSH login node. Defaults to true.
         :param login_replicas: Number of load-balanced login replicas.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
-        :param oci_jobs: Let jobs run inside their own OCI image via Pyxis/enroot (`srun --container-image=...`). Off by default (ADR-0041).
+        :param oci_jobs: Let jobs run inside their own OCI image via Pyxis/enroot (`srun --container-image=...`). Off by default.
         :param partitions: Compute partitions. At least one is required.
         :param rest_api_enabled: Whether to run `slurmrestd` (REST submission). Defaults to true.
         :param rest_api_replicas: Number of `slurmrestd` replicas.
-        :param tags: User-defined tags (DB-only, not stored in the CRD).
-        :param version: Slinky image tag shared by all Slurm components. When omitted the operator uses its configured default.
-        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for `/home`, which needs `ReadWriteMany`. Absent, the platform resolves the default when the dock is reconciled and nothing is stored. Mutually exclusive with `home_storage_class`; `403` when the backend is not granted to the environment, `422` when it is not ready or is not `ReadWriteMany`."""
+        :param tags: User-defined tags, under the platform tag rule.
+        :param version: Slurm image tag shared by all components. When omitted, the platform uses its default.
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for `/home`, which needs `ReadWriteMany`. Absent, the platform chooses the default. Mutually exclusive with `home_storage_class`; `403` when the backend is not granted to the environment, `422` when it is not ready or is not `ReadWriteMany`."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -602,12 +611,12 @@ class ComputeDocks(ApiBaseSync):
     ) -> PatchComputeDockCrdResponse:
         """`PATCH /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd`.
 
-        :param description: Optional description (DB-only, not stored in CRD).
-        :param enabled: Suspend (`false`) or resume (`true`) the cluster. `None` leaves it as-is.
-        :param home_size: Replace the shared `/home` size (K8s `Quantity`). `None` leaves it as-is.
-        :param partitions: Replace the partition set (full replace). `None` leaves it as-is; an empty array is rejected — a dock must keep at least one partition.  Note: dropping a name does NOT delete its NodeSet — the compute nodes keep running (and billing) until the operator prunes the now- unreferenced NodeSet on its own schedule. The response's `orphaned_partitions` lists every name this call dropped so the caller never mistakes "removed from spec" for "torn down".
-        :param tags: User-defined tags (DB-only, not stored in CRD).
-        :param version: Replace the Slinky image tag. `None` leaves it as-is."""
+        :param description: Optional description.
+        :param enabled: Suspend (`false`) or resume (`true`) the cluster. Absent leaves it as-is.
+        :param home_size: Replace the shared `/home` size (K8s `Quantity`). Absent leaves it as-is.
+        :param partitions: Replace the partition set (full replace). Absent leaves it as-is; an empty array is rejected — a dock must keep at least one partition.
+        :param tags: User-defined tags, under the platform tag rule; a tag already stored on the dock is accepted as it is.
+        :param version: Replace the Slurm image tag. Absent leaves it as-is."""
         response = self._request(
             ApiRequest(
                 method="patch",
@@ -650,13 +659,16 @@ class ComputeDocks(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[ComputeDockResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -669,6 +681,11 @@ class ComputeDocks(ApiBaseSync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -715,21 +732,21 @@ class ComputeDocks(ApiBaseSync):
     ) -> ComputeDockResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks/crd`.
 
-        :param accounting_enabled: Whether to run `slurmdbd` accounting (`sacct` history). Off by default, and only honoured on a cluster whose operator is configured with an accounting database (ADR-0040).
-        :param description: Optional description (DB-only, not stored in the CRD).
-        :param enabled: When false, the operator suspends the cluster. Defaults to true.
+        :param accounting_enabled: Whether to run `slurmdbd` accounting (`sacct` history). Off by default, and only honoured where the platform has an accounting database.
+        :param description: Optional description.
+        :param enabled: When false, the cluster is created suspended. Defaults to true.
         :param home_size: Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`).
-        :param home_storage_class: RWX StorageClass for `/home`. Falls back to the operator default. Under the `Enforced` volume catalogue the class must belong to a backend granted to the environment (else 422); prefer `volume_backend`. Mutually exclusive with `volume_backend`.
+        :param home_storage_class: RWX StorageClass for `/home`. Falls back to the platform default. Under the `Enforced` volume catalogue the class must belong to a backend granted to the environment (else 422); prefer `volume_backend`. Mutually exclusive with `volume_backend`.
         :param login_enabled: Whether to run an SSH login node. Defaults to true.
         :param login_replicas: Number of load-balanced login replicas.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
-        :param oci_jobs: Let jobs run inside their own OCI image via Pyxis/enroot (`srun --container-image=...`). Off by default (ADR-0041).
+        :param oci_jobs: Let jobs run inside their own OCI image via Pyxis/enroot (`srun --container-image=...`). Off by default.
         :param partitions: Compute partitions. At least one is required.
         :param rest_api_enabled: Whether to run `slurmrestd` (REST submission). Defaults to true.
         :param rest_api_replicas: Number of `slurmrestd` replicas.
-        :param tags: User-defined tags (DB-only, not stored in the CRD).
-        :param version: Slinky image tag shared by all Slurm components. When omitted the operator uses its configured default.
-        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for `/home`, which needs `ReadWriteMany`. Absent, the platform resolves the default when the dock is reconciled and nothing is stored. Mutually exclusive with `home_storage_class`; `403` when the backend is not granted to the environment, `422` when it is not ready or is not `ReadWriteMany`."""
+        :param tags: User-defined tags, under the platform tag rule.
+        :param version: Slurm image tag shared by all components. When omitted, the platform uses its default.
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for `/home`, which needs `ReadWriteMany`. Absent, the platform chooses the default. Mutually exclusive with `home_storage_class`; `403` when the backend is not granted to the environment, `422` when it is not ready or is not `ReadWriteMany`."""
         response = self._request(
             ApiRequest(
                 method="post",

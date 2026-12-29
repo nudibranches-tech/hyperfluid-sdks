@@ -30,6 +30,7 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
+    serialize_query_params,
 )
 from .nextflow_runs import (
     AsyncNextflowRuns,
@@ -66,13 +67,16 @@ class AsyncNextflow(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[NextflowResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -85,6 +89,11 @@ class AsyncNextflow(ApiBaseAsync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -130,12 +139,12 @@ class AsyncNextflow(ApiBaseAsync):
     ) -> NextflowResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/crd`.
 
-        :param buckets: Harbor buckets the head may read and write (ADR-0050 §6).
-        :param config: Nextflow configuration applied to every run of the environment. Capped at `validation::MAX_CONFIG_BYTES`.
-        :param description: Optional description (DB-only, not stored in the CRD).
-        :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen. Also the environment's CR name, so it must compose into a task namespace under 63 characters.
-        :param runtime_image: Override the platform Nextflow runtime image. When omitted, the operator-default image is used. Replaces the platform image wholesale, including its launch wrapper and plugin allowlist.
-        :param tags: User-defined tags (DB-only, not stored in the CRD). At most 20, each at most 64 characters."""
+        :param buckets: Harbor buckets the head may read and write.
+        :param config: Nextflow configuration applied to every run of the environment. At most 64 KiB.
+        :param description: Optional description.
+        :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
+        :param runtime_image: Override the platform Nextflow runtime image. When omitted, the platform's image is used. Replaces the platform image wholesale, including its launch wrapper and plugin allowlist.
+        :param tags: User-defined tags, under the platform tag rule: at most 20, each 1 to 64 bytes."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -353,9 +362,9 @@ class AsyncNextflow(ApiBaseAsync):
 
         :param buckets: Replace the environment's bucket list. Omitted = unchanged; an empty list clears it.
         :param config: Replace the environment's Nextflow config text. Omitted = unchanged; `null` (or an empty string) clears it.
-        :param description: Optional description (DB-only, not stored in the CRD).
+        :param description: Optional description.
         :param runtime_image: Override the platform Nextflow runtime image. Omitted = unchanged; `null` (or an empty string) clears the pin back to the platform default.
-        :param tags: User-defined tags (DB-only, not stored in the CRD). At most 20, each at most 64 characters."""
+        :param tags: User-defined tags, under the platform tag rule: at most 20, each 1 to 64 bytes; the tags already stored are accepted as they are."""
         await self._request(
             ApiRequest(
                 method="patch",
@@ -432,13 +441,16 @@ class Nextflow(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[NextflowResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -451,6 +463,11 @@ class Nextflow(ApiBaseSync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -496,12 +513,12 @@ class Nextflow(ApiBaseSync):
     ) -> NextflowResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/crd`.
 
-        :param buckets: Harbor buckets the head may read and write (ADR-0050 §6).
-        :param config: Nextflow configuration applied to every run of the environment. Capped at `validation::MAX_CONFIG_BYTES`.
-        :param description: Optional description (DB-only, not stored in the CRD).
-        :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen. Also the environment's CR name, so it must compose into a task namespace under 63 characters.
-        :param runtime_image: Override the platform Nextflow runtime image. When omitted, the operator-default image is used. Replaces the platform image wholesale, including its launch wrapper and plugin allowlist.
-        :param tags: User-defined tags (DB-only, not stored in the CRD). At most 20, each at most 64 characters."""
+        :param buckets: Harbor buckets the head may read and write.
+        :param config: Nextflow configuration applied to every run of the environment. At most 64 KiB.
+        :param description: Optional description.
+        :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
+        :param runtime_image: Override the platform Nextflow runtime image. When omitted, the platform's image is used. Replaces the platform image wholesale, including its launch wrapper and plugin allowlist.
+        :param tags: User-defined tags, under the platform tag rule: at most 20, each 1 to 64 bytes."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -719,9 +736,9 @@ class Nextflow(ApiBaseSync):
 
         :param buckets: Replace the environment's bucket list. Omitted = unchanged; an empty list clears it.
         :param config: Replace the environment's Nextflow config text. Omitted = unchanged; `null` (or an empty string) clears it.
-        :param description: Optional description (DB-only, not stored in the CRD).
+        :param description: Optional description.
         :param runtime_image: Override the platform Nextflow runtime image. Omitted = unchanged; `null` (or an empty string) clears the pin back to the platform default.
-        :param tags: User-defined tags (DB-only, not stored in the CRD). At most 20, each at most 64 characters."""
+        :param tags: User-defined tags, under the platform tag rule: at most 20, each 1 to 64 bytes; the tags already stored are accepted as they are."""
         self._request(
             ApiRequest(
                 method="patch",

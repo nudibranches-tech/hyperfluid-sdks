@@ -23,6 +23,7 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
+    serialize_query_params,
 )
 
 if t.TYPE_CHECKING:
@@ -44,13 +45,16 @@ class AsyncAppInstances(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[AppInstanceResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -63,6 +67,11 @@ class AsyncAppInstances(ApiBaseAsync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -88,6 +97,7 @@ class AsyncAppInstances(ApiBaseAsync):
         ]
         | None = None,
         parameters: t.Any = None,
+        tags: builtins.list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -96,9 +106,10 @@ class AsyncAppInstances(ApiBaseAsync):
     ) -> AppInstanceResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/crd`.
 
-        :param custom_domains: Custom domains to attach at install time, each to the template's public ContainerApp (a `ContainerApp` component declaring `network.host`) it names. Optional, at most 8.  An initial value: the operator adds them once, after which each app's Network tab owns its list. Each must be covered by a verified domain (Organization → Domains) and not be used by another app, exactly as on the Network tab.
-        :param parameters: Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`. Validation against the declared parameter schema happens in the operator.
-        :param slug: DNS-1123 slug — also the CRD object name in the org namespace, and the initial display name (override later via `PATCH .../app-instances/{slug}`).
+        :param custom_domains: Custom domains to attach at install time, each to the template's public ContainerApp (a `ContainerApp` component declaring `network.host`) it names. Optional, at most 8.
+        :param parameters: Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`. Validation against the declared parameter schema happens in the platform.
+        :param slug: DNS-1123 slug, also the initial display name (override later via `PATCH .../app-instances/{slug}`).
+        :param tags: Tags on the installed app, under the platform tag rule. Absent stores none.
         :param template_name: Name of the `AppTemplate` to instantiate.
         :param template_version: Semver version declared in `AppTemplate.spec.metadata.version`."""
         response = await self._request(
@@ -118,6 +129,7 @@ class AsyncAppInstances(ApiBaseAsync):
                         custom_domains=custom_domains,
                         parameters=parameters,
                         slug=slug,
+                        tags=tags,
                         template_name=template_name,
                         template_version=template_version,
                     ),
@@ -190,7 +202,7 @@ class AsyncAppInstances(ApiBaseAsync):
         """`PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}`.
 
         :param description: Optional free-text description. Pass `null` to clear an existing description.
-        :param tags: Replacement tag list. Pass an empty array to clear all tags."""
+        :param tags: Replacement tag list, under the platform tag rule: at most 20, none blank, each at most 64 bytes, none reserved for the platform. A tag already stored on the instance is accepted as it is. Pass an empty array to clear all tags."""
         response = await self._request(
             ApiRequest(
                 method="patch",
@@ -285,13 +297,16 @@ class AppInstances(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[AppInstanceResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -304,6 +319,11 @@ class AppInstances(ApiBaseSync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -329,6 +349,7 @@ class AppInstances(ApiBaseSync):
         ]
         | None = None,
         parameters: t.Any = None,
+        tags: builtins.list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -337,9 +358,10 @@ class AppInstances(ApiBaseSync):
     ) -> AppInstanceResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/crd`.
 
-        :param custom_domains: Custom domains to attach at install time, each to the template's public ContainerApp (a `ContainerApp` component declaring `network.host`) it names. Optional, at most 8.  An initial value: the operator adds them once, after which each app's Network tab owns its list. Each must be covered by a verified domain (Organization → Domains) and not be used by another app, exactly as on the Network tab.
-        :param parameters: Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`. Validation against the declared parameter schema happens in the operator.
-        :param slug: DNS-1123 slug — also the CRD object name in the org namespace, and the initial display name (override later via `PATCH .../app-instances/{slug}`).
+        :param custom_domains: Custom domains to attach at install time, each to the template's public ContainerApp (a `ContainerApp` component declaring `network.host`) it names. Optional, at most 8.
+        :param parameters: Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`. Validation against the declared parameter schema happens in the platform.
+        :param slug: DNS-1123 slug, also the initial display name (override later via `PATCH .../app-instances/{slug}`).
+        :param tags: Tags on the installed app, under the platform tag rule. Absent stores none.
         :param template_name: Name of the `AppTemplate` to instantiate.
         :param template_version: Semver version declared in `AppTemplate.spec.metadata.version`."""
         response = self._request(
@@ -359,6 +381,7 @@ class AppInstances(ApiBaseSync):
                         custom_domains=custom_domains,
                         parameters=parameters,
                         slug=slug,
+                        tags=tags,
                         template_name=template_name,
                         template_version=template_version,
                     ),
@@ -431,7 +454,7 @@ class AppInstances(ApiBaseSync):
         """`PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}`.
 
         :param description: Optional free-text description. Pass `null` to clear an existing description.
-        :param tags: Replacement tag list. Pass an empty array to clear all tags."""
+        :param tags: Replacement tag list, under the platform tag rule: at most 20, none blank, each at most 64 bytes, none reserved for the platform. A tag already stored on the instance is accepted as it is. Pass an empty array to clear all tags."""
         response = self._request(
             ApiRequest(
                 method="patch",

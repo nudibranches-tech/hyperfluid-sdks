@@ -17,8 +17,8 @@ class DropReasonCount(BaseModel):
     """The reason is a policy denial: the drop a missing link causes."""
 
     reason: str
-    """Cilium's own value; the UI translates the ones it knows and shows the
-    raw value otherwise."""
+    """The reason as the network layer names it. A client translates the ones it knows and shows
+    the raw value otherwise."""
 
     last_seen: datetime | None = None
     """The end of the last window with a drop of this reason."""

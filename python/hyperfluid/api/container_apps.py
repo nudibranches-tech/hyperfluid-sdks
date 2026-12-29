@@ -194,7 +194,7 @@ class AsyncContainerApps(ApiBaseAsync):
 
         :param description: Optional free-text description, at most 1000 characters. Pass `null` (or a blank value) to clear an existing description.
         :param name: Human-readable display name. Must not be empty when provided; at most 255 characters.
-        :param tags: Replacement tag list: at most 20, none blank, each at most 64 characters. Pass an empty array to clear all tags."""
+        :param tags: Replacement tag list, under the platform tag rule: at most 20, none blank, each at most 64 bytes, none reserved for the platform. A tag already stored on the app is accepted as it is. Pass an empty array to clear all tags."""
         response = await self._request(
             ApiRequest(
                 method="patch",
@@ -308,13 +308,16 @@ class AsyncContainerApps(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[ContainerAppResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -327,6 +330,11 @@ class AsyncContainerApps(ApiBaseAsync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -647,7 +655,7 @@ class ContainerApps(ApiBaseSync):
 
         :param description: Optional free-text description, at most 1000 characters. Pass `null` (or a blank value) to clear an existing description.
         :param name: Human-readable display name. Must not be empty when provided; at most 255 characters.
-        :param tags: Replacement tag list: at most 20, none blank, each at most 64 characters. Pass an empty array to clear all tags."""
+        :param tags: Replacement tag list, under the platform tag rule: at most 20, none blank, each at most 64 bytes, none reserved for the platform. A tag already stored on the app is accepted as it is. Pass an empty array to clear all tags."""
         response = self._request(
             ApiRequest(
                 method="patch",
@@ -761,13 +769,16 @@ class ContainerApps(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[ContainerAppResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -780,6 +791,11 @@ class ContainerApps(ApiBaseSync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },

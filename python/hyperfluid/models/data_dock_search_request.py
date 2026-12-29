@@ -6,6 +6,9 @@ import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
+if t.TYPE_CHECKING:
+    from .data_dock_search_filter import DataDockSearchFilter, DataDockSearchFilterParam
+
 
 @dataclasses.dataclass(kw_only=True)
 class DataDockSearchRequest(BaseModel):
@@ -28,25 +31,24 @@ class DataDockSearchRequest(BaseModel):
     table: str
     """Table to search."""
 
+    filters: (
+        t.Sequence[DataDockSearchFilter | DataDockSearchFilterParam] | None | Unset
+    ) = UNSET
+    """Optional conditions on columns of the table, at most 20. A result meets
+    all of them."""
+
     limit: int | None | Unset = UNSET
     """Final number of results (default 20, max 100)."""
 
     max_bytes: int | None | Unset = UNSET
     """Optional byte budget for the returned records. Whole records are dropped from
     the tail of the ranking until the set fits, while `total` keeps reporting how
-    many matched — so a caller can tell a bounded set from an exhausted one.
-
-    Why a byte budget as well as `limit`: rows have no fixed size, so a count
-    cannot express "fit in what I can read". A dozen hits are a few kilobytes on a
-    corpus of notes and 60 KB on a corpus of PDFs. The budget belongs to the
-    consumer — how much context it has — rather than to the data (#3234).
-
-    Omit it for the previous behaviour: unbounded, however large the documents are."""
+    many matched — so a caller can tell a bounded set from an exhausted one."""
 
     return_columns: list[str] | None | Unset = UNSET
     """Columns each returned record carries; defaults to `columns`. List what a
     reader needs beside the searched text, such as a document name or an id.
-    A row's `rls_labels` are never returned (#3788)."""
+    A row's `rls_labels` are never returned."""
 
 
 class _DataDockSearchRequestParamRequired(t.TypedDict):
@@ -69,22 +71,19 @@ class _DataDockSearchRequestParamRequired(t.TypedDict):
 class DataDockSearchRequestParam(_DataDockSearchRequestParamRequired, total=False):
     """The JSON of :class:`DataDockSearchRequest` as a dict, keyed by its JSON names: methods take either."""
 
+    filters: t.Sequence[DataDockSearchFilter | DataDockSearchFilterParam] | None
+    """Optional conditions on columns of the table, at most 20. A result meets
+    all of them."""
+
     limit: int | None
     """Final number of results (default 20, max 100)."""
 
     max_bytes: int | None
     """Optional byte budget for the returned records. Whole records are dropped from
     the tail of the ranking until the set fits, while `total` keeps reporting how
-    many matched — so a caller can tell a bounded set from an exhausted one.
-
-    Why a byte budget as well as `limit`: rows have no fixed size, so a count
-    cannot express "fit in what I can read". A dozen hits are a few kilobytes on a
-    corpus of notes and 60 KB on a corpus of PDFs. The budget belongs to the
-    consumer — how much context it has — rather than to the data (#3234).
-
-    Omit it for the previous behaviour: unbounded, however large the documents are."""
+    many matched — so a caller can tell a bounded set from an exhausted one."""
 
     return_columns: list[str] | None
     """Columns each returned record carries; defaults to `columns`. List what a
     reader needs beside the searched text, such as a document name or an id.
-    A row's `rls_labels` are never returned (#3788)."""
+    A row's `rls_labels` are never returned."""

@@ -35,7 +35,7 @@ class CreatePipelineRequestV2SharePointVariant(BaseModel):
     type: t.Literal["share_point"] = "share_point"
 
     bucket_name: str | None | Unset = UNSET
-    """HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+    """Name of the destination bucket (must be Ready). Exactly one of `bucket_name` and
     `external_destination` is required."""
 
     decision: DecideStepConfig | DecideStepConfigParam | None | Unset = UNSET
@@ -69,7 +69,7 @@ class CreatePipelineRequestV2SharePointVariantParam(
     """The JSON of :class:`CreatePipelineRequestV2SharePointVariant` as a dict, keyed by its JSON names: methods take either."""
 
     bucket_name: str | None
-    """HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+    """Name of the destination bucket (must be Ready). Exactly one of `bucket_name` and
     `external_destination` is required."""
 
     decision: DecideStepConfig | DecideStepConfigParam | None

@@ -25,5 +25,5 @@ class RequirementsTally(BaseModel):
     passing_on_staging: int | None = None
 
     passing_tests: int | None = None
-    """Examples with a passing test in the release's Build (W1-C binds tests to Examples; absent
-    until then)."""
+    """Examples with a passing test in the release's Build. Absent when the tests are not tied to
+    Examples."""

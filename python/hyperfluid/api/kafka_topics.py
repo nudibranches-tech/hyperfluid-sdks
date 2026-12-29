@@ -3,16 +3,15 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
 from .. import models as _models
 from ..models import (
-    CreateKafkaHfTopicRequest,
-    KafkaHfTopicResponse,
-    UpdateKafkaHfTopicRequest,
+    KafkaBrokerOverview,
 )
-from ..serialization import UNSET, Unset, to_json_value
+from ..serialization import UNSET, Unset
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
     ApiBaseAsync,
@@ -21,11 +20,19 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
-    serialize_query_params,
 )
-
-if t.TYPE_CHECKING:
-    pass
+from .kafka_topics_live_topics import (
+    AsyncKafkaTopicsLiveTopics,
+    AsyncKafkaTopicsLiveTopicsWithRawResponse,
+    KafkaTopicsLiveTopics,
+    KafkaTopicsLiveTopicsWithRawResponse,
+)
+from .kafka_topics_topics import (
+    AsyncKafkaTopicsTopics,
+    AsyncKafkaTopicsTopicsWithRawResponse,
+    KafkaTopicsTopics,
+    KafkaTopicsTopicsWithRawResponse,
+)
 
 
 class AsyncKafkaTopics(ApiBaseAsync):
@@ -36,115 +43,35 @@ class AsyncKafkaTopics(ApiBaseAsync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncKafkaTopicsWithRawResponse(self)
 
-    async def list_kafka_service_topics(
+    @functools.cached_property
+    def live_topics(self) -> AsyncKafkaTopicsLiveTopics:
+        """The live topics API."""
+        return AsyncKafkaTopicsLiveTopics(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def topics(self) -> AsyncKafkaTopicsTopics:
+        """The topics API."""
+        return AsyncKafkaTopicsTopics(self._cfg, self._httpx_client)
+
+    async def retrieve_kafka_service_broker(
         self,
         kafka_service_id: UUID,
         *,
-        limit: int | None = None,
-        offset: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> list[KafkaHfTopicResponse]:
-        """`GET /api/v1/kafka-services/{kafka_service_id}/topics`."""
+    ) -> KafkaBrokerOverview:
+        """The cluster as the broker reports it. A broker that is stopped or sleeping answers 200 with
+        `reachability` set and the console's own counts."""
         response = await self._request(
             ApiRequest(
                 method="get",
-                path="/api/v1/kafka-services/{kafka_service_id}/topics",
+                path="/api/v1/kafka-services/{kafka_service_id}/broker",
                 path_params={
                     "kafka_service_id": encode_path_param(
                         "kafka_service_id", kafka_service_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "limit": limit,
-                        "offset": offset,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[KafkaHfTopicResponse])
-
-    async def create_kafka_service_topic(
-        self,
-        kafka_service_id: UUID,
-        *,
-        name: str,
-        config: dict[str, str] | None = None,
-        partitions: int | None = None,
-        replicas: int | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> KafkaHfTopicResponse:
-        """`POST /api/v1/kafka-services/{kafka_service_id}/topics`.
-
-        :param replicas: `None` = inherit the owning KafkaHFService's `replication_factor`."""
-        response = await self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/kafka-services/{kafka_service_id}/topics",
-                path_params={
-                    "kafka_service_id": encode_path_param(
-                        "kafka_service_id", kafka_service_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    CreateKafkaHfTopicRequest(
-                        config=config,
-                        name=name,
-                        partitions=partitions,
-                        replicas=replicas,
-                    ),
-                    CreateKafkaHfTopicRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, KafkaHfTopicResponse)
-
-    async def retrieve_kafka_service_topic(
-        self,
-        kafka_service_id: UUID,
-        topic_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> KafkaHfTopicResponse:
-        """`GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}",
-                path_params={
-                    "kafka_service_id": encode_path_param(
-                        "kafka_service_id", kafka_service_id, "simple", False
-                    ),
-                    "topic_id": encode_path_param(
-                        "topic_id", topic_id, "simple", False
                     ),
                 },
                 error_types={
@@ -157,113 +84,27 @@ class AsyncKafkaTopics(ApiBaseAsync):
                 max_retries=max_retries,
             )
         )
-        return decode_response(response, KafkaHfTopicResponse)
-
-    async def delete_kafka_service_topic(
-        self,
-        kafka_service_id: UUID,
-        topic_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}`."""
-        await self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}",
-                path_params={
-                    "kafka_service_id": encode_path_param(
-                        "kafka_service_id", kafka_service_id, "simple", False
-                    ),
-                    "topic_id": encode_path_param(
-                        "topic_id", topic_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
-    async def update_kafka_service_topic(
-        self,
-        kafka_service_id: UUID,
-        topic_id: UUID,
-        *,
-        config: dict[str, str] | None | Unset = UNSET,
-        partitions: int | None | Unset = UNSET,
-        replicas: int | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> KafkaHfTopicResponse:
-        """`PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}`.
-
-        :param config: Whole-map replace when present (not a deep merge).
-        :param replicas: Distinguish "field absent" (`None` = keep current value) from "field set to JSON `null`" (`Some(None)` = clear the override, reverting to inheriting the service's replication factor) — mirrors `UpdateKafkaHFServiceRequest`'s `cpu_request`/etc double-Option."""
-        response = await self._request(
-            ApiRequest(
-                method="patch",
-                path="/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}",
-                path_params={
-                    "kafka_service_id": encode_path_param(
-                        "kafka_service_id", kafka_service_id, "simple", False
-                    ),
-                    "topic_id": encode_path_param(
-                        "topic_id", topic_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    UpdateKafkaHfTopicRequest(
-                        config=config,
-                        partitions=partitions,
-                        replicas=replicas,
-                    ),
-                    UpdateKafkaHfTopicRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, KafkaHfTopicResponse)
+        return decode_response(response, KafkaBrokerOverview)
 
 
 class AsyncKafkaTopicsWithRawResponse:
     """The methods of :class:`AsyncKafkaTopics`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncKafkaTopics) -> None:
-        self.list_kafka_service_topics = async_to_raw_response_wrapper(
-            resource.list_kafka_service_topics
+        self._resource = resource
+        self.retrieve_kafka_service_broker = async_to_raw_response_wrapper(
+            resource.retrieve_kafka_service_broker
         )
-        self.create_kafka_service_topic = async_to_raw_response_wrapper(
-            resource.create_kafka_service_topic
-        )
-        self.retrieve_kafka_service_topic = async_to_raw_response_wrapper(
-            resource.retrieve_kafka_service_topic
-        )
-        self.delete_kafka_service_topic = async_to_raw_response_wrapper(
-            resource.delete_kafka_service_topic
-        )
-        self.update_kafka_service_topic = async_to_raw_response_wrapper(
-            resource.update_kafka_service_topic
-        )
+
+    @property
+    def live_topics(self) -> AsyncKafkaTopicsLiveTopicsWithRawResponse:
+        """The live topics API."""
+        return AsyncKafkaTopicsLiveTopicsWithRawResponse(self._resource.live_topics)
+
+    @property
+    def topics(self) -> AsyncKafkaTopicsTopicsWithRawResponse:
+        """The topics API."""
+        return AsyncKafkaTopicsTopicsWithRawResponse(self._resource.topics)
 
 
 class KafkaTopics(ApiBaseSync):
@@ -274,115 +115,35 @@ class KafkaTopics(ApiBaseSync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return KafkaTopicsWithRawResponse(self)
 
-    def list_kafka_service_topics(
+    @functools.cached_property
+    def live_topics(self) -> KafkaTopicsLiveTopics:
+        """The live topics API."""
+        return KafkaTopicsLiveTopics(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def topics(self) -> KafkaTopicsTopics:
+        """The topics API."""
+        return KafkaTopicsTopics(self._cfg, self._httpx_client)
+
+    def retrieve_kafka_service_broker(
         self,
         kafka_service_id: UUID,
         *,
-        limit: int | None = None,
-        offset: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> list[KafkaHfTopicResponse]:
-        """`GET /api/v1/kafka-services/{kafka_service_id}/topics`."""
+    ) -> KafkaBrokerOverview:
+        """The cluster as the broker reports it. A broker that is stopped or sleeping answers 200 with
+        `reachability` set and the console's own counts."""
         response = self._request(
             ApiRequest(
                 method="get",
-                path="/api/v1/kafka-services/{kafka_service_id}/topics",
+                path="/api/v1/kafka-services/{kafka_service_id}/broker",
                 path_params={
                     "kafka_service_id": encode_path_param(
                         "kafka_service_id", kafka_service_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "limit": limit,
-                        "offset": offset,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[KafkaHfTopicResponse])
-
-    def create_kafka_service_topic(
-        self,
-        kafka_service_id: UUID,
-        *,
-        name: str,
-        config: dict[str, str] | None = None,
-        partitions: int | None = None,
-        replicas: int | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> KafkaHfTopicResponse:
-        """`POST /api/v1/kafka-services/{kafka_service_id}/topics`.
-
-        :param replicas: `None` = inherit the owning KafkaHFService's `replication_factor`."""
-        response = self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/kafka-services/{kafka_service_id}/topics",
-                path_params={
-                    "kafka_service_id": encode_path_param(
-                        "kafka_service_id", kafka_service_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    CreateKafkaHfTopicRequest(
-                        config=config,
-                        name=name,
-                        partitions=partitions,
-                        replicas=replicas,
-                    ),
-                    CreateKafkaHfTopicRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, KafkaHfTopicResponse)
-
-    def retrieve_kafka_service_topic(
-        self,
-        kafka_service_id: UUID,
-        topic_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> KafkaHfTopicResponse:
-        """`GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}",
-                path_params={
-                    "kafka_service_id": encode_path_param(
-                        "kafka_service_id", kafka_service_id, "simple", False
-                    ),
-                    "topic_id": encode_path_param(
-                        "topic_id", topic_id, "simple", False
                     ),
                 },
                 error_types={
@@ -395,110 +156,24 @@ class KafkaTopics(ApiBaseSync):
                 max_retries=max_retries,
             )
         )
-        return decode_response(response, KafkaHfTopicResponse)
-
-    def delete_kafka_service_topic(
-        self,
-        kafka_service_id: UUID,
-        topic_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}`."""
-        self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}",
-                path_params={
-                    "kafka_service_id": encode_path_param(
-                        "kafka_service_id", kafka_service_id, "simple", False
-                    ),
-                    "topic_id": encode_path_param(
-                        "topic_id", topic_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
-    def update_kafka_service_topic(
-        self,
-        kafka_service_id: UUID,
-        topic_id: UUID,
-        *,
-        config: dict[str, str] | None | Unset = UNSET,
-        partitions: int | None | Unset = UNSET,
-        replicas: int | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> KafkaHfTopicResponse:
-        """`PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}`.
-
-        :param config: Whole-map replace when present (not a deep merge).
-        :param replicas: Distinguish "field absent" (`None` = keep current value) from "field set to JSON `null`" (`Some(None)` = clear the override, reverting to inheriting the service's replication factor) — mirrors `UpdateKafkaHFServiceRequest`'s `cpu_request`/etc double-Option."""
-        response = self._request(
-            ApiRequest(
-                method="patch",
-                path="/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}",
-                path_params={
-                    "kafka_service_id": encode_path_param(
-                        "kafka_service_id", kafka_service_id, "simple", False
-                    ),
-                    "topic_id": encode_path_param(
-                        "topic_id", topic_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    UpdateKafkaHfTopicRequest(
-                        config=config,
-                        partitions=partitions,
-                        replicas=replicas,
-                    ),
-                    UpdateKafkaHfTopicRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, KafkaHfTopicResponse)
+        return decode_response(response, KafkaBrokerOverview)
 
 
 class KafkaTopicsWithRawResponse:
     """The methods of :class:`KafkaTopics`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: KafkaTopics) -> None:
-        self.list_kafka_service_topics = to_raw_response_wrapper(
-            resource.list_kafka_service_topics
+        self._resource = resource
+        self.retrieve_kafka_service_broker = to_raw_response_wrapper(
+            resource.retrieve_kafka_service_broker
         )
-        self.create_kafka_service_topic = to_raw_response_wrapper(
-            resource.create_kafka_service_topic
-        )
-        self.retrieve_kafka_service_topic = to_raw_response_wrapper(
-            resource.retrieve_kafka_service_topic
-        )
-        self.delete_kafka_service_topic = to_raw_response_wrapper(
-            resource.delete_kafka_service_topic
-        )
-        self.update_kafka_service_topic = to_raw_response_wrapper(
-            resource.update_kafka_service_topic
-        )
+
+    @property
+    def live_topics(self) -> KafkaTopicsLiveTopicsWithRawResponse:
+        """The live topics API."""
+        return KafkaTopicsLiveTopicsWithRawResponse(self._resource.live_topics)
+
+    @property
+    def topics(self) -> KafkaTopicsTopicsWithRawResponse:
+        """The topics API."""
+        return KafkaTopicsTopicsWithRawResponse(self._resource.topics)

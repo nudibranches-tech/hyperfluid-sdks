@@ -8,7 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class CodeSessionConditionDto(BaseModel):
-    """A condition the operator reports on a session."""
+    """A condition the platform reports on a session."""
 
     reason: str
 

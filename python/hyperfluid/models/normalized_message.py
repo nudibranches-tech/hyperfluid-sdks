@@ -14,10 +14,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class NormalizedMessage(BaseModel):
-    """A chat message in the stable shape the React panel renders. The BFF
-    normalizes opencode's `{ info, parts }` envelope into this so the frontend
-    never has to know opencode's wire schema (and so an opencode upgrade can't
-    silently reshape the chat). `content` stays for a quick text-only render;
+    """A chat message in the stable shape the React panel renders. `content` stays for a quick text-only render;
     `parts` carries the full ordered agentic stream."""
 
     completed: bool
@@ -42,6 +39,9 @@ class NormalizedMessage(BaseModel):
 
     session_id: str
 
+    completed_at: str | None = None
+    """ISO-8601 time the message was finished, once it is."""
+
     cost: float | None = None
     """Cost in USD for the turn, if reported."""
 
@@ -51,6 +51,9 @@ class NormalizedMessage(BaseModel):
     as an error callout in the assistant bubble — without this, a failed
     turn shows as an EMPTY assistant message and looks like a mystery
     instead of an actionable error."""
+
+    interrupted: bool | None = None
+    """The user stopped the turn while this message was written."""
 
     retry: MessageRetry | None = None
 

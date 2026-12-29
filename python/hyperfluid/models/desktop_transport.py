@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class DesktopTransport(StrEnum):
-    """How a desktop is reached, or was: a new start is always Bluewarp
-    (ADR-0097)."""
+    """How a desktop is reached, or was: a new start is always Bluewarp."""
 
     BLUEWARP = "bluewarp"
     RDP = "rdp"

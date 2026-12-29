@@ -9,8 +9,8 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class FileMountSourceInputSecretManagerVariant(BaseModel):
-    """Reference to a platform secret by name. Resolved at reconcile time and
-    dropped at `mount_path` inside the container."""
+    """Reference to a platform secret by name. The secret is mounted at `mount_path` inside the
+    container."""
 
     secret_name: str
 

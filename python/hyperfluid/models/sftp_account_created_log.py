@@ -20,8 +20,7 @@ class SftpAccountCreatedLog(BaseModel):
     account_id: UUID
 
     actor: UUID
-    """The caller's validated Keycloak subject, the same value as the entry's
-    `oauth_id`."""
+    """The caller's validated identity subject, the same value as the entry's `oauth_id`."""
 
     bucket: str
 

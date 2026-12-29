@@ -5,8 +5,8 @@ from ..serialization import StrEnum
 
 
 class Effect(StrEnum):
-    """Whether a grant confers or withdraws access. Deny is evaluated with strict
-    precedence: any matching deny overrides every allow (see the Rego)."""
+    """Whether a grant confers or withdraws access. Deny takes precedence: any matching deny overrides
+    every allow."""
 
     ALLOW = "allow"
     DENY = "deny"

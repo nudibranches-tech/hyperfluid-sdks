@@ -9,7 +9,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class VirtualMachineMediaDto(BaseModel):
-    """An ISO attached to a virtual machine as a CD-ROM (ADR-0079 D6)."""
+    """An ISO attached to a virtual machine as a CD-ROM."""
 
     image_key: str
     """Object key of the ISO in that source."""

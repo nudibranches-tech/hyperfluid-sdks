@@ -12,12 +12,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventObjectStorageOwnerKeyRevealedVariant(BaseModel):
-    """A console-mediated read returned the raw value of a Ceph RGW
-    tenant-owner key (a Secret-Manager entry named under
-    `services/ceph/<binding>/owner/` or tagged `ceph-harbor-owner-user`).
-    The only observability left once that credential leaves Secret Manager —
-    see `handlers::secrets::read_secret_value`. Recorded through the acked
-    emitter: a reveal that cannot be recorded is refused."""
+    """The raw value of an object-storage owner key was read through the console. A reveal that
+    cannot be recorded is refused."""
 
     data: ObjectStorageOwnerKeyRevealedLog
 

@@ -21,7 +21,7 @@ class RedTeamIdentityResponse(BaseModel):
     absent_from_last_complete_run: bool
     """The latest complete, unscoped tracked run of the repository did not
     report this finding. Absence is never "fixed": only a member closes a
-    finding (D9)."""
+    finding."""
 
     fingerprint: str
 

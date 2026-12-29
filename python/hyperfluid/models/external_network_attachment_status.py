@@ -13,7 +13,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class ExternalNetworkAttachmentStatus(BaseModel):
     """Observed state of one attachment (`status.externalNetworks[]`), written by
-    the operator only."""
+    the platform only."""
 
     _JSON_KEYS: t.ClassVar[t.Mapping[str, str]] = {
         "rules_digest": "rulesDigest",
@@ -22,7 +22,8 @@ class ExternalNetworkAttachmentStatus(BaseModel):
     network: str
 
     conditions: list[dict[str, t.Any]] | None = None
-    """`Attached`, with the reasons of `conditions::reasons`."""
+    """`Attached`: whether the app is attached to the network. Its reason says why it is not, such
+    as `NetworkNotFound`, `EnvironmentNotAllowed`, `DestinationNotOffered` or `RangeExhausted`."""
 
     pods: list[ExternalNetworkPodAddress] | None = None
     """Pods holding an address, as the agent's leases report."""

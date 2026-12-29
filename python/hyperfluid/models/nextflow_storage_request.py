@@ -9,7 +9,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class NextflowStorageRequest(BaseModel):
-    """The environment's shared work volume (ADR-0050 §2). Omitted fields resolve
+    """The environment's shared work volume. Omitted fields resolve
     to the platform defaults."""
 
     size: str | None = None
@@ -21,13 +21,11 @@ class NextflowStorageRequest(BaseModel):
     change it away from an already-set value is refused with a 400."""
 
     volume_backend: str | None = None
-    """Volume backend (a `VolumeBackend` id, from
-    `GET /organizations/{id}/volume-backends?product=NextflowWork`) for the
-    work volume, which needs `ReadWriteMany`. Omitted, the platform
-    resolves the default at reconcile time and nothing is stored. Mutually
-    exclusive with `storage_class_name`; `403` when the backend is not
-    granted to the environment, `422` when it is not ready or is not
-    `ReadWriteMany`. Never returned: reads show the effective backend."""
+    """Volume backend (a `VolumeBackend` id, from `GET
+    /organizations/{id}/volume-backends?product=NextflowWork`) for the work volume, which needs
+    `ReadWriteMany`. Omitted, the platform chooses the default. Mutually exclusive with
+    `storage_class_name`; `403` when the backend is not granted to the environment, `422` when
+    it is not ready or is not `ReadWriteMany`. Never returned: reads show the effective backend."""
 
 
 class NextflowStorageRequestParam(t.TypedDict, total=False):
@@ -42,10 +40,8 @@ class NextflowStorageRequestParam(t.TypedDict, total=False):
     change it away from an already-set value is refused with a 400."""
 
     volume_backend: str | None
-    """Volume backend (a `VolumeBackend` id, from
-    `GET /organizations/{id}/volume-backends?product=NextflowWork`) for the
-    work volume, which needs `ReadWriteMany`. Omitted, the platform
-    resolves the default at reconcile time and nothing is stored. Mutually
-    exclusive with `storage_class_name`; `403` when the backend is not
-    granted to the environment, `422` when it is not ready or is not
-    `ReadWriteMany`. Never returned: reads show the effective backend."""
+    """Volume backend (a `VolumeBackend` id, from `GET
+    /organizations/{id}/volume-backends?product=NextflowWork`) for the work volume, which needs
+    `ReadWriteMany`. Omitted, the platform chooses the default. Mutually exclusive with
+    `storage_class_name`; `403` when the backend is not granted to the environment, `422` when
+    it is not ready or is not `ReadWriteMany`. Never returned: reads show the effective backend."""

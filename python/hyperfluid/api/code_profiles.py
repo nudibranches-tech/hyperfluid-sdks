@@ -9,7 +9,6 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
-    CodeNetworkDto,
     CodeProfileResponse,
     CodeProfileSharingDto,
     CodeProfileSharingDtoLiteral,
@@ -20,6 +19,7 @@ from ..models import (
     CodeVariableDto,
     SkillRegistryRefDto,
     UpsertCodeProfileRequest,
+    WorkloadEgress,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -35,12 +35,12 @@ from .common import (
 
 if t.TYPE_CHECKING:
     from ..models import (
-        CodeNetworkDtoParam,
         CodeSecretRefDtoParam,
         CodeSecretVariableDtoParam,
         CodeVariableDtoParam,
         SkillRegistryRefDtoParam,
         UpsertCodeProfileRequestParam,
+        WorkloadEgressParam,
     )
 
 
@@ -102,10 +102,10 @@ class AsyncCodeProfiles(ApiBaseAsync):
         harbor_id: UUID,
         *,
         display_name: str,
-        network: CodeNetworkDto | CodeNetworkDtoParam,
         sharing: CodeProfileSharingDto | CodeProfileSharingDtoLiteral,
         description: str | None | Unset = UNSET,
         docker: bool | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         idle_timeout_minutes: int | None | Unset = UNSET,
         name: str | None | Unset = UNSET,
         openrouter_key: CodeSecretRefDto | CodeSecretRefDtoParam | None | Unset = UNSET,
@@ -145,9 +145,9 @@ class AsyncCodeProfiles(ApiBaseAsync):
                         description=description,
                         display_name=display_name,
                         docker=docker,
+                        egress=egress,
                         idle_timeout_minutes=idle_timeout_minutes,
                         name=name,
-                        network=network,
                         openrouter_key=openrouter_key,
                         secrets=secrets,
                         service_account=service_account,
@@ -356,10 +356,10 @@ class CodeProfiles(ApiBaseSync):
         harbor_id: UUID,
         *,
         display_name: str,
-        network: CodeNetworkDto | CodeNetworkDtoParam,
         sharing: CodeProfileSharingDto | CodeProfileSharingDtoLiteral,
         description: str | None | Unset = UNSET,
         docker: bool | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         idle_timeout_minutes: int | None | Unset = UNSET,
         name: str | None | Unset = UNSET,
         openrouter_key: CodeSecretRefDto | CodeSecretRefDtoParam | None | Unset = UNSET,
@@ -399,9 +399,9 @@ class CodeProfiles(ApiBaseSync):
                         description=description,
                         display_name=display_name,
                         docker=docker,
+                        egress=egress,
                         idle_timeout_minutes=idle_timeout_minutes,
                         name=name,
-                        network=network,
                         openrouter_key=openrouter_key,
                         secrets=secrets,
                         service_account=service_account,

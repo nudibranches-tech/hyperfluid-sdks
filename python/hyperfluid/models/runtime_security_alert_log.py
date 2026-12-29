@@ -14,15 +14,13 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class RuntimeSecurityAlertLog(BaseModel):
-    """One Falco detection, after redaction, dedup and attribution — the shape
-    actually persisted. Fields Falco's `output_fields` may omit (rule
-    dependent — see falcosidekick's own docs) are `Option`; forcing them
-    non-optional would make ingestion brittle to Falco's own rule authoring."""
+    """One runtime security detection, after its secrets are masked and duplicates are merged. A field
+    is absent when the rule that fired does not report it."""
 
     first_seen: datetime
 
     is_platform_namespace: bool
-    """`true` when the namespace resolver (D3) placed this alert in a
+    """`true` when the namespace resolver placed this alert in a
     platform namespace rather than a tenant one — distinct from
     unattributed (no organization AND `is_platform_namespace == false`)."""
 
@@ -31,10 +29,10 @@ class RuntimeSecurityAlertLog(BaseModel):
     node: str
 
     occurrences: int
-    """Repeats collapsed by the ingestion dedup window (D4). `1` when unique."""
+    """Repeats collapsed by the ingestion dedup window. `1` when unique."""
 
     output: str
-    """Falco's rendered message, **after the D4 scrubber** — never verbatim."""
+    """The alert's message, after secrets are masked. Never verbatim."""
 
     priority: RuntimeAlertPriority
 
@@ -60,5 +58,4 @@ class RuntimeSecurityAlertLog(BaseModel):
     process: str | None = None
 
     process_cmdline: str | None = None
-    """Scrubbed and length-capped before storage — see
-    `runtime_security::redact`. Never verbatim."""
+    """Masked and shortened before storage. Never verbatim."""

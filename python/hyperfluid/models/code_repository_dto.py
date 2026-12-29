@@ -28,7 +28,7 @@ class CodeRepositoryDto(BaseModel):
     base_ref: str | None = None
 
     branch: str | None = None
-    """The working branch; absent until the operator generated it."""
+    """The working branch; absent until the platform generated it."""
 
     credential: CodeSecretRefDto | None = None
 

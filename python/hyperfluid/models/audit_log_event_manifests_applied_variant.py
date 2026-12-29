@@ -12,8 +12,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventManifestsAppliedVariant(BaseModel):
-    """A caller applied (or dry-ran) a set of manifests to an environment
-    (`manifests/apply`, ADR-0072). Counts only: never a document."""
+    """A caller applied (or dry-ran) a set of manifests to an environment. Counts only: never a
+    document."""
 
     data: ManifestsAppliedLog
 

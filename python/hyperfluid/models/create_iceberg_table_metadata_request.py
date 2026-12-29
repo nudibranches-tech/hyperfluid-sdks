@@ -17,13 +17,13 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class CreateIcebergTableMetadataRequest(BaseModel):
-    """Request to create an Iceberg table. The backend renders the DDL from
-    `columns`, saves the metadata and materializes the TrinoTable CRD from the
-    same input. `columns` is required: a request without it gets a 400."""
+    """Request to create an Iceberg table. `columns` is required: a request without it gets a 400."""
 
     description: str
 
     schema_id: UUID
+    """The schema's `id` as listed. The nil id listed for a schema the console
+    never registered is accepted along with `schema_name`."""
 
     table_name: str
 
@@ -44,6 +44,9 @@ class CreateIcebergTableMetadataRequest(BaseModel):
 
     primary_key: list[str] | None | Unset = UNSET
 
+    schema_name: str | None | Unset = UNSET
+    """Required when `schema_id` is nil, ignored otherwise."""
+
     sort_order: list[str] | None | Unset = UNSET
 
     table_properties: t.Any = UNSET
@@ -53,6 +56,8 @@ class _CreateIcebergTableMetadataRequestParamRequired(t.TypedDict):
     description: str
 
     schema_id: UUID
+    """The schema's `id` as listed. The nil id listed for a schema the console
+    never registered is accepted along with `schema_name`."""
 
     table_name: str
 
@@ -72,6 +77,9 @@ class CreateIcebergTableMetadataRequestParam(
     partition_by: list[str] | None
 
     primary_key: list[str] | None
+
+    schema_name: str | None
+    """Required when `schema_id` is nil, ignored otherwise."""
 
     sort_order: list[str] | None
 

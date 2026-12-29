@@ -9,29 +9,36 @@ from ..serialization import UNSET, BaseModel, Unset
 
 @dataclasses.dataclass(kw_only=True)
 class CreateVirtualMachineDesktopBody(BaseModel):
-    """The channels a desktop is created with. Both are off unless the
-    organization's matching security rule allows them and the caller asks."""
+    """The channel opt-outs a desktop is created with. The
+    organization's channel rule decides what a session gets; a desktop can only
+    turn a channel off, for good."""
 
     clipboard: bool | None | Unset = UNSET
-    """Clipboard redirection between the browser and the desktop. Absent is
-    off. `true` is refused with 422 `DESKTOP_POLICY_FORBIDS` while the
-    `virtual_desktops_clipboard` rule is off."""
+    """`false` keeps the clipboard off on this desktop whatever the
+    organization allows. Absent (or `true`) follows the organization's
+    channel rule. `true` is refused with 422 `DESKTOP_POLICY_FORBIDS` while
+    the `virtual_desktops_clipboard` security rule is off."""
 
     file_transfer: bool | None | Unset = UNSET
-    """File transfer between the browser and the desktop. Absent is off.
-    `true` is refused with 422 `DESKTOP_POLICY_FORBIDS` while the
-    `virtual_desktops_file_transfer` rule is off."""
+    """`false` keeps file transfer and the shared folder off on this desktop
+    whatever the organization allows. Absent (or `true`) follows the
+    organization's channel rule. `true` is refused with 422
+    `DESKTOP_POLICY_FORBIDS` while the `virtual_desktops_file_transfer`
+    security rule is off."""
 
 
 class CreateVirtualMachineDesktopBodyParam(t.TypedDict, total=False):
     """The JSON of :class:`CreateVirtualMachineDesktopBody` as a dict, keyed by its JSON names: methods take either."""
 
     clipboard: bool | None
-    """Clipboard redirection between the browser and the desktop. Absent is
-    off. `true` is refused with 422 `DESKTOP_POLICY_FORBIDS` while the
-    `virtual_desktops_clipboard` rule is off."""
+    """`false` keeps the clipboard off on this desktop whatever the
+    organization allows. Absent (or `true`) follows the organization's
+    channel rule. `true` is refused with 422 `DESKTOP_POLICY_FORBIDS` while
+    the `virtual_desktops_clipboard` security rule is off."""
 
     file_transfer: bool | None
-    """File transfer between the browser and the desktop. Absent is off.
-    `true` is refused with 422 `DESKTOP_POLICY_FORBIDS` while the
-    `virtual_desktops_file_transfer` rule is off."""
+    """`false` keeps file transfer and the shared folder off on this desktop
+    whatever the organization allows. Absent (or `true`) follows the
+    organization's channel rule. `true` is refused with 422
+    `DESKTOP_POLICY_FORBIDS` while the `virtual_desktops_file_transfer`
+    security rule is off."""

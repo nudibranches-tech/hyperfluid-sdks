@@ -35,10 +35,10 @@ class AccessLine(BaseModel):
     created_at: datetime | None = None
 
     expires_at: datetime | None = None
-    """When the access ends; `None` lasts until revoked."""
+    """When the access ends; absent lasts until revoked."""
 
     grant_id: UUID | None = None
-    """The grant row; `None` for an organization role, which is not a grant."""
+    """The grant row; absent for an organization role, which is not a grant."""
 
     group: GroupRef | None = None
 
@@ -51,4 +51,4 @@ class AccessLine(BaseModel):
     role: RoleRef | None = None
 
     scope_path: str | None = None
-    """`None` is organization-wide."""
+    """Absent is organization-wide."""

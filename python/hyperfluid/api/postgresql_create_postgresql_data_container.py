@@ -47,9 +47,14 @@ class AsyncPostgresqlCreatePostgresqlDataContainer(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> DataContainerOverview:
-        """`POST /api/v1/data-containers/postgresql`.
+        """Create a PostgreSQL data container, and wait for its catalog to be ready.
 
-        :param managed_postgresql_user_id: Managed PostgreSQL user whose credentials back the catalog. Must be a read-only (`viewer`) user of a DBaaS cluster in the same organization — the console derives the connection secret from the user's CRD status, so arbitrary secrets can no longer be linked.
+        Deprecated: `POST /api/v1/data-docks/{data_dock_id}/catalogs` declares the
+        same catalog without blocking.
+
+        .. deprecated:: This operation is deprecated.
+
+        :param managed_postgresql_user_id: Managed PostgreSQL user whose credentials back the catalog. Must be a read-only (`viewer`) user of a managed database of the same organization.
         :param name: Trino catalog name."""
         response = await self._request(
             ApiRequest(
@@ -107,9 +112,14 @@ class PostgresqlCreatePostgresqlDataContainer(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> DataContainerOverview:
-        """`POST /api/v1/data-containers/postgresql`.
+        """Create a PostgreSQL data container, and wait for its catalog to be ready.
 
-        :param managed_postgresql_user_id: Managed PostgreSQL user whose credentials back the catalog. Must be a read-only (`viewer`) user of a DBaaS cluster in the same organization — the console derives the connection secret from the user's CRD status, so arbitrary secrets can no longer be linked.
+        Deprecated: `POST /api/v1/data-docks/{data_dock_id}/catalogs` declares the
+        same catalog without blocking.
+
+        .. deprecated:: This operation is deprecated.
+
+        :param managed_postgresql_user_id: Managed PostgreSQL user whose credentials back the catalog. Must be a read-only (`viewer`) user of a managed database of the same organization.
         :param name: Trino catalog name."""
         response = self._request(
             ApiRequest(

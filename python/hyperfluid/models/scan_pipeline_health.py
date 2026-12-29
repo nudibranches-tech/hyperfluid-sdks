@@ -8,8 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class ScanPipelineHealth(BaseModel):
-    """The pipeline's own health, independent of any single scan's outcome — see
-    [`crate::hf_console::domain::workload_security::risk::pipeline_health`]."""
+    """Health of the scan pipeline itself, whatever the outcome of any one scan."""
 
     broken: bool
     """The pipeline cannot be trusted at all right now (stale inventory, no

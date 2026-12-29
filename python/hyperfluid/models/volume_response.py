@@ -19,7 +19,7 @@ class VolumeResponse(BaseModel):
     """The `VolumeResponse` object."""
 
     conditions: t.Any
-    """The conditions the operator last reported."""
+    """The conditions the platform last reported."""
 
     created_at: datetime
 
@@ -49,7 +49,7 @@ class VolumeResponse(BaseModel):
 
     expandable: bool | None = None
     """Whether the volume's storage class can grow a bound claim. Absent
-    until the operator has found out."""
+    until the platform has found out."""
 
     volume_backup_enabled: bool | None = None
     """Whether the volume is backed up (`spec.volumeBackup`). Set by the single-volume read

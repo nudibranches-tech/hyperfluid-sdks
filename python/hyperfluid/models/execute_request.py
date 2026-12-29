@@ -22,6 +22,10 @@ class ExecuteRequest(BaseModel):
     """Id for the run's history entry, chosen by the caller so it can cancel
     the run while it executes. Generated server-side when absent."""
 
+    read_only: bool | None = None
+    """Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`,
+    `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then."""
+
     timeout_seconds: int | None | Unset = UNSET
     """Seconds before the statement is cancelled. Must sit inside the range
     `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted,
@@ -42,6 +46,10 @@ class ExecuteRequestParam(_ExecuteRequestParamRequired, total=False):
     query_id: UUID | None
     """Id for the run's history entry, chosen by the caller so it can cancel
     the run while it executes. Generated server-side when absent."""
+
+    read_only: bool
+    """Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`,
+    `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then."""
 
     timeout_seconds: int | None
     """Seconds before the statement is cancelled. Must sit inside the range

@@ -31,6 +31,7 @@ class LlmAsyncFileView(BaseModel):
     expires_at: datetime
 
     filename: str
+    """Empty when `filename_sealed`."""
 
     id: UUID
 
@@ -48,6 +49,10 @@ class LlmAsyncFileView(BaseModel):
     api_key_name: str | None = None
 
     deleted_at: datetime | None = None
+
+    filename_sealed: bool | None = None
+    """The name is sealed (a file that requires `hds`): only the gateway can open it, so `filename`
+    is empty and the console shows it as protected."""
 
     job_id: UUID | None = None
     """Output and error files: the batch that wrote them."""

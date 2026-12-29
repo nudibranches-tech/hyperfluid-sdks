@@ -13,7 +13,7 @@ class SupportTicketsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"00000000-0000-0000-0000-000000000000","priority":"high","reference":"sample","status":"pending_support","subject":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}]',
+            '[{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","priority":"normal","reference":"sample","status":"pending_customer","subject":"sample","updated_at":"2024-03-15T10:30:45.123+02:00"}]',
         )
         call(client.support.tickets.list, UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
         self.assertEqual(
@@ -27,7 +27,7 @@ class SupportTicketsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"00000000-0000-0000-0000-000000000000","priority":"high","reference":"sample","status":"pending_support","subject":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","priority":"normal","reference":"sample","status":"pending_customer","subject":"sample","updated_at":"2024-03-15T10:30:45.123+02:00"}',
         )
         call(
             client.support.tickets.create,
@@ -48,7 +48,7 @@ class SupportTicketsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"00000000-0000-0000-0000-000000000000","priority":"high","reference":"sample","status":"pending_support","subject":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","priority":"normal","reference":"sample","status":"pending_customer","subject":"sample","updated_at":"2024-03-15T10:30:45.123+02:00"}',
         )
         call(
             client.support.tickets.retrieve,
@@ -84,7 +84,7 @@ class SupportTicketsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"00000000-0000-0000-0000-000000000000","priority":"high","reference":"sample","status":"pending_support","subject":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","priority":"normal","reference":"sample","status":"pending_customer","subject":"sample","updated_at":"2024-03-15T10:30:45.123+02:00"}',
         )
         call(
             client.support.tickets.status,

@@ -13,7 +13,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventRedTeamScheduleDisabledVariant(BaseModel):
     """A Red Team schedule was disabled because its owner no longer holds
-    `red_team:manage` on its environment (ADR-0066 D8, LIF-7)."""
+    `red_team:manage` on its environment."""
 
     data: RedTeamScheduleDisabledLog
 

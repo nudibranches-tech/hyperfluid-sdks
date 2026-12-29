@@ -54,7 +54,17 @@ if _t.TYPE_CHECKING:
         AsyncAuditLogsGetAuditLogsHandlerPage,
         AsyncAuditLogsSecurityDecisionsListPage,
         AsyncContainerAppsGitSourceContainerAppsImageSourceListSyncsPage,
+        AsyncFlinkArtifactsListPage,
+        AsyncFlinkDeploymentsListPage,
+        AsyncFlinkSavepointsListFlinkDeploymentSavepointsPage,
         AsyncIcebergOptimizeListDataContainerOptimizeHistoryPage,
+        AsyncKafkaAccessesListKafkaServiceAccessesPage,
+        AsyncKafkaClientsListKafkaServiceClientsPage,
+        AsyncKafkaConsumerGroupsListKafkaServiceConsumerGroupsPage,
+        AsyncKafkaMessagesListKafkaServiceLiveTopicMessagesPage,
+        AsyncKafkaReplicationListPage,
+        AsyncKafkaServicesListPage,
+        AsyncKafkaTopicsLiveTopicsListPage,
         AsyncLlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage,
         AsyncManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage,
         AsyncManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage,
@@ -66,6 +76,9 @@ if _t.TYPE_CHECKING:
         AsyncPetiteRequeteListHarborTinyQueryQueriesPage,
         AsyncPipelinesListPage,
         AsyncSecretsListPage,
+        AsyncStreamConnectorsListPage,
+        AsyncTagsListResourcesPage,
+        AsyncToolServersServersListCallsPage,
         AsyncVirtualMachinesListPage,
         AsyncVirtualMachineUsersListOrganizationVirtualMachineUsersPage,
         AsyncVolumesListPage,
@@ -73,7 +86,17 @@ if _t.TYPE_CHECKING:
         AuditLogsGetAuditLogsHandlerPage,
         AuditLogsSecurityDecisionsListPage,
         ContainerAppsGitSourceContainerAppsImageSourceListSyncsPage,
+        FlinkArtifactsListPage,
+        FlinkDeploymentsListPage,
+        FlinkSavepointsListFlinkDeploymentSavepointsPage,
         IcebergOptimizeListDataContainerOptimizeHistoryPage,
+        KafkaAccessesListKafkaServiceAccessesPage,
+        KafkaClientsListKafkaServiceClientsPage,
+        KafkaConsumerGroupsListKafkaServiceConsumerGroupsPage,
+        KafkaMessagesListKafkaServiceLiveTopicMessagesPage,
+        KafkaReplicationListPage,
+        KafkaServicesListPage,
+        KafkaTopicsLiveTopicsListPage,
         LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage,
         ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage,
         ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage,
@@ -85,6 +108,9 @@ if _t.TYPE_CHECKING:
         PetiteRequeteListHarborTinyQueryQueriesPage,
         PipelinesListPage,
         SecretsListPage,
+        StreamConnectorsListPage,
+        TagsListResourcesPage,
+        ToolServersServersListCallsPage,
         VirtualMachinesListPage,
         VirtualMachineUsersListOrganizationVirtualMachineUsersPage,
         VolumesListPage,
@@ -129,6 +155,7 @@ if _t.TYPE_CHECKING:
     )
     from .airflows import Airflows, AsyncAirflows
     from .airflows_pods import AirflowsPods, AsyncAirflowsPods
+    from .alert_rule_templates import AlertRuleTemplates, AsyncAlertRuleTemplates
     from .alert_rules import AlertRules, AsyncAlertRules
     from .alert_rules_rules import AlertRulesRules, AsyncAlertRulesRules
     from .alerting_matrix_bots import AlertingMatrixBots, AsyncAlertingMatrixBots
@@ -175,6 +202,7 @@ if _t.TYPE_CHECKING:
         AsyncBucketsObjectsVersions,
         BucketsObjectsVersions,
     )
+    from .buckets_tags import AsyncBucketsTags, BucketsTags
     from .changelogs import AsyncChangelogs, Changelogs
     from .check_name_availability import (
         AsyncCheckNameAvailability,
@@ -189,6 +217,10 @@ if _t.TYPE_CHECKING:
         AsyncCodeSessionsAccessAsks,
         CodeSessionsAccessAsks,
     )
+    from .code_sessions_background import (
+        AsyncCodeSessionsBackground,
+        CodeSessionsBackground,
+    )
     from .code_sessions_by_name import AsyncCodeSessionsByName, CodeSessionsByName
     from .code_sessions_files import AsyncCodeSessionsFiles, CodeSessionsFiles
     from .code_sessions_messages import AsyncCodeSessionsMessages, CodeSessionsMessages
@@ -201,6 +233,10 @@ if _t.TYPE_CHECKING:
         CodeSessionsQuestions,
     )
     from .code_sessions_queue import AsyncCodeSessionsQueue, CodeSessionsQueue
+    from .code_sessions_subagents import (
+        AsyncCodeSessionsSubagents,
+        CodeSessionsSubagents,
+    )
     from .compute_docks import AsyncComputeDocks, ComputeDocks
     from .console_config import AsyncConsoleConfig, ConsoleConfig
     from .container_apps import AsyncContainerApps, ContainerApps
@@ -284,10 +320,6 @@ if _t.TYPE_CHECKING:
     )
     from .dev_workstations_ai import AsyncDevWorkstationsAi, DevWorkstationsAi
     from .dev_workstations_audit import AsyncDevWorkstationsAudit, DevWorkstationsAudit
-    from .dev_workstations_egress_allowlists import (
-        AsyncDevWorkstationsEgressAllowlists,
-        DevWorkstationsEgressAllowlists,
-    )
     from .dev_workstations_egress_flows import (
         AsyncDevWorkstationsEgressFlows,
         DevWorkstationsEgressFlows,
@@ -339,6 +371,10 @@ if _t.TYPE_CHECKING:
         DevWorkstationsTerminals,
     )
     from .domain_verifications import AsyncDomainVerifications, DomainVerifications
+    from .egress import AsyncEgress, Egress
+    from .egress_lists import AsyncEgressLists, EgressLists
+    from .egress_lists_items import AsyncEgressListsItems, EgressListsItems
+    from .egress_reviews import AsyncEgressReviews, EgressReviews
     from .faker_create_schema import AsyncFakerCreateSchema, FakerCreateSchema
     from .faker_create_table import AsyncFakerCreateTable, FakerCreateTable
     from .faker_create_table_structured import (
@@ -360,6 +396,12 @@ if _t.TYPE_CHECKING:
     from .faker_get_table import AsyncFakerGetTable, FakerGetTable
     from .faker_get_tables import AsyncFakerGetTables, FakerGetTables
     from .faker_update_table import AsyncFakerUpdateTable, FakerUpdateTable
+    from .flink_artifacts import AsyncFlinkArtifacts, FlinkArtifacts
+    from .flink_deployments import AsyncFlinkDeployments, FlinkDeployments
+    from .flink_jobs import AsyncFlinkJobs, FlinkJobs
+    from .flink_savepoints import AsyncFlinkSavepoints, FlinkSavepoints
+    from .flink_sql import AsyncFlinkSql, FlinkSql
+    from .flink_sql_sessions import AsyncFlinkSqlSessions, FlinkSqlSessions
     from .forgejo_runners import AsyncForgejoRunners, ForgejoRunners
     from .get_data_container import AsyncGetDataContainer, GetDataContainer
     from .get_invitation_access import AsyncGetInvitationAccess, GetInvitationAccess
@@ -410,8 +452,29 @@ if _t.TYPE_CHECKING:
     from .identity_providers import AsyncIdentityProviders, IdentityProviders
     from .image_trust import AsyncImageTrust, ImageTrust
     from .inventory import AsyncInventory, Inventory
+    from .kafka_accesses import AsyncKafkaAccesses, KafkaAccesses
+    from .kafka_clients import AsyncKafkaClients, KafkaClients
+    from .kafka_clients_secret import AsyncKafkaClientsSecret, KafkaClientsSecret
+    from .kafka_consumer_groups import AsyncKafkaConsumerGroups, KafkaConsumerGroups
+    from .kafka_messages import AsyncKafkaMessages, KafkaMessages
+    from .kafka_replication import AsyncKafkaReplication, KafkaReplication
+    from .kafka_schemas import AsyncKafkaSchemas, KafkaSchemas
+    from .kafka_schemas_schemas import AsyncKafkaSchemasSchemas, KafkaSchemasSchemas
+    from .kafka_schemas_schemas_subjects import (
+        AsyncKafkaSchemasSchemasSubjects,
+        KafkaSchemasSchemasSubjects,
+    )
     from .kafka_services import AsyncKafkaServices, KafkaServices
+    from .kafka_services_rebalance import (
+        AsyncKafkaServicesRebalance,
+        KafkaServicesRebalance,
+    )
     from .kafka_topics import AsyncKafkaTopics, KafkaTopics
+    from .kafka_topics_live_topics import (
+        AsyncKafkaTopicsLiveTopics,
+        KafkaTopicsLiveTopics,
+    )
+    from .kafka_topics_topics import AsyncKafkaTopicsTopics, KafkaTopicsTopics
     from .list_identity_providers import (
         AsyncListIdentityProviders,
         ListIdentityProviders,
@@ -457,6 +520,10 @@ if _t.TYPE_CHECKING:
     from .managed_postgresql_backups import (
         AsyncManagedPostgresqlBackups,
         ManagedPostgresqlBackups,
+    )
+    from .managed_postgresql_identity_login import (
+        AsyncManagedPostgresqlIdentityLogin,
+        ManagedPostgresqlIdentityLogin,
     )
     from .managed_postgresql_imports import (
         AsyncManagedPostgresqlImports,
@@ -586,6 +653,10 @@ if _t.TYPE_CHECKING:
     from .secrets import AsyncSecrets, Secrets
     from .security import AsyncSecurity, Security
     from .security_policies import AsyncSecurityPolicies, SecurityPolicies
+    from .security_policies_inference_rules import (
+        AsyncSecurityPoliciesInferenceRules,
+        SecurityPoliciesInferenceRules,
+    )
     from .security_settings import AsyncSecuritySettings, SecuritySettings
     from .service_accounts import AsyncServiceAccounts, ServiceAccounts
     from .service_accounts_attributes import (
@@ -596,6 +667,7 @@ if _t.TYPE_CHECKING:
     from .service_links import AsyncServiceLinks, ServiceLinks
     from .sftp import AsyncSftp, Sftp
     from .shared_models import AsyncSharedModels, SharedModels
+    from .stream_connectors import AsyncStreamConnectors, StreamConnectors
     from .super_catalog_exposure_handlers import (
         AsyncSuperCatalogExposureHandlers,
         SuperCatalogExposureHandlers,
@@ -625,9 +697,12 @@ if _t.TYPE_CHECKING:
         SupportTicketsMessages,
     )
     from .table_classifications import AsyncTableClassifications, TableClassifications
+    from .tags import AsyncTags, Tags
     from .terraform_registry import AsyncTerraformRegistry, TerraformRegistry
     from .token_usage import AsyncTokenUsage, TokenUsage
     from .token_usage_timeseries import AsyncTokenUsageTimeseries, TokenUsageTimeseries
+    from .tool_servers import AsyncToolServers, ToolServers
+    from .tool_servers_servers import AsyncToolServersServers, ToolServersServers
     from .trino_connectors import AsyncTrinoConnectors, TrinoConnectors
     from .unified_catalog import AsyncUnifiedCatalog, UnifiedCatalog
     from .update_invitation_access import (
@@ -652,6 +727,10 @@ if _t.TYPE_CHECKING:
     from .user_pools_users import AsyncUserPoolsUsers, UserPoolsUsers
     from .verify_signup_request import AsyncVerifySignupRequest, VerifySignupRequest
     from .virtual_desktops import AsyncVirtualDesktops, VirtualDesktops
+    from .virtual_desktops_channel_rules import (
+        AsyncVirtualDesktopsChannelRules,
+        VirtualDesktopsChannelRules,
+    )
     from .virtual_machine_users import AsyncVirtualMachineUsers, VirtualMachineUsers
     from .virtual_machines import AsyncVirtualMachines, VirtualMachines
     from .virtual_machines_disks import AsyncVirtualMachinesDisks, VirtualMachinesDisks
@@ -670,6 +749,10 @@ if _t.TYPE_CHECKING:
     from .workload_security_settings import (
         AsyncWorkloadSecuritySettings,
         WorkloadSecuritySettings,
+    )
+    from .workload_security_vulnerabilities import (
+        AsyncWorkloadSecurityVulnerabilities,
+        WorkloadSecurityVulnerabilities,
     )
     from .workload_security_workloads import (
         AsyncWorkloadSecurityWorkloads,
@@ -773,6 +856,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "Airflows": "airflows",
     "AsyncAirflowsPods": "airflows_pods",
     "AirflowsPods": "airflows_pods",
+    "AsyncAlertRuleTemplates": "alert_rule_templates",
+    "AlertRuleTemplates": "alert_rule_templates",
     "AsyncAlertRules": "alert_rules",
     "AlertRules": "alert_rules",
     "AsyncAlertRulesRules": "alert_rules_rules",
@@ -823,6 +908,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "BucketsObjects": "buckets_objects",
     "AsyncBucketsObjectsVersions": "buckets_objects_versions",
     "BucketsObjectsVersions": "buckets_objects_versions",
+    "AsyncBucketsTags": "buckets_tags",
+    "BucketsTags": "buckets_tags",
     "AsyncChangelogs": "changelogs",
     "Changelogs": "changelogs",
     "AsyncCheckNameAvailability": "check_name_availability",
@@ -839,6 +926,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CodeSessions": "code_sessions",
     "AsyncCodeSessionsAccessAsks": "code_sessions_access_asks",
     "CodeSessionsAccessAsks": "code_sessions_access_asks",
+    "AsyncCodeSessionsBackground": "code_sessions_background",
+    "CodeSessionsBackground": "code_sessions_background",
     "AsyncCodeSessionsByName": "code_sessions_by_name",
     "CodeSessionsByName": "code_sessions_by_name",
     "AsyncCodeSessionsFiles": "code_sessions_files",
@@ -851,6 +940,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CodeSessionsQuestions": "code_sessions_questions",
     "AsyncCodeSessionsQueue": "code_sessions_queue",
     "CodeSessionsQueue": "code_sessions_queue",
+    "AsyncCodeSessionsSubagents": "code_sessions_subagents",
+    "CodeSessionsSubagents": "code_sessions_subagents",
     "AsyncComputeDocks": "compute_docks",
     "ComputeDocks": "compute_docks",
     "AsyncConsoleConfig": "console_config",
@@ -923,8 +1014,6 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DevWorkstationsAi": "dev_workstations_ai",
     "AsyncDevWorkstationsAudit": "dev_workstations_audit",
     "DevWorkstationsAudit": "dev_workstations_audit",
-    "AsyncDevWorkstationsEgressAllowlists": "dev_workstations_egress_allowlists",
-    "DevWorkstationsEgressAllowlists": "dev_workstations_egress_allowlists",
     "AsyncDevWorkstationsEgressFlows": "dev_workstations_egress_flows",
     "DevWorkstationsEgressFlows": "dev_workstations_egress_flows",
     "AsyncDevWorkstationsFiles": "dev_workstations_files",
@@ -953,6 +1042,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DevWorkstationsSkillRegistriesSkills": "dev_workstations_skill_registries_skills",
     "AsyncDomainVerifications": "domain_verifications",
     "DomainVerifications": "domain_verifications",
+    "AsyncEgress": "egress",
+    "Egress": "egress",
+    "AsyncEgressLists": "egress_lists",
+    "EgressLists": "egress_lists",
+    "AsyncEgressListsItems": "egress_lists_items",
+    "EgressListsItems": "egress_lists_items",
+    "AsyncEgressReviews": "egress_reviews",
+    "EgressReviews": "egress_reviews",
     "AsyncFakerCreateSchema": "faker_create_schema",
     "FakerCreateSchema": "faker_create_schema",
     "AsyncFakerCreateTable": "faker_create_table",
@@ -977,6 +1074,18 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "FakerGetTables": "faker_get_tables",
     "AsyncFakerUpdateTable": "faker_update_table",
     "FakerUpdateTable": "faker_update_table",
+    "AsyncFlinkArtifacts": "flink_artifacts",
+    "FlinkArtifacts": "flink_artifacts",
+    "AsyncFlinkDeployments": "flink_deployments",
+    "FlinkDeployments": "flink_deployments",
+    "AsyncFlinkJobs": "flink_jobs",
+    "FlinkJobs": "flink_jobs",
+    "AsyncFlinkSavepoints": "flink_savepoints",
+    "FlinkSavepoints": "flink_savepoints",
+    "AsyncFlinkSql": "flink_sql",
+    "FlinkSql": "flink_sql",
+    "AsyncFlinkSqlSessions": "flink_sql_sessions",
+    "FlinkSqlSessions": "flink_sql_sessions",
     "AsyncForgejoRunners": "forgejo_runners",
     "ForgejoRunners": "forgejo_runners",
     "AsyncGetDataContainer": "get_data_container",
@@ -1041,10 +1150,34 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ImageTrust": "image_trust",
     "AsyncInventory": "inventory",
     "Inventory": "inventory",
+    "AsyncKafkaAccesses": "kafka_accesses",
+    "KafkaAccesses": "kafka_accesses",
+    "AsyncKafkaClients": "kafka_clients",
+    "KafkaClients": "kafka_clients",
+    "AsyncKafkaClientsSecret": "kafka_clients_secret",
+    "KafkaClientsSecret": "kafka_clients_secret",
+    "AsyncKafkaConsumerGroups": "kafka_consumer_groups",
+    "KafkaConsumerGroups": "kafka_consumer_groups",
+    "AsyncKafkaMessages": "kafka_messages",
+    "KafkaMessages": "kafka_messages",
+    "AsyncKafkaReplication": "kafka_replication",
+    "KafkaReplication": "kafka_replication",
+    "AsyncKafkaSchemas": "kafka_schemas",
+    "KafkaSchemas": "kafka_schemas",
+    "AsyncKafkaSchemasSchemas": "kafka_schemas_schemas",
+    "KafkaSchemasSchemas": "kafka_schemas_schemas",
+    "AsyncKafkaSchemasSchemasSubjects": "kafka_schemas_schemas_subjects",
+    "KafkaSchemasSchemasSubjects": "kafka_schemas_schemas_subjects",
     "AsyncKafkaServices": "kafka_services",
     "KafkaServices": "kafka_services",
+    "AsyncKafkaServicesRebalance": "kafka_services_rebalance",
+    "KafkaServicesRebalance": "kafka_services_rebalance",
     "AsyncKafkaTopics": "kafka_topics",
     "KafkaTopics": "kafka_topics",
+    "AsyncKafkaTopicsLiveTopics": "kafka_topics_live_topics",
+    "KafkaTopicsLiveTopics": "kafka_topics_live_topics",
+    "AsyncKafkaTopicsTopics": "kafka_topics_topics",
+    "KafkaTopicsTopics": "kafka_topics_topics",
     "AsyncListIdentityProviders": "list_identity_providers",
     "ListIdentityProviders": "list_identity_providers",
     "AsyncListInvitations": "list_invitations",
@@ -1077,6 +1210,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ManagedPostgreSqlUsers": "managed_postgre_sql_users",
     "AsyncManagedPostgresqlBackups": "managed_postgresql_backups",
     "ManagedPostgresqlBackups": "managed_postgresql_backups",
+    "AsyncManagedPostgresqlIdentityLogin": "managed_postgresql_identity_login",
+    "ManagedPostgresqlIdentityLogin": "managed_postgresql_identity_login",
     "AsyncManagedPostgresqlImports": "managed_postgresql_imports",
     "ManagedPostgresqlImports": "managed_postgresql_imports",
     "AsyncManifests": "manifests",
@@ -1221,6 +1356,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SecuritySettings": "security_settings",
     "AsyncSecurityPolicies": "security_policies",
     "SecurityPolicies": "security_policies",
+    "AsyncSecurityPoliciesInferenceRules": "security_policies_inference_rules",
+    "SecurityPoliciesInferenceRules": "security_policies_inference_rules",
     "AsyncServiceAccounts": "service_accounts",
     "ServiceAccounts": "service_accounts",
     "AsyncServiceAccountsAttributes": "service_accounts_attributes",
@@ -1233,6 +1370,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "Sftp": "sftp",
     "AsyncSharedModels": "shared_models",
     "SharedModels": "shared_models",
+    "AsyncStreamConnectors": "stream_connectors",
+    "StreamConnectors": "stream_connectors",
     "AsyncSuperCatalogExposureHandlers": "super_catalog_exposure_handlers",
     "SuperCatalogExposureHandlers": "super_catalog_exposure_handlers",
     "AsyncSuperCatalogHandlers": "super_catalog_handlers",
@@ -1255,12 +1394,18 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SupportTicketsMessages": "support_tickets_messages",
     "AsyncTableClassifications": "table_classifications",
     "TableClassifications": "table_classifications",
+    "AsyncTags": "tags",
+    "Tags": "tags",
     "AsyncTerraformRegistry": "terraform_registry",
     "TerraformRegistry": "terraform_registry",
     "AsyncTokenUsage": "token_usage",
     "TokenUsage": "token_usage",
     "AsyncTokenUsageTimeseries": "token_usage_timeseries",
     "TokenUsageTimeseries": "token_usage_timeseries",
+    "AsyncToolServers": "tool_servers",
+    "ToolServers": "tool_servers",
+    "AsyncToolServersServers": "tool_servers_servers",
+    "ToolServersServers": "tool_servers_servers",
     "AsyncTrinoConnectors": "trino_connectors",
     "TrinoConnectors": "trino_connectors",
     "AsyncUnifiedCatalog": "unified_catalog",
@@ -1285,6 +1430,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VerifySignupRequest": "verify_signup_request",
     "AsyncVirtualDesktops": "virtual_desktops",
     "VirtualDesktops": "virtual_desktops",
+    "AsyncVirtualDesktopsChannelRules": "virtual_desktops_channel_rules",
+    "VirtualDesktopsChannelRules": "virtual_desktops_channel_rules",
     "AsyncVirtualMachineUsers": "virtual_machine_users",
     "VirtualMachineUsers": "virtual_machine_users",
     "AsyncVirtualMachines": "virtual_machines",
@@ -1305,6 +1452,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "WorkloadSecurityCvePoliciesRules": "workload_security_cve_policies_rules",
     "AsyncWorkloadSecuritySettings": "workload_security_settings",
     "WorkloadSecuritySettings": "workload_security_settings",
+    "AsyncWorkloadSecurityVulnerabilities": "workload_security_vulnerabilities",
+    "WorkloadSecurityVulnerabilities": "workload_security_vulnerabilities",
     "AsyncWorkloadSecurityWorkloads": "workload_security_workloads",
     "WorkloadSecurityWorkloads": "workload_security_workloads",
     "AsyncWorkstationTemplates": "workstation_templates",
@@ -1369,8 +1518,28 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogsSecurityDecisionsListPage": "_pages",
     "AsyncContainerAppsGitSourceContainerAppsImageSourceListSyncsPage": "_pages",
     "ContainerAppsGitSourceContainerAppsImageSourceListSyncsPage": "_pages",
+    "AsyncFlinkArtifactsListPage": "_pages",
+    "FlinkArtifactsListPage": "_pages",
+    "AsyncFlinkDeploymentsListPage": "_pages",
+    "FlinkDeploymentsListPage": "_pages",
+    "AsyncFlinkSavepointsListFlinkDeploymentSavepointsPage": "_pages",
+    "FlinkSavepointsListFlinkDeploymentSavepointsPage": "_pages",
     "AsyncIcebergOptimizeListDataContainerOptimizeHistoryPage": "_pages",
     "IcebergOptimizeListDataContainerOptimizeHistoryPage": "_pages",
+    "AsyncKafkaAccessesListKafkaServiceAccessesPage": "_pages",
+    "KafkaAccessesListKafkaServiceAccessesPage": "_pages",
+    "AsyncKafkaClientsListKafkaServiceClientsPage": "_pages",
+    "KafkaClientsListKafkaServiceClientsPage": "_pages",
+    "AsyncKafkaConsumerGroupsListKafkaServiceConsumerGroupsPage": "_pages",
+    "KafkaConsumerGroupsListKafkaServiceConsumerGroupsPage": "_pages",
+    "AsyncKafkaMessagesListKafkaServiceLiveTopicMessagesPage": "_pages",
+    "KafkaMessagesListKafkaServiceLiveTopicMessagesPage": "_pages",
+    "AsyncKafkaReplicationListPage": "_pages",
+    "KafkaReplicationListPage": "_pages",
+    "AsyncKafkaServicesListPage": "_pages",
+    "KafkaServicesListPage": "_pages",
+    "AsyncKafkaTopicsLiveTopicsListPage": "_pages",
+    "KafkaTopicsLiveTopicsListPage": "_pages",
     "AsyncLlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage": "_pages",
     "LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage": "_pages",
     "AsyncManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage": "_pages",
@@ -1393,6 +1562,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PipelinesListPage": "_pages",
     "AsyncSecretsListPage": "_pages",
     "SecretsListPage": "_pages",
+    "AsyncStreamConnectorsListPage": "_pages",
+    "StreamConnectorsListPage": "_pages",
+    "AsyncTagsListResourcesPage": "_pages",
+    "TagsListResourcesPage": "_pages",
+    "AsyncToolServersServersListCallsPage": "_pages",
+    "ToolServersServersListCallsPage": "_pages",
     "AsyncVirtualMachineUsersListOrganizationVirtualMachineUsersPage": "_pages",
     "VirtualMachineUsersListOrganizationVirtualMachineUsersPage": "_pages",
     "AsyncVirtualMachinesListPage": "_pages",
@@ -1483,6 +1658,8 @@ __all__ = [
     "Airflows",
     "AsyncAirflowsPods",
     "AirflowsPods",
+    "AsyncAlertRuleTemplates",
+    "AlertRuleTemplates",
     "AsyncAlertRules",
     "AlertRules",
     "AsyncAlertRulesRules",
@@ -1533,6 +1710,8 @@ __all__ = [
     "BucketsObjects",
     "AsyncBucketsObjectsVersions",
     "BucketsObjectsVersions",
+    "AsyncBucketsTags",
+    "BucketsTags",
     "AsyncChangelogs",
     "Changelogs",
     "AsyncCheckNameAvailability",
@@ -1549,6 +1728,8 @@ __all__ = [
     "CodeSessions",
     "AsyncCodeSessionsAccessAsks",
     "CodeSessionsAccessAsks",
+    "AsyncCodeSessionsBackground",
+    "CodeSessionsBackground",
     "AsyncCodeSessionsByName",
     "CodeSessionsByName",
     "AsyncCodeSessionsFiles",
@@ -1561,6 +1742,8 @@ __all__ = [
     "CodeSessionsQuestions",
     "AsyncCodeSessionsQueue",
     "CodeSessionsQueue",
+    "AsyncCodeSessionsSubagents",
+    "CodeSessionsSubagents",
     "AsyncComputeDocks",
     "ComputeDocks",
     "AsyncConsoleConfig",
@@ -1633,8 +1816,6 @@ __all__ = [
     "DevWorkstationsAi",
     "AsyncDevWorkstationsAudit",
     "DevWorkstationsAudit",
-    "AsyncDevWorkstationsEgressAllowlists",
-    "DevWorkstationsEgressAllowlists",
     "AsyncDevWorkstationsEgressFlows",
     "DevWorkstationsEgressFlows",
     "AsyncDevWorkstationsFiles",
@@ -1663,6 +1844,14 @@ __all__ = [
     "DevWorkstationsSkillRegistriesSkills",
     "AsyncDomainVerifications",
     "DomainVerifications",
+    "AsyncEgress",
+    "Egress",
+    "AsyncEgressLists",
+    "EgressLists",
+    "AsyncEgressListsItems",
+    "EgressListsItems",
+    "AsyncEgressReviews",
+    "EgressReviews",
     "AsyncFakerCreateSchema",
     "FakerCreateSchema",
     "AsyncFakerCreateTable",
@@ -1687,6 +1876,18 @@ __all__ = [
     "FakerGetTables",
     "AsyncFakerUpdateTable",
     "FakerUpdateTable",
+    "AsyncFlinkArtifacts",
+    "FlinkArtifacts",
+    "AsyncFlinkDeployments",
+    "FlinkDeployments",
+    "AsyncFlinkJobs",
+    "FlinkJobs",
+    "AsyncFlinkSavepoints",
+    "FlinkSavepoints",
+    "AsyncFlinkSql",
+    "FlinkSql",
+    "AsyncFlinkSqlSessions",
+    "FlinkSqlSessions",
     "AsyncForgejoRunners",
     "ForgejoRunners",
     "AsyncGetDataContainer",
@@ -1751,10 +1952,34 @@ __all__ = [
     "ImageTrust",
     "AsyncInventory",
     "Inventory",
+    "AsyncKafkaAccesses",
+    "KafkaAccesses",
+    "AsyncKafkaClients",
+    "KafkaClients",
+    "AsyncKafkaClientsSecret",
+    "KafkaClientsSecret",
+    "AsyncKafkaConsumerGroups",
+    "KafkaConsumerGroups",
+    "AsyncKafkaMessages",
+    "KafkaMessages",
+    "AsyncKafkaReplication",
+    "KafkaReplication",
+    "AsyncKafkaSchemas",
+    "KafkaSchemas",
+    "AsyncKafkaSchemasSchemas",
+    "KafkaSchemasSchemas",
+    "AsyncKafkaSchemasSchemasSubjects",
+    "KafkaSchemasSchemasSubjects",
     "AsyncKafkaServices",
     "KafkaServices",
+    "AsyncKafkaServicesRebalance",
+    "KafkaServicesRebalance",
     "AsyncKafkaTopics",
     "KafkaTopics",
+    "AsyncKafkaTopicsLiveTopics",
+    "KafkaTopicsLiveTopics",
+    "AsyncKafkaTopicsTopics",
+    "KafkaTopicsTopics",
     "AsyncListIdentityProviders",
     "ListIdentityProviders",
     "AsyncListInvitations",
@@ -1787,6 +2012,8 @@ __all__ = [
     "ManagedPostgreSqlUsers",
     "AsyncManagedPostgresqlBackups",
     "ManagedPostgresqlBackups",
+    "AsyncManagedPostgresqlIdentityLogin",
+    "ManagedPostgresqlIdentityLogin",
     "AsyncManagedPostgresqlImports",
     "ManagedPostgresqlImports",
     "AsyncManifests",
@@ -1931,6 +2158,8 @@ __all__ = [
     "SecuritySettings",
     "AsyncSecurityPolicies",
     "SecurityPolicies",
+    "AsyncSecurityPoliciesInferenceRules",
+    "SecurityPoliciesInferenceRules",
     "AsyncServiceAccounts",
     "ServiceAccounts",
     "AsyncServiceAccountsAttributes",
@@ -1943,6 +2172,8 @@ __all__ = [
     "Sftp",
     "AsyncSharedModels",
     "SharedModels",
+    "AsyncStreamConnectors",
+    "StreamConnectors",
     "AsyncSuperCatalogExposureHandlers",
     "SuperCatalogExposureHandlers",
     "AsyncSuperCatalogHandlers",
@@ -1965,12 +2196,18 @@ __all__ = [
     "SupportTicketsMessages",
     "AsyncTableClassifications",
     "TableClassifications",
+    "AsyncTags",
+    "Tags",
     "AsyncTerraformRegistry",
     "TerraformRegistry",
     "AsyncTokenUsage",
     "TokenUsage",
     "AsyncTokenUsageTimeseries",
     "TokenUsageTimeseries",
+    "AsyncToolServers",
+    "ToolServers",
+    "AsyncToolServersServers",
+    "ToolServersServers",
     "AsyncTrinoConnectors",
     "TrinoConnectors",
     "AsyncUnifiedCatalog",
@@ -1995,6 +2232,8 @@ __all__ = [
     "VerifySignupRequest",
     "AsyncVirtualDesktops",
     "VirtualDesktops",
+    "AsyncVirtualDesktopsChannelRules",
+    "VirtualDesktopsChannelRules",
     "AsyncVirtualMachineUsers",
     "VirtualMachineUsers",
     "AsyncVirtualMachines",
@@ -2015,6 +2254,8 @@ __all__ = [
     "WorkloadSecurityCvePoliciesRules",
     "AsyncWorkloadSecuritySettings",
     "WorkloadSecuritySettings",
+    "AsyncWorkloadSecurityVulnerabilities",
+    "WorkloadSecurityVulnerabilities",
     "AsyncWorkloadSecurityWorkloads",
     "WorkloadSecurityWorkloads",
     "AsyncWorkstationTemplates",
@@ -2079,8 +2320,28 @@ __all__ = [
     "AuditLogsSecurityDecisionsListPage",
     "AsyncContainerAppsGitSourceContainerAppsImageSourceListSyncsPage",
     "ContainerAppsGitSourceContainerAppsImageSourceListSyncsPage",
+    "AsyncFlinkArtifactsListPage",
+    "FlinkArtifactsListPage",
+    "AsyncFlinkDeploymentsListPage",
+    "FlinkDeploymentsListPage",
+    "AsyncFlinkSavepointsListFlinkDeploymentSavepointsPage",
+    "FlinkSavepointsListFlinkDeploymentSavepointsPage",
     "AsyncIcebergOptimizeListDataContainerOptimizeHistoryPage",
     "IcebergOptimizeListDataContainerOptimizeHistoryPage",
+    "AsyncKafkaAccessesListKafkaServiceAccessesPage",
+    "KafkaAccessesListKafkaServiceAccessesPage",
+    "AsyncKafkaClientsListKafkaServiceClientsPage",
+    "KafkaClientsListKafkaServiceClientsPage",
+    "AsyncKafkaConsumerGroupsListKafkaServiceConsumerGroupsPage",
+    "KafkaConsumerGroupsListKafkaServiceConsumerGroupsPage",
+    "AsyncKafkaMessagesListKafkaServiceLiveTopicMessagesPage",
+    "KafkaMessagesListKafkaServiceLiveTopicMessagesPage",
+    "AsyncKafkaReplicationListPage",
+    "KafkaReplicationListPage",
+    "AsyncKafkaServicesListPage",
+    "KafkaServicesListPage",
+    "AsyncKafkaTopicsLiveTopicsListPage",
+    "KafkaTopicsLiveTopicsListPage",
     "AsyncLlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage",
     "LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage",
     "AsyncManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage",
@@ -2103,6 +2364,12 @@ __all__ = [
     "PipelinesListPage",
     "AsyncSecretsListPage",
     "SecretsListPage",
+    "AsyncStreamConnectorsListPage",
+    "StreamConnectorsListPage",
+    "AsyncTagsListResourcesPage",
+    "TagsListResourcesPage",
+    "AsyncToolServersServersListCallsPage",
+    "ToolServersServersListCallsPage",
     "AsyncVirtualMachineUsersListOrganizationVirtualMachineUsersPage",
     "VirtualMachineUsersListOrganizationVirtualMachineUsersPage",
     "AsyncVirtualMachinesListPage",

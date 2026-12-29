@@ -21,14 +21,7 @@ class GithubConnectionCredentialDtoGithubAppVariant(BaseModel):
     """PEM-encoded App private key."""
 
     installation_id: str | None | Unset = UNSET
-    """**Optional.** The installation this connection is pinned to.
-
-    Left out, Hyperfluid asks GitHub (`GET /app/installations`, signed
-    with the key below) and fills it in — which is the whole point: the
-    installation id is otherwise a number the user has to dig out of
-    the tail of a `…/settings/installations/<id>` URL. It is only
-    required when the App is installed on more than one account, and
-    the 400 in that case names every candidate with its id."""
+    """**Optional.** The installation this connection is pinned to."""
 
 
 class _GithubConnectionCredentialDtoGithubAppVariantParamRequired(t.TypedDict):
@@ -47,11 +40,4 @@ class GithubConnectionCredentialDtoGithubAppVariantParam(
     """The JSON of :class:`GithubConnectionCredentialDtoGithubAppVariant` as a dict, keyed by its JSON names: methods take either."""
 
     installation_id: str | None
-    """**Optional.** The installation this connection is pinned to.
-
-    Left out, Hyperfluid asks GitHub (`GET /app/installations`, signed
-    with the key below) and fills it in — which is the whole point: the
-    installation id is otherwise a number the user has to dig out of
-    the tail of a `…/settings/installations/<id>` URL. It is only
-    required when the App is installed on more than one account, and
-    the 400 in that case names every candidate with its id."""
+    """**Optional.** The installation this connection is pinned to."""

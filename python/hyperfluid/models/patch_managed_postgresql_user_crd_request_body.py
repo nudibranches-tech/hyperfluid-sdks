@@ -15,21 +15,21 @@ class PatchManagedPostgresqlUserCrdRequestBody(BaseModel):
     """The `PatchManagedPostgresqlUserCrdRequestBody` object."""
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only)."""
+    """Optional description."""
 
     permission_level: PermissionLevel | PermissionLevelLiteral | None | Unset = UNSET
 
     tags: list[str] | None | Unset = UNSET
-    """User-defined tags (DB-only)."""
+    """User-defined tags."""
 
 
 class PatchManagedPostgresqlUserCrdRequestBodyParam(t.TypedDict, total=False):
     """The JSON of :class:`PatchManagedPostgresqlUserCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
     description: str | None
-    """Optional description (DB-only)."""
+    """Optional description."""
 
     permission_level: PermissionLevel | PermissionLevelLiteral | None
 
     tags: list[str] | None
-    """User-defined tags (DB-only)."""
+    """User-defined tags."""

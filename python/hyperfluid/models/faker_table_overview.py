@@ -10,6 +10,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .faker_table_fields import FakerTableFields
+    from .resource_source import ResourceSource
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -28,4 +29,9 @@ class FakerTableOverview(BaseModel):
 
     updated_at: datetime
 
+    annotations: dict[str, str] | None = None
+    """Annotations of the table when `source = Crd`. Empty otherwise."""
+
     raw_sql: str | None = None
+
+    source: ResourceSource | None = None

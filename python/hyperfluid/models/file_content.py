@@ -29,5 +29,5 @@ class FileContent(BaseModel):
     reason: str | None = None
     """Why the file is view-only / unavailable when `editable` is false:
     `missing` | `directory` | `binary` | `too_large` | `outside_repository`
-    (the path resolves outside the clone through a symlink). `None` when
+    (the path resolves outside the clone through a symlink). Absent when
     editable."""

@@ -15,7 +15,7 @@ class PostMessageRequest(BaseModel):
     """The `PostMessageRequest` object."""
 
     content: str
-    """Raw user content; the BFF wraps it in the opencode message envelope."""
+    """The message, as the user wrote it."""
 
     agent: str | None | Unset = UNSET
     """opencode agent/mode to run this turn under (e.g. "build" or "plan").
@@ -34,7 +34,7 @@ class PostMessageRequest(BaseModel):
 
 class _PostMessageRequestParamRequired(t.TypedDict):
     content: str
-    """Raw user content; the BFF wraps it in the opencode message envelope."""
+    """The message, as the user wrote it."""
 
 
 class PostMessageRequestParam(_PostMessageRequestParamRequired, total=False):

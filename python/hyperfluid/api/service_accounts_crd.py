@@ -55,7 +55,7 @@ class AsyncServiceAccountsCrd(ApiBaseAsync):
     ) -> ServiceAccount:
         """`POST /api/v1/organizations/{organization_id}/service-accounts/crd`.
 
-        :param client_id: The Keycloak client id, also the name of the `ServiceAccount` resource: lowercase letters, digits and hyphens. Clients usually derive it from `display_name` as a slug.
+        :param client_id: The client id, also the name of the service account: lowercase letters, digits and hyphens. Clients usually derive it from `display_name` as a slug.
         :param display_name: Human-readable name shown in the console; any characters. Defaults to `client_id`."""
         response = await self._request(
             ApiRequest(
@@ -101,11 +101,7 @@ class AsyncServiceAccountsCrd(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> ServiceAccountCrdConfig:
-        """Read the Keycloak-client settings of a service account.
-
-        These live on the `ServiceAccount` CRD, not in the console database: the
-        database row holds identity and credential location, the CRD holds the
-        desired client configuration the operator reconciles into Keycloak."""
+        """Read the client settings of a service account."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -223,15 +219,11 @@ class AsyncServiceAccountsCrd(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> ServiceAccountCrdConfig:
-        """Request a new Keycloak client secret for a service account.
+        """Request a new client secret for a service account.
 
-        Records the request on the CRD and returns immediately — the operator does
-        the rotation and republishes the credentials to the secret store. Poll the
-        client configuration endpoint and wait for `secret_rotation_pending` to clear
-        before downloading the new credentials.
-
-        The previous secret stops working as soon as the operator applies this, so
-        every consumer has to be handed the new one."""
+        Returns immediately: poll the client configuration endpoint until
+        `secret_rotation_pending` clears, then download the new credentials. The
+        previous secret stops working as soon as the rotation is applied."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -293,7 +285,7 @@ class ServiceAccountsCrd(ApiBaseSync):
     ) -> ServiceAccount:
         """`POST /api/v1/organizations/{organization_id}/service-accounts/crd`.
 
-        :param client_id: The Keycloak client id, also the name of the `ServiceAccount` resource: lowercase letters, digits and hyphens. Clients usually derive it from `display_name` as a slug.
+        :param client_id: The client id, also the name of the service account: lowercase letters, digits and hyphens. Clients usually derive it from `display_name` as a slug.
         :param display_name: Human-readable name shown in the console; any characters. Defaults to `client_id`."""
         response = self._request(
             ApiRequest(
@@ -339,11 +331,7 @@ class ServiceAccountsCrd(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> ServiceAccountCrdConfig:
-        """Read the Keycloak-client settings of a service account.
-
-        These live on the `ServiceAccount` CRD, not in the console database: the
-        database row holds identity and credential location, the CRD holds the
-        desired client configuration the operator reconciles into Keycloak."""
+        """Read the client settings of a service account."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -461,15 +449,11 @@ class ServiceAccountsCrd(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> ServiceAccountCrdConfig:
-        """Request a new Keycloak client secret for a service account.
+        """Request a new client secret for a service account.
 
-        Records the request on the CRD and returns immediately — the operator does
-        the rotation and republishes the credentials to the secret store. Poll the
-        client configuration endpoint and wait for `secret_rotation_pending` to clear
-        before downloading the new credentials.
-
-        The previous secret stops working as soon as the operator applies this, so
-        every consumer has to be handed the new one."""
+        Returns immediately: poll the client configuration endpoint until
+        `secret_rotation_pending` clears, then download the new credentials. The
+        previous secret stops working as soon as the rotation is applied."""
         response = self._request(
             ApiRequest(
                 method="post",

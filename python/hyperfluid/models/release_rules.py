@@ -28,7 +28,7 @@ class ReleaseRules(BaseModel):
     carries."""
 
     partial: bool
-    """The organization's models could not be read (see [`RulesEvaluation::partial`])."""
+    """The organization's models could not be read (see `partial`)."""
 
     rules: list[RuleRef]
     """The rules evaluated, at their versions."""

@@ -34,7 +34,7 @@ class OrgPosture(BaseModel):
     organization_id: UUID | None = None
 
     platform: bool | None = None
-    """`true` for the platform bucket, `false` for unattributed, `None` for a
+    """`true` for the platform bucket, `false` for unattributed, absent for a
     real organization."""
 
     slug: str | None = None

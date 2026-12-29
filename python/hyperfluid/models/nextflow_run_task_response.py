@@ -10,7 +10,7 @@ from ..serialization import BaseModel
 @dataclasses.dataclass(kw_only=True)
 class NextflowRunTaskResponse(BaseModel):
     """One task pod of a `NextflowRun` - a pod `nf-k8s` created for one process
-    invocation, labelled with the run (ADR-0050 §3)."""
+    invocation, labelled with the run."""
 
     name: str
 
@@ -23,8 +23,8 @@ class NextflowRunTaskResponse(BaseModel):
     finished_at: datetime | None = None
 
     message: str | None = None
-    """Termination message, same fallback as `reason` (for `Unschedulable`,
-    the scheduler's own message), capped at [`MAX_TASK_MESSAGE_BYTES`]."""
+    """Termination message, same fallback as `reason` (for `Unschedulable`, the scheduler's own
+    message), at most 1024 bytes."""
 
     node: str | None = None
 

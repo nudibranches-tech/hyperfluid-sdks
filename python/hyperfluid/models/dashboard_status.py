@@ -6,7 +6,7 @@ from ..serialization import StrEnum
 
 class DashboardStatus(StrEnum):
     """Draft dashboards are visible to their author and org editors only;
-    published ones to everyone with read access (issue #2952)."""
+    published ones to everyone with read access."""
 
     DRAFT = "draft"
     PUBLISHED = "published"

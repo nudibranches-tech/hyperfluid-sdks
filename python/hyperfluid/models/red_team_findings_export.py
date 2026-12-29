@@ -22,7 +22,7 @@ class RedTeamFindingsExport(BaseModel):
     """Always `hyperfluid.red_team.findings`."""
 
     method: str
-    """The method (ADR-0066 Licence): the skill, its licence and commit."""
+    """The method: the skill, its licence and commit."""
 
     run: RedTeamExportedRun
 

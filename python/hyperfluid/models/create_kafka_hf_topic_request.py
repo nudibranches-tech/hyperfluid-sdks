@@ -18,7 +18,7 @@ class CreateKafkaHfTopicRequest(BaseModel):
     partitions: int | None = None
 
     replicas: int | None | Unset = UNSET
-    """`None` = inherit the owning KafkaHFService's `replication_factor`."""
+    """Absent = inherit the owning KafkaHFService's `replication_factor`."""
 
 
 class _CreateKafkaHfTopicRequestParamRequired(t.TypedDict):
@@ -35,4 +35,4 @@ class CreateKafkaHfTopicRequestParam(
     partitions: int
 
     replicas: int | None
-    """`None` = inherit the owning KafkaHFService's `replication_factor`."""
+    """Absent = inherit the owning KafkaHFService's `replication_factor`."""

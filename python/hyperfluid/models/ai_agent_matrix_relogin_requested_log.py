@@ -13,7 +13,7 @@ class AiAgentMatrixReloginRequestedLog(BaseModel):
     enclosing request's `oauth_id`."""
 
     agent: str
-    """The agent's object name (`AiAgent` CR)."""
+    """The agent's name."""
 
     ai_agent_id: UUID
 

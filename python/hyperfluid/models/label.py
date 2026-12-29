@@ -14,26 +14,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class Label(TaggedUnionModel):
     """Full label definition supporting both static and dynamic types.
-    This is the primary type used for document classification labels.
-
-    Example YAML:
-    ```yaml
-    # Static label
-    - id: facture_eau
-      type: static
-      description: "Water utility invoices"
-
-    # Dynamic label with placeholders
-    - id: travaux
-      type: dynamic
-      description: "Construction work documents"
-      format: "TRAVAUX/{year}/{date}-{work_name}"
-      placeholders:
-        - id: year
-          source: "Extract the year from the document"
-          format: "YYYY"
-          rules: ["Must be 4 digits"]
-    ```"""
+    This is the primary type used for document classification labels."""
 
     _DISCRIMINATOR: t.ClassVar[str] = "type"
     _DISCRIMINATOR_ATTR: t.ClassVar[str] = "type"

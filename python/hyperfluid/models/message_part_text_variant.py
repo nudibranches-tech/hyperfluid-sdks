@@ -16,5 +16,4 @@ class MessagePartTextVariant(BaseModel):
     text: str
 
     id: str | None = None
-    """opencode part id (`prt_...`). Optional for back-compat: rows from an
-    older BFF omit it and the reducer falls back to append-only ordering."""
+    """opencode part id (`prt_...`)."""

@@ -10,8 +10,7 @@ from ..serialization import BaseModel
 @dataclasses.dataclass(kw_only=True)
 class CopilotTurn(BaseModel):
     """One prior exchange, replayed to the model so iteration has context
-    ("add the same for 2025") without the client resending full widgets
-    (issue #2955)."""
+    ("add the same for 2025") without the client resending full widgets."""
 
     content: str
 

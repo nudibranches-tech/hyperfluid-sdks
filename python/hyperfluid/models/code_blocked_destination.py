@@ -14,8 +14,7 @@ class CodeBlockedDestination(BaseModel):
     count: int
 
     destination: str
-    """A host name when DNS revealed it, else an address or a Cilium
-    identity."""
+    """A host name when DNS revealed it, else an address or a network identity."""
 
     last_seen: datetime
 

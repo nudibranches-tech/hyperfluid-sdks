@@ -431,7 +431,7 @@ class AsyncAuthorization(ApiBaseAsync):
 
         :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
         :param reason: Why access is given, recorded with the change (at most 2000 characters).
-        :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
+        :param resource_uuid: Optional exact-resource anchor: the immutable id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = await self._request(
             ApiRequest(
@@ -983,7 +983,7 @@ class AsyncAuthorization(ApiBaseAsync):
 
         :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
         :param reason: Why access is given, recorded with the change (at most 2000 characters).
-        :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
+        :param resource_uuid: Optional exact-resource anchor: the immutable id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = await self._request(
             ApiRequest(
@@ -1173,7 +1173,7 @@ class AsyncAuthorization(ApiBaseAsync):
 
         :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
         :param reason: Why access is given, recorded with the change (at most 2000 characters).
-        :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
+        :param resource_uuid: Optional exact-resource anchor: the immutable id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = await self._request(
             ApiRequest(
@@ -2224,7 +2224,7 @@ class Authorization(ApiBaseSync):
 
         :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
         :param reason: Why access is given, recorded with the change (at most 2000 characters).
-        :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
+        :param resource_uuid: Optional exact-resource anchor: the immutable id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = self._request(
             ApiRequest(
@@ -2776,7 +2776,7 @@ class Authorization(ApiBaseSync):
 
         :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
         :param reason: Why access is given, recorded with the change (at most 2000 characters).
-        :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
+        :param resource_uuid: Optional exact-resource anchor: the immutable id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = self._request(
             ApiRequest(
@@ -2966,7 +2966,7 @@ class Authorization(ApiBaseSync):
 
         :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
         :param reason: Why access is given, recorded with the change (at most 2000 characters).
-        :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
+        :param resource_uuid: Optional exact-resource anchor: the immutable id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = self._request(
             ApiRequest(

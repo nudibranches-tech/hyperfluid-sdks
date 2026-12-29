@@ -16,9 +16,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class ImageScan(BaseModel):
-    """A persisted image scan — one row per `(registry_id, digest)`. The `report`
-    is the full Trivy JSON; the read-views and the API surface only the summary
-    projection ([`ScanSummary`])."""
+    """A persisted image scan — one row per `(registry_id, digest)`."""
 
     counts: VulnerabilityCounts
 
@@ -41,7 +39,7 @@ class ImageScan(BaseModel):
     error: str | None = None
 
     report: t.Any = None
-    """Full Trivy JSON report; `None` until published / on failure."""
+    """Full JSON report of the last scan that succeeded; absent until one does."""
 
     scanned_at: datetime | None = None
 
@@ -49,4 +47,4 @@ class ImageScan(BaseModel):
 
     severity_max: str | None = None
     """Most severe non-empty bucket as the canonical UPPERCASE token
-    (`CRITICAL`/`HIGH`/…); `None` when clean or not yet scanned."""
+    (`CRITICAL`/`HIGH`/…); absent when clean or not yet scanned."""

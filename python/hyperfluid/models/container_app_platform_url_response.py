@@ -14,11 +14,11 @@ class ContainerAppPlatformUrlResponse(BaseModel):
     """The `spec.network.host` label the app would be created with."""
 
     fqdn: str | None = None
-    """The hostname under the platform apps base domain. `None` when the
+    """The hostname under the platform apps base domain. Absent when the
     platform has not published its apps base domain to the console: the app
-    still gets a platform route, but its name is only known once the
-    operator reports it in `status.endpoint`."""
+    still gets a platform route, but its name is only known once
+    `status.endpoint` reports it."""
 
     url: str | None = None
     """`https://<fqdn>` — the URL the app answers on with no custom domain.
-    `None` iff `fqdn` is."""
+    Absent iff `fqdn` is."""

@@ -92,15 +92,22 @@ class AsyncUserPoolsUsers(ApiBaseAsync):
         pool_name: str,
         *,
         email: str,
+        client_id: str | None | Unset = UNSET,
         first_name: str | None | Unset = UNSET,
         last_name: str | None | Unset = UNSET,
+        redirect_uri: str | None | Unset = UNSET,
+        send_invitation: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> PoolUser:
-        """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users`."""
+        """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users`.
+
+        :param client_id: Client of the pool the email's "back to application" link returns to. Goes with `redirect_uri`: both or neither.
+        :param redirect_uri: One of the redirect URIs registered on `client_id`, matched exactly.
+        :param send_invitation: Email the invitation now. With `false` the account is only created and the invitation can be sent later with `POST /users/{user_id}/invitation`."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -116,9 +123,12 @@ class AsyncUserPoolsUsers(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     UserInvite(
+                        client_id=client_id,
                         email=email,
                         first_name=first_name,
                         last_name=last_name,
+                        redirect_uri=redirect_uri,
+                        send_invitation=send_invitation,
                     ),
                     UserInvite,
                 ),
@@ -334,15 +344,22 @@ class UserPoolsUsers(ApiBaseSync):
         pool_name: str,
         *,
         email: str,
+        client_id: str | None | Unset = UNSET,
         first_name: str | None | Unset = UNSET,
         last_name: str | None | Unset = UNSET,
+        redirect_uri: str | None | Unset = UNSET,
+        send_invitation: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> PoolUser:
-        """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users`."""
+        """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users`.
+
+        :param client_id: Client of the pool the email's "back to application" link returns to. Goes with `redirect_uri`: both or neither.
+        :param redirect_uri: One of the redirect URIs registered on `client_id`, matched exactly.
+        :param send_invitation: Email the invitation now. With `false` the account is only created and the invitation can be sent later with `POST /users/{user_id}/invitation`."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -358,9 +375,12 @@ class UserPoolsUsers(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     UserInvite(
+                        client_id=client_id,
                         email=email,
                         first_name=first_name,
                         last_name=last_name,
+                        redirect_uri=redirect_uri,
+                        send_invitation=send_invitation,
                     ),
                     UserInvite,
                 ),

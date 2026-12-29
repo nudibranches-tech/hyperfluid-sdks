@@ -10,7 +10,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class RoleChangeRequest(BaseModel):
-    """Permissions added to a custom role (ADR-0077 cycle 2, D-C2-15). Additions
+    """Permissions added to a custom role. Additions
     only: a role is live, so the keys reach every holder at the moment of apply."""
 
     add_permission_keys: list[str]

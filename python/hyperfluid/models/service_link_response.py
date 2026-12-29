@@ -14,22 +14,21 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class ServiceLinkResponse(BaseModel):
-    """A service link as surfaced to the console UI. Built directly from the CRD —
-    there is no database row (links are pure custom resources)."""
+    """A service link as surfaced to the console UI."""
 
     consumer: ServiceRef
 
     harbor: HarborRef
 
     name: str
-    """The CRD object name (also the link's identifier within a harbor)."""
+    """Name of the link, its identifier within an environment. Empty when the caller may not read
+    one of the two ends, since it can spell it."""
 
     ports: list[ServiceLinkPort]
-    """The `(port, protocol)` pairs the operator opened for this link; empty
-    until it has reconciled."""
+    """The `(port, protocol)` pairs opened for this link; empty until the link is applied."""
 
     ready: bool
-    """Aggregate readiness from the CRD status conditions."""
+    """Whether the link is ready."""
 
     target: ServiceRef
 

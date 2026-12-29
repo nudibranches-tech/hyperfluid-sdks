@@ -91,7 +91,7 @@ class AsyncOntologyActionTypes(ApiBaseAsync):
     ) -> ActionType:
         """`POST /api/v1/orgs/{organization_id}/ontology/action-types`.
 
-        :param operation: One of [`ACTION_OPERATIONS`] (validated by the service)."""
+        :param operation: `create`, `modify` or `delete`."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -214,7 +214,7 @@ class AsyncOntologyActionTypes(ApiBaseAsync):
     ) -> ActionType:
         """`PATCH /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}`.
 
-        :param operation: One of [`ACTION_OPERATIONS`] when present (validated by the service)."""
+        :param operation: `create`, `modify` or `delete`, when present."""
         response = await self._request(
             ApiRequest(
                 method="patch",
@@ -368,7 +368,7 @@ class OntologyActionTypes(ApiBaseSync):
     ) -> ActionType:
         """`POST /api/v1/orgs/{organization_id}/ontology/action-types`.
 
-        :param operation: One of [`ACTION_OPERATIONS`] (validated by the service)."""
+        :param operation: `create`, `modify` or `delete`."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -491,7 +491,7 @@ class OntologyActionTypes(ApiBaseSync):
     ) -> ActionType:
         """`PATCH /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}`.
 
-        :param operation: One of [`ACTION_OPERATIONS`] when present (validated by the service)."""
+        :param operation: `create`, `modify` or `delete`, when present."""
         response = self._request(
             ApiRequest(
                 method="patch",

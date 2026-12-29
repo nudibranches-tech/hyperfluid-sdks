@@ -20,7 +20,7 @@ class CronJobResponse(BaseModel):
     active_deadline_seconds: int | None = None
 
     active_jobs: int | None = None
-    """Runs going right now. Absent until the operator has read the CronJob."""
+    """Runs going right now. Absent until the platform has read the CronJob."""
 
     backoff_limit: int | None = None
 

@@ -10,6 +10,7 @@ from ..serialization import UNSET, BaseModel, Unset
 if t.TYPE_CHECKING:
     from .skill_registry_ref_dto import SkillRegistryRefDto, SkillRegistryRefDtoParam
     from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
     from .workstation_repository_input import (
         WorkstationRepositoryInput,
         WorkstationRepositoryInputParam,
@@ -33,17 +34,7 @@ class CreateDevWorkstationRequest(BaseModel):
     under `/workspace`. Every entry must use the same `repo_provider` as the
     primary: one SCM credential covers the whole workstation."""
 
-    allowlists: list[str] | None = None
-    """Names of `EgressAllowlist` CRs (created via the harbor-scoped
-    egress-allowlists API) this workstation may reach on top of
-    `extra_fqdns`. Each must already exist in the harbor's workstation
-    namespace."""
-
-    egress_profile: str | None | Unset = UNSET
-    """Egress allow-list profile: `default` | `restricted` | `extended`."""
-
-    extra_fqdns: list[str] | None = None
-    """Extra FQDNs this workstation may reach, on top of the profile."""
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     inference_model: str | None | Unset = UNSET
     """Provider-qualified opencode model id the agent defaults to, e.g.
@@ -55,20 +46,9 @@ class CreateDevWorkstationRequest(BaseModel):
     `openrouter` (external), or `claude` (Claude Code as the workstation
     agent, Anthropic API). Omitted/empty falls back to `sapience`."""
 
-    llm_providers: list[str] | None | Unset = UNSET
-    """Managed external LLM providers the agent may reach (openrouter,
-    anthropic, openai, gemini). Defaults to [openrouter] when omitted."""
-
     oci_enabled: bool | None | Unset = UNSET
-    """OCI container runtime (Docker engine sidecar + Block-mode PVC store per
-    ADR-0019, amended; requires the Kata runtime class). When enabled, the
-    operator provisions a privileged dockerd sidecar whose privilege is
-    confined to the workstation microVM.
-
-    Omitted takes the platform default, which is ON wherever workstations run
-    under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation
-    out. A template that declares it needs the runtime turns containers on
-    regardless, since its image and setup script assume an engine."""
+    """Run a Docker engine in the workstation. Omitted takes the platform default;
+    `false` opts this workstation out."""
 
     oci_store_size: str | None | Unset = UNSET
     """Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to
@@ -96,7 +76,7 @@ class CreateDevWorkstationRequest(BaseModel):
 
     restore_workspace_from: str | None | Unset = UNSET
     """A restore point (`GET /volume-backups`) of a workspace to start the new workstation's
-    `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation
+    `/workspace` volume from. The restore is started before the workstation
     and holds the volume until it is done. The caller must own the point, or hold
     `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409`
     when the point is not complete."""
@@ -105,31 +85,25 @@ class CreateDevWorkstationRequest(BaseModel):
     """Id of a Passe Partout secret of type `scm_credential` holding the git token.
     Required for `github` and `gitlab`, where it also carries the instance URL
     that identifies a self-managed GitLab; omit for an in-cluster `forgejo`
-    workstation — the operator mints a token from the owner's OIDC identity
-    (ADR-0016 phase 2)."""
+    workstation — the platform mints a token from the owner's OIDC identity."""
 
     service_account_id: UUID | None | Unset = UNSET
     """Id of a Hyperfluid Service-Account to authenticate hfctl with inside the
-    workstation pod. When set, the operator resolves the SA credentials and
+    workstation pod. When set, the platform resolves the SA credentials and
     mounts them at /run/secrets/hfctl/sa.json. Optional."""
 
     skill_registries: (
         t.Sequence[SkillRegistryRefDto | SkillRegistryRefDtoParam] | None
     ) = None
-    """Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped
+    """Skill registries to attach, by name + scope. Harbor-scoped
     entries must already exist in this harbor; platform ones are the stock
-    registries the chart installs.
-
-    Empty is the wire default. Attach-by-default (the wizard pre-checking the
-    platform essentials registry and any `auto_attach` harbor registry) is
-    console policy applied by the caller, never a default filled in here.
-    Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`."""
+    registries the chart installs."""
 
     template_ref: str | None | Unset = UNSET
-    """CRD name of a [`WorkstationTemplate`] to resolve as the workstation's
-    environment (ADR-0015). When set, the template is resolved at create time
-    and the resulting base image + setup script are embedded in the CR spec.
-    When absent, the workstation uses the platform default base, no extra setup."""
+    """Name of a workstation template to build the environment from. The template
+    is read at creation: its base image and setup script are copied into the
+    workstation. When absent, the workstation uses the platform default base, no
+    extra setup."""
 
     template_version: str | None | Unset = UNSET
     """Template version to pin. When set alongside `template_ref`, the resolve
@@ -159,17 +133,7 @@ class CreateDevWorkstationRequestParam(
     under `/workspace`. Every entry must use the same `repo_provider` as the
     primary: one SCM credential covers the whole workstation."""
 
-    allowlists: list[str]
-    """Names of `EgressAllowlist` CRs (created via the harbor-scoped
-    egress-allowlists API) this workstation may reach on top of
-    `extra_fqdns`. Each must already exist in the harbor's workstation
-    namespace."""
-
-    egress_profile: str | None
-    """Egress allow-list profile: `default` | `restricted` | `extended`."""
-
-    extra_fqdns: list[str]
-    """Extra FQDNs this workstation may reach, on top of the profile."""
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     inference_model: str | None
     """Provider-qualified opencode model id the agent defaults to, e.g.
@@ -181,20 +145,9 @@ class CreateDevWorkstationRequestParam(
     `openrouter` (external), or `claude` (Claude Code as the workstation
     agent, Anthropic API). Omitted/empty falls back to `sapience`."""
 
-    llm_providers: list[str] | None
-    """Managed external LLM providers the agent may reach (openrouter,
-    anthropic, openai, gemini). Defaults to [openrouter] when omitted."""
-
     oci_enabled: bool | None
-    """OCI container runtime (Docker engine sidecar + Block-mode PVC store per
-    ADR-0019, amended; requires the Kata runtime class). When enabled, the
-    operator provisions a privileged dockerd sidecar whose privilege is
-    confined to the workstation microVM.
-
-    Omitted takes the platform default, which is ON wherever workstations run
-    under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation
-    out. A template that declares it needs the runtime turns containers on
-    regardless, since its image and setup script assume an engine."""
+    """Run a Docker engine in the workstation. Omitted takes the platform default;
+    `false` opts this workstation out."""
 
     oci_store_size: str | None
     """Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to
@@ -222,7 +175,7 @@ class CreateDevWorkstationRequestParam(
 
     restore_workspace_from: str | None
     """A restore point (`GET /volume-backups`) of a workspace to start the new workstation's
-    `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation
+    `/workspace` volume from. The restore is started before the workstation
     and holds the volume until it is done. The caller must own the point, or hold
     `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409`
     when the point is not complete."""
@@ -231,29 +184,23 @@ class CreateDevWorkstationRequestParam(
     """Id of a Passe Partout secret of type `scm_credential` holding the git token.
     Required for `github` and `gitlab`, where it also carries the instance URL
     that identifies a self-managed GitLab; omit for an in-cluster `forgejo`
-    workstation — the operator mints a token from the owner's OIDC identity
-    (ADR-0016 phase 2)."""
+    workstation — the platform mints a token from the owner's OIDC identity."""
 
     service_account_id: UUID | None
     """Id of a Hyperfluid Service-Account to authenticate hfctl with inside the
-    workstation pod. When set, the operator resolves the SA credentials and
+    workstation pod. When set, the platform resolves the SA credentials and
     mounts them at /run/secrets/hfctl/sa.json. Optional."""
 
     skill_registries: t.Sequence[SkillRegistryRefDto | SkillRegistryRefDtoParam]
-    """Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped
+    """Skill registries to attach, by name + scope. Harbor-scoped
     entries must already exist in this harbor; platform ones are the stock
-    registries the chart installs.
-
-    Empty is the wire default. Attach-by-default (the wizard pre-checking the
-    platform essentials registry and any `auto_attach` harbor registry) is
-    console policy applied by the caller, never a default filled in here.
-    Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`."""
+    registries the chart installs."""
 
     template_ref: str | None
-    """CRD name of a [`WorkstationTemplate`] to resolve as the workstation's
-    environment (ADR-0015). When set, the template is resolved at create time
-    and the resulting base image + setup script are embedded in the CR spec.
-    When absent, the workstation uses the platform default base, no extra setup."""
+    """Name of a workstation template to build the environment from. The template
+    is read at creation: its base image and setup script are copied into the
+    workstation. When absent, the workstation uses the platform default base, no
+    extra setup."""
 
     template_version: str | None
     """Template version to pin. When set alongside `template_ref`, the resolve

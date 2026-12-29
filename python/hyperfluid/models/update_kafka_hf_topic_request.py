@@ -17,10 +17,8 @@ class UpdateKafkaHfTopicRequest(BaseModel):
     partitions: int | None | Unset = UNSET
 
     replicas: int | None | Unset = UNSET
-    """Distinguish "field absent" (`None` = keep current value) from "field
-    set to JSON `null`" (`Some(None)` = clear the override, reverting to
-    inheriting the service's replication factor) — mirrors
-    `UpdateKafkaHFServiceRequest`'s `cpu_request`/etc double-Option."""
+    """Replication factor of the topic. Omit it to keep the current value; `null` clears it,
+    and the topic follows the cluster's replication factor."""
 
 
 class UpdateKafkaHfTopicRequestParam(t.TypedDict, total=False):
@@ -32,7 +30,5 @@ class UpdateKafkaHfTopicRequestParam(t.TypedDict, total=False):
     partitions: int | None
 
     replicas: int | None
-    """Distinguish "field absent" (`None` = keep current value) from "field
-    set to JSON `null`" (`Some(None)` = clear the override, reverting to
-    inheriting the service's replication factor) — mirrors
-    `UpdateKafkaHFServiceRequest`'s `cpu_request`/etc double-Option."""
+    """Replication factor of the topic. Omit it to keep the current value; `null` clears it,
+    and the topic follows the cluster's replication factor."""

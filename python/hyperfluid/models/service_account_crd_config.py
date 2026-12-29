@@ -8,9 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class ServiceAccountCrdConfig(BaseModel):
-    """Keycloak-client settings read back from the `ServiceAccount` CRD, for the
-    console's configuration screen. These live only on the CRD — the console
-    database row carries identity and credentials, not client settings."""
+    """Client settings of a service account."""
 
     client_id: str
 
@@ -23,7 +21,7 @@ class ServiceAccountCrdConfig(BaseModel):
     secret. Such an account has no downloadable credentials."""
 
     ready: bool
-    """`true` once the operator has reconciled the spec into Keycloak."""
+    """`true` once the platform has applied the settings."""
 
     redirect_uris: list[str]
 

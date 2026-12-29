@@ -13,10 +13,10 @@ class WorkstationFile(BaseModel):
     here so the frontend doesn't have to split paths."""
 
     name: str
-    """Basename, e.g. `main.rs`."""
+    """Basename, e.g. `main.ts`."""
 
     path: str
-    """Repo-relative path, e.g. `src/main.rs`."""
+    """Repo-relative path, e.g. `src/main.ts`."""
 
     is_dir: bool | None = None
     """True for an EMPTY folder. The tree infers every other folder from the

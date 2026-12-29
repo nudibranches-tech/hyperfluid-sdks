@@ -128,7 +128,7 @@ class AsyncBucketsArchiveOperations(ApiBaseAsync):
     ) -> ArchiveDownloadResponse:
         """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download`.
 
-        :param expires_in: URL expiration in seconds (default 3600, max 86400)."""
+        :param expires_in: URL expiration in seconds. An explicit staging bucket: default 3600, max 86400. Transit: default 300, max 3600 and never past the export's expiry."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -272,7 +272,7 @@ class BucketsArchiveOperations(ApiBaseSync):
     ) -> ArchiveDownloadResponse:
         """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download`.
 
-        :param expires_in: URL expiration in seconds (default 3600, max 86400)."""
+        :param expires_in: URL expiration in seconds. An explicit staging bucket: default 3600, max 86400. Transit: default 300, max 3600 and never past the export's expiry."""
         response = self._request(
             ApiRequest(
                 method="get",

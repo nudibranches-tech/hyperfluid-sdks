@@ -32,8 +32,7 @@ class CodeSessionResponse(BaseModel):
     created_at: datetime
 
     id: UUID
-    """The console id. For an `unregistered` session, the CR's uid: no
-    per-session route takes it."""
+    """The console id. For an `unregistered` session, an id that no per-session route accepts."""
 
     is_owner: bool
     """The caller owns the session."""
@@ -42,7 +41,7 @@ class CodeSessionResponse(BaseModel):
     """Last prompt, answer or resume; the creation time before any."""
 
     name: str
-    """The CR name (`cs-…`)."""
+    """The session's name (`cs-…`)."""
 
     owner: CodeOwnerDto
 
@@ -74,7 +73,7 @@ class CodeSessionResponse(BaseModel):
     """Prompts waiting for the sandbox to be ready."""
 
     retry_pending: bool
-    """A retry was requested and the operator has not acted on it yet (for at
+    """A retry was requested and the platform has not acted on it yet (for at
     most two minutes): the phase still shows the failure."""
 
     activity: CodeSessionActivityDto | None = None
@@ -99,7 +98,7 @@ class CodeSessionResponse(BaseModel):
     unregistered: CodeUnregisteredDto | None = None
 
     message: str | None = None
-    """Status detail from the operator (why a session failed…)."""
+    """Status detail from the platform (why a session failed…)."""
 
     model: str | None = None
     """Default model of the session, `<provider>/<model>`."""

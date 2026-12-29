@@ -9,15 +9,8 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class ConsoleAuthzDecisionLog(BaseModel):
-    """Structured projection of a **control-plane** (console) authorization decision,
-    distilled from the raw OPA decision log for `console/authz/decision`. This is
-    the `event` payload stored for the `console_authz_decision` audit-log type and
-    rendered by the audit-log UI.
-
-    `organization_id` is the trusted scoping key (set by the PEP from the
-    authenticated request, never the client). Per-org isolation on read relies on
-    it: the read path filters `WHERE organization_id = $1` after an `is_viewer`
-    check, so a correctly-attributed org here is what prevents cross-org leakage."""
+    """One access decision of the console, as the audit log stores and shows it
+    (`console_authz_decision`)."""
 
     action: str
     """The requested action key, e.g. `secret:create`."""
@@ -36,8 +29,7 @@ class ConsoleAuthzDecisionLog(BaseModel):
     """Canonical resource name the request targeted, `hrn:<org>:<type>:<id>`."""
 
     subject: str
-    """The principal's OPA subject (a user's OIDC `sub`, or a service account's
-    `client_id`)."""
+    """The principal's subject: a user's OIDC `sub`, or a service account's `client_id`."""
 
     client_id: str | None = None
 

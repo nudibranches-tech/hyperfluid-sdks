@@ -24,4 +24,4 @@ class BifrostEventsResponse(BaseModel):
     start: int
 
     next_cursor: str | None = None
-    """Opaque cursor for the next page; `None` when this was the last page."""
+    """Opaque cursor for the next page; absent when this was the last page."""

@@ -12,10 +12,9 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class PendingQuestion(BaseModel):
-    """One opencode question request that is CURRENTLY pending (awaiting the
-    user's answers), normalized like `PendingPermission`. The list endpoint
-    returns ALL pending requests across ALL sessions of the workstation so the
-    browser can reconcile prompts it never saw on the socket."""
+    """One opencode question request that is CURRENTLY pending (awaiting the user's answers),
+    normalized like `PendingPermission`. The list returns every pending request of the workstation,
+    across all its sessions."""
 
     id: str
     """Opencode question request id (`que_...`); reply via the

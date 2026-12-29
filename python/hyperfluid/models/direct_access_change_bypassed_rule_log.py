@@ -32,4 +32,9 @@ class DirectAccessChangeBypassedRuleLog(BaseModel):
 
     role_id: UUID | None = None
 
+    rule_unsatisfiable: bool | None = None
+    """The change passed because no request for it could ever be decided: the
+    organization had too few eligible approvers besides the actor. Absent when the organization lets such
+    changes through and reports them (`allow_and_report`)."""
+
     scope_path: str | None = None

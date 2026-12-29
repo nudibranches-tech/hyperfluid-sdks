@@ -12,8 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class RoleChangePreview(BaseModel):
-    """What an edit of a role's permission bundle would do (ADR-0077 cycle 2,
-    D-C2-15)."""
+    """What an edit of a role's permission bundle would do."""
 
     becomes_sensitive: bool
     """The role holds no sensitive permission today and would after the edit."""

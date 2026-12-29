@@ -17,13 +17,11 @@ class SftpZoneView(BaseModel):
     """A storage zone's SFTP front."""
 
     conditions: list[SftpConditionView]
-    """`SftpReady` and `SftpExposed`, when the operator has set them."""
+    """`SftpReady` and `SftpExposed`, when the platform has set them."""
 
     downloads_need_small_reads: bool
-    """Whether the partner's client must pin 32 KiB reads (`sftp -B 32768`):
-    an SFTP s0 below 0.8.0 stalls a download past about 25 MB at OpenSSH's
-    default read size. True while the operator has not stamped the zone's
-    SFTP release (`status.sftpRelease`), since the console cannot tell."""
+    """Whether the partner's client must pin 32 KiB reads (`sftp -B 32768`): without it, a download
+    past about 25 MB stalls. True while the platform does not know the zone's SFTP release."""
 
     enabled: bool
     """Whether SFTP is on for this zone. Follows the organization's feature;
@@ -33,9 +31,8 @@ class SftpZoneView(BaseModel):
     """`SHA256:…` host-key fingerprints, for partners to pin."""
 
     host_keys_scannable: bool
-    """Whether `ssh-keyscan` reads this zone's host keys: an SFTP s0 below
-    0.8.0 closes its connection before sending one. False while the
-    release is not stamped."""
+    """Whether `ssh-keyscan` reads this zone's host keys. False while the zone's SFTP release is
+    not known."""
 
     source_restrictions_enforceable: bool
     """Whether an account of this zone may carry a source restriction: only

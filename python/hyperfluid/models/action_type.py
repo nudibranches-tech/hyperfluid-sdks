@@ -15,14 +15,10 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class ActionType(BaseModel):
     """A governed, parameterized write-back to an object type's backing Iceberg
-    table — the Kinetic layer's unit. Declares WHAT a write may do (target,
-    operation, parameter shape); executing it builds ONE constrained DML
-    statement run through the caller's JWT (Vauban/OPA + Trino authorize the
-    actual write, and it is recorded in query history). Never arbitrary DML."""
+    table — the Kinetic layer's unit. Never arbitrary DML."""
 
     api_name: str
-    """Stable machine name, unique per org. Immutable after creation (same
-    rationale as [`ObjectType::api_name`])."""
+    """Stable machine name, unique per org. Immutable after creation."""
 
     created_at: datetime
 
@@ -35,7 +31,7 @@ class ActionType(BaseModel):
     object_type_id: UUID
 
     operation: str
-    """One of [`ACTION_OPERATIONS`]."""
+    """`create`, `modify` or `delete`."""
 
     organization_id: UUID
 

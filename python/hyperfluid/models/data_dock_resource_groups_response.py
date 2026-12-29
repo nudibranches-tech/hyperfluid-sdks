@@ -16,11 +16,6 @@ class DataDockResourceGroupsResponse(BaseModel):
 
     catch_all_group: str
     """Name of the platform-owned group that catches every query no user
-    selector matched.
-
-    Surfaced so the console can render it as a fixed, non-removable last
-    row. A query matching no selector is REFUSED by Trino, not left
-    ungrouped, so a UI that hides this is a UI in which a user can build a
-    configuration that rejects traffic without ever seeing why."""
+    selector matched."""
 
     resource_groups: TrinoResourceGroups | None = None

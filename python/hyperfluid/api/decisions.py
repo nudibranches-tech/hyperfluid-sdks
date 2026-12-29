@@ -107,7 +107,7 @@ class AsyncDecisions(ApiBaseAsync):
     ) -> SystemOneResponse:
         """Ask a platform shared decision model (e.g. `decide-s`) one or more closed
         questions about a state. Metered and, when priced, debited per decision
-        to the calling organization by the gateway (§7).
+        to the calling organization by the gateway.
 
         :param assets: Not supported: a request carrying assets is refused.
         :param model: Required on the org-scoped surface; ignored on per-model routes.
@@ -235,7 +235,7 @@ class Decisions(ApiBaseSync):
     ) -> SystemOneResponse:
         """Ask a platform shared decision model (e.g. `decide-s`) one or more closed
         questions about a state. Metered and, when priced, debited per decision
-        to the calling organization by the gateway (§7).
+        to the calling organization by the gateway.
 
         :param assets: Not supported: a request carrying assets is refused.
         :param model: Required on the org-scoped surface; ignored on per-model routes.

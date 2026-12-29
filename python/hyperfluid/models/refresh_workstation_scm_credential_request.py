@@ -13,7 +13,7 @@ class RefreshWorkstationScmCredentialRequest(BaseModel):
 
     remint: bool | None = None
     """Mint a new Forgejo token instead of re-applying the stored one. Minted
-    credentials only; the previous token stays valid (#3603)."""
+    credentials only; the previous token stays valid."""
 
 
 class RefreshWorkstationScmCredentialRequestParam(t.TypedDict, total=False):
@@ -21,4 +21,4 @@ class RefreshWorkstationScmCredentialRequestParam(t.TypedDict, total=False):
 
     remint: bool
     """Mint a new Forgejo token instead of re-applying the stored one. Minted
-    credentials only; the previous token stays valid (#3603)."""
+    credentials only; the previous token stays valid."""

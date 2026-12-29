@@ -9,8 +9,8 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class HarborPosture(BaseModel):
-    """Per-harbor posture rollup within one [`OrganizationWorkloadView`] — the
-    SAME field shape as [`OrgPosture`]'s scan-derived counts, scoped one level
+    """Per-harbor posture rollup within one `OrganizationWorkloadView` — the
+    SAME field shape as `OrgPosture`'s scan-derived counts, scoped one level
     narrower (harbor instead of org/platform/unattributed)."""
 
     critical: int

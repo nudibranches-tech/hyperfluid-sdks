@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class UpdateGDriveSourceConfig(BaseModel):
-    """[`GDriveSourceConfig`], loosened for an update: the credential pair is
+    """`GDriveSourceConfig`, loosened for an update: the credential pair is
     optional (omit both to keep the existing one) instead of exactly one being
     required."""
 

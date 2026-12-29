@@ -10,10 +10,10 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class CopyS3SourceConfigHarborBucketVariant(BaseModel):
-    """ADR-0008 path: resolve via Harbor-scoped HFBucket CRD."""
+    """A bucket of the environment, by its name."""
 
     bucket_name: str
-    """HFBucket CRD name (must be Ready)"""
+    """Name of the destination bucket (must be Ready)"""
 
     harbor_id: UUID
     """Harbor UUID that owns the bucket"""
@@ -26,7 +26,7 @@ class CopyS3SourceConfigHarborBucketVariant(BaseModel):
 
 class _CopyS3SourceConfigHarborBucketVariantParamRequired(t.TypedDict):
     bucket_name: str
-    """HFBucket CRD name (must be Ready)"""
+    """Name of the destination bucket (must be Ready)"""
 
     harbor_id: UUID
     """Harbor UUID that owns the bucket"""

@@ -31,7 +31,7 @@ class NetworkEdge(BaseModel):
     Whether the caller may do it is decided when they try."""
 
     destination: str
-    """A [`NetworkNode::id`]."""
+    """A `id`."""
 
     direction: NetworkDirection
 
@@ -47,13 +47,13 @@ class NetworkEdge(BaseModel):
     protocol: NetworkProtocol
 
     source: str
-    """A [`NetworkNode::id`]."""
+    """A `id`."""
 
     verdict: NetworkVerdict
 
     avg_flows_per_sec: float | None = None
-    """`flow_count` over the edge's life, in seconds (at least 60). Hubble flow
-    events, not connections: the weight of a line, never a rate "now"."""
+    """`flow_count` over the edge's life, in seconds (at least 60). It counts flow events, not
+    connections: the weight of a line, never a rate "now"."""
 
     class_: EdgeClass | None = None
 
@@ -78,7 +78,7 @@ class NetworkEdge(BaseModel):
 
     platform_expected: bool | None = None
     """`class == platform` only: whether the platform component's role explains
-    this flow. `None` for the other classes."""
+    this flow. Absent for the other classes."""
 
     port: int | None = None
-    """The destination port; `None` for ICMP."""
+    """The destination port; absent for ICMP."""

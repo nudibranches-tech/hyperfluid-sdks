@@ -84,10 +84,9 @@ class AsyncLlmCreditsBudgets(ApiBaseAsync):
     ) -> SpendBudget:
         """Set a ceiling on one API key.
 
-        Refused when it exceeds the organization's own ceiling for the same window:
-        a key that could out-spend its organization would make the platform's
-        ceiling a suggestion. A ceiling the platform set on the key is not the
-        organization's to change: a higher one goes through an access request.
+        Refused when it exceeds the organization's own ceiling for the same window. A ceiling
+        the platform set on the key is not changed here: a higher one goes through an access
+        request.
 
         :param credits: Whole credits, as a human types them."""
         response = await self._request(
@@ -132,8 +131,7 @@ class AsyncLlmCreditsBudgets(ApiBaseAsync):
     ) -> None:
         """Remove a ceiling.
 
-        Only the organization's own rows: a platform-set ceiling bounds our
-        exposure and is not the tenant's to delete."""
+        Only a ceiling the organization set can be removed, not one the platform set."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -222,10 +220,9 @@ class LlmCreditsBudgets(ApiBaseSync):
     ) -> SpendBudget:
         """Set a ceiling on one API key.
 
-        Refused when it exceeds the organization's own ceiling for the same window:
-        a key that could out-spend its organization would make the platform's
-        ceiling a suggestion. A ceiling the platform set on the key is not the
-        organization's to change: a higher one goes through an access request.
+        Refused when it exceeds the organization's own ceiling for the same window. A ceiling
+        the platform set on the key is not changed here: a higher one goes through an access
+        request.
 
         :param credits: Whole credits, as a human types them."""
         response = self._request(
@@ -270,8 +267,7 @@ class LlmCreditsBudgets(ApiBaseSync):
     ) -> None:
         """Remove a ceiling.
 
-        Only the organization's own rows: a platform-set ceiling bounds our
-        exposure and is not the tenant's to delete."""
+        Only a ceiling the organization set can be removed, not one the platform set."""
         self._request(
             ApiRequest(
                 method="delete",

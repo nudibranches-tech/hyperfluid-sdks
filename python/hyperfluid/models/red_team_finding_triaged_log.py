@@ -10,7 +10,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class RedTeamFindingTriagedLog(BaseModel):
-    """Audit payload for a member's triage of a Red Team finding (ADR-0066 S6).
+    """Audit payload for a member's triage of a Red Team finding.
     Ids, states and the acceptance date only: never the finding's text, and
     never the member's reason (the module's triage trail holds it)."""
 

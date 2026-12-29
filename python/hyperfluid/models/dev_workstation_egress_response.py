@@ -7,20 +7,15 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .dev_workstation_network_response import DevWorkstationNetworkResponse
+    from .workload_egress import WorkloadEgress
+    from .workload_egress_status import WorkloadEgressStatus
 
 
 @dataclasses.dataclass(kw_only=True)
 class DevWorkstationEgressResponse(BaseModel):
-    """Response for `GET /api/dev/workstations/{id}/egress` and the network PATCH."""
+    """The egress lists attached to a workstation, and what is in force for them: mode, compliance and
+    the status of each item. `status` is `null` until the lists are first applied."""
 
-    effective_fqdns: list[str]
-    """The FQDN allow-list the operator actually rendered into the
-    `CiliumNetworkPolicy` on its most recent successful apply."""
+    egress: WorkloadEgress | None = None
 
-    network: DevWorkstationNetworkResponse
-
-    pending: bool
-    """`true` when the CR's `spec` has moved ahead of what the operator last
-    observed (`status.egressObservedGeneration != metadata.generation`) —
-    i.e. `effective_fqdns` may not reflect `network` yet."""
+    status: WorkloadEgressStatus | None = None

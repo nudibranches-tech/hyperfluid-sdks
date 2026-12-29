@@ -18,12 +18,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class OrganizationInvitation(BaseModel):
-    """An invitation row as returned to API callers.
-
-    The token itself is deliberately absent: only its SHA-256 hash is persisted
-    (`token_hash`), and the raw token only ever leaves the console once, by
-    email or in the response that generated a link. This keeps the
-    org-viewer-gated list endpoint from ever exposing a usable token."""
+    """An invitation row as returned to API callers."""
 
     created_at: datetime
 
@@ -49,10 +44,10 @@ class OrganizationInvitation(BaseModel):
     """Why the latest attempt failed, set only when `email_status` is `failed`."""
 
     email_last_attempt_at: datetime | None = None
-    """When the invitation e-mail was last attempted, `None` before any attempt."""
+    """When the invitation e-mail was last attempted, absent before any attempt."""
 
     invited_by: UUID | None = None
-    """`None` for invitations sent by the platform cockpit, whose admins are
+    """Absent for invitations sent by the platform cockpit, whose admins are
     not console users."""
 
     kind: InvitationKind | None = None

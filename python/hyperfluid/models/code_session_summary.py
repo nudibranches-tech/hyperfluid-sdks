@@ -31,8 +31,7 @@ class CodeSessionSummary(BaseModel):
     created_at: datetime
 
     id: UUID
-    """The console id. For an `unregistered` session, the CR's uid: no
-    per-session route takes it."""
+    """The console id. For an `unregistered` session, an id that no per-session route accepts."""
 
     is_owner: bool
     """The caller owns the session."""
@@ -41,7 +40,7 @@ class CodeSessionSummary(BaseModel):
     """Last prompt, answer or resume; the creation time before any."""
 
     name: str
-    """The CR name (`cs-…`)."""
+    """The session's name (`cs-…`)."""
 
     owner: CodeOwnerDto
 

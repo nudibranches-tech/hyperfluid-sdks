@@ -15,16 +15,16 @@ class ServiceAccount(BaseModel):
     created_at: datetime
 
     enabled: bool
-    """Mirrored from the CRD. `false` means the account cannot obtain new tokens."""
+    """`false` means the account cannot obtain new tokens."""
 
     iam_sa_client_id: str
-    """The client_id of the Keycloak client."""
+    """The client id the service account signs in with."""
 
     iam_sa_credentials_path: str
     """The secret path in the secret store for the service account credentials."""
 
     iam_sa_id: UUID
-    """This is the storage ID of the Keycloak client NOT the client_id."""
+    """Internal id of the service account's client. It is NOT the client id."""
 
     id: UUID
 
@@ -33,26 +33,19 @@ class ServiceAccount(BaseModel):
     organization_id: UUID
 
     public_client: bool
-    """Mirrored from the `ServiceAccount` CRD by the operator. Kept on the row
-    so the list screen can show and filter the client type without reading
-    custom resources."""
+    """Whether the service account's client is public (it has no secret)."""
 
     updated_at: datetime
 
     description: str | None = None
 
     iam_sa_subject: UUID | None = None
-    """Keycloak's id for the client's service-account user — equal to the
-    `sub` claim on tokens the client mints via `client_credentials`.
-    `None` for a public client (which has no service-account user) or a
-    row not yet reconciled by the operator or authenticated since this
-    column was added. Read-time actor enrichment resolves an audited
-    `oauth_id` against this column so a service account's name shows up
-    in the audit trail without querying Keycloak."""
+    """Identity subject of the service account: the `sub` claim of its tokens. Absent for a public
+    client, and until the platform has recorded it."""
 
     managed_by_resource_id: UUID | None = None
 
     managed_by_resource_type: str | None = None
-    """[`ResourceType`] key of the owning resource
+    """`ResourceType` key of the owning resource
     (`backup_target` | `registry` | `airflow` | `data_dock`), `null` when
     customer-owned."""

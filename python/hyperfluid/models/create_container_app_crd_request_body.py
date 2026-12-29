@@ -30,6 +30,7 @@ if t.TYPE_CHECKING:
     from .resource_tier import ResourceTier, ResourceTierLiteral
     from .secret_ref_input import SecretRefInput, SecretRefInputParam
     from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -54,7 +55,7 @@ class CreateContainerAppCrdRequestBody(BaseModel):
 
     bucket_refs: t.Sequence[BucketRefInput | BucketRefInputParam] | None = None
     """Env vars resolved from a bucket of the organization (endpoint, name,
-    credentials…). See [`BucketRefInput`]."""
+    credentials…). See `BucketRefInput`."""
 
     command: list[str] | None = None
     """Entrypoint of the main container. Empty (or omitted) keeps the image's
@@ -64,7 +65,7 @@ class CreateContainerAppCrdRequestBody(BaseModel):
 
     custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam] | None = None
     """Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
-    `DomainVerification` for the operator to provision a route + cert; otherwise
+    `DomainVerification` for the platform to provision a route + cert; otherwise
     the per-domain status sits in `PendingVerification` until the user completes
     ownership verification."""
 
@@ -76,12 +77,14 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     """Free-text description, at most 1000 characters. A blank value is the
     same as leaving it out."""
 
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
+
     env: t.Sequence[EnvVarInput | EnvVarInputParam] | None = None
 
     expose_to_internet: bool | None = None
     """Whether to create internet-facing routes (platform host route and custom-domain
     routes) for this app. Defaults to `false` — new apps are private by default.
-    When `false`, the operator keeps the ClusterIP Service so the app is still
+    When `false`, the platform keeps the ClusterIP Service so the app is still
     reachable in-cluster. Set to `true` to opt into a public endpoint explicitly."""
 
     file_mounts: t.Sequence[FileMountInput | FileMountInputParam] | None = None
@@ -126,13 +129,12 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     )
 
     persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None = None
-    """Persistent volumes attached to the container. Each entry is reconciled
-    into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
+    """Persistent volumes attached to the container. Capped at 8
     entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
     immutable after creation in v1 — volume expansion is not yet supported."""
 
     placement_group: str | None | Unset = UNSET
-    """The placement group to run in (ADR-0070), `shared-pool` included: id
+    """The placement group to run in, `shared-pool` included: id
     from `GET .../placement-groups?product=ContainerApp`. Absent takes the
     defaults, resolved by the platform when the app is created and never
     written into the app. A group that does not exist or that the
@@ -142,10 +144,10 @@ class CreateContainerAppCrdRequestBody(BaseModel):
 
     port: int | None | Unset = UNSET
     """**Deprecated — use `ports`.** With `ports` omitted, it becomes the
-    app's single `http` port; it is never written to the CR itself."""
+    app's single `http` port; it is never stored on the app itself."""
 
     port_forward: bool | None | Unset = UNSET
-    """Port forwarding (ADR-0062): `true` lets principals holding
+    """Port forwarding: `true` lets principals holding
     `container_app:port_forward` on this app open tunnels to its TCP ports
     with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep
     it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
@@ -178,7 +180,8 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     already a valid slug is used as is."""
 
     tags: list[str] | None = None
-    """Tags shown on the app: at most 20, none blank, each at most 64 characters."""
+    """Tags shown on the app, under the platform tag rule: at most 20, none
+    blank, each at most 64 bytes, none reserved for the platform."""
 
     volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
 
@@ -208,7 +211,7 @@ class CreateContainerAppCrdRequestBodyParam(
 
     bucket_refs: t.Sequence[BucketRefInput | BucketRefInputParam]
     """Env vars resolved from a bucket of the organization (endpoint, name,
-    credentials…). See [`BucketRefInput`]."""
+    credentials…). See `BucketRefInput`."""
 
     command: list[str]
     """Entrypoint of the main container. Empty (or omitted) keeps the image's
@@ -218,7 +221,7 @@ class CreateContainerAppCrdRequestBodyParam(
 
     custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam]
     """Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
-    `DomainVerification` for the operator to provision a route + cert; otherwise
+    `DomainVerification` for the platform to provision a route + cert; otherwise
     the per-domain status sits in `PendingVerification` until the user completes
     ownership verification."""
 
@@ -228,12 +231,14 @@ class CreateContainerAppCrdRequestBodyParam(
     """Free-text description, at most 1000 characters. A blank value is the
     same as leaving it out."""
 
+    egress: WorkloadEgress | WorkloadEgressParam | None
+
     env: t.Sequence[EnvVarInput | EnvVarInputParam]
 
     expose_to_internet: bool
     """Whether to create internet-facing routes (platform host route and custom-domain
     routes) for this app. Defaults to `false` — new apps are private by default.
-    When `false`, the operator keeps the ClusterIP Service so the app is still
+    When `false`, the platform keeps the ClusterIP Service so the app is still
     reachable in-cluster. Set to `true` to opt into a public endpoint explicitly."""
 
     file_mounts: t.Sequence[FileMountInput | FileMountInputParam]
@@ -274,13 +279,12 @@ class CreateContainerAppCrdRequestBodyParam(
     network: ContainerAppNetworkInput | ContainerAppNetworkInputParam | None
 
     persistence: t.Sequence[PersistenceInput | PersistenceInputParam]
-    """Persistent volumes attached to the container. Each entry is reconciled
-    into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
+    """Persistent volumes attached to the container. Capped at 8
     entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
     immutable after creation in v1 — volume expansion is not yet supported."""
 
     placement_group: str | None
-    """The placement group to run in (ADR-0070), `shared-pool` included: id
+    """The placement group to run in, `shared-pool` included: id
     from `GET .../placement-groups?product=ContainerApp`. Absent takes the
     defaults, resolved by the platform when the app is created and never
     written into the app. A group that does not exist or that the
@@ -290,10 +294,10 @@ class CreateContainerAppCrdRequestBodyParam(
 
     port: int | None
     """**Deprecated — use `ports`.** With `ports` omitted, it becomes the
-    app's single `http` port; it is never written to the CR itself."""
+    app's single `http` port; it is never stored on the app itself."""
 
     port_forward: bool | None
-    """Port forwarding (ADR-0062): `true` lets principals holding
+    """Port forwarding: `true` lets principals holding
     `container_app:port_forward` on this app open tunnels to its TCP ports
     with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep
     it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
@@ -324,6 +328,7 @@ class CreateContainerAppCrdRequestBodyParam(
     already a valid slug is used as is."""
 
     tags: list[str]
-    """Tags shown on the app: at most 20, none blank, each at most 64 characters."""
+    """Tags shown on the app, under the platform tag rule: at most 20, none
+    blank, each at most 64 bytes, none reserved for the platform."""
 
     volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

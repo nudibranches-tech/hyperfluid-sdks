@@ -29,6 +29,7 @@ from ..models import (
     RefStatus,
     RefStatusLiteral,
     SecretRef,
+    SetPipelineEgressRequest,
     SetPipelineOffPeakRequest,
     SortDir,
     SortDirLiteral,
@@ -41,6 +42,7 @@ from ..models import (
     UpdatePipelineConfigRequest,
     UpdatePipelineRequest,
     UpdateRefRequest,
+    WorkloadEgress,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._pages import (
@@ -81,6 +83,7 @@ if t.TYPE_CHECKING:
         SecretRefParam,
         UpdatePipelineConfigRequestParam,
         UpdateRefRequestParam,
+        WorkloadEgressParam,
     )
 
 
@@ -109,6 +112,7 @@ class AsyncPipelines(ApiBaseAsync):
         page: int | None = None,
         limit: int | None = None,
         search: str | None = None,
+        name: str | None = None,
         status: PipelineStatusFilter | PipelineStatusFilterLiteral | None = None,
         harbor_id: UUID | None = None,
         sort: PipelineSort | PipelineSortLiteral | None = None,
@@ -124,6 +128,7 @@ class AsyncPipelines(ApiBaseAsync):
         :param page: Zero-based page index. Absent or omitted defaults to the first page.
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
         :param search: Case-insensitive substring match on the pipeline name. Absent matches every name.
+        :param name: Exact, case-sensitive match on the pipeline name. Pipelines of two harbors may share a name: add `harbor_id` to name one of them. Absent matches every name.
         :param status: Filter by suspend state. Absent behaves like `all`.
         :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org. The request is authorized against this harbor when it is given and against the whole organization when it is not, so a grant scoped to one harbor admits only a request that names that harbor.
         :param sort: Column to order by. Absent keeps the default, newest pipeline first (`created_at` descending).
@@ -144,6 +149,7 @@ class AsyncPipelines(ApiBaseAsync):
                             "page": page_param,
                             "limit": limit,
                             "search": search,
+                            "name": name,
                             "status": status,
                             "harbor_id": harbor_id,
                             "sort": sort,
@@ -190,8 +196,8 @@ class AsyncPipelines(ApiBaseAsync):
     ) -> TestImapConnectionResponse:
         """`POST /api/v1/organizations/{organization_id}/pipelines/test-imap-connection`.
 
-        :param password: The mailbox password, as a literal.  Optional since #4237: a caller whose password already lives in the secret manager sends `password_secret_id` instead, and exactly one of the two is required. Nothing is persisted either way — this endpoint opens a session and closes it — but the literal form means the password travels in a request body, and a console that only ever holds a secret id can now avoid that.
-        :param password_secret_id: A `plaintext` Passe-Partout secret in **this** organization holding the password.  Deliberately a bare id and not a `{organization_id, secret_id}` pair: the organization is the route's, so this endpoint cannot express a read outside the caller's own tenant. The secret is still put through the admission gate ([`SecretUsage::PipelineImapProbePassword`]), so one member cannot dereference another's private secret by probing a mail server with it."""
+        :param password: The mailbox password, as a literal.
+        :param password_secret_id: A `plaintext` Passe-Partout secret in **this** organization holding the password."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -367,7 +373,7 @@ class AsyncPipelines(ApiBaseAsync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}`.
 
-        :param max_duration_minutes: Wall-clock budget for one run, in minutes (1..=1440), or `null` to hand the budget back to the schedule — three times its interval, clamped into 15 minutes ..= 6 hours.  Applied as stated rather than as a patch, like `suspend` beside it: this is the value the pipeline should end up with. An omitted field therefore means "automatic", which is what every pipeline had before the column existed, so a caller written against the older shape is unaffected.
+        :param max_duration_minutes: Wall-clock budget for one run, in minutes (1..=1440), or `null` to hand the budget back to the schedule — three times its interval, clamped into 15 minutes ..= 6 hours.
         :param suspend: When true the underlying CronJob is suspended (no new runs will be scheduled)."""
         await self._request(
             ApiRequest(
@@ -476,6 +482,48 @@ class AsyncPipelines(ApiBaseAsync):
             )
         )
 
+    async def update_egress(
+        self,
+        organization_id: UUID,
+        pipeline_id: UUID,
+        *,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """Replace the egress lists attached to a pipeline, of any type. Allowed while a run is in progress."""
+        await self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "pipeline_id": encode_path_param(
+                        "pipeline_id", pipeline_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    SetPipelineEgressRequest(
+                        egress=egress,
+                    ),
+                    SetPipelineEgressRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
     async def update_off_peak(
         self,
         organization_id: UUID,
@@ -489,7 +537,7 @@ class AsyncPipelines(ApiBaseAsync):
         max_retries: int | None = None,
     ) -> None:
         """Restrict a pipeline to the platform's off-peak windows, or lift the
-        restriction (ADR-0084 D17).
+        restriction.
 
         A separate route rather than a field of the pipeline PATCH: that body is
         applied as stated, so an omitted field there means "automatic", and a
@@ -534,19 +582,11 @@ class AsyncPipelines(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> RefreshCredentialsSummary:
-        """Re-resolves S3 credentials for every S3 connection in the pipeline CRD and
-        patches the CRD `spec.pipelineConfig.raw`. Intended to be called after an
-        org has migrated off a legacy DataDock to the shared per-Org RGW (#2228) so
-        scheduled pipeline runs pick up the new credentials without operator
-        recreating the pipeline.
+        """Refresh the S3 credentials of every S3 connection of a pipeline. `409` while
+        the pipeline has a run in progress.
 
-        Returns:
-        - `200` with the per-connection backing sources on success
-        - `404` if neither the DB row nor the CRD for the pipeline exists
-        - `409` if the pipeline currently has a run in `Running` status — swapping
-           creds out from under a running task would corrupt the in-flight transfer
-        - `409` if the pipeline's CR runs outside its environment's namespace, where
-           no refresh can reach it; deleting the pipeline and creating it again can"""
+        Call it when the storage credentials of the organization changed, so that the scheduled runs use
+        the new ones."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -845,11 +885,7 @@ class AsyncPipelines(ApiBaseAsync):
         Insert-only: a `(pipeline_id, pipeline_checksum, key)` that already exists keeps
         the status it has and is NOT returned, so the reply is the rows actually created
         and a `200 []` means every key was already there. This route cannot promote an
-        existing ref.
-
-        On the external router the batch must name exactly one pipeline and must not be
-        empty — that is the resource the request is authorized against — and a body that
-        breaks either rule answers 422 without reaching the authorization decision."""
+        existing ref."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -909,7 +945,7 @@ class AsyncPipelines(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> PipelineResponseData:
-        """Creates a pipeline CRD using the new V2 API with discriminated union"""
+        """Create a pipeline. The configuration is a union discriminated by pipeline type."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -945,6 +981,7 @@ class AsyncPipelinesWithRawResponse:
         self.update = async_to_raw_response_wrapper(resource.update)
         self.retrieve_config = async_to_raw_response_wrapper(resource.retrieve_config)
         self.update_config = async_to_raw_response_wrapper(resource.update_config)
+        self.update_egress = async_to_raw_response_wrapper(resource.update_egress)
         self.update_off_peak = async_to_raw_response_wrapper(resource.update_off_peak)
         self.refresh_credentials = async_to_raw_response_wrapper(
             resource.refresh_credentials
@@ -997,6 +1034,7 @@ class Pipelines(ApiBaseSync):
         page: int | None = None,
         limit: int | None = None,
         search: str | None = None,
+        name: str | None = None,
         status: PipelineStatusFilter | PipelineStatusFilterLiteral | None = None,
         harbor_id: UUID | None = None,
         sort: PipelineSort | PipelineSortLiteral | None = None,
@@ -1012,6 +1050,7 @@ class Pipelines(ApiBaseSync):
         :param page: Zero-based page index. Absent or omitted defaults to the first page.
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
         :param search: Case-insensitive substring match on the pipeline name. Absent matches every name.
+        :param name: Exact, case-sensitive match on the pipeline name. Pipelines of two harbors may share a name: add `harbor_id` to name one of them. Absent matches every name.
         :param status: Filter by suspend state. Absent behaves like `all`.
         :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org. The request is authorized against this harbor when it is given and against the whole organization when it is not, so a grant scoped to one harbor admits only a request that names that harbor.
         :param sort: Column to order by. Absent keeps the default, newest pipeline first (`created_at` descending).
@@ -1032,6 +1071,7 @@ class Pipelines(ApiBaseSync):
                             "page": page_param,
                             "limit": limit,
                             "search": search,
+                            "name": name,
                             "status": status,
                             "harbor_id": harbor_id,
                             "sort": sort,
@@ -1076,8 +1116,8 @@ class Pipelines(ApiBaseSync):
     ) -> TestImapConnectionResponse:
         """`POST /api/v1/organizations/{organization_id}/pipelines/test-imap-connection`.
 
-        :param password: The mailbox password, as a literal.  Optional since #4237: a caller whose password already lives in the secret manager sends `password_secret_id` instead, and exactly one of the two is required. Nothing is persisted either way — this endpoint opens a session and closes it — but the literal form means the password travels in a request body, and a console that only ever holds a secret id can now avoid that.
-        :param password_secret_id: A `plaintext` Passe-Partout secret in **this** organization holding the password.  Deliberately a bare id and not a `{organization_id, secret_id}` pair: the organization is the route's, so this endpoint cannot express a read outside the caller's own tenant. The secret is still put through the admission gate ([`SecretUsage::PipelineImapProbePassword`]), so one member cannot dereference another's private secret by probing a mail server with it."""
+        :param password: The mailbox password, as a literal.
+        :param password_secret_id: A `plaintext` Passe-Partout secret in **this** organization holding the password."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -1253,7 +1293,7 @@ class Pipelines(ApiBaseSync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}`.
 
-        :param max_duration_minutes: Wall-clock budget for one run, in minutes (1..=1440), or `null` to hand the budget back to the schedule — three times its interval, clamped into 15 minutes ..= 6 hours.  Applied as stated rather than as a patch, like `suspend` beside it: this is the value the pipeline should end up with. An omitted field therefore means "automatic", which is what every pipeline had before the column existed, so a caller written against the older shape is unaffected.
+        :param max_duration_minutes: Wall-clock budget for one run, in minutes (1..=1440), or `null` to hand the budget back to the schedule — three times its interval, clamped into 15 minutes ..= 6 hours.
         :param suspend: When true the underlying CronJob is suspended (no new runs will be scheduled)."""
         self._request(
             ApiRequest(
@@ -1362,6 +1402,48 @@ class Pipelines(ApiBaseSync):
             )
         )
 
+    def update_egress(
+        self,
+        organization_id: UUID,
+        pipeline_id: UUID,
+        *,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """Replace the egress lists attached to a pipeline, of any type. Allowed while a run is in progress."""
+        self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "pipeline_id": encode_path_param(
+                        "pipeline_id", pipeline_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    SetPipelineEgressRequest(
+                        egress=egress,
+                    ),
+                    SetPipelineEgressRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
     def update_off_peak(
         self,
         organization_id: UUID,
@@ -1375,7 +1457,7 @@ class Pipelines(ApiBaseSync):
         max_retries: int | None = None,
     ) -> None:
         """Restrict a pipeline to the platform's off-peak windows, or lift the
-        restriction (ADR-0084 D17).
+        restriction.
 
         A separate route rather than a field of the pipeline PATCH: that body is
         applied as stated, so an omitted field there means "automatic", and a
@@ -1420,19 +1502,11 @@ class Pipelines(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> RefreshCredentialsSummary:
-        """Re-resolves S3 credentials for every S3 connection in the pipeline CRD and
-        patches the CRD `spec.pipelineConfig.raw`. Intended to be called after an
-        org has migrated off a legacy DataDock to the shared per-Org RGW (#2228) so
-        scheduled pipeline runs pick up the new credentials without operator
-        recreating the pipeline.
+        """Refresh the S3 credentials of every S3 connection of a pipeline. `409` while
+        the pipeline has a run in progress.
 
-        Returns:
-        - `200` with the per-connection backing sources on success
-        - `404` if neither the DB row nor the CRD for the pipeline exists
-        - `409` if the pipeline currently has a run in `Running` status — swapping
-           creds out from under a running task would corrupt the in-flight transfer
-        - `409` if the pipeline's CR runs outside its environment's namespace, where
-           no refresh can reach it; deleting the pipeline and creating it again can"""
+        Call it when the storage credentials of the organization changed, so that the scheduled runs use
+        the new ones."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -1731,11 +1805,7 @@ class Pipelines(ApiBaseSync):
         Insert-only: a `(pipeline_id, pipeline_checksum, key)` that already exists keeps
         the status it has and is NOT returned, so the reply is the rows actually created
         and a `200 []` means every key was already there. This route cannot promote an
-        existing ref.
-
-        On the external router the batch must name exactly one pipeline and must not be
-        empty — that is the resource the request is authorized against — and a body that
-        breaks either rule answers 422 without reaching the authorization decision."""
+        existing ref."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -1795,7 +1865,7 @@ class Pipelines(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> PipelineResponseData:
-        """Creates a pipeline CRD using the new V2 API with discriminated union"""
+        """Create a pipeline. The configuration is a union discriminated by pipeline type."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -1829,6 +1899,7 @@ class PipelinesWithRawResponse:
         self.update = to_raw_response_wrapper(resource.update)
         self.retrieve_config = to_raw_response_wrapper(resource.retrieve_config)
         self.update_config = to_raw_response_wrapper(resource.update_config)
+        self.update_egress = to_raw_response_wrapper(resource.update_egress)
         self.update_off_peak = to_raw_response_wrapper(resource.update_off_peak)
         self.refresh_credentials = to_raw_response_wrapper(resource.refresh_credentials)
         self.count_pipeline_refs = to_raw_response_wrapper(resource.count_pipeline_refs)

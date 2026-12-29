@@ -3,7 +3,10 @@
 import unittest
 from uuid import UUID
 
-from hyperfluid.models import CreateRegistryProxyRequestBody
+from hyperfluid.models import (
+    CreateRegistryProxyRequestBody,
+    PatchRegistryProxyRequestBody,
+)
 
 from perseid_mock import call, decode, mock
 
@@ -13,7 +16,7 @@ class RegistryViewsProxiesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"proxies":[{"name":"sample","ready":true,"remote_url":"sample"}]}',
+            '{"proxies":[{"name":"sample","ready":false,"remote_url":"sample"}]}',
         )
         call(
             client.registry_views.proxies.list,
@@ -61,6 +64,26 @@ class RegistryViewsProxiesTest(unittest.TestCase):
             requests,
             [
                 "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream"
+            ],
+        )
+
+    def test_update(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"name":"sample","ready":false,"remote_url":"sample"}',
+        )
+        call(
+            client.registry_views.proxies.update,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "upstream",
+            body=decode(PatchRegistryProxyRequestBody, "{}"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream"
             ],
         )
 

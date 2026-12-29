@@ -29,5 +29,4 @@ class BuildTest(BaseModel):
     """The line (from 1) of the Build's kept log that reports it."""
 
     output: str | None = None
-    """What the report printed about it (the traceback and assertion of a failure), cut to
-    [`TEST_OUTPUT_MAX`]."""
+    """What the report printed about it (the traceback and assertion of a failure), cut to 8 KiB."""

@@ -10,11 +10,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class CatalogModel(BaseModel):
-    """A model in the catalog, in our units.
-
-    Token prices are micro-credits per million tokens; unit prices are
-    micro-credits per image / request / search. One credit is one US dollar of
-    upstream cost — see [`price`](super::price) for why none of this is a float."""
+    """A model in the catalog, in our units."""
 
     available: bool
 

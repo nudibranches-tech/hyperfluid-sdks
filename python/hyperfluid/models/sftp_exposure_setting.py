@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class SftpExposureSetting(StrEnum):
-    """An SFTP exposure as the audit trail records it, spelled like the console's
-    SFTP settings API (`none`, `tcp_route`), not like the CRD (`tcpRoute`)."""
+    """An SFTP exposure, spelled as in the SFTP settings API (`none`, `tcp_route`)."""
 
     NONE = "none"
     TCP_ROUTE = "tcp_route"

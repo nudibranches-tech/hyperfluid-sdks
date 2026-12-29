@@ -12,13 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class TestImagePullResponse(BaseModel):
-    """Result of an interactive image-pull credential test.
-
-    The endpoint always returns `200 OK` on a completed test — `ok` discriminates
-    between a successful manifest probe and a structured registry-side failure.
-    Surfacing failures as part of a single response shape (rather than a 4xx with
-    a different body) keeps the generated OpenAPI client typed and lets the UI
-    branch on `reason` without piggy-backing on HTTP status codes."""
+    """Result of an interactive image-pull credential test."""
 
     ok: bool
     """`true` when the registry returned a manifest, `false` for any

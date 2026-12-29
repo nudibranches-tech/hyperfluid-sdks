@@ -9,11 +9,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class TrinoResourceGroup(BaseModel):
-    """One resource group.
-
-    `hard_concurrency_limit` and `max_queued` are required by Trino itself, so
-    they are required here rather than defaulted — a default would be a number
-    the platform invented and then froze into the user's configuration."""
+    """One resource group."""
 
     _JSON_KEYS: t.ClassVar[t.Mapping[str, str]] = {
         "hard_concurrency_limit": "hardConcurrencyLimit",

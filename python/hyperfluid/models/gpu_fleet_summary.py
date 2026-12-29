@@ -8,8 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class GpuFleetSummary(BaseModel):
-    """Fleet-wide GPU aggregates — always visible to any authenticated org member
-    (shared physical infra, ADR-0023 §5)."""
+    """GPU totals of the whole platform, visible to every member of an organization."""
 
     allocated: int
     """GPUs currently claimed by scheduled workloads (Σ per-node `allocated`)."""

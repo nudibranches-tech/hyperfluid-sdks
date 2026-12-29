@@ -5,12 +5,7 @@ from ..serialization import StrEnum
 
 
 class TicketStatus(StrEnum):
-    """Where a ticket stands, from the point of view of who owes the next move.
-
-    Not settable by a tenant and not settable by an admin except through the
-    explicit transitions: the value is otherwise derived from who wrote last
-    (see [`super::service`]). A hand-maintained status column stops describing
-    anything within a month."""
+    """Where a ticket stands, from the point of view of who owes the next move."""
 
     OPEN = "open"
     PENDING_SUPPORT = "pending_support"

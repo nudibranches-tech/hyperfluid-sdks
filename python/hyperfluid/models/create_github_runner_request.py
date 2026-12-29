@@ -7,17 +7,14 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .github_runner_egress_mode_dto import (
-        GithubRunnerEgressModeDto,
-        GithubRunnerEgressModeDtoLiteral,
-    )
     from .github_runner_scope import GithubRunnerScope, GithubRunnerScopeParam
     from .runner_flavor_dto import RunnerFlavorDto, RunnerFlavorDtoParam
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
 class CreateGithubRunnerRequest(BaseModel):
-    """Request body for creating a `GithubRunner` pool CR."""
+    """Request body for creating a pool of GitHub runners."""
 
     connection: str
     """Name of the `GithubConnection` holding the credential (as returned by
@@ -26,20 +23,12 @@ class CreateGithubRunnerRequest(BaseModel):
     name: str
     """Pool name — must be a valid DNS-1123 label, at most 45 characters
     (GitHub's runner scale-set name limit). The value workflows put in
-    `runs-on:` is the registered scale-set name the operator derives from
+    `runs-on:` is the registered scale-set name the platform derives from
     it and reports back as `status.runner_scale_set_name`."""
 
     scope: GithubRunnerScope | GithubRunnerScopeParam
 
-    egress_mode: (
-        GithubRunnerEgressModeDto | GithubRunnerEgressModeDtoLiteral | None | Unset
-    ) = UNSET
-
-    extra_egress_fqdns: list[str] | None | Unset = UNSET
-    """Extra destinations the pool's network policy allows egress to, beyond
-    the built-in GitHub Actions preset. `host` opens 443/TCP; `host:port`
-    opens that port instead (`deb.debian.org:80`,
-    `registry.corp.example:5000`)."""
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET
 
@@ -59,13 +48,7 @@ class CreateGithubRunnerRequest(BaseModel):
     runs_on: str | None | Unset = UNSET
     """The name this pool registers under with GitHub — **the value workflows
     put in `runs-on:`**, and the only thing GitHub schedules a job on for a
-    runner scale set.
-
-    Absent (or empty) keeps the name Hyperfluid derives, `<name>-<digest>`,
-    which is unique across the GitHub org by construction. Setting it
-    trades that for a name you choose (`ubuntu-latest`,
-    `hyperfluid-linux-l`, …); the request is rejected with a 409 if another
-    pool on the same GitHub target and runner group already claims it."""
+    runner scale set."""
 
 
 class _CreateGithubRunnerRequestParamRequired(t.TypedDict):
@@ -76,7 +59,7 @@ class _CreateGithubRunnerRequestParamRequired(t.TypedDict):
     name: str
     """Pool name — must be a valid DNS-1123 label, at most 45 characters
     (GitHub's runner scale-set name limit). The value workflows put in
-    `runs-on:` is the registered scale-set name the operator derives from
+    `runs-on:` is the registered scale-set name the platform derives from
     it and reports back as `status.runner_scale_set_name`."""
 
     scope: GithubRunnerScope | GithubRunnerScopeParam
@@ -87,13 +70,7 @@ class CreateGithubRunnerRequestParam(
 ):
     """The JSON of :class:`CreateGithubRunnerRequest` as a dict, keyed by its JSON names: methods take either."""
 
-    egress_mode: GithubRunnerEgressModeDto | GithubRunnerEgressModeDtoLiteral | None
-
-    extra_egress_fqdns: list[str] | None
-    """Extra destinations the pool's network policy allows egress to, beyond
-    the built-in GitHub Actions preset. `host` opens 443/TCP; `host:port`
-    opens that port instead (`deb.debian.org:80`,
-    `registry.corp.example:5000`)."""
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None
 
@@ -113,10 +90,4 @@ class CreateGithubRunnerRequestParam(
     runs_on: str | None
     """The name this pool registers under with GitHub — **the value workflows
     put in `runs-on:`**, and the only thing GitHub schedules a job on for a
-    runner scale set.
-
-    Absent (or empty) keeps the name Hyperfluid derives, `<name>-<digest>`,
-    which is unique across the GitHub org by construction. Setting it
-    trades that for a name you choose (`ubuntu-latest`,
-    `hyperfluid-linux-l`, …); the request is rejected with a 409 if another
-    pool on the same GitHub target and runner group already claims it."""
+    runner scale set."""

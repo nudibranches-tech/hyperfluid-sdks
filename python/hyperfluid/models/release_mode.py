@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class ReleaseMode(StrEnum):
-    """How releases are cut for a product (ADR-0060 D13.5)."""
+    """How releases are cut for a product."""
 
     CONTINUOUS = "continuous"
     TRAIN = "train"

@@ -12,6 +12,7 @@ if t.TYPE_CHECKING:
         ResourceRequirementsSpec,
         ResourceRequirementsSpecParam,
     )
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -19,7 +20,9 @@ class PatchHfRabbitMqCrdRequestBody(BaseModel):
     """The `PatchHfRabbitMqCrdRequestBody` object."""
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only, not in CRD)."""
+    """Optional description."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     image: str | None | Unset = UNSET
     """RabbitMQ container image."""
@@ -40,14 +43,16 @@ class PatchHfRabbitMqCrdRequestBody(BaseModel):
     rejected with a 400."""
 
     tags: list[str] | None | Unset = UNSET
-    """User-defined tags (DB-only, not in CRD)."""
+    """User-defined tags."""
 
 
 class PatchHfRabbitMqCrdRequestBodyParam(t.TypedDict, total=False):
     """The JSON of :class:`PatchHfRabbitMqCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
     description: str | None
-    """Optional description (DB-only, not in CRD)."""
+    """Optional description."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     image: str | None
     """RabbitMQ container image."""
@@ -66,4 +71,4 @@ class PatchHfRabbitMqCrdRequestBodyParam(t.TypedDict, total=False):
     rejected with a 400."""
 
     tags: list[str] | None
-    """User-defined tags (DB-only, not in CRD)."""
+    """User-defined tags."""

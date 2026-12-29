@@ -51,7 +51,7 @@ class CreateWorkstationTemplateRequest(BaseModel):
     """Facet badge for catalog filtering (e.g. `"python"`, `"rust"`)."""
 
     name: str | None | Unset = UNSET
-    """Desired CRD name (ASCII, slugified by the server). When absent, the
+    """Desired name (ASCII, slugified by the server). When absent, the
     server generates a name from `displayName`."""
 
     script: str | None | Unset = UNSET
@@ -96,7 +96,7 @@ class CreateWorkstationTemplateRequestParam(
     """Facet badge for catalog filtering (e.g. `"python"`, `"rust"`)."""
 
     name: str | None
-    """Desired CRD name (ASCII, slugified by the server). When absent, the
+    """Desired name (ASCII, slugified by the server). When absent, the
     server generates a name from `displayName`."""
 
     script: str | None

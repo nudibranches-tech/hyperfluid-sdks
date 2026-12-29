@@ -12,9 +12,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventSecurityRuleChangedVariant(BaseModel):
-    """A member changed one of the organization's own security rules from the console (the
-    retention of deferred inference, ADR-0100). Written after the change, best-effort like
-    the other rows that follow a write already made. The actor is the request's `oauth_id`."""
+    """A member changed one of the organization's own security rules from the console. The actor is
+    the request's `oauth_id`."""
 
     data: SecurityRuleChangedLog
 

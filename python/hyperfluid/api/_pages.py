@@ -19,16 +19,38 @@ from ..models import (
     CreditLedgerResponse,
     DirectAccessChangePage,
     DirectAccessChangeResponse,
+    FlinkArtifactResponse,
+    FlinkArtifactsPage,
+    FlinkHfDeploymentResponse,
+    FlinkHfDeploymentsPage,
+    FlinkHfSavepointResponse,
+    FlinkHfSavepointsPage,
     IcebergOptimizeRun,
     IcebergOptimizeRunsPage,
     ImageSourceSyncsPage,
     InstancePage,
+    KafkaConsumerGroupsPage,
+    KafkaConsumerGroupSummary,
+    KafkaHfAccessesPage,
+    KafkaHfAccessResponse,
+    KafkaHfClientResponse,
+    KafkaHfClientsPage,
+    KafkaHfReplicationResponse,
+    KafkaHfReplicationsPage,
+    KafkaHfServiceResponse,
+    KafkaHfServicesPage,
+    KafkaLiveTopic,
+    KafkaLiveTopicsPage,
+    KafkaMessage,
+    KafkaMessagesPage,
     ListSecretsResponse,
     ListSecurityDecisionsResponse,
     ManagedPostgresqlBackupResponse,
     ManagedPostgresqlBackupsPage,
     ManagedPostgresqlImportResponse,
     ManagedPostgresqlImportsPage,
+    McpServerCall,
+    McpServerCallsView,
     ModelCatalogResponse,
     ObjectInstance,
     PipelineResponseData,
@@ -40,6 +62,10 @@ from ..models import (
     SecretMetadataResponse,
     SecurityDecisionLogResponse,
     SourceSyncEvent,
+    StreamConnectorResponse,
+    StreamConnectorsPage,
+    TaggedResource,
+    TaggedResourcesResponse,
     VirtualMachineResponse,
     VirtualMachinesPage,
     VirtualMachineUserResponse,
@@ -64,8 +90,28 @@ __all__ = [
     "AuditLogsSecurityDecisionsListPage",
     "AsyncContainerAppsGitSourceContainerAppsImageSourceListSyncsPage",
     "ContainerAppsGitSourceContainerAppsImageSourceListSyncsPage",
+    "AsyncFlinkArtifactsListPage",
+    "FlinkArtifactsListPage",
+    "AsyncFlinkDeploymentsListPage",
+    "FlinkDeploymentsListPage",
+    "AsyncFlinkSavepointsListFlinkDeploymentSavepointsPage",
+    "FlinkSavepointsListFlinkDeploymentSavepointsPage",
     "AsyncIcebergOptimizeListDataContainerOptimizeHistoryPage",
     "IcebergOptimizeListDataContainerOptimizeHistoryPage",
+    "AsyncKafkaAccessesListKafkaServiceAccessesPage",
+    "KafkaAccessesListKafkaServiceAccessesPage",
+    "AsyncKafkaClientsListKafkaServiceClientsPage",
+    "KafkaClientsListKafkaServiceClientsPage",
+    "AsyncKafkaConsumerGroupsListKafkaServiceConsumerGroupsPage",
+    "KafkaConsumerGroupsListKafkaServiceConsumerGroupsPage",
+    "AsyncKafkaMessagesListKafkaServiceLiveTopicMessagesPage",
+    "KafkaMessagesListKafkaServiceLiveTopicMessagesPage",
+    "AsyncKafkaReplicationListPage",
+    "KafkaReplicationListPage",
+    "AsyncKafkaServicesListPage",
+    "KafkaServicesListPage",
+    "AsyncKafkaTopicsLiveTopicsListPage",
+    "KafkaTopicsLiveTopicsListPage",
     "AsyncLlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage",
     "LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage",
     "AsyncManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage",
@@ -88,6 +134,12 @@ __all__ = [
     "PipelinesListPage",
     "AsyncSecretsListPage",
     "SecretsListPage",
+    "AsyncStreamConnectorsListPage",
+    "StreamConnectorsListPage",
+    "AsyncTagsListResourcesPage",
+    "TagsListResourcesPage",
+    "AsyncToolServersServersListCallsPage",
+    "ToolServersServersListCallsPage",
     "AsyncVirtualMachineUsersListOrganizationVirtualMachineUsersPage",
     "VirtualMachineUsersListOrganizationVirtualMachineUsersPage",
     "AsyncVirtualMachinesListPage",
@@ -190,6 +242,42 @@ class AsyncContainerAppsGitSourceContainerAppsImageSourceListSyncsPage(
     """A page of :class:`SourceSyncEvent`, and the :class:`ImageSourceSyncsPage` response of its request."""
 
 
+class FlinkArtifactsListPage(
+    SyncPage[FlinkArtifactResponse, FlinkArtifactsPage], FlinkArtifactsPage
+):
+    """A page of :class:`FlinkArtifactResponse`, and the :class:`FlinkArtifactsPage` response of its request."""
+
+
+class AsyncFlinkArtifactsListPage(
+    AsyncPage[FlinkArtifactResponse, FlinkArtifactsPage], FlinkArtifactsPage
+):
+    """A page of :class:`FlinkArtifactResponse`, and the :class:`FlinkArtifactsPage` response of its request."""
+
+
+class FlinkDeploymentsListPage(
+    SyncPage[FlinkHfDeploymentResponse, FlinkHfDeploymentsPage], FlinkHfDeploymentsPage
+):
+    """A page of :class:`FlinkHfDeploymentResponse`, and the :class:`FlinkHfDeploymentsPage` response of its request."""
+
+
+class AsyncFlinkDeploymentsListPage(
+    AsyncPage[FlinkHfDeploymentResponse, FlinkHfDeploymentsPage], FlinkHfDeploymentsPage
+):
+    """A page of :class:`FlinkHfDeploymentResponse`, and the :class:`FlinkHfDeploymentsPage` response of its request."""
+
+
+class FlinkSavepointsListFlinkDeploymentSavepointsPage(
+    SyncPage[FlinkHfSavepointResponse, FlinkHfSavepointsPage], FlinkHfSavepointsPage
+):
+    """A page of :class:`FlinkHfSavepointResponse`, and the :class:`FlinkHfSavepointsPage` response of its request."""
+
+
+class AsyncFlinkSavepointsListFlinkDeploymentSavepointsPage(
+    AsyncPage[FlinkHfSavepointResponse, FlinkHfSavepointsPage], FlinkHfSavepointsPage
+):
+    """A page of :class:`FlinkHfSavepointResponse`, and the :class:`FlinkHfSavepointsPage` response of its request."""
+
+
 class IcebergOptimizeListDataContainerOptimizeHistoryPage(
     SyncPage[IcebergOptimizeRun, IcebergOptimizeRunsPage], IcebergOptimizeRunsPage
 ):
@@ -200,6 +288,94 @@ class AsyncIcebergOptimizeListDataContainerOptimizeHistoryPage(
     AsyncPage[IcebergOptimizeRun, IcebergOptimizeRunsPage], IcebergOptimizeRunsPage
 ):
     """A page of :class:`IcebergOptimizeRun`, and the :class:`IcebergOptimizeRunsPage` response of its request."""
+
+
+class KafkaAccessesListKafkaServiceAccessesPage(
+    SyncPage[KafkaHfAccessResponse, KafkaHfAccessesPage], KafkaHfAccessesPage
+):
+    """A page of :class:`KafkaHfAccessResponse`, and the :class:`KafkaHfAccessesPage` response of its request."""
+
+
+class AsyncKafkaAccessesListKafkaServiceAccessesPage(
+    AsyncPage[KafkaHfAccessResponse, KafkaHfAccessesPage], KafkaHfAccessesPage
+):
+    """A page of :class:`KafkaHfAccessResponse`, and the :class:`KafkaHfAccessesPage` response of its request."""
+
+
+class KafkaClientsListKafkaServiceClientsPage(
+    SyncPage[KafkaHfClientResponse, KafkaHfClientsPage], KafkaHfClientsPage
+):
+    """A page of :class:`KafkaHfClientResponse`, and the :class:`KafkaHfClientsPage` response of its request."""
+
+
+class AsyncKafkaClientsListKafkaServiceClientsPage(
+    AsyncPage[KafkaHfClientResponse, KafkaHfClientsPage], KafkaHfClientsPage
+):
+    """A page of :class:`KafkaHfClientResponse`, and the :class:`KafkaHfClientsPage` response of its request."""
+
+
+class KafkaConsumerGroupsListKafkaServiceConsumerGroupsPage(
+    SyncPage[KafkaConsumerGroupSummary, KafkaConsumerGroupsPage],
+    KafkaConsumerGroupsPage,
+):
+    """A page of :class:`KafkaConsumerGroupSummary`, and the :class:`KafkaConsumerGroupsPage` response of its request."""
+
+
+class AsyncKafkaConsumerGroupsListKafkaServiceConsumerGroupsPage(
+    AsyncPage[KafkaConsumerGroupSummary, KafkaConsumerGroupsPage],
+    KafkaConsumerGroupsPage,
+):
+    """A page of :class:`KafkaConsumerGroupSummary`, and the :class:`KafkaConsumerGroupsPage` response of its request."""
+
+
+class KafkaMessagesListKafkaServiceLiveTopicMessagesPage(
+    SyncPage[KafkaMessage, KafkaMessagesPage], KafkaMessagesPage
+):
+    """A page of :class:`KafkaMessage`, and the :class:`KafkaMessagesPage` response of its request."""
+
+
+class AsyncKafkaMessagesListKafkaServiceLiveTopicMessagesPage(
+    AsyncPage[KafkaMessage, KafkaMessagesPage], KafkaMessagesPage
+):
+    """A page of :class:`KafkaMessage`, and the :class:`KafkaMessagesPage` response of its request."""
+
+
+class KafkaReplicationListPage(
+    SyncPage[KafkaHfReplicationResponse, KafkaHfReplicationsPage],
+    KafkaHfReplicationsPage,
+):
+    """A page of :class:`KafkaHfReplicationResponse`, and the :class:`KafkaHfReplicationsPage` response of its request."""
+
+
+class AsyncKafkaReplicationListPage(
+    AsyncPage[KafkaHfReplicationResponse, KafkaHfReplicationsPage],
+    KafkaHfReplicationsPage,
+):
+    """A page of :class:`KafkaHfReplicationResponse`, and the :class:`KafkaHfReplicationsPage` response of its request."""
+
+
+class KafkaServicesListPage(
+    SyncPage[KafkaHfServiceResponse, KafkaHfServicesPage], KafkaHfServicesPage
+):
+    """A page of :class:`KafkaHfServiceResponse`, and the :class:`KafkaHfServicesPage` response of its request."""
+
+
+class AsyncKafkaServicesListPage(
+    AsyncPage[KafkaHfServiceResponse, KafkaHfServicesPage], KafkaHfServicesPage
+):
+    """A page of :class:`KafkaHfServiceResponse`, and the :class:`KafkaHfServicesPage` response of its request."""
+
+
+class KafkaTopicsLiveTopicsListPage(
+    SyncPage[KafkaLiveTopic, KafkaLiveTopicsPage], KafkaLiveTopicsPage
+):
+    """A page of :class:`KafkaLiveTopic`, and the :class:`KafkaLiveTopicsPage` response of its request."""
+
+
+class AsyncKafkaTopicsLiveTopicsListPage(
+    AsyncPage[KafkaLiveTopic, KafkaLiveTopicsPage], KafkaLiveTopicsPage
+):
+    """A page of :class:`KafkaLiveTopic`, and the :class:`KafkaLiveTopicsPage` response of its request."""
 
 
 class LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage(
@@ -334,6 +510,42 @@ class AsyncSecretsListPage(
     AsyncPage[SecretMetadataResponse, ListSecretsResponse], ListSecretsResponse
 ):
     """A page of :class:`SecretMetadataResponse`, and the :class:`ListSecretsResponse` response of its request."""
+
+
+class StreamConnectorsListPage(
+    SyncPage[StreamConnectorResponse, StreamConnectorsPage], StreamConnectorsPage
+):
+    """A page of :class:`StreamConnectorResponse`, and the :class:`StreamConnectorsPage` response of its request."""
+
+
+class AsyncStreamConnectorsListPage(
+    AsyncPage[StreamConnectorResponse, StreamConnectorsPage], StreamConnectorsPage
+):
+    """A page of :class:`StreamConnectorResponse`, and the :class:`StreamConnectorsPage` response of its request."""
+
+
+class TagsListResourcesPage(
+    SyncPage[TaggedResource, TaggedResourcesResponse], TaggedResourcesResponse
+):
+    """A page of :class:`TaggedResource`, and the :class:`TaggedResourcesResponse` response of its request."""
+
+
+class AsyncTagsListResourcesPage(
+    AsyncPage[TaggedResource, TaggedResourcesResponse], TaggedResourcesResponse
+):
+    """A page of :class:`TaggedResource`, and the :class:`TaggedResourcesResponse` response of its request."""
+
+
+class ToolServersServersListCallsPage(
+    SyncPage[McpServerCall, McpServerCallsView], McpServerCallsView
+):
+    """A page of :class:`McpServerCall`, and the :class:`McpServerCallsView` response of its request."""
+
+
+class AsyncToolServersServersListCallsPage(
+    AsyncPage[McpServerCall, McpServerCallsView], McpServerCallsView
+):
+    """A page of :class:`McpServerCall`, and the :class:`McpServerCallsView` response of its request."""
 
 
 class VirtualMachineUsersListOrganizationVirtualMachineUsersPage(

@@ -19,19 +19,19 @@ class PlacementGroupOption(BaseModel):
     nothing. Always `false` without a product."""
 
     machine_count: int
-    """Machines a workload placed there can land on (overlapping and closed
-    machines left out, D2, D14)."""
+    """Machines a workload placed there can land on. Machines shared with another group and closed
+    machines are left out."""
 
     shared_pool: bool
-    """Whether this option is the built-in shared pool (D7)."""
+    """Whether this option is the built-in shared pool."""
 
     zone_count: int
     """Distinct zones among those machines."""
 
     description: str | None = None
-    """Written by the platform administrator, shown as is. `None` for the
+    """Written by the platform administrator, shown as is. Absent for the
     shared pool."""
 
     display_name: str | None = None
-    """Written by the platform administrator. `None` for the shared pool,
+    """Written by the platform administrator. Absent for the shared pool,
     whose name the console takes from its translations."""

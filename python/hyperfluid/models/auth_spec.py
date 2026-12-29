@@ -13,16 +13,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuthSpec(BaseModel):
-    """OIDC authentication for a container app.
-
-    When present and `enabled`, the operator provisions an OIDC client in the
-    harbor's organization realm and injects its configuration into the pod as
-    environment variables (`OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_SCOPES`,
-    and — for `Confidential` clients — `OIDC_CLIENT_SECRET`). The container is
-    responsible for performing the OIDC flow itself against that config.
-
-    The provisioned client is deleted when the app is removed or when `enabled`
-    flips to false."""
+    """OIDC authentication for a container app."""
 
     _JSON_KEYS: t.ClassVar[t.Mapping[str, str]] = {
         "callback_paths": "callbackPaths",
@@ -38,7 +29,7 @@ class AuthSpec(BaseModel):
     client_kind: OidcClientKind | None = None
 
     enabled: bool | None = None
-    """Whether the operator provisions an OIDC client for this app."""
+    """Whether the platform provisions an OIDC client for this app."""
 
     extra_redirect_uris: list[str] | None = None
     """Absolute redirect URIs accepted on top of the app's hostnames, e.g. a
@@ -58,7 +49,7 @@ class AuthSpecParam(t.TypedDict, total=False):
     clientKind: OidcClientKind | OidcClientKindLiteral
 
     enabled: bool
-    """Whether the operator provisions an OIDC client for this app."""
+    """Whether the platform provisions an OIDC client for this app."""
 
     extraRedirectUris: list[str]
     """Absolute redirect URIs accepted on top of the app's hostnames, e.g. a

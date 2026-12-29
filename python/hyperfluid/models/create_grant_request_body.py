@@ -28,7 +28,7 @@ class CreateGrantRequestBody(BaseModel):
     """Why access is given, recorded with the change (at most 2000 characters)."""
 
     resource_uuid: UUID | None | Unset = UNSET
-    """Optional exact-resource anchor: the immutable DB id of the one resource
+    """Optional exact-resource anchor: the immutable id of the one resource
     this grant targets. Set it (with `scope_path` = that resource's exact path,
     no wildcard) for a grant managed from the resource itself — it then
     survives a slug rename and is cascade-removed when the resource is deleted.
@@ -59,7 +59,7 @@ class CreateGrantRequestBodyParam(_CreateGrantRequestBodyParamRequired, total=Fa
     """Why access is given, recorded with the change (at most 2000 characters)."""
 
     resource_uuid: UUID | None
-    """Optional exact-resource anchor: the immutable DB id of the one resource
+    """Optional exact-resource anchor: the immutable id of the one resource
     this grant targets. Set it (with `scope_path` = that resource's exact path,
     no wildcard) for a grant managed from the resource itself — it then
     survives a slug rename and is cascade-removed when the resource is deleted.

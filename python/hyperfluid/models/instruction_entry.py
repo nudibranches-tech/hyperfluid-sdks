@@ -60,7 +60,7 @@ class InstructionEntry(BaseModel):
     proposed what the Spec lacked for that run's Tasks."""
 
     id: UUID | None = None
-    """The kept instruction (W4-E1); absent for one given before instructions were kept, or for a
+    """The kept instruction; absent for one given before instructions were kept, or for a
     run started without one."""
 
     moved_to: UUID | None = None

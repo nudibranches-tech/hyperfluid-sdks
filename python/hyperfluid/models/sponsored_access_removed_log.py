@@ -10,7 +10,7 @@ from ..serialization import BaseModel
 @dataclasses.dataclass(kw_only=True)
 class SponsoredAccessRemovedLog(BaseModel):
     """A request-born grant of a service account was removed because its sponsor
-    does not hold the access it gives (ADR-0077 cycle 2, B18)."""
+    does not hold the access it gives."""
 
     grant_ids: list[UUID]
 

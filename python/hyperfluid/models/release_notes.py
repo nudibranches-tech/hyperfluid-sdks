@@ -13,7 +13,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class ReleaseNotes(BaseModel):
-    """The notes of a release (ADR-0060 D13.5), drafted from the Spec deltas of the Changes it
+    """The notes of a release, drafted from the Spec deltas of the Changes it
     carries, never from commit messages; editable, outside `content_hash`."""
 
     changed: list[Line]
@@ -38,7 +38,7 @@ class ReleaseNotes(BaseModel):
 
     described: list[Line] | None = None
     """What `describe` Changes wrote into the Spec of what was already built: never New, since
-    users already had it (UX revision 9.8). Absent in notes kept before it existed."""
+    users already had it. Absent in notes kept before it existed."""
 
     migrations: list[str] | None = None
     """The migrations the release runs, by file name: empty for none. Absent in notes recorded

@@ -14,7 +14,6 @@ if t.TYPE_CHECKING:
     )
     from .code_repository_input import CodeRepositoryInput, CodeRepositoryInputParam
     from .code_visibility_dto import CodeVisibilityDto, CodeVisibilityDtoLiteral
-    from .message_attachment import MessageAttachment, MessageAttachmentParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -23,8 +22,6 @@ class CreateCodeSessionRequest(BaseModel):
 
     agent: str | None | Unset = UNSET
     """opencode agent (`build`, `plan`…)."""
-
-    attachments: t.Sequence[MessageAttachment | MessageAttachmentParam] | None = None
 
     effort: str | None | Unset = UNSET
     """One of the model's `efforts`."""
@@ -43,7 +40,13 @@ class CreateCodeSessionRequest(BaseModel):
 
     prompt: str | None = None
     """The first prompt; it also names the session and its working branch.
-    Empty with `handoff`, which brings its own."""
+    Empty with `handoff`, which brings its own, or with `prompt_follows`."""
+
+    prompt_follows: bool | None = None
+    """The first prompt carries files, which can only be uploaded to a session
+    that exists: `prompt` still names the session, but is not queued or
+    recorded here, and the caller sends it (with the files' references) to
+    the new session once they are uploaded."""
 
     repositories: t.Sequence[CodeRepositoryInput | CodeRepositoryInputParam] | None = (
         None
@@ -60,8 +63,6 @@ class CreateCodeSessionRequestParam(t.TypedDict, total=False):
     agent: str | None
     """opencode agent (`build`, `plan`…)."""
 
-    attachments: t.Sequence[MessageAttachment | MessageAttachmentParam]
-
     effort: str | None
     """One of the model's `efforts`."""
 
@@ -77,7 +78,13 @@ class CreateCodeSessionRequestParam(t.TypedDict, total=False):
 
     prompt: str
     """The first prompt; it also names the session and its working branch.
-    Empty with `handoff`, which brings its own."""
+    Empty with `handoff`, which brings its own, or with `prompt_follows`."""
+
+    prompt_follows: bool
+    """The first prompt carries files, which can only be uploaded to a session
+    that exists: `prompt` still names the session, but is not queued or
+    recorded here, and the caller sends it (with the files' references) to
+    the new session once they are uploaded."""
 
     repositories: t.Sequence[CodeRepositoryInput | CodeRepositoryInputParam]
     """At most 10, on any hosts; empty = a scratch sandbox with an empty

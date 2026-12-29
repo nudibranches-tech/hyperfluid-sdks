@@ -56,14 +56,7 @@ class ManagedPostgresqlResponse(BaseModel):
 
     archive_interval_seconds: int | None = None
     """How long this database may go without shipping a WAL segment, in
-    seconds — its worst-case recovery point objective while idle.
-
-    This is the value the running cluster is configured with, not the one
-    its spec asks for, so it bounds a point-in-time restore picker on a fact
-    rather than on an assumption. `0` means no forced segment switch, so
-    nothing bounds the lag on an idle database; `null` means the platform
-    has nothing to say — the database archives nowhere, or the operator has
-    not reported on it yet."""
+    seconds — its worst-case recovery point objective while idle."""
 
     backup_schedule: str | None = None
 

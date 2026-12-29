@@ -8,7 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class ModelSiteView(BaseModel):
-    """Wire shape of [`ModelSite`] with the share as a percentage, so the console
+    """Wire shape of `ModelSite` with the share as a percentage, so the console
     does not format a fraction."""
 
     backends_ready: int
@@ -22,6 +22,14 @@ class ModelSiteView(BaseModel):
     reachable: bool
 
     site: str
+
+    cache_isolated: bool | None = None
+    """Whether every backend of the site for this model partitions its prompt
+    cache per organization, as a probe verified: `true` when
+    all are verified, `false` when one is not, `null` when the console
+    cannot tell (the gateway did not answer, or lists no backend of the
+    site for the model). Read from the gateway's cache isolation state.
+    Carries no endpoint and no backend name."""
 
     country: str | None = None
 

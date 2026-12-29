@@ -12,8 +12,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventBucketObjectLockUpdatedVariant(BaseModel):
-    """A locked bucket's default retention was set, changed or cleared,
-    through the console or s0's delegated `PutObjectLockConfiguration`."""
+    """A locked bucket's default retention was set, changed or cleared, through the console or the
+    S3 endpoint."""
 
     data: BucketObjectLockUpdatedLog
 

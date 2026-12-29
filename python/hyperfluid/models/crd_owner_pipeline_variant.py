@@ -11,7 +11,7 @@ from ..serialization import BaseModel
 class CrdOwnerPipelineVariant(BaseModel):
     """Stamped with `source=pipeline`. Deleting is legit (one-shot
     imports, cleanup after a bad run) but should be explicit —
-    `name` carries whichever pipeline identifier the operator wrote."""
+    `name` carries whichever pipeline identifier the platform wrote."""
 
     kind: t.Literal["pipeline"] = "pipeline"
 

@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class CaptureMode(StrEnum):
-    """What a capture renders: the Screens of the Spec, or the pages a crawl from `/` finds
-    (Describe what's built, UX revision 9.8)."""
+    """What a capture renders: the Screens of the Spec, or the pages a crawl from `/` finds."""
 
     SCREENS = "screens"
     DISCOVER = "discover"

@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class PlatformRole(StrEnum):
-    """What a platform component does for the environment (ADR-0080). Clients
+    """What a platform component does for the environment. Clients
     decode it tolerantly: a later release may add a value."""
 
     MONITORING = "monitoring"

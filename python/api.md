@@ -13,7 +13,7 @@ A method answering a file returns a `BinaryResponse` (`AsyncBinaryResponse`), it
 `read()` gives the bytes, `iter_bytes()` the chunks as they arrive and `write_to_file(path)`
 streams them to disk. Use it in a `with` block when the body may be left unread.
 
-[Accept invitation](#accept-invitation) · [Access requests](#access-requests) · [Access requests access](#access-requests-access) · [Access requests access direct changes](#access-requests-access-direct-changes) · [Access requests approval rules](#access-requests-approval-rules) · [Access requests requests](#access-requests-requests) · [Account](#account) · [Agent verdicts](#agent-verdicts) · [Ai agents](#ai-agents) · [Ai agents channel limits](#ai-agents-channel-limits) · [Ai agents channels](#ai-agents-channels) · [Ai agents channels matrix](#ai-agents-channels-matrix) · [Ai agents channels slack](#ai-agents-channels-slack) · [Ai agents sessions](#ai-agents-sessions) · [Ai agents widget](#ai-agents-widget) · [Airflow connections](#airflow-connections) · [Airflow connections connections](#airflow-connections-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting matrix bots](#alerting-matrix-bots) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Argo cd](#argo-cd) · [Argo cd applications](#argo-cd-applications) · [Argo cd applications revisions](#argo-cd-applications-revisions) · [Argo cd connection](#argo-cd-connection) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Buckets objects versions](#buckets-objects-versions) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Code](#code) · [Code profiles](#code-profiles) · [Code sessions](#code-sessions) · [Code sessions access asks](#code-sessions-access-asks) · [Code sessions by name](#code-sessions-by-name) · [Code sessions files](#code-sessions-files) · [Code sessions messages](#code-sessions-messages) · [Code sessions permissions](#code-sessions-permissions) · [Code sessions questions](#code-sessions-questions) · [Code sessions queue](#code-sessions-queue) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create invitation link](#create-invitation-link) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decisions](#decisions) · [Decline invitation](#decline-invitation) · [Deferred inference](#deferred-inference) · [Deferred inference async files](#deferred-inference-async-files) · [Deferred inference async jobs](#deferred-inference-async-jobs) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat files](#dev-workstations-agent-chat-files) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress allowlists](#dev-workstations-egress-allowlists) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations files file](#dev-workstations-files-file) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations scm credential](#dev-workstations-scm-credential) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation access](#get-invitation-access) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Get signup page settings](#get-signup-page-settings) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Helm conversion](#helm-conversion) · [Helm conversion repositories](#helm-conversion-repositories) · [Helm conversion runs](#helm-conversion-runs) · [Helm conversion settings](#helm-conversion-settings) · [Hf key value caches](#hf-key-value-caches) · [Hf rabbit mqs](#hf-rabbit-mqs) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Image trust](#image-trust) · [Inventory](#inventory) · [Kafka services](#kafka-services) · [Kafka topics](#kafka-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Llm token budgets](#llm-token-budgets) · [Llm token budgets budgets](#llm-token-budgets-budgets) · [Llm token budgets budgets limits](#llm-token-budgets-budgets-limits) · [Log investigations](#log-investigations) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sq ls managed postgresqls crd](#managed-postgre-sq-ls-managed-postgresqls-crd) · [Managed postgre sq ls managed postgresqls extensions](#managed-postgre-sq-ls-managed-postgresqls-extensions) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql imports](#managed-postgresql-imports) · [Manifests](#manifests) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring hf rabbitmqs](#monitoring-hf-rabbitmqs) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Network map](#network-map) · [Network map edges](#network-map-edges) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Placement groups](#placement-groups) · [Placement groups defaults](#placement-groups-defaults) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Red team](#red-team) · [Red team findings](#red-team-findings) · [Red team repositories](#red-team-repositories) · [Red team runs](#red-team-runs) · [Red team runs coverage](#red-team-runs-coverage) · [Red team runs findings](#red-team-runs-findings) · [Red team schedules](#red-team-schedules) · [Red team settings](#red-team-settings) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Registry views proxies](#registry-views-proxies) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security](#security) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Sftp](#sftp) · [Shared models](#shared-models) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [Update invitation access](#update-invitation-access) · [User attributes](#user-attributes) · [User pools](#user-pools) · [User pools clients](#user-pools-clients) · [User pools organizations](#user-pools-organizations) · [User pools organizations invitations](#user-pools-organizations-invitations) · [User pools organizations members](#user-pools-organizations-members) · [User pools users](#user-pools-users) · [Verify signup request](#verify-signup-request) · [Virtual desktops](#virtual-desktops) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Virtual machines disks](#virtual-machines-disks) · [Volume backends](#volume-backends) · [Volume backups](#volume-backups) · [Volumes](#volumes) · [Workload security](#workload-security) · [Workload security cve policies](#workload-security-cve-policies) · [Workload security cve policies rules](#workload-security-cve-policies-rules) · [Workload security settings](#workload-security-settings) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates) · [Yggdrasil](#yggdrasil) · [Yggdrasil approval rules](#yggdrasil-approval-rules) · [Yggdrasil assist](#yggdrasil-assist) · [Yggdrasil builds](#yggdrasil-builds) · [Yggdrasil changes](#yggdrasil-changes) · [Yggdrasil changes build](#yggdrasil-changes-build) · [Yggdrasil changes describe](#yggdrasil-changes-describe) · [Yggdrasil changes instructions](#yggdrasil-changes-instructions) · [Yggdrasil changes plan](#yggdrasil-changes-plan) · [Yggdrasil changes proposal](#yggdrasil-changes-proposal) · [Yggdrasil drafts](#yggdrasil-drafts) · [Yggdrasil nodes](#yggdrasil-nodes) · [Yggdrasil products](#yggdrasil-products) · [Yggdrasil products code](#yggdrasil-products-code) · [Yggdrasil products design](#yggdrasil-products-design) · [Yggdrasil products environments](#yggdrasil-products-environments) · [Yggdrasil products releases](#yggdrasil-products-releases) · [Yggdrasil products style](#yggdrasil-products-style) · [Yggdrasil releases](#yggdrasil-releases) · [Yggdrasil runs](#yggdrasil-runs) · [Yggdrasil settings](#yggdrasil-settings) · [Yggdrasil style](#yggdrasil-style) · [Yggdrasil style versions](#yggdrasil-style-versions)
+[Accept invitation](#accept-invitation) · [Access requests](#access-requests) · [Access requests access](#access-requests-access) · [Access requests access direct changes](#access-requests-access-direct-changes) · [Access requests approval rules](#access-requests-approval-rules) · [Access requests requests](#access-requests-requests) · [Account](#account) · [Agent verdicts](#agent-verdicts) · [Ai agents](#ai-agents) · [Ai agents channel limits](#ai-agents-channel-limits) · [Ai agents channels](#ai-agents-channels) · [Ai agents channels matrix](#ai-agents-channels-matrix) · [Ai agents channels slack](#ai-agents-channels-slack) · [Ai agents sessions](#ai-agents-sessions) · [Ai agents widget](#ai-agents-widget) · [Airflow connections](#airflow-connections) · [Airflow connections connections](#airflow-connections-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rule templates](#alert-rule-templates) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting matrix bots](#alerting-matrix-bots) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Argo cd](#argo-cd) · [Argo cd applications](#argo-cd-applications) · [Argo cd applications revisions](#argo-cd-applications-revisions) · [Argo cd connection](#argo-cd-connection) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Buckets objects versions](#buckets-objects-versions) · [Buckets tags](#buckets-tags) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Code](#code) · [Code profiles](#code-profiles) · [Code sessions](#code-sessions) · [Code sessions access asks](#code-sessions-access-asks) · [Code sessions background](#code-sessions-background) · [Code sessions by name](#code-sessions-by-name) · [Code sessions files](#code-sessions-files) · [Code sessions messages](#code-sessions-messages) · [Code sessions permissions](#code-sessions-permissions) · [Code sessions questions](#code-sessions-questions) · [Code sessions queue](#code-sessions-queue) · [Code sessions subagents](#code-sessions-subagents) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create invitation link](#create-invitation-link) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decisions](#decisions) · [Decline invitation](#decline-invitation) · [Deferred inference](#deferred-inference) · [Deferred inference async files](#deferred-inference-async-files) · [Deferred inference async jobs](#deferred-inference-async-jobs) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat files](#dev-workstations-agent-chat-files) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations files file](#dev-workstations-files-file) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations scm credential](#dev-workstations-scm-credential) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Egress](#egress) · [Egress lists](#egress-lists) · [Egress lists items](#egress-lists-items) · [Egress reviews](#egress-reviews) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Flink artifacts](#flink-artifacts) · [Flink deployments](#flink-deployments) · [Flink jobs](#flink-jobs) · [Flink savepoints](#flink-savepoints) · [Flink sql](#flink-sql) · [Flink sql sessions](#flink-sql-sessions) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation access](#get-invitation-access) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Get signup page settings](#get-signup-page-settings) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Helm conversion](#helm-conversion) · [Helm conversion repositories](#helm-conversion-repositories) · [Helm conversion runs](#helm-conversion-runs) · [Helm conversion settings](#helm-conversion-settings) · [Hf key value caches](#hf-key-value-caches) · [Hf rabbit mqs](#hf-rabbit-mqs) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Image trust](#image-trust) · [Inventory](#inventory) · [Kafka accesses](#kafka-accesses) · [Kafka clients](#kafka-clients) · [Kafka clients secret](#kafka-clients-secret) · [Kafka consumer groups](#kafka-consumer-groups) · [Kafka messages](#kafka-messages) · [Kafka replication](#kafka-replication) · [Kafka schemas](#kafka-schemas) · [Kafka schemas schemas](#kafka-schemas-schemas) · [Kafka schemas schemas subjects](#kafka-schemas-schemas-subjects) · [Kafka services](#kafka-services) · [Kafka services rebalance](#kafka-services-rebalance) · [Kafka topics](#kafka-topics) · [Kafka topics live topics](#kafka-topics-live-topics) · [Kafka topics topics](#kafka-topics-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Llm token budgets](#llm-token-budgets) · [Llm token budgets budgets](#llm-token-budgets-budgets) · [Llm token budgets budgets limits](#llm-token-budgets-budgets-limits) · [Log investigations](#log-investigations) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sq ls managed postgresqls crd](#managed-postgre-sq-ls-managed-postgresqls-crd) · [Managed postgre sq ls managed postgresqls extensions](#managed-postgre-sq-ls-managed-postgresqls-extensions) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql identity login](#managed-postgresql-identity-login) · [Managed postgresql imports](#managed-postgresql-imports) · [Manifests](#manifests) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring hf rabbitmqs](#monitoring-hf-rabbitmqs) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Network map](#network-map) · [Network map edges](#network-map-edges) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Placement groups](#placement-groups) · [Placement groups defaults](#placement-groups-defaults) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Red team](#red-team) · [Red team findings](#red-team-findings) · [Red team repositories](#red-team-repositories) · [Red team runs](#red-team-runs) · [Red team runs coverage](#red-team-runs-coverage) · [Red team runs findings](#red-team-runs-findings) · [Red team schedules](#red-team-schedules) · [Red team settings](#red-team-settings) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Registry views proxies](#registry-views-proxies) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security](#security) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Security policies inference rules](#security-policies-inference-rules) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Sftp](#sftp) · [Shared models](#shared-models) · [Stream connectors](#stream-connectors) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Tags](#tags) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Tool servers](#tool-servers) · [Tool servers servers](#tool-servers-servers) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [Update invitation access](#update-invitation-access) · [User attributes](#user-attributes) · [User pools](#user-pools) · [User pools clients](#user-pools-clients) · [User pools organizations](#user-pools-organizations) · [User pools organizations invitations](#user-pools-organizations-invitations) · [User pools organizations members](#user-pools-organizations-members) · [User pools users](#user-pools-users) · [Verify signup request](#verify-signup-request) · [Virtual desktops](#virtual-desktops) · [Virtual desktops channel rules](#virtual-desktops-channel-rules) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Virtual machines disks](#virtual-machines-disks) · [Volume backends](#volume-backends) · [Volume backups](#volume-backups) · [Volumes](#volumes) · [Workload security](#workload-security) · [Workload security cve policies](#workload-security-cve-policies) · [Workload security cve policies rules](#workload-security-cve-policies-rules) · [Workload security settings](#workload-security-settings) · [Workload security vulnerabilities](#workload-security-vulnerabilities) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates) · [Yggdrasil](#yggdrasil) · [Yggdrasil approval rules](#yggdrasil-approval-rules) · [Yggdrasil assist](#yggdrasil-assist) · [Yggdrasil builds](#yggdrasil-builds) · [Yggdrasil changes](#yggdrasil-changes) · [Yggdrasil changes build](#yggdrasil-changes-build) · [Yggdrasil changes describe](#yggdrasil-changes-describe) · [Yggdrasil changes instructions](#yggdrasil-changes-instructions) · [Yggdrasil changes plan](#yggdrasil-changes-plan) · [Yggdrasil changes proposal](#yggdrasil-changes-proposal) · [Yggdrasil drafts](#yggdrasil-drafts) · [Yggdrasil nodes](#yggdrasil-nodes) · [Yggdrasil products](#yggdrasil-products) · [Yggdrasil products code](#yggdrasil-products-code) · [Yggdrasil products design](#yggdrasil-products-design) · [Yggdrasil products environments](#yggdrasil-products-environments) · [Yggdrasil products releases](#yggdrasil-products-releases) · [Yggdrasil products style](#yggdrasil-products-style) · [Yggdrasil releases](#yggdrasil-releases) · [Yggdrasil runs](#yggdrasil-runs) · [Yggdrasil settings](#yggdrasil-settings) · [Yggdrasil style](#yggdrasil-style) · [Yggdrasil style versions](#yggdrasil-style-versions)
 
 ## Accept invitation
 
@@ -91,6 +91,9 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.account.retrieve() -> AccountOverview` | `GET /api/v1/users/me/account` | [`AccountOverview`](hyperfluid/models/account_overview.py) |
+| `client.account.list_users_connected_apps() -> list[ConnectedApp]` | `GET /api/v1/users/me/connected-apps` | [`ConnectedApp`](hyperfluid/models/connected_app.py) list |
+| `client.account.disconnect_my_app(app_id: str) -> None` | `DELETE /api/v1/users/me/connected-apps/{app_id}` | nothing |
+| `client.account.delete_user_connected_app_session(app_id: str, session_id: str) -> None` | `DELETE /api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}` | nothing |
 | `client.account.unlink_my_identity_provider(alias: str) -> None` | `DELETE /api/v1/users/me/identity-providers/{alias}` | nothing |
 | `client.account.update_users_profile(*, first_name: str, last_name: str) -> None` | `PUT /api/v1/users/me/profile` | nothing |
 | `client.account.list_users_sessions() -> list[AccountSession]` | `GET /api/v1/users/me/sessions` | [`AccountSession`](hyperfluid/models/account_session.py) list |
@@ -113,11 +116,11 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.ai_agents.list(organization_id: UUID) -> list[AiAgentResponse]` | `GET /api/v1/organizations/{organization_id}/ai-agents` | [`AiAgentResponse`](hyperfluid/models/ai_agent_response.py) list |
-| `client.ai_agents.create(organization_id: UUID, *, harbor_id: UUID, inference: AiAgentInferenceDto, budgets=..., context=..., data_sources=..., decisions=..., description=..., desired_state=..., interfaces=..., mail=..., mission=..., name=..., question_set=..., service_account_id=..., speciality=..., subagent_of=..., system_prompt=..., tools=...) -> AiAgentResponse` | `POST /api/v1/organizations/{organization_id}/ai-agents` | [`AiAgentResponse`](hyperfluid/models/ai_agent_response.py) |
+| `client.ai_agents.create(organization_id: UUID, *, harbor_id: UUID, inference: AiAgentInferenceDto, budgets=..., context=..., data_sources=..., decisions=..., description=..., desired_state=..., egress=..., interfaces=..., mail=..., mission=..., name=..., question_set=..., service_account_id=..., speciality=..., subagent_of=..., system_prompt=..., tools=...) -> AiAgentResponse` | `POST /api/v1/organizations/{organization_id}/ai-agents` | [`AiAgentResponse`](hyperfluid/models/ai_agent_response.py) |
 | `client.ai_agents.list_capabilities(organization_id: UUID) -> AiAgentCapabilitiesResponse` | `GET /api/v1/organizations/{organization_id}/ai-agents/capabilities` | [`AiAgentCapabilitiesResponse`](hyperfluid/models/ai_agent_capabilities_response.py) |
 | `client.ai_agents.retrieve(organization_id: UUID, id: UUID) -> AiAgentResponse` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}` | [`AiAgentResponse`](hyperfluid/models/ai_agent_response.py) |
 | `client.ai_agents.delete(organization_id: UUID, id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}` | nothing |
-| `client.ai_agents.update(organization_id: UUID, id: UUID, *, allow_platform_tools=..., budgets=..., context=..., data_sources=..., decisions=..., description=..., desired_state=..., detach_service_account=..., inference=..., interfaces=..., mail=..., mission=..., question_set=..., service_account_id=..., speciality=..., subagent_of=..., system_prompt=..., tools=...) -> AiAgentResponse` | `PATCH /api/v1/organizations/{organization_id}/ai-agents/{id}` | [`AiAgentResponse`](hyperfluid/models/ai_agent_response.py) |
+| `client.ai_agents.update(organization_id: UUID, id: UUID, *, allow_platform_tools=..., budgets=..., context=..., data_sources=..., decisions=..., description=..., desired_state=..., detach_service_account=..., egress=..., inference=..., interfaces=..., mail=..., mission=..., question_set=..., service_account_id=..., speciality=..., subagent_of=..., system_prompt=..., tools=...) -> AiAgentResponse` | `PATCH /api/v1/organizations/{organization_id}/ai-agents/{id}` | [`AiAgentResponse`](hyperfluid/models/ai_agent_response.py) |
 | `client.ai_agents.ask(organization_id: UUID, id: UUID, *, question: str, session_id=...) -> AskAiAgentResponse` | `POST /api/v1/organizations/{organization_id}/ai-agents/{id}/ask` | [`AskAiAgentResponse`](hyperfluid/models/ask_ai_agent_response.py) |
 | `client.ai_agents.list_mail_stats(organization_id: UUID, id: UUID) -> AiAgentMailStatsResponse` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/mail-stats` | [`AiAgentMailStatsResponse`](hyperfluid/models/ai_agent_mail_stats_response.py) |
 | `client.ai_agents.retrieve_memory(organization_id: UUID, id: UUID) -> AiAgentMemoryResponse` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/memory` | [`AiAgentMemoryResponse`](hyperfluid/models/ai_agent_memory_response.py) |
@@ -217,7 +220,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.airflows.refresh_dags(organization_id: UUID, instance_id: UUID) -> RefreshAirflowDagsResponse` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh` | [`RefreshAirflowDagsResponse`](hyperfluid/models/refresh_airflow_dags_response.py) |
 | `client.airflows.list_logs(organization_id: UUID, instance_id: UUID, *, tail_lines=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs` | event stream |
 | `client.airflows.restart(organization_id: UUID, instance_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart` | nothing |
-| `client.airflows.list(organization_id: UUID, harbor_id: UUID) -> list[AirflowResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](hyperfluid/models/airflow_response.py) list |
+| `client.airflows.list(organization_id: UUID, harbor_id: UUID, *, slug=...) -> list[AirflowResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](hyperfluid/models/airflow_response.py) list |
 | `client.airflows.create_crd(organization_id: UUID, harbor_id: UUID, *, name: str, config=..., dag_bucket_ref=..., description=..., egress=..., node_tier=..., postgres_ref=..., runtime_image=..., sleep_mode=..., tags=..., task_quota_max_pods=..., triggerer_enabled=...) -> AirflowResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows/crd` | [`AirflowResponse`](hyperfluid/models/airflow_response.py) |
 
 ### Airflows pods
@@ -228,6 +231,15 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.airflows.pods.list(organization_id: UUID, instance_id: UUID) -> list[AirflowPodResponse]` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods` | [`AirflowPodResponse`](hyperfluid/models/airflow_pod_response.py) list |
 | `client.airflows.pods.list_logs(organization_id: UUID, instance_id: UUID, pod_name: str, *, tail_lines=..., previous=..., container=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs` | event stream |
+
+## Alert rule templates
+
+[`client.alert_rule_templates`](hyperfluid/api/alert_rule_templates.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alert_rule_templates.list(organization_id: UUID, *, resource_kind=...) -> AlertRuleTemplatesResponse` | `GET /api/v1/organizations/{organization_id}/alert-rule-templates` | [`AlertRuleTemplatesResponse`](hyperfluid/models/alert_rule_templates_response.py) |
+| `client.alert_rule_templates.instantiate(organization_id: UUID, template_id: str, *, resource_ref: str, channel_ids=..., critical_value=..., for_seconds=..., resource_name=..., warning_value=...) -> AlertRuleDto` | `POST /api/v1/organizations/{organization_id}/alert-rule-templates/{template_id}/instantiate` | [`AlertRuleDto`](hyperfluid/models/alert_rule_dto.py) |
 
 ## Alert rules
 
@@ -267,7 +279,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.alerting_settings.list_organization_alerting_events(organization_id: UUID, *, limit=...) -> list[AlertEventDto]` | `GET /api/v1/organizations/{organization_id}/alerting/events` | [`AlertEventDto`](hyperfluid/models/alert_event_dto.py) list |
+| `client.alerting_settings.list_organization_alerting_events(organization_id: UUID, *, limit=..., before=...) -> list[AlertEventDto]` | `GET /api/v1/organizations/{organization_id}/alerting/events` | [`AlertEventDto`](hyperfluid/models/alert_event_dto.py) list |
 
 ### Alerting settings bindings
 
@@ -317,8 +329,8 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.app_instances.list(organization_id: UUID, harbor_id: UUID) -> list[AppInstanceResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances` | [`AppInstanceResponse`](hyperfluid/models/app_instance_response.py) list |
-| `client.app_instances.create_crd(organization_id: UUID, harbor_id: UUID, *, slug: str, template_name: str, template_version: str, custom_domains=..., parameters=...) -> AppInstanceResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/crd` | [`AppInstanceResponse`](hyperfluid/models/app_instance_response.py) |
+| `client.app_instances.list(organization_id: UUID, harbor_id: UUID, *, slug=...) -> list[AppInstanceResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances` | [`AppInstanceResponse`](hyperfluid/models/app_instance_response.py) list |
+| `client.app_instances.create_crd(organization_id: UUID, harbor_id: UUID, *, slug: str, template_name: str, template_version: str, custom_domains=..., parameters=..., tags=...) -> AppInstanceResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/crd` | [`AppInstanceResponse`](hyperfluid/models/app_instance_response.py) |
 | `client.app_instances.retrieve(organization_id: UUID, harbor_id: UUID, slug: str) -> AppInstanceResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}` | [`AppInstanceResponse`](hyperfluid/models/app_instance_response.py) |
 | `client.app_instances.update(organization_id: UUID, harbor_id: UUID, slug: str, *, description=..., tags=...) -> AppInstanceResponse` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}` | [`AppInstanceResponse`](hyperfluid/models/app_instance_response.py) |
 | `client.app_instances.delete_crd(organization_id: UUID, harbor_id: UUID, slug: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}/crd` | nothing |
@@ -479,7 +491,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.backup_targets.delete_crd(organization_id: UUID, backup_target_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd` | nothing |
 | `client.backup_targets.update_crd(organization_id: UUID, backup_target_id: UUID, *, access_key_secret_name=..., description=..., destination_path=..., endpoint_url=..., retention_days=..., secret_access_key_secret_name=..., tags=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd` | nothing |
 | `client.backup_targets.list_volume_points(organization_id: UUID, backup_target_id: UUID) -> BackupTargetVolumePointsResponse` | `GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points` | [`BackupTargetVolumePointsResponse`](hyperfluid/models/backup_target_volume_points_response.py) |
-| `client.backup_targets.list(organization_id: UUID, harbor_id: UUID) -> list[BackupTargetResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets` | [`BackupTargetResponse`](hyperfluid/models/backup_target_response.py) list |
+| `client.backup_targets.list(organization_id: UUID, harbor_id: UUID, *, slug=...) -> list[BackupTargetResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets` | [`BackupTargetResponse`](hyperfluid/models/backup_target_response.py) list |
 | `client.backup_targets.create_crd(organization_id: UUID, harbor_id: UUID, *, name: str, source: BackupTargetSourceRequest, description=..., insecure=..., retention_days=..., tags=...) -> BackupTargetResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets/crd` | [`BackupTargetResponse`](hyperfluid/models/backup_target_response.py) |
 
 ## Bifrost
@@ -500,20 +512,23 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.buckets.list(harbor_id: UUID, *, name=...) -> list[HfBucketView]` | `GET /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](hyperfluid/models/hf_bucket_view.py) list |
 | `client.buckets.create(harbor_id: UUID, *, name: str, lifecycle=..., object_lock=..., quota_gb=..., sensitivity=..., tags=..., versioning=..., zone_id=...) -> HfBucketView` | `POST /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](hyperfluid/models/hf_bucket_view.py) |
 | `client.buckets.retrieve(harbor_id: UUID, bucket_name: str) -> HfBucketDetail` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketDetail`](hyperfluid/models/hf_bucket_detail.py) |
-| `client.buckets.delete(harbor_id: UUID, bucket_name: str) -> None` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | nothing |
+| `client.buckets.delete(harbor_id: UUID, bucket_name: str, *, delete_contents=...) -> None` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | nothing |
 | `client.buckets.update(harbor_id: UUID, bucket_name: str, *, freeze_writes=..., quota_gb=..., sensitivity=...) -> HfBucketView` | `PATCH /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketView`](hyperfluid/models/hf_bucket_view.py) |
-| `client.buckets.archive_export(harbor_id: UUID, bucket_name: str, *, destination_bucket_name: str, destination_file_name: str, destination_file_path=..., prefix=..., strip_prefix=...) -> BucketArchiveOperation` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-export` | [`BucketArchiveOperation`](hyperfluid/models/bucket_archive_operation.py) |
-| `client.buckets.archive_import(harbor_id: UUID, bucket_name: str, *, destination_bucket_name: str, file_path: str, deduping_strategy=..., prefix=...) -> BucketArchiveOperation` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import` | [`BucketArchiveOperation`](hyperfluid/models/bucket_archive_operation.py) |
-| `client.buckets.archive_import_abort_multipart(harbor_id: UUID, bucket_name: str, *, bucket: str, key: str, upload_id: str) -> None` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/abort-multipart` | nothing |
-| `client.buckets.archive_import_complete_multipart(harbor_id: UUID, bucket_name: str, *, bucket: str, key: str, parts: list[CompletedPartInfo], upload_id: str) -> None` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/complete-multipart` | nothing |
-| `client.buckets.archive_import_prepare(harbor_id: UUID, bucket_name: str, *, destination_bucket_name: str, destination_file_name: str, file_size: int, destination_file_path=...) -> PrepareArchiveImportResponse` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare` | [`PrepareArchiveImportResponse`](hyperfluid/models/prepare_archive_import_response.py) |
+| `client.buckets.archive_export(harbor_id: UUID, bucket_name: str, *, destination_bucket_name=..., destination_file_name=..., destination_file_path=..., prefix=..., selection=..., strip_prefix=...) -> BucketArchiveOperation` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-export` | [`BucketArchiveOperation`](hyperfluid/models/bucket_archive_operation.py) |
+| `client.buckets.archive_import(harbor_id: UUID, bucket_name: str, *, file_path: str, deduping_strategy=..., destination_bucket_name=..., prefix=..., upload_operation_id=...) -> BucketArchiveOperation` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import` | [`BucketArchiveOperation`](hyperfluid/models/bucket_archive_operation.py) |
+| `client.buckets.archive_import_abort_multipart(harbor_id: UUID, bucket_name: str, *, key: str, upload_id: str, bucket=...) -> None` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/abort-multipart` | nothing |
+| `client.buckets.archive_import_complete_multipart(harbor_id: UUID, bucket_name: str, *, key: str, parts: list[CompletedPartInfo], upload_id: str, bucket=...) -> None` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/complete-multipart` | nothing |
+| `client.buckets.archive_import_part_urls(harbor_id: UUID, bucket_name: str, *, part_numbers: list[int], upload_id: str, upload_operation_id: UUID) -> ArchivePartUrls` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/part-urls` | [`ArchivePartUrls`](hyperfluid/models/archive_part_urls.py) |
+| `client.buckets.archive_import_prepare(harbor_id: UUID, bucket_name: str, *, destination_file_name: str, file_size: int, destination_bucket_name=..., destination_file_path=...) -> PrepareArchiveImportResponse` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare` | [`PrepareArchiveImportResponse`](hyperfluid/models/prepare_archive_import_response.py) |
+| `client.buckets.delete_archive_import_upload(harbor_id: UUID, bucket_name: str, upload_operation_id: UUID) -> None` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/uploads/{upload_operation_id}` | nothing |
+| `client.buckets.archive_transit(harbor_id: UUID, bucket_name: str) -> ArchiveTransitInfo` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit` | [`ArchiveTransitInfo`](hyperfluid/models/archive_transit_info.py) |
 | `client.buckets.list_credentials(harbor_id: UUID, bucket_name: str) -> BucketCredentials` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials` | [`BucketCredentials`](hyperfluid/models/bucket_credentials.py) |
 | `client.buckets.retrieve_lifecycle(harbor_id: UUID, bucket_name: str) -> BucketLifecycleResponse` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](hyperfluid/models/bucket_lifecycle_response.py) |
 | `client.buckets.update_lifecycle(harbor_id: UUID, bucket_name: str, *, rules: list[LifecycleRuleInput]) -> BucketLifecycleResponse` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](hyperfluid/models/bucket_lifecycle_response.py) |
 | `client.buckets.delete_lifecycle(harbor_id: UUID, bucket_name: str) -> BucketLifecycleResponse` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](hyperfluid/models/bucket_lifecycle_response.py) |
 | `client.buckets.retrieve_object_lock(harbor_id: UUID, bucket_name: str) -> BucketObjectLockResponse` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock` | [`BucketObjectLockResponse`](hyperfluid/models/bucket_object_lock_response.py) |
 | `client.buckets.update_object_lock(harbor_id: UUID, bucket_name: str, *, default_retention=...) -> BucketObjectLockResponse` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock` | [`BucketObjectLockResponse`](hyperfluid/models/bucket_object_lock_response.py) |
-| `client.buckets.delete_tags(harbor_id: UUID, bucket_name: str) -> None` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | nothing |
+| `client.buckets.create_object_transfer(harbor_id: UUID, bucket_name: str, *, destination_bucket_name: str, operation: TransferOperation, selection: ArchiveSelection, destination_prefix=..., on_conflict=...) -> BucketArchiveOperation` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers` | [`BucketArchiveOperation`](hyperfluid/models/bucket_archive_operation.py) |
 | `client.buckets.retrieve_versioning(harbor_id: UUID, bucket_name: str) -> BucketVersioningResponse` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning` | [`BucketVersioningResponse`](hyperfluid/models/bucket_versioning_response.py) |
 | `client.buckets.update_versioning(harbor_id: UUID, bucket_name: str, *, status: BucketVersioningRequestStatus) -> BucketVersioningResponse` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning` | [`BucketVersioningResponse`](hyperfluid/models/bucket_versioning_response.py) |
 
@@ -535,6 +550,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.buckets.objects.list(harbor_id: UUID, bucket_name: str, *, prefix=..., delimiter=..., continuation_token=...) -> BucketObjectListing` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | [`BucketObjectListing`](hyperfluid/models/bucket_object_listing.py) |
 | `client.buckets.objects.delete(harbor_id: UUID, bucket_name: str, *, key: str) -> None` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | nothing |
+| `client.buckets.objects.list_details(harbor_id: UUID, bucket_name: str, *, key: str) -> BucketObjectDetails` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details` | [`BucketObjectDetails`](hyperfluid/models/bucket_object_details.py) |
 | `client.buckets.objects.download(harbor_id: UUID, bucket_name: str, *, key: str, version_id=...) -> BinaryResponse` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download` | bytes, streamed |
 | `client.buckets.objects.delete_prefix(harbor_id: UUID, bucket_name: str, *, prefix: str) -> DeletePrefixResult` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/prefix` | [`DeletePrefixResult`](hyperfluid/models/delete_prefix_result.py) |
 | `client.buckets.objects.upload(harbor_id: UUID, bucket_name: str, body: UploadContent, *, key: str) -> None` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload` | nothing |
@@ -548,6 +564,15 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.buckets.objects.versions.list(harbor_id: UUID, bucket_name: str, *, prefix=..., delimiter=..., key_marker=..., version_id_marker=...) -> BucketObjectVersionListing` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions` | [`BucketObjectVersionListing`](hyperfluid/models/bucket_object_version_listing.py) |
 | `client.buckets.objects.versions.delete(harbor_id: UUID, bucket_name: str, *, key: str, version_id: str) -> None` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions` | nothing |
 | `client.buckets.objects.versions.restore(harbor_id: UUID, bucket_name: str, *, key: str, version_id: str) -> None` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions/restore` | nothing |
+
+### Buckets tags
+
+[`client.buckets.tags`](hyperfluid/api/buckets_tags.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.buckets.tags.update(harbor_id: UUID, bucket_name: str, *, tags: list[BucketTagInput]) -> BucketTagsView` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | [`BucketTagsView`](hyperfluid/models/bucket_tags_view.py) |
+| `client.buckets.tags.delete(harbor_id: UUID, bucket_name: str) -> None` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | nothing |
 
 ## Changelogs
 
@@ -596,7 +621,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.code.profiles.list(organization_id: UUID, harbor_id: UUID, *, include_managed=...) -> list[CodeProfileResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles` | [`CodeProfileResponse`](hyperfluid/models/code_profile_response.py) list |
-| `client.code.profiles.create(organization_id: UUID, harbor_id: UUID, *, display_name: str, network: CodeNetworkDto, sharing: CodeProfileSharingDto, description=..., docker=..., idle_timeout_minutes=..., name=..., openrouter_key=..., secrets=..., service_account=..., setup_script=..., size=..., skill_registries=..., variables=...) -> CodeProfileResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles` | [`CodeProfileResponse`](hyperfluid/models/code_profile_response.py) |
+| `client.code.profiles.create(organization_id: UUID, harbor_id: UUID, *, display_name: str, sharing: CodeProfileSharingDto, description=..., docker=..., egress=..., idle_timeout_minutes=..., name=..., openrouter_key=..., secrets=..., service_account=..., setup_script=..., size=..., skill_registries=..., variables=...) -> CodeProfileResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles` | [`CodeProfileResponse`](hyperfluid/models/code_profile_response.py) |
 | `client.code.profiles.retrieve(organization_id: UUID, harbor_id: UUID, name: str) -> CodeProfileResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles/{name}` | [`CodeProfileResponse`](hyperfluid/models/code_profile_response.py) |
 | `client.code.profiles.update(organization_id: UUID, harbor_id: UUID, name: str, body: UpsertCodeProfileRequest) -> CodeProfileResponse` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles/{name}` | [`CodeProfileResponse`](hyperfluid/models/code_profile_response.py) |
 | `client.code.profiles.delete(organization_id: UUID, harbor_id: UUID, name: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles/{name}` | nothing |
@@ -609,12 +634,13 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.code.sessions.code_list_organization_sessions(organization_id: UUID, *, scope=...) -> list[CodeSessionSummary]` | `GET /api/v1/organizations/{organization_id}/code/sessions` | [`CodeSessionSummary`](hyperfluid/models/code_session_summary.py) list |
 | `client.code.sessions.code_list_sessions(organization_id: UUID, harbor_id: UUID, *, scope=...) -> list[CodeSessionSummary]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions` | [`CodeSessionSummary`](hyperfluid/models/code_session_summary.py) list |
-| `client.code.sessions.create(organization_id: UUID, harbor_id: UUID, *, agent=..., attachments=..., effort=..., handoff=..., model=..., permission_mode=..., profile=..., prompt=..., repositories=..., visibility=...) -> CodeSessionResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions` | [`CodeSessionResponse`](hyperfluid/models/code_session_response.py) |
+| `client.code.sessions.create(organization_id: UUID, harbor_id: UUID, *, agent=..., effort=..., handoff=..., model=..., permission_mode=..., profile=..., prompt=..., prompt_follows=..., repositories=..., visibility=...) -> CodeSessionResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions` | [`CodeSessionResponse`](hyperfluid/models/code_session_response.py) |
 | `client.code.sessions.retrieve(organization_id: UUID, harbor_id: UUID, session_id: UUID) -> CodeSessionResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}` | [`CodeSessionResponse`](hyperfluid/models/code_session_response.py) |
 | `client.code.sessions.delete(organization_id: UUID, harbor_id: UUID, session_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}` | nothing |
 | `client.code.sessions.update(organization_id: UUID, harbor_id: UUID, session_id: UUID, *, add_repositories=..., permission_mode=..., suspended=..., title=..., visibility=...) -> CodeSessionResponse` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}` | [`CodeSessionResponse`](hyperfluid/models/code_session_response.py) |
 | `client.code.sessions.abort(organization_id: UUID, harbor_id: UUID, session_id: UUID) -> CodeAbortResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/abort` | [`CodeAbortResponse`](hyperfluid/models/code_abort_response.py) |
 | `client.code.sessions.list_agents(organization_id: UUID, harbor_id: UUID, session_id: UUID) -> list[AgentMode]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/agents` | [`AgentMode`](hyperfluid/models/agent_mode.py) list |
+| `client.code.sessions.create_attachment(organization_id: UUID, harbor_id: UUID, session_id: UUID, body: UploadContent, *, name: str) -> AttachmentRef` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments` | [`AttachmentRef`](hyperfluid/models/attachment_ref.py) |
 | `client.code.sessions.list_changes(organization_id: UUID, harbor_id: UUID, session_id: UUID, *, repository=...) -> CodeChanges` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/changes` | [`CodeChanges`](hyperfluid/models/code_changes.py) |
 | `client.code.sessions.list_commands(organization_id: UUID, harbor_id: UUID, session_id: UUID) -> list[CodeSlashCommand]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/commands` | [`CodeSlashCommand`](hyperfluid/models/code_slash_command.py) list |
 | `client.code.sessions.compact(organization_id: UUID, harbor_id: UUID, session_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/compact` | nothing |
@@ -626,6 +652,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.code.sessions.pull_request(organization_id: UUID, harbor_id: UUID, session_id: UUID, *, body=..., draft=..., repository=..., title=...) -> CodePullRequestResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/pull-request` | [`CodePullRequestResponse`](hyperfluid/models/code_pull_request_response.py) |
 | `client.code.sessions.list_resources(organization_id: UUID, harbor_id: UUID, session_id: UUID) -> CodeSessionResources` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources` | [`CodeSessionResources`](hyperfluid/models/code_session_resources.py) |
 | `client.code.sessions.retry(organization_id: UUID, harbor_id: UUID, session_id: UUID) -> CodeSessionResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry` | [`CodeSessionResponse`](hyperfluid/models/code_session_response.py) |
+| `client.code.sessions.retrieve_shell_output(organization_id: UUID, harbor_id: UUID, session_id: UUID, command_id: str, *, cursor=...) -> CodeCommandOutput` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output` | [`CodeCommandOutput`](hyperfluid/models/code_command_output.py) |
 
 #### Code sessions access asks
 
@@ -638,6 +665,15 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.code.sessions.access_asks.acknowledge(organization_id: UUID, harbor_id: UUID, session_id: UUID, *, resume_ids: list[UUID]) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/acknowledge` | nothing |
 | `client.code.sessions.access_asks.approve(organization_id: UUID, harbor_id: UUID, session_id: UUID, ask_id: UUID, *, note=..., scopes=...) -> CodeAccessAsk` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/approve` | [`CodeAccessAsk`](hyperfluid/models/code_access_ask.py) |
 | `client.code.sessions.access_asks.deny(organization_id: UUID, harbor_id: UUID, session_id: UUID, ask_id: UUID, *, note=...) -> CodeAccessAsk` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/deny` | [`CodeAccessAsk`](hyperfluid/models/code_access_ask.py) |
+
+#### Code sessions background
+
+[`client.code.sessions.background`](hyperfluid/api/code_sessions_background.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.code.sessions.background.create(organization_id: UUID, harbor_id: UUID, session_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/background` | nothing |
+| `client.code.sessions.background.abort(organization_id: UUID, harbor_id: UUID, session_id: UUID, command_id: str) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/background/{command_id}/abort` | nothing |
 
 #### Code sessions by name
 
@@ -698,6 +734,15 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.code.sessions.queue.next(organization_id: UUID, harbor_id: UUID, session_id: UUID, queue_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/next` | nothing |
 | `client.code.sessions.queue.steer(organization_id: UUID, harbor_id: UUID, session_id: UUID, queue_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/steer` | nothing |
 
+#### Code sessions subagents
+
+[`client.code.sessions.subagents`](hyperfluid/api/code_sessions_subagents.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.code.sessions.subagents.abort(organization_id: UUID, harbor_id: UUID, session_id: UUID, subagent_id: str) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/subagents/{subagent_id}/abort` | nothing |
+| `client.code.sessions.subagents.list_messages(organization_id: UUID, harbor_id: UUID, session_id: UUID, subagent_id: str) -> list[CodeMessage]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/subagents/{subagent_id}/messages` | [`CodeMessage`](hyperfluid/models/code_message.py) list |
+
 ## Compute docks
 
 [`client.compute_docks`](hyperfluid/api/compute_docks.py)
@@ -709,7 +754,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.compute_docks.retrieve_crd(organization_id: UUID, instance_id: UUID) -> ComputeDockCrdSpecResponse` | `GET /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | [`ComputeDockCrdSpecResponse`](hyperfluid/models/compute_dock_crd_spec_response.py) |
 | `client.compute_docks.delete_crd(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | nothing |
 | `client.compute_docks.update_crd(organization_id: UUID, instance_id: UUID, *, auto_suspend=..., description=..., enabled=..., home_size=..., partitions=..., tags=..., version=..., volume_backup=...) -> PatchComputeDockCrdResponse` | `PATCH /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | [`PatchComputeDockCrdResponse`](hyperfluid/models/patch_compute_dock_crd_response.py) |
-| `client.compute_docks.list(organization_id: UUID, harbor_id: UUID) -> list[ComputeDockResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks` | [`ComputeDockResponse`](hyperfluid/models/compute_dock_response.py) list |
+| `client.compute_docks.list(organization_id: UUID, harbor_id: UUID, *, slug=...) -> list[ComputeDockResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks` | [`ComputeDockResponse`](hyperfluid/models/compute_dock_response.py) list |
 | `client.compute_docks.create_crd(organization_id: UUID, harbor_id: UUID, *, name: str, partitions: list[PartitionInput], accounting_enabled=..., auto_suspend=..., description=..., enabled=..., engine=..., home_size=..., home_storage_class=..., login_enabled=..., login_replicas=..., oci_jobs=..., rest_api_enabled=..., rest_api_replicas=..., tags=..., version=..., volume_backend=..., volume_backup=...) -> ComputeDockResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks/crd` | [`ComputeDockResponse`](hyperfluid/models/compute_dock_response.py) |
 
 ## Console config
@@ -732,7 +777,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.container_apps.update(organization_id: UUID, app_id: UUID, *, description=..., name=..., tags=...) -> ContainerAppResponse` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}` | [`ContainerAppResponse`](hyperfluid/models/container_app_response.py) |
 | `client.container_apps.list_logs(organization_id: UUID, app_id: UUID) -> EventStream` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs` | event stream |
 | `client.container_apps.check_custom_domain_availability(organization_id: UUID, *, fqdn: str, app_id=...) -> CustomDomainAvailabilityResponse` | `GET /api/v1/organizations/{organization_id}/custom-domains/availability` | [`CustomDomainAvailabilityResponse`](hyperfluid/models/custom_domain_availability_response.py) |
-| `client.container_apps.list(organization_id: UUID, harbor_id: UUID) -> list[ContainerAppResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](hyperfluid/models/container_app_response.py) list |
+| `client.container_apps.list(organization_id: UUID, harbor_id: UUID, *, slug=...) -> list[ContainerAppResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](hyperfluid/models/container_app_response.py) list |
 | `client.container_apps.retrieve_platform_url(organization_id: UUID, harbor_id: UUID, *, name: str) -> ContainerAppPlatformUrlResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformUrlResponse`](hyperfluid/models/container_app_platform_url_response.py) |
 | `client.container_apps.test_image_pull(organization_id: UUID, harbor_id: UUID, *, image_repository: str, image_tag: str, image_pull_secret=...) -> TestImagePullResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](hyperfluid/models/test_image_pull_response.py) |
 | `client.container_apps.list_org_harbor_external_networks(organization_id: UUID, harbor_id: UUID) -> ListExternalNetworksResponse` | `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks` | [`ListExternalNetworksResponse`](hyperfluid/models/list_external_networks_response.py) |
@@ -745,9 +790,9 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.container_apps.crd.retrieve(organization_id: UUID, app_id: UUID) -> ContainerAppCrdSpecResponse` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | [`ContainerAppCrdSpecResponse`](hyperfluid/models/container_app_crd_spec_response.py) |
 | `client.container_apps.crd.delete(organization_id: UUID, app_id: UUID, *, skip_final_backup=...) -> None` | `DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
-| `client.container_apps.crd.update(organization_id: UUID, app_id: UUID, *, alert_on_sync_failure=..., args=..., auth=..., autoscaling=..., bucket_refs=..., clear_auth=..., clear_autoscaling=..., clear_cron_job=..., clear_health_check=..., clear_metrics=..., command=..., confirm_volume_deletion=..., cron_job=..., custom_domains=..., custom_resources=..., enabled=..., env=..., expose_to_internet=..., file_mounts=..., health_check_path=..., health_check_port=..., image_digest=..., image_pull_secrets=..., image_repository=..., image_source=..., image_tag=..., init_containers=..., metrics=..., network=..., persistence=..., placement=..., port=..., port_forward=..., ports=..., replicas=..., resource_mode=..., resource_tier=..., resource_version=..., secret_refs=..., volume_backup=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
+| `client.container_apps.crd.update(organization_id: UUID, app_id: UUID, *, alert_on_sync_failure=..., args=..., auth=..., autoscaling=..., bucket_refs=..., clear_auth=..., clear_autoscaling=..., clear_cron_job=..., clear_health_check=..., clear_metrics=..., command=..., confirm_volume_deletion=..., cron_job=..., custom_domains=..., custom_resources=..., egress=..., enabled=..., env=..., expose_to_internet=..., file_mounts=..., health_check_path=..., health_check_port=..., image_digest=..., image_pull_secrets=..., image_repository=..., image_source=..., image_tag=..., init_containers=..., metrics=..., network=..., persistence=..., placement=..., port=..., port_forward=..., ports=..., replicas=..., resource_mode=..., resource_tier=..., resource_version=..., secret_refs=..., volume_backup=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
 | `client.container_apps.crd.restart(organization_id: UUID, app_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart` | nothing |
-| `client.container_apps.crd.create(organization_id: UUID, harbor_id: UUID, *, enabled: bool, name: str, alert_on_sync_failure=..., args=..., autoscaling=..., bucket_refs=..., command=..., cron_job=..., custom_domains=..., custom_resources=..., description=..., env=..., expose_to_internet=..., file_mounts=..., health_check_path=..., health_check_port=..., image_digest=..., image_pull_secrets=..., image_repository=..., image_source=..., image_tag=..., init_containers=..., metrics=..., network=..., persistence=..., placement_group=..., port=..., port_forward=..., ports=..., replicas=..., resource_mode=..., resource_tier=..., secret_refs=..., slug=..., tags=..., volume_backup=...) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd` | nothing |
+| `client.container_apps.crd.create(organization_id: UUID, harbor_id: UUID, *, enabled: bool, name: str, alert_on_sync_failure=..., args=..., autoscaling=..., bucket_refs=..., command=..., cron_job=..., custom_domains=..., custom_resources=..., description=..., egress=..., env=..., expose_to_internet=..., file_mounts=..., health_check_path=..., health_check_port=..., image_digest=..., image_pull_secrets=..., image_repository=..., image_source=..., image_tag=..., init_containers=..., metrics=..., network=..., persistence=..., placement_group=..., port=..., port_forward=..., ports=..., replicas=..., resource_mode=..., resource_tier=..., secret_refs=..., slug=..., tags=..., volume_backup=...) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd` | nothing |
 
 ### Container apps pods
 
@@ -951,12 +996,12 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.dev_workstations.list_dev_workstations() -> list[DevWorkstationResponse]` | `GET /api/dev/workstations` | [`DevWorkstationResponse`](hyperfluid/models/dev_workstation_response.py) list |
-| `client.dev_workstations.create_dev_workstation(*, harbor_id: UUID, name: str, repo_url: str, additional_repositories=..., allowlists=..., egress_profile=..., extra_fqdns=..., inference_model=..., inference_provider=..., llm_providers=..., oci_enabled=..., oci_store_size=..., opencode_anthropic=..., openrouter_key_secret_id=..., repo_provider=..., repo_ref=..., restore_workspace_from=..., scm_secret_id=..., service_account_id=..., skill_registries=..., template_ref=..., template_version=..., volume_backup=...) -> DevWorkstationResponse` | `POST /api/dev/workstations` | [`DevWorkstationResponse`](hyperfluid/models/dev_workstation_response.py) |
+| `client.dev_workstations.create_dev_workstation(*, harbor_id: UUID, name: str, repo_url: str, additional_repositories=..., egress=..., inference_model=..., inference_provider=..., oci_enabled=..., oci_store_size=..., opencode_anthropic=..., openrouter_key_secret_id=..., repo_provider=..., repo_ref=..., restore_workspace_from=..., scm_secret_id=..., service_account_id=..., skill_registries=..., template_ref=..., template_version=..., volume_backup=...) -> DevWorkstationResponse` | `POST /api/dev/workstations` | [`DevWorkstationResponse`](hyperfluid/models/dev_workstation_response.py) |
 | `client.dev_workstations.retrieve_dev_workstation(id: UUID) -> DevWorkstationResponse` | `GET /api/dev/workstations/{id}` | [`DevWorkstationResponse`](hyperfluid/models/dev_workstation_response.py) |
 | `client.dev_workstations.delete_dev_workstation(id: UUID, *, skip_final_backup=...) -> None` | `DELETE /api/dev/workstations/{id}` | nothing |
 | `client.dev_workstations.update_dev_workstation(id: UUID, *, inference_model=..., inference_provider=..., openrouter_key_secret_id=..., volume_backup=...) -> DevWorkstationResponse` | `PATCH /api/dev/workstations/{id}` | [`DevWorkstationResponse`](hyperfluid/models/dev_workstation_response.py) |
 | `client.dev_workstations.retrieve_dev_workstation_egress(id: UUID) -> DevWorkstationEgressResponse` | `GET /api/dev/workstations/{id}/egress` | [`DevWorkstationEgressResponse`](hyperfluid/models/dev_workstation_egress_response.py) |
-| `client.dev_workstations.update_dev_workstation_network(id: UUID, *, allowlists=..., egress_profile=..., extra_fqdns=..., llm_providers=...) -> DevWorkstationEgressResponse` | `PATCH /api/dev/workstations/{id}/network` | [`DevWorkstationEgressResponse`](hyperfluid/models/dev_workstation_egress_response.py) |
+| `client.dev_workstations.update_dev_workstation_network(id: UUID, *, egress=...) -> DevWorkstationEgressResponse` | `PATCH /api/dev/workstations/{id}/network` | [`DevWorkstationEgressResponse`](hyperfluid/models/dev_workstation_egress_response.py) |
 | `client.dev_workstations.list_dev_workstation_skill_registries(id: UUID) -> WorkstationSkillRegistriesResponse` | `GET /api/dev/workstations/{id}/skill-registries` | [`WorkstationSkillRegistriesResponse`](hyperfluid/models/workstation_skill_registries_response.py) |
 | `client.dev_workstations.update_dev_workstation_skill_registries(id: UUID, *, skill_registries: list[SkillRegistryRefDto]) -> WorkstationSkillRegistriesResponse` | `PATCH /api/dev/workstations/{id}/skill-registries` | [`WorkstationSkillRegistriesResponse`](hyperfluid/models/workstation_skill_registries_response.py) |
 
@@ -1058,18 +1103,6 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.dev_workstations_audit.retrieve_dev_workstation_audit(id: UUID) -> DevWorkstationAuditStatus` | `GET /api/dev/workstations/{id}/audit` | [`DevWorkstationAuditStatus`](hyperfluid/models/dev_workstation_audit_status.py) |
 | `client.dev_workstations_audit.list_dev_workstation_audit_transcript(id: UUID, *, actor=..., start_date=..., end_date=..., page=..., limit=...) -> list[DevWorkstationTranscriptEntry]` | `GET /api/dev/workstations/{id}/audit/transcript` | [`DevWorkstationTranscriptEntry`](hyperfluid/models/dev_workstation_transcript_entry.py) list |
-
-## Dev workstations egress allowlists
-
-[`client.dev_workstations_egress_allowlists`](hyperfluid/api/dev_workstations_egress_allowlists.py)
-
-| Method | Request | Returns |
-| --- | --- | --- |
-| `client.dev_workstations_egress_allowlists.list_dev_harbor_egress_allowlists(harbor_id: UUID) -> list[EgressAllowlistResponse]` | `GET /api/dev/harbors/{harbor_id}/egress-allowlists` | [`EgressAllowlistResponse`](hyperfluid/models/egress_allowlist_response.py) list |
-| `client.dev_workstations_egress_allowlists.create_dev_harbor_egress_allowlist(harbor_id: UUID, *, fqdns: list[str], description=..., display_name=..., name=...) -> EgressAllowlistResponse` | `POST /api/dev/harbors/{harbor_id}/egress-allowlists` | [`EgressAllowlistResponse`](hyperfluid/models/egress_allowlist_response.py) |
-| `client.dev_workstations_egress_allowlists.retrieve_dev_harbor_egress_allowlist(harbor_id: UUID, name: str) -> EgressAllowlistResponse` | `GET /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | [`EgressAllowlistResponse`](hyperfluid/models/egress_allowlist_response.py) |
-| `client.dev_workstations_egress_allowlists.update_dev_harbor_egress_allowlist(harbor_id: UUID, name: str, body: CreateOrUpdateEgressAllowlistRequest) -> EgressAllowlistResponse` | `PUT /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | [`EgressAllowlistResponse`](hyperfluid/models/egress_allowlist_response.py) |
-| `client.dev_workstations_egress_allowlists.delete_dev_harbor_egress_allowlist(harbor_id: UUID, name: str) -> None` | `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | nothing |
 
 ## Dev workstations egress flows
 
@@ -1218,6 +1251,55 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.domain_verifications.rotate_token_organization_domain(organization_id: UUID, id: UUID) -> DomainVerificationResponse` | `POST /api/v1/organizations/{organization_id}/domains/{id}/rotate-token` | [`DomainVerificationResponse`](hyperfluid/models/domain_verification_response.py) |
 | `client.domain_verifications.verify_now_organization_domain(organization_id: UUID, id: UUID) -> DomainVerificationResponse` | `POST /api/v1/organizations/{organization_id}/domains/{id}/verify-now` | [`DomainVerificationResponse`](hyperfluid/models/domain_verification_response.py) |
 
+## Egress
+
+[`client.egress`](hyperfluid/api/egress.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.egress.get_organization_egress(organization_id: UUID) -> OrganizationEgressResponse` | `GET /api/v1/organizations/{organization_id}/egress` | [`OrganizationEgressResponse`](hyperfluid/models/organization_egress_response.py) |
+| `client.egress.set_organization_egress(organization_id: UUID, *, follows_platform: bool, entries=..., resource_version=...) -> OrganizationEgressResponse` | `PUT /api/v1/organizations/{organization_id}/egress` | [`OrganizationEgressResponse`](hyperfluid/models/organization_egress_response.py) |
+| `client.egress.retrieve_explain(organization_id: UUID, *, host=..., cidr=..., port=..., protocol=..., harbor_id=...) -> ExplainEgressResponse` | `GET /api/v1/organizations/{organization_id}/egress/explain` | [`ExplainEgressResponse`](hyperfluid/models/explain_egress_response.py) |
+| `client.egress.retrieve_mode(organization_id: UUID) -> EgressModeResponse` | `GET /api/v1/organizations/{organization_id}/egress/mode` | [`EgressModeResponse`](hyperfluid/models/egress_mode_response.py) |
+| `client.egress.accept_offer(organization_id: UUID, platform_rule: str, *, comment=..., expires_at=...) -> OrganizationEgressResponse` | `POST /api/v1/organizations/{organization_id}/egress/offers/{platform_rule}/accept` | [`OrganizationEgressResponse`](hyperfluid/models/organization_egress_response.py) |
+| `client.egress.get_harbor_egress(organization_id: UUID, harbor_id: UUID) -> HarborEgressResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress` | [`HarborEgressResponse`](hyperfluid/models/harbor_egress_response.py) |
+| `client.egress.set_harbor_egress(organization_id: UUID, harbor_id: UUID, *, follows_organization: bool, entries=..., resource_version=...) -> HarborEgressResponse` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress` | [`HarborEgressResponse`](hyperfluid/models/harbor_egress_response.py) |
+| `client.egress.list_dropped(organization_id: UUID, harbor_id: UUID, *, since_secs=...) -> list[DroppedDestinationDto]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/dropped` | [`DroppedDestinationDto`](hyperfluid/models/dropped_destination_dto.py) list |
+| `client.egress.list_managers(organization_id: UUID, harbor_id: UUID) -> list[EgressManagerDto]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/managers` | [`EgressManagerDto`](hyperfluid/models/egress_manager_dto.py) list |
+
+### Egress lists
+
+[`client.egress.lists`](hyperfluid/api/egress_lists.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.egress.lists.list(organization_id: UUID, harbor_id: UUID) -> list[EgressListDto]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists` | [`EgressListDto`](hyperfluid/models/egress_list_dto.py) list |
+| `client.egress.lists.create(organization_id: UUID, harbor_id: UUID, *, rules: list[EgressRuleDto], accept=..., created_with_kind=..., created_with_name=..., description=..., display_name=..., inherit=..., name=...) -> EgressListDto` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists` | [`EgressListDto`](hyperfluid/models/egress_list_dto.py) |
+| `client.egress.lists.retrieve(organization_id: UUID, harbor_id: UUID, list_name: str) -> EgressListDto` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | [`EgressListDto`](hyperfluid/models/egress_list_dto.py) |
+| `client.egress.lists.update(organization_id: UUID, harbor_id: UUID, list_name: str, *, rules: list[EgressRuleDto], accept=..., description=..., display_name=..., inherit=..., resource_version=...) -> EgressListDto` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | [`EgressListDto`](hyperfluid/models/egress_list_dto.py) |
+| `client.egress.lists.delete(organization_id: UUID, harbor_id: UUID, list_name: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | nothing |
+| `client.egress.lists.retrieve_impact(organization_id: UUID, harbor_id: UUID, list_name: str) -> EgressListImpactResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/impact` | [`EgressListImpactResponse`](hyperfluid/models/egress_list_impact_response.py) |
+
+#### Egress lists items
+
+[`client.egress.lists.items`](hyperfluid/api/egress_lists_items.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.egress.lists.items.create(organization_id: UUID, harbor_id: UUID, list_name: str, *, rule: EgressRuleDto, accept=...) -> EgressItemDto` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/items` | [`EgressItemDto`](hyperfluid/models/egress_item_dto.py) |
+| `client.egress.lists.items.delete(organization_id: UUID, harbor_id: UUID, list_name: str, item_key: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/items/{item_key}` | nothing |
+
+### Egress reviews
+
+[`client.egress.reviews`](hyperfluid/api/egress_reviews.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.egress.reviews.list(organization_id: UUID, *, status=...) -> list[EgressReviewItemDto]` | `GET /api/v1/organizations/{organization_id}/egress/reviews` | [`EgressReviewItemDto`](hyperfluid/models/egress_review_item_dto.py) list |
+| `client.egress.reviews.accept(organization_id: UUID, harbor_id: UUID, list_name: str, item_key: str, *, as_reference=..., comment=..., expires_at=...) -> EgressItemDto` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/accept` | [`EgressItemDto`](hyperfluid/models/egress_item_dto.py) |
+| `client.egress.reviews.escalate(organization_id: UUID, harbor_id: UUID, list_name: str, item_key: str, *, comment=...) -> EgressItemDto` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/escalate` | [`EgressItemDto`](hyperfluid/models/egress_item_dto.py) |
+| `client.egress.reviews.refuse(organization_id: UUID, harbor_id: UUID, list_name: str, item_key: str, *, comment: str) -> EgressItemDto` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/refuse` | [`EgressItemDto`](hyperfluid/models/egress_item_dto.py) |
+
 ## Faker create schema
 
 [`client.faker_create_schema`](hyperfluid/api/faker_create_schema.py)
@@ -1314,6 +1396,70 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.faker_update_table.update_data_container_faker_table(data_container_id: UUID, table_id: UUID, *, fields: list[FakerTableFields]) -> FakerTableOverview` | `PUT /api/v1/data-containers/faker/{data_container_id}/tables/{table_id}` | [`FakerTableOverview`](hyperfluid/models/faker_table_overview.py) |
 
+## Flink artifacts
+
+[`client.flink_artifacts`](hyperfluid/api/flink_artifacts.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flink_artifacts.delete(artifact_id: UUID) -> None` | `DELETE /api/v1/flink-artifacts/{artifact_id}` | nothing |
+| `client.flink_artifacts.list(org_id: UUID, harbor_id: UUID, *, page=..., limit=..., search=...) -> FlinkArtifactsListPage` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-artifacts` | [`FlinkArtifactsPage`](hyperfluid/models/flink_artifacts_page.py) pages of [`FlinkArtifactResponse`](hyperfluid/models/flink_artifact_response.py) |
+| `client.flink_artifacts.upload(org_id: UUID, harbor_id: UUID, *, file: FileInput, name: str, version: str) -> FlinkArtifactResponse` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-artifacts` | [`FlinkArtifactResponse`](hyperfluid/models/flink_artifact_response.py) |
+
+## Flink deployments
+
+[`client.flink_deployments`](hyperfluid/api/flink_deployments.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flink_deployments.retrieve(deployment_id: UUID) -> FlinkHfDeploymentResponse` | `GET /api/v1/flink-deployments/{deployment_id}` | [`FlinkHfDeploymentResponse`](hyperfluid/models/flink_hf_deployment_response.py) |
+| `client.flink_deployments.delete(deployment_id: UUID) -> None` | `DELETE /api/v1/flink-deployments/{deployment_id}` | nothing |
+| `client.flink_deployments.update(deployment_id: UUID, *, autoscaler=..., iceberg_catalogs=..., job=..., job_manager=..., kafka_clients=..., postgres=..., savepoints=..., task_manager=...) -> FlinkHfDeploymentResponse` | `PATCH /api/v1/flink-deployments/{deployment_id}` | [`FlinkHfDeploymentResponse`](hyperfluid/models/flink_hf_deployment_response.py) |
+| `client.flink_deployments.create_action(deployment_id: UUID, *, action: FlinkDeploymentAction) -> FlinkHfDeploymentResponse` | `POST /api/v1/flink-deployments/{deployment_id}/actions` | [`FlinkHfDeploymentResponse`](hyperfluid/models/flink_hf_deployment_response.py) |
+| `client.flink_deployments.list(org_id: UUID, harbor_id: UUID, *, page=..., limit=..., search=...) -> FlinkDeploymentsListPage` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-deployments` | [`FlinkHfDeploymentsPage`](hyperfluid/models/flink_hf_deployments_page.py) pages of [`FlinkHfDeploymentResponse`](hyperfluid/models/flink_hf_deployment_response.py) |
+| `client.flink_deployments.create(org_id: UUID, harbor_id: UUID, *, job_manager: FlinkResourcesDto, mode: FlinkDeploymentModeDto, task_manager: FlinkTaskManagerDto, name: str, autoscaler=..., flink_version=..., iceberg_catalogs=..., image=..., job=..., kafka_clients=..., postgres=..., savepoints=..., sql_gateway=...) -> FlinkHfDeploymentResponse` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-deployments` | [`FlinkHfDeploymentResponse`](hyperfluid/models/flink_hf_deployment_response.py) |
+
+## Flink jobs
+
+[`client.flink_jobs`](hyperfluid/api/flink_jobs.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flink_jobs.retrieve_flink_deployment_job(deployment_id: UUID) -> FlinkJobResponse` | `GET /api/v1/flink-deployments/{deployment_id}/job` | [`FlinkJobResponse`](hyperfluid/models/flink_job_response.py) |
+| `client.flink_jobs.list_flink_deployment_job_checkpoints(deployment_id: UUID) -> FlinkCheckpointsResponse` | `GET /api/v1/flink-deployments/{deployment_id}/job/checkpoints` | [`FlinkCheckpointsResponse`](hyperfluid/models/flink_checkpoints_response.py) |
+| `client.flink_jobs.retrieve_flink_deployment_job_graph(deployment_id: UUID) -> FlinkJobGraph` | `GET /api/v1/flink-deployments/{deployment_id}/job/graph` | [`FlinkJobGraph`](hyperfluid/models/flink_job_graph.py) |
+
+## Flink savepoints
+
+[`client.flink_savepoints`](hyperfluid/api/flink_savepoints.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flink_savepoints.restore_flink_deployment(deployment_id: UUID, *, savepoint_id: UUID) -> FlinkHfDeploymentResponse` | `POST /api/v1/flink-deployments/{deployment_id}/restore` | [`FlinkHfDeploymentResponse`](hyperfluid/models/flink_hf_deployment_response.py) |
+| `client.flink_savepoints.list_flink_deployment_savepoints(deployment_id: UUID, *, page=..., limit=...) -> FlinkSavepointsListFlinkDeploymentSavepointsPage` | `GET /api/v1/flink-deployments/{deployment_id}/savepoints` | [`FlinkHfSavepointsPage`](hyperfluid/models/flink_hf_savepoints_page.py) pages of [`FlinkHfSavepointResponse`](hyperfluid/models/flink_hf_savepoint_response.py) |
+| `client.flink_savepoints.create_flink_deployment_savepoint(deployment_id: UUID, *, format=..., name=...) -> FlinkHfSavepointResponse` | `POST /api/v1/flink-deployments/{deployment_id}/savepoints` | [`FlinkHfSavepointResponse`](hyperfluid/models/flink_hf_savepoint_response.py) |
+| `client.flink_savepoints.delete(savepoint_id: UUID) -> None` | `DELETE /api/v1/flink-savepoints/{savepoint_id}` | nothing |
+
+## Flink sql
+
+[`client.flink_sql`](hyperfluid/api/flink_sql.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flink_sql.list_flink_deployment_sql_catalogs(deployment_id: UUID) -> FlinkSqlCatalogsResponse` | `GET /api/v1/flink-deployments/{deployment_id}/sql/catalogs` | [`FlinkSqlCatalogsResponse`](hyperfluid/models/flink_sql_catalogs_response.py) |
+| `client.flink_sql.sql_deploy_flink_deployment(deployment_id: UUID, *, name: str, parallelism: int, statement: str) -> FlinkHfDeploymentResponse` | `POST /api/v1/flink-deployments/{deployment_id}/sql/deploy` | [`FlinkHfDeploymentResponse`](hyperfluid/models/flink_hf_deployment_response.py) |
+
+### Flink sql sessions
+
+[`client.flink_sql.sessions`](hyperfluid/api/flink_sql_sessions.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flink_sql.sessions.create(deployment_id: UUID) -> OpenFlinkSqlSessionResponse` | `POST /api/v1/flink-deployments/{deployment_id}/sql/sessions` | [`OpenFlinkSqlSessionResponse`](hyperfluid/models/open_flink_sql_session_response.py) |
+| `client.flink_sql.sessions.close(deployment_id: UUID, session_id: UUID) -> None` | `DELETE /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}` | nothing |
+| `client.flink_sql.sessions.list_operation_results(deployment_id: UUID, session_id: UUID, operation_id: UUID, *, token=...) -> FlinkSqlResultsResponse` | `GET /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}/operations/{operation_id}/results` | [`FlinkSqlResultsResponse`](hyperfluid/models/flink_sql_results_response.py) |
+| `client.flink_sql.sessions.create_statement(deployment_id: UUID, session_id: UUID, *, statement: str) -> ExecuteFlinkSqlStatementResponse` | `POST /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}/statements` | [`ExecuteFlinkSqlStatementResponse`](hyperfluid/models/execute_flink_sql_statement_response.py) |
+
 ## Forgejo runners
 
 [`client.forgejo_runners`](hyperfluid/api/forgejo_runners.py)
@@ -1321,10 +1467,10 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.forgejo_runners.list(organization_id: UUID, harbor_id: UUID) -> list[ForgejoRunnerResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners` | [`ForgejoRunnerResponse`](hyperfluid/models/forgejo_runner_response.py) list |
-| `client.forgejo_runners.create(organization_id: UUID, harbor_id: UUID, *, name: str, allowlists=..., extra_egress_fqdns=..., flavor=..., labels=..., replicas=..., runner_image=...) -> ForgejoRunnerResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners` | [`ForgejoRunnerResponse`](hyperfluid/models/forgejo_runner_response.py) |
+| `client.forgejo_runners.create(organization_id: UUID, harbor_id: UUID, *, name: str, egress=..., flavor=..., labels=..., replicas=..., runner_image=...) -> ForgejoRunnerResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners` | [`ForgejoRunnerResponse`](hyperfluid/models/forgejo_runner_response.py) |
 | `client.forgejo_runners.retrieve(organization_id: UUID, harbor_id: UUID, name: str) -> ForgejoRunnerResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners/{name}` | [`ForgejoRunnerResponse`](hyperfluid/models/forgejo_runner_response.py) |
 | `client.forgejo_runners.delete(organization_id: UUID, harbor_id: UUID, name: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners/{name}` | nothing |
-| `client.forgejo_runners.update(organization_id: UUID, harbor_id: UUID, name: str, *, allowlists=..., extra_egress_fqdns=..., flavor=..., labels=..., replicas=..., runner_image=...) -> ForgejoRunnerResponse` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners/{name}` | [`ForgejoRunnerResponse`](hyperfluid/models/forgejo_runner_response.py) |
+| `client.forgejo_runners.update(organization_id: UUID, harbor_id: UUID, name: str, *, egress=..., flavor=..., labels=..., replicas=..., runner_image=...) -> ForgejoRunnerResponse` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners/{name}` | [`ForgejoRunnerResponse`](hyperfluid/models/forgejo_runner_response.py) |
 
 ## Get data container
 
@@ -1378,10 +1524,10 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.git_hub_runners.delete_organization_github_connection(organization_id: UUID, name: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/github-connections/{name}` | nothing |
 | `client.git_hub_runners.list_organization_github_connection_targets(organization_id: UUID, name: str) -> list[GithubConnectionTarget]` | `GET /api/v1/organizations/{organization_id}/github-connections/{name}/targets` | [`GithubConnectionTarget`](hyperfluid/models/github_connection_target.py) list |
 | `client.git_hub_runners.list(organization_id: UUID, harbor_id: UUID) -> list[GithubRunnerResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners` | [`GithubRunnerResponse`](hyperfluid/models/github_runner_response.py) list |
-| `client.git_hub_runners.create(organization_id: UUID, harbor_id: UUID, *, connection: str, name: str, scope: GithubRunnerScope, egress_mode=..., extra_egress_fqdns=..., flavor=..., max_runners=..., min_runners=..., runner_group=..., runner_image=..., runs_on=...) -> GithubRunnerResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners` | [`GithubRunnerResponse`](hyperfluid/models/github_runner_response.py) |
+| `client.git_hub_runners.create(organization_id: UUID, harbor_id: UUID, *, connection: str, name: str, scope: GithubRunnerScope, egress=..., flavor=..., max_runners=..., min_runners=..., runner_group=..., runner_image=..., runs_on=...) -> GithubRunnerResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners` | [`GithubRunnerResponse`](hyperfluid/models/github_runner_response.py) |
 | `client.git_hub_runners.retrieve(organization_id: UUID, harbor_id: UUID, name: str) -> GithubRunnerResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners/{name}` | [`GithubRunnerResponse`](hyperfluid/models/github_runner_response.py) |
 | `client.git_hub_runners.delete(organization_id: UUID, harbor_id: UUID, name: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners/{name}` | nothing |
-| `client.git_hub_runners.update(organization_id: UUID, harbor_id: UUID, name: str, *, connection=..., egress_mode=..., extra_egress_fqdns=..., flavor=..., max_runners=..., min_runners=..., runner_group=..., runner_image=..., runs_on=..., scope=...) -> GithubRunnerResponse` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners/{name}` | [`GithubRunnerResponse`](hyperfluid/models/github_runner_response.py) |
+| `client.git_hub_runners.update(organization_id: UUID, harbor_id: UUID, name: str, *, connection=..., egress=..., flavor=..., max_runners=..., min_runners=..., runner_group=..., runner_image=..., runs_on=..., scope=...) -> GithubRunnerResponse` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners/{name}` | [`GithubRunnerResponse`](hyperfluid/models/github_runner_response.py) |
 
 ## Handlers
 
@@ -1443,7 +1589,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.helm_conversion.runs.list(organization_id: UUID, harbor_id: UUID, *, limit=...) -> list[HelmConversionRunResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs` | [`HelmConversionRunResponse`](hyperfluid/models/helm_conversion_run_response.py) list |
-| `client.helm_conversion.runs.create(organization_id: UUID, harbor_id: UUID, *, chart_path: str, engine: HelmConversionEngine, repository_id: UUID, ref=..., values_file=...) -> HelmConversionRunResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs` | [`HelmConversionRunResponse`](hyperfluid/models/helm_conversion_run_response.py) |
+| `client.helm_conversion.runs.create(organization_id: UUID, harbor_id: UUID, *, chart_path: str, engine: HelmConversionEngine, repository_id: UUID, egress=..., ref=..., values_file=...) -> HelmConversionRunResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs` | [`HelmConversionRunResponse`](hyperfluid/models/helm_conversion_run_response.py) |
 | `client.helm_conversion.runs.retrieve(organization_id: UUID, harbor_id: UUID, run_id: UUID) -> HelmConversionRunResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs/{run_id}` | [`HelmConversionRunResponse`](hyperfluid/models/helm_conversion_run_response.py) |
 | `client.helm_conversion.runs.cancel(organization_id: UUID, harbor_id: UUID, run_id: UUID) -> HelmConversionRunResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs/{run_id}/cancel` | [`HelmConversionRunResponse`](hyperfluid/models/helm_conversion_run_response.py) |
 | `client.helm_conversion.runs.download(organization_id: UUID, harbor_id: UUID, run_id: UUID) -> BinaryResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs/{run_id}/download` | bytes, streamed |
@@ -1464,12 +1610,12 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.hf_key_value_caches.list(organization_id: UUID, harbor_id: UUID) -> list[HfKeyValueCacheResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](hyperfluid/models/hf_key_value_cache_response.py) list |
-| `client.hf_key_value_caches.create_crd(organization_id: UUID, harbor_id: UUID, *, name: str, description=..., image=..., maxmemory=..., maxmemory_policy=..., port_forward=..., resources=..., tags=...) -> HfKeyValueCacheResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](hyperfluid/models/hf_key_value_cache_response.py) |
+| `client.hf_key_value_caches.list(organization_id: UUID, harbor_id: UUID, *, slug=...) -> list[HfKeyValueCacheResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](hyperfluid/models/hf_key_value_cache_response.py) list |
+| `client.hf_key_value_caches.create_crd(organization_id: UUID, harbor_id: UUID, *, name: str, description=..., egress=..., image=..., maxmemory=..., maxmemory_policy=..., port_forward=..., resources=..., tags=...) -> HfKeyValueCacheResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](hyperfluid/models/hf_key_value_cache_response.py) |
 | `client.hf_key_value_caches.retrieve(organization_id: UUID, cache_id: UUID) -> HfKeyValueCacheResponse` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}` | [`HfKeyValueCacheResponse`](hyperfluid/models/hf_key_value_cache_response.py) |
 | `client.hf_key_value_caches.retrieve_crd(organization_id: UUID, cache_id: UUID) -> HfKeyValueCacheCrdSpecResponse` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | [`HfKeyValueCacheCrdSpecResponse`](hyperfluid/models/hf_key_value_cache_crd_spec_response.py) |
 | `client.hf_key_value_caches.delete_crd(organization_id: UUID, cache_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | nothing |
-| `client.hf_key_value_caches.update_crd(organization_id: UUID, cache_id: UUID, *, description=..., image=..., maxmemory=..., maxmemory_policy=..., port_forward=..., resources=..., tags=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | nothing |
+| `client.hf_key_value_caches.update_crd(organization_id: UUID, cache_id: UUID, *, description=..., egress=..., image=..., maxmemory=..., maxmemory_policy=..., port_forward=..., resources=..., tags=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | nothing |
 
 ## Hf rabbit mqs
 
@@ -1477,12 +1623,12 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.hf_rabbit_mqs.list(organization_id: UUID, harbor_id: UUID) -> list[HfRabbitMqResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs` | [`HfRabbitMqResponse`](hyperfluid/models/hf_rabbit_mq_response.py) list |
-| `client.hf_rabbit_mqs.create_crd(organization_id: UUID, harbor_id: UUID, *, name: str, description=..., image=..., plugins=..., replicas=..., resources=..., storage=..., tags=...) -> HfRabbitMqResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs/crd` | [`HfRabbitMqResponse`](hyperfluid/models/hf_rabbit_mq_response.py) |
+| `client.hf_rabbit_mqs.list(organization_id: UUID, harbor_id: UUID, *, slug=...) -> list[HfRabbitMqResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs` | [`HfRabbitMqResponse`](hyperfluid/models/hf_rabbit_mq_response.py) list |
+| `client.hf_rabbit_mqs.create_crd(organization_id: UUID, harbor_id: UUID, *, name: str, description=..., egress=..., image=..., plugins=..., replicas=..., resources=..., storage=..., tags=...) -> HfRabbitMqResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs/crd` | [`HfRabbitMqResponse`](hyperfluid/models/hf_rabbit_mq_response.py) |
 | `client.hf_rabbit_mqs.retrieve(organization_id: UUID, rabbitmq_id: UUID) -> HfRabbitMqResponse` | `GET /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}` | [`HfRabbitMqResponse`](hyperfluid/models/hf_rabbit_mq_response.py) |
 | `client.hf_rabbit_mqs.retrieve_crd(organization_id: UUID, rabbitmq_id: UUID) -> HfRabbitMqCrdSpecResponse` | `GET /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/crd` | [`HfRabbitMqCrdSpecResponse`](hyperfluid/models/hf_rabbit_mq_crd_spec_response.py) |
 | `client.hf_rabbit_mqs.delete_crd(organization_id: UUID, rabbitmq_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/crd` | nothing |
-| `client.hf_rabbit_mqs.update_crd(organization_id: UUID, rabbitmq_id: UUID, *, description=..., image=..., plugins=..., replicas=..., resources=..., storage=..., tags=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/crd` | nothing |
+| `client.hf_rabbit_mqs.update_crd(organization_id: UUID, rabbitmq_id: UUID, *, description=..., egress=..., image=..., plugins=..., replicas=..., resources=..., storage=..., tags=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/crd` | nothing |
 | `client.hf_rabbit_mqs.rotate_credentials(organization_id: UUID, rabbitmq_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/rotate-credentials` | nothing |
 
 ## Iceberg create iceberg data container
@@ -1491,7 +1637,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.iceberg_create_iceberg_data_container.create_iceberg_data_container(*, data_dock_id: UUID, name: str, s3_bucket: str) -> DataContainerOverview` | `POST /api/v1/data-containers/iceberg` | [`DataContainerOverview`](hyperfluid/models/data_container_overview.py) |
+| `client.iceberg_create_iceberg_data_container.create_iceberg_data_container(*, data_dock_id: UUID, name: str, s3_bucket: str) -> DataContainerOverview` (deprecated) | `POST /api/v1/data-containers/iceberg` | [`DataContainerOverview`](hyperfluid/models/data_container_overview.py) |
 
 ## Iceberg create schema
 
@@ -1507,7 +1653,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.iceberg_create_table.create_data_container_iceberg_table(data_container_id: UUID, *, description: str, schema_id: UUID, table_name: str, columns=..., ddl_statement=..., medallion_tier=..., partition_by=..., primary_key=..., sort_order=..., table_properties=...) -> IcebergTableMetadata` | `POST /api/v1/data-containers/iceberg/{data_container_id}/tables` | [`IcebergTableMetadata`](hyperfluid/models/iceberg_table_metadata.py) |
+| `client.iceberg_create_table.create_data_container_iceberg_table(data_container_id: UUID, *, description: str, schema_id: UUID, table_name: str, columns=..., ddl_statement=..., medallion_tier=..., partition_by=..., primary_key=..., schema_name=..., sort_order=..., table_properties=...) -> IcebergTableMetadata` | `POST /api/v1/data-containers/iceberg/{data_container_id}/tables` | [`IcebergTableMetadata`](hyperfluid/models/iceberg_table_metadata.py) |
 
 ## Iceberg delete schema
 
@@ -1627,6 +1773,100 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.inventory.retrieve_organization_overview(organization_id: UUID, *, environment_id=...) -> OrgHomeResponse` | `GET /api/v1/organizations/{organization_id}/overview` | [`OrgHomeResponse`](hyperfluid/models/org_home_response.py) |
 | `client.inventory.list_organization_resources(organization_id: UUID, *, mine=..., q=..., page=..., per_page=..., sort=..., dir=..., kind=..., environment_id=..., status=...) -> OrgResourcesResponse` | `GET /api/v1/organizations/{organization_id}/resources` | [`OrgResourcesResponse`](hyperfluid/models/org_resources_response.py) |
 
+## Kafka accesses
+
+[`client.kafka_accesses`](hyperfluid/api/kafka_accesses.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafka_accesses.retrieve(access_id: UUID) -> KafkaHfAccessResponse` | `GET /api/v1/kafka-accesses/{access_id}` | [`KafkaHfAccessResponse`](hyperfluid/models/kafka_hf_access_response.py) |
+| `client.kafka_accesses.delete(access_id: UUID) -> None` | `DELETE /api/v1/kafka-accesses/{access_id}` | nothing |
+| `client.kafka_accesses.update(access_id: UUID, *, full_access=..., grants=...) -> KafkaHfAccessResponse` | `PATCH /api/v1/kafka-accesses/{access_id}` | [`KafkaHfAccessResponse`](hyperfluid/models/kafka_hf_access_response.py) |
+| `client.kafka_accesses.list_kafka_service_accesses(kafka_service_id: UUID, *, page=..., limit=..., search=..., client_id=...) -> KafkaAccessesListKafkaServiceAccessesPage` | `GET /api/v1/kafka-services/{kafka_service_id}/accesses` | [`KafkaHfAccessesPage`](hyperfluid/models/kafka_hf_accesses_page.py) pages of [`KafkaHfAccessResponse`](hyperfluid/models/kafka_hf_access_response.py) |
+| `client.kafka_accesses.create_kafka_service_access(kafka_service_id: UUID, *, client_id: UUID, name: str, full_access=..., grants=...) -> KafkaHfAccessResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/accesses` | [`KafkaHfAccessResponse`](hyperfluid/models/kafka_hf_access_response.py) |
+
+## Kafka clients
+
+[`client.kafka_clients`](hyperfluid/api/kafka_clients.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafka_clients.retrieve(client_id: UUID) -> KafkaHfClientResponse` | `GET /api/v1/kafka-clients/{client_id}` | [`KafkaHfClientResponse`](hyperfluid/models/kafka_hf_client_response.py) |
+| `client.kafka_clients.delete(client_id: UUID) -> None` | `DELETE /api/v1/kafka-clients/{client_id}` | nothing |
+| `client.kafka_clients.update(client_id: UUID, *, description=..., quotas=..., registry_access=...) -> KafkaHfClientResponse` | `PATCH /api/v1/kafka-clients/{client_id}` | [`KafkaHfClientResponse`](hyperfluid/models/kafka_hf_client_response.py) |
+| `client.kafka_clients.retrieve_connection_info(client_id: UUID) -> KafkaClientConnectionInfo` | `GET /api/v1/kafka-clients/{client_id}/connection-info` | [`KafkaClientConnectionInfo`](hyperfluid/models/kafka_client_connection_info.py) |
+| `client.kafka_clients.list_kafka_service_clients(kafka_service_id: UUID, *, page=..., limit=..., search=...) -> KafkaClientsListKafkaServiceClientsPage` | `GET /api/v1/kafka-services/{kafka_service_id}/clients` | [`KafkaHfClientsPage`](hyperfluid/models/kafka_hf_clients_page.py) pages of [`KafkaHfClientResponse`](hyperfluid/models/kafka_hf_client_response.py) |
+| `client.kafka_clients.create_kafka_service_client(kafka_service_id: UUID, *, name: str, description=..., quotas=..., registry_access=...) -> KafkaHfClientResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/clients` | [`KafkaHfClientResponse`](hyperfluid/models/kafka_hf_client_response.py) |
+
+### Kafka clients secret
+
+[`client.kafka_clients.secret`](hyperfluid/api/kafka_clients_secret.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafka_clients.secret.reveal(client_id: UUID) -> KafkaHfClientSecretResponse` | `POST /api/v1/kafka-clients/{client_id}/secret/reveal` | [`KafkaHfClientSecretResponse`](hyperfluid/models/kafka_hf_client_secret_response.py) |
+| `client.kafka_clients.secret.rotate(client_id: UUID) -> None` | `POST /api/v1/kafka-clients/{client_id}/secret/rotate` | nothing |
+
+## Kafka consumer groups
+
+[`client.kafka_consumer_groups`](hyperfluid/api/kafka_consumer_groups.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafka_consumer_groups.list_kafka_service_consumer_groups(kafka_service_id: UUID, *, page=..., limit=..., search=...) -> KafkaConsumerGroupsListKafkaServiceConsumerGroupsPage` | `GET /api/v1/kafka-services/{kafka_service_id}/consumer-groups` | [`KafkaConsumerGroupsPage`](hyperfluid/models/kafka_consumer_groups_page.py) pages of [`KafkaConsumerGroupSummary`](hyperfluid/models/kafka_consumer_group_summary.py) |
+| `client.kafka_consumer_groups.retrieve_kafka_service_consumer_group(kafka_service_id: UUID, group_id: str) -> KafkaConsumerGroupDetail` | `GET /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}` | [`KafkaConsumerGroupDetail`](hyperfluid/models/kafka_consumer_group_detail.py) |
+| `client.kafka_consumer_groups.delete_kafka_service_consumer_group(kafka_service_id: UUID, group_id: str) -> None` | `DELETE /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}` | nothing |
+| `client.kafka_consumer_groups.offsets_reset_kafka_service_consumer_group(kafka_service_id: UUID, group_id: str, *, dry_run: bool, target: KafkaOffsetTarget, topics: list[KafkaOffsetResetTopic]) -> ResetKafkaConsumerGroupOffsetsResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}/offsets/reset` | [`ResetKafkaConsumerGroupOffsetsResponse`](hyperfluid/models/reset_kafka_consumer_group_offsets_response.py) |
+
+## Kafka messages
+
+[`client.kafka_messages`](hyperfluid/api/kafka_messages.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafka_messages.list_kafka_service_live_topic_messages(kafka_service_id: UUID, topic_name: str, *, from_: KafkaReadFrom, partition=..., offset=..., timestamp_ms=..., limit=..., max_bytes=..., decode=...) -> KafkaMessagesListKafkaServiceLiveTopicMessagesPage` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/messages` | [`KafkaMessagesPage`](hyperfluid/models/kafka_messages_page.py) pages of [`KafkaMessage`](hyperfluid/models/kafka_message.py) |
+| `client.kafka_messages.create_kafka_service_live_topic_message(kafka_service_id: UUID, topic_name: str, *, value: str, value_encoding: KafkaValueEncoding, headers=..., key=..., partition=...) -> ProduceKafkaMessageResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/messages` | [`ProduceKafkaMessageResponse`](hyperfluid/models/produce_kafka_message_response.py) |
+
+## Kafka replication
+
+[`client.kafka_replication`](hyperfluid/api/kafka_replication.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafka_replication.retrieve(replication_id: UUID) -> KafkaHfReplicationResponse` | `GET /api/v1/kafka-replications/{replication_id}` | [`KafkaHfReplicationResponse`](hyperfluid/models/kafka_hf_replication_response.py) |
+| `client.kafka_replication.delete(replication_id: UUID) -> None` | `DELETE /api/v1/kafka-replications/{replication_id}` | nothing |
+| `client.kafka_replication.update(replication_id: UUID, *, groups_pattern=..., replication_factor=..., sync_group_offsets=..., topics_exclude_pattern=..., topics_pattern=...) -> KafkaHfReplicationResponse` | `PATCH /api/v1/kafka-replications/{replication_id}` | [`KafkaHfReplicationResponse`](hyperfluid/models/kafka_hf_replication_response.py) |
+| `client.kafka_replication.list(org_id: UUID, harbor_id: UUID, *, page=..., limit=..., search=...) -> KafkaReplicationListPage` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-replications` | [`KafkaHfReplicationsPage`](hyperfluid/models/kafka_hf_replications_page.py) pages of [`KafkaHfReplicationResponse`](hyperfluid/models/kafka_hf_replication_response.py) |
+| `client.kafka_replication.create(org_id: UUID, harbor_id: UUID, *, name: str, source_kafka_service_id: UUID, target_kafka_service_id: UUID, topics_pattern: str, groups_pattern=..., replication_factor=..., sync_group_offsets=..., topics_exclude_pattern=...) -> KafkaHfReplicationResponse` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-replications` | [`KafkaHfReplicationResponse`](hyperfluid/models/kafka_hf_replication_response.py) |
+
+## Kafka schemas
+
+[`client.kafka_schemas`](hyperfluid/api/kafka_schemas.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafka_schemas.list_kafka_service_live_topic_schemas(kafka_service_id: UUID, topic_name: str) -> KafkaTopicSchemasResponse` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/schemas` | [`KafkaTopicSchemasResponse`](hyperfluid/models/kafka_topic_schemas_response.py) |
+
+### Kafka schemas schemas
+
+[`client.kafka_schemas.schemas`](hyperfluid/api/kafka_schemas_schemas.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Kafka schemas schemas subjects
+
+[`client.kafka_schemas.schemas.subjects`](hyperfluid/api/kafka_schemas_schemas_subjects.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafka_schemas.schemas.subjects.list(kafka_service_id: UUID) -> KafkaSchemaSubjectsResponse` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects` | [`KafkaSchemaSubjectsResponse`](hyperfluid/models/kafka_schema_subjects_response.py) |
+| `client.kafka_schemas.schemas.subjects.update_compatibility(kafka_service_id: UUID, subject: str, *, level: KafkaSchemaCompatibilityLevel) -> KafkaSchemaCompatibilityResponse` | `PUT /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/compatibility` | [`KafkaSchemaCompatibilityResponse`](hyperfluid/models/kafka_schema_compatibility_response.py) |
+| `client.kafka_schemas.schemas.subjects.check_kafka_compatibility(kafka_service_id: UUID, subject: str, *, schema: str, schema_type: KafkaSchemaType, references=...) -> KafkaSchemaCompatibilityCheckResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/compatibility-check` | [`KafkaSchemaCompatibilityCheckResponse`](hyperfluid/models/kafka_schema_compatibility_check_response.py) |
+| `client.kafka_schemas.schemas.subjects.list_versions(kafka_service_id: UUID, subject: str) -> KafkaSchemaVersionsResponse` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions` | [`KafkaSchemaVersionsResponse`](hyperfluid/models/kafka_schema_versions_response.py) |
+| `client.kafka_schemas.schemas.subjects.create_version(kafka_service_id: UUID, subject: str, *, schema: str, schema_type: KafkaSchemaType, references=...) -> RegisterKafkaSchemaResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions` | [`RegisterKafkaSchemaResponse`](hyperfluid/models/register_kafka_schema_response.py) |
+| `client.kafka_schemas.schemas.subjects.retrieve_version(kafka_service_id: UUID, subject: str, version: str) -> KafkaSchemaResponse` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions/{version}` | [`KafkaSchemaResponse`](hyperfluid/models/kafka_schema_response.py) |
+
 ## Kafka services
 
 [`client.kafka_services`](hyperfluid/api/kafka_services.py)
@@ -1635,12 +1875,23 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.kafka_services.retrieve(kafka_service_id: UUID) -> KafkaHfServiceResponse` | `GET /api/v1/kafka-services/{kafka_service_id}` | [`KafkaHfServiceResponse`](hyperfluid/models/kafka_hf_service_response.py) |
 | `client.kafka_services.delete_kafka_hf_service(kafka_service_id: UUID) -> None` | `DELETE /api/v1/kafka-services/{kafka_service_id}` | nothing |
-| `client.kafka_services.update(kafka_service_id: UUID, *, broker_replicas=..., cpu_limit=..., cpu_request=..., description=..., memory_limit=..., memory_request=..., min_insync_replicas=..., replication_factor=..., schema_registry_enabled=..., storage_size_gb=...) -> KafkaHfServiceResponse` | `PATCH /api/v1/kafka-services/{kafka_service_id}` | [`KafkaHfServiceResponse`](hyperfluid/models/kafka_hf_service_response.py) |
-| `client.kafka_services.retrieve_last_bundle(kafka_service_id: UUID) -> BinaryResponse` | `GET /api/v1/kafka-services/{kafka_service_id}/last-bundle` | bytes, streamed |
-| `client.kafka_services.retrieve_metadata(kafka_service_id: UUID) -> KafkaMetadata` | `GET /api/v1/kafka-services/{kafka_service_id}/metadata` | [`KafkaMetadata`](hyperfluid/models/kafka_metadata.py) |
-| `client.kafka_services.list(org_id: UUID, harbor_id: UUID, *, limit=..., offset=...) -> list[KafkaHfServiceResponse]` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServiceResponse`](hyperfluid/models/kafka_hf_service_response.py) list |
-| `client.kafka_services.create(org_id: UUID, harbor_id: UUID, *, name: str, broker_replicas=..., cpu_limit=..., cpu_request=..., description=..., memory_limit=..., memory_request=..., min_insync_replicas=..., replication_factor=..., schema_registry_enabled=..., storage_size_gb=..., volume_backend=...) -> KafkaHfServiceResponse` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServiceResponse`](hyperfluid/models/kafka_hf_service_response.py) |
+| `client.kafka_services.update(kafka_service_id: UUID, *, authorization=..., broker_replicas=..., consumer_lag_metrics=..., cpu_limit=..., cpu_request=..., cruise_control=..., description=..., egress=..., external_access=..., force=..., memory_limit=..., memory_request=..., min_insync_replicas=..., replication_factor=..., schema_registry_enabled=..., size=..., sleep_mode=..., storage_size_gb=..., tiered_storage=...) -> KafkaHfServiceResponse` | `PATCH /api/v1/kafka-services/{kafka_service_id}` | [`KafkaHfServiceResponse`](hyperfluid/models/kafka_hf_service_response.py) |
+| `client.kafka_services.retrieve_cluster_ca(kafka_service_id: UUID) -> KafkaClusterCaResponse` | `GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca` | [`KafkaClusterCaResponse`](hyperfluid/models/kafka_cluster_ca_response.py) |
+| `client.kafka_services.retrieve_metadata(kafka_service_id: UUID) -> KafkaMetadata` (deprecated) | `GET /api/v1/kafka-services/{kafka_service_id}/metadata` | [`KafkaMetadata`](hyperfluid/models/kafka_metadata.py) |
+| `client.kafka_services.node_pool_migration(kafka_service_id: UUID) -> KafkaNodePoolMigrationResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration` | [`KafkaNodePoolMigrationResponse`](hyperfluid/models/kafka_node_pool_migration_response.py) |
+| `client.kafka_services.list(org_id: UUID, harbor_id: UUID, *, page=..., limit=..., search=...) -> KafkaServicesListPage` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServicesPage`](hyperfluid/models/kafka_hf_services_page.py) pages of [`KafkaHfServiceResponse`](hyperfluid/models/kafka_hf_service_response.py) |
+| `client.kafka_services.create(org_id: UUID, harbor_id: UUID, *, name: str, authorization=..., broker_replicas=..., consumer_lag_metrics=..., cpu_limit=..., cpu_request=..., cruise_control=..., description=..., egress=..., external_access=..., memory_limit=..., memory_request=..., min_insync_replicas=..., replication_factor=..., schema_registry_enabled=..., size=..., storage_size_gb=..., tiered_storage=..., volume_backend=...) -> KafkaHfServiceResponse` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServiceResponse`](hyperfluid/models/kafka_hf_service_response.py) |
 | `client.kafka_services.delete_kafka_hf_service_by_harbor(org_id: UUID, harbor_id: UUID, kafka_service_id: UUID) -> None` | `DELETE /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services/{kafka_service_id}` | nothing |
+
+### Kafka services rebalance
+
+[`client.kafka_services.rebalance`](hyperfluid/api/kafka_services_rebalance.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafka_services.rebalance.retrieve(kafka_service_id: UUID) -> KafkaRebalanceResponse` | `GET /api/v1/kafka-services/{kafka_service_id}/rebalance` | [`KafkaRebalanceResponse`](hyperfluid/models/kafka_rebalance_response.py) |
+| `client.kafka_services.rebalance.create(kafka_service_id: UUID) -> KafkaRebalanceResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/rebalance` | [`KafkaRebalanceResponse`](hyperfluid/models/kafka_rebalance_response.py) |
+| `client.kafka_services.rebalance.approve(kafka_service_id: UUID, *, request_id: str) -> KafkaRebalanceResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/rebalance/approve` | [`KafkaRebalanceResponse`](hyperfluid/models/kafka_rebalance_response.py) |
 
 ## Kafka topics
 
@@ -1648,11 +1899,29 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.kafka_topics.list_kafka_service_topics(kafka_service_id: UUID, *, limit=..., offset=...) -> list[KafkaHfTopicResponse]` | `GET /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](hyperfluid/models/kafka_hf_topic_response.py) list |
-| `client.kafka_topics.create_kafka_service_topic(kafka_service_id: UUID, *, name: str, config=..., partitions=..., replicas=...) -> KafkaHfTopicResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](hyperfluid/models/kafka_hf_topic_response.py) |
-| `client.kafka_topics.retrieve_kafka_service_topic(kafka_service_id: UUID, topic_id: UUID) -> KafkaHfTopicResponse` | `GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](hyperfluid/models/kafka_hf_topic_response.py) |
-| `client.kafka_topics.delete_kafka_service_topic(kafka_service_id: UUID, topic_id: UUID) -> None` | `DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | nothing |
-| `client.kafka_topics.update_kafka_service_topic(kafka_service_id: UUID, topic_id: UUID, *, config=..., partitions=..., replicas=...) -> KafkaHfTopicResponse` | `PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](hyperfluid/models/kafka_hf_topic_response.py) |
+| `client.kafka_topics.retrieve_kafka_service_broker(kafka_service_id: UUID) -> KafkaBrokerOverview` | `GET /api/v1/kafka-services/{kafka_service_id}/broker` | [`KafkaBrokerOverview`](hyperfluid/models/kafka_broker_overview.py) |
+
+### Kafka topics live topics
+
+[`client.kafka_topics.live_topics`](hyperfluid/api/kafka_topics_live_topics.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafka_topics.live_topics.list(kafka_service_id: UUID, *, page=..., limit=..., search=..., include_internal=...) -> KafkaTopicsLiveTopicsListPage` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics` | [`KafkaLiveTopicsPage`](hyperfluid/models/kafka_live_topics_page.py) pages of [`KafkaLiveTopic`](hyperfluid/models/kafka_live_topic.py) |
+| `client.kafka_topics.live_topics.adopt(kafka_service_id: UUID, topic_name: str) -> KafkaHfTopicResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/adopt` | [`KafkaHfTopicResponse`](hyperfluid/models/kafka_hf_topic_response.py) |
+| `client.kafka_topics.live_topics.list_configs(kafka_service_id: UUID, topic_name: str) -> KafkaTopicConfigsResponse` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/configs` | [`KafkaTopicConfigsResponse`](hyperfluid/models/kafka_topic_configs_response.py) |
+
+### Kafka topics topics
+
+[`client.kafka_topics.topics`](hyperfluid/api/kafka_topics_topics.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafka_topics.topics.list(kafka_service_id: UUID, *, limit=..., offset=...) -> list[KafkaHfTopicResponse]` | `GET /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](hyperfluid/models/kafka_hf_topic_response.py) list |
+| `client.kafka_topics.topics.create(kafka_service_id: UUID, *, name: str, config=..., partitions=..., replicas=...) -> KafkaHfTopicResponse` | `POST /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](hyperfluid/models/kafka_hf_topic_response.py) |
+| `client.kafka_topics.topics.retrieve(kafka_service_id: UUID, topic_id: UUID) -> KafkaHfTopicResponse` | `GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](hyperfluid/models/kafka_hf_topic_response.py) |
+| `client.kafka_topics.topics.delete(kafka_service_id: UUID, topic_id: UUID) -> None` | `DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | nothing |
+| `client.kafka_topics.topics.update(kafka_service_id: UUID, topic_id: UUID, *, config=..., partitions=..., replicas=...) -> KafkaHfTopicResponse` | `PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](hyperfluid/models/kafka_hf_topic_response.py) |
 
 ## List identity providers
 
@@ -1754,8 +2023,8 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.managed_postgre_sq_ls.harbors.managed_postgresqls.list(organization_id: UUID, harbor_id: UUID) -> list[ManagedPostgresqlResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](hyperfluid/models/managed_postgresql_response.py) list |
-| `client.managed_postgre_sq_ls.harbors.managed_postgresqls.create_crd(organization_id: UUID, harbor_id: UUID, *, database_name: str, name: str, backup_placement=..., backup_policy=..., backup_target_id=..., configuration=..., description=..., engine=..., expose_to_internet=..., extensions=..., node_tier=..., pitr=..., placement_group=..., port_forward=..., restore=..., storage_capacity=..., tags=..., version=..., volume_backend=...) -> ManagedPostgresqlResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](hyperfluid/models/managed_postgresql_response.py) |
+| `client.managed_postgre_sq_ls.harbors.managed_postgresqls.list(organization_id: UUID, harbor_id: UUID, *, slug=...) -> list[ManagedPostgresqlResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](hyperfluid/models/managed_postgresql_response.py) list |
+| `client.managed_postgre_sq_ls.harbors.managed_postgresqls.create_crd(organization_id: UUID, harbor_id: UUID, *, database_name: str, name: str, backup_placement=..., backup_policy=..., backup_target_id=..., configuration=..., description=..., egress=..., engine=..., expose_to_internet=..., extensions=..., node_tier=..., pitr=..., placement_group=..., port_forward=..., restore=..., storage_capacity=..., tags=..., version=..., volume_backend=...) -> ManagedPostgresqlResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](hyperfluid/models/managed_postgresql_response.py) |
 
 ### Managed postgre sq ls managed postgresqls
 
@@ -1774,7 +2043,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.managed_postgre_sq_ls.managed_postgresqls.crd.retrieve(organization_id: UUID, instance_id: UUID) -> ManagedPostgresqlCrdSpecResponse` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | [`ManagedPostgresqlCrdSpecResponse`](hyperfluid/models/managed_postgresql_crd_spec_response.py) |
 | `client.managed_postgre_sq_ls.managed_postgresqls.crd.delete(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
-| `client.managed_postgre_sq_ls.managed_postgresqls.crd.update(organization_id: UUID, instance_id: UUID, *, backup_placement=..., backup_policy=..., backup_target_id=..., configuration=..., description=..., expose_to_internet=..., node_tier=..., pitr=..., placement=..., port_forward=..., storage_capacity=..., tags=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
+| `client.managed_postgre_sq_ls.managed_postgresqls.crd.update(organization_id: UUID, instance_id: UUID, *, backup_placement=..., backup_policy=..., backup_target_id=..., configuration=..., description=..., egress=..., expose_to_internet=..., identity_login=..., node_tier=..., pitr=..., placement=..., port_forward=..., storage_capacity=..., tags=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
 | `client.managed_postgre_sq_ls.managed_postgresqls.crd.restart(organization_id: UUID, instance_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd/restart` | nothing |
 
 #### Managed postgre sq ls managed postgresqls extensions
@@ -1810,6 +2079,18 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.managed_postgresql_backups.delete_crd(organization_id: UUID, backup_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}/crd` | nothing |
 | `client.managed_postgresql_backups.list_organization_managed_postgresql_backups(organization_id: UUID, managed_postgresql_id: UUID, *, page=..., limit=..., sort=..., dir=...) -> ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups` | [`ManagedPostgresqlBackupsPage`](hyperfluid/models/managed_postgresql_backups_page.py) pages of [`ManagedPostgresqlBackupResponse`](hyperfluid/models/managed_postgresql_backup_response.py) |
 | `client.managed_postgresql_backups.create_crd(organization_id: UUID, managed_postgresql_id: UUID, *, target=...) -> ManagedPostgresqlBackupResponse` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd` | [`ManagedPostgresqlBackupResponse`](hyperfluid/models/managed_postgresql_backup_response.py) |
+
+## Managed postgresql identity login
+
+[`client.managed_postgresql_identity_login`](hyperfluid/api/managed_postgresql_identity_login.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.managed_postgresql_identity_login.retrieve_organization_managed_postgresql_identity_login(organization_id: UUID, instance_id: UUID) -> IdentityLoginInfo` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login` | [`IdentityLoginInfo`](hyperfluid/models/identity_login_info.py) |
+| `client.managed_postgresql_identity_login.update_organization_managed_postgresql_identity_login_enrollment(organization_id: UUID, instance_id: UUID) -> IdentityLoginInfo` | `PUT /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/enrollment` | [`IdentityLoginInfo`](hyperfluid/models/identity_login_info.py) |
+| `client.managed_postgresql_identity_login.delete_organization_managed_postgresql_identity_login_enrollment(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/enrollment` | nothing |
+| `client.managed_postgresql_identity_login.update_organization_managed_postgresql_identity_login_password(organization_id: UUID, instance_id: UUID, *, password_id: UUID, scram_verifier: str, ttl_seconds=...) -> IdentityLoginInfo` | `PUT /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/password` | [`IdentityLoginInfo`](hyperfluid/models/identity_login_info.py) |
+| `client.managed_postgresql_identity_login.revoke_managed_postgresql_temporary_password(organization_id: UUID, instance_id: UUID, *, password_id=...) -> None` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/password` | nothing |
 
 ## Managed postgresql imports
 
@@ -1863,6 +2144,9 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `client.monitoring.list_flink_deployment_logs(deployment_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=..., component=..., tail=...) -> ResourceLogsResponse` | `GET /api/v1/flink-deployments/{deployment_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.list_flink_deployment_metrics(deployment_id: UUID, *, range=..., from_=..., to=...) -> ResourceMetricsResponse` | `GET /api/v1/flink-deployments/{deployment_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
+| `client.monitoring.list_kafka_replication_metrics(replication_id: UUID, *, range=..., from_=..., to=...) -> ResourceMetricsResponse` | `GET /api/v1/kafka-replications/{replication_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 | `client.monitoring.list_ai_agent_metrics(organization_id: UUID, agent_id: UUID, *, range=..., from_=..., to=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 | `client.monitoring.list_airflow_logs(organization_id: UUID, instance_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.list_logs(organization_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
@@ -2017,7 +2301,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.nextflow.list(organization_id: UUID, harbor_id: UUID) -> list[NextflowResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows` | [`NextflowResponse`](hyperfluid/models/nextflow_response.py) list |
+| `client.nextflow.list(organization_id: UUID, harbor_id: UUID, *, slug=...) -> list[NextflowResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows` | [`NextflowResponse`](hyperfluid/models/nextflow_response.py) list |
 | `client.nextflow.create_crd(organization_id: UUID, harbor_id: UUID, *, name: str, buckets=..., config=..., description=..., egress=..., head=..., runtime_image=..., scm=..., storage=..., tags=..., task_quota=...) -> NextflowResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/crd` | [`NextflowResponse`](hyperfluid/models/nextflow_response.py) |
 | `client.nextflow.list_defaults(organization_id: UUID, harbor_id: UUID) -> NextflowDefaultsResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/defaults` | [`NextflowDefaultsResponse`](hyperfluid/models/nextflow_defaults_response.py) |
 | `client.nextflow.retrieve(organization_id: UUID, nextflow_id: UUID) -> NextflowResponse` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}` | [`NextflowResponse`](hyperfluid/models/nextflow_response.py) |
@@ -2203,7 +2487,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.petite_requete.list_harbor_tiny_query_queries(harbor_id: UUID, *, data_dock_id=..., visibility=..., search=..., mine=..., scheduled=..., failing=..., suspended=..., never_run=..., sort=..., dir=..., page=..., limit=..., tags=...) -> PetiteRequeteListHarborTinyQueryQueriesPage` | `GET /api/v1/harbors/{harbor_id}/tiny-query/queries` | [`SavedQueriesPage`](hyperfluid/models/saved_queries_page.py) pages of [`SavedQuery`](hyperfluid/models/saved_query.py) |
 | `client.petite_requete.list_harbor_tiny_query_queries_tags(harbor_id: UUID, *, scheduled=...) -> TagOptions` | `GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags` | [`TagOptions`](hyperfluid/models/tag_options.py) |
 | `client.petite_requete.tiny_query_copilot_generate(*, data_dock_id: UUID, model=..., prompt=..., repair=...) -> SqlCopilotResponse` | `POST /api/v1/tiny-query/copilot/generate` | [`SqlCopilotResponse`](hyperfluid/models/sql_copilot_response.py) |
-| `client.petite_requete.tiny_query_execute(*, data_dock_id: UUID, sql: str, limit=..., query_id=..., timeout_seconds=...) -> QueryResult` | `POST /api/v1/tiny-query/execute` | [`QueryResult`](hyperfluid/models/query_result.py) |
+| `client.petite_requete.tiny_query_execute(*, data_dock_id: UUID, sql: str, limit=..., query_id=..., read_only=..., timeout_seconds=...) -> QueryResult` | `POST /api/v1/tiny-query/execute` | [`QueryResult`](hyperfluid/models/query_result.py) |
 | `client.petite_requete.retrieve_tiny_query_history(history_id: UUID) -> QueryHistoryEntry` | `GET /api/v1/tiny-query/history/{history_id}` | [`QueryHistoryEntry`](hyperfluid/models/query_history_entry.py) |
 | `client.petite_requete.cancel_tiny_query_history(history_id: UUID) -> None` | `POST /api/v1/tiny-query/history/{history_id}/cancel` | nothing |
 | `client.petite_requete.create_tiny_query_query(*, data_dock_id: UUID, sql_text: str, title: str, alert_on_failure=..., description=..., schedule=..., service_account_id=..., tags=..., visibility=...) -> SavedQuery` | `POST /api/v1/tiny-query/queries` | [`SavedQuery`](hyperfluid/models/saved_query.py) |
@@ -2212,7 +2496,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.petite_requete.delete_tiny_query_query(query_id: UUID) -> None` | `DELETE /api/v1/tiny-query/queries/{query_id}` | nothing |
 | `client.petite_requete.run_tiny_query_query(query_id: UUID) -> QueryResult` | `POST /api/v1/tiny-query/queries/{query_id}/run` | [`QueryResult`](hyperfluid/models/query_result.py) |
 | `client.petite_requete.retrieve_tiny_query_result(query_id: UUID, *, offset=..., limit=...) -> ResultsPage` | `GET /api/v1/tiny-query/results/{query_id}` | [`ResultsPage`](hyperfluid/models/results_page.py) |
-| `client.petite_requete.create_tiny_query_run(*, data_dock_id: UUID, sql: str, limit=..., query_id=..., timeout_seconds=...) -> QueryRun` | `POST /api/v1/tiny-query/runs` | [`QueryRun`](hyperfluid/models/query_run.py) |
+| `client.petite_requete.create_tiny_query_run(*, data_dock_id: UUID, sql: str, limit=..., query_id=..., read_only=..., timeout_seconds=...) -> QueryRun` | `POST /api/v1/tiny-query/runs` | [`QueryRun`](hyperfluid/models/query_run.py) |
 | `client.petite_requete.retrieve_tiny_query_run(query_id: UUID, *, wait_seconds=...) -> QueryRun` | `GET /api/v1/tiny-query/runs/{query_id}` | [`QueryRun`](hyperfluid/models/query_run.py) |
 | `client.petite_requete.retrieve_tiny_query_schema(data_dock_id: UUID, *, refresh=...) -> TrinoMetadata` | `GET /api/v1/tiny-query/schema/{data_dock_id}` | [`TrinoMetadata`](hyperfluid/models/trino_metadata.py) |
 
@@ -2222,7 +2506,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.pipelines.list(organization_id: UUID, *, page=..., limit=..., search=..., status=..., harbor_id=..., sort=..., dir=...) -> PipelinesListPage` | `GET /api/v1/organizations/{organization_id}/pipelines` | [`PipelinesPage`](hyperfluid/models/pipelines_page.py) pages of [`PipelineResponseData`](hyperfluid/models/pipeline_response_data.py) |
+| `client.pipelines.list(organization_id: UUID, *, page=..., limit=..., search=..., name=..., status=..., harbor_id=..., sort=..., dir=...) -> PipelinesListPage` | `GET /api/v1/organizations/{organization_id}/pipelines` | [`PipelinesPage`](hyperfluid/models/pipelines_page.py) pages of [`PipelineResponseData`](hyperfluid/models/pipeline_response_data.py) |
 | `client.pipelines.test_imap_connection(organization_id: UUID, *, folder: str, host: str, port: int, username: str, ca_cert=..., password=..., password_secret_id=..., use_tls=...) -> TestImapConnectionResponse` | `POST /api/v1/organizations/{organization_id}/pipelines/test-imap-connection` | [`TestImapConnectionResponse`](hyperfluid/models/test_imap_connection_response.py) |
 | `client.pipelines.test_s3_connection(organization_id: UUID, *, bucket_name: str, credentials_secret: SecretRef, endpoint: str, path_style=..., region=..., prefix=...) -> TestS3ConnectionResponse` | `POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection` | [`TestS3ConnectionResponse`](hyperfluid/models/test_s3_connection_response.py) |
 | `client.pipelines.retrieve(organization_id: UUID, pipeline_id: UUID) -> PipelineDetailResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | [`PipelineDetailResponse`](hyperfluid/models/pipeline_detail_response.py) |
@@ -2230,6 +2514,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.pipelines.update(organization_id: UUID, pipeline_id: UUID, *, suspend: bool, max_duration_minutes=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | nothing |
 | `client.pipelines.retrieve_config(organization_id: UUID, pipeline_id: UUID) -> PipelineEditableConfig` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config` | [`PipelineEditableConfig`](hyperfluid/models/pipeline_editable_config.py) |
 | `client.pipelines.update_config(organization_id: UUID, pipeline_id: UUID, body: UpdatePipelineConfigRequest) -> None` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config` | nothing |
+| `client.pipelines.update_egress(organization_id: UUID, pipeline_id: UUID, *, egress=...) -> None` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress` | nothing |
 | `client.pipelines.update_off_peak(organization_id: UUID, pipeline_id: UUID, *, off_peak=...) -> None` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak` | nothing |
 | `client.pipelines.refresh_credentials(organization_id: UUID, pipeline_id: UUID) -> RefreshCredentialsSummary` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials` | [`RefreshCredentialsSummary`](hyperfluid/models/refresh_credentials_summary.py) |
 | `client.pipelines.count_pipeline_refs(organization_id: UUID, pipeline_id: UUID, *, status=..., key=..., locked=..., updated_at_before=..., updated_at_after=...) -> str` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refs` | text |
@@ -2284,7 +2569,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.postgresql_create_postgresql_data_container.create_postgresql_data_container(*, data_dock_id: UUID, managed_postgresql_user_id: UUID, name: str) -> DataContainerOverview` | `POST /api/v1/data-containers/postgresql` | [`DataContainerOverview`](hyperfluid/models/data_container_overview.py) |
+| `client.postgresql_create_postgresql_data_container.create_postgresql_data_container(*, data_dock_id: UUID, managed_postgresql_user_id: UUID, name: str) -> DataContainerOverview` (deprecated) | `POST /api/v1/data-containers/postgresql` | [`DataContainerOverview`](hyperfluid/models/data_container_overview.py) |
 
 ## Postgresql get postgresql data container
 
@@ -2343,7 +2628,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.red_team.runs.list(organization_id: UUID, harbor_id: UUID, *, repository_id=..., status=..., limit=...) -> list[RedTeamRunResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs` | [`RedTeamRunResponse`](hyperfluid/models/red_team_run_response.py) list |
-| `client.red_team.runs.create(organization_id: UUID, harbor_id: UUID, *, profile: RedTeamProfile, repository_id: UUID, budget=..., diff_base=..., model=..., ref=..., scope_paths=...) -> RedTeamRunResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs` | [`RedTeamRunResponse`](hyperfluid/models/red_team_run_response.py) |
+| `client.red_team.runs.create(organization_id: UUID, harbor_id: UUID, *, profile: RedTeamProfile, repository_id: UUID, budget=..., diff_base=..., egress=..., model=..., ref=..., scope_paths=...) -> RedTeamRunResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs` | [`RedTeamRunResponse`](hyperfluid/models/red_team_run_response.py) |
 | `client.red_team.runs.retrieve(organization_id: UUID, harbor_id: UUID, run_id: UUID) -> RedTeamRunResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}` | [`RedTeamRunResponse`](hyperfluid/models/red_team_run_response.py) |
 | `client.red_team.runs.cancel(organization_id: UUID, harbor_id: UUID, run_id: UUID) -> RedTeamRunResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/cancel` | [`RedTeamRunResponse`](hyperfluid/models/red_team_run_response.py) |
 | `client.red_team.runs.retrieve_document(organization_id: UUID, harbor_id: UUID, run_id: UUID, kind: str) -> RedTeamDocumentResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/documents/{kind}` | [`RedTeamDocumentResponse`](hyperfluid/models/red_team_document_response.py) |
@@ -2465,8 +2750,9 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.registry_views.proxies.list(organization_id: UUID, harbor_id: UUID) -> RegistryProxiesResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies` | [`RegistryProxiesResponse`](hyperfluid/models/registry_proxies_response.py) |
-| `client.registry_views.proxies.create(organization_id: UUID, harbor_id: UUID, *, name: str, remote_url: str, credentials_secret=..., mirror=..., outbound_no_proxy=..., outbound_proxy_url=...) -> RegistryProxyResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies` | [`RegistryProxyResponse`](hyperfluid/models/registry_proxy_response.py) |
+| `client.registry_views.proxies.create(organization_id: UUID, harbor_id: UUID, *, name: str, remote_url: str, credentials_secret=..., egress=..., mirror=..., outbound_no_proxy=..., outbound_proxy_url=...) -> RegistryProxyResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies` | [`RegistryProxyResponse`](hyperfluid/models/registry_proxy_response.py) |
 | `client.registry_views.proxies.delete(organization_id: UUID, harbor_id: UUID, upstream: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}` | nothing |
+| `client.registry_views.proxies.update(organization_id: UUID, harbor_id: UUID, upstream: str, *, egress=...) -> RegistryProxyResponse` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}` | [`RegistryProxyResponse`](hyperfluid/models/registry_proxy_response.py) |
 | `client.registry_views.proxies.list_images(organization_id: UUID, harbor_id: UUID, upstream: str) -> RegistryProxyImagesResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}/images` | [`RegistryProxyImagesResponse`](hyperfluid/models/registry_proxy_images_response.py) |
 
 ## Resend invitation
@@ -2574,6 +2860,15 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.security_policies.list(organization_id: UUID) -> OrgSecurityPoliciesResponse` | `GET /api/v1/orgs/{organization_id}/security-policies` | [`OrgSecurityPoliciesResponse`](hyperfluid/models/org_security_policies_response.py) |
 
+### Security policies inference rules
+
+[`client.security_policies.inference_rules`](hyperfluid/api/security_policies_inference_rules.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.security_policies.inference_rules.retrieve(organization_id: UUID) -> InferenceRulesView` | `GET /api/v1/orgs/{organization_id}/security-policies/inference-rules` | [`InferenceRulesView`](hyperfluid/models/inference_rules_view.py) |
+| `client.security_policies.inference_rules.update(organization_id: UUID, *, client_tags=..., overflow_external=..., overflow_federation=..., required_certifications=...) -> InferenceRulesView` | `PUT /api/v1/orgs/{organization_id}/security-policies/inference-rules` | [`InferenceRulesView`](hyperfluid/models/inference_rules_view.py) |
+
 ## Service accounts
 
 [`client.service_accounts`](hyperfluid/api/service_accounts.py)
@@ -2645,6 +2940,20 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.shared_models.list() -> list[SharedModelResponse]` | `GET /api/v1/shared-models` | [`SharedModelResponse`](hyperfluid/models/shared_model_response.py) list |
 | `client.shared_models.retrieve(name: str) -> SharedModelResponse` | `GET /api/v1/shared-models/{name}` | [`SharedModelResponse`](hyperfluid/models/shared_model_response.py) |
 
+## Stream connectors
+
+[`client.stream_connectors`](hyperfluid/api/stream_connectors.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.stream_connectors.list(org_id: UUID, harbor_id: UUID, *, page=..., limit=..., kafka_service_id=...) -> StreamConnectorsListPage` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/stream-connectors` | [`StreamConnectorsPage`](hyperfluid/models/stream_connectors_page.py) pages of [`StreamConnectorResponse`](hyperfluid/models/stream_connector_response.py) |
+| `client.stream_connectors.create(org_id: UUID, harbor_id: UUID, *, config: dict[str, t.Any], kafka_service_id: UUID, kind: str, name: str, credentials=..., state=..., tasks_max=...) -> StreamConnectorResponse` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/stream-connectors` | [`StreamConnectorResponse`](hyperfluid/models/stream_connector_response.py) |
+| `client.stream_connectors.list_catalog(org_id: UUID) -> list[StreamConnectorKindResponse]` | `GET /api/v1/organizations/{org_id}/stream-connectors/catalog` | [`StreamConnectorKindResponse`](hyperfluid/models/stream_connector_kind_response.py) list |
+| `client.stream_connectors.retrieve(connector_id: UUID) -> StreamConnectorResponse` | `GET /api/v1/stream-connectors/{connector_id}` | [`StreamConnectorResponse`](hyperfluid/models/stream_connector_response.py) |
+| `client.stream_connectors.delete(connector_id: UUID) -> None` | `DELETE /api/v1/stream-connectors/{connector_id}` | nothing |
+| `client.stream_connectors.update(connector_id: UUID, *, config=..., credentials=..., state=..., tasks_max=...) -> StreamConnectorResponse` | `PATCH /api/v1/stream-connectors/{connector_id}` | [`StreamConnectorResponse`](hyperfluid/models/stream_connector_response.py) |
+| `client.stream_connectors.create_action(connector_id: UUID, *, action: StreamConnectorActionDto) -> StreamConnectorResponse` | `POST /api/v1/stream-connectors/{connector_id}/actions` | [`StreamConnectorResponse`](hyperfluid/models/stream_connector_response.py) |
+
 ## Super catalog exposure handlers
 
 [`client.super_catalog_exposure_handlers`](hyperfluid/api/super_catalog_exposure_handlers.py)
@@ -2661,8 +2970,9 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.super_catalog_handlers.list_data_dock_catalogs(data_dock_id: UUID) -> list[DataDockCatalogInfo]` | `GET /api/v1/data-docks/{data_dock_id}/catalogs` | [`DataDockCatalogInfo`](hyperfluid/models/data_dock_catalog_info.py) list |
-| `client.super_catalog_handlers.create_data_dock_catalog(data_dock_id: UUID, *, kind: DataDockCatalogKind, name: str, bucket_name=..., connection_secret_name=..., managed_postgresql_user_id=..., scaffold_medallion_schemas=...) -> CreateDataDockCatalogResponse` | `POST /api/v1/data-docks/{data_dock_id}/catalogs` | [`CreateDataDockCatalogResponse`](hyperfluid/models/create_data_dock_catalog_response.py) |
+| `client.super_catalog_handlers.create_data_dock_catalog(data_dock_id: UUID, *, kind: DataDockCatalogKind, name: str, bucket_name=..., connection_secret_name=..., egress=..., managed_postgresql_user_id=..., scaffold_medallion_schemas=...) -> CreateDataDockCatalogResponse` | `POST /api/v1/data-docks/{data_dock_id}/catalogs` | [`CreateDataDockCatalogResponse`](hyperfluid/models/create_data_dock_catalog_response.py) |
 | `client.super_catalog_handlers.delete_data_dock_catalog(data_dock_id: UUID, catalog_name: str) -> None` | `DELETE /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | nothing |
+| `client.super_catalog_handlers.update_data_dock_catalog(data_dock_id: UUID, catalog_name: str, *, egress=...) -> DataDockCatalogInfo` | `PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | [`DataDockCatalogInfo`](hyperfluid/models/data_dock_catalog_info.py) |
 
 ## Super data access handlers
 
@@ -2704,7 +3014,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.super_search_handlers.search_data_dock(data_dock_id: UUID, *, catalog: str, columns: list[str], query: str, schema: str, table: str, limit=..., max_bytes=..., return_columns=...) -> DataDockSearchResponse` | `POST /api/v1/data-docks/{data_dock_id}/search` | [`DataDockSearchResponse`](hyperfluid/models/data_dock_search_response.py) |
+| `client.super_search_handlers.search_data_dock(data_dock_id: UUID, *, catalog: str, columns: list[str], query: str, schema: str, table: str, filters=..., limit=..., max_bytes=..., return_columns=...) -> DataDockSearchResponse` | `POST /api/v1/data-docks/{data_dock_id}/search` | [`DataDockSearchResponse`](hyperfluid/models/data_dock_search_response.py) |
 
 ## Support
 
@@ -2720,7 +3030,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.support.tickets.list(organization_id: UUID, *, status=...) -> list[SupportTicketResponse]` | `GET /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) list |
-| `client.support.tickets.create(organization_id: UUID, *, body_markdown: str, subject: str, category=..., harbor_id=..., hyperfluid_version=..., priority=..., resource_id=..., resource_kind=...) -> SupportTicketResponse` | `POST /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) |
+| `client.support.tickets.create(organization_id: UUID, *, body_markdown: str, subject: str, category=..., harbor_id=..., hyperfluid_version=..., locale=..., priority=..., resource_id=..., resource_kind=..., route=...) -> SupportTicketResponse` | `POST /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) |
 | `client.support.tickets.retrieve(organization_id: UUID, ticket_id: UUID) -> SupportTicketResponse` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) |
 | `client.support.tickets.list_events(organization_id: UUID, ticket_id: UUID) -> list[SupportTicketEventResponse]` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/events` | [`SupportTicketEventResponse`](hyperfluid/models/support_ticket_event_response.py) list |
 | `client.support.tickets.status(organization_id: UUID, ticket_id: UUID, *, status: TicketStatus) -> SupportTicketResponse` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/status` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) |
@@ -2746,6 +3056,16 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.table_classifications.list_stats(organization_id: UUID) -> ClassificationStatsResponse` | `GET /api/v1/orgs/{organization_id}/table-classifications/stats` | [`ClassificationStatsResponse`](hyperfluid/models/classification_stats_response.py) |
 | `client.table_classifications.delete(organization_id: UUID, classification_id: UUID) -> None` | `DELETE /api/v1/orgs/{organization_id}/table-classifications/{classification_id}` | nothing |
 | `client.table_classifications.update(organization_id: UUID, classification_id: UUID, *, compliance_tags=..., sensitivity=...) -> TableClassificationResponse` | `PATCH /api/v1/orgs/{organization_id}/table-classifications/{classification_id}` | [`TableClassificationResponse`](hyperfluid/models/table_classification_response.py) |
+
+## Tags
+
+[`client.tags`](hyperfluid/api/tags.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.tags.list(organization_id: UUID, *, q=..., limit=..., kind=...) -> OrgTagsResponse` | `GET /api/v1/organizations/{organization_id}/tags` | [`OrgTagsResponse`](hyperfluid/models/org_tags_response.py) |
+| `client.tags.list_resources(organization_id: UUID, *, cursor=..., per_page=..., tags=..., kind=...) -> TagsListResourcesPage` | `GET /api/v1/organizations/{organization_id}/tags/resources` | [`TaggedResourcesResponse`](hyperfluid/models/tagged_resources_response.py) pages of [`TaggedResource`](hyperfluid/models/tagged_resource.py) |
+| `client.tags.rewrite(organization_id: UUID, *, action: TagRewriteAction, from_: list[str], dry_run=..., to=...) -> TagRewriteResponse` | `POST /api/v1/organizations/{organization_id}/tags/rewrite` | [`TagRewriteResponse`](hyperfluid/models/tag_rewrite_response.py) |
 
 ## Terraform registry
 
@@ -2778,6 +3098,31 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.token_usage.timeseries.list_by_model(organization_id: UUID, *, range=..., from_=..., to=..., source=...) -> list[ModelUsageTimePoint]` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model` | [`ModelUsageTimePoint`](hyperfluid/models/model_usage_time_point.py) list |
 | `client.token_usage.timeseries.list_by_principal(organization_id: UUID, *, range=..., from_=..., to=..., source=...) -> list[PrincipalUsageTimePoint]` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal` | [`PrincipalUsageTimePoint`](hyperfluid/models/principal_usage_time_point.py) list |
+
+## Tool servers
+
+[`client.tool_servers`](hyperfluid/api/tool_servers.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.tool_servers.retrieve_organization_mcp_gateway_usage(organization_id: UUID, *, from_=..., to=..., server=..., tool=..., caller=..., outcome=...) -> McpUsageView` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/usage` | [`McpUsageView`](hyperfluid/models/mcp_usage_view.py) |
+
+### Tool servers servers
+
+[`client.tool_servers.servers`](hyperfluid/api/tool_servers_servers.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.tool_servers.servers.list(organization_id: UUID) -> McpServersView` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers` | [`McpServersView`](hyperfluid/models/mcp_servers_view.py) |
+| `client.tool_servers.servers.enable_mcp(organization_id: UUID, *, entry: str, choices=..., name=...) -> McpServerDetail` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers` | [`McpServerDetail`](hyperfluid/models/mcp_server_detail.py) |
+| `client.tool_servers.servers.retrieve(organization_id: UUID, name: str) -> McpServerDetail` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | [`McpServerDetail`](hyperfluid/models/mcp_server_detail.py) |
+| `client.tool_servers.servers.update(organization_id: UUID, name: str, *, choices: McpServerChoices, generation: int) -> McpServerDetail` | `PUT /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | [`McpServerDetail`](hyperfluid/models/mcp_server_detail.py) |
+| `client.tool_servers.servers.delete(organization_id: UUID, name: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | nothing |
+| `client.tool_servers.servers.list_calls(organization_id: UUID, name: str, *, hours=..., limit=..., cursor=...) -> ToolServersServersListCallsPage` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/calls` | [`McpServerCallsView`](hyperfluid/models/mcp_server_calls_view.py) pages of [`McpServerCall`](hyperfluid/models/mcp_server_call.py) |
+| `client.tool_servers.servers.update_credential(organization_id: UUID, name: str, *, target_generation: int, token: str) -> McpServerDetail` | `PUT /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/credential` | [`McpServerDetail`](hyperfluid/models/mcp_server_detail.py) |
+| `client.tool_servers.servers.delete_credential(organization_id: UUID, name: str) -> McpServerDetail` | `DELETE /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/credential` | [`McpServerDetail`](hyperfluid/models/mcp_server_detail.py) |
+| `client.tool_servers.servers.resume(organization_id: UUID, name: str) -> McpServerDetail` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/resume` | [`McpServerDetail`](hyperfluid/models/mcp_server_detail.py) |
+| `client.tool_servers.servers.suspend(organization_id: UUID, name: str) -> McpServerDetail` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/suspend` | [`McpServerDetail`](hyperfluid/models/mcp_server_detail.py) |
 
 ## Trino connectors
 
@@ -2886,7 +3231,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.user_pools.users.list(organization_id: UUID, harbor_id: UUID, pool_name: str, *, search=..., first=..., max=...) -> PagePoolUser` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users` | [`PagePoolUser`](hyperfluid/models/page_pool_user.py) |
-| `client.user_pools.users.create(organization_id: UUID, harbor_id: UUID, pool_name: str, *, email: str, first_name=..., last_name=...) -> PoolUser` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users` | [`PoolUser`](hyperfluid/models/pool_user.py) |
+| `client.user_pools.users.create(organization_id: UUID, harbor_id: UUID, pool_name: str, *, email: str, client_id=..., first_name=..., last_name=..., redirect_uri=..., send_invitation=...) -> PoolUser` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users` | [`PoolUser`](hyperfluid/models/pool_user.py) |
 | `client.user_pools.users.delete(organization_id: UUID, harbor_id: UUID, pool_name: str, user_id: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users/{user_id}` | nothing |
 | `client.user_pools.users.update(organization_id: UUID, harbor_id: UUID, pool_name: str, user_id: str, *, enabled=...) -> PoolUser` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users/{user_id}` | [`PoolUser`](hyperfluid/models/pool_user.py) |
 | `client.user_pools.users.password_reset(organization_id: UUID, harbor_id: UUID, pool_name: str, user_id: str) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users/{user_id}/password-reset` | nothing |
@@ -2908,6 +3253,16 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.virtual_desktops.list(organization_id: UUID, harbor_id: UUID) -> ListMyVirtualDesktopsResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops` | [`ListMyVirtualDesktopsResponse`](hyperfluid/models/list_my_virtual_desktops_response.py) |
 | `client.virtual_desktops.create_organization_virtual_machine_bluewarp_session(organization_id: UUID, instance_id: UUID, *, client: BluewarpClientKind, key_algorithm: BluewarpKeyAlgorithm, key_thumbprint: str) -> OpenVirtualDesktopBluewarpSessionResponse` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions` | [`OpenVirtualDesktopBluewarpSessionResponse`](hyperfluid/models/open_virtual_desktop_bluewarp_session_response.py) |
 | `client.virtual_desktops.renew_organization_virtual_machine_bluewarp_session(organization_id: UUID, instance_id: UUID, session_id: UUID) -> RenewVirtualDesktopBluewarpSessionResponse` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions/{session_id}/renew` | [`RenewVirtualDesktopBluewarpSessionResponse`](hyperfluid/models/renew_virtual_desktop_bluewarp_session_response.py) |
+| `client.virtual_desktops.update_organization_virtual_machine_desktop_channels(organization_id: UUID, instance_id: UUID, *, clipboard=..., file_transfer=...) -> VirtualMachineDesktopResponse` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop/channels` | [`VirtualMachineDesktopResponse`](hyperfluid/models/virtual_machine_desktop_response.py) |
+
+### Virtual desktops channel rules
+
+[`client.virtual_desktops.channel_rules`](hyperfluid/api/virtual_desktops_channel_rules.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.virtual_desktops.channel_rules.list(organization_id: UUID) -> VirtualDesktopChannelRulesResponse` | `GET /api/v1/orgs/{organization_id}/virtual-desktops/channel-rules` | [`VirtualDesktopChannelRulesResponse`](hyperfluid/models/virtual_desktop_channel_rules_response.py) |
+| `client.virtual_desktops.channel_rules.update(organization_id: UUID, *, revision: int, rights: list[ChannelRight], limits=...) -> VirtualDesktopChannelRulesResponse` | `PUT /api/v1/orgs/{organization_id}/virtual-desktops/channel-rules` | [`VirtualDesktopChannelRulesResponse`](hyperfluid/models/virtual_desktop_channel_rules_response.py) |
 
 ## Virtual machine users
 
@@ -2919,6 +3274,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.virtual_machine_users.create_crd(organization_id: UUID, vm_id: UUID, *, username: str, generate_password=..., ssh_public_key_secret_name=..., tags=...) -> VirtualMachineUserResponse` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/crd` | [`VirtualMachineUserResponse`](hyperfluid/models/virtual_machine_user_response.py) |
 | `client.virtual_machine_users.list_organization_virtual_machine_users_tags(organization_id: UUID, vm_id: UUID) -> TagOptions` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags` | [`TagOptions`](hyperfluid/models/tag_options.py) |
 | `client.virtual_machine_users.retrieve_organization_virtual_machine_user(organization_id: UUID, vm_id: UUID, user_id: UUID) -> VirtualMachineUserResponse` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](hyperfluid/models/virtual_machine_user_response.py) |
+| `client.virtual_machine_users.update_organization_virtual_machine_user(organization_id: UUID, vm_id: UUID, user_id: UUID, *, tags=...) -> VirtualMachineUserResponse` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](hyperfluid/models/virtual_machine_user_response.py) |
 | `client.virtual_machine_users.delete_organization_virtual_machine_user_crd(organization_id: UUID, vm_id: UUID, user_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd` | nothing |
 
 ## Virtual machines
@@ -2928,12 +3284,12 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.virtual_machines.list(organization_id: UUID, harbor_id: UUID, *, page=..., limit=..., search=..., sort=..., dir=..., tags=...) -> VirtualMachinesListPage` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines` | [`VirtualMachinesPage`](hyperfluid/models/virtual_machines_page.py) pages of [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
-| `client.virtual_machines.create_crd(organization_id: UUID, harbor_id: UUID, *, cpu: str, disk: str, image_key: str, image_source_ref: str, memory: str, name: str, description=..., desktop=..., network_ports=..., placement_group=..., port_forward=..., root_disk_volume_backend=..., running=..., tags=..., user_data_secret_name=..., volume_backup=...) -> VirtualMachineResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd` | [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
+| `client.virtual_machines.create_crd(organization_id: UUID, harbor_id: UUID, *, cpu: str, disk: str, image_key: str, image_source_ref: str, memory: str, name: str, description=..., desktop=..., egress=..., network_ports=..., placement_group=..., port_forward=..., root_disk_volume_backend=..., running=..., tags=..., user_data_secret_name=..., volume_backup=...) -> VirtualMachineResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd` | [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
 | `client.virtual_machines.retrieve_image_catalog(organization_id: UUID, harbor_id: UUID) -> VirtualMachineImageCatalog` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/image-catalog` | [`VirtualMachineImageCatalog`](hyperfluid/models/virtual_machine_image_catalog.py) |
 | `client.virtual_machines.list_tags(organization_id: UUID, harbor_id: UUID) -> TagOptions` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags` | [`TagOptions`](hyperfluid/models/tag_options.py) |
 | `client.virtual_machines.retrieve(organization_id: UUID, instance_id: UUID) -> VirtualMachineResponse` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}` | [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
 | `client.virtual_machines.delete_crd(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
-| `client.virtual_machines.update_crd(organization_id: UUID, instance_id: UUID, *, boot_disk=..., boot_order=..., description=..., media=..., network_ports=..., placement=..., port_forward=..., remove_install_media=..., resources=..., running=..., tags=..., volume_backup=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+| `client.virtual_machines.update_crd(organization_id: UUID, instance_id: UUID, *, boot_disk=..., boot_order=..., description=..., egress=..., media=..., network_ports=..., placement=..., port_forward=..., remove_install_media=..., resources=..., running=..., tags=..., volume_backup=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
 | `client.virtual_machines.retrieve_media_catalog(organization_id: UUID, instance_id: UUID) -> VirtualMachineImageCatalog` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog` | [`VirtualMachineImageCatalog`](hyperfluid/models/virtual_machine_image_catalog.py) |
 | `client.virtual_machines.delete_pending_changes(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes` | nothing |
 | `client.virtual_machines.restart(organization_id: UUID, instance_id: UUID) -> RestartVirtualMachineResponse` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart` | [`RestartVirtualMachineResponse`](hyperfluid/models/restart_virtual_machine_response.py) |
@@ -3029,6 +3385,16 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.workload_security.settings.list(organization_id: UUID) -> OrgWorkloadScanSettingsResponse` | `GET /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](hyperfluid/models/org_workload_scan_settings_response.py) |
 | `client.workload_security.settings.update(organization_id: UUID, *, scan_interval_hours=...) -> OrgWorkloadScanSettingsResponse` | `PUT /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](hyperfluid/models/org_workload_scan_settings_response.py) |
+
+### Workload security vulnerabilities
+
+[`client.workload_security.vulnerabilities`](hyperfluid/api/workload_security_vulnerabilities.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.workload_security.vulnerabilities.export_harbor_vulnerabilities(organization_id: UUID, harbor_id: UUID, *, format=...) -> VulnerabilityExport` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](hyperfluid/models/vulnerability_export.py) |
+| `client.workload_security.vulnerabilities.export_selected_vulnerabilities(organization_id: UUID, harbor_id: UUID, *, workloads: list[WorkloadSelector], format=...) -> VulnerabilityExport` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](hyperfluid/models/vulnerability_export.py) |
+| `client.workload_security.vulnerabilities.export_org_vulnerabilities(organization_id: UUID, *, format=...) -> VulnerabilityExport` | `GET /api/v1/organizations/{organization_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](hyperfluid/models/vulnerability_export.py) |
 
 ### Workload security workloads
 

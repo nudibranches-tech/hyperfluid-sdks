@@ -96,7 +96,7 @@ class AsyncDevWorkstationsAgentChatSessionsMessages(ApiBaseAsync):
 
         :param agent: opencode agent/mode to run this turn under (e.g. "build" or "plan"). Omitted → opencode uses the session default.
         :param attachments: Images attached to the turn (pasted / dropped / picked in the composer). Each becomes a `data:` URL `file` part next to the text part. `content` may be empty when at least one attachment is present.
-        :param content: Raw user content; the BFF wraps it in the opencode message envelope.
+        :param content: The message, as the user wrote it.
         :param model: Model to run this turn on, as "providerID/modelID" (e.g. "openrouter/<provider>/<model>"). Split on the FIRST slash. Omitted → opencode uses the workstation default model."""
         await self._request(
             ApiRequest(
@@ -237,7 +237,7 @@ class DevWorkstationsAgentChatSessionsMessages(ApiBaseSync):
 
         :param agent: opencode agent/mode to run this turn under (e.g. "build" or "plan"). Omitted → opencode uses the session default.
         :param attachments: Images attached to the turn (pasted / dropped / picked in the composer). Each becomes a `data:` URL `file` part next to the text part. `content` may be empty when at least one attachment is present.
-        :param content: Raw user content; the BFF wraps it in the opencode message envelope.
+        :param content: The message, as the user wrote it.
         :param model: Model to run this turn on, as "providerID/modelID" (e.g. "openrouter/<provider>/<model>"). Split on the FIRST slash. Omitted → opencode uses the workstation default model."""
         self._request(
             ApiRequest(

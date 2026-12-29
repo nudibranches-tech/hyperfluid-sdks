@@ -67,24 +67,12 @@ class AsyncS3LongLivedKeys(ApiBaseAsync):
         prefixes under each) and a chosen set of data-plane verbs shared across all
         of them.
 
-        This is the "generate a scoped key" flow: rather than the caller bringing a
-        service account, the console creates a dedicated, customer-owned one carrying
-        exactly the requested grants and mints the key for it. The account is a normal
-        service account — visible in IAM, deletable by the customer — so revoking the
-        key is either revoking it or deleting the account. The grants are unanchored
-        (not platform-owned), so the customer keeps full control of them.
-
-        The route resolves exactly ONE gateway target (one zone, hence one Ceph
-        `target.tenant`) for the whole request, so every bucket in `scopes` is
-        granted under that same tenant. This is correct only because all requested
-        buckets belong to that one resolved zone — the frontend must only ever offer
-        same-zone buckets in the picker. See [`scoped_bucket_paths`].
-
-        If anything after the account is created fails, the account is torn down
-        best-effort so a half-provisioned identity is not left behind.
+        A dedicated service account is created with exactly the requested grants, and the key
+        is issued for it. The account belongs to the organization: revoke the key, or delete
+        the account, to end the access.
 
         :param permissions: The S3 verbs to grant, shared across every bucket in `scopes`, as permission keys (e.g. `bucket:read_objects`). Must be a non-empty subset of the data-plane verbs; control-plane verbs are refused.
-        :param scopes: The buckets (and, per bucket, optional prefixes within it) the key is confined to. At least one is required. Every bucket here is resolved under the SAME gateway target (see `issue_scoped_s3_key`'s doc comment) -- one zone, one Ceph tenant -- so they must all live in that one zone; the frontend enforces this by only offering same-zone buckets."""
+        :param scopes: The buckets (and, per bucket, optional prefixes within it) the key is confined to. At least one is required. Every bucket must be in the same storage zone."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -162,24 +150,12 @@ class S3LongLivedKeys(ApiBaseSync):
         prefixes under each) and a chosen set of data-plane verbs shared across all
         of them.
 
-        This is the "generate a scoped key" flow: rather than the caller bringing a
-        service account, the console creates a dedicated, customer-owned one carrying
-        exactly the requested grants and mints the key for it. The account is a normal
-        service account — visible in IAM, deletable by the customer — so revoking the
-        key is either revoking it or deleting the account. The grants are unanchored
-        (not platform-owned), so the customer keeps full control of them.
-
-        The route resolves exactly ONE gateway target (one zone, hence one Ceph
-        `target.tenant`) for the whole request, so every bucket in `scopes` is
-        granted under that same tenant. This is correct only because all requested
-        buckets belong to that one resolved zone — the frontend must only ever offer
-        same-zone buckets in the picker. See [`scoped_bucket_paths`].
-
-        If anything after the account is created fails, the account is torn down
-        best-effort so a half-provisioned identity is not left behind.
+        A dedicated service account is created with exactly the requested grants, and the key
+        is issued for it. The account belongs to the organization: revoke the key, or delete
+        the account, to end the access.
 
         :param permissions: The S3 verbs to grant, shared across every bucket in `scopes`, as permission keys (e.g. `bucket:read_objects`). Must be a non-empty subset of the data-plane verbs; control-plane verbs are refused.
-        :param scopes: The buckets (and, per bucket, optional prefixes within it) the key is confined to. At least one is required. Every bucket here is resolved under the SAME gateway target (see `issue_scoped_s3_key`'s doc comment) -- one zone, one Ceph tenant -- so they must all live in that one zone; the frontend enforces this by only offering same-zone buckets."""
+        :param scopes: The buckets (and, per bucket, optional prefixes within it) the key is confined to. At least one is required. Every bucket must be in the same storage zone."""
         response = self._request(
             ApiRequest(
                 method="post",

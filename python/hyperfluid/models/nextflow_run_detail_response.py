@@ -10,10 +10,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class NextflowRunDetailResponse(BaseModel):
-    """A run's DB row plus the fields only the CR carries: the spec's
-    pipeline-execution parameters (never mirrored to the DB) and the status
-    fields the operator writes as the head progresses (read straight off the
-    CR here for the freshest value, ahead of the internal API's next call)."""
+    """A run, with the parameters it was launched with and its latest state."""
 
     created_at: datetime
 
@@ -36,7 +33,7 @@ class NextflowRunDetailResponse(BaseModel):
     updated_at: datetime
 
     cleanup: bool | None = None
-    """Delete intermediate work files on success (CR-only)."""
+    """Delete intermediate work files on success."""
 
     exit_code: int | None = None
 
@@ -53,7 +50,7 @@ class NextflowRunDetailResponse(BaseModel):
     message: str | None = None
 
     params: str | None = None
-    """Pipeline parameters as a JSON object (CR-only, not mirrored to the DB)."""
+    """Pipeline parameters as a JSON object."""
 
     resume_from: str | None = None
 
@@ -64,4 +61,4 @@ class NextflowRunDetailResponse(BaseModel):
     started_at: datetime | None = None
 
     timeout_minutes: int | None = None
-    """Wall-clock ceiling of the head, in minutes (CR-only)."""
+    """Longest time the run may take, in minutes."""

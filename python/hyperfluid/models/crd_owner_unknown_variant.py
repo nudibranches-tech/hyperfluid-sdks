@@ -9,7 +9,6 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class CrdOwnerUnknownVariant(BaseModel):
-    """No ownership markers at all — legacy CRD or created by a tool we
-    don't recognize."""
+    """Nothing says who created it."""
 
     kind: t.Literal["unknown"] = "unknown"

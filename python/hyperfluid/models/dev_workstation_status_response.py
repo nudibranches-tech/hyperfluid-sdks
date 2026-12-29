@@ -19,5 +19,5 @@ class DevWorkstationStatusResponse(BaseModel):
     pod_namespace: str | None = None
 
     template_ref: str | None = None
-    """`WorkstationTemplate` name the workstation was created from. `None` =
+    """`WorkstationTemplate` name the workstation was created from. Absent =
     platform default base."""

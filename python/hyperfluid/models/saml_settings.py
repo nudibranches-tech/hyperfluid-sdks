@@ -38,8 +38,8 @@ class SamlSettings(BaseModel):
     single_logout_service_url: str | None = None
 
     sp_entity_id: str | None = None
-    """Entity ID presented to the provider. Absent means the organization realm's
-    issuer URL (`<keycloak>/realms/<organization>`)."""
+    """Entity ID presented to the provider. Absent means the issuer URL of the organization's
+    realm."""
 
 
 class _SamlSettingsParamRequired(t.TypedDict):
@@ -71,5 +71,5 @@ class SamlSettingsParam(_SamlSettingsParamRequired, total=False):
     single_logout_service_url: str | None
 
     sp_entity_id: str | None
-    """Entity ID presented to the provider. Absent means the organization realm's
-    issuer URL (`<keycloak>/realms/<organization>`)."""
+    """Entity ID presented to the provider. Absent means the issuer URL of the organization's
+    realm."""

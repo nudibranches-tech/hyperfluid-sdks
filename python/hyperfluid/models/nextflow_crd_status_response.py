@@ -2,15 +2,17 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .workload_egress_status import WorkloadEgressStatus
 
 
 @dataclasses.dataclass(kw_only=True)
 class NextflowCrdStatusResponse(BaseModel):
-    """Operator-owned runtime state read straight off the `Nextflow` CR status -
-    the fields the console DB does not cache (granted buckets, unresolved
-    allowlists) travel through here."""
+    """Runtime state of a Nextflow environment: its granted buckets, its unresolved allowlists."""
 
     granted_buckets: list[str]
 
@@ -19,10 +21,10 @@ class NextflowCrdStatusResponse(BaseModel):
 
     spec_observed: bool
     """`status.observedGeneration == metadata.generation`. Without it a spec
-    the operator has not looked at yet and one it has looked at and cannot
+    the platform has not looked at yet and one it has looked at and cannot
     satisfy render identically - mirrors `AirflowCrdStatusResponse`."""
 
-    unresolved_allowlists: list[str]
+    egress: WorkloadEgressStatus | None = None
 
     message: str | None = None
 

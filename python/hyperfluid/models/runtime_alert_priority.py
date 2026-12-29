@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class RuntimeAlertPriority(StrEnum):
-    """Falco's `priority` field, ordered most to least severe — the same order
-    syslog/RFC 5424 uses, which is what Falco itself follows."""
+    """Priority of a runtime alert, from the most to the least severe."""
 
     EMERGENCY = "emergency"
     ALERT = "alert"

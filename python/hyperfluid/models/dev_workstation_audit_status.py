@@ -32,4 +32,4 @@ class DevWorkstationAuditStatus(BaseModel):
     """Command lines submitted in a terminal are recorded."""
 
     retention_days: int | None = None
-    """Days a record is kept. `None` when nothing is being recorded."""
+    """Days a record is kept. Absent when nothing is being recorded."""

@@ -14,13 +14,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class WorkstationFileAccessLog(BaseModel):
     """Audit payload for one IDE file operation on a dev workstation, recorded
-    while the organization is in audit mode (ADR-0058 U-1).
-
-    METADATA ONLY, like [`WorkstationTerminalCommandLog`]: there is no field
-    for file content, a search query or a match line, so no defect in a capture
-    site can put a secret into the record. A search is identified by the
-    sha256 of its query, which lets a reviewer match two searches without
-    reading either."""
+    while the organization is in audit mode."""
 
     _JSON_KEYS: t.ClassVar[t.Mapping[str, str]] = {
         "bytes_": "bytes",
@@ -37,7 +31,7 @@ class WorkstationFileAccessLog(BaseModel):
     """The clone dir the path is relative to."""
 
     resource_id: str
-    """See [`WorkstationAgentRequestLog::resource_id`]."""
+    """Id of the workstation."""
 
     workstation_id: UUID
 

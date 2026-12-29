@@ -12,10 +12,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventWorkstationPreviewSessionVariant(BaseModel):
-    """A preview session was opened into a workstation while the organization
-    was in audit mode with `PreviewPosture::Record`. Records that an
-    unrecorded interactive channel was available, and for how long, which
-    is the fact a reviewer needs even without its contents."""
+    """A preview session was opened into a workstation while the organization was in audit mode. It
+    records that an unrecorded interactive channel was available, and for how long."""
 
     data: WorkstationPreviewSessionLog
 

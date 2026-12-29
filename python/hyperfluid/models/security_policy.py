@@ -5,19 +5,7 @@ from ..serialization import StrEnum
 
 
 class SecurityPolicy(StrEnum):
-    """Security rules the platform sets for an organization.
-
-    Unlike an [`OrgFeature`](crate::domain::feature_flags::models::OrgFeature)
-    (a sellable entitlement under a Helm kill switch, with plan defaults), a
-    security policy is posture: it tightens or relaxes how a product behaves,
-    is set by platform admins only, and resolves as
-    `org override ?? platform default ?? built-in default` for an
-    [`Organization`](SecurityPolicyScope::Organization)-scoped rule, or
-    `platform default ?? built-in default` for a
-    [`Platform`](SecurityPolicyScope::Platform)-scoped one. A `Bool` rule is then
-    folded with what it [`requires`](SecurityPolicy::requires) and with whether
-    its path is [available](SecurityPolicy::is_available): it is effective only
-    when all of them allow it."""
+    """Security rules the platform sets for an organization."""
 
     CONTAINER_APPS_GIT_AUTO_SYNC = "container_apps_git_auto_sync"
     CONTAINER_APPS_COMMAND_OVERRIDE = "container_apps_command_override"
@@ -32,6 +20,10 @@ class SecurityPolicy(StrEnum):
     RED_TEAM_ALLOWED_MODELS = "red_team_allowed_models"
     VIRTUAL_DESKTOPS_CLIPBOARD = "virtual_desktops_clipboard"
     VIRTUAL_DESKTOPS_FILE_TRANSFER = "virtual_desktops_file_transfer"
+    VIRTUAL_DESKTOPS_AUDIO = "virtual_desktops_audio"
+    VIRTUAL_DESKTOPS_MICROPHONE = "virtual_desktops_microphone"
+    VIRTUAL_DESKTOPS_DISPLAY_RESIZE = "virtual_desktops_display_resize"
+    VIRTUAL_DESKTOPS_DRIVE = "virtual_desktops_drive"
     VIRTUAL_DESKTOPS_RECORDING_REQUIRED = "virtual_desktops_recording_required"
     RED_TEAM_MAX_PROFILE = "red_team_max_profile"
     RED_TEAM_BRANCH_RUNS = "red_team_branch_runs"
@@ -65,12 +57,18 @@ class SecurityPolicy(StrEnum):
     USER_POOLS_SOCIAL_CONNECTIONS = "user_pools_social_connections"
     USER_POOLS_ORGANIZATION_CONNECTIONS = "user_pools_organization_connections"
     HFCTL_DEVICE_LOGIN = "hfctl_device_login"
-    AIRFLOW_CUSTOM_EGRESS = "airflow_custom_egress"
+    MANAGED_POSTGRESQL_IDENTITY_LOGIN = "managed_postgresql_identity_login"
+    MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_MAX_MINUTES = (
+        "managed_postgresql_temporary_password_max_minutes"
+    )
     INFERENCE_OVERFLOW_FEDERATION = "inference_overflow_federation"
     INFERENCE_OVERFLOW_EXTERNAL = "inference_overflow_external"
     INFERENCE_REQUIRED_CERTIFICATIONS = "inference_required_certifications"
     INFERENCE_CLIENT_TAGS = "inference_client_tags"
     LLM_ASYNC_RETENTION_HOURS = "llm_async_retention_hours"
+    KAFKA_EXTERNAL_ACCESS = "kafka_external_access"
+    STREAM_CONNECT_EXTERNAL_ENDPOINTS = "stream_connect_external_endpoints"
+    MCP_GATEWAY_WRITE_TOOLS = "mcp_gateway_write_tools"
 
 
 SecurityPolicyLiteral: t.TypeAlias = t.Literal[
@@ -87,6 +85,10 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "red_team_allowed_models",
     "virtual_desktops_clipboard",
     "virtual_desktops_file_transfer",
+    "virtual_desktops_audio",
+    "virtual_desktops_microphone",
+    "virtual_desktops_display_resize",
+    "virtual_desktops_drive",
     "virtual_desktops_recording_required",
     "red_team_max_profile",
     "red_team_branch_runs",
@@ -120,11 +122,15 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "user_pools_social_connections",
     "user_pools_organization_connections",
     "hfctl_device_login",
-    "airflow_custom_egress",
+    "managed_postgresql_identity_login",
+    "managed_postgresql_temporary_password_max_minutes",
     "inference_overflow_federation",
     "inference_overflow_external",
     "inference_required_certifications",
     "inference_client_tags",
     "llm_async_retention_hours",
+    "kafka_external_access",
+    "stream_connect_external_endpoints",
+    "mcp_gateway_write_tools",
 ]
 """The values of :class:`SecurityPolicy`, which arguments take as plain strings too."""

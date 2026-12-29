@@ -26,16 +26,15 @@ class CreateComputeDockCrdRequestBody(BaseModel):
 
     accounting_enabled: bool | None = None
     """Whether to run `slurmdbd` accounting (`sacct` history). Off by default,
-    and only honoured on a cluster whose operator is configured with an
-    accounting database (ADR-0040)."""
+    and only honoured where the platform has an accounting database."""
 
     auto_suspend: AutoSuspendInput | AutoSuspendInputParam | None | Unset = UNSET
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only, not stored in the CRD)."""
+    """Optional description."""
 
     enabled: bool | None = None
-    """When false, the operator suspends the cluster. Defaults to true."""
+    """When false, the cluster is created suspended. Defaults to true."""
 
     engine: ComputeEngineInput | ComputeEngineInputLiteral | None = None
 
@@ -43,7 +42,7 @@ class CreateComputeDockCrdRequestBody(BaseModel):
     """Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`)."""
 
     home_storage_class: str | None | Unset = UNSET
-    """RWX StorageClass for `/home`. Falls back to the operator default.
+    """RWX StorageClass for `/home`. Falls back to the platform default.
     Under the `Enforced` volume catalogue the class must belong to a
     backend granted to the environment (else 422); prefer `volume_backend`.
     Mutually exclusive with `volume_backend`."""
@@ -56,7 +55,7 @@ class CreateComputeDockCrdRequestBody(BaseModel):
 
     oci_jobs: bool | None = None
     """Let jobs run inside their own OCI image via Pyxis/enroot
-    (`srun --container-image=...`). Off by default (ADR-0041)."""
+    (`srun --container-image=...`). Off by default."""
 
     rest_api_enabled: bool | None = None
     """Whether to run `slurmrestd` (REST submission). Defaults to true."""
@@ -65,20 +64,18 @@ class CreateComputeDockCrdRequestBody(BaseModel):
     """Number of `slurmrestd` replicas."""
 
     tags: list[str] | None = None
-    """User-defined tags (DB-only, not stored in the CRD)."""
+    """User-defined tags, under the platform
+    tag rule."""
 
     version: str | None | Unset = UNSET
-    """Slinky image tag shared by all Slurm components. When omitted the
-    operator uses its configured default."""
+    """Slurm image tag shared by all components. When omitted, the platform uses its default."""
 
     volume_backend: str | None | Unset = UNSET
-    """Volume backend (a `VolumeBackend` id, from
-    `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for
-    `/home`, which needs `ReadWriteMany`. Absent, the platform resolves
-    the default when the dock is reconciled and nothing is stored. Mutually
-    exclusive with `home_storage_class`; `403` when the backend is not
-    granted to the environment, `422` when it is not ready or is not
-    `ReadWriteMany`."""
+    """Volume backend (a `VolumeBackend` id, from `GET
+    /organizations/{id}/volume-backends?product=ComputeDockHome`) for `/home`, which needs
+    `ReadWriteMany`. Absent, the platform chooses the default. Mutually exclusive with
+    `home_storage_class`; `403` when the backend is not granted to the environment, `422` when
+    it is not ready or is not `ReadWriteMany`."""
 
     volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
 
@@ -99,16 +96,15 @@ class CreateComputeDockCrdRequestBodyParam(
 
     accounting_enabled: bool
     """Whether to run `slurmdbd` accounting (`sacct` history). Off by default,
-    and only honoured on a cluster whose operator is configured with an
-    accounting database (ADR-0040)."""
+    and only honoured where the platform has an accounting database."""
 
     auto_suspend: AutoSuspendInput | AutoSuspendInputParam | None
 
     description: str | None
-    """Optional description (DB-only, not stored in the CRD)."""
+    """Optional description."""
 
     enabled: bool
-    """When false, the operator suspends the cluster. Defaults to true."""
+    """When false, the cluster is created suspended. Defaults to true."""
 
     engine: ComputeEngineInput | ComputeEngineInputLiteral
 
@@ -116,7 +112,7 @@ class CreateComputeDockCrdRequestBodyParam(
     """Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`)."""
 
     home_storage_class: str | None
-    """RWX StorageClass for `/home`. Falls back to the operator default.
+    """RWX StorageClass for `/home`. Falls back to the platform default.
     Under the `Enforced` volume catalogue the class must belong to a
     backend granted to the environment (else 422); prefer `volume_backend`.
     Mutually exclusive with `volume_backend`."""
@@ -129,7 +125,7 @@ class CreateComputeDockCrdRequestBodyParam(
 
     oci_jobs: bool
     """Let jobs run inside their own OCI image via Pyxis/enroot
-    (`srun --container-image=...`). Off by default (ADR-0041)."""
+    (`srun --container-image=...`). Off by default."""
 
     rest_api_enabled: bool
     """Whether to run `slurmrestd` (REST submission). Defaults to true."""
@@ -138,19 +134,17 @@ class CreateComputeDockCrdRequestBodyParam(
     """Number of `slurmrestd` replicas."""
 
     tags: list[str]
-    """User-defined tags (DB-only, not stored in the CRD)."""
+    """User-defined tags, under the platform
+    tag rule."""
 
     version: str | None
-    """Slinky image tag shared by all Slurm components. When omitted the
-    operator uses its configured default."""
+    """Slurm image tag shared by all components. When omitted, the platform uses its default."""
 
     volume_backend: str | None
-    """Volume backend (a `VolumeBackend` id, from
-    `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for
-    `/home`, which needs `ReadWriteMany`. Absent, the platform resolves
-    the default when the dock is reconciled and nothing is stored. Mutually
-    exclusive with `home_storage_class`; `403` when the backend is not
-    granted to the environment, `422` when it is not ready or is not
-    `ReadWriteMany`."""
+    """Volume backend (a `VolumeBackend` id, from `GET
+    /organizations/{id}/volume-backends?product=ComputeDockHome`) for `/home`, which needs
+    `ReadWriteMany`. Absent, the platform chooses the default. Mutually exclusive with
+    `home_storage_class`; `403` when the backend is not granted to the environment, `422` when
+    it is not ready or is not `ReadWriteMany`."""
 
     volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

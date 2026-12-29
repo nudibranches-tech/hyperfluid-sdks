@@ -9,12 +9,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class IcebergOptimizeSummary(BaseModel):
-    """Rolling outcome of a catalog's maintenance, over the summary window.
-
-    Everything here is derived from runs the console recorded, not from the
-    metrics store: the runner is a batch pod that is gone by the time anyone
-    looks, so its outcome numbers are reported to us and kept, rather than
-    scraped."""
+    """Rolling outcome of a catalog's maintenance, over the summary window."""
 
     bytes_reclaimed: int
     """Storage the window's runs handed back, i.e. sum of `bytes_before -

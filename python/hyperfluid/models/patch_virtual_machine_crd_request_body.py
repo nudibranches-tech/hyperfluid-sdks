@@ -25,6 +25,7 @@ if t.TYPE_CHECKING:
         VirtualMachineResourcesPatchParam,
     )
     from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -36,20 +37,21 @@ class PatchVirtualMachineCrdRequestBody(BaseModel):
     ) = UNSET
 
     boot_order: list[str] | None | Unset = UNSET
-    """The boot order, replacing the spec's (ADR-0079 D6): `rootDisk`,
+    """The boot order, replacing the spec's: `rootDisk`,
     `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It
     sets the boot precedence: boot-layout devices it leaves out still boot
     after it, in the built-in order. Staged. `[]` returns to the built-in
     order; absent leaves it untouched."""
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only, not stored in CRD)."""
+    """Optional description."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     media: (
         t.Sequence[VirtualMachineMediaDto | VirtualMachineMediaDtoParam] | None | Unset
     ) = UNSET
-    """The ISO images attached as CD-ROMs (at most 2), replacing the spec's
-    (ADR-0079 D6). Staged: applied at the next restart or start, each
+    """The ISO images attached as CD-ROMs (at most 2), replacing the spec's. Staged: applied at the next restart or start, each
     imported as soon as it is staged. `[]` removes them all; absent leaves
     them untouched. Images come from the media catalogue
     (`GET …/virtual-machines/{instance_id}/media-catalog`)."""
@@ -65,8 +67,7 @@ class PatchVirtualMachineCrdRequestBody(BaseModel):
     placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET
 
     port_forward: bool | None | Unset = UNSET
-    """Turn port forwarding on (`true`) or off (`false`) for this VM
-    (ADR-0062). Absent leaves it untouched. `true` is refused with 403
+    """Turn port forwarding on (`true`) or off (`false`) for this VM. Absent leaves it untouched. `true` is refused with 403
     `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off."""
 
     remove_install_media: bool | None | Unset = UNSET
@@ -81,7 +82,7 @@ class PatchVirtualMachineCrdRequestBody(BaseModel):
     """Set to `true` to start the VM, `false` to stop it."""
 
     tags: list[str] | None | Unset = UNSET
-    """User-defined tags (DB-only, not stored in CRD)."""
+    """User-defined tags."""
 
     volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
 
@@ -92,18 +93,19 @@ class PatchVirtualMachineCrdRequestBodyParam(t.TypedDict, total=False):
     boot_disk: VirtualMachineBootDiskPatch | VirtualMachineBootDiskPatchParam | None
 
     boot_order: list[str] | None
-    """The boot order, replacing the spec's (ADR-0079 D6): `rootDisk`,
+    """The boot order, replacing the spec's: `rootDisk`,
     `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It
     sets the boot precedence: boot-layout devices it leaves out still boot
     after it, in the built-in order. Staged. `[]` returns to the built-in
     order; absent leaves it untouched."""
 
     description: str | None
-    """Optional description (DB-only, not stored in CRD)."""
+    """Optional description."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     media: t.Sequence[VirtualMachineMediaDto | VirtualMachineMediaDtoParam] | None
-    """The ISO images attached as CD-ROMs (at most 2), replacing the spec's
-    (ADR-0079 D6). Staged: applied at the next restart or start, each
+    """The ISO images attached as CD-ROMs (at most 2), replacing the spec's. Staged: applied at the next restart or start, each
     imported as soon as it is staged. `[]` removes them all; absent leaves
     them untouched. Images come from the media catalogue
     (`GET …/virtual-machines/{instance_id}/media-catalog`)."""
@@ -117,8 +119,7 @@ class PatchVirtualMachineCrdRequestBodyParam(t.TypedDict, total=False):
     placement: PlacementEditDto | PlacementEditDtoParam | None
 
     port_forward: bool | None
-    """Turn port forwarding on (`true`) or off (`false`) for this VM
-    (ADR-0062). Absent leaves it untouched. `true` is refused with 403
+    """Turn port forwarding on (`true`) or off (`false`) for this VM. Absent leaves it untouched. `true` is refused with 403
     `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off."""
 
     remove_install_media: bool | None
@@ -131,6 +132,6 @@ class PatchVirtualMachineCrdRequestBodyParam(t.TypedDict, total=False):
     """Set to `true` to start the VM, `false` to stop it."""
 
     tags: list[str] | None
-    """User-defined tags (DB-only, not stored in CRD)."""
+    """User-defined tags."""
 
     volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

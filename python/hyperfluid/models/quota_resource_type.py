@@ -17,6 +17,11 @@ class QuotaResourceType(StrEnum):
     KAFKA_SERVICE = "kafka_service"
     NEXTFLOW_ENVIRONMENT = "nextflow_environment"
     VIRTUAL_MACHINE = "virtual_machine"
+    KAFKA_CLIENT = "kafka_client"
+    STREAM_CONNECTOR = "stream_connector"
+    KAFKA_REPLICATION = "kafka_replication"
+    FLINK_DEPLOYMENT = "flink_deployment"
+    KAFKA_GATEWAY_PORT = "kafka_gateway_port"
 
 
 QuotaResourceTypeLiteral: t.TypeAlias = t.Literal[
@@ -30,5 +35,10 @@ QuotaResourceTypeLiteral: t.TypeAlias = t.Literal[
     "kafka_service",
     "nextflow_environment",
     "virtual_machine",
+    "kafka_client",
+    "stream_connector",
+    "kafka_replication",
+    "flink_deployment",
+    "kafka_gateway_port",
 ]
 """The values of :class:`QuotaResourceType`, which arguments take as plain strings too."""

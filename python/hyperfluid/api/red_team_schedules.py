@@ -94,9 +94,9 @@ class AsyncRedTeamSchedules(ApiBaseAsync):
     ) -> RedTeamScheduleResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/schedules`.
 
-        :param budget: Agent invocations per run. Absent: the profile's default, resolved when each run is reconciled.
+        :param budget: Agent invocations per run. Absent: the profile's default.
         :param cron: Five fields (minute hour day-of-month month day-of-week, Sunday 0) or `@hourly`, `@daily`, `@weekly`, `@monthly`; at most once an hour. UTC.
-        :param model: The model each run requests, one the `red_team_allowed_models` rule lists (checked now and at every fire). Absent: the platform default, resolved when each run is reconciled."""
+        :param model: The model each run requests, one the `red_team_allowed_models` rule lists (checked now and at every fire). Absent: the platform default."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -311,9 +311,9 @@ class RedTeamSchedules(ApiBaseSync):
     ) -> RedTeamScheduleResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/schedules`.
 
-        :param budget: Agent invocations per run. Absent: the profile's default, resolved when each run is reconciled.
+        :param budget: Agent invocations per run. Absent: the profile's default.
         :param cron: Five fields (minute hour day-of-month month day-of-week, Sunday 0) or `@hourly`, `@daily`, `@weekly`, `@monthly`; at most once an hour. UTC.
-        :param model: The model each run requests, one the `red_team_allowed_models` rule lists (checked now and at every fire). Absent: the platform default, resolved when each run is reconciled."""
+        :param model: The model each run requests, one the `red_team_allowed_models` rule lists (checked now and at every fire). Absent: the platform default."""
         response = self._request(
             ApiRequest(
                 method="post",

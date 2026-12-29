@@ -33,7 +33,7 @@ class AuditLogPageListAuditLogItemDataItem(BaseModel):
     original_timestamp: datetime
 
     platform_client_id: str | None = None
-    """Set only when `actor_kind` is `platform` — see `AuditEntry::platform_client_id`."""
+    """Set only when `actor_kind` is `platform`: the client id of the platform component."""
 
     service_account_id: UUID | None = None
     """Set only when `actor_kind` is `service_account`."""

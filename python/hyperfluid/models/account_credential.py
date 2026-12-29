@@ -12,7 +12,7 @@ class AccountCredential(BaseModel):
     """The `AccountCredential` object."""
 
     id: str
-    """Keycloak credential id, the argument of its `delete_credential` action."""
+    """Id of the credential, the argument of the `delete_credential` account action."""
 
     created_at: datetime | None = None
 

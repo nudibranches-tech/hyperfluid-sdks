@@ -14,15 +14,15 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class UpdateGDrivePipelineRequest(BaseModel):
     """Update a GDrive connector's settings. Same contract as
-    [`UpdateSharePointPipelineRequest`] - see it for what is and is not
+    `UpdateSharePointPipelineRequest` - see it for what is and is not
     editable and why; the two connectors share one pipeline shape
-    ([`Self`]'s sibling `create_gdrive_pipeline_crd`/`create_sharepoint_pipeline_crd`
+    (`Self`'s sibling `create_gdrive_pipeline_crd`/`create_sharepoint_pipeline_crd`
     are deliberately identical, differing only in `source`)."""
 
     source: UpdateGDriveSourceConfig
 
     bucket_name: str | None = None
-    """HFBucket CRD name (must be Ready). The destination is resolved in the
+    """Name of the destination bucket (must be Ready). The destination is resolved in the
     harbor that owns the bucket, which may differ from the pipeline's.
     Exactly one of `bucket_name` and `external_destination` is required."""
 
@@ -33,5 +33,5 @@ class UpdateGDrivePipelineRequest(BaseModel):
 
     schedule: str | None = None
     """New cron expression or `"one_off"`. Omit to leave the schedule
-    unchanged; see [`UpdateSharePointPipelineRequest::schedule`] for why a
+    unchanged; see `schedule` for why a
     one-off/recurring switch is refused."""

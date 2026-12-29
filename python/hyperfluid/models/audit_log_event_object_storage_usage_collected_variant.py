@@ -13,9 +13,8 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventObjectStorageUsageCollectedVariant(BaseModel):
     """The platform's usage sweep read the organization's buckets on one
-    backend (ADR-0048 D5: the collector's principal is named, and it is
-    audited like every other job that reads object data). One event per
-    sweep per (organization, backend), reported by the operator through
+    backend. One event per
+    sweep per (organization, backend), reported by the platform through
     the internal API."""
 
     data: ObjectStorageUsageCollectedLog

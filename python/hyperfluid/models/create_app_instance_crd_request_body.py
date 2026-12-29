@@ -18,8 +18,8 @@ class CreateAppInstanceCrdRequestBody(BaseModel):
     """The `CreateAppInstanceCrdRequestBody` object."""
 
     slug: str
-    """DNS-1123 slug — also the CRD object name in the org namespace, and the
-    initial display name (override later via `PATCH .../app-instances/{slug}`)."""
+    """DNS-1123 slug, also the initial display name (override later via
+    `PATCH .../app-instances/{slug}`)."""
 
     template_name: str
     """Name of the `AppTemplate` to instantiate."""
@@ -32,22 +32,20 @@ class CreateAppInstanceCrdRequestBody(BaseModel):
     ) = None
     """Custom domains to attach at install time, each to the template's public
     ContainerApp (a `ContainerApp` component declaring `network.host`) it
-    names. Optional, at most 8.
-
-    An initial value: the operator adds them once, after which each app's
-    Network tab owns its list. Each must be covered by a verified domain
-    (Organization → Domains) and not be used by another app, exactly as on
-    the Network tab."""
+    names. Optional, at most 8."""
 
     parameters: t.Any = None
     """Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`.
-    Validation against the declared parameter schema happens in the operator."""
+    Validation against the declared parameter schema happens in the platform."""
+
+    tags: list[str] | None = None
+    """Tags on the installed app, under the platform tag rule. Absent stores none."""
 
 
 class _CreateAppInstanceCrdRequestBodyParamRequired(t.TypedDict):
     slug: str
-    """DNS-1123 slug — also the CRD object name in the org namespace, and the
-    initial display name (override later via `PATCH .../app-instances/{slug}`)."""
+    """DNS-1123 slug, also the initial display name (override later via
+    `PATCH .../app-instances/{slug}`)."""
 
     template_name: str
     """Name of the `AppTemplate` to instantiate."""
@@ -64,13 +62,11 @@ class CreateAppInstanceCrdRequestBodyParam(
     custom_domains: t.Sequence[AppInstanceCustomDomain | AppInstanceCustomDomainParam]
     """Custom domains to attach at install time, each to the template's public
     ContainerApp (a `ContainerApp` component declaring `network.host`) it
-    names. Optional, at most 8.
-
-    An initial value: the operator adds them once, after which each app's
-    Network tab owns its list. Each must be covered by a verified domain
-    (Organization → Domains) and not be used by another app, exactly as on
-    the Network tab."""
+    names. Optional, at most 8."""
 
     parameters: t.Any
     """Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`.
-    Validation against the declared parameter schema happens in the operator."""
+    Validation against the declared parameter schema happens in the platform."""
+
+    tags: list[str]
+    """Tags on the installed app, under the platform tag rule. Absent stores none."""

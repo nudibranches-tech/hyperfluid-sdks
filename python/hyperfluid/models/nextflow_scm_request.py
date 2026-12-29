@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class NextflowScmRequest(BaseModel):
-    """Private Git provider the head pulls pipelines from (ADR-0050 §7)."""
+    """Private Git provider the head pulls pipelines from."""
 
     platform: NextflowScmPlatform
 
@@ -20,7 +20,7 @@ class NextflowScmRequest(BaseModel):
     """Name of a plaintext secret-manager entry holding the access token."""
 
     server: str | None = None
-    """Base URL of a self-hosted server. `None` means the platform's public
+    """Base URL of a self-hosted server. Absent means the platform's public
     service."""
 
     user: str | None = None
@@ -37,7 +37,7 @@ class NextflowScmRequestParam(_NextflowScmRequestParamRequired, total=False):
     """The JSON of :class:`NextflowScmRequest` as a dict, keyed by its JSON names: methods take either."""
 
     server: str | None
-    """Base URL of a self-hosted server. `None` means the platform's public
+    """Base URL of a self-hosted server. Absent means the platform's public
     service."""
 
     user: str | None
