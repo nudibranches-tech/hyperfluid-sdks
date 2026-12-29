@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /**
- * Result of executing an [`ActionType`] — the DML ran (and was audited via
+ * Result of executing an `ActionType` — the DML ran (and was audited via
  * query history); this reports the outcome, not the affected rows.
  */
 export interface ActionResult {

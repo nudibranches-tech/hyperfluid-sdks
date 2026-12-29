@@ -10,7 +10,7 @@ export interface PatchOrgStorageRequest {
    * until flipped back. Reads stay unaffected.
    */
   freezeWrites?: boolean | null | undefined;
-  /** RGW gateway replicas. */
+  /** Object storage gateway replicas. */
   rgwInstances?: number | null | undefined;
   /** Org-wide soft cap in GB. Advisory; sum-of-tenant quotas should fit. */
   storageQuotaGb?: number | null | undefined;

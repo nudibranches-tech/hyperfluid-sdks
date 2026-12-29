@@ -12,6 +12,11 @@ export const QuotaResourceType = {
   KafkaService: "kafka_service",
   NextflowEnvironment: "nextflow_environment",
   VirtualMachine: "virtual_machine",
+  KafkaClient: "kafka_client",
+  StreamConnector: "stream_connector",
+  KafkaReplication: "kafka_replication",
+  FlinkDeployment: "flink_deployment",
+  KafkaGatewayPort: "kafka_gateway_port",
 } as const;
 export type QuotaResourceType =
   (typeof QuotaResourceType)[keyof typeof QuotaResourceType];

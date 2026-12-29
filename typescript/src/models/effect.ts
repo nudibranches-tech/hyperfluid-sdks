@@ -1,8 +1,8 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * Whether a grant confers or withdraws access. Deny is evaluated with strict
- * precedence: any matching deny overrides every allow (see the Rego).
+ * Whether a grant confers or withdraws access. Deny takes precedence: any matching deny overrides
+ * every allow.
  */
 export const Effect = {
   Allow: "allow",

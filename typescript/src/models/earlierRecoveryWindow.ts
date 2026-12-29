@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeDateTime, decodeObject } from "../decode.js";
 /**
  * What an archive a database wrote before its current one can restore, kept
- * until `expires_at` (ADR-0047 D8).
+ * until `expires_at`.
  */
 export interface EarlierRecoveryWindow {
   end: Date;

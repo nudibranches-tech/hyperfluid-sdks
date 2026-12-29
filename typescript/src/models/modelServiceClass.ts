@@ -9,7 +9,7 @@ import {
 } from "../decode.js";
 import { type ClassSource, ClassSourceSerializer } from "./classSource.js";
 import { type ModelOwner, ModelOwnerSerializer } from "./modelOwner.js";
-/** The service class the organization gets on one model (D8). */
+/** The service class the organization gets on one model. */
 export interface ModelServiceClass {
   /**
    * The model's policy has a `priority` block, so classes are in force on

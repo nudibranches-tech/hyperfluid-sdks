@@ -6,11 +6,21 @@ import {
   decodeInteger,
   decodeList,
   decodeObject,
+  decodePath,
   decodeString,
 } from "../decode.js";
+import {
+  type BackupTargetSourceType,
+  BackupTargetSourceTypeSerializer,
+} from "./backupTargetSourceType.js";
 
 export interface BackupTargetResponse {
   accessKeySecretName?: string | null | undefined;
+  /**
+   * The bucket an `internal` target was created with (`source.bucket_name`).
+   * `null` for any other source, or when `source_type` is.
+   */
+  bucketName?: string | null | undefined;
   conditions?: unknown | undefined;
   createdAt: Date;
   description?: string | null | undefined;
@@ -31,6 +41,7 @@ export interface BackupTargetResponse {
   retentionDays: number;
   secretAccessKeySecretName?: string | null | undefined;
   slug: string;
+  sourceType?: (BackupTargetSourceType | (string & {})) | null | undefined;
   tags: string[];
   updatedAt: Date;
 }
@@ -42,6 +53,7 @@ export const BackupTargetResponseSerializer = {
     return {
       ...extraProperties(json, [
         "access_key_secret_name",
+        "bucket_name",
         "conditions",
         "created_at",
         "description",
@@ -57,6 +69,7 @@ export const BackupTargetResponseSerializer = {
         "retention_days",
         "secret_access_key_secret_name",
         "slug",
+        "source_type",
         "tags",
         "updated_at",
       ]),
@@ -64,6 +77,10 @@ export const BackupTargetResponseSerializer = {
         json["access_key_secret_name"] != null
           ? decodeString(json["access_key_secret_name"], path, "access_key_secret_name")
           : json["access_key_secret_name"],
+      bucketName:
+        json["bucket_name"] != null
+          ? decodeString(json["bucket_name"], path, "bucket_name")
+          : json["bucket_name"],
       conditions: json["conditions"],
       createdAt: decodeDateTime(json["created_at"], path, "created_at"),
       description:
@@ -96,6 +113,13 @@ export const BackupTargetResponseSerializer = {
             )
           : json["secret_access_key_secret_name"],
       slug: decodeString(json["slug"], path, "slug"),
+      sourceType:
+        json["source_type"] != null
+          ? BackupTargetSourceTypeSerializer.parse(
+              json["source_type"],
+              decodePath(path, "source_type")
+            )
+          : json["source_type"],
       tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
         decodeString(item, p, i)
       ),
@@ -107,6 +131,7 @@ export const BackupTargetResponseSerializer = {
     return {
       ...extraProperties(value, [
         "accessKeySecretName",
+        "bucketName",
         "conditions",
         "createdAt",
         "description",
@@ -122,10 +147,12 @@ export const BackupTargetResponseSerializer = {
         "retentionDays",
         "secretAccessKeySecretName",
         "slug",
+        "sourceType",
         "tags",
         "updatedAt",
       ]),
       access_key_secret_name: value.accessKeySecretName,
+      bucket_name: value.bucketName,
       conditions: value.conditions,
       created_at: value.createdAt,
       description: value.description,
@@ -141,6 +168,10 @@ export const BackupTargetResponseSerializer = {
       retention_days: value.retentionDays,
       secret_access_key_secret_name: value.secretAccessKeySecretName,
       slug: value.slug,
+      source_type:
+        value.sourceType != null
+          ? BackupTargetSourceTypeSerializer.serialize(value.sourceType)
+          : value.sourceType,
       tags: value.tags,
       updated_at: value.updatedAt,
     };

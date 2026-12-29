@@ -4,9 +4,7 @@ import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /**
  * One fully-resolved effective permission for a principal: a permission the
  * principal can exercise — directly, expanded from a role bundle, or inherited
- * through a group — together with the scope it applies at and its effect. This
- * is the exact projection the OPA enforcement reads, filtered to one subject,
- * so the "resolved access" preview can never drift from what is enforced.
+ * through a group — together with the scope it applies at and its effect.
  */
 export interface ResolvedGrant {
   /**
@@ -20,10 +18,10 @@ export interface ResolvedGrant {
   permissionKey: string;
   /**
    * Scope key within the family (a harbor slug, a folder path, or a `*`
-   * wildcard); `None` with `resource_type` = organization-wide.
+   * wildcard); absent with `resource_type` = organization-wide.
    */
   resourceId?: string | null | undefined;
-  /** Resource family the scope targets; `None` = organization-wide. */
+  /** Resource family the scope targets; absent = organization-wide. */
   resourceType?: string | null | undefined;
 }
 

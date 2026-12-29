@@ -1,15 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
-/**
- * Generic Kubernetes-style condition surfaced to the console UI.
- *
- * Mirrors the shape used on `OrgStorageStatus.conditions` and
- * `HarborStorageBindingStatus.conditions`. The CRD-side enums for
- * `type_` are flattened to plain strings (the variant names) so the
- * frontend can render unknown future condition types without a code
- * update.
- */
+/** Generic Kubernetes-style condition surfaced to the console UI. */
 export interface ConditionView {
   lastTransitionTime?: Date | null | undefined;
   message?: string | null | undefined;

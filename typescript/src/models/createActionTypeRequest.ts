@@ -8,7 +8,7 @@ export interface CreateActionTypeRequest {
   description?: string | null | undefined;
   displayName: string;
   objectTypeId: string;
-  /** One of [`ACTION_OPERATIONS`] (validated by the service). */
+  /** `create`, `modify` or `delete`. */
   operation: string;
   parameters?: ActionParameter[] | undefined;
 }

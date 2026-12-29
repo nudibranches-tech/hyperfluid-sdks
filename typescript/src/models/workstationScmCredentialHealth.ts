@@ -32,7 +32,7 @@ export interface WorkstationScmCredentialHealth {
   pod?: ScmPodCheck | null | undefined;
   /** `github` | `gitlab` | `forgejo`. */
   provider: string;
-  /** The operator applied the last refresh request. */
+  /** The platform applied the last refresh request. */
   refreshObserved: boolean;
   refreshRequestedAt?: Date | null | undefined;
   /**
@@ -41,13 +41,13 @@ export interface WorkstationScmCredentialHealth {
    */
   remintError?: string | null | undefined;
   /**
-   * The operator handled the last re-mint request (it may have failed: see
+   * The platform handled the last re-mint request (it may have failed: see
    * `remint_error`).
    */
   remintObserved: boolean;
   /** When the last re-mint of a minted token was requested. */
   remintRequestedAt?: Date | null | undefined;
-  /** The operator recreated the pod for the last restart request. */
+  /** The platform recreated the pod for the last restart request. */
   restartObserved: boolean;
   /** When the last pod restart ("Restart to apply") was requested. */
   restartRequestedAt?: Date | null | undefined;

@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
- * Audit payload for a Helm Conversion repository registration (ADR-0072).
+ * Audit payload for a Helm Conversion repository registration.
  * The actor is the enclosing request's `oauth_id`.
  */
 export interface HelmConversionRepositoryRegisteredLog {

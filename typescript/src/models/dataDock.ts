@@ -27,18 +27,13 @@ export interface DataDock {
   /**
    * JWT `sub` of the dock's maintenance service account — the identity
    * Iceberg table maintenance authenticates as, and nothing else does.
-   *
-   * The `sub` rather than the client id because that is what Trino makes the
-   * principal, so it is what OPA matches on `input.context.identity.user`
-   * and what a resource-group selector on `user` can name. `None` until the
-   * operator has reconciled the dock since the identity was introduced.
    */
   maintenanceIdentitySubject?: string | null | undefined;
   name: string;
   opaUri?: string | null | undefined;
-  /** JWT `sub` of the dock's `<dock>-trino-oauth-sa`, written by the operator. */
+  /** JWT `sub` of the dock's `<dock>-trino-oauth-sa`, written by the platform. */
   operatorIdentitySubject?: string | null | undefined;
-  /** This is i16 to match the sqlx type for port but this should never be negative (constraints are already in place in the db) */
+  /** Port of the data dock. */
   port: number;
   refreshInterval: number;
   refreshedAt?: Date | null | undefined;

@@ -11,7 +11,7 @@ export interface AiAgentStatusResponse {
   /** Human-readable detail for the current phase. */
   message?: string | null | undefined;
   /**
-   * Operator-reported phase: Pending, Provisioning, AwaitingServiceAccount,
+   * Platform-reported phase: Pending, Provisioning, AwaitingServiceAccount,
    * AwaitingRuntime, Running, Failed, Terminating.
    */
   phase: string;

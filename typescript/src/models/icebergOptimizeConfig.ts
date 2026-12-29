@@ -25,7 +25,7 @@ export interface IcebergOptimizeConfig {
   lastRunAt?: Date | null | undefined;
   lastRunStatus?: string | null | undefined;
   /**
-   * Wall-clock budget for a run. `None` means unbounded, which is also what
+   * Wall-clock budget for a run. Absent means unbounded, which is also what
    * every pre-existing config has.
    */
   maxDurationMinutes?: number | null | undefined;

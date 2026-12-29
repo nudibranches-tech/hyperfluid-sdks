@@ -8,7 +8,7 @@ export interface DevWorkstationStatusResponse {
   podName?: string | null | undefined;
   podNamespace?: string | null | undefined;
   /**
-   * `WorkstationTemplate` name the workstation was created from. `None` =
+   * `WorkstationTemplate` name the workstation was created from. Absent =
    * platform default base.
    */
   templateRef?: string | null | undefined;

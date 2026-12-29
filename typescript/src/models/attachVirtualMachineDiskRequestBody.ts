@@ -8,8 +8,7 @@ export interface AttachVirtualMachineDiskRequestBody {
   /**
    * Why the disk of a desktop that is not yours is changed (1 to 500
    * characters). Required when the virtual machine is a desktop and the
-   * caller is not its owner, where the change is break-glass (ADR-0078,
-   * C-BG-1) and is audited with it; ignored otherwise.
+   * caller is not its owner, where the change is break-glass and is audited with it; ignored otherwise.
    */
   reason?: string | null | undefined;
   /**

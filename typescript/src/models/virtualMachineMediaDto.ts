@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-/** An ISO attached to a virtual machine as a CD-ROM (ADR-0079 D6). */
+/** An ISO attached to a virtual machine as a CD-ROM. */
 export interface VirtualMachineMediaDto {
   /** Object key of the ISO in that source. */
   imageKey: string;

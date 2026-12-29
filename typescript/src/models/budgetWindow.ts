@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** Which period a budget covers: one 2h slot, or the calendar month (D1). */
+/** Which period a budget covers: one 2h slot, or the calendar month. */
 export const BudgetWindow = {
   Slot: "slot",
   Month: "month",

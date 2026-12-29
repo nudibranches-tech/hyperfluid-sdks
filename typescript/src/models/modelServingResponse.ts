@@ -21,36 +21,36 @@ import { type ModelType, ModelTypeSerializer } from "./modelType.js";
 export interface ModelServingResponse {
   config: ModelConfig;
   /**
-   * The decision surfaces this serving exposes, as published by the
-   * operator (decision servings only; `None` otherwise).
+   * The decision surfaces this serving exposes (decision servings
+   * only; absent otherwise).
    */
   decisionSurfaces?: (DecisionSurface | (string & {}))[] | null | undefined;
   /** Human-readable display name */
   displayName: string;
   /**
-   * `false` when the workload has been stopped (#3712) — still listed,
+   * `false` when the workload has been stopped — still listed,
    * still deletable, holding no GPU.
    */
   enabled: boolean;
   /** OpenAI-compatible endpoint */
   endpoint?: string | null | undefined;
   /**
-   * The human sentence behind [`Self::phase`]. For an unschedulable pod
+   * The human sentence behind `phase`. For an unschedulable pod
    * this is the SCHEDULER's own message, carried verbatim so the console
-   * can show it without kubectl (#3711).
+   * can show it without kubectl.
    */
   message?: string | null | undefined;
   /** Model identifier */
   modelId: string;
   modelType: ModelType | (string & {});
-  /** CRD resource name */
+  /** Name of the model serving. */
   name: string;
   phase?: (ModelServingPhase | (string & {})) | null | undefined;
   /** Ready replicas */
   readyReplicas: number;
   /**
-   * Machine-readable reason behind [`Self::phase`] — `Unschedulable`,
-   * `GpuBudgetExceeded`, `NotEntitled`… `None` while nothing is wrong.
+   * Machine-readable reason behind `phase` — `Unschedulable`,
+   * `GpuBudgetExceeded`, `NotEntitled`… absent while nothing is wrong.
    */
   reason?: string | null | undefined;
   resources: ModelResources;

@@ -1,13 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodeString } from "../decode.js";
-/**
- * One selector, matching a query against a group.
- *
- * Every criterion is optional and they combine with AND. A selector with no
- * criterion at all matches everything, which is what makes the catch-all
- * work — and why a user-authored one would swallow every selector after it.
- */
+/** One selector, matching a query against a group. */
 export interface TrinoResourceGroupSelector {
   /** Tags the query must carry, all of them. */
   clientTags?: string[] | undefined;

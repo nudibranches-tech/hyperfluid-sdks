@@ -20,7 +20,7 @@ export interface AgentVerdictDto {
   id: string;
   liftReason?: string | null | undefined;
   liftedAt?: Date | null | undefined;
-  /** The Keycloak subject of the human who lifted it. */
+  /** The identity subject of the human who lifted it. */
   liftedBy?: string | null | undefined;
   /** The name of the human who lifted it, when it can be resolved. */
   liftedByName?: string | null | undefined;

@@ -26,27 +26,7 @@ import {
  * `Option<Option<T>>` (the `double_option` deserializer distinguishes
  * omitted / `null` / a value) and, like every other `Option<Struct>` field
  * in this crate, render in the generated OpenAPI as
- * `{"$ref": ..., "nullable": true}`. That shorthand is technically
- * spec-invalid - OpenAPI 3.0 (via the JSON Reference rules it inherits)
- * says a sibling key next to `$ref` is IGNORED, so a strict reader treats
- * these as non-nullable, always-required refs - but it is also the only
- * shape this crate's two client generators can BOTH consume: hey-api (the
- * frontend) would read a `oneOf: [$ref, {"type": "null"}]` correctly as
- * `T | null`, but progenitor (`hf_lib_console_api_external`, which
- * `hf_bin_cli`/`hfctl` depends on) hard-panics on it -
- * `not yet implemented: invalid type: null` in
- * `progenitor-impl-0.11.2/src/to_schema.rs:560` - the moment a `oneOf`
- * contains a `{"type": "null"}` branch, regardless of source (utoipa's own
- * native derivation reaches the exact same shape with no `#[schema(...)]`
- * override at all). There is no existing crate precedent for a *working*
- * clearable struct field either: the same shorthand already covers ~150
- * other `Option<Struct>`/`Option<Enum>` fields crate-wide (e.g.
- * `PatchAirflowCrdRequestBody::egress`, `PatchManagedPostgresqlCrdRequestBody::pitr`),
- * none of which need an explicit clearing `null`, so nobody has hit this
- * conflict before. Left as the shorthand deliberately - see the item-3
- * section of this round's handback for the two ways to actually unblock
- * `null`-clearing (upgrade/patch progenitor, or a boolean `clear_x` sibling
- * field instead of overloading `null`).
+ * `{"$ref": ..., "nullable": true}`.
  */
 export interface PatchNextflowCrdRequestBody {
   /**
@@ -59,7 +39,7 @@ export interface PatchNextflowCrdRequestBody {
    * `null` (or an empty string) clears it.
    */
   config?: string | null | undefined;
-  /** Optional description (DB-only, not stored in the CRD). */
+  /** Optional description. */
   description?: string | null | undefined;
   egress?: NextflowEgressRequest | null | undefined;
   head?: NextflowHeadRequest | null | undefined;
@@ -72,8 +52,9 @@ export interface PatchNextflowCrdRequestBody {
   scm?: NextflowScmRequest | null | undefined;
   storage?: NextflowStorageRequest | null | undefined;
   /**
-   * User-defined tags (DB-only, not stored in the CRD). At most 20, each
-   * at most 64 characters.
+   * User-defined tags, under the platform
+   * tag rule: at most 20, each 1 to 64 bytes; the tags already stored are
+   * accepted as they are.
    */
   tags?: string[] | null | undefined;
   taskQuota?: NextflowTaskQuotaRequest | null | undefined;

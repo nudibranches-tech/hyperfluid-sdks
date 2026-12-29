@@ -29,6 +29,8 @@ export const InventoryKind = {
   GithubRunner: "github_runner",
   ForgejoRunner: "forgejo_runner",
   UserPool: "user_pool",
+  FlinkDeployment: "flink_deployment",
+  StreamConnector: "stream_connector",
 } as const;
 export type InventoryKind = (typeof InventoryKind)[keyof typeof InventoryKind];
 

@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
-/** A compute partition (one Slinky NodeSet + Slurm partition). */
+/** A compute partition: a set of nodes and its Slurm partition. */
 export interface PartitionInput {
   /** CPU per compute node (e.g. `"2"`). */
   cpu?: string | undefined;

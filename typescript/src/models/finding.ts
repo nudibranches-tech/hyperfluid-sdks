@@ -11,16 +11,9 @@ import {
 /**
  * One compacted finding — the shape both `compact_findings` callers (the
  * console's `WorkloadVulnerability` DTO, and any future consumer) mirror.
- *
- * The scoring fields (ADR-0055 §1) are optional on the wire: rows written
- * before they existed, and scanners that do not report them, read back as
- * `None`/empty rather than failing to deserialize.
  */
 export interface Finding {
-  /**
-   * Highest relevant CVSS base score (v4 or v3), see
-   * [`crate::workload_security::scan_report`] for the source order.
-   */
+  /** Highest relevant CVSS base score (v4 or v3). */
   cvssScore?: number | null | undefined;
   /** The vector that score came from, e.g. `CVSS:3.1/AV:N/AC:L/PR:N/…`. */
   cvssVector?: string | null | undefined;

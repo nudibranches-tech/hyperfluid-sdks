@@ -65,6 +65,10 @@ import {
   AuditLogEventApprovalRuleChangedVariantSerializer,
 } from "./auditLogEventApprovalRuleChangedVariant.js";
 import {
+  type AuditLogEventArchiveTransferVariant,
+  AuditLogEventArchiveTransferVariantSerializer,
+} from "./auditLogEventArchiveTransferVariant.js";
+import {
   type AuditLogEventArgocdApplicationDeletedVariant,
   AuditLogEventArgocdApplicationDeletedVariantSerializer,
 } from "./auditLogEventArgocdApplicationDeletedVariant.js";
@@ -109,6 +113,14 @@ import {
   AuditLogEventBucketObjectLockUpdatedVariantSerializer,
 } from "./auditLogEventBucketObjectLockUpdatedVariant.js";
 import {
+  type AuditLogEventBucketObjectsCopyVariant,
+  AuditLogEventBucketObjectsCopyVariantSerializer,
+} from "./auditLogEventBucketObjectsCopyVariant.js";
+import {
+  type AuditLogEventBucketObjectsMoveVariant,
+  AuditLogEventBucketObjectsMoveVariantSerializer,
+} from "./auditLogEventBucketObjectsMoveVariant.js";
+import {
   type AuditLogEventCodeSessionActionVariant,
   AuditLogEventCodeSessionActionVariantSerializer,
 } from "./auditLogEventCodeSessionActionVariant.js";
@@ -120,6 +132,10 @@ import {
   type AuditLogEventContainerAppImageSyncedVariant,
   AuditLogEventContainerAppImageSyncedVariantSerializer,
 } from "./auditLogEventContainerAppImageSyncedVariant.js";
+import {
+  type AuditLogEventCveRuleChangedVariant,
+  AuditLogEventCveRuleChangedVariantSerializer,
+} from "./auditLogEventCveRuleChangedVariant.js";
 import {
   type AuditLogEventDataDockOpaEvaluationVariant,
   AuditLogEventDataDockOpaEvaluationVariantSerializer,
@@ -137,9 +153,41 @@ import {
   AuditLogEventDirectAccessChangedVariantSerializer,
 } from "./auditLogEventDirectAccessChangedVariant.js";
 import {
+  type AuditLogEventEgressEntryExpiredVariant,
+  AuditLogEventEgressEntryExpiredVariantSerializer,
+} from "./auditLogEventEgressEntryExpiredVariant.js";
+import {
+  type AuditLogEventEgressEntryExpiringVariant,
+  AuditLogEventEgressEntryExpiringVariantSerializer,
+} from "./auditLogEventEgressEntryExpiringVariant.js";
+import {
+  type AuditLogEventEgressEnvironmentListChangedVariant,
+  AuditLogEventEgressEnvironmentListChangedVariantSerializer,
+} from "./auditLogEventEgressEnvironmentListChangedVariant.js";
+import {
+  type AuditLogEventEgressItemReviewedVariant,
+  AuditLogEventEgressItemReviewedVariantSerializer,
+} from "./auditLogEventEgressItemReviewedVariant.js";
+import {
+  type AuditLogEventEgressListChangedVariant,
+  AuditLogEventEgressListChangedVariantSerializer,
+} from "./auditLogEventEgressListChangedVariant.js";
+import {
+  type AuditLogEventEgressOfferAcceptedVariant,
+  AuditLogEventEgressOfferAcceptedVariantSerializer,
+} from "./auditLogEventEgressOfferAcceptedVariant.js";
+import {
+  type AuditLogEventEgressOrganizationListChangedVariant,
+  AuditLogEventEgressOrganizationListChangedVariantSerializer,
+} from "./auditLogEventEgressOrganizationListChangedVariant.js";
+import {
   type AuditLogEventEnvironmentClassifiedVariant,
   AuditLogEventEnvironmentClassifiedVariantSerializer,
 } from "./auditLogEventEnvironmentClassifiedVariant.js";
+import {
+  type AuditLogEventFederationPeerCallVariant,
+  AuditLogEventFederationPeerCallVariantSerializer,
+} from "./auditLogEventFederationPeerCallVariant.js";
 import {
   type AuditLogEventHelmConversionBranchPushedVariant,
   AuditLogEventHelmConversionBranchPushedVariantSerializer,
@@ -181,13 +229,37 @@ import {
   AuditLogEventHelmConversionSettingsUpdatedVariantSerializer,
 } from "./auditLogEventHelmConversionSettingsUpdatedVariant.js";
 import {
+  type AuditLogEventKafkaDataPlaneVariant,
+  AuditLogEventKafkaDataPlaneVariantSerializer,
+} from "./auditLogEventKafkaDataPlaneVariant.js";
+import {
   type AuditLogEventLogInvestigationVariant,
   AuditLogEventLogInvestigationVariantSerializer,
 } from "./auditLogEventLogInvestigationVariant.js";
 import {
+  type AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant,
+  AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariantSerializer,
+} from "./auditLogEventManagedPostgresqlIdentityLoginEnrolledVariant.js";
+import {
+  type AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant,
+  AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariantSerializer,
+} from "./auditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant.js";
+import {
+  type AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant,
+  AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariantSerializer,
+} from "./auditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant.js";
+import {
   type AuditLogEventManagedPostgresqlImportCreatedVariant,
   AuditLogEventManagedPostgresqlImportCreatedVariantSerializer,
 } from "./auditLogEventManagedPostgresqlImportCreatedVariant.js";
+import {
+  type AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant,
+  AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariantSerializer,
+} from "./auditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant.js";
+import {
+  type AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant,
+  AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariantSerializer,
+} from "./auditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant.js";
 import {
   type AuditLogEventManifestsAppliedVariant,
   AuditLogEventManifestsAppliedVariantSerializer,
@@ -196,6 +268,14 @@ import {
   type AuditLogEventMatrixBotReloginRequestedVariant,
   AuditLogEventMatrixBotReloginRequestedVariantSerializer,
 } from "./auditLogEventMatrixBotReloginRequestedVariant.js";
+import {
+  type AuditLogEventMcpGatewayCallVariant,
+  AuditLogEventMcpGatewayCallVariantSerializer,
+} from "./auditLogEventMcpGatewayCallVariant.js";
+import {
+  type AuditLogEventMcpServerChangedVariant,
+  AuditLogEventMcpServerChangedVariantSerializer,
+} from "./auditLogEventMcpServerChangedVariant.js";
 import {
   type AuditLogEventMcpToolCallVariant,
   AuditLogEventMcpToolCallVariantSerializer,
@@ -357,6 +437,10 @@ import {
   AuditLogEventSponsoredAccessRemovedVariantSerializer,
 } from "./auditLogEventSponsoredAccessRemovedVariant.js";
 import {
+  type AuditLogEventTagsRewriteVariant,
+  AuditLogEventTagsRewriteVariantSerializer,
+} from "./auditLogEventTagsRewriteVariant.js";
+import {
   type AuditLogEventTemporaryGrantExpiredVariant,
   AuditLogEventTemporaryGrantExpiredVariantSerializer,
 } from "./auditLogEventTemporaryGrantExpiredVariant.js";
@@ -364,6 +448,14 @@ import {
   type AuditLogEventTrinoQueryCompletedVariant,
   AuditLogEventTrinoQueryCompletedVariantSerializer,
 } from "./auditLogEventTrinoQueryCompletedVariant.js";
+import {
+  type AuditLogEventVirtualDesktopChannelRulesVariant,
+  AuditLogEventVirtualDesktopChannelRulesVariantSerializer,
+} from "./auditLogEventVirtualDesktopChannelRulesVariant.js";
+import {
+  type AuditLogEventVirtualDesktopChannelVariant,
+  AuditLogEventVirtualDesktopChannelVariantSerializer,
+} from "./auditLogEventVirtualDesktopChannelVariant.js";
 import {
   type AuditLogEventVirtualDesktopSessionVariant,
   AuditLogEventVirtualDesktopSessionVariantSerializer,
@@ -392,6 +484,10 @@ import {
   type AuditLogEventVolumeLifecycleVariant,
   AuditLogEventVolumeLifecycleVariantSerializer,
 } from "./auditLogEventVolumeLifecycleVariant.js";
+import {
+  type AuditLogEventWorkloadVulnerabilitiesExportedVariant,
+  AuditLogEventWorkloadVulnerabilitiesExportedVariantSerializer,
+} from "./auditLogEventWorkloadVulnerabilitiesExportedVariant.js";
 import {
   type AuditLogEventWorkstationAgentRequestVariant,
   AuditLogEventWorkstationAgentRequestVariantSerializer,
@@ -551,6 +647,18 @@ export interface AuditLogEventVirtualMachineChange
   extends AuditLogEventVirtualMachineChangeVariant {
   type: "virtual_machine_change";
 }
+export interface AuditLogEventArchiveTransfer
+  extends AuditLogEventArchiveTransferVariant {
+  type: "archive_transfer";
+}
+export interface AuditLogEventBucketObjectsCopy
+  extends AuditLogEventBucketObjectsCopyVariant {
+  type: "bucket_objects_copy";
+}
+export interface AuditLogEventBucketObjectsMove
+  extends AuditLogEventBucketObjectsMoveVariant {
+  type: "bucket_objects_move";
+}
 export interface AuditLogEventPortForward extends AuditLogEventPortForwardVariant {
   type: "port_forward";
 }
@@ -561,6 +669,9 @@ export interface AuditLogEventPlatformUplinkEvent
 export interface AuditLogEventServiceAccountCredentialsIssued
   extends AuditLogEventServiceAccountCredentialsIssuedVariant {
   type: "service_account_credentials_issued";
+}
+export interface AuditLogEventKafkaDataPlane extends AuditLogEventKafkaDataPlaneVariant {
+  type: "kafka_data_plane";
 }
 export interface AuditLogEventRedTeamRepositoryRegistered
   extends AuditLogEventRedTeamRepositoryRegisteredVariant {
@@ -671,6 +782,26 @@ export interface AuditLogEventSftpKeyAdded extends AuditLogEventSftpKeyAddedVari
 export interface AuditLogEventSftpKeyRevoked extends AuditLogEventSftpKeyRevokedVariant {
   type: "sftp_key_revoked";
 }
+export interface AuditLogEventManagedPostgresqlIdentityLoginEnrolled
+  extends AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant {
+  type: "managed_postgresql_identity_login_enrolled";
+}
+export interface AuditLogEventManagedPostgresqlIdentityLoginUnenrolled
+  extends AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant {
+  type: "managed_postgresql_identity_login_unenrolled";
+}
+export interface AuditLogEventManagedPostgresqlIdentityRolePasswordCleared
+  extends AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant {
+  type: "managed_postgresql_identity_role_password_cleared";
+}
+export interface AuditLogEventManagedPostgresqlTemporaryPasswordIssued
+  extends AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant {
+  type: "managed_postgresql_temporary_password_issued";
+}
+export interface AuditLogEventManagedPostgresqlTemporaryPasswordRevoked
+  extends AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant {
+  type: "managed_postgresql_temporary_password_revoked";
+}
 export interface AuditLogEventYggdrasilProcess
   extends AuditLogEventYggdrasilProcessVariant {
   type: "yggdrasil_process";
@@ -682,6 +813,14 @@ export interface AuditLogEventVirtualDesktopSession
 export interface AuditLogEventVirtualDesktopTransport
   extends AuditLogEventVirtualDesktopTransportVariant {
   type: "virtual_desktop_transport";
+}
+export interface AuditLogEventVirtualDesktopChannelRules
+  extends AuditLogEventVirtualDesktopChannelRulesVariant {
+  type: "virtual_desktop_channel_rules";
+}
+export interface AuditLogEventVirtualDesktopChannel
+  extends AuditLogEventVirtualDesktopChannelVariant {
+  type: "virtual_desktop_channel";
 }
 export interface AuditLogEventAccessRequestCreated
   extends AuditLogEventAccessRequestCreatedVariant {
@@ -814,9 +953,58 @@ export interface AuditLogEventArgocdApplicationDeleted
 export interface AuditLogEventMcpToolCall extends AuditLogEventMcpToolCallVariant {
   type: "mcp_tool_call";
 }
+export interface AuditLogEventMcpGatewayCall extends AuditLogEventMcpGatewayCallVariant {
+  type: "mcp_gateway_call";
+}
+export interface AuditLogEventFederationPeerCall
+  extends AuditLogEventFederationPeerCallVariant {
+  type: "federation_peer_call";
+}
 export interface AuditLogEventSecurityRuleChanged
   extends AuditLogEventSecurityRuleChangedVariant {
   type: "security_rule_changed";
+}
+export interface AuditLogEventCveRuleChanged extends AuditLogEventCveRuleChangedVariant {
+  type: "cve_rule_changed";
+}
+export interface AuditLogEventWorkloadVulnerabilitiesExported
+  extends AuditLogEventWorkloadVulnerabilitiesExportedVariant {
+  type: "workload_vulnerabilities_exported";
+}
+export interface AuditLogEventMcpServerChanged
+  extends AuditLogEventMcpServerChangedVariant {
+  type: "mcp_server_changed";
+}
+export interface AuditLogEventTagsRewrite extends AuditLogEventTagsRewriteVariant {
+  type: "tags_rewrite";
+}
+export interface AuditLogEventEgressListChanged
+  extends AuditLogEventEgressListChangedVariant {
+  type: "egress_list_changed";
+}
+export interface AuditLogEventEgressItemReviewed
+  extends AuditLogEventEgressItemReviewedVariant {
+  type: "egress_item_reviewed";
+}
+export interface AuditLogEventEgressOrganizationListChanged
+  extends AuditLogEventEgressOrganizationListChangedVariant {
+  type: "egress_organization_list_changed";
+}
+export interface AuditLogEventEgressEnvironmentListChanged
+  extends AuditLogEventEgressEnvironmentListChangedVariant {
+  type: "egress_environment_list_changed";
+}
+export interface AuditLogEventEgressOfferAccepted
+  extends AuditLogEventEgressOfferAcceptedVariant {
+  type: "egress_offer_accepted";
+}
+export interface AuditLogEventEgressEntryExpiring
+  extends AuditLogEventEgressEntryExpiringVariant {
+  type: "egress_entry_expiring";
+}
+export interface AuditLogEventEgressEntryExpired
+  extends AuditLogEventEgressEntryExpiredVariant {
+  type: "egress_entry_expired";
 }
 
 export type AuditLogEvent =
@@ -855,9 +1043,13 @@ export type AuditLogEvent =
   | AuditLogEventNetworkEdgeRestored
   | AuditLogEventVolumeLifecycle
   | AuditLogEventVirtualMachineChange
+  | AuditLogEventArchiveTransfer
+  | AuditLogEventBucketObjectsCopy
+  | AuditLogEventBucketObjectsMove
   | AuditLogEventPortForward
   | AuditLogEventPlatformUplinkEvent
   | AuditLogEventServiceAccountCredentialsIssued
+  | AuditLogEventKafkaDataPlane
   | AuditLogEventRedTeamRepositoryRegistered
   | AuditLogEventRedTeamRunRequested
   | AuditLogEventRedTeamRunCancelled
@@ -886,9 +1078,16 @@ export type AuditLogEvent =
   | AuditLogEventSftpAccountUpdated
   | AuditLogEventSftpKeyAdded
   | AuditLogEventSftpKeyRevoked
+  | AuditLogEventManagedPostgresqlIdentityLoginEnrolled
+  | AuditLogEventManagedPostgresqlIdentityLoginUnenrolled
+  | AuditLogEventManagedPostgresqlIdentityRolePasswordCleared
+  | AuditLogEventManagedPostgresqlTemporaryPasswordIssued
+  | AuditLogEventManagedPostgresqlTemporaryPasswordRevoked
   | AuditLogEventYggdrasilProcess
   | AuditLogEventVirtualDesktopSession
   | AuditLogEventVirtualDesktopTransport
+  | AuditLogEventVirtualDesktopChannelRules
+  | AuditLogEventVirtualDesktopChannel
   | AuditLogEventAccessRequestCreated
   | AuditLogEventAccessRequestApproved
   | AuditLogEventAccessRequestApprovalInvalidated
@@ -922,7 +1121,20 @@ export type AuditLogEvent =
   | AuditLogEventArgocdRevisionChanged
   | AuditLogEventArgocdApplicationDeleted
   | AuditLogEventMcpToolCall
-  | AuditLogEventSecurityRuleChanged;
+  | AuditLogEventMcpGatewayCall
+  | AuditLogEventFederationPeerCall
+  | AuditLogEventSecurityRuleChanged
+  | AuditLogEventCveRuleChanged
+  | AuditLogEventWorkloadVulnerabilitiesExported
+  | AuditLogEventMcpServerChanged
+  | AuditLogEventTagsRewrite
+  | AuditLogEventEgressListChanged
+  | AuditLogEventEgressItemReviewed
+  | AuditLogEventEgressOrganizationListChanged
+  | AuditLogEventEgressEnvironmentListChanged
+  | AuditLogEventEgressOfferAccepted
+  | AuditLogEventEgressEntryExpiring
+  | AuditLogEventEgressEntryExpired;
 
 /** Converts `AuditLogEvent` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventSerializer = {
@@ -1119,6 +1331,21 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventVirtualMachineChangeVariantSerializer.parse(json, path),
           type: "virtual_machine_change",
         };
+      case "archive_transfer":
+        return {
+          ...AuditLogEventArchiveTransferVariantSerializer.parse(json, path),
+          type: "archive_transfer",
+        };
+      case "bucket_objects_copy":
+        return {
+          ...AuditLogEventBucketObjectsCopyVariantSerializer.parse(json, path),
+          type: "bucket_objects_copy",
+        };
+      case "bucket_objects_move":
+        return {
+          ...AuditLogEventBucketObjectsMoveVariantSerializer.parse(json, path),
+          type: "bucket_objects_move",
+        };
       case "port_forward":
         return {
           ...AuditLogEventPortForwardVariantSerializer.parse(json, path),
@@ -1136,6 +1363,11 @@ export const AuditLogEventSerializer = {
             path
           ),
           type: "service_account_credentials_issued",
+        };
+      case "kafka_data_plane":
+        return {
+          ...AuditLogEventKafkaDataPlaneVariantSerializer.parse(json, path),
+          type: "kafka_data_plane",
         };
       case "red_team_repository_registered":
         return {
@@ -1295,6 +1527,46 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventSftpKeyRevokedVariantSerializer.parse(json, path),
           type: "sftp_key_revoked",
         };
+      case "managed_postgresql_identity_login_enrolled":
+        return {
+          ...AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "managed_postgresql_identity_login_enrolled",
+        };
+      case "managed_postgresql_identity_login_unenrolled":
+        return {
+          ...AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "managed_postgresql_identity_login_unenrolled",
+        };
+      case "managed_postgresql_identity_role_password_cleared":
+        return {
+          ...AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "managed_postgresql_identity_role_password_cleared",
+        };
+      case "managed_postgresql_temporary_password_issued":
+        return {
+          ...AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "managed_postgresql_temporary_password_issued",
+        };
+      case "managed_postgresql_temporary_password_revoked":
+        return {
+          ...AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "managed_postgresql_temporary_password_revoked",
+        };
       case "yggdrasil_process":
         return {
           ...AuditLogEventYggdrasilProcessVariantSerializer.parse(json, path),
@@ -1309,6 +1581,16 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventVirtualDesktopTransportVariantSerializer.parse(json, path),
           type: "virtual_desktop_transport",
+        };
+      case "virtual_desktop_channel_rules":
+        return {
+          ...AuditLogEventVirtualDesktopChannelRulesVariantSerializer.parse(json, path),
+          type: "virtual_desktop_channel_rules",
+        };
+      case "virtual_desktop_channel":
+        return {
+          ...AuditLogEventVirtualDesktopChannelVariantSerializer.parse(json, path),
+          type: "virtual_desktop_channel",
         };
       case "access_request_created":
         return {
@@ -1487,10 +1769,81 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventMcpToolCallVariantSerializer.parse(json, path),
           type: "mcp_tool_call",
         };
+      case "mcp_gateway_call":
+        return {
+          ...AuditLogEventMcpGatewayCallVariantSerializer.parse(json, path),
+          type: "mcp_gateway_call",
+        };
+      case "federation_peer_call":
+        return {
+          ...AuditLogEventFederationPeerCallVariantSerializer.parse(json, path),
+          type: "federation_peer_call",
+        };
       case "security_rule_changed":
         return {
           ...AuditLogEventSecurityRuleChangedVariantSerializer.parse(json, path),
           type: "security_rule_changed",
+        };
+      case "cve_rule_changed":
+        return {
+          ...AuditLogEventCveRuleChangedVariantSerializer.parse(json, path),
+          type: "cve_rule_changed",
+        };
+      case "workload_vulnerabilities_exported":
+        return {
+          ...AuditLogEventWorkloadVulnerabilitiesExportedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "workload_vulnerabilities_exported",
+        };
+      case "mcp_server_changed":
+        return {
+          ...AuditLogEventMcpServerChangedVariantSerializer.parse(json, path),
+          type: "mcp_server_changed",
+        };
+      case "tags_rewrite":
+        return {
+          ...AuditLogEventTagsRewriteVariantSerializer.parse(json, path),
+          type: "tags_rewrite",
+        };
+      case "egress_list_changed":
+        return {
+          ...AuditLogEventEgressListChangedVariantSerializer.parse(json, path),
+          type: "egress_list_changed",
+        };
+      case "egress_item_reviewed":
+        return {
+          ...AuditLogEventEgressItemReviewedVariantSerializer.parse(json, path),
+          type: "egress_item_reviewed",
+        };
+      case "egress_organization_list_changed":
+        return {
+          ...AuditLogEventEgressOrganizationListChangedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "egress_organization_list_changed",
+        };
+      case "egress_environment_list_changed":
+        return {
+          ...AuditLogEventEgressEnvironmentListChangedVariantSerializer.parse(json, path),
+          type: "egress_environment_list_changed",
+        };
+      case "egress_offer_accepted":
+        return {
+          ...AuditLogEventEgressOfferAcceptedVariantSerializer.parse(json, path),
+          type: "egress_offer_accepted",
+        };
+      case "egress_entry_expiring":
+        return {
+          ...AuditLogEventEgressEntryExpiringVariantSerializer.parse(json, path),
+          type: "egress_entry_expiring",
+        };
+      case "egress_entry_expired":
+        return {
+          ...AuditLogEventEgressEntryExpiredVariantSerializer.parse(json, path),
+          type: "egress_entry_expired",
         };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
@@ -1679,6 +2032,21 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventVirtualMachineChangeVariantSerializer.serialize(value),
           type: "virtual_machine_change",
         };
+      case "archive_transfer":
+        return {
+          ...AuditLogEventArchiveTransferVariantSerializer.serialize(value),
+          type: "archive_transfer",
+        };
+      case "bucket_objects_copy":
+        return {
+          ...AuditLogEventBucketObjectsCopyVariantSerializer.serialize(value),
+          type: "bucket_objects_copy",
+        };
+      case "bucket_objects_move":
+        return {
+          ...AuditLogEventBucketObjectsMoveVariantSerializer.serialize(value),
+          type: "bucket_objects_move",
+        };
       case "port_forward":
         return {
           ...AuditLogEventPortForwardVariantSerializer.serialize(value),
@@ -1695,6 +2063,11 @@ export const AuditLogEventSerializer = {
             value
           ),
           type: "service_account_credentials_issued",
+        };
+      case "kafka_data_plane":
+        return {
+          ...AuditLogEventKafkaDataPlaneVariantSerializer.serialize(value),
+          type: "kafka_data_plane",
         };
       case "red_team_repository_registered":
         return {
@@ -1846,6 +2219,41 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventSftpKeyRevokedVariantSerializer.serialize(value),
           type: "sftp_key_revoked",
         };
+      case "managed_postgresql_identity_login_enrolled":
+        return {
+          ...AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariantSerializer.serialize(
+            value
+          ),
+          type: "managed_postgresql_identity_login_enrolled",
+        };
+      case "managed_postgresql_identity_login_unenrolled":
+        return {
+          ...AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariantSerializer.serialize(
+            value
+          ),
+          type: "managed_postgresql_identity_login_unenrolled",
+        };
+      case "managed_postgresql_identity_role_password_cleared":
+        return {
+          ...AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariantSerializer.serialize(
+            value
+          ),
+          type: "managed_postgresql_identity_role_password_cleared",
+        };
+      case "managed_postgresql_temporary_password_issued":
+        return {
+          ...AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariantSerializer.serialize(
+            value
+          ),
+          type: "managed_postgresql_temporary_password_issued",
+        };
+      case "managed_postgresql_temporary_password_revoked":
+        return {
+          ...AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariantSerializer.serialize(
+            value
+          ),
+          type: "managed_postgresql_temporary_password_revoked",
+        };
       case "yggdrasil_process":
         return {
           ...AuditLogEventYggdrasilProcessVariantSerializer.serialize(value),
@@ -1860,6 +2268,16 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventVirtualDesktopTransportVariantSerializer.serialize(value),
           type: "virtual_desktop_transport",
+        };
+      case "virtual_desktop_channel_rules":
+        return {
+          ...AuditLogEventVirtualDesktopChannelRulesVariantSerializer.serialize(value),
+          type: "virtual_desktop_channel_rules",
+        };
+      case "virtual_desktop_channel":
+        return {
+          ...AuditLogEventVirtualDesktopChannelVariantSerializer.serialize(value),
+          type: "virtual_desktop_channel",
         };
       case "access_request_created":
         return {
@@ -2032,10 +2450,77 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventMcpToolCallVariantSerializer.serialize(value),
           type: "mcp_tool_call",
         };
+      case "mcp_gateway_call":
+        return {
+          ...AuditLogEventMcpGatewayCallVariantSerializer.serialize(value),
+          type: "mcp_gateway_call",
+        };
+      case "federation_peer_call":
+        return {
+          ...AuditLogEventFederationPeerCallVariantSerializer.serialize(value),
+          type: "federation_peer_call",
+        };
       case "security_rule_changed":
         return {
           ...AuditLogEventSecurityRuleChangedVariantSerializer.serialize(value),
           type: "security_rule_changed",
+        };
+      case "cve_rule_changed":
+        return {
+          ...AuditLogEventCveRuleChangedVariantSerializer.serialize(value),
+          type: "cve_rule_changed",
+        };
+      case "workload_vulnerabilities_exported":
+        return {
+          ...AuditLogEventWorkloadVulnerabilitiesExportedVariantSerializer.serialize(
+            value
+          ),
+          type: "workload_vulnerabilities_exported",
+        };
+      case "mcp_server_changed":
+        return {
+          ...AuditLogEventMcpServerChangedVariantSerializer.serialize(value),
+          type: "mcp_server_changed",
+        };
+      case "tags_rewrite":
+        return {
+          ...AuditLogEventTagsRewriteVariantSerializer.serialize(value),
+          type: "tags_rewrite",
+        };
+      case "egress_list_changed":
+        return {
+          ...AuditLogEventEgressListChangedVariantSerializer.serialize(value),
+          type: "egress_list_changed",
+        };
+      case "egress_item_reviewed":
+        return {
+          ...AuditLogEventEgressItemReviewedVariantSerializer.serialize(value),
+          type: "egress_item_reviewed",
+        };
+      case "egress_organization_list_changed":
+        return {
+          ...AuditLogEventEgressOrganizationListChangedVariantSerializer.serialize(value),
+          type: "egress_organization_list_changed",
+        };
+      case "egress_environment_list_changed":
+        return {
+          ...AuditLogEventEgressEnvironmentListChangedVariantSerializer.serialize(value),
+          type: "egress_environment_list_changed",
+        };
+      case "egress_offer_accepted":
+        return {
+          ...AuditLogEventEgressOfferAcceptedVariantSerializer.serialize(value),
+          type: "egress_offer_accepted",
+        };
+      case "egress_entry_expiring":
+        return {
+          ...AuditLogEventEgressEntryExpiringVariantSerializer.serialize(value),
+          type: "egress_entry_expiring",
+        };
+      case "egress_entry_expired":
+        return {
+          ...AuditLogEventEgressEntryExpiredVariantSerializer.serialize(value),
+          type: "egress_entry_expired",
         };
       default:
         return value;

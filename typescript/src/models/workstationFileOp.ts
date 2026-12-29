@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** Which IDE file operation a [`WorkstationFileAccessLog`] records. */
+/** Which IDE file operation a `WorkstationFileAccessLog` records. */
 export const WorkstationFileOp = {
   Read: "read",
   Write: "write",

@@ -5,12 +5,7 @@ import {
   type VirtualMachineImageCatalogImage,
   VirtualMachineImageCatalogImageSerializer,
 } from "./virtualMachineImageCatalogImage.js";
-/**
- * An image source and the images it offers.
- *
- * Carries no endpoint, bucket or credential: where the platform keeps its
- * images is not a tenant's business.
- */
+/** An image source and the images it offers. */
 export interface VirtualMachineImageCatalogSource {
   images: VirtualMachineImageCatalogImage[];
   /** Sent back as `image_source_ref` when creating the VM. */

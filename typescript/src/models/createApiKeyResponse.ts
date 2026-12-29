@@ -4,7 +4,7 @@ import { decodeDateTime, decodeList, decodeObject, decodeString } from "../decod
 
 export interface CreateApiKeyResponse {
   createdAt: Date;
-  /** The data tags bound to the key (ADR-0098). */
+  /** The data tags bound to the key. */
   dataTags?: string[] | undefined;
   expiresAt?: Date | null | undefined;
   id: string;

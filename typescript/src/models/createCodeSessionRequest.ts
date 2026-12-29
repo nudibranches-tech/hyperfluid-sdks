@@ -1,6 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type CodeHandoffInput, CodeHandoffInputSerializer } from "./codeHandoffInput.js";
 import {
   type CodePermissionModeDto,
@@ -14,15 +20,10 @@ import {
   type CodeVisibilityDto,
   CodeVisibilityDtoSerializer,
 } from "./codeVisibilityDto.js";
-import {
-  type MessageAttachment,
-  MessageAttachmentSerializer,
-} from "./messageAttachment.js";
 
 export interface CreateCodeSessionRequest {
   /** opencode agent (`build`, `plan`…). */
   agent?: string | null | undefined;
-  attachments?: MessageAttachment[] | undefined;
   /** One of the model's `efforts`. */
   effort?: string | null | undefined;
   handoff?: CodeHandoffInput | null | undefined;
@@ -33,9 +34,16 @@ export interface CreateCodeSessionRequest {
   profile?: string | null | undefined;
   /**
    * The first prompt; it also names the session and its working branch.
-   * Empty with `handoff`, which brings its own.
+   * Empty with `handoff`, which brings its own, or with `prompt_follows`.
    */
   prompt?: string | undefined;
+  /**
+   * The first prompt carries files, which can only be uploaded to a session
+   * that exists: `prompt` still names the session, but is not queued or
+   * recorded here, and the caller sends it (with the files' references) to
+   * the new session once they are uploaded.
+   */
+  promptFollows?: boolean | undefined;
   /**
    * At most 10, on any hosts; empty = a scratch sandbox with an empty
    * workspace. The first is the primary one.
@@ -51,13 +59,13 @@ export const CreateCodeSessionRequestSerializer = {
     return {
       ...extraProperties(json, [
         "agent",
-        "attachments",
         "effort",
         "handoff",
         "model",
         "permission_mode",
         "profile",
         "prompt",
+        "prompt_follows",
         "repositories",
         "visibility",
       ]),
@@ -65,16 +73,6 @@ export const CreateCodeSessionRequestSerializer = {
         json["agent"] != null
           ? decodeString(json["agent"], path, "agent")
           : json["agent"],
-      attachments:
-        json["attachments"] != null
-          ? decodeList(
-              json["attachments"],
-              path,
-              "attachments",
-              (item: any, p: string, i: number) =>
-                MessageAttachmentSerializer.parse(item, decodePath(p, i))
-            )
-          : undefined,
       effort:
         json["effort"] != null
           ? decodeString(json["effort"], path, "effort")
@@ -100,6 +98,10 @@ export const CreateCodeSessionRequestSerializer = {
           : json["profile"],
       prompt:
         json["prompt"] != null ? decodeString(json["prompt"], path, "prompt") : undefined,
+      promptFollows:
+        json["prompt_follows"] != null
+          ? decodeBoolean(json["prompt_follows"], path, "prompt_follows")
+          : undefined,
       repositories:
         json["repositories"] != null
           ? decodeList(
@@ -124,23 +126,17 @@ export const CreateCodeSessionRequestSerializer = {
     return {
       ...extraProperties(value, [
         "agent",
-        "attachments",
         "effort",
         "handoff",
         "model",
         "permissionMode",
         "profile",
         "prompt",
+        "promptFollows",
         "repositories",
         "visibility",
       ]),
       agent: value.agent,
-      attachments:
-        value.attachments != null
-          ? value.attachments.map((item: any) =>
-              MessageAttachmentSerializer.serialize(item)
-            )
-          : undefined,
       effort: value.effort,
       handoff:
         value.handoff != null
@@ -153,6 +149,7 @@ export const CreateCodeSessionRequestSerializer = {
           : value.permissionMode,
       profile: value.profile,
       prompt: value.prompt,
+      prompt_follows: value.promptFollows,
       repositories:
         value.repositories != null
           ? value.repositories.map((item: any) =>

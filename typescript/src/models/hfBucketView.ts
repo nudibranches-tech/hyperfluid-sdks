@@ -1,42 +1,53 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type BucketTagsView, BucketTagsViewSerializer } from "./bucketTagsView.js";
 import { type ResourceOrigin, ResourceOriginSerializer } from "./resourceOrigin.js";
 
 export interface HfBucketView {
-  /** RFC 3339 timestamp of when the HFBucket CR was created in the cluster. */
+  /** RFC 3339 timestamp of when the bucket was created. */
   createdAt?: string | null | undefined;
   /**
-   * True once the bucket is being deleted (the HFBucket has a
-   * `deletionTimestamp`) and the operator's finalizer has not let it go
-   * yet: whatever `ready` says, the bucket is on its way out.
+   * True once the bucket is being deleted and is not gone yet: whatever `ready` says, the bucket
+   * is on its way out.
    */
   deleting?: boolean | undefined;
   harborName: string;
   name: string;
   namespace: string;
+  /** Object count from the same reading. Absent likewise. */
+  objectCount?: number | null | undefined;
   /**
-   * True when the bucket's grant on its backend is gone (ADR-0048 D4, the
-   * HFBucket's `GrantRevoked` condition): the bucket is kept and readable,
+   * The quota applied to the bucket, in GB: its own, otherwise its storage
+   * zone's default, capped by the organization's grant on that zone. Absent
+   * when there is none, or when the zone's default could not be read.
+   */
+  quotaGb?: number | null | undefined;
+  /**
+   * True when the bucket's grant on its backend is gone: the bucket is kept and readable,
    * but writes are refused and nothing new is created on it.
    */
   readOnly?: boolean | undefined;
   /**
-   * Why the bucket is read-only: the `GrantRevoked` condition's message,
-   * in the operator's words (it names CRD fields). Secondary detail: a
-   * tenant-facing UI words `read_only_reason_code` instead.
+   * Why the bucket is read-only, in the platform's words. For a message shown to users, use
+   * `read_only_reason_code` instead.
    */
   readOnlyReason?: string | null | undefined;
   /**
    * The `GrantRevoked` condition's reason, a stable code for why the
    * bucket is read-only: `NoGrant`, `HarborNotGranted`, `DuplicateGrant`,
    * `BackendNotFound`, `PlatformBackend`, `SharedIsolationNotAccepted`
-   * (the operator's `GrantRefusal` reasons), or `GrantRevoked` when it
+   * (the platform's `GrantRefusal` reasons), or `GrantRevoked` when it
    * gave none.
    */
   readOnlyReasonCode?: string | null | undefined;
-  /** True when the operator has marked the bucket as Ready in `.status`. */
+  /** True when the platform has marked the bucket as Ready in `.status`. */
   ready: boolean;
   /**
    * The `Ready` condition's reason (`BucketProvisioned`, `NotGranted`,
@@ -44,6 +55,13 @@ export interface HfBucketView {
    * bucket from one still provisioning.
    */
   readyReason?: string | null | undefined;
+  /**
+   * Bytes the bucket holds on its backend, unfinished multipart uploads
+   * and noncurrent versions included, as the platform's usage sweep last
+   * read it (every 15 minutes). Absent until the bucket has a reading less
+   * than an hour old.
+   */
+  sizeBytes?: number | null | undefined;
   source?: ResourceOrigin | null | undefined;
   statusMessage?: string | null | undefined;
   tags?: BucketTagsView | undefined;
@@ -52,12 +70,12 @@ export interface HfBucketView {
   /**
    * The zone's display name, from the backend catalogue — present even
    * while the zone is not granted (and so absent from the zone list).
-   * `None` when no backend serves the zone any more.
+   * Absent when no backend serves the zone any more.
    */
   zoneName?: string | null | undefined;
   /**
    * The zone backend's free-form tier label (`spec.tier`), from the same
-   * catalogue; `None` when it has none or no backend serves the zone.
+   * catalogue; absent when it has none or no backend serves the zone.
    */
   zoneTier?: string | null | undefined;
 }
@@ -73,11 +91,14 @@ export const HfBucketViewSerializer = {
         "harbor_name",
         "name",
         "namespace",
+        "object_count",
+        "quota_gb",
         "read_only",
         "read_only_reason",
         "read_only_reason_code",
         "ready",
         "ready_reason",
+        "size_bytes",
         "source",
         "status_message",
         "tags",
@@ -96,6 +117,14 @@ export const HfBucketViewSerializer = {
       harborName: decodeString(json["harbor_name"], path, "harbor_name"),
       name: decodeString(json["name"], path, "name"),
       namespace: decodeString(json["namespace"], path, "namespace"),
+      objectCount:
+        json["object_count"] != null
+          ? decodeInteger(json["object_count"], path, "object_count")
+          : json["object_count"],
+      quotaGb:
+        json["quota_gb"] != null
+          ? decodeInteger(json["quota_gb"], path, "quota_gb")
+          : json["quota_gb"],
       readOnly:
         json["read_only"] != null
           ? decodeBoolean(json["read_only"], path, "read_only")
@@ -113,6 +142,10 @@ export const HfBucketViewSerializer = {
         json["ready_reason"] != null
           ? decodeString(json["ready_reason"], path, "ready_reason")
           : json["ready_reason"],
+      sizeBytes:
+        json["size_bytes"] != null
+          ? decodeInteger(json["size_bytes"], path, "size_bytes")
+          : json["size_bytes"],
       source:
         json["source"] != null
           ? ResourceOriginSerializer.parse(json["source"], decodePath(path, "source"))
@@ -145,11 +178,14 @@ export const HfBucketViewSerializer = {
         "harborName",
         "name",
         "namespace",
+        "objectCount",
+        "quotaGb",
         "readOnly",
         "readOnlyReason",
         "readOnlyReasonCode",
         "ready",
         "readyReason",
+        "sizeBytes",
         "source",
         "statusMessage",
         "tags",
@@ -162,11 +198,14 @@ export const HfBucketViewSerializer = {
       harbor_name: value.harborName,
       name: value.name,
       namespace: value.namespace,
+      object_count: value.objectCount,
+      quota_gb: value.quotaGb,
       read_only: value.readOnly,
       read_only_reason: value.readOnlyReason,
       read_only_reason_code: value.readOnlyReasonCode,
       ready: value.ready,
       ready_reason: value.readyReason,
+      size_bytes: value.sizeBytes,
       source:
         value.source != null
           ? ResourceOriginSerializer.serialize(value.source)

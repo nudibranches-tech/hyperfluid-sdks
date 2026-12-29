@@ -3,10 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type AvailableImage, AvailableImageSerializer } from "./availableImage.js";
 import { type ResolvedImage, ResolvedImageSerializer } from "./resolvedImage.js";
-/**
- * Current state of a Git image source. History lives in the console
- * database, never here.
- */
+/** Current state of a Git image source. */
 export interface ImageSourceStatus {
   available?: AvailableImage | null | undefined;
   /** sha256 of the resolved entry; only a change rolls the app out. */
@@ -21,15 +18,9 @@ export interface ImageSourceStatus {
   lastAppliedAt?: string | null | undefined;
   /** Last check attempt (RFC 3339), successful or not. */
   lastAttemptAt?: string | null | undefined;
-  /**
-   * `hyperfluid.nudibranches.tech/check-requested-at` annotation the
-   * operator last acted on.
-   */
+  /** The last check request the platform handled. */
   lastObservedCheckRequestedAt?: string | null | undefined;
-  /**
-   * `hyperfluid.nudibranches.tech/sync-requested-at` annotation the
-   * operator last acted on.
-   */
+  /** The last sync request the platform handled. */
   lastObservedSyncRequestedAt?: string | null | undefined;
   /** Last successful check (RFC 3339), changed or not. */
   lastSyncedAt?: string | null | undefined;

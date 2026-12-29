@@ -7,7 +7,7 @@ import {
 } from "./workstationTerminalCommandLog.js";
 /**
  * A command line submitted in a dev workstation terminal. Same audience
- * and same exclusion as [`Self::WorkstationAgentRequest`].
+ * and same exclusion as `WorkstationAgentRequest`.
  */
 export interface AuditLogEventWorkstationTerminalCommandVariant {
   data: WorkstationTerminalCommandLog;

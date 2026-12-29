@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
- * What a flavor resolves to on the pod, as the operator renders it —
+ * What a flavor resolves to on the pod, as the platform renders it —
  * request = limit on each container, and the data-root PVC size.
  */
 export interface RunnerResourcesDto {

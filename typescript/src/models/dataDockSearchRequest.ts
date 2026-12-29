@@ -1,6 +1,16 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeList, decodeObject, decodeString } from "../decode.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
+  type DataDockSearchFilter,
+  DataDockSearchFilterSerializer,
+} from "./dataDockSearchFilter.js";
 /**
  * Curated request: the Bifrost hybrid-search knobs (fusion strategy,
  * per-leg candidate limits, precomputed vectors, column weights) stay behind
@@ -11,19 +21,17 @@ export interface DataDockSearchRequest {
   catalog: string;
   /** Text columns the index is built over. */
   columns: string[];
+  /**
+   * Optional conditions on columns of the table, at most 20. A result meets
+   * all of them.
+   */
+  filters?: DataDockSearchFilter[] | null | undefined;
   /** Final number of results (default 20, max 100). */
   limit?: number | null | undefined;
   /**
    * Optional byte budget for the returned records. Whole records are dropped from
    * the tail of the ranking until the set fits, while `total` keeps reporting how
    * many matched — so a caller can tell a bounded set from an exhausted one.
-   *
-   * Why a byte budget as well as `limit`: rows have no fixed size, so a count
-   * cannot express "fit in what I can read". A dozen hits are a few kilobytes on a
-   * corpus of notes and 60 KB on a corpus of PDFs. The budget belongs to the
-   * consumer — how much context it has — rather than to the data (#3234).
-   *
-   * Omit it for the previous behaviour: unbounded, however large the documents are.
    */
   maxBytes?: number | null | undefined;
   /** Text to search for; used for both keyword (BM25) and semantic legs. */
@@ -31,7 +39,7 @@ export interface DataDockSearchRequest {
   /**
    * Columns each returned record carries; defaults to `columns`. List what a
    * reader needs beside the searched text, such as a document name or an id.
-   * A row's `rls_labels` are never returned (#3788).
+   * A row's `rls_labels` are never returned.
    */
   returnColumns?: string[] | null | undefined;
   /** Schema containing the table. */
@@ -48,6 +56,7 @@ export const DataDockSearchRequestSerializer = {
       ...extraProperties(json, [
         "catalog",
         "columns",
+        "filters",
         "limit",
         "max_bytes",
         "query",
@@ -62,6 +71,16 @@ export const DataDockSearchRequestSerializer = {
         "columns",
         (item: any, p: string, i: number) => decodeString(item, p, i)
       ),
+      filters:
+        json["filters"] != null
+          ? decodeList(
+              json["filters"],
+              path,
+              "filters",
+              (item: any, p: string, i: number) =>
+                DataDockSearchFilterSerializer.parse(item, decodePath(p, i))
+            )
+          : json["filters"],
       limit:
         json["limit"] != null
           ? decodeInteger(json["limit"], path, "limit")
@@ -90,6 +109,7 @@ export const DataDockSearchRequestSerializer = {
       ...extraProperties(value, [
         "catalog",
         "columns",
+        "filters",
         "limit",
         "maxBytes",
         "query",
@@ -99,6 +119,12 @@ export const DataDockSearchRequestSerializer = {
       ]),
       catalog: value.catalog,
       columns: value.columns,
+      filters:
+        value.filters != null
+          ? value.filters.map((item: any) =>
+              DataDockSearchFilterSerializer.serialize(item)
+            )
+          : value.filters,
       limit: value.limit,
       max_bytes: value.maxBytes,
       query: value.query,

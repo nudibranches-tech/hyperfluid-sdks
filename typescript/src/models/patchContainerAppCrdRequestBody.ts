@@ -48,6 +48,7 @@ import {
   type VolumeBackupInput,
   VolumeBackupInputSerializer,
 } from "./volumeBackupInput.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface PatchContainerAppCrdRequestBody {
   /**
@@ -117,6 +118,7 @@ export interface PatchContainerAppCrdRequestBody {
    */
   customDomains?: CustomDomainInput[] | null | undefined;
   customResources?: CustomResourceInput | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   /**
    * Stop (`false`) or start (`true`) the application. `false` scales the
    * workload to zero while keeping `replicas` in the spec; `true` runs that
@@ -169,29 +171,17 @@ export interface PatchContainerAppCrdRequestBody {
    * Persistent volumes attached to the container. PATCH semantics: `null`
    * (omit) leaves existing entries alone; an empty array removes every
    * entry from the spec; a non-empty array replaces the full list.
-   *
-   * Note: removing an entry does NOT delete the underlying PVC. The
-   * operator surfaces `PersistenceReady=False` (`OrphanPersistenceVolumes`)
-   * listing the now-unreferenced PVCs and leaves them intact so data is
-   * never lost by accident. The only way to release the volumes is to
-   * delete the `ContainerApp` itself, at which point owner-reference GC
-   * releases the underlying PVs per the StorageClass `reclaimPolicy`.
-   *
-   * `size` and `storageClass` are immutable per entry —
-   * the operator surfaces `PersistenceReady=False` (`ImmutablePersistenceChanged`)
-   * and refuses to apply the workload until the change is reverted. Adding
-   * or removing entries is allowed (subject to the orphan behavior above).
    */
   persistence?: PersistenceInput[] | null | undefined;
   placement?: PlacementEditDto | null | undefined;
   /**
    * **Deprecated — use `ports`.** On an app without `ports` it becomes the
    * app's single `http` port; once the app has `ports` it is ignored. It is
-   * never written to the CR itself.
+   * never stored on the app itself.
    */
   port?: number | null | undefined;
   /**
-   * Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this
+   * Turn port forwarding on (`true`) or off (`false`) for this
    * app: while on, principals holding `container_app:port_forward` on it can
    * open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`.
    * Omit to leave it unchanged. `true` is refused with 403
@@ -241,6 +231,7 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "cron_job",
         "custom_domains",
         "custom_resources",
+        "egress",
         "enabled",
         "env",
         "expose_to_internet",
@@ -356,6 +347,10 @@ export const PatchContainerAppCrdRequestBodySerializer = {
               decodePath(path, "custom_resources")
             )
           : json["custom_resources"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       enabled:
         json["enabled"] != null
           ? decodeBoolean(json["enabled"], path, "enabled")
@@ -529,6 +524,7 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "cronJob",
         "customDomains",
         "customResources",
+        "egress",
         "enabled",
         "env",
         "exposeToInternet",
@@ -587,6 +583,10 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         value.customResources != null
           ? CustomResourceInputSerializer.serialize(value.customResources)
           : value.customResources,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       enabled: value.enabled,
       env:
         value.env != null

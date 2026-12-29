@@ -4,7 +4,7 @@ import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 
 export interface AccountCredential {
   createdAt?: Date | null | undefined;
-  /** Keycloak credential id, the argument of its `delete_credential` action. */
+  /** Id of the credential, the argument of the `delete_credential` account action. */
   id: string;
   label?: string | null | undefined;
 }

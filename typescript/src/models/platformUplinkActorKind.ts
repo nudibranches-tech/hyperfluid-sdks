@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** Who wrote a [`PlatformUplinkEventLog`]. */
+/** Who wrote a `PlatformUplinkEventLog`. */
 export const PlatformUplinkActorKind = {
   PlatformAdmin: "platform_admin",
   Uplink: "uplink",

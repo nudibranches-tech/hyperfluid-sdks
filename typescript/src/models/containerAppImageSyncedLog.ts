@@ -12,7 +12,7 @@ export interface ContainerAppImageSyncedLog {
   /** Branch, or the tag the pattern selected. */
   gitRef?: string | null | undefined;
   image: string;
-  /** Image reference that ran before, `None` for the first sync. */
+  /** Image reference that ran before, absent for the first sync. */
   previousImage?: string | null | undefined;
   /** `<provider>:<repository>`. */
   repository: string;

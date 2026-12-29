@@ -34,6 +34,10 @@ import {
   RefreshCredentialsSummarySerializer,
 } from "../models/refreshCredentialsSummary.js";
 import {
+  type SetPipelineEgressRequest,
+  SetPipelineEgressRequestSerializer,
+} from "../models/setPipelineEgressRequest.js";
+import {
   type SetPipelineOffPeakRequest,
   SetPipelineOffPeakRequestSerializer,
 } from "../models/setPipelineOffPeakRequest.js";
@@ -89,6 +93,12 @@ export interface PipelinesListOptions {
    * every name.
    */
   search?: string | undefined;
+  /**
+   * Exact, case-sensitive match on the pipeline name. Pipelines of two
+   * harbors may share a name: add `harbor_id` to name one of them. Absent
+   * matches every name.
+   */
+  name?: string | undefined;
   /** Filter by suspend state. Absent behaves like `all`. */
   status?: PipelineStatusFilter | undefined;
   /**
@@ -201,6 +211,7 @@ export class Pipelines {
     request.setQueryParam("page", options?.page);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("search", options?.search);
+    request.setQueryParam("name", options?.name);
     request.setQueryParam("status", options?.status);
     request.setQueryParam("harbor_id", options?.harborId);
     request.setQueryParam("sort", options?.sort);
@@ -352,9 +363,29 @@ export class Pipelines {
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
+  /** Replace the egress lists attached to a pipeline, of any type. Allowed while a run is in progress. */
+  public updateEgress(
+    organizationId: string,
+    pipelineId: string,
+    setPipelineEgressRequest: SetPipelineEgressRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "PUT",
+      "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("pipeline_id", pipelineId, "simple", false);
+    request.setBody(
+      SetPipelineEgressRequestSerializer.serialize(setPipelineEgressRequest)
+    );
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
   /**
    * Restrict a pipeline to the platform's off-peak windows, or lift the
-   * restriction (ADR-0084 D17).
+   * restriction.
    *
    * A separate route rather than a field of the pipeline PATCH: that body is
    * applied as stated, so an omitted field there means "automatic", and a
@@ -380,19 +411,11 @@ export class Pipelines {
   }
 
   /**
-   * Re-resolves S3 credentials for every S3 connection in the pipeline CRD and
-   * patches the CRD `spec.pipelineConfig.raw`. Intended to be called after an
-   * org has migrated off a legacy DataDock to the shared per-Org RGW (#2228) so
-   * scheduled pipeline runs pick up the new credentials without operator
-   * recreating the pipeline.
+   * Refresh the S3 credentials of every S3 connection of a pipeline. `409` while
+   * the pipeline has a run in progress.
    *
-   * Returns:
-   * - `200` with the per-connection backing sources on success
-   * - `404` if neither the DB row nor the CRD for the pipeline exists
-   * - `409` if the pipeline currently has a run in `Running` status — swapping
-   *    creds out from under a running task would corrupt the in-flight transfer
-   * - `409` if the pipeline's CR runs outside its environment's namespace, where
-   *    no refresh can reach it; deleting the pipeline and creating it again can
+   * Call it when the storage credentials of the organization changed, so that the scheduled runs use
+   * the new ones.
    */
   public refreshCredentials(
     organizationId: string,
@@ -531,10 +554,6 @@ export class Pipelines {
    * the status it has and is NOT returned, so the reply is the rows actually created
    * and a `200 []` means every key was already there. This route cannot promote an
    * existing ref.
-   *
-   * On the external router the batch must name exactly one pipeline and must not be
-   * empty — that is the resource the request is authorized against — and a body that
-   * breaks either rule answers 422 without reaching the authorization decision.
    */
   public createManyRefs(
     createRefRequest: CreateRefRequest[],
@@ -568,7 +587,7 @@ export class Pipelines {
     return request.send(this.requestCtx, RefSerializer.parse, requestOptions);
   }
 
-  /** Creates a pipeline CRD using the new V2 API with discriminated union */
+  /** Create a pipeline. The configuration is a union discriminated by pipeline type. */
   public create(
     createPipelineRequestV2: CreatePipelineRequestV2,
     requestOptions?: RequestOptions

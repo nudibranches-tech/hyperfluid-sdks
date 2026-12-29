@@ -2,7 +2,7 @@
 import { decodeString } from "../decode.js";
 /**
  * The kinds an in-place edit writes: the functional items the drafted Spec carries, and on the
- * technical half the entities (with their fields) and the decisions (UX revision W3-E).
+ * technical half the entities (with their fields) and the decisions.
  */
 export const EditKind = {
   Need: "need",

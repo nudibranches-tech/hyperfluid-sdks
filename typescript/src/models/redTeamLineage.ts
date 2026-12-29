@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** Decided at admission and stored (D9). */
+/** Decided at admission and stored. */
 export const RedTeamLineage = {
   Tracked: "tracked",
   AdHoc: "ad_hoc",

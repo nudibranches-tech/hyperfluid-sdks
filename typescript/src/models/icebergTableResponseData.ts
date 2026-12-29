@@ -14,11 +14,7 @@ import {
 import { type ResourceSource, ResourceSourceSerializer } from "./resourceSource.js";
 
 export interface IcebergTableResponseData {
-  /**
-   * Metadata annotations copied from the CRD when `source = Crd`. The UI
-   * surfaces well-known keys (e.g. `hyperfluid.nudibranches.tech/source`,
-   * `hyperfluid.nudibranches.tech/pipeline`) as coloured badges.
-   */
+  /** Annotations of the table when `source = Crd`. */
   annotations: { [key: string]: string };
   createdAt: Date;
   creatorId: string;

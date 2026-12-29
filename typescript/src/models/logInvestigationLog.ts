@@ -21,7 +21,7 @@ export interface LogInvestigationLog {
    * `oauth_id` names them; the run's owner for a run-scoped action.
    */
   ownerId?: string | null | undefined;
-  /** `None` for a purge, which names no single run. */
+  /** Absent for a purge, which names no single run. */
   runId?: string | null | undefined;
   /** `container_app`, `managed_postgresql`, `organization`. */
   subjectKind?: string | null | undefined;

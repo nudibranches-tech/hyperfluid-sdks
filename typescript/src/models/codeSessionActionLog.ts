@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
  * Audit payload for a write on a Code session by someone other than its
- * owner (ADR-0074).
+ * owner.
  */
 export interface CodeSessionActionLog {
   /** `delete`, `fork`. */

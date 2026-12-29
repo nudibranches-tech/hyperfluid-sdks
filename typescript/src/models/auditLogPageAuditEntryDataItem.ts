@@ -14,16 +14,16 @@ import { type AuditEntryKind, AuditEntryKindSerializer } from "./auditEntryKind.
 import { type AuditLogEvent, AuditLogEventSerializer } from "./auditLogEvent.js";
 /** One row in the unified audit log; a query and an event share the same columns. */
 export interface AuditLogPageAuditEntryDataItem {
-  /** The OPA operation for an event (`GetObject`, …); `None` for a query row. */
+  /** The authorized operation for an event (`GetObject`, …); absent for a query row. */
   action?: string | null | undefined;
   actorKind: AuditActorKind | (string & {});
-  /** Overall verdict; `None` when no boolean decision contributed one (filter-only). */
+  /** Overall verdict; absent when no boolean decision contributed one (filter-only). */
   allow?: boolean | null | undefined;
   /** `context.source` — the client that submitted the query (`trino-cli`, `bifrost`, …). */
   clientSource?: string | null | undefined;
   /**
    * The submitting Hyperfluid client's own id for the statement (tinyQuery
-   * history id, Bifrost access-event `query_id`); `None` for other clients.
+   * history id, Bifrost access-event `query_id`); absent for other clients.
    */
   clientTraceTag?: string | null | undefined;
   /** `catalog.schema.table.column`, from `metadata.tables[].columns[]`. */
@@ -31,7 +31,7 @@ export interface AuditLogPageAuditEntryDataItem {
   completedAt?: Date | null | undefined;
   cpuTimeMs?: number | null | undefined;
   dataDockId?: string | null | undefined;
-  /** Number of OPA decisions compacted into a query row; `None` for events. */
+  /** Number of access decisions compacted into a query row; absent for events. */
   decisionCount?: number | null | undefined;
   errorCode?: string | null | undefined;
   event?: AuditLogEvent | null | undefined;
@@ -59,8 +59,8 @@ export interface AuditLogPageAuditEntryDataItem {
   outputRows?: number | null | undefined;
   peakMemoryBytes?: number | null | undefined;
   /**
-   * Set only when `actor_kind` is `platform` — the provisioned client's
-   * Keycloak `client_id` (`<dock>-bifrost-sa`, `<org>-storage-sa`, …).
+   * Set only when `actor_kind` is `platform`: the client id of the platform component
+   * (`<dock>-bifrost-sa`, `<org>-storage-sa`, …).
    */
   platformClientId?: string | null | undefined;
   /** `FINISHED` / `FAILED` (Trino's own `QueryState`, passed through verbatim). */
@@ -80,8 +80,8 @@ export interface AuditLogPageAuditEntryDataItem {
   source?: string | null | undefined;
   /**
    * The rest of this block is populated only once the Trino query-completion
-   * listener's event has landed for this query (ADR-0040 roadmap item 4) —
-   * `None`/empty on a query row until then, and always `None`/empty on an
+   * listener's event has landed for this query —
+   * absent/empty on a query row until then, and always absent/empty on an
    * event row (the `access_events` branch of the union projects NULLs).
    */
   sql?: string | null | undefined;

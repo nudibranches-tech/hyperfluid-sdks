@@ -17,7 +17,7 @@ import {
 export interface ContainerAppArgocdResponse {
   application?: ArgocdApplicationDetail | null | undefined;
   state: ContainerAppArgocdState | (string & {});
-  /** Read from the ContainerApp CR, with no call to Argo CD. */
+  /** Name of the Argo CD application that tracks this app. Absent when none does. */
   trackedInstance?: string | null | undefined;
   unresolvedReason?: (ArgocdUnresolvedReason | (string & {})) | null | undefined;
 }

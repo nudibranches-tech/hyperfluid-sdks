@@ -13,7 +13,7 @@ export interface ServiceRef {
    * Immutable UID of the endpoint object this link was authorised for. The
    * console stamps it for an `HfVirtualMachine` or `DevWorkstation` endpoint,
    * so a later object that reuses the name never inherits the link
-   * (`EndpointReplaced`). Absent on a link created by hand: the operator then
+   * (`EndpointReplaced`). Absent on a link created by hand: the platform then
    * pins the UID it first resolves in `status.resolved*Uid`.
    */
   uid?: string | null | undefined;

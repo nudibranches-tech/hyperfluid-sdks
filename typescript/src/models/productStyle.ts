@@ -10,7 +10,7 @@ import {
 import { type StyleApplyRef, StyleApplyRefSerializer } from "./styleApplyRef.js";
 /** Where a product stands against the catalog Style, read from its `main`. */
 export interface ProductStyle {
-  /** The version whose `theme.css` is on `main`, byte for byte (D5). */
+  /** The version whose `theme.css` is on `main`, byte for byte. */
   applied?: number | null | undefined;
   /** The newest published version. */
   latest?: number | null | undefined;

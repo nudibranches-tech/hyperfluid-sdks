@@ -12,10 +12,12 @@ import {
   type ResourceRequirementsSpec,
   ResourceRequirementsSpecSerializer,
 } from "./resourceRequirementsSpec.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface PatchHfRabbitMqCrdRequestBody {
-  /** Optional description (DB-only, not in CRD). */
+  /** Optional description. */
   description?: string | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   /** RabbitMQ container image. */
   image?: string | null | undefined;
   /** Plugins to enable, from the fixed allowlist. Replaces the current list. */
@@ -31,7 +33,7 @@ export interface PatchHfRabbitMqCrdRequestBody {
    * rejected with a 400.
    */
   storage?: string | null | undefined;
-  /** User-defined tags (DB-only, not in CRD). */
+  /** User-defined tags. */
   tags?: string[] | null | undefined;
 }
 
@@ -42,6 +44,7 @@ export const PatchHfRabbitMqCrdRequestBodySerializer = {
     return {
       ...extraProperties(json, [
         "description",
+        "egress",
         "image",
         "plugins",
         "replicas",
@@ -53,6 +56,10 @@ export const PatchHfRabbitMqCrdRequestBodySerializer = {
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       image:
         json["image"] != null
           ? decodeString(json["image"], path, "image")
@@ -95,6 +102,7 @@ export const PatchHfRabbitMqCrdRequestBodySerializer = {
     return {
       ...extraProperties(value, [
         "description",
+        "egress",
         "image",
         "plugins",
         "replicas",
@@ -103,6 +111,10 @@ export const PatchHfRabbitMqCrdRequestBodySerializer = {
         "tags",
       ]),
       description: value.description,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       image: value.image,
       plugins:
         value.plugins != null

@@ -26,7 +26,7 @@ export interface ObjectStorageReplicatedLog {
   failures: number;
   finishedAt: Date;
   objectsCopied: number;
-  /** Always [`OBJECT_REPLICATION_PRINCIPAL`]. */
+  /** Always `replication-manager`. */
   principal: string;
   /** The run's Job name. */
   run: string;

@@ -5,13 +5,8 @@ import {
   type DataDockCatalogKind,
   DataDockCatalogKindSerializer,
 } from "./dataDockCatalogKind.js";
-/**
- * Request body for `POST /api/v1/data-docks/{data_dock_id}/catalogs`.
- *
- * Declaratively applies a `TrinoCatalog` CRD in the dock namespace. Returns
- * immediately with 201; the operator reconciles asynchronously.
- * `wait_for_trino_catalog_ready` is **never** called.
- */
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+/** Request body for `POST /api/v1/data-docks/{data_dock_id}/catalogs`. */
 export interface CreateDataDockCatalogRequest {
   /**
    * `HFBucket` name that backs the Iceberg warehouse. Required when
@@ -23,19 +18,9 @@ export interface CreateDataDockCatalogRequest {
    * pointing at an **external** system. Required for every connector kind
    * the registry has a descriptor for, unless the kind is `Postgresql` and
    * `managed_postgresql_user_id` is given instead.
-   *
-   * One field for all 29 external connectors of epic #3559, rather than one
-   * optional field per connector: the bundle's *shape* is per-connector and
-   * lives in the registry
-   * (`GET /api/v1/organizations/{id}/trino/connectors`), not in this DTO.
-   *
-   * The console reads the secret once, here, only to validate it against
-   * that descriptor — so an unusable bundle is a 400 naming the field
-   * rather than a `Terminal` condition the user discovers minutes later.
-   * The value is never stored on the CR; the operator re-resolves it,
-   * org-scoped, at every reconcile.
    */
   connectionSecretName?: string | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   kind: DataDockCatalogKind;
   /**
    * Managed PostgreSQL user whose credentials back the catalog. Valid
@@ -44,19 +29,11 @@ export interface CreateDataDockCatalogRequest {
    * it for any other kind is a 400 rather than being ignored, so a
    * mistargeted request fails loudly instead of silently producing an
    * unconfigured catalog.
-   *
-   * Must be a read-only (`viewer`) user of a DBaaS cluster in the same
-   * organization, already synced on the cluster
-   * (`observed_permission_level = viewer`) — the console derives the
-   * connection secret from the user's CRD status, so arbitrary secrets
-   * can't be linked. Mirrors
-   * `CreatePostgresqlDataContainerRequestBody::managed_postgresql_user_id`.
    */
   managedPostgresqlUserId?: string | null | undefined;
   /**
-   * Catalog name — becomes both `metadata.name` and `spec.name` on the
-   * `TrinoCatalog` CR. Must be a K8s RFC1123 DNS label: lowercase
-   * alphanumeric + hyphens, no leading/trailing hyphens, ≤ 63 characters.
+   * Catalog name, an RFC1123 DNS label: lowercase alphanumeric + hyphens, no
+   * leading/trailing hyphens, ≤ 63 characters.
    */
   name: string;
   /**
@@ -75,6 +52,7 @@ export const CreateDataDockCatalogRequestSerializer = {
       ...extraProperties(json, [
         "bucket_name",
         "connection_secret_name",
+        "egress",
         "kind",
         "managed_postgresql_user_id",
         "name",
@@ -88,6 +66,10 @@ export const CreateDataDockCatalogRequestSerializer = {
         json["connection_secret_name"] != null
           ? decodeString(json["connection_secret_name"], path, "connection_secret_name")
           : json["connection_secret_name"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       kind: DataDockCatalogKindSerializer.parse(json["kind"], decodePath(path, "kind")),
       managedPostgresqlUserId:
         json["managed_postgresql_user_id"] != null
@@ -114,6 +96,7 @@ export const CreateDataDockCatalogRequestSerializer = {
       ...extraProperties(value, [
         "bucketName",
         "connectionSecretName",
+        "egress",
         "kind",
         "managedPostgresqlUserId",
         "name",
@@ -121,6 +104,10 @@ export const CreateDataDockCatalogRequestSerializer = {
       ]),
       bucket_name: value.bucketName,
       connection_secret_name: value.connectionSecretName,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       kind: DataDockCatalogKindSerializer.serialize(value.kind),
       managed_postgresql_user_id: value.managedPostgresqlUserId,
       name: value.name,

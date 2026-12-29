@@ -5,7 +5,7 @@ import { type CheckMethod, CheckMethodSerializer } from "./checkMethod.js";
 
 export interface LocalCheck {
   agentId: string;
-  /** Always `null` in v1 (`method: "source"`); serialized as `null`. */
+  /** Always `null` in v1 (`method: "source"`). */
   artifact?: string | null | undefined;
   invariant: string;
   method: CheckMethod | (string & {});

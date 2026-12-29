@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** Bifrost event outcome (ADR-0022 event contract `status` field). */
+/** Bifrost event outcome. */
 export const BifrostEventStatus = {
   Ok: "ok",
   Error: "error",

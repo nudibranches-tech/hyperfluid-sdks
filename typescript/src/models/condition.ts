@@ -22,12 +22,6 @@ export interface ConditionRequestAttributeEquals
  * An optional predicate that gates whether a grant applies, evaluated at
  * decision time against the principal's attributes (ABAC) or the request
  * context derived from the call's payload.
- *
- * The tagged representation lets new context sources be added without
- * reshaping stored grants. Matching is membership-based: a key may carry
- * multiple values (a user holding `region::occitanie` and `region::paris`, or
- * a create request tagging several labels), and the condition holds when
- * `value` is among them.
  */
 export type Condition =
   | ConditionPrincipalAttributeEquals

@@ -2,31 +2,11 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SecretRef, SecretRefSerializer } from "./secretRef.js";
-/**
- * SharePoint source configuration.
- *
- * The connector authenticates as an Entra ID (Azure AD) **application**, not as
- * a user: the client-credentials grant against the tenant's token endpoint,
- * exchanged for a Microsoft Graph token. That is the only shape that survives
- * an unattended nightly run, since it involves no refresh token to expire and
- * no user whose password rotation stops the pipeline.
- *
- * The app registration needs the `Sites.Read.All` application permission with
- * tenant admin consent — or, better scoped, `Sites.Selected` plus a per-site
- * grant on just the libraries being ingested.
- */
+/** SharePoint source configuration. */
 export interface SharePointSourceConfig {
   /** Application (client) ID of the app registration. */
   clientId: string;
-  /**
-   * The application's client secret, as a literal.
-   *
-   * Optional, and mutually exclusive with `client_secret_secret`: exactly one
-   * of the two is required. Present at all only so a caller with no secret
-   * manager entry can still create a connector; the reference form is the one
-   * the console sends, and the only one that keeps the credential out of the
-   * pipeline document.
-   */
+  /** The application's client secret, as a literal. */
   clientSecret?: string | null | undefined;
   clientSecretSecret?: SecretRef | null | undefined;
   /**
@@ -42,10 +22,6 @@ export interface SharePointSourceConfig {
   /**
    * The site to read, as its browser URL:
    * `https://contoso.sharepoint.com/sites/Documents`.
-   *
-   * Taken as a URL rather than a Graph site id because the URL is what a user
-   * can copy out of their address bar, and the id is what no one can find.
-   * The connector resolves one to the other at run time.
    */
   siteUrl: string;
   /** Entra ID tenant, as a GUID or a verified domain (`contoso.onmicrosoft.com`). */

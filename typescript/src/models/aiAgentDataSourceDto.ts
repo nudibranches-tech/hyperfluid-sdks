@@ -3,7 +3,12 @@ import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodeString } from "../decode.js";
 /** A data dock the agent may read. */
 export interface AiAgentDataSourceDto {
+  /** A data dock of the agent's own environment. */
   dataDockId: string;
+  /**
+   * The data dock's slug. Read from the data dock: the value sent in a request
+   * is ignored.
+   */
   slug: string;
   /**
    * Fully-qualified tables (`catalog.schema.table`) the agent may read in

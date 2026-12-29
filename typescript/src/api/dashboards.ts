@@ -41,7 +41,7 @@ import {
 
 /** The query and header parameters of `list`. */
 export interface DashboardsListOptions {
-  /** Only dashboards attached to this Container App (issue #4727). */
+  /** Only dashboards attached to this Container App. */
   containerAppId?: string | undefined;
 }
 

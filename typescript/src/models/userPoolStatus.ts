@@ -19,10 +19,7 @@ export interface UserPoolStatus {
   phase?: (UserPoolPhase | (string & {})) | null | undefined;
   /** The facade's id for the pool, stable for its whole life. */
   poolId?: string | null | undefined;
-  /**
-   * Codes of the security rules the operator applied to the spec
-   * (`Restriction::code`), for the console to explain.
-   */
+  /** Codes of the security rules the platform applied to the spec. */
   restrictions?: string[] | undefined;
   /**
    * The pool's client in the organization's realm, deleted once the staff

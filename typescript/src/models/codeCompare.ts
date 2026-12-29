@@ -13,7 +13,7 @@ import { type CodeFileChange, CodeFileChangeSerializer } from "./codeFileChange.
 export interface CodeCompare {
   /** Commits of `head` that `base` lacks. */
   ahead: number;
-  /** The commit compared from; `None` for a repository's first commit, which has no parent. */
+  /** The commit compared from; absent for a repository's first commit, which has no parent. */
   base?: string | null | undefined;
   /** Commits of `base` that `head` lacks. */
   behind: number;

@@ -2,12 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import { type SavedQuery, SavedQuerySerializer } from "./savedQuery.js";
-/**
- * One page of `GET /api/v1/tiny-query/queries`.
- *
- * Shape mirrors `PipelinesPage` (`data`/`total`/`page`/`limit`) — same
- * pagination contract, different resource.
- */
+/** One page of `GET /api/v1/tiny-query/queries`. */
 export interface SavedQueriesPage {
   data: SavedQuery[];
   /** Page size actually served. */

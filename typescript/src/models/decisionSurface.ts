@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** A decision API a serving exposes (`docs/architecture/decision-models.md` §3). */
+/** A decision API a serving exposes. */
 export const DecisionSurface = {
   Systemone: "systemone",
   Score: "score",

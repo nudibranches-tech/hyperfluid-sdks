@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ProposedProperty, ProposedPropertySerializer } from "./proposedProperty.js";
 /**
- * One proposed [`ObjectType`], ungrounded (no `id`/`organization_id` — those
+ * One proposed `ObjectType`, ungrounded (no `id`/`organization_id` — those
  * only exist once `apply_proposal` persists it).
  */
 export interface ProposedObjectType {

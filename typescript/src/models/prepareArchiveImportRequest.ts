@@ -3,11 +3,14 @@ import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface PrepareArchiveImportRequest {
-  /** Staging bucket the archive object is uploaded to (same Harbor). */
-  destinationBucketName: string;
+  /**
+   * Staging bucket the archive object is uploaded to (same Harbor). Absent:
+   * the environment's transit space.
+   */
+  destinationBucketName?: string | null | undefined;
   /** The name of the archive file. */
   destinationFileName: string;
-  /** Optional path prefix within the staging bucket. */
+  /** Optional path prefix within the staging bucket. Refused with transit. */
   destinationFilePath?: string | null | undefined;
   /** The size of the file in bytes — determines the upload strategy. */
   fileSize: number;
@@ -24,11 +27,10 @@ export const PrepareArchiveImportRequestSerializer = {
         "destination_file_path",
         "file_size",
       ]),
-      destinationBucketName: decodeString(
-        json["destination_bucket_name"],
-        path,
-        "destination_bucket_name"
-      ),
+      destinationBucketName:
+        json["destination_bucket_name"] != null
+          ? decodeString(json["destination_bucket_name"], path, "destination_bucket_name")
+          : json["destination_bucket_name"],
       destinationFileName: decodeString(
         json["destination_file_name"],
         path,

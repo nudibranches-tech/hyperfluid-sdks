@@ -25,7 +25,7 @@ export interface AirflowPodResponse {
   startedAt?: string | null | undefined;
   /**
    * Why a non-ready pod is unhealthy — `"<reason>: <message>"` (e.g.
-   * `CrashLoopBackOff: back-off 5m0s restarting failed container…`). `None`
+   * `CrashLoopBackOff: back-off 5m0s restarting failed container…`). Absent
    * when ready.
    */
   statusDetail?: string | null | undefined;

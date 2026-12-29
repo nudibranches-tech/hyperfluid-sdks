@@ -4,14 +4,7 @@ import { decodeDateTime, decodeObject, decodePath, decodeString } from "../decod
 import { type TicketCategory, TicketCategorySerializer } from "./ticketCategory.js";
 import { type TicketPriority, TicketPrioritySerializer } from "./ticketPriority.js";
 import { type TicketStatus, TicketStatusSerializer } from "./ticketStatus.js";
-/**
- * One ticket as the tenant sees it.
- *
- * Carries no `assigned_admin_sub`: which member of the platform team owns a
- * ticket is internal routing, and a customer learning the team's structure
- * from a ticket payload is a detail nobody asked to publish. The display name
- * on a reply is all the attribution the thread needs.
- */
+/** One ticket as the tenant sees it. */
 export interface SupportTicketResponse {
   category: TicketCategory | (string & {});
   createdAt: Date;
@@ -21,12 +14,14 @@ export interface SupportTicketResponse {
   hyperfluidVersion?: string | null | undefined;
   id: string;
   lastActivityAt: Date;
+  locale?: string | null | undefined;
   organizationId: string;
   priority: TicketPriority | (string & {});
   /** Human-readable handle, `HF-<n>` — what to quote on a call. */
   reference: string;
   resourceId?: string | null | undefined;
   resourceKind?: string | null | undefined;
+  route?: string | null | undefined;
   status: TicketStatus | (string & {});
   subject: string;
   updatedAt: Date;
@@ -46,11 +41,13 @@ export const SupportTicketResponseSerializer = {
         "hyperfluid_version",
         "id",
         "last_activity_at",
+        "locale",
         "organization_id",
         "priority",
         "reference",
         "resource_id",
         "resource_kind",
+        "route",
         "status",
         "subject",
         "updated_at",
@@ -79,6 +76,10 @@ export const SupportTicketResponseSerializer = {
           : json["hyperfluid_version"],
       id: decodeString(json["id"], path, "id"),
       lastActivityAt: decodeDateTime(json["last_activity_at"], path, "last_activity_at"),
+      locale:
+        json["locale"] != null
+          ? decodeString(json["locale"], path, "locale")
+          : json["locale"],
       organizationId: decodeString(json["organization_id"], path, "organization_id"),
       priority: TicketPrioritySerializer.parse(
         json["priority"],
@@ -93,6 +94,10 @@ export const SupportTicketResponseSerializer = {
         json["resource_kind"] != null
           ? decodeString(json["resource_kind"], path, "resource_kind")
           : json["resource_kind"],
+      route:
+        json["route"] != null
+          ? decodeString(json["route"], path, "route")
+          : json["route"],
       status: TicketStatusSerializer.parse(json["status"], decodePath(path, "status")),
       subject: decodeString(json["subject"], path, "subject"),
       updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
@@ -110,11 +115,13 @@ export const SupportTicketResponseSerializer = {
         "hyperfluidVersion",
         "id",
         "lastActivityAt",
+        "locale",
         "organizationId",
         "priority",
         "reference",
         "resourceId",
         "resourceKind",
+        "route",
         "status",
         "subject",
         "updatedAt",
@@ -127,11 +134,13 @@ export const SupportTicketResponseSerializer = {
       hyperfluid_version: value.hyperfluidVersion,
       id: value.id,
       last_activity_at: value.lastActivityAt,
+      locale: value.locale,
       organization_id: value.organizationId,
       priority: TicketPrioritySerializer.serialize(value.priority),
       reference: value.reference,
       resource_id: value.resourceId,
       resource_kind: value.resourceKind,
+      route: value.route,
       status: TicketStatusSerializer.serialize(value.status),
       subject: value.subject,
       updated_at: value.updatedAt,

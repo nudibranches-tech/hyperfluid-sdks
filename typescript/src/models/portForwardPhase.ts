@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** Which moment of a port-forward session a [`PortForwardLog`] records. */
+/** Which moment of a port-forward session a `PortForwardLog` records. */
 export const PortForwardPhase = {
   Opened: "opened",
   Active: "active",

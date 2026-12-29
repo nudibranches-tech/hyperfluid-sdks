@@ -1,13 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
-/** One proposed [`PropertyDefinition`] on a [`ProposedObjectType`]. */
+/** One proposed `PropertyDefinition` on a `ProposedObjectType`. */
 export interface ProposedProperty {
   apiName: string;
   /**
-   * One of string|integer|double|boolean|date|timestamp (open-ended like
-   * [`PropertyDefinition::data_type`] — not validated against a closed
-   * set, since the vocabulary is free-form by design).
+   * One of string|integer|double|boolean|date|timestamp. Other values are accepted: the list is
+   * not closed.
    */
   dataType: string;
   description?: string | null | undefined;

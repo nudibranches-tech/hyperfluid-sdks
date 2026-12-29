@@ -11,10 +11,12 @@ import {
   type ResourceRequirementsSpec,
   ResourceRequirementsSpecSerializer,
 } from "./resourceRequirementsSpec.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface PatchHfKeyValueCacheCrdRequestBody {
-  /** Optional description (DB-only, not in CRD). */
+  /** Optional description. */
   description?: string | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   /** Valkey container image. */
   image?: string | null | undefined;
   /** Valkey maxmemory setting. */
@@ -22,14 +24,14 @@ export interface PatchHfKeyValueCacheCrdRequestBody {
   /** Valkey eviction policy. */
   maxmemoryPolicy?: string | null | undefined;
   /**
-   * Port forwarding (ADR-0062). `Some(v)` sets `spec.portForward` to `v`
+   * Port forwarding. `v` sets `spec.portForward` to `v`
    * (`false` is written, not dropped); absent leaves it as it is. `true` is
    * refused with 403 `PORT_FORWARD_DISABLED` while the platform
    * administrator keeps the `key_value_caches_port_forward` rule off.
    */
   portForward?: boolean | null | undefined;
   resources?: ResourceRequirementsSpec | null | undefined;
-  /** User-defined tags (DB-only, not in CRD). */
+  /** User-defined tags. */
   tags?: string[] | null | undefined;
 }
 
@@ -40,6 +42,7 @@ export const PatchHfKeyValueCacheCrdRequestBodySerializer = {
     return {
       ...extraProperties(json, [
         "description",
+        "egress",
         "image",
         "maxmemory",
         "maxmemory_policy",
@@ -51,6 +54,10 @@ export const PatchHfKeyValueCacheCrdRequestBodySerializer = {
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       image:
         json["image"] != null
           ? decodeString(json["image"], path, "image")
@@ -87,6 +94,7 @@ export const PatchHfKeyValueCacheCrdRequestBodySerializer = {
     return {
       ...extraProperties(value, [
         "description",
+        "egress",
         "image",
         "maxmemory",
         "maxmemoryPolicy",
@@ -95,6 +103,10 @@ export const PatchHfKeyValueCacheCrdRequestBodySerializer = {
         "tags",
       ]),
       description: value.description,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       image: value.image,
       maxmemory: value.maxmemory,
       maxmemory_policy: value.maxmemoryPolicy,

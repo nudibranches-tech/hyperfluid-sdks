@@ -12,7 +12,7 @@ import { type BifrostEventDto, BifrostEventDtoSerializer } from "./bifrostEventD
 export interface BifrostEventsResponse {
   end: number;
   events: BifrostEventDto[];
-  /** Opaque cursor for the next page; `None` when this was the last page. */
+  /** Opaque cursor for the next page; absent when this was the last page. */
   nextCursor?: string | null | undefined;
   /** The preset read (`1h`…), or `custom` for an explicit `from`/`to`. */
   range: string;

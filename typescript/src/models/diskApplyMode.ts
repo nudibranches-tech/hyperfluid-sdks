@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** When a disk change reaches the guest (ADR-0079 D5). */
+/** When a disk change reaches the guest. */
 export const DiskApplyMode = {
   Restart: "restart",
   Now: "now",

@@ -3,11 +3,16 @@ import { extraProperties } from "../json.js";
 import {
   decodeBoolean,
   decodeInteger,
+  decodeList,
   decodeObject,
   decodePath,
   decodeString,
 } from "../decode.js";
 import { type DesktopTransport, DesktopTransportSerializer } from "./desktopTransport.js";
+import {
+  type VirtualDesktopChannelLimits,
+  VirtualDesktopChannelLimitsSerializer,
+} from "./virtualDesktopChannelLimits.js";
 import {
   type VirtualDesktopEndReason,
   VirtualDesktopEndReasonSerializer,
@@ -17,15 +22,14 @@ import {
   VirtualDesktopSessionPhaseSerializer,
 } from "./virtualDesktopSessionPhase.js";
 /**
- * Audit payload for one step of a virtual desktop session (ADR-0078). The
+ * Audit payload for one step of a virtual desktop session. The
  * actor is the enclosing request's `oauth_id`, or the console job's identity
  * for the steps it observes.
- *
- * It never carries the guest password, a token or what the session shows.
  */
 export interface VirtualDesktopSessionLog {
   /** The reason the caller gave. `break_glass` only. */
   breakGlassReason?: string | null | undefined;
+  channelLimits?: VirtualDesktopChannelLimits | null | undefined;
   /** The client kind of a Bluewarp session (`web`). Absent on RDP. */
   client?: string | null | undefined;
   /** The clipboard channel was allowed for this session. */
@@ -35,6 +39,11 @@ export interface VirtualDesktopSessionLog {
   endReason?: (VirtualDesktopEndReason | (string & {})) | null | undefined;
   /** The file-transfer channel was allowed for this session. */
   fileTransfer: boolean;
+  /**
+   * The session's grants: `view`, `control` and the channel grants (`clipboard_to_host`,
+   * `file_from_host`, `audio_out`, `drive_to_host`…). Absent on older entries and on RDP.
+   */
+  grants?: string[] | undefined;
   /** The guest account the session logs in as. */
   guestUsername: string;
   /**
@@ -75,11 +84,13 @@ export const VirtualDesktopSessionLogSerializer = {
     return {
       ...extraProperties(json, [
         "break_glass_reason",
+        "channel_limits",
         "client",
         "clipboard",
         "duration_seconds",
         "end_reason",
         "file_transfer",
+        "grants",
         "guest_username",
         "host_reason",
         "phase",
@@ -94,6 +105,13 @@ export const VirtualDesktopSessionLogSerializer = {
         json["break_glass_reason"] != null
           ? decodeString(json["break_glass_reason"], path, "break_glass_reason")
           : json["break_glass_reason"],
+      channelLimits:
+        json["channel_limits"] != null
+          ? VirtualDesktopChannelLimitsSerializer.parse(
+              json["channel_limits"],
+              decodePath(path, "channel_limits")
+            )
+          : json["channel_limits"],
       client:
         json["client"] != null
           ? decodeString(json["client"], path, "client")
@@ -111,6 +129,15 @@ export const VirtualDesktopSessionLogSerializer = {
             )
           : json["end_reason"],
       fileTransfer: decodeBoolean(json["file_transfer"], path, "file_transfer"),
+      grants:
+        json["grants"] != null
+          ? decodeList(
+              json["grants"],
+              path,
+              "grants",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
       guestUsername: decodeString(json["guest_username"], path, "guest_username"),
       hostReason:
         json["host_reason"] != null
@@ -149,11 +176,13 @@ export const VirtualDesktopSessionLogSerializer = {
     return {
       ...extraProperties(value, [
         "breakGlassReason",
+        "channelLimits",
         "client",
         "clipboard",
         "durationSeconds",
         "endReason",
         "fileTransfer",
+        "grants",
         "guestUsername",
         "hostReason",
         "phase",
@@ -165,6 +194,10 @@ export const VirtualDesktopSessionLogSerializer = {
         "virtualMachineId",
       ]),
       break_glass_reason: value.breakGlassReason,
+      channel_limits:
+        value.channelLimits != null
+          ? VirtualDesktopChannelLimitsSerializer.serialize(value.channelLimits)
+          : value.channelLimits,
       client: value.client,
       clipboard: value.clipboard,
       duration_seconds: value.durationSeconds,
@@ -173,6 +206,7 @@ export const VirtualDesktopSessionLogSerializer = {
           ? VirtualDesktopEndReasonSerializer.serialize(value.endReason)
           : value.endReason,
       file_transfer: value.fileTransfer,
+      grants: value.grants,
       guest_username: value.guestUsername,
       host_reason: value.hostReason,
       phase: VirtualDesktopSessionPhaseSerializer.serialize(value.phase),

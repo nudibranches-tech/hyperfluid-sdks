@@ -1,10 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * Where a registry comes from. Same two values as the CRD's
- * `WorkstationSkillRegistryScope`, re-declared here because the CRD type is a
- * `schemars` type and the API surface is a `utoipa` one.
- */
+/** Where a registry comes from. */
 export const SkillRegistryScopeDto = {
   Platform: "platform",
   Harbor: "harbor",

@@ -25,40 +25,33 @@ export interface CreateAirflowCrdRequestBody {
   config?: { [key: string]: string } | null | undefined;
   /**
    * Name of an existing bucket (in the Harbor namespace) to use for DAG
-   * delivery. When omitted, the operator provisions a dedicated HFBucket
-   * `{name}-airflow` (ADR-0021 §1).
+   * delivery. When omitted, the platform provisions a dedicated HFBucket
+   * `{name}-airflow`.
    */
   dagBucketRef?: string | null | undefined;
-  /** Optional description (DB-only, not stored in the CRD). */
+  /** Optional description. */
   description?: string | null | undefined;
   egress?: AirflowEgressRequest | null | undefined;
   /** Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen. */
   name: string;
   nodeTier?: AirflowNodeTier | undefined;
   /**
-   * Name of an existing `ManagedPostgreSQL` (in the Harbor namespace) to host
-   * Airflow's metadata DB. When omitted, the operator provisions a dedicated
-   * `ManagedPostgreSQL`.
+   * Name of an existing managed PostgreSQL of the environment to host Airflow's
+   * metadata database. When omitted, a dedicated one is provisioned.
    */
   postgresRef?: string | null | undefined;
-  /**
-   * Override the platform Airflow runtime image. When omitted, the
-   * operator-default image is used.
-   */
+  /** Override the platform Airflow runtime image. When omitted, the platform's image is used. */
   runtimeImage?: string | null | undefined;
   /** Sleep mode: scale all components to 0 (schedules stop firing). */
   sleepMode?: boolean | undefined;
-  /** User-defined tags (DB-only, not stored in the CRD). */
+  /** User-defined tags. */
   tags?: string[] | undefined;
   /**
    * `count/pods` ceiling for the environment's task namespace. Omitted or
    * `0` leaves the platform default in charge (nothing is persisted).
    */
   taskQuotaMaxPods?: number | null | undefined;
-  /**
-   * Deferrable-operator (triggerer) support. Defaults to enabled
-   * (ADR-0019 §2).
-   */
+  /** Deferrable-operator (triggerer) support. Defaults to enabled. */
   triggererEnabled?: boolean | undefined;
 }
 

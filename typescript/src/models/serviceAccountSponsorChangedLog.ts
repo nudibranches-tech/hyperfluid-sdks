@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodeString } from "../decode.js";
-/** The sponsor of a service account changed (ADR-0077 cycle 2, B18). */
+/** The sponsor of a service account changed. */
 export interface ServiceAccountSponsorChangedLog {
   /** `user:<id>` or `service_account:<id>` of whoever made the change. */
   changedBy: string;

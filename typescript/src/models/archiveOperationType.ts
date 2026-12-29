@@ -4,6 +4,8 @@ import { decodeString } from "../decode.js";
 export const ArchiveOperationType = {
   Import: "import",
   Export: "export",
+  Copy: "copy",
+  Move: "move",
 } as const;
 export type ArchiveOperationType =
   (typeof ArchiveOperationType)[keyof typeof ArchiveOperationType];

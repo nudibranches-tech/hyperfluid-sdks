@@ -28,22 +28,23 @@ import {
   type VolumeBackupInput,
   VolumeBackupInputSerializer,
 } from "./volumeBackupInput.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface PatchVirtualMachineCrdRequestBody {
   bootDisk?: VirtualMachineBootDiskPatch | null | undefined;
   /**
-   * The boot order, replacing the spec's (ADR-0079 D6): `rootDisk`,
+   * The boot order, replacing the spec's: `rootDisk`,
    * `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It
    * sets the boot precedence: boot-layout devices it leaves out still boot
    * after it, in the built-in order. Staged. `[]` returns to the built-in
    * order; absent leaves it untouched.
    */
   bootOrder?: string[] | null | undefined;
-  /** Optional description (DB-only, not stored in CRD). */
+  /** Optional description. */
   description?: string | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   /**
-   * The ISO images attached as CD-ROMs (at most 2), replacing the spec's
-   * (ADR-0079 D6). Staged: applied at the next restart or start, each
+   * The ISO images attached as CD-ROMs (at most 2), replacing the spec's. Staged: applied at the next restart or start, each
    * imported as soon as it is staged. `[]` removes them all; absent leaves
    * them untouched. Images come from the media catalogue
    * (`GET …/virtual-machines/{instance_id}/media-catalog`).
@@ -58,8 +59,7 @@ export interface PatchVirtualMachineCrdRequestBody {
   networkPorts?: VirtualMachinePortDto[] | null | undefined;
   placement?: PlacementEditDto | null | undefined;
   /**
-   * Turn port forwarding on (`true`) or off (`false`) for this VM
-   * (ADR-0062). Absent leaves it untouched. `true` is refused with 403
+   * Turn port forwarding on (`true`) or off (`false`) for this VM. Absent leaves it untouched. `true` is refused with 403
    * `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
    */
   portForward?: boolean | null | undefined;
@@ -71,7 +71,7 @@ export interface PatchVirtualMachineCrdRequestBody {
   resources?: VirtualMachineResourcesPatch | null | undefined;
   /** Set to `true` to start the VM, `false` to stop it. */
   running?: boolean | null | undefined;
-  /** User-defined tags (DB-only, not stored in CRD). */
+  /** User-defined tags. */
   tags?: string[] | null | undefined;
   volumeBackup?: VolumeBackupInput | null | undefined;
 }
@@ -85,6 +85,7 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
         "boot_disk",
         "boot_order",
         "description",
+        "egress",
         "media",
         "network_ports",
         "placement",
@@ -115,6 +116,10 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       media:
         json["media"] != null
           ? decodeList(json["media"], path, "media", (item: any, p: string, i: number) =>
@@ -179,6 +184,7 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
         "bootDisk",
         "bootOrder",
         "description",
+        "egress",
         "media",
         "networkPorts",
         "placement",
@@ -195,6 +201,10 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
           : value.bootDisk,
       boot_order: value.bootOrder,
       description: value.description,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       media:
         value.media != null
           ? value.media.map((item: any) =>

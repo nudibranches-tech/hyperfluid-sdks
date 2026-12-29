@@ -14,14 +14,14 @@ export interface DraftSpec {
   capabilities: DraftCapability[];
   /** The ordered steps a Role takes through Needs and Screens (`project.md`'s Journeys). */
   journeys?: Journey[] | undefined;
-  /** Who uses the product (`project.md`'s Roles, ADR-0060 D14). */
+  /** Who uses the product (the Roles of `project.md`). */
   roles?: SpecRole[] | undefined;
   /** The words of the product (`project.md`'s Vocabulary). */
   terms?: Term[] | undefined;
   /**
    * The versions the draft is sliced into ("Choose a first version"): version 1 first. Not
    * written to the repository: a product is created from one version, the others are kept
-   * beside it ([`super::versions::NextVersion`]).
+   * beside it (`NextVersion`).
    */
   versions?: DraftVersion[] | undefined;
 }

@@ -1,8 +1,8 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * Whether the catalogue drives placement (ADR-0056 D8). One switch, from the
- * Helm value `volumeStorage.catalogue`, read by the operator, the console
+ * Whether the catalogue drives placement. One switch, from the
+ * Helm value `volumeStorage.catalogue`, read by the platform, the console
  * and the cockpit.
  */
 export const CatalogueMode = {

@@ -23,11 +23,7 @@ import {
 /** The query and header parameters of `listLogs`. */
 export interface IcebergOptimizeRunsListLogsOptions {
   range?: MetricsRange | undefined;
-  /**
-   * Optional free-text search term, matched against the log message.
-   * Embedded as an escaped, case-insensitive LogsQL regex filter — never
-   * raw query syntax. Interpreted according to `search_mode`.
-   */
+  /** Optional free-text search term, matched against the log message. Interpreted according to `search_mode`. */
   search?: string | undefined;
   /**
    * How to interpret `search`: `text` (default, case-insensitive substring)
@@ -46,16 +42,9 @@ export interface IcebergOptimizeRunsListLogsOptions {
    * an exact `:=` filter.
    */
   container?: string | undefined;
-  /**
-   * Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-   * `stream:="…"` LogsQL filter.
-   */
+  /** Optional CRI stream filter (`stdout` | `stderr`). */
   stream?: LogStream | undefined;
-  /**
-   * Optional severity filter. Maps to a static case-insensitive
-   * prefix-token LogsQL clause over the unstructured message text
-   * (heuristic — see ADR-0020; false positives accepted).
-   */
+  /** Optional severity filter. */
   level?: LogLevel | undefined;
   /**
    * Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -76,7 +65,7 @@ export interface IcebergOptimizeRunsListLogsOptions {
    * Which parts of the answer to compute: `all` (default), `entries` (one
    * query; `sources` and `histogram` are empty and `skipped`) or `facets`
    * (the two facet queries; `entries` is empty and `skipped`). The answer's
-   * `parts` field says what each part holds (ADR-0064 §4.1).
+   * `parts` field says what each part holds.
    */
   include?: LogsInclude | undefined;
 }
@@ -109,16 +98,10 @@ export class IcebergOptimizeRuns {
   }
 
   /**
-   * The logs of one maintenance run, read from the collected pod stream
-   * (ADR-0020), newest first.
+   * The logs of one maintenance run, read from the collected pod stream, newest first.
    *
-   * A run is exactly one pod, whose name it recorded when it registered, so this
-   * route resolves `run → pod` and hands off to `MonitoringService::resource_logs`
-   * like every other `/logs` route. The `pod` query parameter is accepted (the
-   * shared logs parameter set) but ignored — the run already pins one pod.
-   *
-   * The query window defaults to the run's own span, so no `range` or
-   * `start`/`end` is needed to read an old run; supplying both overrides it.
+   * The query window defaults to the run's own span. The `pod` query parameter is accepted but
+   * ignored: a run is exactly one pod.
    */
   public listLogs(
     dataContainerId: string,

@@ -1,8 +1,8 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * What a [`PlatformUplinkEventLog`] records. Closed: each writer accepts
- * one subset ([`Self::subset`]) and refuses the others.
+ * What a `PlatformUplinkEventLog` records. Closed: each writer accepts
+ * one subset (`subset`) and refuses the others.
  */
 export const PlatformUplinkAction = {
   UplinkRead: "uplink_read",

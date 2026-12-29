@@ -18,7 +18,7 @@ export interface RedTeamIdentityResponse {
   /**
    * The latest complete, unscoped tracked run of the repository did not
    * report this finding. Absence is never "fixed": only a member closes a
-   * finding (D9).
+   * finding.
    */
   absentFromLastCompleteRun: boolean;
   acceptedUntil?: Date | null | undefined;

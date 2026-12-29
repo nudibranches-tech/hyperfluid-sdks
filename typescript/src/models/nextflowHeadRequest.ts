@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-/** Head pod sizing. `None` fields resolve to the platform default. */
+/** Head pod sizing. Absent fields resolve to the platform default. */
 export interface NextflowHeadRequest {
   cpu?: string | null | undefined;
   memory?: string | null | undefined;

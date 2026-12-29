@@ -8,7 +8,6 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
-import { type CodeNetworkDto, CodeNetworkDtoSerializer } from "./codeNetworkDto.js";
 import {
   type CodeProfileSharingDto,
   CodeProfileSharingDtoSerializer,
@@ -27,18 +26,19 @@ import {
   type SkillRegistryRefDto,
   SkillRegistryRefDtoSerializer,
 } from "./skillRegistryRefDto.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface UpsertCodeProfileRequest {
   description?: string | null | undefined;
   displayName: string;
   docker?: boolean | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   idleTimeoutMinutes?: number | null | undefined;
   /**
    * DNS label (`[a-z0-9-]`, at most 63). Required on create, ignored on
    * update.
    */
   name?: string | null | undefined;
-  network: CodeNetworkDto;
   openrouterKey?: CodeSecretRefDto | null | undefined;
   secrets?: CodeSecretVariableDto[] | undefined;
   serviceAccount?: string | null | undefined;
@@ -62,9 +62,9 @@ export const UpsertCodeProfileRequestSerializer = {
         "description",
         "display_name",
         "docker",
+        "egress",
         "idle_timeout_minutes",
         "name",
-        "network",
         "openrouter_key",
         "secrets",
         "service_account",
@@ -83,16 +83,16 @@ export const UpsertCodeProfileRequestSerializer = {
         json["docker"] != null
           ? decodeBoolean(json["docker"], path, "docker")
           : json["docker"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       idleTimeoutMinutes:
         json["idle_timeout_minutes"] != null
           ? decodeInteger(json["idle_timeout_minutes"], path, "idle_timeout_minutes")
           : json["idle_timeout_minutes"],
       name:
         json["name"] != null ? decodeString(json["name"], path, "name") : json["name"],
-      network: CodeNetworkDtoSerializer.parse(
-        json["network"],
-        decodePath(path, "network")
-      ),
       openrouterKey:
         json["openrouter_key"] != null
           ? CodeSecretRefDtoSerializer.parse(
@@ -155,9 +155,9 @@ export const UpsertCodeProfileRequestSerializer = {
         "description",
         "displayName",
         "docker",
+        "egress",
         "idleTimeoutMinutes",
         "name",
-        "network",
         "openrouterKey",
         "secrets",
         "serviceAccount",
@@ -170,9 +170,12 @@ export const UpsertCodeProfileRequestSerializer = {
       description: value.description,
       display_name: value.displayName,
       docker: value.docker,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       idle_timeout_minutes: value.idleTimeoutMinutes,
       name: value.name,
-      network: CodeNetworkDtoSerializer.serialize(value.network),
       openrouter_key:
         value.openrouterKey != null
           ? CodeSecretRefDtoSerializer.serialize(value.openrouterKey)

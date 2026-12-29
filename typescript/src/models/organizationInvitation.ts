@@ -15,14 +15,7 @@ import {
   InvitationEmailStatusSerializer,
 } from "./invitationEmailStatus.js";
 import { type InvitationKind, InvitationKindSerializer } from "./invitationKind.js";
-/**
- * An invitation row as returned to API callers.
- *
- * The token itself is deliberately absent: only its SHA-256 hash is persisted
- * (`token_hash`), and the raw token only ever leaves the console once, by
- * email or in the response that generated a link. This keeps the
- * org-viewer-gated list endpoint from ever exposing a usable token.
- */
+/** An invitation row as returned to API callers. */
 export interface OrganizationInvitation {
   accessMode?: (AccessMode | (string & {})) | undefined;
   accessSummary?: InvitationAccessSummary | null | undefined;
@@ -31,13 +24,13 @@ export interface OrganizationInvitation {
   email: string;
   /** Why the latest attempt failed, set only when `email_status` is `failed`. */
   emailError?: string | null | undefined;
-  /** When the invitation e-mail was last attempted, `None` before any attempt. */
+  /** When the invitation e-mail was last attempted, absent before any attempt. */
   emailLastAttemptAt?: Date | null | undefined;
   emailStatus: InvitationEmailStatus | (string & {});
   expiresAt: Date;
   id: string;
   /**
-   * `None` for invitations sent by the platform cockpit, whose admins are
+   * Absent for invitations sent by the platform cockpit, whose admins are
    * not console users.
    */
   invitedBy?: string | null | undefined;

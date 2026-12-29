@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** What happened to a volume (ADR-0060 D-K). */
+/** What happened to a volume. */
 export const VolumeLifecycleAction = {
   Created: "created",
   Resized: "resized",

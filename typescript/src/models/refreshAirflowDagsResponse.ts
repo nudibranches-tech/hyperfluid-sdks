@@ -2,8 +2,8 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
- * The request the operator will answer: `status.dagsRefresh.requestedAt` of
- * the CRD read carries this same value once the run has started.
+ * The accepted refresh request: `status.dagsRefresh.requestedAt` carries this same value once the
+ * refresh has started.
  */
 export interface RefreshAirflowDagsResponse {
   requestedAt: string;

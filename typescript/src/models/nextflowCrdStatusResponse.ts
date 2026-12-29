@@ -1,12 +1,19 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode.js";
-/**
- * Operator-owned runtime state read straight off the `Nextflow` CR status -
- * the fields the console DB does not cache (granted buckets, unresolved
- * allowlists) travel through here.
- */
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
+  type WorkloadEgressStatus,
+  WorkloadEgressStatusSerializer,
+} from "./workloadEgressStatus.js";
+/** Runtime state of a Nextflow environment: its granted buckets, its unresolved allowlists. */
 export interface NextflowCrdStatusResponse {
+  egress?: WorkloadEgressStatus | null | undefined;
   grantedBuckets: string[];
   message?: string | null | undefined;
   /** `Pending` | `Provisioning` | `Ready` | `Error` | `Unknown`. */
@@ -14,12 +21,11 @@ export interface NextflowCrdStatusResponse {
   runtimeImage?: string | null | undefined;
   /**
    * `status.observedGeneration == metadata.generation`. Without it a spec
-   * the operator has not looked at yet and one it has looked at and cannot
+   * the platform has not looked at yet and one it has looked at and cannot
    * satisfy render identically - mirrors `AirflowCrdStatusResponse`.
    */
   specObserved: boolean;
   taskNamespace?: string | null | undefined;
-  unresolvedAllowlists: string[];
   workVolumeCapacity?: string | null | undefined;
 }
 
@@ -29,15 +35,22 @@ export const NextflowCrdStatusResponseSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "egress",
         "granted_buckets",
         "message",
         "phase",
         "runtime_image",
         "spec_observed",
         "task_namespace",
-        "unresolved_allowlists",
         "work_volume_capacity",
       ]),
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressStatusSerializer.parse(
+              json["egress"],
+              decodePath(path, "egress")
+            )
+          : json["egress"],
       grantedBuckets: decodeList(
         json["granted_buckets"],
         path,
@@ -58,12 +71,6 @@ export const NextflowCrdStatusResponseSerializer = {
         json["task_namespace"] != null
           ? decodeString(json["task_namespace"], path, "task_namespace")
           : json["task_namespace"],
-      unresolvedAllowlists: decodeList(
-        json["unresolved_allowlists"],
-        path,
-        "unresolved_allowlists",
-        (item: any, p: string, i: number) => decodeString(item, p, i)
-      ),
       workVolumeCapacity:
         json["work_volume_capacity"] != null
           ? decodeString(json["work_volume_capacity"], path, "work_volume_capacity")
@@ -74,22 +81,25 @@ export const NextflowCrdStatusResponseSerializer = {
   serialize(value: NextflowCrdStatusResponse): any {
     return {
       ...extraProperties(value, [
+        "egress",
         "grantedBuckets",
         "message",
         "phase",
         "runtimeImage",
         "specObserved",
         "taskNamespace",
-        "unresolvedAllowlists",
         "workVolumeCapacity",
       ]),
+      egress:
+        value.egress != null
+          ? WorkloadEgressStatusSerializer.serialize(value.egress)
+          : value.egress,
       granted_buckets: value.grantedBuckets,
       message: value.message,
       phase: value.phase,
       runtime_image: value.runtimeImage,
       spec_observed: value.specObserved,
       task_namespace: value.taskNamespace,
-      unresolved_allowlists: value.unresolvedAllowlists,
       work_volume_capacity: value.workVolumeCapacity,
     };
   },

@@ -4,9 +4,8 @@ import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface BifrostTopRowDto {
   /**
-   * The dimension's key. For `dimension=table`/`tier`, a blank/"unclassified"
-   * key means the underlying events had no captured `table` (raw-SQL paths
-   * — ADR-0022 non-goal, no SQL parser yet).
+   * The dimension's key. For `dimension=table` or `tier`, a blank or "unclassified" key means
+   * that the table of these queries is not known.
    */
   key: string;
   queries: number;

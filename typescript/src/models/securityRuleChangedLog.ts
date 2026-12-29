@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
  * Audit payload for a change of one of the organization's own security rules. Values are
- * written as text (`24`, `true`…) so the event enum keeps its `Eq` derive.
+ * written as text (`24`, `true`…).
  */
 export interface SecurityRuleChangedLog {
   /**

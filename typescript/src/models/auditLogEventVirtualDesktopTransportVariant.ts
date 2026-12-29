@@ -6,9 +6,7 @@ import {
   VirtualDesktopTransportLogSerializer,
 } from "./virtualDesktopTransportLog.js";
 /**
- * The per-desktop transport override changed (ADR-0094). No longer
- * written since ADR-0097 removed the override; kept so the rows written
- * before stay readable. Set, changed
+ * The per-desktop transport override changed. Set, changed
  * or removed by the owner, or by a break-glass holder with a reason.
  */
 export interface AuditLogEventVirtualDesktopTransportVariant {

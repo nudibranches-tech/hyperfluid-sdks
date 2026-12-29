@@ -38,13 +38,12 @@ export interface S3GatewayDecisionLog {
   protocol?: string | null | undefined;
   reason: string;
   /**
-   * The Object Lock state the request asked for (`mode`, `retain_until`,
-   * `retain_days`, `legal_hold`), as s0 put it in the input: present on a
-   * retention or legal-hold request and on a write carrying the inline
-   * lock headers, so the record names the hold or the period.
+   * The Object Lock state the request asked for (`mode`, `retain_until`, `retain_days`,
+   * `legal_hold`): present on a retention or legal-hold request and on a write carrying the
+   * inline lock headers.
    */
   requestedRetention?: { [key: string]: unknown } | null | undefined;
-  /** `gateway.session.session_id`: joins the decision to its [`SftpSessionEventLog`] rows. */
+  /** `gateway.session.session_id`: joins the decision to its `SftpSessionEventLog` rows. */
   sessionId?: string | null | undefined;
   /** `gateway.session.sftp_op`: the SFTP request (`OPEN`, `RENAME`…). */
   sftpOp?: string | null | undefined;

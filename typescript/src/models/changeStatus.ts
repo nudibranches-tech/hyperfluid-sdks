@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** Where a Change stands (ADR-0060 D13.2). The UI words are Draft, In review, Applied, Closed. */
+/** Where a Change stands. The UI words are Draft, In review, Applied, Closed. */
 export const ChangeStatus = {
   Draft: "draft",
   Open: "open",

@@ -98,7 +98,7 @@ export class WorkstationTemplates {
     );
   }
 
-  /** Get a single workstation template by its CRD name. */
+  /** Get a workstation template by name. */
   public retrieve(
     name: string,
     requestOptions?: RequestOptions

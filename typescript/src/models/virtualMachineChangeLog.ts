@@ -5,13 +5,16 @@ import {
   type VirtualMachineChangeAction,
   VirtualMachineChangeActionSerializer,
 } from "./virtualMachineChangeAction.js";
-/** A change of a VM's configuration made through the console (ADR-0079). */
+/** A change of a VM's configuration made through the console. */
 export interface VirtualMachineChangeLog {
   action: VirtualMachineChangeAction | (string & {});
   /** `<kind>:<console id>`, as `VolumeLifecycleLog.actor`. */
   actor: string;
   after?: unknown | undefined;
-  /** The staged fields before the write (`{cpu, memory, disk}`, `{media, bootOrder, bootDisk}`). */
+  /**
+   * The changed fields before the write (`{cpu, memory, disk}`, `{media, bootOrder, bootDisk}`,
+   * `{clipboard, fileTransfer}` with `null` for a flag that was absent).
+   */
   before?: unknown | undefined;
   harborId: string;
   organizationId: string;

@@ -18,6 +18,7 @@ import {
   type RestoreFromBackup,
   RestoreFromBackupSerializer,
 } from "./restoreFromBackup.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface CreateManagedPostgresqlCrdRequestBody {
   backupPlacement?: BackupPlacement | null | undefined;
@@ -36,10 +37,11 @@ export interface CreateManagedPostgresqlCrdRequestBody {
   databaseName: string;
   /** Optional description for this database instance */
   description?: string | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   engine?: Engine | null | undefined;
   /**
-   * When true, the operator creates an external NodePort Service and publishes
-   * the endpoint. Defaults to false — clusters are private (in-cluster only)
+   * When true, the instance gets an external endpoint, published in its status.
+   * Defaults to false — clusters are private (in-cluster only)
    * unless explicitly opted in.
    */
   exposeToInternet?: boolean | undefined;
@@ -54,7 +56,7 @@ export interface CreateManagedPostgresqlCrdRequestBody {
   nodeTier?: NodeTier | undefined;
   pitr?: PitrRequest | null | undefined;
   /**
-   * The placement group to run in (ADR-0070), `shared-pool` included: id
+   * The placement group to run in, `shared-pool` included: id
    * from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes
    * the defaults, resolved by the platform when the database is created and
    * never written into it. The instances and the connection pooler run
@@ -65,7 +67,7 @@ export interface CreateManagedPostgresqlCrdRequestBody {
    */
   placementGroup?: string | null | undefined;
   /**
-   * ADR-0062: lets principals holding `managed_postgresql:port_forward` on
+   * Lets principals holding `managed_postgresql:port_forward` on
    * this database open `hfctl port-forward` tunnels to its PostgreSQL port.
    * Absent is off, and the field stays absent in the resource: it is never
    * defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
@@ -81,13 +83,11 @@ export interface CreateManagedPostgresqlCrdRequestBody {
   /** PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life. */
   version?: string | undefined;
   /**
-   * Volume backend (a `VolumeBackend` id, from
-   * `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`)
-   * to place the database volume on, WAL included. Absent, the platform
-   * resolves the default (environment, organization, then platform) when
-   * the database is reconciled, and nothing is stored in the resource; a
-   * restore does not inherit the source's backend. `403` when the backend
-   * is not granted to the environment, `422` when it is not ready.
+   * Volume backend (a `VolumeBackend` id, from `GET
+   * /organizations/{id}/volume-backends?product=ManagedPostgreSQL`) to place the database volume
+   * on, WAL included. Absent, the platform applies the default of the environment, else of the
+   * organization, else its own. A restore does not take the source's backend. `403` when the
+   * backend is not granted to the environment, `422` when it is not ready.
    */
   volumeBackend?: string | null | undefined;
 }
@@ -104,6 +104,7 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         "configuration",
         "database_name",
         "description",
+        "egress",
         "engine",
         "expose_to_internet",
         "extensions",
@@ -148,6 +149,10 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       engine:
         json["engine"] != null
           ? EngineSerializer.parse(json["engine"], decodePath(path, "engine"))
@@ -219,6 +224,7 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         "configuration",
         "databaseName",
         "description",
+        "egress",
         "engine",
         "exposeToInternet",
         "extensions",
@@ -248,6 +254,10 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
           : undefined,
       database_name: value.databaseName,
       description: value.description,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       engine:
         value.engine != null ? EngineSerializer.serialize(value.engine) : value.engine,
       expose_to_internet: value.exposeToInternet,

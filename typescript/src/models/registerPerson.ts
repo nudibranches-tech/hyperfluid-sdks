@@ -12,7 +12,7 @@ export interface RegisterPerson {
    * register, so it is always shown here.
    */
   email: string;
-  /** `None` once the account was deleted. */
+  /** Absent once the account was deleted. */
   userId?: string | null | undefined;
 }
 

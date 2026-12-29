@@ -5,11 +5,7 @@ import {
   type IcebergOptimizeRun,
   IcebergOptimizeRunSerializer,
 } from "./icebergOptimizeRun.js";
-/**
- * One page of `GET /data-containers/{data_container_id}/optimize/history`.
- *
- * Same pagination contract as `PipelinesPage` (`data`/`total`/`page`/`limit`).
- */
+/** One page of `GET /data-containers/{data_container_id}/optimize/history`. */
 export interface IcebergOptimizeRunsPage {
   /**
    * Newest first. Each run comes without its heavy fields (`error_details`,

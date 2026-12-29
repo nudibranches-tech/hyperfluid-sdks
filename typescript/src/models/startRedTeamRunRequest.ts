@@ -8,14 +8,13 @@ import {
   decodeString,
 } from "../decode.js";
 import { type RedTeamProfile, RedTeamProfileSerializer } from "./redTeamProfile.js";
-/**
- * `POST /runs`. `budget` and `model` stay absent unless chosen: the operator
- * resolves them at reconcile, and the CR never carries a default.
- */
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+/** `POST /runs`. `budget` and `model` take the platform default when absent. */
 export interface StartRedTeamRunRequest {
   /** Agent invocations. Absent: the profile's default. */
   budget?: number | null | undefined;
   diffBase?: string | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   /**
    * The model the audit runs on. Absent: the environment's audit model,
    * else the platform default. A model the `red_team_allowed_models` rule
@@ -40,6 +39,7 @@ export const StartRedTeamRunRequestSerializer = {
       ...extraProperties(json, [
         "budget",
         "diff_base",
+        "egress",
         "model",
         "profile",
         "ref",
@@ -54,6 +54,10 @@ export const StartRedTeamRunRequestSerializer = {
         json["diff_base"] != null
           ? decodeString(json["diff_base"], path, "diff_base")
           : json["diff_base"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       model:
         json["model"] != null
           ? decodeString(json["model"], path, "model")
@@ -81,6 +85,7 @@ export const StartRedTeamRunRequestSerializer = {
       ...extraProperties(value, [
         "budget",
         "diffBase",
+        "egress",
         "model",
         "profile",
         "ref",
@@ -89,6 +94,10 @@ export const StartRedTeamRunRequestSerializer = {
       ]),
       budget: value.budget,
       diff_base: value.diffBase,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       model: value.model,
       profile: RedTeamProfileSerializer.serialize(value.profile),
       ref: value.ref,

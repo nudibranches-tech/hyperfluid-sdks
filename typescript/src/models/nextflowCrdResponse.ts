@@ -29,10 +29,7 @@ import {
   type NextflowTaskQuotaRequest,
   NextflowTaskQuotaRequestSerializer,
 } from "./nextflowTaskQuotaRequest.js";
-/**
- * The live `Nextflow` CRD spec (source of truth in K8s) plus the
- * operator-owned `status`.
- */
+/** The live configuration of a Nextflow environment, with its runtime `status`. */
 export interface NextflowCrdResponse {
   buckets: string[];
   /** Nextflow config text applied to every run; empty = none set. */

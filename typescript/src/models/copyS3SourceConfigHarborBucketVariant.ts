@@ -1,9 +1,9 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-/** ADR-0008 path: resolve via Harbor-scoped HFBucket CRD. */
+/** A bucket of the environment, by its name. */
 export interface CopyS3SourceConfigHarborBucketVariant {
-  /** HFBucket CRD name (must be Ready) */
+  /** Name of the destination bucket (must be Ready) */
   bucketName: string;
   /** Harbor UUID that owns the bucket */
   harborId: string;

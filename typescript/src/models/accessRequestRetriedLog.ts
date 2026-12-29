@@ -9,9 +9,8 @@ export interface AccessRequestRetriedLog {
   organizationId: string;
   requestId: string;
   /**
-   * `users.id` of the approver who retried it; for a platform administrator,
-   * their Keycloak subject (the platform realm has no `users` row), nil only
-   * when the subject is not a UUID.
+   * Id of the approver who retried it: a user id, or a platform administrator's identity
+   * subject. Nil only when that subject is not a UUID.
    */
   retriedBy: string;
 }

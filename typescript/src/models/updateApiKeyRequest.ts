@@ -39,9 +39,11 @@ export interface UpdateApiKeyRequest {
    */
   offPeakOnly?: boolean | null | undefined;
   /**
-   * The models the key may call, replacing the whole list: `model:*` or
-   * `model:<name>`. A key cannot have none: `null` and an empty list are
-   * refused (400). Refused for a managed key (409), like `name`.
+   * What the key may call, replacing the whole list: `model:*` or
+   * `model:<name>` for models, `mcp:<server>` or `mcp:<server>/<tool>` for
+   * tool servers. A key cannot have none: `null` and an empty list are
+   * refused (400). Every tool server named needs `mcp_server:invoke` on it
+   * (403 without it). Refused for a managed key (409), like `name`.
    */
   scopes?: string[] | null | undefined;
   /**

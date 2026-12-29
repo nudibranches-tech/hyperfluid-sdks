@@ -2,6 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type MirrorBody, MirrorBodySerializer } from "./mirrorBody.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface CreateRegistryProxyRequestBody {
   /**
@@ -11,6 +12,7 @@ export interface CreateRegistryProxyRequestBody {
    * `https://`. Absent: anonymous pulls.
    */
   credentialsSecret?: string | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   mirror?: MirrorBody | null | undefined;
   /**
    * Slug of the upstream within this registry (`dockerhub`, `ghcr`): the
@@ -32,6 +34,7 @@ export const CreateRegistryProxyRequestBodySerializer = {
     return {
       ...extraProperties(json, [
         "credentials_secret",
+        "egress",
         "mirror",
         "name",
         "outbound_no_proxy",
@@ -42,6 +45,10 @@ export const CreateRegistryProxyRequestBodySerializer = {
         json["credentials_secret"] != null
           ? decodeString(json["credentials_secret"], path, "credentials_secret")
           : json["credentials_secret"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       mirror:
         json["mirror"] != null
           ? MirrorBodySerializer.parse(json["mirror"], decodePath(path, "mirror"))
@@ -63,6 +70,7 @@ export const CreateRegistryProxyRequestBodySerializer = {
     return {
       ...extraProperties(value, [
         "credentialsSecret",
+        "egress",
         "mirror",
         "name",
         "outboundNoProxy",
@@ -70,6 +78,10 @@ export const CreateRegistryProxyRequestBodySerializer = {
         "remoteUrl",
       ]),
       credentials_secret: value.credentialsSecret,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       mirror:
         value.mirror != null
           ? MirrorBodySerializer.serialize(value.mirror)

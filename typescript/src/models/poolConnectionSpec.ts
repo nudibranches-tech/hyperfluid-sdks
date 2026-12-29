@@ -6,11 +6,11 @@ import { type ConnectionPreset, ConnectionPresetSerializer } from "./connectionP
 export interface PoolConnectionSpec {
   /** `HyperfluidOrganization` only: groups allowed in. Empty = every member. */
   allowedGroups?: string[] | undefined;
-  /** Not used by `HyperfluidOrganization`, whose client the operator manages. */
+  /** Not used by `HyperfluidOrganization`, whose client the platform manages. */
   clientId?: string | null | undefined;
   /**
    * Secret Manager secret of the organization holding the client secret,
-   * resolved by the operator like a container app's env secret reference.
+   * resolved by the platform like a container app's env secret reference.
    */
   clientSecretName?: string | null | undefined;
   /** Label of the sign-in button. Absent = the preset's name. */

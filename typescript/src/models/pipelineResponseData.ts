@@ -13,15 +13,16 @@ export interface PipelineResponseData {
   name: string;
   orgId: string;
   /**
+   * Cron expression, `one_off` or `manual`: a manual pipeline has no
+   * schedule to suspend.
+   */
+  schedule?: string | null | undefined;
+  /**
    * `true` while the pipeline is scheduling runs — the inverse of
-   * [`Self::suspended`], kept as the field older clients read.
+   * `suspended`, kept as the field older clients read.
    */
   status: boolean;
-  /**
-   * Whether the underlying CronJob is suspended (no new scheduled runs).
-   * Read from the pipeline CRD, so it reflects what the cluster will do
-   * rather than what the console last asked for.
-   */
+  /** Whether the underlying CronJob is suspended (no new scheduled runs). */
   suspended: boolean;
   type: string;
 }
@@ -37,6 +38,7 @@ export const PipelineResponseDataSerializer = {
         "id",
         "name",
         "org_id",
+        "schedule",
         "status",
         "suspended",
         "type",
@@ -46,6 +48,10 @@ export const PipelineResponseDataSerializer = {
       id: decodeString(json["id"], path, "id"),
       name: decodeString(json["name"], path, "name"),
       orgId: decodeString(json["org_id"], path, "org_id"),
+      schedule:
+        json["schedule"] != null
+          ? decodeString(json["schedule"], path, "schedule")
+          : json["schedule"],
       status: decodeBoolean(json["status"], path, "status"),
       suspended: decodeBoolean(json["suspended"], path, "suspended"),
       type: decodeString(json["type"], path, "type"),
@@ -60,6 +66,7 @@ export const PipelineResponseDataSerializer = {
         "id",
         "name",
         "orgId",
+        "schedule",
         "status",
         "suspended",
         "type",
@@ -69,6 +76,7 @@ export const PipelineResponseDataSerializer = {
       id: value.id,
       name: value.name,
       org_id: value.orgId,
+      schedule: value.schedule,
       status: value.status,
       suspended: value.suspended,
       type: value.type,

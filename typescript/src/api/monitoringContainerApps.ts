@@ -28,11 +28,7 @@ import {
 /** The query and header parameters of `listLogs`. */
 export interface MonitoringContainerAppsListLogsOptions {
   range?: MetricsRange | undefined;
-  /**
-   * Optional free-text search term, matched against the log message.
-   * Embedded as an escaped, case-insensitive LogsQL regex filter — never
-   * raw query syntax. Interpreted according to `search_mode`.
-   */
+  /** Optional free-text search term, matched against the log message. Interpreted according to `search_mode`. */
   search?: string | undefined;
   /**
    * How to interpret `search`: `text` (default, case-insensitive substring)
@@ -51,16 +47,9 @@ export interface MonitoringContainerAppsListLogsOptions {
    * an exact `:=` filter.
    */
   container?: string | undefined;
-  /**
-   * Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-   * `stream:="…"` LogsQL filter.
-   */
+  /** Optional CRI stream filter (`stdout` | `stderr`). */
   stream?: LogStream | undefined;
-  /**
-   * Optional severity filter. Maps to a static case-insensitive
-   * prefix-token LogsQL clause over the unstructured message text
-   * (heuristic — see ADR-0020; false positives accepted).
-   */
+  /** Optional severity filter. */
   level?: LogLevel | undefined;
   /**
    * Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -81,7 +70,7 @@ export interface MonitoringContainerAppsListLogsOptions {
    * Which parts of the answer to compute: `all` (default), `entries` (one
    * query; `sources` and `histogram` are empty and `skipped`) or `facets`
    * (the two facet queries; `entries` is empty and `skipped`). The answer's
-   * `parts` field says what each part holds (ADR-0064 §4.1).
+   * `parts` field says what each part holds.
    */
   include?: LogsInclude | undefined;
 }
@@ -174,13 +163,8 @@ export class MonitoringContainerApps {
    * kubelet's volume stats — the "how full is my disk" figure the Environment
    * tab shows beside every `spec.persistence` entry.
    *
-   * Claims are addressed by their exact name (`<app>-<volume>`, the operator's
-   * naming, shared through `hf_lib_domain_caas::persistence`) rather than by a
-   * label join, so an app whose slug is a prefix of another's never picks up
-   * the neighbour's volume. A volume without a recent sample — the kubelet only
-   * reports a claim while a pod has it mounted, so a stopped app goes quiet —
-   * comes back with `null` figures; a metrics-store failure is a 5xx, never a
-   * row of nulls.
+   * A volume without a recent sample comes back with `null` figures, as when the app is stopped.
+   * When the figures cannot be read at all, the answer is a 5xx.
    */
   public listVolumes(
     organizationId: string,

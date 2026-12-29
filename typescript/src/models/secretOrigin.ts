@@ -1,10 +1,8 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * Who created a secret, as a list filter. Separates the credentials the
- * operator provisions for platform services (DBaaS users, Ceph keys, KV cache,
- * mail accounts) from the ones people add, which `secret_type` cannot: both
- * are `plaintext`.
+ * Who created a secret, as a list filter. Separates the credentials the platform creates for its
+ * services from the ones people add.
  */
 export const SecretOrigin = {
   User: "user",

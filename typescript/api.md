@@ -15,7 +15,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 `blob()` or `text()` read it whole, `for await` and `body` stream its chunks. In Node.js,
 `await writeFile(path, response)` streams it to disk.
 
-[Accept invitation](#accept-invitation) · [Access requests](#access-requests) · [Access requests access](#access-requests-access) · [Access requests access direct changes](#access-requests-access-direct-changes) · [Access requests approval rules](#access-requests-approval-rules) · [Access requests requests](#access-requests-requests) · [Account](#account) · [Agent verdicts](#agent-verdicts) · [Ai agents](#ai-agents) · [Ai agents channel limits](#ai-agents-channel-limits) · [Ai agents channels](#ai-agents-channels) · [Ai agents channels matrix](#ai-agents-channels-matrix) · [Ai agents channels slack](#ai-agents-channels-slack) · [Ai agents sessions](#ai-agents-sessions) · [Ai agents widget](#ai-agents-widget) · [Airflow connections](#airflow-connections) · [Airflow connections connections](#airflow-connections-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting matrix bots](#alerting-matrix-bots) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Argo cd](#argo-cd) · [Argo cd applications](#argo-cd-applications) · [Argo cd applications revisions](#argo-cd-applications-revisions) · [Argo cd connection](#argo-cd-connection) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Buckets objects versions](#buckets-objects-versions) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Code](#code) · [Code profiles](#code-profiles) · [Code sessions](#code-sessions) · [Code sessions access asks](#code-sessions-access-asks) · [Code sessions by name](#code-sessions-by-name) · [Code sessions files](#code-sessions-files) · [Code sessions messages](#code-sessions-messages) · [Code sessions permissions](#code-sessions-permissions) · [Code sessions questions](#code-sessions-questions) · [Code sessions queue](#code-sessions-queue) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create invitation link](#create-invitation-link) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decisions](#decisions) · [Decline invitation](#decline-invitation) · [Deferred inference](#deferred-inference) · [Deferred inference async files](#deferred-inference-async-files) · [Deferred inference async jobs](#deferred-inference-async-jobs) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat files](#dev-workstations-agent-chat-files) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress allowlists](#dev-workstations-egress-allowlists) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations files file](#dev-workstations-files-file) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations scm credential](#dev-workstations-scm-credential) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation access](#get-invitation-access) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Get signup page settings](#get-signup-page-settings) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Helm conversion](#helm-conversion) · [Helm conversion repositories](#helm-conversion-repositories) · [Helm conversion runs](#helm-conversion-runs) · [Helm conversion settings](#helm-conversion-settings) · [Hf key value caches](#hf-key-value-caches) · [Hf rabbit mqs](#hf-rabbit-mqs) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Image trust](#image-trust) · [Inventory](#inventory) · [Kafka services](#kafka-services) · [Kafka topics](#kafka-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Llm token budgets](#llm-token-budgets) · [Llm token budgets budgets](#llm-token-budgets-budgets) · [Llm token budgets budgets limits](#llm-token-budgets-budgets-limits) · [Log investigations](#log-investigations) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sq ls managed postgresqls crd](#managed-postgre-sq-ls-managed-postgresqls-crd) · [Managed postgre sq ls managed postgresqls extensions](#managed-postgre-sq-ls-managed-postgresqls-extensions) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql imports](#managed-postgresql-imports) · [Manifests](#manifests) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring hf rabbitmqs](#monitoring-hf-rabbitmqs) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Network map](#network-map) · [Network map edges](#network-map-edges) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Placement groups](#placement-groups) · [Placement groups defaults](#placement-groups-defaults) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Red team](#red-team) · [Red team findings](#red-team-findings) · [Red team repositories](#red-team-repositories) · [Red team runs](#red-team-runs) · [Red team runs coverage](#red-team-runs-coverage) · [Red team runs findings](#red-team-runs-findings) · [Red team schedules](#red-team-schedules) · [Red team settings](#red-team-settings) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Registry views proxies](#registry-views-proxies) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security api](#security-api) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Sftp](#sftp) · [Shared models](#shared-models) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [Update invitation access](#update-invitation-access) · [User attributes](#user-attributes) · [User pools](#user-pools) · [User pools clients](#user-pools-clients) · [User pools organizations](#user-pools-organizations) · [User pools organizations invitations](#user-pools-organizations-invitations) · [User pools organizations members](#user-pools-organizations-members) · [User pools users](#user-pools-users) · [Verify signup request](#verify-signup-request) · [Virtual desktops](#virtual-desktops) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Virtual machines disks](#virtual-machines-disks) · [Volume backends](#volume-backends) · [Volume backups](#volume-backups) · [Volumes](#volumes) · [Workload security](#workload-security) · [Workload security cve policies](#workload-security-cve-policies) · [Workload security cve policies rules](#workload-security-cve-policies-rules) · [Workload security settings](#workload-security-settings) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates) · [Yggdrasil](#yggdrasil) · [Yggdrasil approval rules](#yggdrasil-approval-rules) · [Yggdrasil assist](#yggdrasil-assist) · [Yggdrasil builds](#yggdrasil-builds) · [Yggdrasil changes](#yggdrasil-changes) · [Yggdrasil changes build](#yggdrasil-changes-build) · [Yggdrasil changes describe](#yggdrasil-changes-describe) · [Yggdrasil changes instructions](#yggdrasil-changes-instructions) · [Yggdrasil changes plan](#yggdrasil-changes-plan) · [Yggdrasil changes proposal](#yggdrasil-changes-proposal) · [Yggdrasil drafts](#yggdrasil-drafts) · [Yggdrasil nodes](#yggdrasil-nodes) · [Yggdrasil products](#yggdrasil-products) · [Yggdrasil products code](#yggdrasil-products-code) · [Yggdrasil products design](#yggdrasil-products-design) · [Yggdrasil products environments](#yggdrasil-products-environments) · [Yggdrasil products releases](#yggdrasil-products-releases) · [Yggdrasil products style](#yggdrasil-products-style) · [Yggdrasil releases](#yggdrasil-releases) · [Yggdrasil runs](#yggdrasil-runs) · [Yggdrasil settings](#yggdrasil-settings) · [Yggdrasil style](#yggdrasil-style) · [Yggdrasil style versions](#yggdrasil-style-versions)
+[Accept invitation](#accept-invitation) · [Access requests](#access-requests) · [Access requests access](#access-requests-access) · [Access requests access direct changes](#access-requests-access-direct-changes) · [Access requests approval rules](#access-requests-approval-rules) · [Access requests requests](#access-requests-requests) · [Account](#account) · [Agent verdicts](#agent-verdicts) · [Ai agents](#ai-agents) · [Ai agents channel limits](#ai-agents-channel-limits) · [Ai agents channels](#ai-agents-channels) · [Ai agents channels matrix](#ai-agents-channels-matrix) · [Ai agents channels slack](#ai-agents-channels-slack) · [Ai agents sessions](#ai-agents-sessions) · [Ai agents widget](#ai-agents-widget) · [Airflow connections](#airflow-connections) · [Airflow connections connections](#airflow-connections-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rule templates](#alert-rule-templates) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting matrix bots](#alerting-matrix-bots) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Argo cd](#argo-cd) · [Argo cd applications](#argo-cd-applications) · [Argo cd applications revisions](#argo-cd-applications-revisions) · [Argo cd connection](#argo-cd-connection) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Buckets objects versions](#buckets-objects-versions) · [Buckets tags](#buckets-tags) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Code](#code) · [Code profiles](#code-profiles) · [Code sessions](#code-sessions) · [Code sessions access asks](#code-sessions-access-asks) · [Code sessions background](#code-sessions-background) · [Code sessions by name](#code-sessions-by-name) · [Code sessions files](#code-sessions-files) · [Code sessions messages](#code-sessions-messages) · [Code sessions permissions](#code-sessions-permissions) · [Code sessions questions](#code-sessions-questions) · [Code sessions queue](#code-sessions-queue) · [Code sessions subagents](#code-sessions-subagents) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create invitation link](#create-invitation-link) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decisions](#decisions) · [Decline invitation](#decline-invitation) · [Deferred inference](#deferred-inference) · [Deferred inference async files](#deferred-inference-async-files) · [Deferred inference async jobs](#deferred-inference-async-jobs) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat files](#dev-workstations-agent-chat-files) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations files file](#dev-workstations-files-file) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations scm credential](#dev-workstations-scm-credential) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Egress](#egress) · [Egress lists](#egress-lists) · [Egress lists items](#egress-lists-items) · [Egress reviews](#egress-reviews) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Flink artifacts](#flink-artifacts) · [Flink deployments](#flink-deployments) · [Flink jobs](#flink-jobs) · [Flink savepoints](#flink-savepoints) · [Flink sql](#flink-sql) · [Flink sql sessions](#flink-sql-sessions) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation access](#get-invitation-access) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Get signup page settings](#get-signup-page-settings) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Helm conversion](#helm-conversion) · [Helm conversion repositories](#helm-conversion-repositories) · [Helm conversion runs](#helm-conversion-runs) · [Helm conversion settings](#helm-conversion-settings) · [Hf key value caches](#hf-key-value-caches) · [Hf rabbit mqs](#hf-rabbit-mqs) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Image trust](#image-trust) · [Inventory](#inventory) · [Kafka accesses](#kafka-accesses) · [Kafka clients](#kafka-clients) · [Kafka clients secret](#kafka-clients-secret) · [Kafka consumer groups](#kafka-consumer-groups) · [Kafka messages](#kafka-messages) · [Kafka replication](#kafka-replication) · [Kafka schemas](#kafka-schemas) · [Kafka schemas schemas](#kafka-schemas-schemas) · [Kafka schemas schemas subjects](#kafka-schemas-schemas-subjects) · [Kafka services](#kafka-services) · [Kafka services rebalance](#kafka-services-rebalance) · [Kafka topics](#kafka-topics) · [Kafka topics live topics](#kafka-topics-live-topics) · [Kafka topics topics](#kafka-topics-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Llm token budgets](#llm-token-budgets) · [Llm token budgets budgets](#llm-token-budgets-budgets) · [Llm token budgets budgets limits](#llm-token-budgets-budgets-limits) · [Log investigations](#log-investigations) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sq ls managed postgresqls crd](#managed-postgre-sq-ls-managed-postgresqls-crd) · [Managed postgre sq ls managed postgresqls extensions](#managed-postgre-sq-ls-managed-postgresqls-extensions) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql identity login](#managed-postgresql-identity-login) · [Managed postgresql imports](#managed-postgresql-imports) · [Manifests](#manifests) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring hf rabbitmqs](#monitoring-hf-rabbitmqs) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Network map](#network-map) · [Network map edges](#network-map-edges) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Placement groups](#placement-groups) · [Placement groups defaults](#placement-groups-defaults) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Red team](#red-team) · [Red team findings](#red-team-findings) · [Red team repositories](#red-team-repositories) · [Red team runs](#red-team-runs) · [Red team runs coverage](#red-team-runs-coverage) · [Red team runs findings](#red-team-runs-findings) · [Red team schedules](#red-team-schedules) · [Red team settings](#red-team-settings) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Registry views proxies](#registry-views-proxies) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security api](#security-api) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Security policies inference rules](#security-policies-inference-rules) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Sftp](#sftp) · [Shared models](#shared-models) · [Stream connectors](#stream-connectors) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Tags](#tags) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Tool servers](#tool-servers) · [Tool servers servers](#tool-servers-servers) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [Update invitation access](#update-invitation-access) · [User attributes](#user-attributes) · [User pools](#user-pools) · [User pools clients](#user-pools-clients) · [User pools organizations](#user-pools-organizations) · [User pools organizations invitations](#user-pools-organizations-invitations) · [User pools organizations members](#user-pools-organizations-members) · [User pools users](#user-pools-users) · [Verify signup request](#verify-signup-request) · [Virtual desktops](#virtual-desktops) · [Virtual desktops channel rules](#virtual-desktops-channel-rules) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Virtual machines disks](#virtual-machines-disks) · [Volume backends](#volume-backends) · [Volume backups](#volume-backups) · [Volumes](#volumes) · [Workload security](#workload-security) · [Workload security cve policies](#workload-security-cve-policies) · [Workload security cve policies rules](#workload-security-cve-policies-rules) · [Workload security settings](#workload-security-settings) · [Workload security vulnerabilities](#workload-security-vulnerabilities) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates) · [Yggdrasil](#yggdrasil) · [Yggdrasil approval rules](#yggdrasil-approval-rules) · [Yggdrasil assist](#yggdrasil-assist) · [Yggdrasil builds](#yggdrasil-builds) · [Yggdrasil changes](#yggdrasil-changes) · [Yggdrasil changes build](#yggdrasil-changes-build) · [Yggdrasil changes describe](#yggdrasil-changes-describe) · [Yggdrasil changes instructions](#yggdrasil-changes-instructions) · [Yggdrasil changes plan](#yggdrasil-changes-plan) · [Yggdrasil changes proposal](#yggdrasil-changes-proposal) · [Yggdrasil drafts](#yggdrasil-drafts) · [Yggdrasil nodes](#yggdrasil-nodes) · [Yggdrasil products](#yggdrasil-products) · [Yggdrasil products code](#yggdrasil-products-code) · [Yggdrasil products design](#yggdrasil-products-design) · [Yggdrasil products environments](#yggdrasil-products-environments) · [Yggdrasil products releases](#yggdrasil-products-releases) · [Yggdrasil products style](#yggdrasil-products-style) · [Yggdrasil releases](#yggdrasil-releases) · [Yggdrasil runs](#yggdrasil-runs) · [Yggdrasil settings](#yggdrasil-settings) · [Yggdrasil style](#yggdrasil-style) · [Yggdrasil style versions](#yggdrasil-style-versions)
 
 ## Accept invitation
 
@@ -93,6 +93,9 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.account.retrieve(): APIPromise<AccountOverview>` | `GET /api/v1/users/me/account` | [`AccountOverview`](src/models/accountOverview.ts) |
+| `client.account.listUsersConnectedApps(): APIPromise<ConnectedApp[]>` | `GET /api/v1/users/me/connected-apps` | [`ConnectedApp`](src/models/connectedApp.ts) list |
+| `client.account.disconnectMyApp(appId: string): APIPromise<void>` | `DELETE /api/v1/users/me/connected-apps/{app_id}` | nothing |
+| `client.account.deleteUserConnectedAppSession(appId: string, sessionId: string): APIPromise<void>` | `DELETE /api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}` | nothing |
 | `client.account.unlinkMyIdentityProvider(alias: string): APIPromise<void>` | `DELETE /api/v1/users/me/identity-providers/{alias}` | nothing |
 | `client.account.updateUsersProfile(updateAccountProfile: UpdateAccountProfile): APIPromise<void>` | `PUT /api/v1/users/me/profile` | nothing |
 | `client.account.listUsersSessions(): APIPromise<AccountSession[]>` | `GET /api/v1/users/me/sessions` | [`AccountSession`](src/models/accountSession.ts) list |
@@ -219,7 +222,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.airflows.refreshDags(organizationId: string, instanceId: string): APIPromise<RefreshAirflowDagsResponse>` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh` | [`RefreshAirflowDagsResponse`](src/models/refreshAirflowDagsResponse.ts) |
 | `client.airflows.listLogs(organizationId: string, instanceId: string, options?: AirflowsListLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs` | event stream |
 | `client.airflows.restart(organizationId: string, instanceId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart` | nothing |
-| `client.airflows.list(organizationId: string, harborId: string): APIPromise<AirflowResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](src/models/airflowResponse.ts) list |
+| `client.airflows.list(organizationId: string, harborId: string, options?: AirflowsListOptions): APIPromise<AirflowResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](src/models/airflowResponse.ts) list |
 | `client.airflows.createCrd(organizationId: string, harborId: string, createAirflowCrdRequestBody: CreateAirflowCrdRequestBody): APIPromise<AirflowResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows/crd` | [`AirflowResponse`](src/models/airflowResponse.ts) |
 
 ### Airflows pods
@@ -230,6 +233,15 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | --- | --- | --- |
 | `client.airflows.pods.list(organizationId: string, instanceId: string): APIPromise<AirflowPodResponse[]>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods` | [`AirflowPodResponse`](src/models/airflowPodResponse.ts) list |
 | `client.airflows.pods.listLogs(organizationId: string, instanceId: string, podName: string, options?: AirflowsPodsListLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs` | event stream |
+
+## Alert rule templates
+
+[`client.alertRuleTemplates`](src/api/alertRuleTemplates.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alertRuleTemplates.list(organizationId: string, options?: AlertRuleTemplatesListOptions): APIPromise<AlertRuleTemplatesResponse>` | `GET /api/v1/organizations/{organization_id}/alert-rule-templates` | [`AlertRuleTemplatesResponse`](src/models/alertRuleTemplatesResponse.ts) |
+| `client.alertRuleTemplates.instantiate(organizationId: string, templateId: string, instantiateAlertRuleTemplateBody: InstantiateAlertRuleTemplateBody): APIPromise<AlertRuleDto>` | `POST /api/v1/organizations/{organization_id}/alert-rule-templates/{template_id}/instantiate` | [`AlertRuleDto`](src/models/alertRuleDto.ts) |
 
 ## Alert rules
 
@@ -319,7 +331,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.appInstances.list(organizationId: string, harborId: string): APIPromise<AppInstanceResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances` | [`AppInstanceResponse`](src/models/appInstanceResponse.ts) list |
+| `client.appInstances.list(organizationId: string, harborId: string, options?: AppInstancesListOptions): APIPromise<AppInstanceResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances` | [`AppInstanceResponse`](src/models/appInstanceResponse.ts) list |
 | `client.appInstances.createCrd(organizationId: string, harborId: string, createAppInstanceCrdRequestBody: CreateAppInstanceCrdRequestBody): APIPromise<AppInstanceResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/crd` | [`AppInstanceResponse`](src/models/appInstanceResponse.ts) |
 | `client.appInstances.retrieve(organizationId: string, harborId: string, slug: string): APIPromise<AppInstanceResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}` | [`AppInstanceResponse`](src/models/appInstanceResponse.ts) |
 | `client.appInstances.update(organizationId: string, harborId: string, slug: string, patchAppInstanceRequestBody: PatchAppInstanceRequestBody): APIPromise<AppInstanceResponse>` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}` | [`AppInstanceResponse`](src/models/appInstanceResponse.ts) |
@@ -481,7 +493,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.backupTargets.deleteCrd(organizationId: string, backupTargetId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd` | nothing |
 | `client.backupTargets.updateCrd(organizationId: string, backupTargetId: string, patchBackupTargetCrdRequestBody: PatchBackupTargetCrdRequestBody): APIPromise<void>` | `PATCH /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd` | nothing |
 | `client.backupTargets.listVolumePoints(organizationId: string, backupTargetId: string): APIPromise<BackupTargetVolumePointsResponse>` | `GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points` | [`BackupTargetVolumePointsResponse`](src/models/backupTargetVolumePointsResponse.ts) |
-| `client.backupTargets.list(organizationId: string, harborId: string): APIPromise<BackupTargetResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets` | [`BackupTargetResponse`](src/models/backupTargetResponse.ts) list |
+| `client.backupTargets.list(organizationId: string, harborId: string, options?: BackupTargetsListOptions): APIPromise<BackupTargetResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets` | [`BackupTargetResponse`](src/models/backupTargetResponse.ts) list |
 | `client.backupTargets.createCrd(organizationId: string, harborId: string, createBackupTargetCrdRequestBody: CreateBackupTargetCrdRequestBody): APIPromise<BackupTargetResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets/crd` | [`BackupTargetResponse`](src/models/backupTargetResponse.ts) |
 
 ## Bifrost
@@ -502,20 +514,23 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.buckets.list(harborId: string, options?: BucketsListOptions): APIPromise<HfBucketView[]>` | `GET /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](src/models/hfBucketView.ts) list |
 | `client.buckets.create(harborId: string, createHfBucketRequest: CreateHfBucketRequest): APIPromise<HfBucketView>` | `POST /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](src/models/hfBucketView.ts) |
 | `client.buckets.retrieve(harborId: string, bucketName: string): APIPromise<HfBucketDetail>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketDetail`](src/models/hfBucketDetail.ts) |
-| `client.buckets.delete(harborId: string, bucketName: string): APIPromise<void>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | nothing |
+| `client.buckets.delete(harborId: string, bucketName: string, options?: BucketsDeleteOptions): APIPromise<void>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | nothing |
 | `client.buckets.update(harborId: string, bucketName: string, patchHfBucketRequest: PatchHfBucketRequest): APIPromise<HfBucketView>` | `PATCH /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketView`](src/models/hfBucketView.ts) |
 | `client.buckets.archiveExport(harborId: string, bucketName: string, archiveExportRequest: ArchiveExportRequest): APIPromise<BucketArchiveOperation>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-export` | [`BucketArchiveOperation`](src/models/bucketArchiveOperation.ts) |
 | `client.buckets.archiveImport(harborId: string, bucketName: string, archiveImportRequest: ArchiveImportRequest): APIPromise<BucketArchiveOperation>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import` | [`BucketArchiveOperation`](src/models/bucketArchiveOperation.ts) |
 | `client.buckets.archiveImportAbortMultipart(harborId: string, bucketName: string, abortMultipartUploadRequest: AbortMultipartUploadRequest): APIPromise<void>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/abort-multipart` | nothing |
 | `client.buckets.archiveImportCompleteMultipart(harborId: string, bucketName: string, completeMultipartUploadRequest: CompleteMultipartUploadRequest): APIPromise<void>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/complete-multipart` | nothing |
+| `client.buckets.archiveImportPartUrls(harborId: string, bucketName: string, signArchivePartUrlsRequest: SignArchivePartUrlsRequest): APIPromise<ArchivePartUrls>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/part-urls` | [`ArchivePartUrls`](src/models/archivePartUrls.ts) |
 | `client.buckets.archiveImportPrepare(harborId: string, bucketName: string, prepareArchiveImportRequest: PrepareArchiveImportRequest): APIPromise<PrepareArchiveImportResponse>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare` | [`PrepareArchiveImportResponse`](src/models/prepareArchiveImportResponse.ts) |
+| `client.buckets.deleteArchiveImportUpload(harborId: string, bucketName: string, uploadOperationId: string): APIPromise<void>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/uploads/{upload_operation_id}` | nothing |
+| `client.buckets.archiveTransit(harborId: string, bucketName: string): APIPromise<ArchiveTransitInfo>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit` | [`ArchiveTransitInfo`](src/models/archiveTransitInfo.ts) |
 | `client.buckets.listCredentials(harborId: string, bucketName: string): APIPromise<BucketCredentials>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials` | [`BucketCredentials`](src/models/bucketCredentials.ts) |
 | `client.buckets.retrieveLifecycle(harborId: string, bucketName: string): APIPromise<BucketLifecycleResponse>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](src/models/bucketLifecycleResponse.ts) |
 | `client.buckets.updateLifecycle(harborId: string, bucketName: string, setBucketLifecycleRequest: SetBucketLifecycleRequest): APIPromise<BucketLifecycleResponse>` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](src/models/bucketLifecycleResponse.ts) |
 | `client.buckets.deleteLifecycle(harborId: string, bucketName: string): APIPromise<BucketLifecycleResponse>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](src/models/bucketLifecycleResponse.ts) |
 | `client.buckets.retrieveObjectLock(harborId: string, bucketName: string): APIPromise<BucketObjectLockResponse>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock` | [`BucketObjectLockResponse`](src/models/bucketObjectLockResponse.ts) |
 | `client.buckets.updateObjectLock(harborId: string, bucketName: string, setBucketObjectLockRequest: SetBucketObjectLockRequest): APIPromise<BucketObjectLockResponse>` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock` | [`BucketObjectLockResponse`](src/models/bucketObjectLockResponse.ts) |
-| `client.buckets.deleteTags(harborId: string, bucketName: string): APIPromise<void>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | nothing |
+| `client.buckets.createObjectTransfer(harborId: string, bucketName: string, transferObjectsRequest: TransferObjectsRequest): APIPromise<BucketArchiveOperation>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers` | [`BucketArchiveOperation`](src/models/bucketArchiveOperation.ts) |
 | `client.buckets.retrieveVersioning(harborId: string, bucketName: string): APIPromise<BucketVersioningResponse>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning` | [`BucketVersioningResponse`](src/models/bucketVersioningResponse.ts) |
 | `client.buckets.updateVersioning(harborId: string, bucketName: string, setBucketVersioningRequest: SetBucketVersioningRequest): APIPromise<BucketVersioningResponse>` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning` | [`BucketVersioningResponse`](src/models/bucketVersioningResponse.ts) |
 
@@ -537,6 +552,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | --- | --- | --- |
 | `client.buckets.objects.list(harborId: string, bucketName: string, options?: BucketsObjectsListOptions): APIPromise<BucketObjectListing>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | [`BucketObjectListing`](src/models/bucketObjectListing.ts) |
 | `client.buckets.objects.delete(harborId: string, bucketName: string, options: BucketsObjectsDeleteOptions): APIPromise<void>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | nothing |
+| `client.buckets.objects.listDetails(harborId: string, bucketName: string, options: BucketsObjectsListDetailsOptions): APIPromise<BucketObjectDetails>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details` | [`BucketObjectDetails`](src/models/bucketObjectDetails.ts) |
 | `client.buckets.objects.download(harborId: string, bucketName: string, options: BucketsObjectsDownloadOptions): APIPromise<BinaryResponse>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download` | bytes, streamed |
 | `client.buckets.objects.deletePrefix(harborId: string, bucketName: string, options: BucketsObjectsDeletePrefixOptions): APIPromise<DeletePrefixResult>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/prefix` | [`DeletePrefixResult`](src/models/deletePrefixResult.ts) |
 | `client.buckets.objects.upload(harborId: string, bucketName: string, body: UploadBody, options: BucketsObjectsUploadOptions): APIPromise<void>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload` | nothing |
@@ -550,6 +566,15 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.buckets.objects.versions.list(harborId: string, bucketName: string, options?: BucketsObjectsVersionsListOptions): APIPromise<BucketObjectVersionListing>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions` | [`BucketObjectVersionListing`](src/models/bucketObjectVersionListing.ts) |
 | `client.buckets.objects.versions.delete(harborId: string, bucketName: string, options: BucketsObjectsVersionsDeleteOptions): APIPromise<void>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions` | nothing |
 | `client.buckets.objects.versions.restore(harborId: string, bucketName: string, options: BucketsObjectsVersionsRestoreOptions): APIPromise<void>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions/restore` | nothing |
+
+### Buckets tags
+
+[`client.buckets.tags`](src/api/bucketsTags.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.buckets.tags.update(harborId: string, bucketName: string, setBucketTagsRequest: SetBucketTagsRequest): APIPromise<BucketTagsView>` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | [`BucketTagsView`](src/models/bucketTagsView.ts) |
+| `client.buckets.tags.delete(harborId: string, bucketName: string): APIPromise<void>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | nothing |
 
 ## Changelogs
 
@@ -617,6 +642,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.code.sessions.update(organizationId: string, harborId: string, sessionId: string, updateCodeSessionRequest: UpdateCodeSessionRequest): APIPromise<CodeSessionResponse>` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}` | [`CodeSessionResponse`](src/models/codeSessionResponse.ts) |
 | `client.code.sessions.abort(organizationId: string, harborId: string, sessionId: string): APIPromise<CodeAbortResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/abort` | [`CodeAbortResponse`](src/models/codeAbortResponse.ts) |
 | `client.code.sessions.listAgents(organizationId: string, harborId: string, sessionId: string): APIPromise<AgentMode[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/agents` | [`AgentMode`](src/models/agentMode.ts) list |
+| `client.code.sessions.createAttachment(organizationId: string, harborId: string, sessionId: string, body: UploadBody, options: CodeSessionsCreateAttachmentOptions): APIPromise<AttachmentRef>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments` | [`AttachmentRef`](src/models/attachmentRef.ts) |
 | `client.code.sessions.listChanges(organizationId: string, harborId: string, sessionId: string, options?: CodeSessionsListChangesOptions): APIPromise<CodeChanges>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/changes` | [`CodeChanges`](src/models/codeChanges.ts) |
 | `client.code.sessions.listCommands(organizationId: string, harborId: string, sessionId: string): APIPromise<CodeSlashCommand[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/commands` | [`CodeSlashCommand`](src/models/codeSlashCommand.ts) list |
 | `client.code.sessions.compact(organizationId: string, harborId: string, sessionId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/compact` | nothing |
@@ -628,6 +654,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.code.sessions.pullRequest(organizationId: string, harborId: string, sessionId: string, codePullRequestRequest: CodePullRequestRequest): APIPromise<CodePullRequestResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/pull-request` | [`CodePullRequestResponse`](src/models/codePullRequestResponse.ts) |
 | `client.code.sessions.listResources(organizationId: string, harborId: string, sessionId: string): APIPromise<CodeSessionResources>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources` | [`CodeSessionResources`](src/models/codeSessionResources.ts) |
 | `client.code.sessions.retry(organizationId: string, harborId: string, sessionId: string): APIPromise<CodeSessionResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry` | [`CodeSessionResponse`](src/models/codeSessionResponse.ts) |
+| `client.code.sessions.retrieveShellOutput(organizationId: string, harborId: string, sessionId: string, commandId: string, options?: CodeSessionsRetrieveShellOutputOptions): APIPromise<CodeCommandOutput>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output` | [`CodeCommandOutput`](src/models/codeCommandOutput.ts) |
 
 #### Code sessions access asks
 
@@ -640,6 +667,15 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.code.sessions.accessAsks.acknowledge(organizationId: string, harborId: string, sessionId: string, acknowledgeCodeAccessAsksRequest: AcknowledgeCodeAccessAsksRequest): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/acknowledge` | nothing |
 | `client.code.sessions.accessAsks.approve(organizationId: string, harborId: string, sessionId: string, askId: string, approveCodeAccessAskRequest: ApproveCodeAccessAskRequest): APIPromise<CodeAccessAsk>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/approve` | [`CodeAccessAsk`](src/models/codeAccessAsk.ts) |
 | `client.code.sessions.accessAsks.deny(organizationId: string, harborId: string, sessionId: string, askId: string, denyCodeAccessAskRequest: DenyCodeAccessAskRequest): APIPromise<CodeAccessAsk>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/deny` | [`CodeAccessAsk`](src/models/codeAccessAsk.ts) |
+
+#### Code sessions background
+
+[`client.code.sessions.background`](src/api/codeSessionsBackground.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.code.sessions.background.create(organizationId: string, harborId: string, sessionId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/background` | nothing |
+| `client.code.sessions.background.abort(organizationId: string, harborId: string, sessionId: string, commandId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/background/{command_id}/abort` | nothing |
 
 #### Code sessions by name
 
@@ -700,6 +736,15 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.code.sessions.queue.next(organizationId: string, harborId: string, sessionId: string, queueId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/next` | nothing |
 | `client.code.sessions.queue.steer(organizationId: string, harborId: string, sessionId: string, queueId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/steer` | nothing |
 
+#### Code sessions subagents
+
+[`client.code.sessions.subagents`](src/api/codeSessionsSubagents.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.code.sessions.subagents.abort(organizationId: string, harborId: string, sessionId: string, subagentId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/subagents/{subagent_id}/abort` | nothing |
+| `client.code.sessions.subagents.listMessages(organizationId: string, harborId: string, sessionId: string, subagentId: string): APIPromise<CodeMessage[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/subagents/{subagent_id}/messages` | [`CodeMessage`](src/models/codeMessage.ts) list |
+
 ## Compute docks
 
 [`client.computeDocks`](src/api/computeDocks.ts)
@@ -711,7 +756,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.computeDocks.retrieveCrd(organizationId: string, instanceId: string): APIPromise<ComputeDockCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | [`ComputeDockCrdSpecResponse`](src/models/computeDockCrdSpecResponse.ts) |
 | `client.computeDocks.deleteCrd(organizationId: string, instanceId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | nothing |
 | `client.computeDocks.updateCrd(organizationId: string, instanceId: string, patchComputeDockCrdRequestBody: PatchComputeDockCrdRequestBody): APIPromise<PatchComputeDockCrdResponse>` | `PATCH /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | [`PatchComputeDockCrdResponse`](src/models/patchComputeDockCrdResponse.ts) |
-| `client.computeDocks.list(organizationId: string, harborId: string): APIPromise<ComputeDockResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks` | [`ComputeDockResponse`](src/models/computeDockResponse.ts) list |
+| `client.computeDocks.list(organizationId: string, harborId: string, options?: ComputeDocksListOptions): APIPromise<ComputeDockResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks` | [`ComputeDockResponse`](src/models/computeDockResponse.ts) list |
 | `client.computeDocks.createCrd(organizationId: string, harborId: string, createComputeDockCrdRequestBody: CreateComputeDockCrdRequestBody): APIPromise<ComputeDockResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks/crd` | [`ComputeDockResponse`](src/models/computeDockResponse.ts) |
 
 ## Console config
@@ -734,7 +779,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.containerApps.update(organizationId: string, appId: string, patchContainerAppRequestBody: PatchContainerAppRequestBody): APIPromise<ContainerAppResponse>` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}` | [`ContainerAppResponse`](src/models/containerAppResponse.ts) |
 | `client.containerApps.listLogs(organizationId: string, appId: string): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs` | event stream |
 | `client.containerApps.checkCustomDomainAvailability(organizationId: string, options: ContainerAppsCheckCustomDomainAvailabilityOptions): APIPromise<CustomDomainAvailabilityResponse>` | `GET /api/v1/organizations/{organization_id}/custom-domains/availability` | [`CustomDomainAvailabilityResponse`](src/models/customDomainAvailabilityResponse.ts) |
-| `client.containerApps.list(organizationId: string, harborId: string): APIPromise<ContainerAppResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](src/models/containerAppResponse.ts) list |
+| `client.containerApps.list(organizationId: string, harborId: string, options?: ContainerAppsListOptions): APIPromise<ContainerAppResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](src/models/containerAppResponse.ts) list |
 | `client.containerApps.retrievePlatformUrl(organizationId: string, harborId: string, options: ContainerAppsRetrievePlatformUrlOptions): APIPromise<ContainerAppPlatformUrlResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformUrlResponse`](src/models/containerAppPlatformUrlResponse.ts) |
 | `client.containerApps.testImagePull(organizationId: string, harborId: string, testImagePullRequestBody: TestImagePullRequestBody): APIPromise<TestImagePullResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](src/models/testImagePullResponse.ts) |
 | `client.containerApps.listOrgHarborExternalNetworks(organizationId: string, harborId: string): APIPromise<ListExternalNetworksResponse>` | `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks` | [`ListExternalNetworksResponse`](src/models/listExternalNetworksResponse.ts) |
@@ -1061,18 +1106,6 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.devWorkstationsAudit.retrieveDevWorkstationAudit(id: string): APIPromise<DevWorkstationAuditStatus>` | `GET /api/dev/workstations/{id}/audit` | [`DevWorkstationAuditStatus`](src/models/devWorkstationAuditStatus.ts) |
 | `client.devWorkstationsAudit.listDevWorkstationAuditTranscript(id: string, options?: DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions): APIPromise<DevWorkstationTranscriptEntry[]>` | `GET /api/dev/workstations/{id}/audit/transcript` | [`DevWorkstationTranscriptEntry`](src/models/devWorkstationTranscriptEntry.ts) list |
 
-## Dev workstations egress allowlists
-
-[`client.devWorkstationsEgressAllowlists`](src/api/devWorkstationsEgressAllowlists.ts)
-
-| Method | Request | Returns |
-| --- | --- | --- |
-| `client.devWorkstationsEgressAllowlists.listDevHarborEgressAllowlists(harborId: string): APIPromise<EgressAllowlistResponse[]>` | `GET /api/dev/harbors/{harbor_id}/egress-allowlists` | [`EgressAllowlistResponse`](src/models/egressAllowlistResponse.ts) list |
-| `client.devWorkstationsEgressAllowlists.createDevHarborEgressAllowlist(harborId: string, createOrUpdateEgressAllowlistRequest: CreateOrUpdateEgressAllowlistRequest): APIPromise<EgressAllowlistResponse>` | `POST /api/dev/harbors/{harbor_id}/egress-allowlists` | [`EgressAllowlistResponse`](src/models/egressAllowlistResponse.ts) |
-| `client.devWorkstationsEgressAllowlists.retrieveDevHarborEgressAllowlist(harborId: string, name: string): APIPromise<EgressAllowlistResponse>` | `GET /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | [`EgressAllowlistResponse`](src/models/egressAllowlistResponse.ts) |
-| `client.devWorkstationsEgressAllowlists.updateDevHarborEgressAllowlist(harborId: string, name: string, createOrUpdateEgressAllowlistRequest: CreateOrUpdateEgressAllowlistRequest): APIPromise<EgressAllowlistResponse>` | `PUT /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | [`EgressAllowlistResponse`](src/models/egressAllowlistResponse.ts) |
-| `client.devWorkstationsEgressAllowlists.deleteDevHarborEgressAllowlist(harborId: string, name: string): APIPromise<void>` | `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | nothing |
-
 ## Dev workstations egress flows
 
 [`client.devWorkstationsEgressFlows`](src/api/devWorkstationsEgressFlows.ts)
@@ -1220,6 +1253,55 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.domainVerifications.rotateTokenOrganizationDomain(organizationId: string, id: string): APIPromise<DomainVerificationResponse>` | `POST /api/v1/organizations/{organization_id}/domains/{id}/rotate-token` | [`DomainVerificationResponse`](src/models/domainVerificationResponse.ts) |
 | `client.domainVerifications.verifyNowOrganizationDomain(organizationId: string, id: string): APIPromise<DomainVerificationResponse>` | `POST /api/v1/organizations/{organization_id}/domains/{id}/verify-now` | [`DomainVerificationResponse`](src/models/domainVerificationResponse.ts) |
 
+## Egress
+
+[`client.egress`](src/api/egress.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.egress.getOrganizationEgress(organizationId: string): APIPromise<OrganizationEgressResponse>` | `GET /api/v1/organizations/{organization_id}/egress` | [`OrganizationEgressResponse`](src/models/organizationEgressResponse.ts) |
+| `client.egress.setOrganizationEgress(organizationId: string, setOrganizationEgressRequest: SetOrganizationEgressRequest): APIPromise<OrganizationEgressResponse>` | `PUT /api/v1/organizations/{organization_id}/egress` | [`OrganizationEgressResponse`](src/models/organizationEgressResponse.ts) |
+| `client.egress.retrieveExplain(organizationId: string, options?: EgressRetrieveExplainOptions): APIPromise<ExplainEgressResponse>` | `GET /api/v1/organizations/{organization_id}/egress/explain` | [`ExplainEgressResponse`](src/models/explainEgressResponse.ts) |
+| `client.egress.retrieveMode(organizationId: string): APIPromise<EgressModeResponse>` | `GET /api/v1/organizations/{organization_id}/egress/mode` | [`EgressModeResponse`](src/models/egressModeResponse.ts) |
+| `client.egress.acceptOffer(organizationId: string, platformRule: string, acceptEgressOfferRequest: AcceptEgressOfferRequest): APIPromise<OrganizationEgressResponse>` | `POST /api/v1/organizations/{organization_id}/egress/offers/{platform_rule}/accept` | [`OrganizationEgressResponse`](src/models/organizationEgressResponse.ts) |
+| `client.egress.getHarborEgress(organizationId: string, harborId: string): APIPromise<HarborEgressResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress` | [`HarborEgressResponse`](src/models/harborEgressResponse.ts) |
+| `client.egress.setHarborEgress(organizationId: string, harborId: string, setHarborEgressRequest: SetHarborEgressRequest): APIPromise<HarborEgressResponse>` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress` | [`HarborEgressResponse`](src/models/harborEgressResponse.ts) |
+| `client.egress.listDropped(organizationId: string, harborId: string, options?: EgressListDroppedOptions): APIPromise<DroppedDestinationDto[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/dropped` | [`DroppedDestinationDto`](src/models/droppedDestinationDto.ts) list |
+| `client.egress.listManagers(organizationId: string, harborId: string): APIPromise<EgressManagerDto[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/managers` | [`EgressManagerDto`](src/models/egressManagerDto.ts) list |
+
+### Egress lists
+
+[`client.egress.lists`](src/api/egressLists.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.egress.lists.list(organizationId: string, harborId: string): APIPromise<EgressListDto[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists` | [`EgressListDto`](src/models/egressListDto.ts) list |
+| `client.egress.lists.create(organizationId: string, harborId: string, createEgressListRequest: CreateEgressListRequest): APIPromise<EgressListDto>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists` | [`EgressListDto`](src/models/egressListDto.ts) |
+| `client.egress.lists.retrieve(organizationId: string, harborId: string, listName: string): APIPromise<EgressListDto>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | [`EgressListDto`](src/models/egressListDto.ts) |
+| `client.egress.lists.update(organizationId: string, harborId: string, listName: string, updateEgressListRequest: UpdateEgressListRequest): APIPromise<EgressListDto>` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | [`EgressListDto`](src/models/egressListDto.ts) |
+| `client.egress.lists.delete(organizationId: string, harborId: string, listName: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | nothing |
+| `client.egress.lists.retrieveImpact(organizationId: string, harborId: string, listName: string): APIPromise<EgressListImpactResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/impact` | [`EgressListImpactResponse`](src/models/egressListImpactResponse.ts) |
+
+#### Egress lists items
+
+[`client.egress.lists.items`](src/api/egressListsItems.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.egress.lists.items.create(organizationId: string, harborId: string, listName: string, addEgressItemRequest: AddEgressItemRequest): APIPromise<EgressItemDto>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/items` | [`EgressItemDto`](src/models/egressItemDto.ts) |
+| `client.egress.lists.items.delete(organizationId: string, harborId: string, listName: string, itemKey: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/items/{item_key}` | nothing |
+
+### Egress reviews
+
+[`client.egress.reviews`](src/api/egressReviews.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.egress.reviews.list(organizationId: string, options?: EgressReviewsListOptions): APIPromise<EgressReviewItemDto[]>` | `GET /api/v1/organizations/{organization_id}/egress/reviews` | [`EgressReviewItemDto`](src/models/egressReviewItemDto.ts) list |
+| `client.egress.reviews.accept(organizationId: string, harborId: string, listName: string, itemKey: string, acceptEgressItemRequest: AcceptEgressItemRequest): APIPromise<EgressItemDto>` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/accept` | [`EgressItemDto`](src/models/egressItemDto.ts) |
+| `client.egress.reviews.escalate(organizationId: string, harborId: string, listName: string, itemKey: string, escalateEgressItemRequest: EscalateEgressItemRequest): APIPromise<EgressItemDto>` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/escalate` | [`EgressItemDto`](src/models/egressItemDto.ts) |
+| `client.egress.reviews.refuse(organizationId: string, harborId: string, listName: string, itemKey: string, refuseEgressItemRequest: RefuseEgressItemRequest): APIPromise<EgressItemDto>` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/refuse` | [`EgressItemDto`](src/models/egressItemDto.ts) |
+
 ## Faker create schema
 
 [`client.fakerCreateSchema`](src/api/fakerCreateSchema.ts)
@@ -1315,6 +1397,70 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.fakerUpdateTable.updateDataContainerFakerTable(dataContainerId: string, tableId: string, updateFakerTableRequest: UpdateFakerTableRequest): APIPromise<FakerTableOverview>` | `PUT /api/v1/data-containers/faker/{data_container_id}/tables/{table_id}` | [`FakerTableOverview`](src/models/fakerTableOverview.ts) |
+
+## Flink artifacts
+
+[`client.flinkArtifacts`](src/api/flinkArtifacts.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flinkArtifacts.delete(artifactId: string): APIPromise<void>` | `DELETE /api/v1/flink-artifacts/{artifact_id}` | nothing |
+| `client.flinkArtifacts.list(orgId: string, harborId: string, options?: FlinkArtifactsListOptions): PagePromise<FlinkArtifactsPage, FlinkArtifactResponse>` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-artifacts` | [`FlinkArtifactsPage`](src/models/flinkArtifactsPage.ts) pages of [`FlinkArtifactResponse`](src/models/flinkArtifactResponse.ts) |
+| `client.flinkArtifacts.upload(orgId: string, harborId: string, body: FlinkArtifactsUploadBody): APIPromise<FlinkArtifactResponse>` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-artifacts` | [`FlinkArtifactResponse`](src/models/flinkArtifactResponse.ts) |
+
+## Flink deployments
+
+[`client.flinkDeployments`](src/api/flinkDeployments.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flinkDeployments.retrieve(deploymentId: string): APIPromise<FlinkHfDeploymentResponse>` | `GET /api/v1/flink-deployments/{deployment_id}` | [`FlinkHfDeploymentResponse`](src/models/flinkHfDeploymentResponse.ts) |
+| `client.flinkDeployments.delete(deploymentId: string): APIPromise<void>` | `DELETE /api/v1/flink-deployments/{deployment_id}` | nothing |
+| `client.flinkDeployments.update(deploymentId: string, updateFlinkHfDeploymentRequest: UpdateFlinkHfDeploymentRequest): APIPromise<FlinkHfDeploymentResponse>` | `PATCH /api/v1/flink-deployments/{deployment_id}` | [`FlinkHfDeploymentResponse`](src/models/flinkHfDeploymentResponse.ts) |
+| `client.flinkDeployments.createAction(deploymentId: string, flinkDeploymentActionRequest: FlinkDeploymentActionRequest): APIPromise<FlinkHfDeploymentResponse>` | `POST /api/v1/flink-deployments/{deployment_id}/actions` | [`FlinkHfDeploymentResponse`](src/models/flinkHfDeploymentResponse.ts) |
+| `client.flinkDeployments.list(orgId: string, harborId: string, options?: FlinkDeploymentsListOptions): PagePromise<FlinkHfDeploymentsPage, FlinkHfDeploymentResponse>` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-deployments` | [`FlinkHfDeploymentsPage`](src/models/flinkHfDeploymentsPage.ts) pages of [`FlinkHfDeploymentResponse`](src/models/flinkHfDeploymentResponse.ts) |
+| `client.flinkDeployments.create(orgId: string, harborId: string, createFlinkHfDeploymentRequest: CreateFlinkHfDeploymentRequest): APIPromise<FlinkHfDeploymentResponse>` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-deployments` | [`FlinkHfDeploymentResponse`](src/models/flinkHfDeploymentResponse.ts) |
+
+## Flink jobs
+
+[`client.flinkJobs`](src/api/flinkJobs.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flinkJobs.retrieveFlinkDeploymentJob(deploymentId: string): APIPromise<FlinkJobResponse>` | `GET /api/v1/flink-deployments/{deployment_id}/job` | [`FlinkJobResponse`](src/models/flinkJobResponse.ts) |
+| `client.flinkJobs.listFlinkDeploymentJobCheckpoints(deploymentId: string): APIPromise<FlinkCheckpointsResponse>` | `GET /api/v1/flink-deployments/{deployment_id}/job/checkpoints` | [`FlinkCheckpointsResponse`](src/models/flinkCheckpointsResponse.ts) |
+| `client.flinkJobs.retrieveFlinkDeploymentJobGraph(deploymentId: string): APIPromise<FlinkJobGraph>` | `GET /api/v1/flink-deployments/{deployment_id}/job/graph` | [`FlinkJobGraph`](src/models/flinkJobGraph.ts) |
+
+## Flink savepoints
+
+[`client.flinkSavepoints`](src/api/flinkSavepoints.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flinkSavepoints.restoreFlinkDeployment(deploymentId: string, restoreFlinkHfDeploymentRequest: RestoreFlinkHfDeploymentRequest): APIPromise<FlinkHfDeploymentResponse>` | `POST /api/v1/flink-deployments/{deployment_id}/restore` | [`FlinkHfDeploymentResponse`](src/models/flinkHfDeploymentResponse.ts) |
+| `client.flinkSavepoints.listFlinkDeploymentSavepoints(deploymentId: string, options?: FlinkSavepointsListFlinkDeploymentSavepointsOptions): PagePromise<FlinkHfSavepointsPage, FlinkHfSavepointResponse>` | `GET /api/v1/flink-deployments/{deployment_id}/savepoints` | [`FlinkHfSavepointsPage`](src/models/flinkHfSavepointsPage.ts) pages of [`FlinkHfSavepointResponse`](src/models/flinkHfSavepointResponse.ts) |
+| `client.flinkSavepoints.createFlinkDeploymentSavepoint(deploymentId: string, triggerFlinkHfSavepointRequest: TriggerFlinkHfSavepointRequest): APIPromise<FlinkHfSavepointResponse>` | `POST /api/v1/flink-deployments/{deployment_id}/savepoints` | [`FlinkHfSavepointResponse`](src/models/flinkHfSavepointResponse.ts) |
+| `client.flinkSavepoints.delete(savepointId: string): APIPromise<void>` | `DELETE /api/v1/flink-savepoints/{savepoint_id}` | nothing |
+
+## Flink sql
+
+[`client.flinkSql`](src/api/flinkSql.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flinkSql.listFlinkDeploymentSqlCatalogs(deploymentId: string): APIPromise<FlinkSqlCatalogsResponse>` | `GET /api/v1/flink-deployments/{deployment_id}/sql/catalogs` | [`FlinkSqlCatalogsResponse`](src/models/flinkSqlCatalogsResponse.ts) |
+| `client.flinkSql.sqlDeployFlinkDeployment(deploymentId: string, deployFlinkSqlJobRequest: DeployFlinkSqlJobRequest): APIPromise<FlinkHfDeploymentResponse>` | `POST /api/v1/flink-deployments/{deployment_id}/sql/deploy` | [`FlinkHfDeploymentResponse`](src/models/flinkHfDeploymentResponse.ts) |
+
+### Flink sql sessions
+
+[`client.flinkSql.sessions`](src/api/flinkSqlSessions.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.flinkSql.sessions.create(deploymentId: string): APIPromise<OpenFlinkSqlSessionResponse>` | `POST /api/v1/flink-deployments/{deployment_id}/sql/sessions` | [`OpenFlinkSqlSessionResponse`](src/models/openFlinkSqlSessionResponse.ts) |
+| `client.flinkSql.sessions.close(deploymentId: string, sessionId: string): APIPromise<void>` | `DELETE /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}` | nothing |
+| `client.flinkSql.sessions.listOperationResults(deploymentId: string, sessionId: string, operationId: string, options?: FlinkSqlSessionsListOperationResultsOptions): APIPromise<FlinkSqlResultsResponse>` | `GET /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}/operations/{operation_id}/results` | [`FlinkSqlResultsResponse`](src/models/flinkSqlResultsResponse.ts) |
+| `client.flinkSql.sessions.createStatement(deploymentId: string, sessionId: string, executeFlinkSqlStatementRequest: ExecuteFlinkSqlStatementRequest): APIPromise<ExecuteFlinkSqlStatementResponse>` | `POST /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}/statements` | [`ExecuteFlinkSqlStatementResponse`](src/models/executeFlinkSqlStatementResponse.ts) |
 
 ## Forgejo runners
 
@@ -1466,7 +1612,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.hfKeyValueCaches.list(organizationId: string, harborId: string): APIPromise<HfKeyValueCacheResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](src/models/hfKeyValueCacheResponse.ts) list |
+| `client.hfKeyValueCaches.list(organizationId: string, harborId: string, options?: HfKeyValueCachesListOptions): APIPromise<HfKeyValueCacheResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](src/models/hfKeyValueCacheResponse.ts) list |
 | `client.hfKeyValueCaches.createCrd(organizationId: string, harborId: string, createHfKeyValueCacheCrdRequestBody: CreateHfKeyValueCacheCrdRequestBody): APIPromise<HfKeyValueCacheResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](src/models/hfKeyValueCacheResponse.ts) |
 | `client.hfKeyValueCaches.retrieve(organizationId: string, cacheId: string): APIPromise<HfKeyValueCacheResponse>` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}` | [`HfKeyValueCacheResponse`](src/models/hfKeyValueCacheResponse.ts) |
 | `client.hfKeyValueCaches.retrieveCrd(organizationId: string, cacheId: string): APIPromise<HfKeyValueCacheCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | [`HfKeyValueCacheCrdSpecResponse`](src/models/hfKeyValueCacheCrdSpecResponse.ts) |
@@ -1479,7 +1625,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.hfRabbitMqs.list(organizationId: string, harborId: string): APIPromise<HfRabbitMqResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs` | [`HfRabbitMqResponse`](src/models/hfRabbitMqResponse.ts) list |
+| `client.hfRabbitMqs.list(organizationId: string, harborId: string, options?: HfRabbitMqsListOptions): APIPromise<HfRabbitMqResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs` | [`HfRabbitMqResponse`](src/models/hfRabbitMqResponse.ts) list |
 | `client.hfRabbitMqs.createCrd(organizationId: string, harborId: string, createHfRabbitMqCrdRequestBody: CreateHfRabbitMqCrdRequestBody): APIPromise<HfRabbitMqResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs/crd` | [`HfRabbitMqResponse`](src/models/hfRabbitMqResponse.ts) |
 | `client.hfRabbitMqs.retrieve(organizationId: string, rabbitmqId: string): APIPromise<HfRabbitMqResponse>` | `GET /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}` | [`HfRabbitMqResponse`](src/models/hfRabbitMqResponse.ts) |
 | `client.hfRabbitMqs.retrieveCrd(organizationId: string, rabbitmqId: string): APIPromise<HfRabbitMqCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/crd` | [`HfRabbitMqCrdSpecResponse`](src/models/hfRabbitMqCrdSpecResponse.ts) |
@@ -1493,7 +1639,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.icebergCreateIcebergDataContainer.createIcebergDataContainer(createIcebergDataContainerRequestBody: CreateIcebergDataContainerRequestBody): APIPromise<DataContainerOverview>` | `POST /api/v1/data-containers/iceberg` | [`DataContainerOverview`](src/models/dataContainerOverview.ts) |
+| `client.icebergCreateIcebergDataContainer.createIcebergDataContainer(createIcebergDataContainerRequestBody: CreateIcebergDataContainerRequestBody): APIPromise<DataContainerOverview>` (deprecated) | `POST /api/v1/data-containers/iceberg` | [`DataContainerOverview`](src/models/dataContainerOverview.ts) |
 
 ## Iceberg create schema
 
@@ -1629,6 +1775,100 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.inventory.retrieveOrganizationOverview(organizationId: string, options?: InventoryRetrieveOrganizationOverviewOptions): APIPromise<OrgHomeResponse>` | `GET /api/v1/organizations/{organization_id}/overview` | [`OrgHomeResponse`](src/models/orgHomeResponse.ts) |
 | `client.inventory.listOrganizationResources(organizationId: string, options?: InventoryListOrganizationResourcesOptions): APIPromise<OrgResourcesResponse>` | `GET /api/v1/organizations/{organization_id}/resources` | [`OrgResourcesResponse`](src/models/orgResourcesResponse.ts) |
 
+## Kafka accesses
+
+[`client.kafkaAccesses`](src/api/kafkaAccesses.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafkaAccesses.retrieve(accessId: string): APIPromise<KafkaHfAccessResponse>` | `GET /api/v1/kafka-accesses/{access_id}` | [`KafkaHfAccessResponse`](src/models/kafkaHfAccessResponse.ts) |
+| `client.kafkaAccesses.delete(accessId: string): APIPromise<void>` | `DELETE /api/v1/kafka-accesses/{access_id}` | nothing |
+| `client.kafkaAccesses.update(accessId: string, updateKafkaHfAccessRequest: UpdateKafkaHfAccessRequest): APIPromise<KafkaHfAccessResponse>` | `PATCH /api/v1/kafka-accesses/{access_id}` | [`KafkaHfAccessResponse`](src/models/kafkaHfAccessResponse.ts) |
+| `client.kafkaAccesses.listKafkaServiceAccesses(kafkaServiceId: string, options?: KafkaAccessesListKafkaServiceAccessesOptions): PagePromise<KafkaHfAccessesPage, KafkaHfAccessResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/accesses` | [`KafkaHfAccessesPage`](src/models/kafkaHfAccessesPage.ts) pages of [`KafkaHfAccessResponse`](src/models/kafkaHfAccessResponse.ts) |
+| `client.kafkaAccesses.createKafkaServiceAccess(kafkaServiceId: string, createKafkaHfAccessRequest: CreateKafkaHfAccessRequest): APIPromise<KafkaHfAccessResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/accesses` | [`KafkaHfAccessResponse`](src/models/kafkaHfAccessResponse.ts) |
+
+## Kafka clients
+
+[`client.kafkaClients`](src/api/kafkaClients.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafkaClients.retrieve(clientId: string): APIPromise<KafkaHfClientResponse>` | `GET /api/v1/kafka-clients/{client_id}` | [`KafkaHfClientResponse`](src/models/kafkaHfClientResponse.ts) |
+| `client.kafkaClients.delete(clientId: string): APIPromise<void>` | `DELETE /api/v1/kafka-clients/{client_id}` | nothing |
+| `client.kafkaClients.update(clientId: string, updateKafkaHfClientRequest: UpdateKafkaHfClientRequest): APIPromise<KafkaHfClientResponse>` | `PATCH /api/v1/kafka-clients/{client_id}` | [`KafkaHfClientResponse`](src/models/kafkaHfClientResponse.ts) |
+| `client.kafkaClients.retrieveConnectionInfo(clientId: string): APIPromise<KafkaClientConnectionInfo>` | `GET /api/v1/kafka-clients/{client_id}/connection-info` | [`KafkaClientConnectionInfo`](src/models/kafkaClientConnectionInfo.ts) |
+| `client.kafkaClients.listKafkaServiceClients(kafkaServiceId: string, options?: KafkaClientsListKafkaServiceClientsOptions): PagePromise<KafkaHfClientsPage, KafkaHfClientResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/clients` | [`KafkaHfClientsPage`](src/models/kafkaHfClientsPage.ts) pages of [`KafkaHfClientResponse`](src/models/kafkaHfClientResponse.ts) |
+| `client.kafkaClients.createKafkaServiceClient(kafkaServiceId: string, createKafkaHfClientRequest: CreateKafkaHfClientRequest): APIPromise<KafkaHfClientResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/clients` | [`KafkaHfClientResponse`](src/models/kafkaHfClientResponse.ts) |
+
+### Kafka clients secret
+
+[`client.kafkaClients.secret`](src/api/kafkaClientsSecret.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafkaClients.secret.reveal(clientId: string): APIPromise<KafkaHfClientSecretResponse>` | `POST /api/v1/kafka-clients/{client_id}/secret/reveal` | [`KafkaHfClientSecretResponse`](src/models/kafkaHfClientSecretResponse.ts) |
+| `client.kafkaClients.secret.rotate(clientId: string): APIPromise<void>` | `POST /api/v1/kafka-clients/{client_id}/secret/rotate` | nothing |
+
+## Kafka consumer groups
+
+[`client.kafkaConsumerGroups`](src/api/kafkaConsumerGroups.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafkaConsumerGroups.listKafkaServiceConsumerGroups(kafkaServiceId: string, options?: KafkaConsumerGroupsListKafkaServiceConsumerGroupsOptions): PagePromise<KafkaConsumerGroupsPage, KafkaConsumerGroupSummary>` | `GET /api/v1/kafka-services/{kafka_service_id}/consumer-groups` | [`KafkaConsumerGroupsPage`](src/models/kafkaConsumerGroupsPage.ts) pages of [`KafkaConsumerGroupSummary`](src/models/kafkaConsumerGroupSummary.ts) |
+| `client.kafkaConsumerGroups.retrieveKafkaServiceConsumerGroup(kafkaServiceId: string, groupId: string): APIPromise<KafkaConsumerGroupDetail>` | `GET /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}` | [`KafkaConsumerGroupDetail`](src/models/kafkaConsumerGroupDetail.ts) |
+| `client.kafkaConsumerGroups.deleteKafkaServiceConsumerGroup(kafkaServiceId: string, groupId: string): APIPromise<void>` | `DELETE /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}` | nothing |
+| `client.kafkaConsumerGroups.offsetsResetKafkaServiceConsumerGroup(kafkaServiceId: string, groupId: string, resetKafkaConsumerGroupOffsetsRequest: ResetKafkaConsumerGroupOffsetsRequest): APIPromise<ResetKafkaConsumerGroupOffsetsResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}/offsets/reset` | [`ResetKafkaConsumerGroupOffsetsResponse`](src/models/resetKafkaConsumerGroupOffsetsResponse.ts) |
+
+## Kafka messages
+
+[`client.kafkaMessages`](src/api/kafkaMessages.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafkaMessages.listKafkaServiceLiveTopicMessages(kafkaServiceId: string, topicName: string, options: KafkaMessagesListKafkaServiceLiveTopicMessagesOptions): PagePromise<KafkaMessagesPage, KafkaMessage>` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/messages` | [`KafkaMessagesPage`](src/models/kafkaMessagesPage.ts) pages of [`KafkaMessage`](src/models/kafkaMessage.ts) |
+| `client.kafkaMessages.createKafkaServiceLiveTopicMessage(kafkaServiceId: string, topicName: string, produceKafkaMessageRequest: ProduceKafkaMessageRequest): APIPromise<ProduceKafkaMessageResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/messages` | [`ProduceKafkaMessageResponse`](src/models/produceKafkaMessageResponse.ts) |
+
+## Kafka replication
+
+[`client.kafkaReplication`](src/api/kafkaReplication.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafkaReplication.retrieve(replicationId: string): APIPromise<KafkaHfReplicationResponse>` | `GET /api/v1/kafka-replications/{replication_id}` | [`KafkaHfReplicationResponse`](src/models/kafkaHfReplicationResponse.ts) |
+| `client.kafkaReplication.delete(replicationId: string): APIPromise<void>` | `DELETE /api/v1/kafka-replications/{replication_id}` | nothing |
+| `client.kafkaReplication.update(replicationId: string, updateKafkaHfReplicationRequest: UpdateKafkaHfReplicationRequest): APIPromise<KafkaHfReplicationResponse>` | `PATCH /api/v1/kafka-replications/{replication_id}` | [`KafkaHfReplicationResponse`](src/models/kafkaHfReplicationResponse.ts) |
+| `client.kafkaReplication.list(orgId: string, harborId: string, options?: KafkaReplicationListOptions): PagePromise<KafkaHfReplicationsPage, KafkaHfReplicationResponse>` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-replications` | [`KafkaHfReplicationsPage`](src/models/kafkaHfReplicationsPage.ts) pages of [`KafkaHfReplicationResponse`](src/models/kafkaHfReplicationResponse.ts) |
+| `client.kafkaReplication.create(orgId: string, harborId: string, createKafkaHfReplicationRequest: CreateKafkaHfReplicationRequest): APIPromise<KafkaHfReplicationResponse>` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-replications` | [`KafkaHfReplicationResponse`](src/models/kafkaHfReplicationResponse.ts) |
+
+## Kafka schemas
+
+[`client.kafkaSchemas`](src/api/kafkaSchemas.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafkaSchemas.listKafkaServiceLiveTopicSchemas(kafkaServiceId: string, topicName: string): APIPromise<KafkaTopicSchemasResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/schemas` | [`KafkaTopicSchemasResponse`](src/models/kafkaTopicSchemasResponse.ts) |
+
+### Kafka schemas schemas
+
+[`client.kafkaSchemas.schemas`](src/api/kafkaSchemasSchemas.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Kafka schemas schemas subjects
+
+[`client.kafkaSchemas.schemas.subjects`](src/api/kafkaSchemasSchemasSubjects.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafkaSchemas.schemas.subjects.list(kafkaServiceId: string): APIPromise<KafkaSchemaSubjectsResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects` | [`KafkaSchemaSubjectsResponse`](src/models/kafkaSchemaSubjectsResponse.ts) |
+| `client.kafkaSchemas.schemas.subjects.updateCompatibility(kafkaServiceId: string, subject: string, setKafkaSchemaCompatibilityRequest: SetKafkaSchemaCompatibilityRequest): APIPromise<KafkaSchemaCompatibilityResponse>` | `PUT /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/compatibility` | [`KafkaSchemaCompatibilityResponse`](src/models/kafkaSchemaCompatibilityResponse.ts) |
+| `client.kafkaSchemas.schemas.subjects.checkKafkaCompatibility(kafkaServiceId: string, subject: string, checkKafkaSchemaCompatibilityRequest: CheckKafkaSchemaCompatibilityRequest): APIPromise<KafkaSchemaCompatibilityCheckResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/compatibility-check` | [`KafkaSchemaCompatibilityCheckResponse`](src/models/kafkaSchemaCompatibilityCheckResponse.ts) |
+| `client.kafkaSchemas.schemas.subjects.listVersions(kafkaServiceId: string, subject: string): APIPromise<KafkaSchemaVersionsResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions` | [`KafkaSchemaVersionsResponse`](src/models/kafkaSchemaVersionsResponse.ts) |
+| `client.kafkaSchemas.schemas.subjects.createVersion(kafkaServiceId: string, subject: string, registerKafkaSchemaRequest: RegisterKafkaSchemaRequest): APIPromise<RegisterKafkaSchemaResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions` | [`RegisterKafkaSchemaResponse`](src/models/registerKafkaSchemaResponse.ts) |
+| `client.kafkaSchemas.schemas.subjects.retrieveVersion(kafkaServiceId: string, subject: string, version: string): APIPromise<KafkaSchemaResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions/{version}` | [`KafkaSchemaResponse`](src/models/kafkaSchemaResponse.ts) |
+
 ## Kafka services
 
 [`client.kafkaServices`](src/api/kafkaServices.ts)
@@ -1638,11 +1878,22 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.kafkaServices.retrieve(kafkaServiceId: string): APIPromise<KafkaHfServiceResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}` | [`KafkaHfServiceResponse`](src/models/kafkaHfServiceResponse.ts) |
 | `client.kafkaServices.deleteKafkaHfService(kafkaServiceId: string): APIPromise<void>` | `DELETE /api/v1/kafka-services/{kafka_service_id}` | nothing |
 | `client.kafkaServices.update(kafkaServiceId: string, updateKafkaHfServiceRequest: UpdateKafkaHfServiceRequest): APIPromise<KafkaHfServiceResponse>` | `PATCH /api/v1/kafka-services/{kafka_service_id}` | [`KafkaHfServiceResponse`](src/models/kafkaHfServiceResponse.ts) |
-| `client.kafkaServices.retrieveLastBundle(kafkaServiceId: string): APIPromise<BinaryResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/last-bundle` | bytes, streamed |
-| `client.kafkaServices.retrieveMetadata(kafkaServiceId: string): APIPromise<KafkaMetadata>` | `GET /api/v1/kafka-services/{kafka_service_id}/metadata` | [`KafkaMetadata`](src/models/kafkaMetadata.ts) |
-| `client.kafkaServices.list(orgId: string, harborId: string, options?: KafkaServicesListOptions): APIPromise<KafkaHfServiceResponse[]>` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServiceResponse`](src/models/kafkaHfServiceResponse.ts) list |
+| `client.kafkaServices.retrieveClusterCa(kafkaServiceId: string): APIPromise<KafkaClusterCaResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca` | [`KafkaClusterCaResponse`](src/models/kafkaClusterCaResponse.ts) |
+| `client.kafkaServices.retrieveMetadata(kafkaServiceId: string): APIPromise<KafkaMetadata>` (deprecated) | `GET /api/v1/kafka-services/{kafka_service_id}/metadata` | [`KafkaMetadata`](src/models/kafkaMetadata.ts) |
+| `client.kafkaServices.nodePoolMigration(kafkaServiceId: string): APIPromise<KafkaNodePoolMigrationResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration` | [`KafkaNodePoolMigrationResponse`](src/models/kafkaNodePoolMigrationResponse.ts) |
+| `client.kafkaServices.list(orgId: string, harborId: string, options?: KafkaServicesListOptions): PagePromise<KafkaHfServicesPage, KafkaHfServiceResponse>` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServicesPage`](src/models/kafkaHfServicesPage.ts) pages of [`KafkaHfServiceResponse`](src/models/kafkaHfServiceResponse.ts) |
 | `client.kafkaServices.create(orgId: string, harborId: string, createKafkaHfServiceRequest: CreateKafkaHfServiceRequest): APIPromise<KafkaHfServiceResponse>` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServiceResponse`](src/models/kafkaHfServiceResponse.ts) |
 | `client.kafkaServices.deleteKafkaHfServiceByHarbor(orgId: string, harborId: string, kafkaServiceId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services/{kafka_service_id}` | nothing |
+
+### Kafka services rebalance
+
+[`client.kafkaServices.rebalance`](src/api/kafkaServicesRebalance.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafkaServices.rebalance.retrieve(kafkaServiceId: string): APIPromise<KafkaRebalanceResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/rebalance` | [`KafkaRebalanceResponse`](src/models/kafkaRebalanceResponse.ts) |
+| `client.kafkaServices.rebalance.create(kafkaServiceId: string): APIPromise<KafkaRebalanceResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/rebalance` | [`KafkaRebalanceResponse`](src/models/kafkaRebalanceResponse.ts) |
+| `client.kafkaServices.rebalance.approve(kafkaServiceId: string, approveKafkaRebalanceRequest: ApproveKafkaRebalanceRequest): APIPromise<KafkaRebalanceResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/rebalance/approve` | [`KafkaRebalanceResponse`](src/models/kafkaRebalanceResponse.ts) |
 
 ## Kafka topics
 
@@ -1650,11 +1901,29 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.kafkaTopics.listKafkaServiceTopics(kafkaServiceId: string, options?: KafkaTopicsListKafkaServiceTopicsOptions): APIPromise<KafkaHfTopicResponse[]>` | `GET /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](src/models/kafkaHfTopicResponse.ts) list |
-| `client.kafkaTopics.createKafkaServiceTopic(kafkaServiceId: string, createKafkaHfTopicRequest: CreateKafkaHfTopicRequest): APIPromise<KafkaHfTopicResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](src/models/kafkaHfTopicResponse.ts) |
-| `client.kafkaTopics.retrieveKafkaServiceTopic(kafkaServiceId: string, topicId: string): APIPromise<KafkaHfTopicResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](src/models/kafkaHfTopicResponse.ts) |
-| `client.kafkaTopics.deleteKafkaServiceTopic(kafkaServiceId: string, topicId: string): APIPromise<void>` | `DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | nothing |
-| `client.kafkaTopics.updateKafkaServiceTopic(kafkaServiceId: string, topicId: string, updateKafkaHfTopicRequest: UpdateKafkaHfTopicRequest): APIPromise<KafkaHfTopicResponse>` | `PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](src/models/kafkaHfTopicResponse.ts) |
+| `client.kafkaTopics.retrieveKafkaServiceBroker(kafkaServiceId: string): APIPromise<KafkaBrokerOverview>` | `GET /api/v1/kafka-services/{kafka_service_id}/broker` | [`KafkaBrokerOverview`](src/models/kafkaBrokerOverview.ts) |
+
+### Kafka topics live topics
+
+[`client.kafkaTopics.liveTopics`](src/api/kafkaTopicsLiveTopics.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafkaTopics.liveTopics.list(kafkaServiceId: string, options?: KafkaTopicsLiveTopicsListOptions): PagePromise<KafkaLiveTopicsPage, KafkaLiveTopic>` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics` | [`KafkaLiveTopicsPage`](src/models/kafkaLiveTopicsPage.ts) pages of [`KafkaLiveTopic`](src/models/kafkaLiveTopic.ts) |
+| `client.kafkaTopics.liveTopics.adopt(kafkaServiceId: string, topicName: string): APIPromise<KafkaHfTopicResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/adopt` | [`KafkaHfTopicResponse`](src/models/kafkaHfTopicResponse.ts) |
+| `client.kafkaTopics.liveTopics.listConfigs(kafkaServiceId: string, topicName: string): APIPromise<KafkaTopicConfigsResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/configs` | [`KafkaTopicConfigsResponse`](src/models/kafkaTopicConfigsResponse.ts) |
+
+### Kafka topics topics
+
+[`client.kafkaTopics.topics`](src/api/kafkaTopicsTopics.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.kafkaTopics.topics.list(kafkaServiceId: string, options?: KafkaTopicsTopicsListOptions): APIPromise<KafkaHfTopicResponse[]>` | `GET /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](src/models/kafkaHfTopicResponse.ts) list |
+| `client.kafkaTopics.topics.create(kafkaServiceId: string, createKafkaHfTopicRequest: CreateKafkaHfTopicRequest): APIPromise<KafkaHfTopicResponse>` | `POST /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](src/models/kafkaHfTopicResponse.ts) |
+| `client.kafkaTopics.topics.retrieve(kafkaServiceId: string, topicId: string): APIPromise<KafkaHfTopicResponse>` | `GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](src/models/kafkaHfTopicResponse.ts) |
+| `client.kafkaTopics.topics.delete(kafkaServiceId: string, topicId: string): APIPromise<void>` | `DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | nothing |
+| `client.kafkaTopics.topics.update(kafkaServiceId: string, topicId: string, updateKafkaHfTopicRequest: UpdateKafkaHfTopicRequest): APIPromise<KafkaHfTopicResponse>` | `PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](src/models/kafkaHfTopicResponse.ts) |
 
 ## List identity providers
 
@@ -1756,7 +2025,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.managedPostgreSqLs.harbors.managedPostgresqls.list(organizationId: string, harborId: string): APIPromise<ManagedPostgresqlResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](src/models/managedPostgresqlResponse.ts) list |
+| `client.managedPostgreSqLs.harbors.managedPostgresqls.list(organizationId: string, harborId: string, options?: ManagedPostgreSqLsHarborsManagedPostgresqlsListOptions): APIPromise<ManagedPostgresqlResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](src/models/managedPostgresqlResponse.ts) list |
 | `client.managedPostgreSqLs.harbors.managedPostgresqls.createCrd(organizationId: string, harborId: string, createManagedPostgresqlCrdRequestBody: CreateManagedPostgresqlCrdRequestBody): APIPromise<ManagedPostgresqlResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](src/models/managedPostgresqlResponse.ts) |
 
 ### Managed postgre sq ls managed postgresqls
@@ -1813,6 +2082,18 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.managedPostgresqlBackups.listOrganizationManagedPostgresqlBackups(organizationId: string, managedPostgresqlId: string, options?: ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions): PagePromise<ManagedPostgresqlBackupsPage, ManagedPostgresqlBackupResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups` | [`ManagedPostgresqlBackupsPage`](src/models/managedPostgresqlBackupsPage.ts) pages of [`ManagedPostgresqlBackupResponse`](src/models/managedPostgresqlBackupResponse.ts) |
 | `client.managedPostgresqlBackups.createCrd(organizationId: string, managedPostgresqlId: string, createManagedPostgresqlBackupCrdRequestBody: CreateManagedPostgresqlBackupCrdRequestBody): APIPromise<ManagedPostgresqlBackupResponse>` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd` | [`ManagedPostgresqlBackupResponse`](src/models/managedPostgresqlBackupResponse.ts) |
 
+## Managed postgresql identity login
+
+[`client.managedPostgresqlIdentityLogin`](src/api/managedPostgresqlIdentityLogin.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.managedPostgresqlIdentityLogin.retrieveOrganizationManagedPostgresqlIdentityLogin(organizationId: string, instanceId: string): APIPromise<IdentityLoginInfo>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login` | [`IdentityLoginInfo`](src/models/identityLoginInfo.ts) |
+| `client.managedPostgresqlIdentityLogin.updateOrganizationManagedPostgresqlIdentityLoginEnrollment(organizationId: string, instanceId: string, enrollIdentityLoginRequest: EnrollIdentityLoginRequest): APIPromise<IdentityLoginInfo>` | `PUT /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/enrollment` | [`IdentityLoginInfo`](src/models/identityLoginInfo.ts) |
+| `client.managedPostgresqlIdentityLogin.deleteOrganizationManagedPostgresqlIdentityLoginEnrollment(organizationId: string, instanceId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/enrollment` | nothing |
+| `client.managedPostgresqlIdentityLogin.updateOrganizationManagedPostgresqlIdentityLoginPassword(organizationId: string, instanceId: string, issueTemporaryPasswordRequest: IssueTemporaryPasswordRequest): APIPromise<IdentityLoginInfo>` | `PUT /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/password` | [`IdentityLoginInfo`](src/models/identityLoginInfo.ts) |
+| `client.managedPostgresqlIdentityLogin.revokeManagedPostgresqlTemporaryPassword(organizationId: string, instanceId: string, options?: ManagedPostgresqlIdentityLoginRevokeManagedPostgresqlTemporaryPasswordOptions): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/password` | nothing |
+
 ## Managed postgresql imports
 
 [`client.managedPostgresqlImports`](src/api/managedPostgresqlImports.ts)
@@ -1865,6 +2146,9 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `client.monitoring.listFlinkDeploymentLogs(deploymentId: string, options?: MonitoringListFlinkDeploymentLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/flink-deployments/{deployment_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+| `client.monitoring.listFlinkDeploymentMetrics(deploymentId: string, options?: MonitoringListFlinkDeploymentMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/flink-deployments/{deployment_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
+| `client.monitoring.listKafkaReplicationMetrics(replicationId: string, options?: MonitoringListKafkaReplicationMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/kafka-replications/{replication_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
 | `client.monitoring.listAiAgentMetrics(organizationId: string, agentId: string, options?: MonitoringListAiAgentMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
 | `client.monitoring.listAirflowLogs(organizationId: string, instanceId: string, options?: MonitoringListAirflowLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
 | `client.monitoring.listLogs(organizationId: string, options?: MonitoringListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
@@ -2019,7 +2303,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.nextflow.list(organizationId: string, harborId: string): APIPromise<NextflowResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows` | [`NextflowResponse`](src/models/nextflowResponse.ts) list |
+| `client.nextflow.list(organizationId: string, harborId: string, options?: NextflowListOptions): APIPromise<NextflowResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows` | [`NextflowResponse`](src/models/nextflowResponse.ts) list |
 | `client.nextflow.createCrd(organizationId: string, harborId: string, createNextflowCrdRequestBody: CreateNextflowCrdRequestBody): APIPromise<NextflowResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/crd` | [`NextflowResponse`](src/models/nextflowResponse.ts) |
 | `client.nextflow.listDefaults(organizationId: string, harborId: string): APIPromise<NextflowDefaultsResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/defaults` | [`NextflowDefaultsResponse`](src/models/nextflowDefaultsResponse.ts) |
 | `client.nextflow.retrieve(organizationId: string, nextflowId: string): APIPromise<NextflowResponse>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}` | [`NextflowResponse`](src/models/nextflowResponse.ts) |
@@ -2232,6 +2516,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.pipelines.update(organizationId: string, pipelineId: string, updatePipelineRequest: UpdatePipelineRequest): APIPromise<void>` | `PATCH /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | nothing |
 | `client.pipelines.retrieveConfig(organizationId: string, pipelineId: string): APIPromise<PipelineEditableConfig>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config` | [`PipelineEditableConfig`](src/models/pipelineEditableConfig.ts) |
 | `client.pipelines.updateConfig(organizationId: string, pipelineId: string, updatePipelineConfigRequest: UpdatePipelineConfigRequest): APIPromise<void>` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config` | nothing |
+| `client.pipelines.updateEgress(organizationId: string, pipelineId: string, setPipelineEgressRequest: SetPipelineEgressRequest): APIPromise<void>` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress` | nothing |
 | `client.pipelines.updateOffPeak(organizationId: string, pipelineId: string, setPipelineOffPeakRequest: SetPipelineOffPeakRequest): APIPromise<void>` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak` | nothing |
 | `client.pipelines.refreshCredentials(organizationId: string, pipelineId: string): APIPromise<RefreshCredentialsSummary>` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials` | [`RefreshCredentialsSummary`](src/models/refreshCredentialsSummary.ts) |
 | `client.pipelines.countPipelineRefs(organizationId: string, pipelineId: string, options?: PipelinesCountPipelineRefsOptions): APIPromise<string>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refs` | text |
@@ -2286,7 +2571,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.postgresqlCreatePostgresqlDataContainer.createPostgresqlDataContainer(createPostgresqlDataContainerRequestBody: CreatePostgresqlDataContainerRequestBody): APIPromise<DataContainerOverview>` | `POST /api/v1/data-containers/postgresql` | [`DataContainerOverview`](src/models/dataContainerOverview.ts) |
+| `client.postgresqlCreatePostgresqlDataContainer.createPostgresqlDataContainer(createPostgresqlDataContainerRequestBody: CreatePostgresqlDataContainerRequestBody): APIPromise<DataContainerOverview>` (deprecated) | `POST /api/v1/data-containers/postgresql` | [`DataContainerOverview`](src/models/dataContainerOverview.ts) |
 
 ## Postgresql get postgresql data container
 
@@ -2469,6 +2754,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.registryViews.proxies.list(organizationId: string, harborId: string): APIPromise<RegistryProxiesResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies` | [`RegistryProxiesResponse`](src/models/registryProxiesResponse.ts) |
 | `client.registryViews.proxies.create(organizationId: string, harborId: string, createRegistryProxyRequestBody: CreateRegistryProxyRequestBody): APIPromise<RegistryProxyResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies` | [`RegistryProxyResponse`](src/models/registryProxyResponse.ts) |
 | `client.registryViews.proxies.delete(organizationId: string, harborId: string, upstream: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}` | nothing |
+| `client.registryViews.proxies.update(organizationId: string, harborId: string, upstream: string, patchRegistryProxyRequestBody: PatchRegistryProxyRequestBody): APIPromise<RegistryProxyResponse>` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}` | [`RegistryProxyResponse`](src/models/registryProxyResponse.ts) |
 | `client.registryViews.proxies.listImages(organizationId: string, harborId: string, upstream: string): APIPromise<RegistryProxyImagesResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}/images` | [`RegistryProxyImagesResponse`](src/models/registryProxyImagesResponse.ts) |
 
 ## Resend invitation
@@ -2576,6 +2862,15 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | --- | --- | --- |
 | `client.securityPolicies.list(organizationId: string): APIPromise<OrgSecurityPoliciesResponse>` | `GET /api/v1/orgs/{organization_id}/security-policies` | [`OrgSecurityPoliciesResponse`](src/models/orgSecurityPoliciesResponse.ts) |
 
+### Security policies inference rules
+
+[`client.securityPolicies.inferenceRules`](src/api/securityPoliciesInferenceRules.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.securityPolicies.inferenceRules.retrieve(organizationId: string): APIPromise<InferenceRulesView>` | `GET /api/v1/orgs/{organization_id}/security-policies/inference-rules` | [`InferenceRulesView`](src/models/inferenceRulesView.ts) |
+| `client.securityPolicies.inferenceRules.update(organizationId: string, setInferenceRulesBody: SetInferenceRulesBody): APIPromise<InferenceRulesView>` | `PUT /api/v1/orgs/{organization_id}/security-policies/inference-rules` | [`InferenceRulesView`](src/models/inferenceRulesView.ts) |
+
 ## Service accounts
 
 [`client.serviceAccounts`](src/api/serviceAccounts.ts)
@@ -2647,6 +2942,20 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.sharedModels.list(): APIPromise<SharedModelResponse[]>` | `GET /api/v1/shared-models` | [`SharedModelResponse`](src/models/sharedModelResponse.ts) list |
 | `client.sharedModels.retrieve(name: string): APIPromise<SharedModelResponse>` | `GET /api/v1/shared-models/{name}` | [`SharedModelResponse`](src/models/sharedModelResponse.ts) |
 
+## Stream connectors
+
+[`client.streamConnectors`](src/api/streamConnectors.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.streamConnectors.list(orgId: string, harborId: string, options?: StreamConnectorsListOptions): PagePromise<StreamConnectorsPage, StreamConnectorResponse>` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/stream-connectors` | [`StreamConnectorsPage`](src/models/streamConnectorsPage.ts) pages of [`StreamConnectorResponse`](src/models/streamConnectorResponse.ts) |
+| `client.streamConnectors.create(orgId: string, harborId: string, createStreamConnectorRequest: CreateStreamConnectorRequest): APIPromise<StreamConnectorResponse>` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/stream-connectors` | [`StreamConnectorResponse`](src/models/streamConnectorResponse.ts) |
+| `client.streamConnectors.listCatalog(orgId: string): APIPromise<StreamConnectorKindResponse[]>` | `GET /api/v1/organizations/{org_id}/stream-connectors/catalog` | [`StreamConnectorKindResponse`](src/models/streamConnectorKindResponse.ts) list |
+| `client.streamConnectors.retrieve(connectorId: string): APIPromise<StreamConnectorResponse>` | `GET /api/v1/stream-connectors/{connector_id}` | [`StreamConnectorResponse`](src/models/streamConnectorResponse.ts) |
+| `client.streamConnectors.delete(connectorId: string): APIPromise<void>` | `DELETE /api/v1/stream-connectors/{connector_id}` | nothing |
+| `client.streamConnectors.update(connectorId: string, updateStreamConnectorRequest: UpdateStreamConnectorRequest): APIPromise<StreamConnectorResponse>` | `PATCH /api/v1/stream-connectors/{connector_id}` | [`StreamConnectorResponse`](src/models/streamConnectorResponse.ts) |
+| `client.streamConnectors.createAction(connectorId: string, streamConnectorActionRequest: StreamConnectorActionRequest): APIPromise<StreamConnectorResponse>` | `POST /api/v1/stream-connectors/{connector_id}/actions` | [`StreamConnectorResponse`](src/models/streamConnectorResponse.ts) |
+
 ## Super catalog exposure handlers
 
 [`client.superCatalogExposureHandlers`](src/api/superCatalogExposureHandlers.ts)
@@ -2665,6 +2974,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.superCatalogHandlers.listDataDockCatalogs(dataDockId: string): APIPromise<DataDockCatalogInfo[]>` | `GET /api/v1/data-docks/{data_dock_id}/catalogs` | [`DataDockCatalogInfo`](src/models/dataDockCatalogInfo.ts) list |
 | `client.superCatalogHandlers.createDataDockCatalog(dataDockId: string, createDataDockCatalogRequest: CreateDataDockCatalogRequest): APIPromise<CreateDataDockCatalogResponse>` | `POST /api/v1/data-docks/{data_dock_id}/catalogs` | [`CreateDataDockCatalogResponse`](src/models/createDataDockCatalogResponse.ts) |
 | `client.superCatalogHandlers.deleteDataDockCatalog(dataDockId: string, catalogName: string): APIPromise<void>` | `DELETE /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | nothing |
+| `client.superCatalogHandlers.updateDataDockCatalog(dataDockId: string, catalogName: string, patchDataDockCatalogRequest: PatchDataDockCatalogRequest): APIPromise<DataDockCatalogInfo>` | `PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | [`DataDockCatalogInfo`](src/models/dataDockCatalogInfo.ts) |
 
 ## Super data access handlers
 
@@ -2749,6 +3059,16 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.tableClassifications.delete(organizationId: string, classificationId: string): APIPromise<void>` | `DELETE /api/v1/orgs/{organization_id}/table-classifications/{classification_id}` | nothing |
 | `client.tableClassifications.update(organizationId: string, classificationId: string, updateTableClassificationBody: UpdateTableClassificationBody): APIPromise<TableClassificationResponse>` | `PATCH /api/v1/orgs/{organization_id}/table-classifications/{classification_id}` | [`TableClassificationResponse`](src/models/tableClassificationResponse.ts) |
 
+## Tags
+
+[`client.tags`](src/api/tags.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.tags.list(organizationId: string, options?: TagsListOptions): APIPromise<OrgTagsResponse>` | `GET /api/v1/organizations/{organization_id}/tags` | [`OrgTagsResponse`](src/models/orgTagsResponse.ts) |
+| `client.tags.listResources(organizationId: string, options?: TagsListResourcesOptions): PagePromise<TaggedResourcesResponse, TaggedResource>` | `GET /api/v1/organizations/{organization_id}/tags/resources` | [`TaggedResourcesResponse`](src/models/taggedResourcesResponse.ts) pages of [`TaggedResource`](src/models/taggedResource.ts) |
+| `client.tags.rewrite(organizationId: string, tagRewriteRequest: TagRewriteRequest): APIPromise<TagRewriteResponse>` | `POST /api/v1/organizations/{organization_id}/tags/rewrite` | [`TagRewriteResponse`](src/models/tagRewriteResponse.ts) |
+
 ## Terraform registry
 
 [`client.terraformRegistry`](src/api/terraformRegistry.ts)
@@ -2780,6 +3100,31 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | --- | --- | --- |
 | `client.tokenUsage.timeseries.listByModel(organizationId: string, options?: TokenUsageTimeseriesListByModelOptions): APIPromise<ModelUsageTimePoint[]>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model` | [`ModelUsageTimePoint`](src/models/modelUsageTimePoint.ts) list |
 | `client.tokenUsage.timeseries.listByPrincipal(organizationId: string, options?: TokenUsageTimeseriesListByPrincipalOptions): APIPromise<PrincipalUsageTimePoint[]>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal` | [`PrincipalUsageTimePoint`](src/models/principalUsageTimePoint.ts) list |
+
+## Tool servers
+
+[`client.toolServers`](src/api/toolServers.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.toolServers.retrieveOrganizationMcpGatewayUsage(organizationId: string, options?: ToolServersRetrieveOrganizationMcpGatewayUsageOptions): APIPromise<McpUsageView>` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/usage` | [`McpUsageView`](src/models/mcpUsageView.ts) |
+
+### Tool servers servers
+
+[`client.toolServers.servers`](src/api/toolServersServers.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.toolServers.servers.list(organizationId: string): APIPromise<McpServersView>` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers` | [`McpServersView`](src/models/mcpServersView.ts) |
+| `client.toolServers.servers.enableMcp(organizationId: string, enableMcpServerBody: EnableMcpServerBody): APIPromise<McpServerDetail>` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers` | [`McpServerDetail`](src/models/mcpServerDetail.ts) |
+| `client.toolServers.servers.retrieve(organizationId: string, name: string): APIPromise<McpServerDetail>` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | [`McpServerDetail`](src/models/mcpServerDetail.ts) |
+| `client.toolServers.servers.update(organizationId: string, name: string, updateMcpServerBody: UpdateMcpServerBody): APIPromise<McpServerDetail>` | `PUT /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | [`McpServerDetail`](src/models/mcpServerDetail.ts) |
+| `client.toolServers.servers.delete(organizationId: string, name: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | nothing |
+| `client.toolServers.servers.listCalls(organizationId: string, name: string, options?: ToolServersServersListCallsOptions): PagePromise<McpServerCallsView, McpServerCall>` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/calls` | [`McpServerCallsView`](src/models/mcpServerCallsView.ts) pages of [`McpServerCall`](src/models/mcpServerCall.ts) |
+| `client.toolServers.servers.updateCredential(organizationId: string, name: string, setMcpCredentialBody: SetMcpCredentialBody): APIPromise<McpServerDetail>` | `PUT /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/credential` | [`McpServerDetail`](src/models/mcpServerDetail.ts) |
+| `client.toolServers.servers.deleteCredential(organizationId: string, name: string): APIPromise<McpServerDetail>` | `DELETE /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/credential` | [`McpServerDetail`](src/models/mcpServerDetail.ts) |
+| `client.toolServers.servers.resume(organizationId: string, name: string): APIPromise<McpServerDetail>` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/resume` | [`McpServerDetail`](src/models/mcpServerDetail.ts) |
+| `client.toolServers.servers.suspend(organizationId: string, name: string): APIPromise<McpServerDetail>` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/suspend` | [`McpServerDetail`](src/models/mcpServerDetail.ts) |
 
 ## Trino connectors
 
@@ -2910,6 +3255,16 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.virtualDesktops.list(organizationId: string, harborId: string): APIPromise<ListMyVirtualDesktopsResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops` | [`ListMyVirtualDesktopsResponse`](src/models/listMyVirtualDesktopsResponse.ts) |
 | `client.virtualDesktops.createOrganizationVirtualMachineBluewarpSession(organizationId: string, instanceId: string, openVirtualDesktopBluewarpSessionBody: OpenVirtualDesktopBluewarpSessionBody): APIPromise<OpenVirtualDesktopBluewarpSessionResponse>` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions` | [`OpenVirtualDesktopBluewarpSessionResponse`](src/models/openVirtualDesktopBluewarpSessionResponse.ts) |
 | `client.virtualDesktops.renewOrganizationVirtualMachineBluewarpSession(organizationId: string, instanceId: string, sessionId: string): APIPromise<RenewVirtualDesktopBluewarpSessionResponse>` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions/{session_id}/renew` | [`RenewVirtualDesktopBluewarpSessionResponse`](src/models/renewVirtualDesktopBluewarpSessionResponse.ts) |
+| `client.virtualDesktops.updateOrganizationVirtualMachineDesktopChannels(organizationId: string, instanceId: string, optOutOfDesktopChannelsBody: OptOutOfDesktopChannelsBody): APIPromise<VirtualMachineDesktopResponse>` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop/channels` | [`VirtualMachineDesktopResponse`](src/models/virtualMachineDesktopResponse.ts) |
+
+### Virtual desktops channel rules
+
+[`client.virtualDesktops.channelRules`](src/api/virtualDesktopsChannelRules.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.virtualDesktops.channelRules.list(organizationId: string): APIPromise<VirtualDesktopChannelRulesResponse>` | `GET /api/v1/orgs/{organization_id}/virtual-desktops/channel-rules` | [`VirtualDesktopChannelRulesResponse`](src/models/virtualDesktopChannelRulesResponse.ts) |
+| `client.virtualDesktops.channelRules.update(organizationId: string, putVirtualDesktopChannelRulesBody: PutVirtualDesktopChannelRulesBody): APIPromise<VirtualDesktopChannelRulesResponse>` | `PUT /api/v1/orgs/{organization_id}/virtual-desktops/channel-rules` | [`VirtualDesktopChannelRulesResponse`](src/models/virtualDesktopChannelRulesResponse.ts) |
 
 ## Virtual machine users
 
@@ -2921,6 +3276,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.virtualMachineUsers.createCrd(organizationId: string, vmId: string, createVirtualMachineUserCrdRequestBody: CreateVirtualMachineUserCrdRequestBody): APIPromise<VirtualMachineUserResponse>` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/crd` | [`VirtualMachineUserResponse`](src/models/virtualMachineUserResponse.ts) |
 | `client.virtualMachineUsers.listOrganizationVirtualMachineUsersTags(organizationId: string, vmId: string): APIPromise<TagOptions>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags` | [`TagOptions`](src/models/tagOptions.ts) |
 | `client.virtualMachineUsers.retrieveOrganizationVirtualMachineUser(organizationId: string, vmId: string, userId: string): APIPromise<VirtualMachineUserResponse>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](src/models/virtualMachineUserResponse.ts) |
+| `client.virtualMachineUsers.updateOrganizationVirtualMachineUser(organizationId: string, vmId: string, userId: string, patchVirtualMachineUserRequestBody: PatchVirtualMachineUserRequestBody): APIPromise<VirtualMachineUserResponse>` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](src/models/virtualMachineUserResponse.ts) |
 | `client.virtualMachineUsers.deleteOrganizationVirtualMachineUserCrd(organizationId: string, vmId: string, userId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd` | nothing |
 
 ## Virtual machines
@@ -3031,6 +3387,16 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | --- | --- | --- |
 | `client.workloadSecurity.settings.list(organizationId: string): APIPromise<OrgWorkloadScanSettingsResponse>` | `GET /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/models/orgWorkloadScanSettingsResponse.ts) |
 | `client.workloadSecurity.settings.update(organizationId: string, setOrgSettingsBody: SetOrgSettingsBody): APIPromise<OrgWorkloadScanSettingsResponse>` | `PUT /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/models/orgWorkloadScanSettingsResponse.ts) |
+
+### Workload security vulnerabilities
+
+[`client.workloadSecurity.vulnerabilities`](src/api/workloadSecurityVulnerabilities.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.workloadSecurity.vulnerabilities.exportHarborVulnerabilities(organizationId: string, harborId: string, options?: WorkloadSecurityVulnerabilitiesExportHarborVulnerabilitiesOptions): APIPromise<VulnerabilityExport>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](src/models/vulnerabilityExport.ts) |
+| `client.workloadSecurity.vulnerabilities.exportSelectedVulnerabilities(organizationId: string, harborId: string, vulnerabilityExportRequest: VulnerabilityExportRequest): APIPromise<VulnerabilityExport>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](src/models/vulnerabilityExport.ts) |
+| `client.workloadSecurity.vulnerabilities.exportOrgVulnerabilities(organizationId: string, options?: WorkloadSecurityVulnerabilitiesExportOrgVulnerabilitiesOptions): APIPromise<VulnerabilityExport>` | `GET /api/v1/organizations/{organization_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](src/models/vulnerabilityExport.ts) |
 
 ### Workload security workloads
 

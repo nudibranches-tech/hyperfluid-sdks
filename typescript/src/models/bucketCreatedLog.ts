@@ -22,7 +22,7 @@ export interface BucketCreatedLog {
   objectLockMode?: string | null | undefined;
   objectLockRetentionDays?: number | null | undefined;
   objectLockRetentionYears?: number | null | undefined;
-  /** `console` (REST) or `s3` (s0's delegated `CreateBucket`). */
+  /** `console` (the console and its API) or `s3` (the S3 endpoint). */
   origin: string;
   quotaGb?: number | null | undefined;
   /**

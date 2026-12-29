@@ -28,6 +28,7 @@ import {
   AiAgentInferenceDtoSerializer,
 } from "./aiAgentInferenceDto.js";
 import { type AiAgentMailDto, AiAgentMailDtoSerializer } from "./aiAgentMailDto.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 /**
  * Partial update. Only present fields are applied. Empty strings clear
  * `description` / `context` / `inference.model`.
@@ -36,7 +37,7 @@ export interface UpdateAiAgentRequest {
   /**
    * Let the chat channels (Matrix, Slack, Discord) drive this agent although its
    * tools include general `hfctl` (or every tool), i.e. the organization's
-   * service account (ADR-0058 §3). `false` removes the override; a channel that
+   * service account. `false` removes the override; a channel that
    * needs it is then refused.
    */
   allowPlatformTools?: boolean | null | undefined;
@@ -48,6 +49,7 @@ export interface UpdateAiAgentRequest {
   desiredState?: AiAgentDesiredStateDto | null | undefined;
   /** True detaches the current service account. */
   detachServiceAccount?: boolean | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   inference?: AiAgentInferenceDto | null | undefined;
   interfaces?: string[] | null | undefined;
   mail?: AiAgentMailDto | null | undefined;
@@ -79,6 +81,7 @@ export const UpdateAiAgentRequestSerializer = {
         "description",
         "desired_state",
         "detach_service_account",
+        "egress",
         "inference",
         "interfaces",
         "mail",
@@ -137,6 +140,10 @@ export const UpdateAiAgentRequestSerializer = {
         json["detach_service_account"] != null
           ? decodeBoolean(json["detach_service_account"], path, "detach_service_account")
           : json["detach_service_account"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       inference:
         json["inference"] != null
           ? AiAgentInferenceDtoSerializer.parse(
@@ -206,6 +213,7 @@ export const UpdateAiAgentRequestSerializer = {
         "description",
         "desiredState",
         "detachServiceAccount",
+        "egress",
         "inference",
         "interfaces",
         "mail",
@@ -239,6 +247,10 @@ export const UpdateAiAgentRequestSerializer = {
           ? AiAgentDesiredStateDtoSerializer.serialize(value.desiredState)
           : value.desiredState,
       detach_service_account: value.detachServiceAccount,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       inference:
         value.inference != null
           ? AiAgentInferenceDtoSerializer.serialize(value.inference)

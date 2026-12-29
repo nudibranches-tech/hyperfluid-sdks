@@ -10,7 +10,7 @@ export interface CreateVirtualMachineUserCrdRequestBody {
    * the account.
    */
   sshPublicKeySecretName?: string | null | undefined;
-  /** User-defined tags (DB-only). */
+  /** User-defined tags, under the platform tag rule. */
   tags?: string[] | undefined;
   /** Guest OS account name. Lowercase letters, digits, hyphens, underscores. */
   username: string;

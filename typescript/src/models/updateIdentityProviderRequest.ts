@@ -7,8 +7,8 @@ export interface UpdateIdentityProviderRequest {
   /** Required for `github`, `google` and `oidc`; must be absent for `saml`. */
   clientId?: string | null | undefined;
   /**
-   * Optional on update — when omitted or empty, the secret already stored in
-   * Keycloak is left untouched.
+   * Optional on update: when omitted or empty, the stored secret is left
+   * untouched.
    */
   clientSecret?: string | null | undefined;
   displayName: string;

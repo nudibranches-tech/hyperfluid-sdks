@@ -1,28 +1,25 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeObject, decodeString } from "../decode.js";
-/**
- * CRD status summary for a single `TrinoCatalog`, as returned by
- * `GET /api/v1/data-docks/{data_dock_id}/catalogs`.
- *
- * Carries the connector `kind` and the current operator reconcile `phase`
- * that the Trino metadata endpoint (`/catalog`) does not expose, letting the
- * SQL Engine Catalogs UI show type + status badges.
- */
+import { decodeObject, decodePath, decodeString } from "../decode.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+import {
+  type WorkloadEgressStatus,
+  WorkloadEgressStatusSerializer,
+} from "./workloadEgressStatus.js";
+/** Status of one catalog, as returned by `GET /api/v1/data-docks/{data_dock_id}/catalogs`. */
 export interface DataDockCatalogInfo {
+  egress?: WorkloadEgress | null | undefined;
+  egressStatus?: WorkloadEgressStatus | null | undefined;
   /**
    * Connector kind as a lowercase string (e.g. `"iceberg"`, `"tpch"`).
-   * Derived from `spec.type` via [`TrinoCatalogType`]'s `Display` impl.
+   * Derived from `spec.type` via `TrinoCatalogType`'s `Display` impl.
    */
   kind: string;
   /** Human-readable operator message (`status.message`), or `null`. */
   message?: string | null | undefined;
-  /** Catalog name (`spec.name` on the `TrinoCatalog` CR). */
+  /** Catalog name. */
   name: string;
-  /**
-   * Current reconcile phase (`status.phase`), or `null` if the operator
-   * has not yet written a status (CR just applied, no reconcile yet).
-   */
+  /** Current phase of the catalog, or `null` when the platform has not reported one yet. */
   phase?: string | null | undefined;
 }
 
@@ -31,7 +28,25 @@ export const DataDockCatalogInfoSerializer = {
   parse(json: any, path = "$"): DataDockCatalogInfo {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["kind", "message", "name", "phase"]),
+      ...extraProperties(json, [
+        "egress",
+        "egress_status",
+        "kind",
+        "message",
+        "name",
+        "phase",
+      ]),
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
+      egressStatus:
+        json["egress_status"] != null
+          ? WorkloadEgressStatusSerializer.parse(
+              json["egress_status"],
+              decodePath(path, "egress_status")
+            )
+          : json["egress_status"],
       kind: decodeString(json["kind"], path, "kind"),
       message:
         json["message"] != null
@@ -47,7 +62,22 @@ export const DataDockCatalogInfoSerializer = {
 
   serialize(value: DataDockCatalogInfo): any {
     return {
-      ...extraProperties(value, ["kind", "message", "name", "phase"]),
+      ...extraProperties(value, [
+        "egress",
+        "egressStatus",
+        "kind",
+        "message",
+        "name",
+        "phase",
+      ]),
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
+      egress_status:
+        value.egressStatus != null
+          ? WorkloadEgressStatusSerializer.serialize(value.egressStatus)
+          : value.egressStatus,
       kind: value.kind,
       message: value.message,
       name: value.name,

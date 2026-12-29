@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-/** A condition the operator reports on a session. */
+/** A condition the platform reports on a session. */
 export interface CodeSessionConditionDto {
   message?: string | undefined;
   reason: string;

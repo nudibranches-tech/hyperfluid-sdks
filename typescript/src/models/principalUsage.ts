@@ -2,11 +2,10 @@
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
- * Token totals grouped by principal. `principal_type` is `"api_key"` |
- * `"service_account"` | `"user"` | `"unknown"`; `principal_id` is the
- * principal's console DB row id (or `"unknown"`). `name` is `None` for the
- * unknown sentinel or a principal that has since been deleted; `key_prefix` is
- * populated for API-key principals only.
+ * Token totals grouped by principal. `principal_type` is `"api_key"` | `"service_account"` |
+ * `"user"` | `"unknown"`; `principal_id` is the principal's id (or `"unknown"`). `name` is absent
+ * for the unknown sentinel or a principal that has since been deleted; `key_prefix` is populated
+ * for API-key principals only.
  */
 export interface PrincipalUsage {
   /** Seconds of audio this principal sent in the window. */

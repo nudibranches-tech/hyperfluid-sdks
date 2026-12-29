@@ -1,12 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodeString } from "../decode.js";
-/**
- * Platform defaults an absent environment/run field resolves to at reconcile
- * (ADR-0050 §5) - read straight off `hf_lib_domain_nextflow`'s constants, so
- * this is the single source of truth the frontend's placeholders follow
- * instead of a hand-copied TypeScript duplicate that can drift.
- */
+/** The platform defaults that apply to a field an environment or a run leaves absent. */
 export interface NextflowDefaultsResponse {
   /** Default head CPU (request and limit). */
   headCpu: string;

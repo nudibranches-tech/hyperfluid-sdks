@@ -12,13 +12,12 @@ import {
 export interface ApiKeyResponse {
   createdAt: Date;
   /**
-   * The Keycloak subject of the member who created the key. Only the
-   * creator may ask for a higher limit on it (ADR-0077,
-   * `API_KEY_NOT_OWNED`), so the console compares it with the reader's.
+   * The identity subject of the member who created the key. Only the creator may ask for a
+   * higher limit on it.
    */
   createdBy: string;
   /**
-   * The data tags bound to the key at creation (ADR-0098). Fixed for the
+   * The data tags bound to the key at creation. Fixed for the
    * life of the key.
    */
   dataTags?: string[] | undefined;
@@ -32,7 +31,7 @@ export interface ApiKeyResponse {
   effectiveMaxLlmTpm?: number | null | undefined;
   expiresAt?: Date | null | undefined;
   /**
-   * The environment the key is bound to (ADR-0084 D14). Absent: the key
+   * The environment the key is bound to. Absent: the key
    * counts under the `unassigned` environment.
    */
   harborId?: string | null | undefined;
@@ -44,7 +43,7 @@ export interface ApiKeyResponse {
    * workstation's, an agent's, a pipeline's...): the name cannot be changed.
    */
   managed?: boolean | undefined;
-  /** This organization's own ceilings for this key (ADR-0040), editable here. */
+  /** This organization's own ceilings for this key, editable here. */
   maxLlmRpm?: number | null | undefined;
   maxLlmTpm?: number | null | undefined;
   /** The organization's own month budget on this key, in counted tokens. */
@@ -56,7 +55,7 @@ export interface ApiKeyResponse {
    */
   offPeakOnly?: boolean | undefined;
   /**
-   * The creator's name on the organization listing; `None` there when no
+   * The creator's name on the organization listing; absent there when no
    * member of the organization holds that subject or has a name, and on
    * every other response.
    */

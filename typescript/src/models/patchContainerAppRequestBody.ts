@@ -1,12 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodeString } from "../decode.js";
-/**
- * PATCH body for updating a container app's display metadata.
- *
- * All fields are optional; omitting a field leaves the stored value unchanged.
- * To explicitly clear `description`, pass `"description": null`.
- */
+/** PATCH body for updating a container app's display metadata. */
 export interface PatchContainerAppRequestBody {
   /**
    * Optional free-text description, at most 1000 characters. Pass `null` (or a
@@ -16,8 +11,10 @@ export interface PatchContainerAppRequestBody {
   /** Human-readable display name. Must not be empty when provided; at most 255 characters. */
   name?: string | null | undefined;
   /**
-   * Replacement tag list: at most 20, none blank, each at most 64 characters.
-   * Pass an empty array to clear all tags.
+   * Replacement tag list, under the platform tag rule: at most 20, none
+   * blank, each at most 64 bytes, none reserved for the platform. A tag
+   * already stored on the app is accepted as it is. Pass an empty array to
+   * clear all tags.
    */
   tags?: string[] | null | undefined;
 }

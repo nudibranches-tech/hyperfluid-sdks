@@ -19,7 +19,7 @@ export interface RegisterRedTeamRepositoryRequest {
    * allows an anonymous clone; always required on the in-cluster forge.
    */
   scmSecretId?: string | null | undefined;
-  /** The branch whose runs build the environment's findings (D9). */
+  /** The branch whose runs build the environment's findings. */
   trackedRef: string;
   /**
    * The clone URL: `https://…` with no userinfo, query or fragment

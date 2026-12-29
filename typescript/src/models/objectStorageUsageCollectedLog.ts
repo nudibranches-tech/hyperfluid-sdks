@@ -17,7 +17,7 @@ export interface ObjectStorageUsageCollectedLog {
   /** `cephRgw` or `s3`. */
   driver: string;
   finishedAt: Date;
-  /** Always [`OBJECT_STORAGE_USAGE_COLLECTOR_PRINCIPAL`]. */
+  /** Always `object-storage-usage-collector`. */
   principal: string;
   startedAt: Date;
 }

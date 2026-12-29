@@ -12,8 +12,8 @@ import { type PlatformRole, PlatformRoleSerializer } from "./platformRole.js";
 
 export interface NetworkNode {
   /**
-   * External peers: the IP, the CIDR Cilium matched it to, and the DNS name
-   * it was seen resolving to.
+   * External peers: the IP, the CIDR the network policy matched it to, and the DNS name it was
+   * seen resolving to.
    */
   address?: string | null | undefined;
   /**
@@ -52,13 +52,13 @@ export interface NetworkNode {
   label: string;
   /**
    * Platform nodes only: the distinct raw pod identities folded into this
-   * node; `None` when there is one. Counts pods seen in the window, not live
+   * node; absent when there is one. Counts pods seen in the window, not live
    * replicas, and only rows stored under a pod name (before the write-time
    * normalisation): a row stored under its workload counts no pod.
    */
   replicas?: number | null | undefined;
   /**
-   * The console id of the resource, for its detail page. `None` for a kind
+   * The console id of the resource, for its detail page. Absent for a kind
    * the console has no detail page for.
    */
   resourceId?: string | null | undefined;

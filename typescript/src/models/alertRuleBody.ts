@@ -11,7 +11,7 @@ import {
 } from "../decode.js";
 import { type Comparator, ComparatorSerializer } from "./comparator.js";
 import { type ResourceKind, ResourceKindSerializer } from "./resourceKind.js";
-/** Write payload; maps 1:1 to [`AlertRuleInput`]. */
+/** Write payload; maps 1:1 to `AlertRuleInput`. */
 export interface AlertRuleBody {
   /**
    * Notification channels of the organization this rule delivers to.
@@ -28,8 +28,8 @@ export interface AlertRuleBody {
    */
   forSeconds?: number | undefined;
   /**
-   * `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see
-   * `GET /alertable-panels`.
+   * Id of the panel in the catalog, e.g. `trino_queued_queries`. The list comes from `GET
+   * /alertable-panels`.
    */
   panelId: string;
   resourceKind: ResourceKind;

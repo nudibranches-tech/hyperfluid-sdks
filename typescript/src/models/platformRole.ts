@@ -1,7 +1,7 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * What a platform component does for the environment (ADR-0080). Clients
+ * What a platform component does for the environment. Clients
  * decode it tolerantly: a later release may add a value.
  */
 export const PlatformRole = {

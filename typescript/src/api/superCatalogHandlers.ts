@@ -12,6 +12,10 @@ import {
   type DataDockCatalogInfo,
   DataDockCatalogInfoSerializer,
 } from "../models/dataDockCatalogInfo.js";
+import {
+  type PatchDataDockCatalogRequest,
+  PatchDataDockCatalogRequestSerializer,
+} from "../models/patchDataDockCatalogRequest.js";
 import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
@@ -84,5 +88,29 @@ export class SuperCatalogHandlers {
     request.setStyledPathParam("data_dock_id", dataDockId, "simple", false);
     request.setPathParam("catalog_name", catalogName);
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}`. */
+  public updateDataDockCatalog(
+    dataDockId: string,
+    catalogName: string,
+    patchDataDockCatalogRequest: PatchDataDockCatalogRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<DataDockCatalogInfo> {
+    const request = new HyperfluidRequest(
+      "PATCH",
+      "/api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}"
+    );
+
+    request.setStyledPathParam("data_dock_id", dataDockId, "simple", false);
+    request.setPathParam("catalog_name", catalogName);
+    request.setBody(
+      PatchDataDockCatalogRequestSerializer.serialize(patchDataDockCatalogRequest)
+    );
+    return request.send(
+      this.requestCtx,
+      DataDockCatalogInfoSerializer.parse,
+      requestOptions
+    );
   }
 }

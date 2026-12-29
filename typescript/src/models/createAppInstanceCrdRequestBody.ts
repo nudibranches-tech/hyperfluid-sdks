@@ -11,23 +11,20 @@ export interface CreateAppInstanceCrdRequestBody {
    * Custom domains to attach at install time, each to the template's public
    * ContainerApp (a `ContainerApp` component declaring `network.host`) it
    * names. Optional, at most 8.
-   *
-   * An initial value: the operator adds them once, after which each app's
-   * Network tab owns its list. Each must be covered by a verified domain
-   * (Organization → Domains) and not be used by another app, exactly as on
-   * the Network tab.
    */
   customDomains?: AppInstanceCustomDomain[] | undefined;
   /**
    * Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`.
-   * Validation against the declared parameter schema happens in the operator.
+   * Validation against the declared parameter schema happens in the platform.
    */
   parameters?: unknown | undefined;
   /**
-   * DNS-1123 slug — also the CRD object name in the org namespace, and the
-   * initial display name (override later via `PATCH .../app-instances/{slug}`).
+   * DNS-1123 slug, also the initial display name (override later via
+   * `PATCH .../app-instances/{slug}`).
    */
   slug: string;
+  /** Tags on the installed app, under the platform tag rule. Absent stores none. */
+  tags?: string[] | undefined;
   /** Name of the `AppTemplate` to instantiate. */
   templateName: string;
   /** Semver version declared in `AppTemplate.spec.metadata.version`. */
@@ -43,6 +40,7 @@ export const CreateAppInstanceCrdRequestBodySerializer = {
         "custom_domains",
         "parameters",
         "slug",
+        "tags",
         "template_name",
         "template_version",
       ]),
@@ -58,6 +56,12 @@ export const CreateAppInstanceCrdRequestBodySerializer = {
           : undefined,
       parameters: json["parameters"],
       slug: decodeString(json["slug"], path, "slug"),
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : undefined,
       templateName: decodeString(json["template_name"], path, "template_name"),
       templateVersion: decodeString(json["template_version"], path, "template_version"),
     };
@@ -69,6 +73,7 @@ export const CreateAppInstanceCrdRequestBodySerializer = {
         "customDomains",
         "parameters",
         "slug",
+        "tags",
         "templateName",
         "templateVersion",
       ]),
@@ -80,6 +85,7 @@ export const CreateAppInstanceCrdRequestBodySerializer = {
           : undefined,
       parameters: value.parameters,
       slug: value.slug,
+      tags: value.tags,
       template_name: value.templateName,
       template_version: value.templateVersion,
     };

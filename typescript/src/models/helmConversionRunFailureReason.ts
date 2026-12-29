@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * Why a run ended `Failed` (§1.9). Stored on the console row as
- * `failure_reason`, and the key of the console's `failure.<reason>` copy.
- */
+/** Why a run ended `Failed`. */
 export const HelmConversionRunFailureReason = {
   InvalidRef: "invalid_ref",
   InvalidChartPath: "invalid_chart_path",

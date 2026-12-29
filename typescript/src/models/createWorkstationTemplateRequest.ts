@@ -25,7 +25,7 @@ export interface CreateWorkstationTemplateRequest {
   /** Facet badge for catalog filtering (e.g. `"python"`, `"rust"`). */
   language?: string | null | undefined;
   /**
-   * Desired CRD name (ASCII, slugified by the server). When absent, the
+   * Desired name (ASCII, slugified by the server). When absent, the
    * server generates a name from `displayName`.
    */
   name?: string | null | undefined;

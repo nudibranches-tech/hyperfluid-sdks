@@ -11,10 +11,8 @@ import { type ObservedFlow, ObservedFlowSerializer } from "./observedFlow.js";
 
 export interface ObservedFlows {
   /**
-   * `false` when Hubble metrics are absent (Cilium not installed, or the
-   * dev cluster's Hubble metrics aren't scraped) — the UI degrades to
-   * "not available" rather than showing an empty (and misleadingly
-   * reassuring) flow list.
+   * `false` when network flows are not collected on this platform: show "not available" rather
+   * than an empty flow list.
    */
   available: boolean;
   flows: ObservedFlow[];

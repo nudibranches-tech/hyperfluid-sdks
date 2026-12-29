@@ -6,8 +6,8 @@ import {
   VolumeBackupInputSerializer,
 } from "./volumeBackupInput.js";
 /**
- * Partial update of a workstation's inference settings. Every field is
- * optional; only present fields are applied to the CR `spec.inference`.
+ * Partial update of a workstation's inference settings. Every field is optional; only present
+ * fields are applied.
  */
 export interface UpdateDevWorkstationRequest {
   /**

@@ -13,6 +13,11 @@ import {
   type PipelineDetailGroup,
   PipelineDetailGroupSerializer,
 } from "./pipelineDetailGroup.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+import {
+  type WorkloadEgressStatus,
+  WorkloadEgressStatusSerializer,
+} from "./workloadEgressStatus.js";
 
 export interface PipelineDetailResponse {
   createdAt: Date;
@@ -21,6 +26,8 @@ export interface PipelineDetailResponse {
    * Used to construct the correct S3 browser path from a source-relative ref key.
    */
   destinationPrefix?: string | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
+  egressStatus?: WorkloadEgressStatus | null | undefined;
   groups: PipelineDetailGroup[];
   /**
    * The harbor the pipeline belongs to; the pipeline runs in that harbor's
@@ -45,6 +52,8 @@ export const PipelineDetailResponseSerializer = {
       ...extraProperties(json, [
         "created_at",
         "destination_prefix",
+        "egress",
+        "egress_status",
         "groups",
         "harbor_id",
         "id",
@@ -60,6 +69,17 @@ export const PipelineDetailResponseSerializer = {
         json["destination_prefix"] != null
           ? decodeString(json["destination_prefix"], path, "destination_prefix")
           : json["destination_prefix"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
+      egressStatus:
+        json["egress_status"] != null
+          ? WorkloadEgressStatusSerializer.parse(
+              json["egress_status"],
+              decodePath(path, "egress_status")
+            )
+          : json["egress_status"],
       groups: decodeList(
         json["groups"],
         path,
@@ -86,6 +106,8 @@ export const PipelineDetailResponseSerializer = {
       ...extraProperties(value, [
         "createdAt",
         "destinationPrefix",
+        "egress",
+        "egressStatus",
         "groups",
         "harborId",
         "id",
@@ -98,6 +120,14 @@ export const PipelineDetailResponseSerializer = {
       ]),
       created_at: value.createdAt,
       destination_prefix: value.destinationPrefix,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
+      egress_status:
+        value.egressStatus != null
+          ? WorkloadEgressStatusSerializer.serialize(value.egressStatus)
+          : value.egressStatus,
       groups: value.groups.map((item: any) =>
         PipelineDetailGroupSerializer.serialize(item)
       ),

@@ -4,7 +4,7 @@ import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /** One authorized public key. */
 export interface SftpKeyView {
   createdAt: Date;
-  /** `SHA256:…`, what `ssh-keygen -lf` prints and what s0 matches. */
+  /** `SHA256:…`, what `ssh-keygen -lf` prints. */
   fingerprint: string;
   id: string;
   /** `ssh-ed25519` or `ecdsa-sha2-nistp256`. */

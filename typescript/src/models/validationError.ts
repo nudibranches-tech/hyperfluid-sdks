@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * One line-level error of a rejected batch (at most `VALIDATION_ERRORS_MAX`). `line` is 0-based;
- * `None` for a file-level error.
+ * absent for a file-level error.
  */
 export interface ValidationError {
   code: string;

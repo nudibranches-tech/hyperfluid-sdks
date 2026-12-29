@@ -20,7 +20,7 @@ export interface VirtualMachineNetworkResponse {
   ports: VirtualMachinePortDto[];
   /**
    * In-cluster DNS name of the Service, stable across restarts. Absent until
-   * the operator has reported it.
+   * the platform has reported it.
    */
   serviceHost?: string | null | undefined;
   /**

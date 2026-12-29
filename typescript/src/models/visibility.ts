@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** Who may use an Interface (ADR-0060 D5, invariant I2). */
+/** Who may use an Interface. */
 export const Visibility = {
   Product: "product",
   Group: "group",

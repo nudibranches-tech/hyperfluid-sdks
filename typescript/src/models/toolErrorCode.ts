@@ -1,12 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * Why a step failed, as far as the model and the UI may know.
- *
- * There is no `not_found`, `out_of_scope` or `forbidden`: they are one code,
- * `unavailable`, so the agent cannot tell a missing id from a denied one
- * (ADR-0080 H5). The detail stays in the server logs and the audit trail.
- */
+/** Why a step failed, as far as the model and the UI may know. */
 export const ToolErrorCode = {
   Unavailable: "unavailable",
   InvalidArgs: "invalid_args",

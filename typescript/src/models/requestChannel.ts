@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** How a request reached the API (ADR-0077 cycle 2, B10). */
+/** How a request reached the API. */
 export const RequestChannel = {
   Console: "console",
   Cli: "cli",

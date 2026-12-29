@@ -13,7 +13,7 @@ export interface OrgPosture {
   noPolicy: number;
   organizationId?: string | null | undefined;
   /**
-   * `true` for the platform bucket, `false` for unattributed, `None` for a
+   * `true` for the platform bucket, `false` for unattributed, absent for a
    * real organization.
    */
   platform?: boolean | null | undefined;

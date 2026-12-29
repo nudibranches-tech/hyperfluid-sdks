@@ -8,10 +8,10 @@ export interface PlannedWrite {
   /** The end of what the slot holds today. */
   currentEndsAt?: Date | null | undefined;
   effect: PlannedEffect | (string & {});
-  /** When the access would end if approved now; `None` has no end. */
+  /** When the access would end if approved now; absent has no end. */
   endsAt?: Date | null | undefined;
   principal: PrincipalRef;
-  /** `None` is organization-wide. */
+  /** Absent is organization-wide. */
   scopePath?: string | null | undefined;
 }
 

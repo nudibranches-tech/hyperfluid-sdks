@@ -4,8 +4,8 @@ import { decodeDateTime, decodeObject, decodePath, decodeString } from "../decod
 import { type CutOwner, CutOwnerSerializer } from "./cutOwner.js";
 import { type DeclaredBy, DeclaredBySerializer } from "./declaredBy.js";
 /**
- * A cut declaration (#5723): the object the cut was written to, who owns the
- * cut, and why. The cut is what the operator reconciles into a closed path.
+ * A cut declaration: the object the cut was written to, who owns the
+ * cut, and why.
  */
 export interface EdgeCut {
   cutAt: Date;

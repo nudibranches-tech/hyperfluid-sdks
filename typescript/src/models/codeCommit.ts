@@ -9,7 +9,7 @@ import {
 } from "../decode.js";
 /** One commit, with who wrote it and for whom. */
 export interface CodeCommit {
-  /** Lines it added and removed; `None` when the forge does not count them. */
+  /** Lines it added and removed; absent when the forge does not count them. */
   additions?: number | null | undefined;
   authorEmail: string;
   /** Empty when the forge does not say. */

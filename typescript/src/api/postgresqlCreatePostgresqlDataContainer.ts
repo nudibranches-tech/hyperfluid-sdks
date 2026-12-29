@@ -22,7 +22,14 @@ import {
 export class PostgresqlCreatePostgresqlDataContainer {
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
-  /** `POST /api/v1/data-containers/postgresql`. */
+  /**
+   * Create a PostgreSQL data container, and wait for its catalog to be ready.
+   *
+   * Deprecated: `POST /api/v1/data-docks/{data_dock_id}/catalogs` declares the
+   * same catalog without blocking.
+   *
+   * @deprecated
+   */
   public createPostgresqlDataContainer(
     createPostgresqlDataContainerRequestBody: CreatePostgresqlDataContainerRequestBody,
     requestOptions?: RequestOptions

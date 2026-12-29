@@ -4,8 +4,8 @@ import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type DecisionRunner, DecisionRunnerSerializer } from "./decisionRunner.js";
 import { type DecisionSurface, DecisionSurfaceSerializer } from "./decisionSurface.js";
 /**
- * Decision-specific serving options. Every field is an explicit override:
- * absent means "the platform resolves it at reconcile".
+ * Decision-specific serving options. Every field is an explicit override: an absent one takes the
+ * platform default.
  */
 export interface DecisionServingConfig {
   runner?: DecisionRunner | null | undefined;

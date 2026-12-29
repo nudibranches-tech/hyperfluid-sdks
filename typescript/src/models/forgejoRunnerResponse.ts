@@ -16,29 +16,21 @@ import {
   type RunnerResourcesDto,
   RunnerResourcesDtoSerializer,
 } from "./runnerResourcesDto.js";
-/**
- * Response DTO for a `ForgejoRunner` CR, including live status fields for
- * polling in the UI.
- */
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+/** A Forgejo runner, with its live status. */
 export interface ForgejoRunnerResponse {
-  /** Names of the egress allow-lists attached to this runner. */
-  allowlists: string[];
-  /**
-   * Extra egress FQDNs as stored on the CR, including the platform registry
-   * host the console injects at creation.
-   */
-  extraEgressFqdns: string[];
+  egress?: WorkloadEgress | null | undefined;
   flavor: RunnerFlavorDto;
   /**
-   * `metadata.generation` of the CR; compare with
-   * `status.egress_observed_generation` to detect a pending network change.
+   * Generation of the runner's spec; compare it with `status.egress.observedGeneration` to
+   * detect a pending network change.
    */
   generation?: number | null | undefined;
   /** Owning harbor UUID (from `spec.harbor_id`). */
   harborId: string;
   /** Runner registration labels (from `spec.labels`). */
   labels?: string[] | null | undefined;
-  /** CR `metadata.name`. */
+  /** Name of the runner. */
   name: string;
   /** Owning organization UUID (from `spec.organization_id`). */
   organizationId: string;
@@ -58,8 +50,7 @@ export const ForgejoRunnerResponseSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
-        "allowlists",
-        "extra_egress_fqdns",
+        "egress",
         "flavor",
         "generation",
         "harbor_id",
@@ -72,18 +63,10 @@ export const ForgejoRunnerResponseSerializer = {
         "runner_image",
         "status",
       ]),
-      allowlists: decodeList(
-        json["allowlists"],
-        path,
-        "allowlists",
-        (item: any, p: string, i: number) => decodeString(item, p, i)
-      ),
-      extraEgressFqdns: decodeList(
-        json["extra_egress_fqdns"],
-        path,
-        "extra_egress_fqdns",
-        (item: any, p: string, i: number) => decodeString(item, p, i)
-      ),
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       flavor: RunnerFlavorDtoSerializer.parse(json["flavor"], decodePath(path, "flavor")),
       generation:
         json["generation"] != null
@@ -124,8 +107,7 @@ export const ForgejoRunnerResponseSerializer = {
   serialize(value: ForgejoRunnerResponse): any {
     return {
       ...extraProperties(value, [
-        "allowlists",
-        "extraEgressFqdns",
+        "egress",
         "flavor",
         "generation",
         "harborId",
@@ -138,8 +120,10 @@ export const ForgejoRunnerResponseSerializer = {
         "runnerImage",
         "status",
       ]),
-      allowlists: value.allowlists,
-      extra_egress_fqdns: value.extraEgressFqdns,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       flavor: RunnerFlavorDtoSerializer.serialize(value.flavor),
       generation: value.generation,
       harbor_id: value.harborId,

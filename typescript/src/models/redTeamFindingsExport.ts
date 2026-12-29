@@ -23,7 +23,7 @@ export interface RedTeamFindingsExport {
   findings: RedTeamFindingResponse[];
   /** Always `hyperfluid.red_team.findings`. */
   format: string;
-  /** The method (ADR-0066 Licence): the skill, its licence and commit. */
+  /** The method: the skill, its licence and commit. */
   method: string;
   run: RedTeamExportedRun;
   /** The version of this format: 1. */

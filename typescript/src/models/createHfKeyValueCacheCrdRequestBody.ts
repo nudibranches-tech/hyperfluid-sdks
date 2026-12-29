@@ -11,15 +11,13 @@ import {
   type ResourceRequirementsSpec,
   ResourceRequirementsSpecSerializer,
 } from "./resourceRequirementsSpec.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface CreateHfKeyValueCacheCrdRequestBody {
-  /** Optional description (DB-only). */
+  /** Optional description. */
   description?: string | null | undefined;
-  /**
-   * Valkey container image. Omit to track the platform default, which is
-   * resolved at reconcile time — do NOT materialise it here, or the value is
-   * persisted into the CRD spec and frozen (see CLAUDE.md).
-   */
+  egress?: WorkloadEgress | null | undefined;
+  /** Valkey container image. Omit to use the platform's image, and to follow it when it changes. */
   image?: string | null | undefined;
   /** Valkey maxmemory setting (e.g. "256mb"). */
   maxmemory?: string | null | undefined;
@@ -31,7 +29,7 @@ export interface CreateHfKeyValueCacheCrdRequestBody {
    */
   name: string;
   /**
-   * Port forwarding (ADR-0062): `true` lets principals holding
+   * Port forwarding: `true` lets principals holding
    * `hf_key_value_cache:port_forward` on this cache open tunnels to its
    * port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to
    * keep it off (it is never defaulted). `true` is refused with 403
@@ -40,7 +38,7 @@ export interface CreateHfKeyValueCacheCrdRequestBody {
    */
   portForward?: boolean | null | undefined;
   resources?: ResourceRequirementsSpec | null | undefined;
-  /** User-defined tags (DB-only). */
+  /** User-defined tags. */
   tags?: string[] | undefined;
 }
 
@@ -51,6 +49,7 @@ export const CreateHfKeyValueCacheCrdRequestBodySerializer = {
     return {
       ...extraProperties(json, [
         "description",
+        "egress",
         "image",
         "maxmemory",
         "maxmemory_policy",
@@ -63,6 +62,10 @@ export const CreateHfKeyValueCacheCrdRequestBodySerializer = {
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       image:
         json["image"] != null
           ? decodeString(json["image"], path, "image")
@@ -100,6 +103,7 @@ export const CreateHfKeyValueCacheCrdRequestBodySerializer = {
     return {
       ...extraProperties(value, [
         "description",
+        "egress",
         "image",
         "maxmemory",
         "maxmemoryPolicy",
@@ -109,6 +113,10 @@ export const CreateHfKeyValueCacheCrdRequestBodySerializer = {
         "tags",
       ]),
       description: value.description,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       image: value.image,
       maxmemory: value.maxmemory,
       maxmemory_policy: value.maxmemoryPolicy,

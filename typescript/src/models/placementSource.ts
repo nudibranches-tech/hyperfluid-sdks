@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** The level of the D5 chain that chose the group. */
+/** What chose the group: the workload's own spec, or one of the defaults. */
 export const PlacementSource = {
   Explicit: "Explicit",
   HarborDefault: "HarborDefault",

@@ -4,10 +4,10 @@ import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js
 import { type PermissionLevel, PermissionLevelSerializer } from "./permissionLevel.js";
 
 export interface PatchManagedPostgresqlUserCrdRequestBody {
-  /** Optional description (DB-only). */
+  /** Optional description. */
   description?: string | null | undefined;
   permissionLevel?: PermissionLevel | null | undefined;
-  /** User-defined tags (DB-only). */
+  /** User-defined tags. */
   tags?: string[] | null | undefined;
 }
 

@@ -73,7 +73,7 @@ test("nextflow.retrieve_crd", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"buckets":["sample"],"config":"sample","status":{"granted_buckets":["sample"],"phase":"sample","spec_observed":true,"unresolved_allowlists":["sample"]}}',
+    body: '{"buckets":["sample"],"config":"sample","status":{"granted_buckets":["sample"],"phase":"sample","spec_observed":false}}',
   });
   await client.nextflow.retrieveCrd(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

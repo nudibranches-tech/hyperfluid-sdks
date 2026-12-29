@@ -4,8 +4,8 @@ import { decodeObject, decodeString } from "../decode.js";
 
 export interface CheckImageSourceResponse {
   /**
-   * The `hyperfluid.nudibranches.tech/check-requested-at` annotation
-   * written on the ContainerApp.
+   * Identifies the check request, compared with `lastObservedCheckRequestedAt` to know that it
+   * was handled.
    */
   requestedAt: string;
 }

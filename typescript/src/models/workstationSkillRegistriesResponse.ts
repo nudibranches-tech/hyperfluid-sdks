@@ -5,7 +5,7 @@ import {
   type SkillRegistryRefDto,
   SkillRegistryRefDtoSerializer,
 } from "./skillRegistryRefDto.js";
-/** A workstation's attached registries, as read back from its CR. */
+/** The skill registries attached to a workstation. */
 export interface WorkstationSkillRegistriesResponse {
   skillRegistries: SkillRegistryRefDto[];
 }

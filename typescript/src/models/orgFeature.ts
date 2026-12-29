@@ -1,15 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * The per-org sellable feature entitlements.
- *
- * Every variant maps 1:1 onto a [`ConsoleConfigFeatureFlag`] variant — the
- * deployment-wide Helm flag stays the kill switch and the org entitlement
- * decides within it (`effective = global AND org`). Deployment-posture flags
- * (`ShowMarketing`, `ShowDemoBanner`) deliberately have no
- * counterpart here: they are unauthenticated-bootstrap state, not
- * entitlements.
- */
+/** The per-org sellable feature entitlements. */
 export const OrgFeature = {
   AirflowEnabled: "airflow_enabled",
   SapienceAgentEnabled: "sapience_agent_enabled",
@@ -47,6 +38,9 @@ export const OrgFeature = {
   YggdrasilEnabled: "yggdrasil_enabled",
   UserPoolsEnabled: "user_pools_enabled",
   LlmAsyncEnabled: "llm_async_enabled",
+  McpGatewayEnabled: "mcp_gateway_enabled",
+  StreamConnectEnabled: "stream_connect_enabled",
+  FlinkEnabled: "flink_enabled",
 } as const;
 export type OrgFeature = (typeof OrgFeature)[keyof typeof OrgFeature];
 

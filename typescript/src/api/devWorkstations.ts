@@ -39,10 +39,7 @@ import {
 
 /** The query and header parameters of `deleteDevWorkstation`. */
 export interface DevWorkstationsDeleteDevWorkstationOptions {
-  /**
-   * Delete the workstation without taking the final restore point of its workspace
-   * (ADR-0063 D9). The workspace is lost with the workstation. Audited. Defaults to `false`.
-   */
+  /** Delete the workstation without taking the final restore point of its workspace. The workspace is lost with the workstation. Audited. Defaults to `false`. */
   skipFinalBackup?: boolean | undefined;
 }
 
@@ -176,7 +173,7 @@ export class DevWorkstations {
     );
   }
 
-  /** The skill registries this workstation attaches, read straight off its CR. */
+  /** The skill registries this workstation attaches. */
   public listDevWorkstationSkillRegistries(
     id: string,
     requestOptions?: RequestOptions
@@ -198,12 +195,7 @@ export class DevWorkstations {
    * Replace the workstation's attached skill registries.
    *
    * A replace, not a merge: the request carries the complete list, so an empty
-   * one detaches everything. The operator watches the registry CRs and fans a
-   * change out onto the workstations referencing them, so this patch is all the
-   * console has to do — no pod restart, no ConfigMap written from here.
-   *
-   * Follows [`update_dev_workstation_network`]: owner-scoped, validate, patch the
-   * CR, read the result back so the response reflects what the cluster now holds.
+   * one detaches everything.
    */
   public updateDevWorkstationSkillRegistries(
     id: string,

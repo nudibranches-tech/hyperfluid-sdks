@@ -13,8 +13,24 @@ import {
 } from "./virtualDesktopTransportResponse.js";
 /** One of the caller's desktops. */
 export interface VirtualDesktopResponse {
+  /**
+   * The desktop was created asking for the clipboard. It does not say what a
+   * session gets: see `clipboard_opted_out`.
+   */
   clipboard: boolean;
+  /**
+   * The clipboard is off on this desktop for good, whatever its
+   * organization allows. `false`: the desktop follows its
+   * organization's channel rule.
+   */
+  clipboardOptedOut?: boolean | undefined;
+  /** The same for file transfer; see `file_transfer_opted_out`. */
   fileTransfer: boolean;
+  /**
+   * File transfer and the shared folder are off on this desktop for good,
+   * whatever its organization allows.
+   */
+  fileTransferOptedOut?: boolean | undefined;
   guestUsername: string;
   harborId: string;
   name: string;
@@ -25,11 +41,11 @@ export interface VirtualDesktopResponse {
   notReadyReason?: string | null | undefined;
   /** Sessions open now. */
   openSessions: number;
-  /** The VM's phase, as the operator last reported it. */
+  /** The VM's phase, as the platform last reported it. */
   phase?: string | null | undefined;
   /**
-   * Whether a Bluewarp session can be opened now (ADR-0097): the
-   * operator's readiness verdict, and a host that answers with its
+   * Whether a Bluewarp session can be opened now: the
+   * platform's readiness verdict, and a host that answers with its
    * encoder and the owner's session running.
    */
   ready: boolean;
@@ -44,7 +60,9 @@ export const VirtualDesktopResponseSerializer = {
     return {
       ...extraProperties(json, [
         "clipboard",
+        "clipboard_opted_out",
         "file_transfer",
+        "file_transfer_opted_out",
         "guest_username",
         "harbor_id",
         "name",
@@ -56,7 +74,19 @@ export const VirtualDesktopResponseSerializer = {
         "virtual_machine_id",
       ]),
       clipboard: decodeBoolean(json["clipboard"], path, "clipboard"),
+      clipboardOptedOut:
+        json["clipboard_opted_out"] != null
+          ? decodeBoolean(json["clipboard_opted_out"], path, "clipboard_opted_out")
+          : undefined,
       fileTransfer: decodeBoolean(json["file_transfer"], path, "file_transfer"),
+      fileTransferOptedOut:
+        json["file_transfer_opted_out"] != null
+          ? decodeBoolean(
+              json["file_transfer_opted_out"],
+              path,
+              "file_transfer_opted_out"
+            )
+          : undefined,
       guestUsername: decodeString(json["guest_username"], path, "guest_username"),
       harborId: decodeString(json["harbor_id"], path, "harbor_id"),
       name: decodeString(json["name"], path, "name"),
@@ -86,7 +116,9 @@ export const VirtualDesktopResponseSerializer = {
     return {
       ...extraProperties(value, [
         "clipboard",
+        "clipboardOptedOut",
         "fileTransfer",
+        "fileTransferOptedOut",
         "guestUsername",
         "harborId",
         "name",
@@ -98,7 +130,9 @@ export const VirtualDesktopResponseSerializer = {
         "virtualMachineId",
       ]),
       clipboard: value.clipboard,
+      clipboard_opted_out: value.clipboardOptedOut,
       file_transfer: value.fileTransfer,
+      file_transfer_opted_out: value.fileTransferOptedOut,
       guest_username: value.guestUsername,
       harbor_id: value.harborId,
       name: value.name,

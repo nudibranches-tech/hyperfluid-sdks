@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** The connection-level event kinds of the SFTP front (s0 ADR-014 D13). */
+/** The kinds of connection event of the SFTP endpoint. */
 export const SftpSessionEventKind = {
   PreauthRejected: "preauth_rejected",
   AuthFailed: "auth_failed",

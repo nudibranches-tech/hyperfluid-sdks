@@ -5,7 +5,7 @@ import {
   type PlacementDefaultItem,
   PlacementDefaultItemSerializer,
 } from "./placementDefaultItem.js";
-/** The defaults an organization has set (D5), per product and level. */
+/** The defaults an organization has set, per product and level. */
 export interface PlacementDefaults {
   /** Sorted by product, organization level first, then harbor. */
   items: PlacementDefaultItem[];

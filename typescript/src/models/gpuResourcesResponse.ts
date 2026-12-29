@@ -5,7 +5,7 @@ import { type GpuFleetSummary, GpuFleetSummarySerializer } from "./gpuFleetSumma
 import { type GpuNodeView, GpuNodeViewSerializer } from "./gpuNodeView.js";
 /** Cluster GPU inventory + allocation for the AI Gateway Resources tab. */
 export interface GpuResourcesResponse {
-  /** Per-node inventory + allocation, one entry per `GpuNode` CR. */
+  /** Inventory and allocation, one entry per GPU node. */
   nodes: GpuNodeView[];
   summary: GpuFleetSummary;
 }

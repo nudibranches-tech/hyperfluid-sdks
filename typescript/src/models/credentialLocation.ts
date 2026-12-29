@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * Where a credential a detail row describes actually lives — the three forms
- * `hf_lib_domain_pipeline::models::api_key::ApiKey` can take in the document.
- */
+/** Where a credential is stored. */
 export const CredentialLocation = {
   Secret: "secret",
   Env: "env",

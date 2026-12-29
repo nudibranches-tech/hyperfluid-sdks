@@ -12,7 +12,7 @@ test("kafka_services.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+    body: '{"authorization":"grants","broker_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":-2147483648,"schema_registry_enabled":false,"slug":"sample","status":"sample","storage_size_gb":-2147483648,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
   });
   await client.kafkaServices.retrieve("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [
@@ -36,7 +36,7 @@ test("kafka_services.update", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+    body: '{"authorization":"grants","broker_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":-2147483648,"schema_registry_enabled":false,"slug":"sample","status":"sample","storage_size_gb":-2147483648,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
   });
   await client.kafkaServices.update(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -47,22 +47,15 @@ test("kafka_services.update", async () => {
   ]);
 });
 
-test("kafka_services.retrieve_last_bundle", async () => {
+test("kafka_services.retrieve_cluster_ca", async () => {
   const { client, requests } = mock({
     status: 200,
-    contentType: "application/octet-stream",
-    body: "sample",
+    contentType: "application/json",
+    body: '{"pem":"sample"}',
   });
-  assert.equal(
-    await (
-      await client.kafkaServices.retrieveLastBundle(
-        "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-      )
-    ).text(),
-    "sample"
-  );
+  await client.kafkaServices.retrieveClusterCa("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [
-    "GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/last-bundle",
+    "GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/cluster-ca",
   ]);
 });
 
@@ -78,11 +71,23 @@ test("kafka_services.retrieve_metadata", async () => {
   ]);
 });
 
+test("kafka_services.node_pool_migration", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"phase":"sample"}',
+  });
+  await client.kafkaServices.nodePoolMigration("3fa85f64-5717-4562-b3fc-2c963f66afa6");
+  assert.deepEqual(requests, [
+    "POST /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/node-pool-migration",
+  ]);
+});
+
 test("kafka_services.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}]',
+    body: '{"data":[{"authorization":"grants","broker_replicas":2147483647,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":2147483647,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":-123456789,"updated_at":"2024-03-15T10:30:45.123+02:00"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}',
   });
   await client.kafkaServices.list(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -97,7 +102,7 @@ test("kafka_services.create", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+    body: '{"authorization":"grants","broker_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":-2147483648,"schema_registry_enabled":false,"slug":"sample","status":"sample","storage_size_gb":-2147483648,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
   });
   await client.kafkaServices.create(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

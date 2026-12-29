@@ -57,7 +57,7 @@ test("yggdrasil.runs.retrieve_transcript", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"bytes":-2147483648,"complete":true,"messages":[{"completed":false,"content":"sample","created_at":"sample","id":"sample","parts":[{"kind":"text","text":"sample"}],"role":"assistant","session_id":"sample"}],"parts":[{"kind":"message","role":"prompt","text":"sample"}],"run_id":"00000000-0000-0000-0000-000000000000","shape":"parts"}',
+    body: '{"bytes":-2147483648,"complete":true,"messages":[{"completed":false,"content":"sample","created_at":"sample","id":"sample","parts":[{"kind":"text","text":"sample"}],"role":"user","session_id":"sample"}],"parts":[{"kind":"message","role":"prompt","text":"sample"}],"run_id":"00000000-0000-0000-0000-000000000000","shape":"parts"}',
   });
   await client.yggdrasil.runs.retrieveTranscript(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

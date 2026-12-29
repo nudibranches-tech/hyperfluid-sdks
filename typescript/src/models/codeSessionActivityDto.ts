@@ -4,6 +4,7 @@ import { decodeString } from "../decode.js";
 export const CodeSessionActivityDto = {
   Working: "working",
   Waiting: "waiting",
+  Background: "background",
   Idle: "idle",
 } as const;
 export type CodeSessionActivityDto =

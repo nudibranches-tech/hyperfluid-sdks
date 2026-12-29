@@ -1,10 +1,9 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * How the user answered an opencode permission prompt. Mirrors opencode's
- * reply endpoint contract: `once` allows this single invocation, `always`
- * allows future invocations of the same action, `reject` denies it. Invalid
- * values are rejected at deserialize time so the BFF never forwards garbage.
+ * How the user answered an opencode permission prompt. Mirrors opencode's reply endpoint contract:
+ * `once` allows this single invocation, `always` allows future invocations of the same action,
+ * `reject` denies it. Any other value is refused.
  */
 export const PermissionReply = {
   Once: "once",

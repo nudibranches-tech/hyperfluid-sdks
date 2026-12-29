@@ -20,13 +20,11 @@ import { type SftpExposure, SftpExposureSerializer } from "./sftpExposure.js";
 /** A storage zone's SFTP front. */
 export interface SftpZoneView {
   clientAddress?: (SftpClientAddress | (string & {})) | null | undefined;
-  /** `SftpReady` and `SftpExposed`, when the operator has set them. */
+  /** `SftpReady` and `SftpExposed`, when the platform has set them. */
   conditions: SftpConditionView[];
   /**
-   * Whether the partner's client must pin 32 KiB reads (`sftp -B 32768`):
-   * an SFTP s0 below 0.8.0 stalls a download past about 25 MB at OpenSSH's
-   * default read size. True while the operator has not stamped the zone's
-   * SFTP release (`status.sftpRelease`), since the console cannot tell.
+   * Whether the partner's client must pin 32 KiB reads (`sftp -B 32768`): without it, a download
+   * past about 25 MB stalls. True while the platform does not know the zone's SFTP release.
    */
   downloadsNeedSmallReads: boolean;
   /**
@@ -40,9 +38,8 @@ export interface SftpZoneView {
   /** `SHA256:…` host-key fingerprints, for partners to pin. */
   hostKeyFingerprints: string[];
   /**
-   * Whether `ssh-keyscan` reads this zone's host keys: an SFTP s0 below
-   * 0.8.0 closes its connection before sending one. False while the
-   * release is not stamped.
+   * Whether `ssh-keyscan` reads this zone's host keys. False while the zone's SFTP release is
+   * not known.
    */
   hostKeysScannable: boolean;
   /** In-cluster `host:port`, while SFTP is on. */

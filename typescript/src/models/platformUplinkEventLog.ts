@@ -16,7 +16,7 @@ import {
   PlatformUplinkActorKindSerializer,
 } from "./platformUplinkActorKind.js";
 /**
- * Audit payload of the platform uplink (ADR-0071). Rows carry no
+ * Audit payload of the platform uplink. Rows carry no
  * organization and the nil `oauth_id`: the actor is here.
  */
 export interface PlatformUplinkEventLog {
@@ -44,7 +44,7 @@ export interface PlatformUplinkEventLog {
   organizationCount?: number | null | undefined;
   organizationScope?: string | null | undefined;
   partCount?: number | null | undefined;
-  /** `UplinkFailure::as_str()`. */
+  /** Why the link failed. */
   reason?: string | null | undefined;
   revision?: number | null | undefined;
   uplink: string;

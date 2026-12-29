@@ -13,7 +13,7 @@ export interface ListAuditLogItem {
   oauthId: string;
   organizationId: string;
   originalTimestamp: Date;
-  /** Set only when `actor_kind` is `platform` — see `AuditEntry::platform_client_id`. */
+  /** Set only when `actor_kind` is `platform`: the client id of the platform component. */
   platformClientId?: string | null | undefined;
   /** Set only when `actor_kind` is `service_account`. */
   serviceAccountId?: string | null | undefined;

@@ -17,7 +17,7 @@ import {
  */
 export interface CronJobResponse {
   activeDeadlineSeconds?: number | null | undefined;
-  /** Runs going right now. Absent until the operator has read the CronJob. */
+  /** Runs going right now. Absent until the platform has read the CronJob. */
   activeJobs?: number | null | undefined;
   backoffLimit?: number | null | undefined;
   concurrencyPolicy?: (CronConcurrencyPolicy | (string & {})) | null | undefined;

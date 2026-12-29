@@ -22,7 +22,7 @@ import {
 export class Bifrost {
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
-  /** Handler to get the current Bifrost feature configuration */
+  /** The current Bifrost feature configuration */
   public listFeatures(
     requestOptions?: RequestOptions
   ): APIPromise<BifrostFeatureStatusResponse> {
@@ -36,7 +36,7 @@ export class Bifrost {
     );
   }
 
-  /** Handler to get Bifrost connection endpoints (REST / pgwire / GraphQL). */
+  /** The Bifrost connection endpoints (REST / pgwire / GraphQL). */
   public retrieveInfo(requestOptions?: RequestOptions): APIPromise<BifrostInfoResponse> {
     const request = new HyperfluidRequest("GET", "/api/v1/bifrost/info");
 

@@ -5,39 +5,30 @@ import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../de
 export interface ServiceAccount {
   createdAt: Date;
   description?: string | null | undefined;
-  /** Mirrored from the CRD. `false` means the account cannot obtain new tokens. */
+  /** `false` means the account cannot obtain new tokens. */
   enabled: boolean;
-  /** The client_id of the Keycloak client. */
+  /** The client id the service account signs in with. */
   iamSaClientId: string;
   /** The secret path in the secret store for the service account credentials. */
   iamSaCredentialsPath: string;
-  /** This is the storage ID of the Keycloak client NOT the client_id. */
+  /** Internal id of the service account's client. It is NOT the client id. */
   iamSaId: string;
   /**
-   * Keycloak's id for the client's service-account user — equal to the
-   * `sub` claim on tokens the client mints via `client_credentials`.
-   * `None` for a public client (which has no service-account user) or a
-   * row not yet reconciled by the operator or authenticated since this
-   * column was added. Read-time actor enrichment resolves an audited
-   * `oauth_id` against this column so a service account's name shows up
-   * in the audit trail without querying Keycloak.
+   * Identity subject of the service account: the `sub` claim of its tokens. Absent for a public
+   * client, and until the platform has recorded it.
    */
   iamSaSubject?: string | null | undefined;
   id: string;
   managedByResourceId?: string | null | undefined;
   /**
-   * [`ResourceType`] key of the owning resource
+   * `ResourceType` key of the owning resource
    * (`backup_target` | `registry` | `airflow` | `data_dock`), `null` when
    * customer-owned.
    */
   managedByResourceType?: string | null | undefined;
   name: string;
   organizationId: string;
-  /**
-   * Mirrored from the `ServiceAccount` CRD by the operator. Kept on the row
-   * so the list screen can show and filter the client type without reading
-   * custom resources.
-   */
+  /** Whether the service account's client is public (it has no secret). */
   publicClient: boolean;
   updatedAt: Date;
 }

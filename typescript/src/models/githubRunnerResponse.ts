@@ -1,16 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import {
-  decodeInteger,
-  decodeList,
-  decodeObject,
-  decodePath,
-  decodeString,
-} from "../decode.js";
-import {
-  type GithubRunnerEgressModeDto,
-  GithubRunnerEgressModeDtoSerializer,
-} from "./githubRunnerEgressModeDto.js";
+import { decodeInteger, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type GithubRunnerStatusResponse,
   GithubRunnerStatusResponseSerializer,
@@ -20,26 +10,12 @@ import {
   type RunnerResourcesDto,
   RunnerResourcesDtoSerializer,
 } from "./runnerResourcesDto.js";
-/**
- * Response DTO for a `GithubRunner` pool CR, including live status for
- * polling in the UI.
- */
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+/** A pool of GitHub runners, with its live status. */
 export interface GithubRunnerResponse {
   /** Leaf name of the `GithubConnection` backing this pool. */
   connection: string;
-  egressMode: GithubRunnerEgressModeDto | (string & {});
-  /**
-   * Destinations allowed for this pool ON TOP of the mandatory GitHub
-   * Actions / registry preset every runner gets — the user-editable half of
-   * the pool's egress policy.
-   *
-   * Returned so a client can APPEND to it. Without it the only safe edit is
-   * to replace the whole list, which means the user has to retype every
-   * entry to add one — and makes the "allow this blocked destination"
-   * action on the pool's network tab impossible to write correctly.
-   * `null` when the pool has no extras, which is how it is stored.
-   */
-  extraEgressFqdns?: string[] | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   flavor: RunnerFlavorDto;
   /**
    * GitHub config URL the scale set registers against
@@ -50,8 +26,8 @@ export interface GithubRunnerResponse {
   maxRunners: number;
   minRunners: number;
   /**
-   * CR `metadata.name`. The `runs-on:` target is
-   * `status.runner_scale_set_name`, which the operator derives from this.
+   * Name of the pool. The `runs-on:` target is `status.runner_scale_set_name`, which the
+   * platform derives from this.
    */
   name: string;
   organizationId: string;
@@ -76,8 +52,7 @@ export const GithubRunnerResponseSerializer = {
     return {
       ...extraProperties(json, [
         "connection",
-        "egress_mode",
-        "extra_egress_fqdns",
+        "egress",
         "flavor",
         "github_config_url",
         "harbor_id",
@@ -92,19 +67,10 @@ export const GithubRunnerResponseSerializer = {
         "status",
       ]),
       connection: decodeString(json["connection"], path, "connection"),
-      egressMode: GithubRunnerEgressModeDtoSerializer.parse(
-        json["egress_mode"],
-        decodePath(path, "egress_mode")
-      ),
-      extraEgressFqdns:
-        json["extra_egress_fqdns"] != null
-          ? decodeList(
-              json["extra_egress_fqdns"],
-              path,
-              "extra_egress_fqdns",
-              (item: any, p: string, i: number) => decodeString(item, p, i)
-            )
-          : json["extra_egress_fqdns"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       flavor: RunnerFlavorDtoSerializer.parse(json["flavor"], decodePath(path, "flavor")),
       githubConfigUrl: decodeString(json["github_config_url"], path, "github_config_url"),
       harborId: decodeString(json["harbor_id"], path, "harbor_id"),
@@ -139,8 +105,7 @@ export const GithubRunnerResponseSerializer = {
     return {
       ...extraProperties(value, [
         "connection",
-        "egressMode",
-        "extraEgressFqdns",
+        "egress",
         "flavor",
         "githubConfigUrl",
         "harborId",
@@ -155,8 +120,10 @@ export const GithubRunnerResponseSerializer = {
         "status",
       ]),
       connection: value.connection,
-      egress_mode: GithubRunnerEgressModeDtoSerializer.serialize(value.egressMode),
-      extra_egress_fqdns: value.extraEgressFqdns,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       flavor: RunnerFlavorDtoSerializer.serialize(value.flavor),
       github_config_url: value.githubConfigUrl,
       harbor_id: value.harborId,

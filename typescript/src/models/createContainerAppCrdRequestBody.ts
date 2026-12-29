@@ -46,6 +46,7 @@ import {
   type VolumeBackupInput,
   VolumeBackupInputSerializer,
 } from "./volumeBackupInput.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface CreateContainerAppCrdRequestBody {
   /**
@@ -61,7 +62,7 @@ export interface CreateContainerAppCrdRequestBody {
   autoscaling?: AutoscalingSpec | null | undefined;
   /**
    * Env vars resolved from a bucket of the organization (endpoint, name,
-   * credentials…). See [`BucketRefInput`].
+   * credentials…). See `BucketRefInput`.
    */
   bucketRefs?: BucketRefInput[] | undefined;
   /**
@@ -72,7 +73,7 @@ export interface CreateContainerAppCrdRequestBody {
   cronJob?: CronJobInput | null | undefined;
   /**
    * Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
-   * `DomainVerification` for the operator to provision a route + cert; otherwise
+   * `DomainVerification` for the platform to provision a route + cert; otherwise
    * the per-domain status sits in `PendingVerification` until the user completes
    * ownership verification.
    */
@@ -83,12 +84,13 @@ export interface CreateContainerAppCrdRequestBody {
    * same as leaving it out.
    */
   description?: string | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   enabled: boolean;
   env?: EnvVarInput[] | undefined;
   /**
    * Whether to create internet-facing routes (platform host route and custom-domain
    * routes) for this app. Defaults to `false` — new apps are private by default.
-   * When `false`, the operator keeps the ClusterIP Service so the app is still
+   * When `false`, the platform keeps the ClusterIP Service so the app is still
    * reachable in-cluster. Set to `true` to opt into a public endpoint explicitly.
    */
   exposeToInternet?: boolean | undefined;
@@ -130,14 +132,13 @@ export interface CreateContainerAppCrdRequestBody {
   name: string;
   network?: ContainerAppNetworkInput | null | undefined;
   /**
-   * Persistent volumes attached to the container. Each entry is reconciled
-   * into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
+   * Persistent volumes attached to the container. Capped at 8
    * entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
    * immutable after creation in v1 — volume expansion is not yet supported.
    */
   persistence?: PersistenceInput[] | undefined;
   /**
-   * The placement group to run in (ADR-0070), `shared-pool` included: id
+   * The placement group to run in, `shared-pool` included: id
    * from `GET .../placement-groups?product=ContainerApp`. Absent takes the
    * defaults, resolved by the platform when the app is created and never
    * written into the app. A group that does not exist or that the
@@ -148,11 +149,11 @@ export interface CreateContainerAppCrdRequestBody {
   placementGroup?: string | null | undefined;
   /**
    * **Deprecated — use `ports`.** With `ports` omitted, it becomes the
-   * app's single `http` port; it is never written to the CR itself.
+   * app's single `http` port; it is never stored on the app itself.
    */
   port?: number | null | undefined;
   /**
-   * Port forwarding (ADR-0062): `true` lets principals holding
+   * Port forwarding: `true` lets principals holding
    * `container_app:port_forward` on this app open tunnels to its TCP ports
    * with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep
    * it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
@@ -181,7 +182,10 @@ export interface CreateContainerAppCrdRequestBody {
    * already a valid slug is used as is.
    */
   slug?: string | null | undefined;
-  /** Tags shown on the app: at most 20, none blank, each at most 64 characters. */
+  /**
+   * Tags shown on the app, under the platform tag rule: at most 20, none
+   * blank, each at most 64 bytes, none reserved for the platform.
+   */
   tags?: string[] | undefined;
   volumeBackup?: VolumeBackupInput | null | undefined;
 }
@@ -201,6 +205,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "custom_domains",
         "custom_resources",
         "description",
+        "egress",
         "enabled",
         "env",
         "expose_to_internet",
@@ -290,6 +295,10 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       enabled: decodeBoolean(json["enabled"], path, "enabled"),
       env:
         json["env"] != null
@@ -456,6 +465,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "customDomains",
         "customResources",
         "description",
+        "egress",
         "enabled",
         "env",
         "exposeToInternet",
@@ -510,6 +520,10 @@ export const CreateContainerAppCrdRequestBodySerializer = {
           ? CustomResourceInputSerializer.serialize(value.customResources)
           : value.customResources,
       description: value.description,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       enabled: value.enabled,
       env:
         value.env != null

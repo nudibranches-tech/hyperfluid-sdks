@@ -2,8 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
- * A member acknowledged a change of access made outside a request (ADR-0077
- * cycle 2, B15). The note the member wrote is untrusted text and stays in the
+ * A member acknowledged a change of access made outside a request. The note the member wrote is untrusted text and stays in the
  * change's record, never here.
  */
 export interface DirectAccessChangeAcknowledgedLog {

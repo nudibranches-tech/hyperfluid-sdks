@@ -25,22 +25,16 @@ export interface SkillRegistryResponse {
   createdAt?: Date | null | undefined;
   description?: string | null | undefined;
   displayName?: string | null | undefined;
-  /** `null` for a platform registry (no DB row; address it by `name`). */
+  /** `null` for a platform registry: address it by `name`. */
   id?: string | null | undefined;
-  /**
-   * Slug. Immutable once created: it is the CR name and the in-pod mount
-   * directory, so renaming would move every attached workstation's path.
-   */
+  /** Slug. Immutable once created. */
   name: string;
   /**
    * `true` for platform registries: they are installed by the chart and no
    * console call can change them.
    */
   readOnly: boolean;
-  /**
-   * Bumped on every mutation; stamped onto the projected CR so the operator
-   * can tell a real change from a re-apply.
-   */
+  /** Raised on every change of the registry. */
   revision: number;
   /**
    * `REGISTRY.md` — registry-level instructions merged into the agent's

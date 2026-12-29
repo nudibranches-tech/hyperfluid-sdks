@@ -13,10 +13,8 @@ import { type ConditionView, ConditionViewSerializer } from "./conditionView.js"
 
 export interface HarborStorageBindingView {
   /**
-   * Full set of `.status.conditions` from the HarborStorageBinding CRD,
-   * surfaced to the UI so operators can see per-subsystem state
-   * (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady,
-   * OwnerIamCapsRevoked).
+   * Conditions of the environment's storage, one per part of it (OrgStorageReady, TenantEnsured,
+   * OwnerUserEnsured, StsRoleReady, OwnerIamCapsRevoked).
    */
   conditions?: ConditionView[] | undefined;
   harborSlug: string;
@@ -30,9 +28,8 @@ export interface HarborStorageBindingView {
   ready: boolean;
   rgwUser?: string | null | undefined;
   /**
-   * ARN of the per-Harbor STS IAM role registered in RGW. The console
-   * uses this to call `AssumeRoleWithWebIdentity` on behalf of users;
-   * surfacing it makes "is STS ready?" trivially diagnosable from the UI.
+   * ARN of the environment's STS role, the one to pass to `AssumeRoleWithWebIdentity`. Absent
+   * until the role is ready.
    */
   stsRoleArn?: string | null | undefined;
   tenant: string;

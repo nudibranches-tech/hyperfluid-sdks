@@ -15,8 +15,8 @@ export interface DropReasonCount {
   /** The reason is a policy denial: the drop a missing link causes. */
   policyDenied: boolean;
   /**
-   * Cilium's own value; the UI translates the ones it knows and shows the
-   * raw value otherwise.
+   * The reason as the network layer names it. A client translates the ones it knows and shows
+   * the raw value otherwise.
    */
   reason: string;
 }

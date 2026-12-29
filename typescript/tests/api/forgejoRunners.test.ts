@@ -12,7 +12,7 @@ test("forgejo_runners.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"allowlists":["sample"],"extra_egress_fqdns":["sample"],"flavor":{"kind":"s"},"harbor_id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","replicas":2147483647,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"effective_egress_fqdns":["sample"],"registered":true,"unresolved_allowlists":["sample"]}}]',
+    body: '[{"flavor":{"kind":"s"},"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","replicas":-2147483648,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"registered":true}}]',
   });
   await client.forgejoRunners.list(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -27,7 +27,7 @@ test("forgejo_runners.create", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"allowlists":["sample"],"extra_egress_fqdns":["sample"],"flavor":{"kind":"s"},"harbor_id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","replicas":2147483647,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"effective_egress_fqdns":["sample"],"registered":true,"unresolved_allowlists":["sample"]}}',
+    body: '{"flavor":{"kind":"s"},"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","replicas":-2147483648,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"registered":true}}',
   });
   await client.forgejoRunners.create(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -43,7 +43,7 @@ test("forgejo_runners.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"allowlists":["sample"],"extra_egress_fqdns":["sample"],"flavor":{"kind":"s"},"harbor_id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","replicas":2147483647,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"effective_egress_fqdns":["sample"],"registered":true,"unresolved_allowlists":["sample"]}}',
+    body: '{"flavor":{"kind":"s"},"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","replicas":-2147483648,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"registered":true}}',
   });
   await client.forgejoRunners.retrieve(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -75,7 +75,7 @@ test("forgejo_runners.update", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"allowlists":["sample"],"extra_egress_fqdns":["sample"],"flavor":{"kind":"s"},"harbor_id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","replicas":2147483647,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"effective_egress_fqdns":["sample"],"registered":true,"unresolved_allowlists":["sample"]}}',
+    body: '{"flavor":{"kind":"s"},"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","replicas":-2147483648,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"registered":true}}',
   });
   await client.forgejoRunners.update(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

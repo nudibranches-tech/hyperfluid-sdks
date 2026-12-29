@@ -1,14 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../decode.js";
-/**
- * Rolling outcome of a catalog's maintenance, over the summary window.
- *
- * Everything here is derived from runs the console recorded, not from the
- * metrics store: the runner is a batch pod that is gone by the time anyone
- * looks, so its outcome numbers are reported to us and kept, rather than
- * scraped.
- */
+/** Rolling outcome of a catalog's maintenance, over the summary window. */
 export interface IcebergOptimizeSummary {
   /**
    * Median-free on purpose: the average is what a capacity conversation

@@ -1,14 +1,18 @@
 // this file is @generated
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseJson, CreateRegistryProxyRequestBodySerializer } from "../../src/index.js";
+import {
+  parseJson,
+  CreateRegistryProxyRequestBodySerializer,
+  PatchRegistryProxyRequestBodySerializer,
+} from "../../src/index.js";
 import { mock } from "./mock.js";
 
 test("registry_views.proxies.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"proxies":[{"name":"sample","ready":true,"remote_url":"sample"}]}',
+    body: '{"proxies":[{"name":"sample","ready":false,"remote_url":"sample"}]}',
   });
   await client.registryViews.proxies.list(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -50,6 +54,23 @@ test("registry_views.proxies.delete", async () => {
   );
   assert.deepEqual(requests, [
     "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream",
+  ]);
+});
+
+test("registry_views.proxies.update", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"name":"sample","ready":false,"remote_url":"sample"}',
+  });
+  await client.registryViews.proxies.update(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "upstream",
+    PatchRegistryProxyRequestBodySerializer.parse(parseJson("{}"))
+  );
+  assert.deepEqual(requests, [
+    "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream",
   ]);
 });
 

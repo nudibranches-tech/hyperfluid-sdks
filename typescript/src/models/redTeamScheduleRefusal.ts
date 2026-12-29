@@ -11,6 +11,7 @@ export const RedTeamScheduleRefusal = {
   InvalidRequest: "invalid_request",
   RepositoryMissing: "repository_missing",
   InternalError: "internal_error",
+  OrganizationSuspended: "organization_suspended",
 } as const;
 export type RedTeamScheduleRefusal =
   (typeof RedTeamScheduleRefusal)[keyof typeof RedTeamScheduleRefusal];

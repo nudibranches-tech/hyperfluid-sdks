@@ -12,8 +12,8 @@ import {
  */
 export interface SkillRegistryRefDto {
   /**
-   * Registry name (the CR name, and the directory it is mounted at inside the
-   * pod: `/run/skills/<name>`).
+   * Registry name, and the directory it is mounted at inside the workstation:
+   * `/run/skills/<name>`.
    */
   name: string;
   scope?: SkillRegistryScopeDto | undefined;

@@ -7,7 +7,7 @@ import {
 } from "./volumeBackupWorkspaceAccessedLog.js";
 /**
  * A principal reached the restore points of another user's workstation through
- * `volume_backup:manage_workspaces` (ADR-0063 D11). Recorded on every such use.
+ * `volume_backup:manage_workspaces`. Recorded on every such use.
  */
 export interface AuditLogEventVolumeBackupWorkspaceAccessedVariant {
   data: VolumeBackupWorkspaceAccessedLog;

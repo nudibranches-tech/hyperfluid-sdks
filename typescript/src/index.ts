@@ -6,6 +6,7 @@ import { AgentVerdicts } from "./api/agentVerdicts.js";
 import { AiAgents } from "./api/aiAgents.js";
 import { AirflowConnections } from "./api/airflowConnections.js";
 import { Airflows } from "./api/airflows.js";
+import { AlertRuleTemplates } from "./api/alertRuleTemplates.js";
 import { AlertRules } from "./api/alertRules.js";
 import { AlertingMatrixBots } from "./api/alertingMatrixBots.js";
 import { AlertingSettings } from "./api/alertingSettings.js";
@@ -43,7 +44,6 @@ import { DevWorkstations } from "./api/devWorkstations.js";
 import { DevWorkstationsAgentChat } from "./api/devWorkstationsAgentChat.js";
 import { DevWorkstationsAi } from "./api/devWorkstationsAi.js";
 import { DevWorkstationsAudit } from "./api/devWorkstationsAudit.js";
-import { DevWorkstationsEgressAllowlists } from "./api/devWorkstationsEgressAllowlists.js";
 import { DevWorkstationsEgressFlows } from "./api/devWorkstationsEgressFlows.js";
 import { DevWorkstationsFiles } from "./api/devWorkstationsFiles.js";
 import { DevWorkstationsForgejo } from "./api/devWorkstationsForgejo.js";
@@ -56,6 +56,7 @@ import { DevWorkstationsScm } from "./api/devWorkstationsScm.js";
 import { DevWorkstationsScmCredential } from "./api/devWorkstationsScmCredential.js";
 import { DevWorkstationsSkillRegistries } from "./api/devWorkstationsSkillRegistries.js";
 import { DomainVerifications } from "./api/domainVerifications.js";
+import { Egress } from "./api/egress.js";
 import { FakerCreateSchema } from "./api/fakerCreateSchema.js";
 import { FakerCreateTable } from "./api/fakerCreateTable.js";
 import { FakerCreateTableStructured } from "./api/fakerCreateTableStructured.js";
@@ -68,6 +69,11 @@ import { FakerGetSchemas } from "./api/fakerGetSchemas.js";
 import { FakerGetTable } from "./api/fakerGetTable.js";
 import { FakerGetTables } from "./api/fakerGetTables.js";
 import { FakerUpdateTable } from "./api/fakerUpdateTable.js";
+import { FlinkArtifacts } from "./api/flinkArtifacts.js";
+import { FlinkDeployments } from "./api/flinkDeployments.js";
+import { FlinkJobs } from "./api/flinkJobs.js";
+import { FlinkSavepoints } from "./api/flinkSavepoints.js";
+import { FlinkSql } from "./api/flinkSql.js";
 import { ForgejoRunners } from "./api/forgejoRunners.js";
 import { GetDataContainer } from "./api/getDataContainer.js";
 import { GetInvitationAccess } from "./api/getInvitationAccess.js";
@@ -94,6 +100,12 @@ import { IcebergOptimize } from "./api/icebergOptimize.js";
 import { IdentityProviders } from "./api/identityProviders.js";
 import { ImageTrust } from "./api/imageTrust.js";
 import { Inventory } from "./api/inventory.js";
+import { KafkaAccesses } from "./api/kafkaAccesses.js";
+import { KafkaClients } from "./api/kafkaClients.js";
+import { KafkaConsumerGroups } from "./api/kafkaConsumerGroups.js";
+import { KafkaMessages } from "./api/kafkaMessages.js";
+import { KafkaReplication } from "./api/kafkaReplication.js";
+import { KafkaSchemas } from "./api/kafkaSchemas.js";
 import { KafkaServices } from "./api/kafkaServices.js";
 import { KafkaTopics } from "./api/kafkaTopics.js";
 import { ListIdentityProviders } from "./api/listIdentityProviders.js";
@@ -104,6 +116,7 @@ import { LogInvestigations } from "./api/logInvestigations.js";
 import { ManagedPostgreSqLs } from "./api/managedPostgreSqLs.js";
 import { ManagedPostgreSqlUsers } from "./api/managedPostgreSqlUsers.js";
 import { ManagedPostgresqlBackups } from "./api/managedPostgresqlBackups.js";
+import { ManagedPostgresqlIdentityLogin } from "./api/managedPostgresqlIdentityLogin.js";
 import { ManagedPostgresqlImports } from "./api/managedPostgresqlImports.js";
 import { Manifests } from "./api/manifests.js";
 import { ModelCatalog } from "./api/modelCatalog.js";
@@ -141,6 +154,7 @@ import { ServiceAccounts } from "./api/serviceAccounts.js";
 import { ServiceLinks } from "./api/serviceLinks.js";
 import { Sftp } from "./api/sftp.js";
 import { SharedModels } from "./api/sharedModels.js";
+import { StreamConnectors } from "./api/streamConnectors.js";
 import { SuperCatalogExposureHandlers } from "./api/superCatalogExposureHandlers.js";
 import { SuperCatalogHandlers } from "./api/superCatalogHandlers.js";
 import { SuperDataAccessHandlers } from "./api/superDataAccessHandlers.js";
@@ -150,8 +164,10 @@ import { SuperResourceGroupsHandlers } from "./api/superResourceGroupsHandlers.j
 import { SuperSearchHandlers } from "./api/superSearchHandlers.js";
 import { Support } from "./api/support.js";
 import { TableClassifications } from "./api/tableClassifications.js";
+import { Tags } from "./api/tags.js";
 import { TerraformRegistry } from "./api/terraformRegistry.js";
 import { TokenUsage } from "./api/tokenUsage.js";
+import { ToolServers } from "./api/toolServers.js";
 import { TrinoConnectors } from "./api/trinoConnectors.js";
 import { UnifiedCatalog } from "./api/unifiedCatalog.js";
 import { UpdateInvitationAccess } from "./api/updateInvitationAccess.js";
@@ -245,8 +261,11 @@ export { AirflowConnections } from "./api/airflowConnections.js";
 export { AirflowConnectionsConnections } from "./api/airflowConnectionsConnections.js";
 export { Airflows } from "./api/airflows.js";
 export type { AirflowsListLogsOptions } from "./api/airflows.js";
+export type { AirflowsListOptions } from "./api/airflows.js";
 export { AirflowsPods } from "./api/airflowsPods.js";
 export type { AirflowsPodsListLogsOptions } from "./api/airflowsPods.js";
+export { AlertRuleTemplates } from "./api/alertRuleTemplates.js";
+export type { AlertRuleTemplatesListOptions } from "./api/alertRuleTemplates.js";
 export { AlertRules } from "./api/alertRules.js";
 export { AlertRulesRules } from "./api/alertRulesRules.js";
 export { AlertingMatrixBots } from "./api/alertingMatrixBots.js";
@@ -257,6 +276,7 @@ export { AlertingSettingsChannels } from "./api/alertingSettingsChannels.js";
 export { AlertingSettingsThresholds } from "./api/alertingSettingsThresholds.js";
 export { ApiKeys } from "./api/apiKeys.js";
 export { AppInstances } from "./api/appInstances.js";
+export type { AppInstancesListOptions } from "./api/appInstances.js";
 export { AppTemplates } from "./api/appTemplates.js";
 export { ArgoCd } from "./api/argoCd.js";
 export { ArgoCdApplications } from "./api/argoCdApplications.js";
@@ -289,15 +309,18 @@ export type { AuthorizationUpdateOrganizationUserRoleOptions } from "./api/autho
 export type { AuthorizationDeleteOrganizationUserRoleOptions } from "./api/authorization.js";
 export type { AuthorizationListRolesOptions } from "./api/authorization.js";
 export { BackupTargets } from "./api/backupTargets.js";
+export type { BackupTargetsListOptions } from "./api/backupTargets.js";
 export { Bifrost } from "./api/bifrost.js";
 export { Buckets } from "./api/buckets.js";
 export type { BucketsListOptions } from "./api/buckets.js";
+export type { BucketsDeleteOptions } from "./api/buckets.js";
 export { BucketsArchiveOperations } from "./api/bucketsArchiveOperations.js";
 export type { BucketsArchiveOperationsListOptions } from "./api/bucketsArchiveOperations.js";
 export type { BucketsArchiveOperationsDownloadOptions } from "./api/bucketsArchiveOperations.js";
 export { BucketsObjects } from "./api/bucketsObjects.js";
 export type { BucketsObjectsListOptions } from "./api/bucketsObjects.js";
 export type { BucketsObjectsDeleteOptions } from "./api/bucketsObjects.js";
+export type { BucketsObjectsListDetailsOptions } from "./api/bucketsObjects.js";
 export type { BucketsObjectsDownloadOptions } from "./api/bucketsObjects.js";
 export type { BucketsObjectsDeletePrefixOptions } from "./api/bucketsObjects.js";
 export type { BucketsObjectsUploadOptions } from "./api/bucketsObjects.js";
@@ -305,6 +328,7 @@ export { BucketsObjectsVersions } from "./api/bucketsObjectsVersions.js";
 export type { BucketsObjectsVersionsListOptions } from "./api/bucketsObjectsVersions.js";
 export type { BucketsObjectsVersionsDeleteOptions } from "./api/bucketsObjectsVersions.js";
 export type { BucketsObjectsVersionsRestoreOptions } from "./api/bucketsObjectsVersions.js";
+export { BucketsTags } from "./api/bucketsTags.js";
 export { Changelogs } from "./api/changelogs.js";
 export { CheckNameAvailability } from "./api/checkNameAvailability.js";
 export { CiRunners } from "./api/ciRunners.js";
@@ -315,9 +339,12 @@ export type { CodeProfilesListOptions } from "./api/codeProfiles.js";
 export { CodeSessions } from "./api/codeSessions.js";
 export type { CodeSessionsCodeListOrganizationSessionsOptions } from "./api/codeSessions.js";
 export type { CodeSessionsCodeListSessionsOptions } from "./api/codeSessions.js";
+export type { CodeSessionsCreateAttachmentOptions } from "./api/codeSessions.js";
 export type { CodeSessionsListChangesOptions } from "./api/codeSessions.js";
 export type { CodeSessionsRetrieveNetworkOptions } from "./api/codeSessions.js";
+export type { CodeSessionsRetrieveShellOutputOptions } from "./api/codeSessions.js";
 export { CodeSessionsAccessAsks } from "./api/codeSessionsAccessAsks.js";
+export { CodeSessionsBackground } from "./api/codeSessionsBackground.js";
 export { CodeSessionsByName } from "./api/codeSessionsByName.js";
 export { CodeSessionsFiles } from "./api/codeSessionsFiles.js";
 export type { CodeSessionsFilesRetrieveOptions } from "./api/codeSessionsFiles.js";
@@ -326,10 +353,13 @@ export { CodeSessionsMessages } from "./api/codeSessionsMessages.js";
 export { CodeSessionsPermissions } from "./api/codeSessionsPermissions.js";
 export { CodeSessionsQuestions } from "./api/codeSessionsQuestions.js";
 export { CodeSessionsQueue } from "./api/codeSessionsQueue.js";
+export { CodeSessionsSubagents } from "./api/codeSessionsSubagents.js";
 export { ComputeDocks } from "./api/computeDocks.js";
+export type { ComputeDocksListOptions } from "./api/computeDocks.js";
 export { ConsoleConfig } from "./api/consoleConfig.js";
 export { ContainerApps } from "./api/containerApps.js";
 export type { ContainerAppsCheckCustomDomainAvailabilityOptions } from "./api/containerApps.js";
+export type { ContainerAppsListOptions } from "./api/containerApps.js";
 export type { ContainerAppsRetrievePlatformUrlOptions } from "./api/containerApps.js";
 export { ContainerAppsCrd } from "./api/containerAppsCrd.js";
 export type { ContainerAppsCrdDeleteOptions } from "./api/containerAppsCrd.js";
@@ -378,7 +408,6 @@ export type { DevWorkstationsAgentChatWorkspacesListOptions } from "./api/devWor
 export { DevWorkstationsAi } from "./api/devWorkstationsAi.js";
 export { DevWorkstationsAudit } from "./api/devWorkstationsAudit.js";
 export type { DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions } from "./api/devWorkstationsAudit.js";
-export { DevWorkstationsEgressAllowlists } from "./api/devWorkstationsEgressAllowlists.js";
 export { DevWorkstationsEgressFlows } from "./api/devWorkstationsEgressFlows.js";
 export type { DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions } from "./api/devWorkstationsEgressFlows.js";
 export { DevWorkstationsFiles } from "./api/devWorkstationsFiles.js";
@@ -412,6 +441,13 @@ export type { DevWorkstationsScmCredentialCheckHealthOptions } from "./api/devWo
 export { DevWorkstationsSkillRegistries } from "./api/devWorkstationsSkillRegistries.js";
 export { DevWorkstationsSkillRegistriesSkills } from "./api/devWorkstationsSkillRegistriesSkills.js";
 export { DomainVerifications } from "./api/domainVerifications.js";
+export { Egress } from "./api/egress.js";
+export type { EgressRetrieveExplainOptions } from "./api/egress.js";
+export type { EgressListDroppedOptions } from "./api/egress.js";
+export { EgressLists } from "./api/egressLists.js";
+export { EgressListsItems } from "./api/egressListsItems.js";
+export { EgressReviews } from "./api/egressReviews.js";
+export type { EgressReviewsListOptions } from "./api/egressReviews.js";
 export { FakerCreateSchema } from "./api/fakerCreateSchema.js";
 export { FakerCreateTable } from "./api/fakerCreateTable.js";
 export { FakerCreateTableStructured } from "./api/fakerCreateTableStructured.js";
@@ -424,6 +460,17 @@ export { FakerGetSchemas } from "./api/fakerGetSchemas.js";
 export { FakerGetTable } from "./api/fakerGetTable.js";
 export { FakerGetTables } from "./api/fakerGetTables.js";
 export { FakerUpdateTable } from "./api/fakerUpdateTable.js";
+export { FlinkArtifacts } from "./api/flinkArtifacts.js";
+export type { FlinkArtifactsListOptions } from "./api/flinkArtifacts.js";
+export type { FlinkArtifactsUploadBody } from "./api/flinkArtifacts.js";
+export { FlinkDeployments } from "./api/flinkDeployments.js";
+export type { FlinkDeploymentsListOptions } from "./api/flinkDeployments.js";
+export { FlinkJobs } from "./api/flinkJobs.js";
+export { FlinkSavepoints } from "./api/flinkSavepoints.js";
+export type { FlinkSavepointsListFlinkDeploymentSavepointsOptions } from "./api/flinkSavepoints.js";
+export { FlinkSql } from "./api/flinkSql.js";
+export { FlinkSqlSessions } from "./api/flinkSqlSessions.js";
+export type { FlinkSqlSessionsListOperationResultsOptions } from "./api/flinkSqlSessions.js";
 export { ForgejoRunners } from "./api/forgejoRunners.js";
 export { GetDataContainer } from "./api/getDataContainer.js";
 export { GetInvitationAccess } from "./api/getInvitationAccess.js";
@@ -442,7 +489,9 @@ export { HelmConversionRuns } from "./api/helmConversionRuns.js";
 export type { HelmConversionRunsListOptions } from "./api/helmConversionRuns.js";
 export { HelmConversionSettings } from "./api/helmConversionSettings.js";
 export { HfKeyValueCaches } from "./api/hfKeyValueCaches.js";
+export type { HfKeyValueCachesListOptions } from "./api/hfKeyValueCaches.js";
 export { HfRabbitMqs } from "./api/hfRabbitMqs.js";
+export type { HfRabbitMqsListOptions } from "./api/hfRabbitMqs.js";
 export { IcebergCreateIcebergDataContainer } from "./api/icebergCreateIcebergDataContainer.js";
 export { IcebergCreateSchema } from "./api/icebergCreateSchema.js";
 export { IcebergCreateTable } from "./api/icebergCreateTable.js";
@@ -463,10 +512,28 @@ export { ImageTrust } from "./api/imageTrust.js";
 export { Inventory } from "./api/inventory.js";
 export type { InventoryRetrieveOrganizationOverviewOptions } from "./api/inventory.js";
 export type { InventoryListOrganizationResourcesOptions } from "./api/inventory.js";
+export { KafkaAccesses } from "./api/kafkaAccesses.js";
+export type { KafkaAccessesListKafkaServiceAccessesOptions } from "./api/kafkaAccesses.js";
+export { KafkaClients } from "./api/kafkaClients.js";
+export type { KafkaClientsListKafkaServiceClientsOptions } from "./api/kafkaClients.js";
+export { KafkaClientsSecret } from "./api/kafkaClientsSecret.js";
+export { KafkaConsumerGroups } from "./api/kafkaConsumerGroups.js";
+export type { KafkaConsumerGroupsListKafkaServiceConsumerGroupsOptions } from "./api/kafkaConsumerGroups.js";
+export { KafkaMessages } from "./api/kafkaMessages.js";
+export type { KafkaMessagesListKafkaServiceLiveTopicMessagesOptions } from "./api/kafkaMessages.js";
+export { KafkaReplication } from "./api/kafkaReplication.js";
+export type { KafkaReplicationListOptions } from "./api/kafkaReplication.js";
+export { KafkaSchemas } from "./api/kafkaSchemas.js";
+export { KafkaSchemasSchemas } from "./api/kafkaSchemasSchemas.js";
+export { KafkaSchemasSchemasSubjects } from "./api/kafkaSchemasSchemasSubjects.js";
 export { KafkaServices } from "./api/kafkaServices.js";
 export type { KafkaServicesListOptions } from "./api/kafkaServices.js";
+export { KafkaServicesRebalance } from "./api/kafkaServicesRebalance.js";
 export { KafkaTopics } from "./api/kafkaTopics.js";
-export type { KafkaTopicsListKafkaServiceTopicsOptions } from "./api/kafkaTopics.js";
+export { KafkaTopicsLiveTopics } from "./api/kafkaTopicsLiveTopics.js";
+export type { KafkaTopicsLiveTopicsListOptions } from "./api/kafkaTopicsLiveTopics.js";
+export { KafkaTopicsTopics } from "./api/kafkaTopicsTopics.js";
+export type { KafkaTopicsTopicsListOptions } from "./api/kafkaTopicsTopics.js";
 export { ListIdentityProviders } from "./api/listIdentityProviders.js";
 export { ListInvitations } from "./api/listInvitations.js";
 export { LlmCredits } from "./api/llmCredits.js";
@@ -484,6 +551,7 @@ export type { LogInvestigationsListEventsOptions } from "./api/logInvestigations
 export { ManagedPostgreSqLs } from "./api/managedPostgreSqLs.js";
 export { ManagedPostgreSqLsHarbors } from "./api/managedPostgreSqLsHarbors.js";
 export { ManagedPostgreSqLsHarborsManagedPostgresqls } from "./api/managedPostgreSqLsHarborsManagedPostgresqls.js";
+export type { ManagedPostgreSqLsHarborsManagedPostgresqlsListOptions } from "./api/managedPostgreSqLsHarborsManagedPostgresqls.js";
 export { ManagedPostgreSqLsManagedPostgresqls } from "./api/managedPostgreSqLsManagedPostgresqls.js";
 export type { ManagedPostgreSqLsManagedPostgresqlsListLogsOptions } from "./api/managedPostgreSqLsManagedPostgresqls.js";
 export { ManagedPostgreSqLsManagedPostgresqlsCrd } from "./api/managedPostgreSqLsManagedPostgresqlsCrd.js";
@@ -491,6 +559,8 @@ export { ManagedPostgreSqLsManagedPostgresqlsExtensions } from "./api/managedPos
 export { ManagedPostgreSqlUsers } from "./api/managedPostgreSqlUsers.js";
 export { ManagedPostgresqlBackups } from "./api/managedPostgresqlBackups.js";
 export type { ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions } from "./api/managedPostgresqlBackups.js";
+export { ManagedPostgresqlIdentityLogin } from "./api/managedPostgresqlIdentityLogin.js";
+export type { ManagedPostgresqlIdentityLoginRevokeManagedPostgresqlTemporaryPasswordOptions } from "./api/managedPostgresqlIdentityLogin.js";
 export { ManagedPostgresqlImports } from "./api/managedPostgresqlImports.js";
 export type { ManagedPostgresqlImportsListLogsOptions } from "./api/managedPostgresqlImports.js";
 export type { ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions } from "./api/managedPostgresqlImports.js";
@@ -501,6 +571,9 @@ export { ModelCatalog } from "./api/modelCatalog.js";
 export type { ModelCatalogRetrieveOptions } from "./api/modelCatalog.js";
 export { ModelServing } from "./api/modelServing.js";
 export { Monitoring } from "./api/monitoring.js";
+export type { MonitoringListFlinkDeploymentLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListFlinkDeploymentMetricsOptions } from "./api/monitoring.js";
+export type { MonitoringListKafkaReplicationMetricsOptions } from "./api/monitoring.js";
 export type { MonitoringListAiAgentMetricsOptions } from "./api/monitoring.js";
 export type { MonitoringListAirflowLogsOptions } from "./api/monitoring.js";
 export type { MonitoringListLogsOptions } from "./api/monitoring.js";
@@ -553,6 +626,7 @@ export type { NetworkMapRetrieveOptions } from "./api/networkMap.js";
 export { NetworkMapEdges } from "./api/networkMapEdges.js";
 export type { NetworkMapEdgesRetrieveTrafficOptions } from "./api/networkMapEdges.js";
 export { Nextflow } from "./api/nextflow.js";
+export type { NextflowListOptions } from "./api/nextflow.js";
 export { NextflowRuns } from "./api/nextflowRuns.js";
 export type { NextflowRunsListLogsOptions } from "./api/nextflowRuns.js";
 export { NextflowRunsTasks } from "./api/nextflowRunsTasks.js";
@@ -642,6 +716,7 @@ export type { SecurityApiListOrgContextualRestrictionsOptions } from "./api/secu
 export type { SecurityApiCreateOrgContextualRestrictionOptions } from "./api/securityApi.js";
 export { SecuritySettings } from "./api/securitySettings.js";
 export { SecurityPolicies } from "./api/securityPolicies.js";
+export { SecurityPoliciesInferenceRules } from "./api/securityPoliciesInferenceRules.js";
 export { ServiceAccounts } from "./api/serviceAccounts.js";
 export type { ServiceAccountsListOptions } from "./api/serviceAccounts.js";
 export { ServiceAccountsAttributes } from "./api/serviceAccountsAttributes.js";
@@ -649,6 +724,8 @@ export { ServiceAccountsCrd } from "./api/serviceAccountsCrd.js";
 export { ServiceLinks } from "./api/serviceLinks.js";
 export { Sftp } from "./api/sftp.js";
 export { SharedModels } from "./api/sharedModels.js";
+export { StreamConnectors } from "./api/streamConnectors.js";
+export type { StreamConnectorsListOptions } from "./api/streamConnectors.js";
 export { SuperCatalogExposureHandlers } from "./api/superCatalogExposureHandlers.js";
 export { SuperCatalogHandlers } from "./api/superCatalogHandlers.js";
 export { SuperDataAccessHandlers } from "./api/superDataAccessHandlers.js";
@@ -662,6 +739,9 @@ export { SupportTickets } from "./api/supportTickets.js";
 export type { SupportTicketsListOptions } from "./api/supportTickets.js";
 export { SupportTicketsMessages } from "./api/supportTicketsMessages.js";
 export { TableClassifications } from "./api/tableClassifications.js";
+export { Tags } from "./api/tags.js";
+export type { TagsListOptions } from "./api/tags.js";
+export type { TagsListResourcesOptions } from "./api/tags.js";
 export { TerraformRegistry } from "./api/terraformRegistry.js";
 export { TokenUsage } from "./api/tokenUsage.js";
 export type { TokenUsageListOrganizationInferenceSitesOptions } from "./api/tokenUsage.js";
@@ -675,6 +755,10 @@ export type { TokenUsageRetrieveSummaryOptions } from "./api/tokenUsage.js";
 export { TokenUsageTimeseries } from "./api/tokenUsageTimeseries.js";
 export type { TokenUsageTimeseriesListByModelOptions } from "./api/tokenUsageTimeseries.js";
 export type { TokenUsageTimeseriesListByPrincipalOptions } from "./api/tokenUsageTimeseries.js";
+export { ToolServers } from "./api/toolServers.js";
+export type { ToolServersRetrieveOrganizationMcpGatewayUsageOptions } from "./api/toolServers.js";
+export { ToolServersServers } from "./api/toolServersServers.js";
+export type { ToolServersServersListCallsOptions } from "./api/toolServersServers.js";
 export { TrinoConnectors } from "./api/trinoConnectors.js";
 export { UnifiedCatalog } from "./api/unifiedCatalog.js";
 export type { UnifiedCatalogRetrieveOptions } from "./api/unifiedCatalog.js";
@@ -692,6 +776,7 @@ export { UserPoolsUsers } from "./api/userPoolsUsers.js";
 export type { UserPoolsUsersListOptions } from "./api/userPoolsUsers.js";
 export { VerifySignupRequest } from "./api/verifySignupRequest.js";
 export { VirtualDesktops } from "./api/virtualDesktops.js";
+export { VirtualDesktopsChannelRules } from "./api/virtualDesktopsChannelRules.js";
 export { VirtualMachineUsers } from "./api/virtualMachineUsers.js";
 export type { VirtualMachineUsersListOrganizationVirtualMachineUsersOptions } from "./api/virtualMachineUsers.js";
 export { VirtualMachines } from "./api/virtualMachines.js";
@@ -713,6 +798,9 @@ export { WorkloadSecurityCvePolicies } from "./api/workloadSecurityCvePolicies.j
 export type { WorkloadSecurityCvePoliciesListEnforcementsOptions } from "./api/workloadSecurityCvePolicies.js";
 export { WorkloadSecurityCvePoliciesRules } from "./api/workloadSecurityCvePoliciesRules.js";
 export { WorkloadSecuritySettings } from "./api/workloadSecuritySettings.js";
+export { WorkloadSecurityVulnerabilities } from "./api/workloadSecurityVulnerabilities.js";
+export type { WorkloadSecurityVulnerabilitiesExportHarborVulnerabilitiesOptions } from "./api/workloadSecurityVulnerabilities.js";
+export type { WorkloadSecurityVulnerabilitiesExportOrgVulnerabilitiesOptions } from "./api/workloadSecurityVulnerabilities.js";
 export { WorkloadSecurityWorkloads } from "./api/workloadSecurityWorkloads.js";
 export { WorkstationTemplates } from "./api/workstationTemplates.js";
 export { Yggdrasil } from "./api/yggdrasil.js";
@@ -871,6 +959,7 @@ export class Hyperfluid {
   private _aiAgents?: AiAgents;
   private _airflowConnections?: AirflowConnections;
   private _airflows?: Airflows;
+  private _alertRuleTemplates?: AlertRuleTemplates;
   private _alertRules?: AlertRules;
   private _alertingMatrixBots?: AlertingMatrixBots;
   private _alertingSettings?: AlertingSettings;
@@ -908,7 +997,6 @@ export class Hyperfluid {
   private _devWorkstationsAgentChat?: DevWorkstationsAgentChat;
   private _devWorkstationsAi?: DevWorkstationsAi;
   private _devWorkstationsAudit?: DevWorkstationsAudit;
-  private _devWorkstationsEgressAllowlists?: DevWorkstationsEgressAllowlists;
   private _devWorkstationsEgressFlows?: DevWorkstationsEgressFlows;
   private _devWorkstationsFiles?: DevWorkstationsFiles;
   private _devWorkstationsForgejo?: DevWorkstationsForgejo;
@@ -921,6 +1009,7 @@ export class Hyperfluid {
   private _devWorkstationsScmCredential?: DevWorkstationsScmCredential;
   private _devWorkstationsSkillRegistries?: DevWorkstationsSkillRegistries;
   private _domainVerifications?: DomainVerifications;
+  private _egress?: Egress;
   private _fakerCreateSchema?: FakerCreateSchema;
   private _fakerCreateTable?: FakerCreateTable;
   private _fakerCreateTableStructured?: FakerCreateTableStructured;
@@ -933,6 +1022,11 @@ export class Hyperfluid {
   private _fakerGetTable?: FakerGetTable;
   private _fakerGetTables?: FakerGetTables;
   private _fakerUpdateTable?: FakerUpdateTable;
+  private _flinkArtifacts?: FlinkArtifacts;
+  private _flinkDeployments?: FlinkDeployments;
+  private _flinkJobs?: FlinkJobs;
+  private _flinkSavepoints?: FlinkSavepoints;
+  private _flinkSql?: FlinkSql;
   private _forgejoRunners?: ForgejoRunners;
   private _getDataContainer?: GetDataContainer;
   private _getInvitationAccess?: GetInvitationAccess;
@@ -959,6 +1053,12 @@ export class Hyperfluid {
   private _identityProviders?: IdentityProviders;
   private _imageTrust?: ImageTrust;
   private _inventory?: Inventory;
+  private _kafkaAccesses?: KafkaAccesses;
+  private _kafkaClients?: KafkaClients;
+  private _kafkaConsumerGroups?: KafkaConsumerGroups;
+  private _kafkaMessages?: KafkaMessages;
+  private _kafkaReplication?: KafkaReplication;
+  private _kafkaSchemas?: KafkaSchemas;
   private _kafkaServices?: KafkaServices;
   private _kafkaTopics?: KafkaTopics;
   private _listIdentityProviders?: ListIdentityProviders;
@@ -969,6 +1069,7 @@ export class Hyperfluid {
   private _managedPostgreSqLs?: ManagedPostgreSqLs;
   private _managedPostgreSqlUsers?: ManagedPostgreSqlUsers;
   private _managedPostgresqlBackups?: ManagedPostgresqlBackups;
+  private _managedPostgresqlIdentityLogin?: ManagedPostgresqlIdentityLogin;
   private _managedPostgresqlImports?: ManagedPostgresqlImports;
   private _manifests?: Manifests;
   private _modelCatalog?: ModelCatalog;
@@ -1006,6 +1107,7 @@ export class Hyperfluid {
   private _serviceLinks?: ServiceLinks;
   private _sftp?: Sftp;
   private _sharedModels?: SharedModels;
+  private _streamConnectors?: StreamConnectors;
   private _superCatalogExposureHandlers?: SuperCatalogExposureHandlers;
   private _superCatalogHandlers?: SuperCatalogHandlers;
   private _superDataAccessHandlers?: SuperDataAccessHandlers;
@@ -1015,8 +1117,10 @@ export class Hyperfluid {
   private _superSearchHandlers?: SuperSearchHandlers;
   private _support?: Support;
   private _tableClassifications?: TableClassifications;
+  private _tags?: Tags;
   private _terraformRegistry?: TerraformRegistry;
   private _tokenUsage?: TokenUsage;
+  private _toolServers?: ToolServers;
   private _trinoConnectors?: TrinoConnectors;
   private _unifiedCatalog?: UnifiedCatalog;
   private _updateInvitationAccess?: UpdateInvitationAccess;
@@ -1087,6 +1191,12 @@ export class Hyperfluid {
   public get airflows(): Airflows {
     this._airflows ??= new Airflows(this.requestCtx);
     return this._airflows;
+  }
+
+  /** The alert rule templates API. */
+  public get alertRuleTemplates(): AlertRuleTemplates {
+    this._alertRuleTemplates ??= new AlertRuleTemplates(this.requestCtx);
+    return this._alertRuleTemplates;
   }
 
   /** The alert rules API. */
@@ -1317,14 +1427,6 @@ export class Hyperfluid {
     return this._devWorkstationsAudit;
   }
 
-  /** The dev workstations egress allowlists API. */
-  public get devWorkstationsEgressAllowlists(): DevWorkstationsEgressAllowlists {
-    this._devWorkstationsEgressAllowlists ??= new DevWorkstationsEgressAllowlists(
-      this.requestCtx
-    );
-    return this._devWorkstationsEgressAllowlists;
-  }
-
   /** The dev workstations egress flows API. */
   public get devWorkstationsEgressFlows(): DevWorkstationsEgressFlows {
     this._devWorkstationsEgressFlows ??= new DevWorkstationsEgressFlows(this.requestCtx);
@@ -1407,6 +1509,12 @@ export class Hyperfluid {
     return this._domainVerifications;
   }
 
+  /** The egress API. */
+  public get egress(): Egress {
+    this._egress ??= new Egress(this.requestCtx);
+    return this._egress;
+  }
+
   /** The faker create schema API. */
   public get fakerCreateSchema(): FakerCreateSchema {
     this._fakerCreateSchema ??= new FakerCreateSchema(this.requestCtx);
@@ -1477,6 +1585,36 @@ export class Hyperfluid {
   public get fakerUpdateTable(): FakerUpdateTable {
     this._fakerUpdateTable ??= new FakerUpdateTable(this.requestCtx);
     return this._fakerUpdateTable;
+  }
+
+  /** The flink artifacts API. */
+  public get flinkArtifacts(): FlinkArtifacts {
+    this._flinkArtifacts ??= new FlinkArtifacts(this.requestCtx);
+    return this._flinkArtifacts;
+  }
+
+  /** The flink deployments API. */
+  public get flinkDeployments(): FlinkDeployments {
+    this._flinkDeployments ??= new FlinkDeployments(this.requestCtx);
+    return this._flinkDeployments;
+  }
+
+  /** The flink jobs API. */
+  public get flinkJobs(): FlinkJobs {
+    this._flinkJobs ??= new FlinkJobs(this.requestCtx);
+    return this._flinkJobs;
+  }
+
+  /** The flink savepoints API. */
+  public get flinkSavepoints(): FlinkSavepoints {
+    this._flinkSavepoints ??= new FlinkSavepoints(this.requestCtx);
+    return this._flinkSavepoints;
+  }
+
+  /** The flink sql API. */
+  public get flinkSql(): FlinkSql {
+    this._flinkSql ??= new FlinkSql(this.requestCtx);
+    return this._flinkSql;
   }
 
   /** The forgejo runners API. */
@@ -1639,6 +1777,42 @@ export class Hyperfluid {
     return this._inventory;
   }
 
+  /** The kafka accesses API. */
+  public get kafkaAccesses(): KafkaAccesses {
+    this._kafkaAccesses ??= new KafkaAccesses(this.requestCtx);
+    return this._kafkaAccesses;
+  }
+
+  /** The kafka clients API. */
+  public get kafkaClients(): KafkaClients {
+    this._kafkaClients ??= new KafkaClients(this.requestCtx);
+    return this._kafkaClients;
+  }
+
+  /** The kafka consumer groups API. */
+  public get kafkaConsumerGroups(): KafkaConsumerGroups {
+    this._kafkaConsumerGroups ??= new KafkaConsumerGroups(this.requestCtx);
+    return this._kafkaConsumerGroups;
+  }
+
+  /** The kafka messages API. */
+  public get kafkaMessages(): KafkaMessages {
+    this._kafkaMessages ??= new KafkaMessages(this.requestCtx);
+    return this._kafkaMessages;
+  }
+
+  /** The kafka replication API. */
+  public get kafkaReplication(): KafkaReplication {
+    this._kafkaReplication ??= new KafkaReplication(this.requestCtx);
+    return this._kafkaReplication;
+  }
+
+  /** The kafka schemas API. */
+  public get kafkaSchemas(): KafkaSchemas {
+    this._kafkaSchemas ??= new KafkaSchemas(this.requestCtx);
+    return this._kafkaSchemas;
+  }
+
   /** The kafka services API. */
   public get kafkaServices(): KafkaServices {
     this._kafkaServices ??= new KafkaServices(this.requestCtx);
@@ -1697,6 +1871,14 @@ export class Hyperfluid {
   public get managedPostgresqlBackups(): ManagedPostgresqlBackups {
     this._managedPostgresqlBackups ??= new ManagedPostgresqlBackups(this.requestCtx);
     return this._managedPostgresqlBackups;
+  }
+
+  /** The managed postgresql identity login API. */
+  public get managedPostgresqlIdentityLogin(): ManagedPostgresqlIdentityLogin {
+    this._managedPostgresqlIdentityLogin ??= new ManagedPostgresqlIdentityLogin(
+      this.requestCtx
+    );
+    return this._managedPostgresqlIdentityLogin;
   }
 
   /** The managed postgresql imports API. */
@@ -1923,6 +2105,12 @@ export class Hyperfluid {
     return this._sharedModels;
   }
 
+  /** The stream connectors API. */
+  public get streamConnectors(): StreamConnectors {
+    this._streamConnectors ??= new StreamConnectors(this.requestCtx);
+    return this._streamConnectors;
+  }
+
   /** The super catalog exposure handlers API. */
   public get superCatalogExposureHandlers(): SuperCatalogExposureHandlers {
     this._superCatalogExposureHandlers ??= new SuperCatalogExposureHandlers(
@@ -1985,6 +2173,12 @@ export class Hyperfluid {
     return this._tableClassifications;
   }
 
+  /** The tags API. */
+  public get tags(): Tags {
+    this._tags ??= new Tags(this.requestCtx);
+    return this._tags;
+  }
+
   /** The terraform registry API. */
   public get terraformRegistry(): TerraformRegistry {
     this._terraformRegistry ??= new TerraformRegistry(this.requestCtx);
@@ -1995,6 +2189,12 @@ export class Hyperfluid {
   public get tokenUsage(): TokenUsage {
     this._tokenUsage ??= new TokenUsage(this.requestCtx);
     return this._tokenUsage;
+  }
+
+  /** The tool servers API. */
+  public get toolServers(): ToolServers {
+    this._toolServers ??= new ToolServers(this.requestCtx);
+    return this._toolServers;
   }
 
   /** The trino connectors API. */

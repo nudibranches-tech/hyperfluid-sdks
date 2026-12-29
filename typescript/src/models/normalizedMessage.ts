@@ -13,10 +13,7 @@ import { type MessagePart, MessagePartSerializer } from "./messagePart.js";
 import { type MessageRetry, MessageRetrySerializer } from "./messageRetry.js";
 import { type MessageRole, MessageRoleSerializer } from "./messageRole.js";
 /**
- * A chat message in the stable shape the React panel renders. The BFF
- * normalizes opencode's `{ info, parts }` envelope into this so the frontend
- * never has to know opencode's wire schema (and so an opencode upgrade can't
- * silently reshape the chat). `content` stays for a quick text-only render;
+ * A chat message in the stable shape the React panel renders. `content` stays for a quick text-only render;
  * `parts` carries the full ordered agentic stream.
  */
 export interface NormalizedMessage {
@@ -27,6 +24,8 @@ export interface NormalizedMessage {
    * so a follow-up send can't briefly animate the PREVIOUS turn's message.
    */
   completed: boolean;
+  /** ISO-8601 time the message was finished, once it is. */
+  completedAt?: string | null | undefined;
   /** Concatenated text of every `text` part, in order. */
   content: string;
   /** Cost in USD for the turn, if reported. */
@@ -43,6 +42,8 @@ export interface NormalizedMessage {
   error?: string | null | undefined;
   /** Opencode message id (`msg_...`). */
   id: string;
+  /** The user stopped the turn while this message was written. */
+  interrupted?: boolean | undefined;
   /** Ordered agentic parts: prose, reasoning, tool calls, patches. */
   parts: MessagePart[];
   retry?: MessageRetry | null | undefined;
@@ -59,11 +60,13 @@ export const NormalizedMessageSerializer = {
     return {
       ...extraProperties(json, [
         "completed",
+        "completed_at",
         "content",
         "cost",
         "created_at",
         "error",
         "id",
+        "interrupted",
         "parts",
         "retry",
         "role",
@@ -71,6 +74,10 @@ export const NormalizedMessageSerializer = {
         "tokens",
       ]),
       completed: decodeBoolean(json["completed"], path, "completed"),
+      completedAt:
+        json["completed_at"] != null
+          ? decodeString(json["completed_at"], path, "completed_at")
+          : json["completed_at"],
       content: decodeString(json["content"], path, "content"),
       cost:
         json["cost"] != null ? decodeNumber(json["cost"], path, "cost") : json["cost"],
@@ -80,6 +87,10 @@ export const NormalizedMessageSerializer = {
           ? decodeString(json["error"], path, "error")
           : json["error"],
       id: decodeString(json["id"], path, "id"),
+      interrupted:
+        json["interrupted"] != null
+          ? decodeBoolean(json["interrupted"], path, "interrupted")
+          : undefined,
       parts: decodeList(json["parts"], path, "parts", (item: any, p: string, i: number) =>
         MessagePartSerializer.parse(item, decodePath(p, i))
       ),
@@ -100,11 +111,13 @@ export const NormalizedMessageSerializer = {
     return {
       ...extraProperties(value, [
         "completed",
+        "completedAt",
         "content",
         "cost",
         "createdAt",
         "error",
         "id",
+        "interrupted",
         "parts",
         "retry",
         "role",
@@ -112,11 +125,13 @@ export const NormalizedMessageSerializer = {
         "tokens",
       ]),
       completed: value.completed,
+      completed_at: value.completedAt,
       content: value.content,
       cost: value.cost,
       created_at: value.createdAt,
       error: value.error,
       id: value.id,
+      interrupted: value.interrupted,
       parts: value.parts.map((item: any) => MessagePartSerializer.serialize(item)),
       retry:
         value.retry != null ? MessageRetrySerializer.serialize(value.retry) : value.retry,

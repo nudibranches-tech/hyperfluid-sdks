@@ -38,9 +38,12 @@ export const ConsoleConfigFeatureFlag = {
   VirtualDesktopsEnabled: "virtual_desktops_enabled",
   TranscriptionModelsEnabled: "transcription_models_enabled",
   ArgocdEnabled: "argocd_enabled",
+  StreamConnectEnabled: "stream_connect_enabled",
+  FlinkEnabled: "flink_enabled",
   ShowSignupPage: "show_signup_page",
   YggdrasilEnabled: "yggdrasil_enabled",
   LlmAsyncEnabled: "llm_async_enabled",
+  McpGatewayEnabled: "mcp_gateway_enabled",
 } as const;
 export type ConsoleConfigFeatureFlag =
   (typeof ConsoleConfigFeatureFlag)[keyof typeof ConsoleConfigFeatureFlag];

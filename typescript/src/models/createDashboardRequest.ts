@@ -16,7 +16,7 @@ import { type DashboardWidget, DashboardWidgetSerializer } from "./dashboardWidg
 export interface CreateDashboardRequest {
   /**
    * Attach the dashboard to a Container App of the same organization and
-   * Harbor (issue #4727).
+   * Harbor.
    */
   containerAppId?: string | null | undefined;
   description?: string | null | undefined;

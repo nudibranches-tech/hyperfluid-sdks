@@ -6,6 +6,13 @@ export interface AiUsageTotals {
   /** Organizations with at least one request in the window. */
   activeOrganizations: number;
   /**
+   * Prompt tokens the engines served from their prefix cache,
+   * from `llm_gateway_cached_prompt_tokens`. `null` when the window has no
+   * such series (no engine reported), never `0`; `null` on the hourly
+   * source. Billing does not read it.
+   */
+  cachedInputTokens?: number | null | undefined;
+  /**
    * The part of `error_count` the caller caused: a 4xx, a guardrail block
    * included. `null` on the hourly source.
    */
@@ -41,6 +48,7 @@ export const AiUsageTotalsSerializer = {
     return {
       ...extraProperties(json, [
         "active_organizations",
+        "cached_input_tokens",
         "client_error_count",
         "decisions",
         "error_count",
@@ -58,6 +66,10 @@ export const AiUsageTotalsSerializer = {
         path,
         "active_organizations"
       ),
+      cachedInputTokens:
+        json["cached_input_tokens"] != null
+          ? decodeInteger(json["cached_input_tokens"], path, "cached_input_tokens")
+          : json["cached_input_tokens"],
       clientErrorCount:
         json["client_error_count"] != null
           ? decodeInteger(json["client_error_count"], path, "client_error_count")
@@ -94,6 +106,7 @@ export const AiUsageTotalsSerializer = {
     return {
       ...extraProperties(value, [
         "activeOrganizations",
+        "cachedInputTokens",
         "clientErrorCount",
         "decisions",
         "errorCount",
@@ -107,6 +120,7 @@ export const AiUsageTotalsSerializer = {
         "ttftP95Ms",
       ]),
       active_organizations: value.activeOrganizations,
+      cached_input_tokens: value.cachedInputTokens,
       client_error_count: value.clientErrorCount,
       decisions: value.decisions,
       error_count: value.errorCount,

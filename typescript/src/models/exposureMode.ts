@@ -1,12 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * How a Trino catalog is surfaced through Bifrost and the unified catalog.
- *
- * No `catalog_exposures` row for a catalog is equivalent to [`ExposureMode::All`]
- * — the historical "everything is visible" behavior — so only catalogs that
- * opt into curation pay the lookup.
- */
+/** How a Trino catalog is surfaced through Bifrost and the unified catalog. */
 export const ExposureMode = {
   All: "all",
   Selected: "selected",

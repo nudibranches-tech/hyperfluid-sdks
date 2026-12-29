@@ -1,15 +1,33 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
-/** The desktop block of a virtual machine response (ADR-0078). */
+/** The desktop block of a virtual machine response. */
 export interface VirtualMachineDesktopResponse {
+  /**
+   * The desktop was created asking for the clipboard. It does not say what a
+   * session gets: the organization's channel rule decides, and
+   * `clipboard_opted_out` turns it off on this desktop.
+   */
   clipboard: boolean;
+  /**
+   * The clipboard is off on this desktop for good, whatever its
+   * organization allows. `false`: the desktop follows its
+   * organization's channel rule.
+   */
+  clipboardOptedOut?: boolean | undefined;
+  /** The same for file transfer; see `file_transfer_opted_out`. */
   fileTransfer: boolean;
+  /**
+   * File transfer and the shared folder are off on this desktop for good,
+   * whatever its organization allows. `false`: the desktop
+   * follows its organization's channel rule.
+   */
+  fileTransferOptedOut?: boolean | undefined;
   /** The guest account the owner logs into. */
   guestUsername: string;
   /**
    * That condition's reason while it is not `True`; absent when ready or
-   * when the operator has not reported the condition yet.
+   * when the platform has not reported the condition yet.
    */
   notReadyReason?: string | null | undefined;
   /**
@@ -34,7 +52,9 @@ export const VirtualMachineDesktopResponseSerializer = {
     return {
       ...extraProperties(json, [
         "clipboard",
+        "clipboard_opted_out",
         "file_transfer",
+        "file_transfer_opted_out",
         "guest_username",
         "not_ready_reason",
         "owner_is_member",
@@ -42,7 +62,19 @@ export const VirtualMachineDesktopResponseSerializer = {
         "ready",
       ]),
       clipboard: decodeBoolean(json["clipboard"], path, "clipboard"),
+      clipboardOptedOut:
+        json["clipboard_opted_out"] != null
+          ? decodeBoolean(json["clipboard_opted_out"], path, "clipboard_opted_out")
+          : undefined,
       fileTransfer: decodeBoolean(json["file_transfer"], path, "file_transfer"),
+      fileTransferOptedOut:
+        json["file_transfer_opted_out"] != null
+          ? decodeBoolean(
+              json["file_transfer_opted_out"],
+              path,
+              "file_transfer_opted_out"
+            )
+          : undefined,
       guestUsername: decodeString(json["guest_username"], path, "guest_username"),
       notReadyReason:
         json["not_ready_reason"] != null
@@ -58,7 +90,9 @@ export const VirtualMachineDesktopResponseSerializer = {
     return {
       ...extraProperties(value, [
         "clipboard",
+        "clipboardOptedOut",
         "fileTransfer",
+        "fileTransferOptedOut",
         "guestUsername",
         "notReadyReason",
         "ownerIsMember",
@@ -66,7 +100,9 @@ export const VirtualMachineDesktopResponseSerializer = {
         "ready",
       ]),
       clipboard: value.clipboard,
+      clipboard_opted_out: value.clipboardOptedOut,
       file_transfer: value.fileTransfer,
+      file_transfer_opted_out: value.fileTransferOptedOut,
       guest_username: value.guestUsername,
       not_ready_reason: value.notReadyReason,
       owner_is_member: value.ownerIsMember,

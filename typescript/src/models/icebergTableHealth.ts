@@ -18,13 +18,7 @@ import {
   type TableHealthSeverity,
   TableHealthSeveritySerializer,
 } from "./tableHealthSeverity.js";
-/**
- * One table, measured and graded.
- *
- * The raw measurement travels with the verdict on purpose: a badge nobody can
- * check is a badge nobody believes, and the numbers are what make "compact
- * this" an argument rather than an instruction.
- */
+/** One table, measured and graded. */
 export interface IcebergTableHealth {
   /** Mean data file size — the number the compaction target is set against. */
   avgDataFileBytes?: number | null | undefined;
@@ -39,13 +33,7 @@ export interface IcebergTableHealth {
   deleteFileCount?: number | null | undefined;
   fileCount?: number | null | undefined;
   findings: TableHealthFinding[];
-  /**
-   * Whether the catalog's maintenance schedule would touch this table.
-   *
-   * A fragmented table its own schedule excludes is the finding nobody goes
-   * looking for: the maintenance page says everything succeeded, because
-   * everything it was allowed to touch did.
-   */
+  /** Whether the catalog's maintenance schedule would touch this table. */
   inMaintenanceScope: boolean;
   lastCommitAt?: Date | null | undefined;
   maxDataFileBytes?: number | null | undefined;

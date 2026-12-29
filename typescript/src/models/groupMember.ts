@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
- * One member of a [`Group`]: a polymorphic principal (a user or a service
+ * One member of a `Group`: a polymorphic principal (a user or a service
  * account), keyed the same way `grants` keys a principal. Carries the
  * principal's human-readable name so the management UI can list members without
  * an N+1 lookup.

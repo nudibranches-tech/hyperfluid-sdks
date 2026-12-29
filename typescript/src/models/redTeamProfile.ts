@@ -2,7 +2,7 @@
 import { decodeString } from "../decode.js";
 /**
  * The run profile a requester chooses (`quick`, `standard`, `deep`). Also
- * `RedTeamRun.spec.profile` ([`super::crd`]), hence `JsonSchema`.
+ * `RedTeamRun.spec.profile` (`crd`), hence `JsonSchema`.
  */
 export const RedTeamProfile = {
   Quick: "quick",

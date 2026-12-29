@@ -13,17 +13,9 @@ import {
  * Audit payload for an organization admin's SFTP exposure change. Recorded
  * once per request that moves at least one zone, before any zone is written;
  * a request that moves none records nothing.
- *
- * Zones can disagree before the change (one written by an earlier request,
- * another not reached by the feature sync yet), so the previous exposure is
- * recorded per zone rather than as one value. Zones already at the requested
- * exposure are left out: they did not change.
  */
 export interface SftpExposureChangedLog {
-  /**
-   * The caller's validated Keycloak subject, the same value as the
-   * entry's `oauth_id`.
-   */
+  /** The caller's validated identity subject, the same value as the entry's `oauth_id`. */
   actor: string;
   exposure: SftpExposureSetting | (string & {});
   organizationId: string;

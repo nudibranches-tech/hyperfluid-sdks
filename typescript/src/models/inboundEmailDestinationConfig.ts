@@ -26,16 +26,7 @@ export interface InboundEmailDestinationConfigExternalS3
   type: "external_s3";
 }
 
-/**
- * S3 destination for an inbound email pipeline.
- *
- * Two variants are accepted:
- *
- * * **`DataContainer`** (legacy) — a `DataContainerBucket` UUID from Postgres.
- *
- * * **`HarborBucket`** (ADR-0008) — an `HFBucket` CRD name under a Harbor UUID.
- *   The bucket must exist and be Ready. No legacy fallback.
- */
+/** S3 destination for an inbound email pipeline. */
 export type InboundEmailDestinationConfig =
   | InboundEmailDestinationConfigDataContainer
   | InboundEmailDestinationConfigHarborBucket

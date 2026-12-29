@@ -14,12 +14,12 @@ import {
 
 export interface ForeignAirflowConnectionsResponse {
   /**
-   * When the operator last saw the inventory change (RFC 3339); absent
+   * When the platform last saw the inventory change (RFC 3339); absent
    * until it has published one.
    */
   changedAt?: string | null | undefined;
   connections: ForeignAirflowConnectionResponse[];
-  /** The operator capped the inventory or stopped its listing early. */
+  /** The platform capped the inventory or stopped its listing early. */
   truncated: boolean;
 }
 

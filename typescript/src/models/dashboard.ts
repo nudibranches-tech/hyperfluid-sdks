@@ -18,7 +18,7 @@ import { type DashboardWidget, DashboardWidgetSerializer } from "./dashboardWidg
 export interface Dashboard {
   /**
    * The Container App this dashboard belongs to, when it charts its custom
-   * metrics (issue #4727).
+   * metrics.
    */
   containerAppId?: string | null | undefined;
   createdAt: Date;
@@ -28,12 +28,12 @@ export interface Dashboard {
   id: string;
   name: string;
   organizationId: string;
-  /** Auto-refresh cadence in seconds; `None` = manual only (issue #2958). */
+  /** Auto-refresh cadence in seconds; absent = manual only. */
   refreshIntervalSeconds?: number | null | undefined;
   specVersion: number;
   status: DashboardStatus | (string & {});
   updatedAt: Date;
-  /** Dashboard-level filters (issue #2948). */
+  /** Dashboard-level filters. */
   variables?: DashboardVariable[] | undefined;
   widgets: DashboardWidget[];
 }

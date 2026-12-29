@@ -1,13 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-/**
- * One image attached to a user turn. The BFF re-encodes it as the `data:`
- * URL `file` part opencode expects — verified on opencode 1.18.18: a
- * `{ type: "file", mime, filename, url: "data:<mime>;base64,…" }` part is
- * accepted on `/session/{id}/message`, stored verbatim in the message list,
- * and handed to the model as an image.
- */
+/** One image attached to a user turn. */
 export interface MessageAttachment {
   /** Raw bytes, standard base64 (NO `data:` prefix). Decoded size ≤ 5 MiB. */
   data: string;

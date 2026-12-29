@@ -3,7 +3,10 @@ import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 
 export interface AccountIdentityProvider {
-  /** Alias in the organization's realm, the argument of Keycloak's `idp_link` action. */
+  /**
+   * Alias of the provider in the organization's realm, the argument of the `idp_link` account
+   * action.
+   */
   alias: string;
   displayName: string;
   /**

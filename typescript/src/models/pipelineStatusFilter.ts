@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * Server-side status filter for `GET .../pipelines`, over the `suspended`
- * column (persisted from the CRD — see the `pipelines.suspended` migration).
- */
+/** Status filter for `GET .../pipelines`. */
 export const PipelineStatusFilter = {
   Active: "active",
   Suspended: "suspended",

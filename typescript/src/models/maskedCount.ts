@@ -1,10 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeMap, decodeObject } from "../decode.js";
-/**
- * What was masked before the text left the platform, per secret kind
- * (`SecretKind::as_str`).
- */
+/** What was masked before the text left the platform, per kind of secret. */
 export interface MaskedCount {
   byKind: { [key: string]: number };
   total: number;

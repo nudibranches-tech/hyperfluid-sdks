@@ -7,7 +7,7 @@ import { decodeDateTime, decodeMap, decodeObject, decodeString } from "../decode
  * server flattening them into strings first.
  */
 export interface DevWorkstationTranscriptEntry {
-  /** Keycloak subject of the person who did this. */
+  /** Identity subject of the person who did this. */
   actor: string;
   event: { [key: string]: unknown };
   id: string;

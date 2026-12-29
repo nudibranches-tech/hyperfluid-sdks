@@ -14,7 +14,7 @@ export interface FileSummary {
   columns: FileColumn[];
   fileName: string;
   format: IntakeFormat;
-  /** Columns left out of `columns` (a sheet wider than [`COLUMNS_MAX`]). */
+  /** Columns left out of `columns` (a sheet wider than 40). */
   moreColumns?: number | undefined;
   /** Data rows, header excluded. */
   rowCount: number;

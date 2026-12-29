@@ -6,7 +6,7 @@ import {
   PlatformUplinkEventLogSerializer,
 } from "./platformUplinkEventLog.js";
 /**
- * A platform-level record of the platform uplink (ADR-0071): an admin
+ * A platform-level record of the platform uplink: an admin
  * changed an uplink, or the uplink acted. Carries no organization.
  */
 export interface AuditLogEventPlatformUplinkEventVariant {

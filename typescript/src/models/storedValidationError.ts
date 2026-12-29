@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type RuleId, RuleIdSerializer } from "./ruleId.js";
 /**
- * The stored and served form of a [`ValidationError`] (the run row's
+ * The stored and served form of a `ValidationError` (the run row's
  * `validation_errors`): the same two strings, readable back.
  */
 export interface StoredValidationError {

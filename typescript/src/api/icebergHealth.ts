@@ -33,9 +33,7 @@ export class IcebergHealth {
   /**
    * Every measured table in the catalog, graded, worst first.
    *
-   * Returns an empty report rather than a 404 for a catalog nobody has scanned:
-   * "no table has been measured yet" is a state the UI has a screen for, and it
-   * is the state every catalog starts in.
+   * A catalog that was never scanned returns an empty report, not a 404.
    */
   public checkHealth(
     dataContainerId: string,
@@ -57,8 +55,7 @@ export class IcebergHealth {
   /**
    * One table's layout and grade, for its detail page.
    *
-   * `null` for a table nobody has measured — which is a different answer from
-   * "this table is fine", and the page says so.
+   * `null` for a table that has not been measured yet.
    */
   public retrieveDataContainerHealthTable(
     dataContainerId: string,

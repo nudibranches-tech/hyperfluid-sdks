@@ -17,7 +17,7 @@ export interface MatrixBotBody {
   preset: MatrixBotPreset;
   /** Plaintext secret holding the recovery key the account showed at setup. */
   recoveryKeySecretId: string;
-  /** The bot's MXID, e.g. `@bot-alerts:agent.dinum.tchap.gouv.fr`. */
+  /** The bot's MXID, e.g. `@bot-alerts:agent.example.tchap.gouv.fr`. */
   userId: string;
 }
 

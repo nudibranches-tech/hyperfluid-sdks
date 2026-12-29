@@ -5,14 +5,14 @@ import { type PlacementSource, PlacementSourceSerializer } from "./placementSour
 /** One end of a placement: a group, named for the tenant. */
 export interface WorkloadPlacementGroupRef {
   /**
-   * The group's name, as the platform administrator wrote it. `None` for
+   * The group's name, as the platform administrator wrote it. Absent for
    * the shared pool (the console names it from its translations) and for a
    * group that no longer exists.
    */
   displayName?: string | null | undefined;
   /** The group id; `shared-pool` for the shared pool. */
   group: string;
-  /** Whether this is the built-in shared pool (D7). */
+  /** Whether this is the built-in shared pool. */
   sharedPool: boolean;
   source: PlacementSource | (string & {});
 }

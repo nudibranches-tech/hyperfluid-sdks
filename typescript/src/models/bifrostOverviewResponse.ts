@@ -14,14 +14,13 @@ export interface BifrostOverviewResponse {
   range: string;
   start: number;
   /**
-   * `None` under the same empty-window rule as `total_rows`; also honestly
-   * PARTIAL by construction — `bytes_scanned` is Trino-only (ADR-0022:
-   * null on graphql/fts/vector paths), so a non-`None` value still
+   * Absent under the same empty-window rule as `total_rows`; also honestly
+   * PARTIAL by construction — `bytes_scanned` is Trino-only, so a non-absent value still
    * undercounts non-Trino consumption.
    */
   totalBytes?: number | null | undefined;
   totalQueries: number;
-  /** `None` when the window has zero matching events. */
+  /** Absent when the window has zero matching events. */
   totalRows?: number | null | undefined;
 }
 

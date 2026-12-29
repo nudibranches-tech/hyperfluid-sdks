@@ -9,10 +9,7 @@ import {
 export interface SftpAccountCreatedLog {
   access: SftpAccessSetting | (string & {});
   accountId: string;
-  /**
-   * The caller's validated Keycloak subject, the same value as the entry's
-   * `oauth_id`.
-   */
+  /** The caller's validated identity subject, the same value as the entry's `oauth_id`. */
   actor: string;
   /** `null`: no source restriction; `[]`: no source allowed. */
   allowedSourceCidrs?: string[] | null | undefined;

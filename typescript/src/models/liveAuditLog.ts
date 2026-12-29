@@ -6,7 +6,7 @@ import { type ListAuditLogItem, ListAuditLogItemSerializer } from "./listAuditLo
 export interface LiveAuditLog {
   /**
    * The durable log's watermark; rows start one rollup overlap before it, so the newest few
-   * minutes of the durable log also appear here. `None` when no rollup has run yet, in which
+   * minutes of the durable log also appear here. Absent when no rollup has run yet, in which
    * case the tail is bounded to the last hour instead.
    */
   completeAsOf?: Date | null | undefined;

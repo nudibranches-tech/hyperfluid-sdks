@@ -1,19 +1,11 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodeString } from "../decode.js";
-/**
- * Audit payload for a preview session opened while the organization is in
- * audit mode with `PreviewPosture::Record`.
- *
- * The preview forwards arbitrary HTTP and WebSocket traffic to a port the
- * user chose, so its contents are outside every tap this feature installs.
- * What is recordable, and what a reviewer needs, is that the channel was
- * opened at all.
- */
+/** Audit payload for a preview session opened while the organization is in audit mode. */
 export interface WorkstationPreviewSessionLog {
   /** Port the preview was authorized for. */
   port: number;
-  /** See [`WorkstationAgentRequestLog::resource_id`]. */
+  /** Id of the workstation. */
   resourceId: string;
   /**
    * Lifetime of the capability minted, in seconds. The preview cookie is

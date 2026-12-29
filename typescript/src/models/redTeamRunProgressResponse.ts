@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject } from "../decode.js";
-/** Live progress, read from the CR's status while the run is active. */
+/** Live progress, while the run is active. */
 export interface RedTeamRunProgressResponse {
   agentsSpent: number;
   /** 0 to 6, informational. */

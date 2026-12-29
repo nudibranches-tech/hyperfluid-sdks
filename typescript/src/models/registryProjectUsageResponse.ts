@@ -4,9 +4,8 @@ import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Per-project usage rollup within the registry (counts + best-effort size). */
 export interface RegistryProjectUsageResponse {
   /**
-   * Best-effort sum of manifest sizes (`config + layers`) across this
-   * project's tags, in bytes. **Approximate** — see
-   * [`byte_usage_pending`](RegistryUsageResponse::byte_usage_pending).
+   * Best-effort sum of manifest sizes (`config + layers`) across this project's tags, in bytes.
+   * **Approximate** while the usage's `byte_usage_pending` is `true`.
    */
   approximateSizeBytes: number;
   /** The `<project-name>` segment. */

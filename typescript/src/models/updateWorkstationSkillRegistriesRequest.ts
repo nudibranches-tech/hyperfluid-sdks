@@ -9,8 +9,7 @@ import {
 export interface UpdateWorkstationSkillRegistriesRequest {
   /**
    * The complete new list — this is a replace, not a merge, so an empty list
-   * detaches everything. Capped at
-   * `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
+   * detaches everything.
    */
   skillRegistries: SkillRegistryRefDto[];
 }

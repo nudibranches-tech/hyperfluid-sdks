@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeNumber, decodeObject, decodeString } from "../decode.js";
 /**
- * A colored KPI threshold (issue #2959): when the stat value crosses `at`,
+ * A colored KPI threshold: when the stat value crosses `at`,
  * render it in `color`.
  */
 export interface KpiThreshold {

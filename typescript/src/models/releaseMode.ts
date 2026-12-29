@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** How releases are cut for a product (ADR-0060 D13.5). */
+/** How releases are cut for a product. */
 export const ReleaseMode = {
   Continuous: "continuous",
   Train: "train",

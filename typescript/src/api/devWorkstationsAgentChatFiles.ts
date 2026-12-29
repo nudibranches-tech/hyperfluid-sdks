@@ -81,11 +81,7 @@ export class DevWorkstationsAgentChatFiles {
    * query's characters in order (`git ls-files -co --exclude-standard`, so
    * `.gitignore` is honoured).
    *
-   * The browser ranks the listing it already holds and calls this only for a
-   * root whose listing came back truncated (D10.4). The query is data: it is
-   * turned into a case-insensitive subsequence pattern here, every character
-   * escaped, so nothing the user types is ever a regex. The permit, the origin
-   * check and the hardened git are the listing's.
+   * The query is plain text matched case-insensitively, never a pattern.
    */
   public find(
     id: string,

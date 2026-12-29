@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SecretRef, SecretRefSerializer } from "./secretRef.js";
 /**
- * [`GDriveSourceConfig`], loosened for an update: the credential pair is
+ * `GDriveSourceConfig`, loosened for an update: the credential pair is
  * optional (omit both to keep the existing one) instead of exactly one being
  * required.
  */

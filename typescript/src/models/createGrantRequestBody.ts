@@ -14,7 +14,7 @@ export interface CreateGrantRequestBody {
   /** Why access is given, recorded with the change (at most 2000 characters). */
   reason?: string | null | undefined;
   /**
-   * Optional exact-resource anchor: the immutable DB id of the one resource
+   * Optional exact-resource anchor: the immutable id of the one resource
    * this grant targets. Set it (with `scope_path` = that resource's exact path,
    * no wildcard) for a grant managed from the resource itself — it then
    * survives a slug rename and is cascade-removed when the resource is deleted.

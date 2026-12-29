@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /** One field a save changed: `model`, from `claude-sonnet-4-5` to `claude-sonnet-5-5`. */
 export interface SettingsChange {
-  /** A key of [`rule`]. */
+  /** A key of `rule`. */
   field: string;
   from?: string | null | undefined;
   to?: string | null | undefined;

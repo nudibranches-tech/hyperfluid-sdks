@@ -83,7 +83,7 @@ test("dev_workstations.retrieve_dev_workstation_egress", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"effective_fqdns":["sample"],"network":{"allowlists":["sample"],"egress_profile":"sample","extra_fqdns":["sample"],"llm_providers":["sample"]},"pending":false}',
+    body: "{}",
   });
   await client.devWorkstations.retrieveDevWorkstationEgress(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6"
@@ -97,7 +97,7 @@ test("dev_workstations.update_dev_workstation_network", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"effective_fqdns":["sample"],"network":{"allowlists":["sample"],"egress_profile":"sample","extra_fqdns":["sample"],"llm_providers":["sample"]},"pending":false}',
+    body: "{}",
   });
   await client.devWorkstations.updateDevWorkstationNetwork(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

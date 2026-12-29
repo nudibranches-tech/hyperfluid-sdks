@@ -52,7 +52,7 @@ test("registry_views.retrieve_organization_harbor_registry_usage", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"approximate_size_bytes":-9007199254740993,"byte_usage_pending":true,"projects":[{"approximate_size_bytes":9007199254740993,"project":"sample","repository_count":9007199254740993,"tag_count":-9007199254740993}],"repository_count":-9007199254740993,"tag_count":9007199254740993}',
+    body: '{"approximate_size_bytes":-9007199254740993,"byte_usage_pending":true,"projects":[{"approximate_size_bytes":-9007199254740993,"project":"sample","repository_count":9007199254740993,"tag_count":9007199254740993}],"repository_count":-9007199254740993,"tag_count":-9007199254740993}',
   });
   await client.registryViews.retrieveOrganizationHarborRegistryUsage(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

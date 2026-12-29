@@ -6,8 +6,8 @@ export interface SpecRole {
   /** One to five short phrases. */
   comesTo?: string[] | undefined;
   /**
-   * `desktop`, `tablet`, `phone`. None written reads desktop and tablet; that default is never
-   * written into the file.
+   * `desktop`, `tablet`, `phone`. When none is written, the Screen has desktop and tablet; that
+   * default is never written into the file.
    */
   devices?: string[] | undefined;
   /** The directory group its people are in: informative until the template has sign-in. */

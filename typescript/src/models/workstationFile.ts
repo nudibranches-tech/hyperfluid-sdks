@@ -14,9 +14,9 @@ export interface WorkstationFile {
    * results.
    */
   isDir?: boolean | undefined;
-  /** Basename, e.g. `main.rs`. */
+  /** Basename, e.g. `main.ts`. */
   name: string;
-  /** Repo-relative path, e.g. `src/main.rs`. */
+  /** Repo-relative path, e.g. `src/main.ts`. */
   path: string;
 }
 

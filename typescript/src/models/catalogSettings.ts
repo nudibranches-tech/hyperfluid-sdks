@@ -8,7 +8,7 @@ import { type RunLimits, RunLimitsSerializer } from "./runLimits.js";
  * The preset of a catalog, its AI model, its run limits, whether its Builder splits work across
  * parallel agents, and the forge organization that holds its
  * repositories.
- * The catalog's harbor is the one whose forge and registry it uses (ADR-0060 D12): it is the
+ * The catalog's harbor is the one whose forge and registry it uses: it is the
  * route's, never a setting.
  */
 export interface CatalogSettings {
@@ -18,7 +18,7 @@ export interface CatalogSettings {
   /**
    * Whether the Builder may split its work across parallel worker sub-agents. Absent until the
    * catalog sets it, which is off: a model served one request at a time only queues them. Stored
-   * as NULL when unset and resolved ([`CatalogSettings::parallel_workers`]) when a run starts.
+   * as NULL when unset and resolved (`parallel_workers`) when a run starts.
    */
   parallelWorkers?: boolean | null | undefined;
   preset: Preset;

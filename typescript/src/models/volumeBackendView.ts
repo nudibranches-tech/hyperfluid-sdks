@@ -24,7 +24,7 @@ export interface VolumeBackendView {
   /** The backend is the `default` below. */
   isDefault: boolean;
   /**
-   * The operator declared the backend `Ready`. A backend that is not is
+   * The platform declared the backend `Ready`. A backend that is not is
    * listed, but a create naming it is refused.
    */
   ready: boolean;

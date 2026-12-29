@@ -14,6 +14,11 @@ import {
 } from "./aiUsagePrincipalType.js";
 
 export interface AiUsageBreakdownRow {
+  /**
+   * Prompt tokens served from cache. `null` when nothing
+   * reported in the window, and on the hourly source.
+   */
+  cachedInputTokens?: number | null | undefined;
   /** 4xx answers, guardrail blocks included. `null` on the hourly source. */
   clientErrorCount?: number | null | undefined;
   decisions: number;
@@ -43,6 +48,7 @@ export const AiUsageBreakdownRowSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "cached_input_tokens",
         "client_error_count",
         "decisions",
         "error_count",
@@ -60,6 +66,10 @@ export const AiUsageBreakdownRowSerializer = {
         "server_error_count",
         "sublabel",
       ]),
+      cachedInputTokens:
+        json["cached_input_tokens"] != null
+          ? decodeInteger(json["cached_input_tokens"], path, "cached_input_tokens")
+          : json["cached_input_tokens"],
       clientErrorCount:
         json["client_error_count"] != null
           ? decodeInteger(json["client_error_count"], path, "client_error_count")
@@ -115,6 +125,7 @@ export const AiUsageBreakdownRowSerializer = {
   serialize(value: AiUsageBreakdownRow): any {
     return {
       ...extraProperties(value, [
+        "cachedInputTokens",
         "clientErrorCount",
         "decisions",
         "errorCount",
@@ -132,6 +143,7 @@ export const AiUsageBreakdownRowSerializer = {
         "serverErrorCount",
         "sublabel",
       ]),
+      cached_input_tokens: value.cachedInputTokens,
       client_error_count: value.clientErrorCount,
       decisions: value.decisions,
       error_count: value.errorCount,

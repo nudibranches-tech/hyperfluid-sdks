@@ -1,6 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeObject, decodeString } from "../decode.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * Access was granted directly, without a request, where the organization's
  * rule for it requires two approvers. The change stands; this is the record
@@ -15,6 +15,12 @@ export interface DirectAccessChangeBypassedRuleLog {
   requiredApprovals: number;
   roleId?: string | null | undefined;
   ruleKey: string;
+  /**
+   * The change passed because no request for it could ever be decided: the
+   * organization had too few eligible approvers besides the actor. Absent when the organization lets such
+   * changes through and reports them (`allow_and_report`).
+   */
+  ruleUnsatisfiable?: boolean | undefined;
   scopePath?: string | null | undefined;
   targetPrincipalId: string;
   targetPrincipalType: string;
@@ -33,6 +39,7 @@ export const DirectAccessChangeBypassedRuleLogSerializer = {
         "required_approvals",
         "role_id",
         "rule_key",
+        "rule_unsatisfiable",
         "scope_path",
         "target_principal_id",
         "target_principal_type",
@@ -60,6 +67,10 @@ export const DirectAccessChangeBypassedRuleLogSerializer = {
           ? decodeString(json["role_id"], path, "role_id")
           : json["role_id"],
       ruleKey: decodeString(json["rule_key"], path, "rule_key"),
+      ruleUnsatisfiable:
+        json["rule_unsatisfiable"] != null
+          ? decodeBoolean(json["rule_unsatisfiable"], path, "rule_unsatisfiable")
+          : undefined,
       scopePath:
         json["scope_path"] != null
           ? decodeString(json["scope_path"], path, "scope_path")
@@ -87,6 +98,7 @@ export const DirectAccessChangeBypassedRuleLogSerializer = {
         "requiredApprovals",
         "roleId",
         "ruleKey",
+        "ruleUnsatisfiable",
         "scopePath",
         "targetPrincipalId",
         "targetPrincipalType",
@@ -98,6 +110,7 @@ export const DirectAccessChangeBypassedRuleLogSerializer = {
       required_approvals: value.requiredApprovals,
       role_id: value.roleId,
       rule_key: value.ruleKey,
+      rule_unsatisfiable: value.ruleUnsatisfiable,
       scope_path: value.scopePath,
       target_principal_id: value.targetPrincipalId,
       target_principal_type: value.targetPrincipalType,

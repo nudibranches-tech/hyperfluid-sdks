@@ -1,10 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode.js";
-/**
- * Editable Keycloak-client settings. `client_id` is not among them — the CRD
- * marks it immutable, since changing it would re-point the account's grants.
- */
+/** The client settings that can be edited. `client_id` cannot change. */
 export interface UpdateServiceAccountCrdRequestBody {
   description?: string | null | undefined;
   enabled: boolean;

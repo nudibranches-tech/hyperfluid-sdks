@@ -10,6 +10,8 @@ import {
 
 export interface AppTemplateResponse {
   createdAt: Date;
+  /** Retired version: existing instances keep it, new ones are refused. */
+  deprecated?: boolean | undefined;
   description?: string | null | undefined;
   displayName?: string | null | undefined;
   icon?: string | null | undefined;
@@ -33,6 +35,7 @@ export const AppTemplateResponseSerializer = {
     return {
       ...extraProperties(json, [
         "created_at",
+        "deprecated",
         "description",
         "display_name",
         "icon",
@@ -48,6 +51,10 @@ export const AppTemplateResponseSerializer = {
         "version",
       ]),
       createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      deprecated:
+        json["deprecated"] != null
+          ? decodeBoolean(json["deprecated"], path, "deprecated")
+          : undefined,
       description:
         json["description"] != null
           ? decodeString(json["description"], path, "description")
@@ -86,6 +93,7 @@ export const AppTemplateResponseSerializer = {
     return {
       ...extraProperties(value, [
         "createdAt",
+        "deprecated",
         "description",
         "displayName",
         "icon",
@@ -101,6 +109,7 @@ export const AppTemplateResponseSerializer = {
         "version",
       ]),
       created_at: value.createdAt,
+      deprecated: value.deprecated,
       description: value.description,
       display_name: value.displayName,
       icon: value.icon,

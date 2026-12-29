@@ -5,12 +5,7 @@ import { type GitProvider, GitProviderSerializer } from "./gitProvider.js";
 import { type GitRef, GitRefSerializer } from "./gitRef.js";
 import { type SecretManagerRef, SecretManagerRefSerializer } from "./secretManagerRef.js";
 import { type SyncPolicy, SyncPolicySerializer } from "./syncPolicy.js";
-/**
- * A repository file (`hyperfluid.toml`) that declares the app's image.
- *
- * Every optional field is a platform default when absent, resolved at
- * reconcile and never written into the spec.
- */
+/** A repository file (`hyperfluid.toml`) that declares the app's image. */
 export interface GitImageSource {
   /**
    * API base URL of a self-hosted provider (GitHub Enterprise, self-managed

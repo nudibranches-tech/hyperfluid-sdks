@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** Bifrost protocol path (ADR-0022 event contract `protocol` field). */
+/** Bifrost protocol path. */
 export const BifrostProtocol = {
   Pgwire: "pgwire",
   Sql: "sql",

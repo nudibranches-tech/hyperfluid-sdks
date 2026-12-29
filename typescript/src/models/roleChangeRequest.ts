@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodeString } from "../decode.js";
 /**
- * Permissions added to a custom role (ADR-0077 cycle 2, D-C2-15). Additions
+ * Permissions added to a custom role. Additions
  * only: a role is live, so the keys reach every holder at the moment of apply.
  */
 export interface RoleChangeRequest {

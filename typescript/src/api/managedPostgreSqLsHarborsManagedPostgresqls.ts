@@ -16,6 +16,15 @@ import {
   type RequestOptions,
 } from "../request.js";
 
+/** The query and header parameters of `list`. */
+export interface ManagedPostgreSqLsHarborsManagedPostgresqlsListOptions {
+  /**
+   * Keep only the resource with this exact slug (case-sensitive). Absent:
+   * no slug filter.
+   */
+  slug?: string | undefined;
+}
+
 /**
  * The managed postgre sq ls harbors managed postgresqls operations, reached through the client's `managedPostgreSqLs.harbors.managedPostgresqls`, or on their own
  * from `createHyperfluidContext(options)`, which bundles no other API.
@@ -27,6 +36,7 @@ export class ManagedPostgreSqLsHarborsManagedPostgresqls {
   public list(
     organizationId: string,
     harborId: string,
+    options?: ManagedPostgreSqLsHarborsManagedPostgresqlsListOptions,
     requestOptions?: RequestOptions
   ): APIPromise<ManagedPostgresqlResponse[]> {
     const request = new HyperfluidRequest(
@@ -36,6 +46,7 @@ export class ManagedPostgreSqLsHarborsManagedPostgresqls {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("slug", options?.slug);
     return request.send(
       this.requestCtx,
       (json: any) =>

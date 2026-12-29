@@ -9,16 +9,13 @@ import {
   decodeString,
 } from "../decode.js";
 /**
- * The release sign-off (ADR-0060 D13.5, "Validation" on the canvas): an approval of layer
+ * The release sign-off: an approval of layer
  * `release` on its `content_hash`, given while it runs on Staging. It may accept known failures.
  */
 export interface SignOffView {
   /** The failing Examples the sign-off accepts ("1 failing: E-12, fix in C-215"). */
   acceptedFailing: string[];
-  /**
-   * The Examples no Staging check ran, accepted explicitly by the person who signed off
-   * (decision D9 of the UX revision).
-   */
+  /** The Examples no Staging check ran, accepted explicitly by the person who signed off. */
   acceptedUnchecked?: string[] | undefined;
   at: Date;
   by: string;

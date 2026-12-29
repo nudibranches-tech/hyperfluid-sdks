@@ -11,6 +11,11 @@ import {
   type EffectiveVolumeBackend,
   EffectiveVolumeBackendSerializer,
 } from "./effectiveVolumeBackend.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+import {
+  type WorkloadEgressStatus,
+  WorkloadEgressStatusSerializer,
+} from "./workloadEgressStatus.js";
 
 export interface ManagedPostgresqlCrdSpecResponse {
   backupRetention?: string | null | undefined;
@@ -18,6 +23,8 @@ export interface ManagedPostgresqlCrdSpecResponse {
   cpuLimit?: string | null | undefined;
   cpuRequest?: string | null | undefined;
   effectiveVolumeBackend?: EffectiveVolumeBackend | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
+  egressStatus?: WorkloadEgressStatus | null | undefined;
   enableSuperuserAccess: boolean;
   engine: string;
   exposeToInternet: boolean;
@@ -32,8 +39,8 @@ export interface ManagedPostgresqlCrdSpecResponse {
   memoryLimit?: string | null | undefined;
   memoryRequest?: string | null | undefined;
   /**
-   * The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
-   * `None`: the database takes the defaults (where it runs is in the
+   * The placement group the owner chose, `spec.placementGroup`.
+   * Absent: the database takes the defaults (where it runs is in the
    * instance's `placement`).
    */
   placementGroup?: string | null | undefined;
@@ -43,7 +50,7 @@ export interface ManagedPostgresqlCrdSpecResponse {
    */
   platformPlaced: boolean;
   /**
-   * ADR-0062: `spec.portForward` is on, so principals holding
+   * `spec.portForward` is on, so principals holding
    * `managed_postgresql:port_forward` on this database may open
    * `hfctl port-forward` tunnels to its PostgreSQL port. `false` when the
    * owner never set it. Absent (an older console) reads as off.
@@ -74,6 +81,8 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
         "cpu_limit",
         "cpu_request",
         "effective_volume_backend",
+        "egress",
+        "egress_status",
         "enable_superuser_access",
         "engine",
         "expose_to_internet",
@@ -114,6 +123,17 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
               decodePath(path, "effective_volume_backend")
             )
           : json["effective_volume_backend"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
+      egressStatus:
+        json["egress_status"] != null
+          ? WorkloadEgressStatusSerializer.parse(
+              json["egress_status"],
+              decodePath(path, "egress_status")
+            )
+          : json["egress_status"],
       enableSuperuserAccess: decodeBoolean(
         json["enable_superuser_access"],
         path,
@@ -171,6 +191,8 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
         "cpuLimit",
         "cpuRequest",
         "effectiveVolumeBackend",
+        "egress",
+        "egressStatus",
         "enableSuperuserAccess",
         "engine",
         "exposeToInternet",
@@ -196,6 +218,14 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
         value.effectiveVolumeBackend != null
           ? EffectiveVolumeBackendSerializer.serialize(value.effectiveVolumeBackend)
           : value.effectiveVolumeBackend,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
+      egress_status:
+        value.egressStatus != null
+          ? WorkloadEgressStatusSerializer.serialize(value.egressStatus)
+          : value.egressStatus,
       enable_superuser_access: value.enableSuperuserAccess,
       engine: value.engine,
       expose_to_internet: value.exposeToInternet,

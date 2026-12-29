@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * Lifecycle of an image scan row (DB `scan_status` ENUM). Mirrors the
- * `registry_role` mapping pattern (`sqlx::Type` + `#[sqlx(type_name = ...)]`).
- */
+/** Lifecycle of an image scan. */
 export const ScanStatus = {
   Pending: "pending",
   Running: "running",

@@ -223,7 +223,7 @@ export class YggdrasilChanges {
   }
 
   /**
-   * Apply a Change (UI "Apply", ADR-0060 D13.4): queued on the product's apply lock. The job brings
+   * Apply a Change: queued behind the product's other applies. The job brings
    * the branch up to date when it is behind (a clean merge only), waits for that head's Build and
    * checks, and fast-forwards `main`, or sends the Change back with the reason (`code_conflict`,
    * `build_failed`, `checks_failed`, `item_conflict`, `approvals_moved`). In continuous mode it then

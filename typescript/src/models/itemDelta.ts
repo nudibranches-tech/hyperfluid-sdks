@@ -6,7 +6,7 @@ import { type DeltaOp, DeltaOpSerializer } from "./deltaOp.js";
 import { type Layer, LayerSerializer } from "./layer.js";
 /**
  * One item that differs between two Specs read from git: its hash before and after, which is what
- * approvals bind to (ADR-0060 D7). Edges are items.
+ * approvals bind to. Edges are items.
  */
 export interface ItemDelta {
   aiDrafted?: (AiDrafted | (string & {})) | null | undefined;

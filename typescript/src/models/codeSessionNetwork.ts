@@ -17,24 +17,25 @@ import {
   CodeBlockedDestinationSerializer,
 } from "./codeBlockedDestination.js";
 import {
-  type CodeNetworkAccessDto,
-  CodeNetworkAccessDtoSerializer,
-} from "./codeNetworkAccessDto.js";
-/** The sandbox's network: what its profile opens and what was refused. */
+  type WorkloadEgressStatus,
+  WorkloadEgressStatusSerializer,
+} from "./workloadEgressStatus.js";
+/**
+ * The sandbox's network: the egress lists its profile attaches, what the
+ * platform resolved for them, and what was refused.
+ */
 export interface CodeSessionNetwork {
-  access: CodeNetworkAccessDto | (string & {});
-  /** Internet hosts the policy allows, as the operator applied it. */
-  allowed: string[];
   alwaysAllowed: (CodeAlwaysAllowedDto | (string & {}))[];
   /** Refused destinations over the last `window_secs`, most recent first. */
   blocked: CodeBlockedDestination[];
   /**
-   * `false` when flow visibility (Cilium Hubble) is off or did not
-   * answer: `blocked` is then empty without meaning nothing was refused.
+   * `false` when flow visibility is off or did not answer: `blocked` is then empty without
+   * meaning nothing was refused.
    */
   blockedAvailable: boolean;
-  /** The curated package registries are reachable. */
-  packageManagers: boolean;
+  egress?: WorkloadEgressStatus | null | undefined;
+  /** The egress lists of the environment the session's profile attaches. */
+  lists: string[];
   windowSecs: number;
 }
 
@@ -44,24 +45,13 @@ export const CodeSessionNetworkSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
-        "access",
-        "allowed",
         "always_allowed",
         "blocked",
         "blocked_available",
-        "package_managers",
+        "egress",
+        "lists",
         "window_secs",
       ]),
-      access: CodeNetworkAccessDtoSerializer.parse(
-        json["access"],
-        decodePath(path, "access")
-      ),
-      allowed: decodeList(
-        json["allowed"],
-        path,
-        "allowed",
-        (item: any, p: string, i: number) => decodeString(item, p, i)
-      ),
       alwaysAllowed: decodeList(
         json["always_allowed"],
         path,
@@ -81,7 +71,16 @@ export const CodeSessionNetworkSerializer = {
         path,
         "blocked_available"
       ),
-      packageManagers: decodeBoolean(json["package_managers"], path, "package_managers"),
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressStatusSerializer.parse(
+              json["egress"],
+              decodePath(path, "egress")
+            )
+          : json["egress"],
+      lists: decodeList(json["lists"], path, "lists", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
       windowSecs: decodeInteger(json["window_secs"], path, "window_secs"),
     };
   },
@@ -89,16 +88,13 @@ export const CodeSessionNetworkSerializer = {
   serialize(value: CodeSessionNetwork): any {
     return {
       ...extraProperties(value, [
-        "access",
-        "allowed",
         "alwaysAllowed",
         "blocked",
         "blockedAvailable",
-        "packageManagers",
+        "egress",
+        "lists",
         "windowSecs",
       ]),
-      access: CodeNetworkAccessDtoSerializer.serialize(value.access),
-      allowed: value.allowed,
       always_allowed: value.alwaysAllowed.map((item: any) =>
         CodeAlwaysAllowedDtoSerializer.serialize(item)
       ),
@@ -106,7 +102,11 @@ export const CodeSessionNetworkSerializer = {
         CodeBlockedDestinationSerializer.serialize(item)
       ),
       blocked_available: value.blockedAvailable,
-      package_managers: value.packageManagers,
+      egress:
+        value.egress != null
+          ? WorkloadEgressStatusSerializer.serialize(value.egress)
+          : value.egress,
+      lists: value.lists,
       window_secs: value.windowSecs,
     };
   },

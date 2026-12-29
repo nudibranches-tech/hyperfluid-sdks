@@ -5,11 +5,11 @@ import {
   type NextflowScmPlatform,
   NextflowScmPlatformSerializer,
 } from "./nextflowScmPlatform.js";
-/** Private Git provider the head pulls pipelines from (ADR-0050 §7). */
+/** Private Git provider the head pulls pipelines from. */
 export interface NextflowScmRequest {
   platform: NextflowScmPlatform;
   /**
-   * Base URL of a self-hosted server. `None` means the platform's public
+   * Base URL of a self-hosted server. Absent means the platform's public
    * service.
    */
   server?: string | null | undefined;

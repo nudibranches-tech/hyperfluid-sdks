@@ -8,14 +8,9 @@ import {
   decodeObject,
   decodeString,
 } from "../decode.js";
-/**
- * A run's DB row plus the fields only the CR carries: the spec's
- * pipeline-execution parameters (never mirrored to the DB) and the status
- * fields the operator writes as the head progresses (read straight off the
- * CR here for the freshest value, ahead of the internal API's next call).
- */
+/** A run, with the parameters it was launched with and its latest state. */
 export interface NextflowRunDetailResponse {
-  /** Delete intermediate work files on success (CR-only). */
+  /** Delete intermediate work files on success. */
   cleanup?: boolean | null | undefined;
   createdAt: Date;
   exitCode?: number | null | undefined;
@@ -31,7 +26,7 @@ export interface NextflowRunDetailResponse {
   name: string;
   nextflowId: string;
   organizationId: string;
-  /** Pipeline parameters as a JSON object (CR-only, not mirrored to the DB). */
+  /** Pipeline parameters as a JSON object. */
   params?: string | null | undefined;
   pipeline: string;
   profiles: string[];
@@ -40,7 +35,7 @@ export interface NextflowRunDetailResponse {
   sessionId?: string | null | undefined;
   startedAt?: Date | null | undefined;
   status: string;
-  /** Wall-clock ceiling of the head, in minutes (CR-only). */
+  /** Longest time the run may take, in minutes. */
   timeoutMinutes?: number | null | undefined;
   updatedAt: Date;
 }

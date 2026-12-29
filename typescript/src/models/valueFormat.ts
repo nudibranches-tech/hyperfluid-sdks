@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** How a numeric cell is displayed (issue #2959). */
+/** How a numeric cell is displayed. */
 export const ValueFormat = {
   Number: "number",
   Currency: "currency",

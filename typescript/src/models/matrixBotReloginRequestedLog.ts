@@ -1,10 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodeString } from "../decode.js";
-/**
- * Audit payload for a Matrix re-login request on an organization's alert bot
- * (ADR-0069). The actor is the enclosing request's `oauth_id`.
- */
+/** Audit payload for a Matrix re-login request on an organization's alert bot. The actor is the enclosing request's `oauth_id`. */
 export interface MatrixBotReloginRequestedLog {
   /** The bot's display name. */
   bot: string;

@@ -4,6 +4,10 @@ import {
   type CreateVirtualMachineUserCrdRequestBody,
   CreateVirtualMachineUserCrdRequestBodySerializer,
 } from "../models/createVirtualMachineUserCrdRequestBody.js";
+import {
+  type PatchVirtualMachineUserRequestBody,
+  PatchVirtualMachineUserRequestBodySerializer,
+} from "../models/patchVirtualMachineUserRequestBody.js";
 import type { SortDir } from "../models/sortDir.js";
 import { type TagOptions, TagOptionsSerializer } from "../models/tagOptions.js";
 import {
@@ -169,6 +173,34 @@ export class VirtualMachineUsers {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("vm_id", vmId, "simple", false);
     request.setStyledPathParam("user_id", userId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      VirtualMachineUserResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}`. */
+  public updateOrganizationVirtualMachineUser(
+    organizationId: string,
+    vmId: string,
+    userId: string,
+    patchVirtualMachineUserRequestBody: PatchVirtualMachineUserRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<VirtualMachineUserResponse> {
+    const request = new HyperfluidRequest(
+      "PATCH",
+      "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("vm_id", vmId, "simple", false);
+    request.setStyledPathParam("user_id", userId, "simple", false);
+    request.setBody(
+      PatchVirtualMachineUserRequestBodySerializer.serialize(
+        patchVirtualMachineUserRequestBody
+      )
+    );
     return request.send(
       this.requestCtx,
       VirtualMachineUserResponseSerializer.parse,

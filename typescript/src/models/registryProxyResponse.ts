@@ -5,22 +5,29 @@ import {
   type MirrorStateResponse,
   MirrorStateResponseSerializer,
 } from "./mirrorStateResponse.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+import {
+  type WorkloadEgressStatus,
+  WorkloadEgressStatusSerializer,
+} from "./workloadEgressStatus.js";
 
 export interface RegistryProxyResponse {
   credentialsSecret?: string | null | undefined;
-  /** Why the proxy is not ready, or the last reconcile message. */
+  egress?: WorkloadEgress | null | undefined;
+  egressStatus?: WorkloadEgressStatus | null | undefined;
+  /** Why the proxy is not ready, or its last status message. */
   message?: string | null | undefined;
   mirror?: MirrorStateResponse | null | undefined;
   /** The upstream slug, the key of every proxy route. */
   name: string;
   outboundProxyUrl?: string | null | undefined;
   /**
-   * The reference prefix clients pull through, once reconciled:
+   * The reference prefix clients pull through, once the proxy is ready:
    * `<org>.rg.<base>/<harbor>/proxy-<name>/`.
    */
   pullPrefix?: string | null | undefined;
   ready: boolean;
-  /** Host the upstream's images are named with (`docker.io`), once reconciled. */
+  /** Host the upstream's images are named with (`docker.io`), once the proxy is ready. */
   referenceHost?: string | null | undefined;
   remoteUrl: string;
 }
@@ -32,6 +39,8 @@ export const RegistryProxyResponseSerializer = {
     return {
       ...extraProperties(json, [
         "credentials_secret",
+        "egress",
+        "egress_status",
         "message",
         "mirror",
         "name",
@@ -45,6 +54,17 @@ export const RegistryProxyResponseSerializer = {
         json["credentials_secret"] != null
           ? decodeString(json["credentials_secret"], path, "credentials_secret")
           : json["credentials_secret"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
+      egressStatus:
+        json["egress_status"] != null
+          ? WorkloadEgressStatusSerializer.parse(
+              json["egress_status"],
+              decodePath(path, "egress_status")
+            )
+          : json["egress_status"],
       message:
         json["message"] != null
           ? decodeString(json["message"], path, "message")
@@ -78,6 +98,8 @@ export const RegistryProxyResponseSerializer = {
     return {
       ...extraProperties(value, [
         "credentialsSecret",
+        "egress",
+        "egressStatus",
         "message",
         "mirror",
         "name",
@@ -88,6 +110,14 @@ export const RegistryProxyResponseSerializer = {
         "remoteUrl",
       ]),
       credentials_secret: value.credentialsSecret,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
+      egress_status:
+        value.egressStatus != null
+          ? WorkloadEgressStatusSerializer.serialize(value.egressStatus)
+          : value.egressStatus,
       message: value.message,
       mirror:
         value.mirror != null

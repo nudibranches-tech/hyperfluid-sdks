@@ -8,12 +8,7 @@ import {
 /** One catalog that did not answer, and the reason it did not. */
 export interface CatalogIntrospectionFailure {
   catalogName: string;
-  /**
-   * Operator-facing explanation. Already enriched by the time it leaves the
-   * console for the kinds that have an actionable remedy — see [`kind`].
-   *
-   * [`kind`]: CatalogIntrospectionFailure::kind
-   */
+  /** Explanation of the failure, with the remedy when there is one. The code is in `kind`. */
   error: string;
   kind: CatalogFailureKind | (string & {});
 }

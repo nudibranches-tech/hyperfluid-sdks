@@ -26,17 +26,7 @@ export interface CopyS3SourceConfigExternalS3
   type: "external_s3";
 }
 
-/**
- * S3 source configuration for S3-to-S3 copy.
- *
- * Two variants are accepted:
- *
- * * **`DataContainer`** (legacy) — a `DataContainerBucket` UUID from Postgres.
- *   Behaves identically to `FileSorterSourceConfig::DataContainer`.
- *
- * * **`HarborBucket`** (ADR-0008) — an `HFBucket` CRD name under a Harbor UUID.
- *   The bucket must exist and be Ready. No legacy fallback.
- */
+/** S3 source configuration for S3-to-S3 copy. */
 export type CopyS3SourceConfig =
   | CopyS3SourceConfigDataContainer
   | CopyS3SourceConfigHarborBucket

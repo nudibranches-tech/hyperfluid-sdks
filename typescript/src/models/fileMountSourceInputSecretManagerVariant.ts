@@ -2,8 +2,8 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
- * Reference to a platform secret by name. Resolved at reconcile time and
- * dropped at `mount_path` inside the container.
+ * Reference to a platform secret by name. The secret is mounted at `mount_path` inside the
+ * container.
  */
 export interface FileMountSourceInputSecretManagerVariant {
   secretName: string;

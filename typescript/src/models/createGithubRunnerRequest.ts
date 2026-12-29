@@ -1,36 +1,20 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import {
-  decodeInteger,
-  decodeList,
-  decodeObject,
-  decodePath,
-  decodeString,
-} from "../decode.js";
-import {
-  type GithubRunnerEgressModeDto,
-  GithubRunnerEgressModeDtoSerializer,
-} from "./githubRunnerEgressModeDto.js";
+import { decodeInteger, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type GithubRunnerScope,
   GithubRunnerScopeSerializer,
 } from "./githubRunnerScope.js";
 import { type RunnerFlavorDto, RunnerFlavorDtoSerializer } from "./runnerFlavorDto.js";
-/** Request body for creating a `GithubRunner` pool CR. */
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+/** Request body for creating a pool of GitHub runners. */
 export interface CreateGithubRunnerRequest {
   /**
    * Name of the `GithubConnection` holding the credential (as returned by
    * the connections API — the leaf name, not the full secret path).
    */
   connection: string;
-  egressMode?: GithubRunnerEgressModeDto | null | undefined;
-  /**
-   * Extra destinations the pool's network policy allows egress to, beyond
-   * the built-in GitHub Actions preset. `host` opens 443/TCP; `host:port`
-   * opens that port instead (`deb.debian.org:80`,
-   * `registry.corp.example:5000`).
-   */
-  extraEgressFqdns?: string[] | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   flavor?: RunnerFlavorDto | null | undefined;
   /** Ceiling on concurrent runners. Defaults to 3. */
   maxRunners?: number | null | undefined;
@@ -39,7 +23,7 @@ export interface CreateGithubRunnerRequest {
   /**
    * Pool name — must be a valid DNS-1123 label, at most 45 characters
    * (GitHub's runner scale-set name limit). The value workflows put in
-   * `runs-on:` is the registered scale-set name the operator derives from
+   * `runs-on:` is the registered scale-set name the platform derives from
    * it and reports back as `status.runner_scale_set_name`.
    */
   name: string;
@@ -54,12 +38,6 @@ export interface CreateGithubRunnerRequest {
    * The name this pool registers under with GitHub — **the value workflows
    * put in `runs-on:`**, and the only thing GitHub schedules a job on for a
    * runner scale set.
-   *
-   * Absent (or empty) keeps the name Hyperfluid derives, `<name>-<digest>`,
-   * which is unique across the GitHub org by construction. Setting it
-   * trades that for a name you choose (`ubuntu-latest`,
-   * `hyperfluid-linux-l`, …); the request is rejected with a 409 if another
-   * pool on the same GitHub target and runner group already claims it.
    */
   runsOn?: string | null | undefined;
   scope: GithubRunnerScope;
@@ -72,8 +50,7 @@ export const CreateGithubRunnerRequestSerializer = {
     return {
       ...extraProperties(json, [
         "connection",
-        "egress_mode",
-        "extra_egress_fqdns",
+        "egress",
         "flavor",
         "max_runners",
         "min_runners",
@@ -84,22 +61,10 @@ export const CreateGithubRunnerRequestSerializer = {
         "scope",
       ]),
       connection: decodeString(json["connection"], path, "connection"),
-      egressMode:
-        json["egress_mode"] != null
-          ? GithubRunnerEgressModeDtoSerializer.parse(
-              json["egress_mode"],
-              decodePath(path, "egress_mode")
-            )
-          : json["egress_mode"],
-      extraEgressFqdns:
-        json["extra_egress_fqdns"] != null
-          ? decodeList(
-              json["extra_egress_fqdns"],
-              path,
-              "extra_egress_fqdns",
-              (item: any, p: string, i: number) => decodeString(item, p, i)
-            )
-          : json["extra_egress_fqdns"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       flavor:
         json["flavor"] != null
           ? RunnerFlavorDtoSerializer.parse(json["flavor"], decodePath(path, "flavor"))
@@ -133,8 +98,7 @@ export const CreateGithubRunnerRequestSerializer = {
     return {
       ...extraProperties(value, [
         "connection",
-        "egressMode",
-        "extraEgressFqdns",
+        "egress",
         "flavor",
         "maxRunners",
         "minRunners",
@@ -145,11 +109,10 @@ export const CreateGithubRunnerRequestSerializer = {
         "scope",
       ]),
       connection: value.connection,
-      egress_mode:
-        value.egressMode != null
-          ? GithubRunnerEgressModeDtoSerializer.serialize(value.egressMode)
-          : value.egressMode,
-      extra_egress_fqdns: value.extraEgressFqdns,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       flavor:
         value.flavor != null
           ? RunnerFlavorDtoSerializer.serialize(value.flavor)

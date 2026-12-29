@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodePath } from "../decode.js";
 import { type OrgFeature, OrgFeatureSerializer } from "./orgFeature.js";
-/** A product (an [`OrgFeature`]) the organization does not have yet. */
+/** A product (an `OrgFeature`) the organization does not have yet. */
 export interface FeatureRequest {
   feature: OrgFeature;
 }

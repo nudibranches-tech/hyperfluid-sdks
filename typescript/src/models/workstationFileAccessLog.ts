@@ -7,13 +7,7 @@ import {
 } from "./workstationFileOp.js";
 /**
  * Audit payload for one IDE file operation on a dev workstation, recorded
- * while the organization is in audit mode (ADR-0058 U-1).
- *
- * METADATA ONLY, like [`WorkstationTerminalCommandLog`]: there is no field
- * for file content, a search query or a match line, so no defect in a capture
- * site can put a secret into the record. A search is identified by the
- * sha256 of its query, which lets a reviewer match two searches without
- * reading either.
+ * while the organization is in audit mode.
  */
 export interface WorkstationFileAccessLog {
   /**
@@ -34,7 +28,7 @@ export interface WorkstationFileAccessLog {
   qSha256?: string | null | undefined;
   /** The clone dir the path is relative to. */
   repo: string;
-  /** See [`WorkstationAgentRequestLog::resource_id`]. */
+  /** Id of the workstation. */
   resourceId: string;
   /** sha256 of those bytes, when they are known. */
   sha256?: string | null | undefined;

@@ -1,11 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode.js";
-/**
- * Keycloak-client settings read back from the `ServiceAccount` CRD, for the
- * console's configuration screen. These live only on the CRD — the console
- * database row carries identity and credentials, not client settings.
- */
+/** Client settings of a service account. */
 export interface ServiceAccountCrdConfig {
   clientId: string;
   description?: string | null | undefined;
@@ -16,7 +12,7 @@ export interface ServiceAccountCrdConfig {
    * secret. Such an account has no downloadable credentials.
    */
   publicClient: boolean;
-  /** `true` once the operator has reconciled the spec into Keycloak. */
+  /** `true` once the platform has applied the settings. */
   ready: boolean;
   redirectUris: string[];
   /** Set while a requested secret rotation has not been applied yet. */

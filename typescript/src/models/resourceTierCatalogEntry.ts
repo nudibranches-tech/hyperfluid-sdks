@@ -3,10 +3,8 @@ import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ResourceTier, ResourceTierSerializer } from "./resourceTier.js";
 /**
- * One row of the tier catalog: everything `ResourceTier::to_resource_requirements`
- * would put on a new container app's CRD spec, plus the derived bonus,
- * spelled out for direct display rather than requiring the frontend to
- * parse `"312m"`-style quantity strings.
+ * One row of the tier catalog: the resources a new container app gets with this tier, and its
+ * bonus.
  */
 export interface ResourceTierCatalogEntry {
   /**
@@ -15,16 +13,16 @@ export interface ResourceTierCatalogEntry {
    */
   bonusCpuMillis: number;
   /**
-   * The burst ceiling: `CaasTierConfig::limit_ratio` of
-   * `entitlement_cpu_millis`, floored at `CaasTierConfig::limit_floor_millis`.
+   * The burst ceiling, in millicores: derived from `entitlement_cpu_millis` by the platform's
+   * settings, with a minimum.
    */
   cpuLimitMillis: number;
   /**
-   * What the scheduler actually reserves: `CaasTierConfig::reserved_ratio`
-   * of `entitlement_cpu_millis`.
+   * What the scheduler reserves, in millicores: the share of `entitlement_cpu_millis` set by the
+   * platform.
    */
   cpuRequestMillis: number;
-  /** What the customer buys and is billed for (ADR-0012 `× replicas`). */
+  /** What the customer buys and is billed for. */
   entitlementCpuMillis: number;
   /** Memory request and limit (equal — RAM does not get a burst ceiling). */
   memory: string;

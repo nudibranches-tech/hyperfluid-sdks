@@ -6,8 +6,8 @@ import {
   BucketObjectLockUpdatedLogSerializer,
 } from "./bucketObjectLockUpdatedLog.js";
 /**
- * A locked bucket's default retention was set, changed or cleared,
- * through the console or s0's delegated `PutObjectLockConfiguration`.
+ * A locked bucket's default retention was set, changed or cleared, through the console or the
+ * S3 endpoint.
  */
 export interface AuditLogEventBucketObjectLockUpdatedVariant {
   data: BucketObjectLockUpdatedLog;

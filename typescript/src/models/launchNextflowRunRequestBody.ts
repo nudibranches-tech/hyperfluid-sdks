@@ -12,7 +12,7 @@ export interface LaunchNextflowRunRequestBody {
   /** Delete intermediate work files when the run succeeds. */
   cleanup?: boolean | null | undefined;
   /**
-   * The run's name (also the `NextflowRun` CR name). When omitted, one is
+   * The run's name. When omitted, one is
    * generated from the pipeline's repository slug plus a short random
    * suffix.
    */

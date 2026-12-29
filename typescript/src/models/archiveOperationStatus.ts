@@ -6,6 +6,7 @@ export const ArchiveOperationStatus = {
   Processing: "processing",
   Completed: "completed",
   Failed: "failed",
+  Expired: "expired",
 } as const;
 export type ArchiveOperationStatus =
   (typeof ArchiveOperationStatus)[keyof typeof ArchiveOperationStatus];

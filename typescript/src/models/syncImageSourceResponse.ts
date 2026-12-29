@@ -6,8 +6,8 @@ import { type DowngradeOffer, DowngradeOfferSerializer } from "./downgradeOffer.
 export interface SyncImageSourceResponse {
   downgradeAvailable?: DowngradeOffer | null | undefined;
   /**
-   * The `hyperfluid.nudibranches.tech/sync-requested-at` annotation
-   * written on the ContainerApp.
+   * Identifies the sync request, compared with `lastObservedSyncRequestedAt` to know that it was
+   * handled.
    */
   requestedAt: string;
 }

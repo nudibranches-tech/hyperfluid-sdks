@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * What a capture renders: the Screens of the Spec, or the pages a crawl from `/` finds
- * (Describe what's built, UX revision 9.8).
- */
+/** What a capture renders: the Screens of the Spec, or the pages a crawl from `/` finds. */
 export const CaptureMode = {
   Screens: "screens",
   Discover: "discover",

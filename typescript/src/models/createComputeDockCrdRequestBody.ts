@@ -22,20 +22,19 @@ import {
 export interface CreateComputeDockCrdRequestBody {
   /**
    * Whether to run `slurmdbd` accounting (`sacct` history). Off by default,
-   * and only honoured on a cluster whose operator is configured with an
-   * accounting database (ADR-0040).
+   * and only honoured where the platform has an accounting database.
    */
   accountingEnabled?: boolean | undefined;
   autoSuspend?: AutoSuspendInput | null | undefined;
-  /** Optional description (DB-only, not stored in the CRD). */
+  /** Optional description. */
   description?: string | null | undefined;
-  /** When false, the operator suspends the cluster. Defaults to true. */
+  /** When false, the cluster is created suspended. Defaults to true. */
   enabled?: boolean | undefined;
   engine?: ComputeEngineInput | undefined;
   /** Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`). */
   homeSize?: string | undefined;
   /**
-   * RWX StorageClass for `/home`. Falls back to the operator default.
+   * RWX StorageClass for `/home`. Falls back to the platform default.
    * Under the `Enforced` volume catalogue the class must belong to a
    * backend granted to the environment (else 422); prefer `volume_backend`.
    * Mutually exclusive with `volume_backend`.
@@ -52,7 +51,7 @@ export interface CreateComputeDockCrdRequestBody {
   name: string;
   /**
    * Let jobs run inside their own OCI image via Pyxis/enroot
-   * (`srun --container-image=...`). Off by default (ADR-0041).
+   * (`srun --container-image=...`). Off by default.
    */
   ociJobs?: boolean | undefined;
   /** Compute partitions. At least one is required. */
@@ -61,21 +60,19 @@ export interface CreateComputeDockCrdRequestBody {
   restApiEnabled?: boolean | undefined;
   /** Number of `slurmrestd` replicas. */
   restApiReplicas?: number | undefined;
-  /** User-defined tags (DB-only, not stored in the CRD). */
-  tags?: string[] | undefined;
   /**
-   * Slinky image tag shared by all Slurm components. When omitted the
-   * operator uses its configured default.
+   * User-defined tags, under the platform
+   * tag rule.
    */
+  tags?: string[] | undefined;
+  /** Slurm image tag shared by all components. When omitted, the platform uses its default. */
   version?: string | null | undefined;
   /**
-   * Volume backend (a `VolumeBackend` id, from
-   * `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for
-   * `/home`, which needs `ReadWriteMany`. Absent, the platform resolves
-   * the default when the dock is reconciled and nothing is stored. Mutually
-   * exclusive with `home_storage_class`; `403` when the backend is not
-   * granted to the environment, `422` when it is not ready or is not
-   * `ReadWriteMany`.
+   * Volume backend (a `VolumeBackend` id, from `GET
+   * /organizations/{id}/volume-backends?product=ComputeDockHome`) for `/home`, which needs
+   * `ReadWriteMany`. Absent, the platform chooses the default. Mutually exclusive with
+   * `home_storage_class`; `403` when the backend is not granted to the environment, `422` when
+   * it is not ready or is not `ReadWriteMany`.
    */
   volumeBackend?: string | null | undefined;
   volumeBackup?: VolumeBackupInput | null | undefined;

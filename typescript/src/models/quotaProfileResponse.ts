@@ -24,19 +24,22 @@ export interface QuotaProfileResponse {
   maxApiCallsDaily: number;
   maxApiKeys: number;
   maxDataDocks: number;
-  /** GPUs the org may hold at once, across every workload kind (#3708). */
+  maxFlinkDeployments: number;
+  /** GPUs the org may hold at once, across every workload kind. */
   maxGpus: number;
   maxHarbors: number;
+  maxKafkaClients: number;
+  maxKafkaGatewayPorts: number;
+  maxKafkaReplications: number;
   maxKafkaServices: number;
   /**
-   * Inference requests per minute allowed through the LLM gateway
-   * (ADR-0039). `-1` = unlimited, in which case the platform's
+   * Inference requests per minute allowed through the LLM gateway. `-1` = unlimited, in which case the platform's
    * `InferencePolicy` defaults apply instead.
    */
   maxLlmRpm: number;
   maxLlmTokensMonthly: number;
   /**
-   * Counted tokens per 2h slot (ADR-0084). `-1` = unlimited. Optional in the
+   * Counted tokens per 2h slot. `-1` = unlimited. Optional in the
    * schema so a client generated from this spec still reads a console that
    * predates the field.
    */
@@ -51,6 +54,7 @@ export interface QuotaProfileResponse {
   maxRedTeamRunsMonthly: number;
   maxServiceAccounts: number;
   maxStorageGb: number;
+  maxStreamConnectors: number;
   maxUsers: number;
   maxVcpu: number;
   maxVirtualMachines: number;
@@ -73,8 +77,12 @@ export const QuotaProfileResponseSerializer = {
         "max_api_calls_daily",
         "max_api_keys",
         "max_data_docks",
+        "max_flink_deployments",
         "max_gpus",
         "max_harbors",
+        "max_kafka_clients",
+        "max_kafka_gateway_ports",
+        "max_kafka_replications",
         "max_kafka_services",
         "max_llm_rpm",
         "max_llm_tokens_monthly",
@@ -88,6 +96,7 @@ export const QuotaProfileResponseSerializer = {
         "max_red_team_runs_monthly",
         "max_service_accounts",
         "max_storage_gb",
+        "max_stream_connectors",
         "max_users",
         "max_vcpu",
         "max_virtual_machines",
@@ -116,8 +125,28 @@ export const QuotaProfileResponseSerializer = {
       ),
       maxApiKeys: decodeInteger(json["max_api_keys"], path, "max_api_keys"),
       maxDataDocks: decodeInteger(json["max_data_docks"], path, "max_data_docks"),
+      maxFlinkDeployments: decodeInteger(
+        json["max_flink_deployments"],
+        path,
+        "max_flink_deployments"
+      ),
       maxGpus: decodeInteger(json["max_gpus"], path, "max_gpus"),
       maxHarbors: decodeInteger(json["max_harbors"], path, "max_harbors"),
+      maxKafkaClients: decodeInteger(
+        json["max_kafka_clients"],
+        path,
+        "max_kafka_clients"
+      ),
+      maxKafkaGatewayPorts: decodeInteger(
+        json["max_kafka_gateway_ports"],
+        path,
+        "max_kafka_gateway_ports"
+      ),
+      maxKafkaReplications: decodeInteger(
+        json["max_kafka_replications"],
+        path,
+        "max_kafka_replications"
+      ),
       maxKafkaServices: decodeInteger(
         json["max_kafka_services"],
         path,
@@ -166,6 +195,11 @@ export const QuotaProfileResponseSerializer = {
         "max_service_accounts"
       ),
       maxStorageGb: decodeInteger(json["max_storage_gb"], path, "max_storage_gb"),
+      maxStreamConnectors: decodeInteger(
+        json["max_stream_connectors"],
+        path,
+        "max_stream_connectors"
+      ),
       maxUsers: decodeInteger(json["max_users"], path, "max_users"),
       maxVcpu: decodeInteger(json["max_vcpu"], path, "max_vcpu"),
       maxVirtualMachines: decodeInteger(
@@ -196,8 +230,12 @@ export const QuotaProfileResponseSerializer = {
         "maxApiCallsDaily",
         "maxApiKeys",
         "maxDataDocks",
+        "maxFlinkDeployments",
         "maxGpus",
         "maxHarbors",
+        "maxKafkaClients",
+        "maxKafkaGatewayPorts",
+        "maxKafkaReplications",
         "maxKafkaServices",
         "maxLlmRpm",
         "maxLlmTokensMonthly",
@@ -211,6 +249,7 @@ export const QuotaProfileResponseSerializer = {
         "maxRedTeamRunsMonthly",
         "maxServiceAccounts",
         "maxStorageGb",
+        "maxStreamConnectors",
         "maxUsers",
         "maxVcpu",
         "maxVirtualMachines",
@@ -226,8 +265,12 @@ export const QuotaProfileResponseSerializer = {
       max_api_calls_daily: value.maxApiCallsDaily,
       max_api_keys: value.maxApiKeys,
       max_data_docks: value.maxDataDocks,
+      max_flink_deployments: value.maxFlinkDeployments,
       max_gpus: value.maxGpus,
       max_harbors: value.maxHarbors,
+      max_kafka_clients: value.maxKafkaClients,
+      max_kafka_gateway_ports: value.maxKafkaGatewayPorts,
+      max_kafka_replications: value.maxKafkaReplications,
       max_kafka_services: value.maxKafkaServices,
       max_llm_rpm: value.maxLlmRpm,
       max_llm_tokens_monthly: value.maxLlmTokensMonthly,
@@ -241,6 +284,7 @@ export const QuotaProfileResponseSerializer = {
       max_red_team_runs_monthly: value.maxRedTeamRunsMonthly,
       max_service_accounts: value.maxServiceAccounts,
       max_storage_gb: value.maxStorageGb,
+      max_stream_connectors: value.maxStreamConnectors,
       max_users: value.maxUsers,
       max_vcpu: value.maxVcpu,
       max_virtual_machines: value.maxVirtualMachines,

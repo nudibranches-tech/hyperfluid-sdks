@@ -57,7 +57,7 @@ export interface SecretsListOptions {
   secretType?: SecretType | undefined;
   /**
    * `user` keeps the secrets people created; `platform` keeps the
-   * credentials the operator provisions for platform services (DBaaS, Ceph,
+   * credentials provisioned for platform services (databases, object storage,
    * KV cache, mail). Omitted = both.
    */
   origin?: SecretOrigin | undefined;
@@ -94,7 +94,7 @@ export interface SecretsCountOptions {
   secretType?: SecretType | undefined;
   /**
    * `user` counts the secrets people created; `platform` the credentials
-   * the operator provisions. Omitted = both. Same filters, same semantics
+   * provisioned for platform services. Omitted = both. Same filters, same semantics
    * as `list_secrets`'s `total`.
    */
   origin?: SecretOrigin | undefined;
@@ -128,7 +128,7 @@ export interface SecretsListTagsOptions {
   secretType?: SecretType | undefined;
   /**
    * `user`: the tags of the secrets people created; `platform`: of the
-   * credentials the operator provisions. Omitted = both.
+   * credentials provisioned for platform services. Omitted = both.
    */
   origin?: SecretOrigin | undefined;
 }

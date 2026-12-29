@@ -1,6 +1,10 @@
 // this file is @generated
 
 import {
+  type BucketObjectDetails,
+  BucketObjectDetailsSerializer,
+} from "../models/bucketObjectDetails.js";
+import {
   type BucketObjectListing,
   BucketObjectListingSerializer,
 } from "../models/bucketObjectListing.js";
@@ -26,6 +30,11 @@ export interface BucketsObjectsListOptions {
 
 /** The query and header parameters of `delete`. */
 export interface BucketsObjectsDeleteOptions {
+  key: string;
+}
+
+/** The query and header parameters of `listDetails`. */
+export interface BucketsObjectsListDetailsOptions {
   key: string;
 }
 
@@ -103,7 +112,29 @@ export class BucketsObjects {
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
-  /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`. */
+  /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details`. */
+  public listDetails(
+    harborId: string,
+    bucketName: string,
+    options: BucketsObjectsListDetailsOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<BucketObjectDetails> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details"
+    );
+
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setPathParam("bucket_name", bucketName);
+    request.setQueryParam("key", options.key);
+    return request.send(
+      this.requestCtx,
+      BucketObjectDetailsSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** Streams an object. A `Range` header (`bytes=0-1023`) reads only these bytes. */
   public download(
     harborId: string,
     bucketName: string,

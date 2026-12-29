@@ -2,9 +2,8 @@
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
- * Allowed reads or lists of one platform service account, one session and one
- * operation on one bucket, that the S3 gateway folded into one record
- * (s0 ADR-011, hyperfluid ADR-0047 D6). It names the volume, not the objects.
+ * Allowed reads or lists of one platform service account, one session and one operation on one
+ * bucket, folded into one record. It names the volume, not the objects.
  */
 export interface S3GatewayAccessSummaryLog {
   /** The access-key id the requests were signed with (never the secret). */

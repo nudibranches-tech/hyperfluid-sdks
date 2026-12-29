@@ -15,7 +15,7 @@ import { type ReleaseMode, ReleaseModeSerializer } from "./releaseMode.js";
 export interface Node {
   createdAt: Date;
   createdBy: string;
-  /** The harbor of the catalog the node belongs to (ADR-0060 D12). */
+  /** The harbor of the catalog the node belongs to. */
   harborId: string;
   id: string;
   /** Product: the commit of `main` the index was last built from. */

@@ -15,7 +15,7 @@ export interface VirtualMachineDiskDto {
   /** The serial the attachment carries: the guest sees the disk under it. */
   serial: string;
   state: VirtualMachineDiskState | (string & {});
-  /** The volume's console id, once the operator has registered it. */
+  /** The volume's console id, once the platform has registered it. */
   volumeId?: string | null | undefined;
   /** Name of the volume, unique within the environment. */
   volumeName: string;

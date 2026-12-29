@@ -18,7 +18,7 @@ export interface PostMessageRequest {
    * may be empty when at least one attachment is present.
    */
   attachments?: MessageAttachment[] | undefined;
-  /** Raw user content; the BFF wraps it in the opencode message envelope. */
+  /** The message, as the user wrote it. */
   content: string;
   /**
    * Model to run this turn on, as "providerID/modelID" (e.g.

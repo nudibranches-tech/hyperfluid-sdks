@@ -19,14 +19,14 @@ export interface CodeSessionResponse extends CodeSessionSummary {
    * a rule), kept until the queue's 72-hour sweep.
    */
   failedPrompts: number;
-  /** Status detail from the operator (why a session failed…). */
+  /** Status detail from the platform (why a session failed…). */
   message?: string | null | undefined;
   /** Default model of the session, `<provider>/<model>`. */
   model?: string | null | undefined;
   /** Prompts waiting for the sandbox to be ready. */
   queuedPrompts: number;
   /**
-   * A retry was requested and the operator has not acted on it yet (for at
+   * A retry was requested and the platform has not acted on it yet (for at
    * most two minutes): the phase still shows the failure.
    */
   retryPending: boolean;

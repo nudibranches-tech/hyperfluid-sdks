@@ -21,7 +21,7 @@ export interface PatchAirflowCrdRequestBody {
    * clears them. Platform-owned keys are refused with a 400 listing them.
    */
   config?: { [key: string]: string } | null | undefined;
-  /** Optional description (DB-only, not stored in the CRD). */
+  /** Optional description. */
   description?: string | null | undefined;
   egress?: AirflowEgressRequest | null | undefined;
   /**
@@ -40,7 +40,7 @@ export interface PatchAirflowCrdRequestBody {
   runtimeImage?: string | null | undefined;
   /** Sleep mode: scale all components to 0. */
   sleepMode?: boolean | null | undefined;
-  /** User-defined tags (DB-only, not stored in the CRD). */
+  /** User-defined tags. */
   tags?: string[] | null | undefined;
   /**
    * Replace the task namespace's `count/pods` ceiling. Omitted = unchanged;

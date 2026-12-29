@@ -7,14 +7,18 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
-import {
-  type MessageAttachment,
-  MessageAttachmentSerializer,
-} from "./messageAttachment.js";
+import { type AttachmentRef, AttachmentRefSerializer } from "./attachmentRef.js";
 
 export interface CodeSendMessageRequest {
   agent?: string | null | undefined;
-  attachments?: MessageAttachment[] | undefined;
+  /**
+   * Files of any type already uploaded to the session's sandbox (see
+   * `code_upload_attachment`), at most 8, 25 MiB each and 50 MiB together.
+   * A file the turn's model reads natively (an image to an image model) is
+   * read back and sent to it; any other stays where it is, and the prompt
+   * names its path.
+   */
+  attachments?: AttachmentRef[] | undefined;
   /** A `command`-kind slash command to run with `content` as arguments. */
   command?: string | null | undefined;
   /**
@@ -56,7 +60,7 @@ export const CodeSendMessageRequestSerializer = {
               path,
               "attachments",
               (item: any, p: string, i: number) =>
-                MessageAttachmentSerializer.parse(item, decodePath(p, i))
+                AttachmentRefSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
       command:
@@ -96,9 +100,7 @@ export const CodeSendMessageRequestSerializer = {
       agent: value.agent,
       attachments:
         value.attachments != null
-          ? value.attachments.map((item: any) =>
-              MessageAttachmentSerializer.serialize(item)
-            )
+          ? value.attachments.map((item: any) => AttachmentRefSerializer.serialize(item))
           : undefined,
       command: value.command,
       content: value.content,

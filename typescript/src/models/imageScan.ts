@@ -7,11 +7,7 @@ import {
   type VulnerabilityCounts,
   VulnerabilityCountsSerializer,
 } from "./vulnerabilityCounts.js";
-/**
- * A persisted image scan — one row per `(registry_id, digest)`. The `report`
- * is the full Trivy JSON; the read-views and the API surface only the summary
- * projection ([`ScanSummary`]).
- */
+/** A persisted image scan — one row per `(registry_id, digest)`. */
 export interface ImageScan {
   counts: VulnerabilityCounts;
   createdAt: Date;
@@ -19,14 +15,14 @@ export interface ImageScan {
   error?: string | null | undefined;
   id: string;
   registryId: string;
-  /** Full Trivy JSON report; `None` until published / on failure. */
+  /** Full JSON report of the last scan that succeeded; absent until one does. */
   report?: unknown | undefined;
   repository: string;
   scannedAt?: Date | null | undefined;
   scannerVersion?: string | null | undefined;
   /**
    * Most severe non-empty bucket as the canonical UPPERCASE token
-   * (`CRITICAL`/`HIGH`/…); `None` when clean or not yet scanned.
+   * (`CRITICAL`/`HIGH`/…); absent when clean or not yet scanned.
    */
   severityMax?: string | null | undefined;
   status: ScanStatus | (string & {});
