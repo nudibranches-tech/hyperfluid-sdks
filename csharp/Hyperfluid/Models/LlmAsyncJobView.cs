@@ -110,6 +110,13 @@ public sealed partial record LlmAsyncJobView
     [JsonPropertyName("metadata")]
     public IReadOnlyDictionary<string, JsonNode>? Metadata { get; init; }
 
+    /// <summary>
+    /// The metadata is sealed (a job that requires <c>hds</c>): only the gateway can open it, so
+    /// <c>metadata</c> is absent and the console shows it as protected.
+    /// </summary>
+    [JsonPropertyName("metadata_sealed")]
+    public bool? MetadataSealed { get; init; }
+
     /// <summary>The <c>organization_id</c> property.</summary>
     [JsonPropertyName("organization_id")]
     public required Guid OrganizationId { get; init; }
@@ -209,6 +216,7 @@ public sealed partial record LlmAsyncJobView
         && global::Hyperfluid.Equality.Equal(InputTokens, other.InputTokens)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(Metadata, other.Metadata)
+        && global::Hyperfluid.Equality.Equal(MetadataSealed, other.MetadataSealed)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(OutputFileId, other.OutputFileId)
         && global::Hyperfluid.Equality.Equal(OutputTokens, other.OutputTokens)
@@ -251,6 +259,7 @@ public sealed partial record LlmAsyncJobView
         hash.Add(global::Hyperfluid.Equality.Hash(InputTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(Metadata));
+        hash.Add(global::Hyperfluid.Equality.Hash(MetadataSealed));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(OutputFileId));
         hash.Add(global::Hyperfluid.Equality.Hash(OutputTokens));

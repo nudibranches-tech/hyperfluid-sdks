@@ -25,7 +25,7 @@ public sealed partial record CreateKafkaHfTopicRequest
     public int? Partitions { get; init; }
 
     /// <summary>
-    /// <c>None</c> = inherit the owning KafkaHFService's <c>replication_factor</c>.
+    /// Absent = inherit the owning KafkaHFService's <c>replication_factor</c>.
     /// </summary>
     [JsonPropertyName("replicas")]
     public int? Replicas { get; init; }

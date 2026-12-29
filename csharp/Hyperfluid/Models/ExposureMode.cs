@@ -7,11 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// How a Trino catalog is surfaced through Bifrost and the unified catalog.
 /// </summary>
-/// <remarks>
-/// No <c>catalog_exposures</c> row for a catalog is equivalent to [<c>ExposureMode::All</c>]
-/// — the historical "everything is visible" behavior — so only catalogs that
-/// opt into curation pay the lookup.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ExposureMode>))]
 public readonly partial record struct ExposureMode(string Value) : IStringEnum<ExposureMode>

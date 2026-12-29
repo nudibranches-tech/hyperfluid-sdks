@@ -27,7 +27,7 @@ public sealed partial record ScmPodCheck
     public required ScmPodState State { get; init; }
 
     /// <summary>
-    /// Whether the token in the pod is the stored one. <c>None</c> for a minted
+    /// Whether the token in the pod is the stored one. Absent for a minted
     /// token, or when the pod could not say.
     /// </summary>
     [JsonPropertyName("token_current")]

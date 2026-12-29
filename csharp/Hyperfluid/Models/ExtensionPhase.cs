@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Where an extension is, as the operator last observed it.
+/// Where an extension is, as the platform last observed it.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ExtensionPhase>))]

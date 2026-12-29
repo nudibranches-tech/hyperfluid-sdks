@@ -46,7 +46,7 @@ public sealed partial record MatrixBotBody
     public required Guid RecoveryKeySecretId { get; init; }
 
     /// <summary>
-    /// The bot's MXID, e.g. <c>@bot-alerts:agent.dinum.tchap.gouv.fr</c>.
+    /// The bot's MXID, e.g. <c>@bot-alerts:agent.example.tchap.gouv.fr</c>.
     /// </summary>
     [JsonPropertyName("user_id")]
     public required string UserId { get; init; }

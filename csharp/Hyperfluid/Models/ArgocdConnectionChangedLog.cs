@@ -26,7 +26,7 @@ public sealed partial record ArgocdConnectionChangedLog
     public required ArgocdConnectionAction Action { get; init; }
 
     /// <summary>
-    /// The caller's validated Keycloak subject.
+    /// The caller's validated identity subject.
     /// </summary>
     [JsonPropertyName("actor")]
     public required Guid Actor { get; init; }

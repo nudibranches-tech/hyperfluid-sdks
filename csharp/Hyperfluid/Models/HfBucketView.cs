@@ -13,15 +13,14 @@ namespace Hyperfluid.Models;
 public sealed partial record HfBucketView
 {
     /// <summary>
-    /// RFC 3339 timestamp of when the HFBucket CR was created in the cluster.
+    /// RFC 3339 timestamp of when the bucket was created.
     /// </summary>
     [JsonPropertyName("created_at")]
     public string? CreatedAt { get; init; }
 
     /// <summary>
-    /// True once the bucket is being deleted (the HFBucket has a
-    /// <c>deletionTimestamp</c>) and the operator's finalizer has not let it go
-    /// yet: whatever <c>ready</c> says, the bucket is on its way out.
+    /// True once the bucket is being deleted and is not gone yet: whatever <c>ready</c> says, the bucket
+    /// is on its way out.
     /// </summary>
     [JsonPropertyName("deleting")]
     public bool? Deleting { get; init; }
@@ -39,17 +38,29 @@ public sealed partial record HfBucketView
     public required string Namespace { get; init; }
 
     /// <summary>
-    /// True when the bucket's grant on its backend is gone (ADR-0048 D4, the
-    /// HFBucket's <c>GrantRevoked</c> condition): the bucket is kept and readable,
+    /// Object count from the same reading. Absent likewise.
+    /// </summary>
+    [JsonPropertyName("object_count")]
+    public long? ObjectCount { get; init; }
+
+    /// <summary>
+    /// The quota applied to the bucket, in GB: its own, otherwise its storage
+    /// zone's default, capped by the organization's grant on that zone. Absent
+    /// when there is none, or when the zone's default could not be read.
+    /// </summary>
+    [JsonPropertyName("quota_gb")]
+    public int? QuotaGb { get; init; }
+
+    /// <summary>
+    /// True when the bucket's grant on its backend is gone: the bucket is kept and readable,
     /// but writes are refused and nothing new is created on it.
     /// </summary>
     [JsonPropertyName("read_only")]
     public bool? ReadOnly { get; init; }
 
     /// <summary>
-    /// Why the bucket is read-only: the <c>GrantRevoked</c> condition's message,
-    /// in the operator's words (it names CRD fields). Secondary detail: a
-    /// tenant-facing UI words <c>read_only_reason_code</c> instead.
+    /// Why the bucket is read-only, in the platform's words. For a message shown to users, use
+    /// <c>read_only_reason_code</c> instead.
     /// </summary>
     [JsonPropertyName("read_only_reason")]
     public string? ReadOnlyReason { get; init; }
@@ -58,14 +69,14 @@ public sealed partial record HfBucketView
     /// The <c>GrantRevoked</c> condition's reason, a stable code for why the
     /// bucket is read-only: <c>NoGrant</c>, <c>HarborNotGranted</c>, <c>DuplicateGrant</c>,
     /// <c>BackendNotFound</c>, <c>PlatformBackend</c>, <c>SharedIsolationNotAccepted</c>
-    /// (the operator's <c>GrantRefusal</c> reasons), or <c>GrantRevoked</c> when it
+    /// (the platform's <c>GrantRefusal</c> reasons), or <c>GrantRevoked</c> when it
     /// gave none.
     /// </summary>
     [JsonPropertyName("read_only_reason_code")]
     public string? ReadOnlyReasonCode { get; init; }
 
     /// <summary>
-    /// True when the operator has marked the bucket as Ready in <c>.status</c>.
+    /// True when the platform has marked the bucket as Ready in <c>.status</c>.
     /// </summary>
     [JsonPropertyName("ready")]
     public required bool Ready { get; init; }
@@ -77,6 +88,15 @@ public sealed partial record HfBucketView
     /// </summary>
     [JsonPropertyName("ready_reason")]
     public string? ReadyReason { get; init; }
+
+    /// <summary>
+    /// Bytes the bucket holds on its backend, unfinished multipart uploads
+    /// and noncurrent versions included, as the platform's usage sweep last
+    /// read it (every 15 minutes). Absent until the bucket has a reading less
+    /// than an hour old.
+    /// </summary>
+    [JsonPropertyName("size_bytes")]
+    public long? SizeBytes { get; init; }
 
     /// <summary>The <c>source</c> property.</summary>
     [JsonPropertyName("source")]
@@ -99,14 +119,14 @@ public sealed partial record HfBucketView
     /// <summary>
     /// The zone's display name, from the backend catalogue — present even
     /// while the zone is not granted (and so absent from the zone list).
-    /// <c>None</c> when no backend serves the zone any more.
+    /// Absent when no backend serves the zone any more.
     /// </summary>
     [JsonPropertyName("zone_name")]
     public string? ZoneName { get; init; }
 
     /// <summary>
     /// The zone backend's free-form tier label (<c>spec.tier</c>), from the same
-    /// catalogue; <c>None</c> when it has none or no backend serves the zone.
+    /// catalogue; absent when it has none or no backend serves the zone.
     /// </summary>
     [JsonPropertyName("zone_tier")]
     public string? ZoneTier { get; init; }
@@ -125,11 +145,14 @@ public sealed partial record HfBucketView
         && global::Hyperfluid.Equality.Equal(HarborName, other.HarborName)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Namespace, other.Namespace)
+        && global::Hyperfluid.Equality.Equal(ObjectCount, other.ObjectCount)
+        && global::Hyperfluid.Equality.Equal(QuotaGb, other.QuotaGb)
         && global::Hyperfluid.Equality.Equal(ReadOnly, other.ReadOnly)
         && global::Hyperfluid.Equality.Equal(ReadOnlyReason, other.ReadOnlyReason)
         && global::Hyperfluid.Equality.Equal(ReadOnlyReasonCode, other.ReadOnlyReasonCode)
         && global::Hyperfluid.Equality.Equal(Ready, other.Ready)
         && global::Hyperfluid.Equality.Equal(ReadyReason, other.ReadyReason)
+        && global::Hyperfluid.Equality.Equal(SizeBytes, other.SizeBytes)
         && global::Hyperfluid.Equality.Equal(Source, other.Source)
         && global::Hyperfluid.Equality.Equal(StatusMessage, other.StatusMessage)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
@@ -147,11 +170,14 @@ public sealed partial record HfBucketView
         hash.Add(global::Hyperfluid.Equality.Hash(HarborName));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Namespace));
+        hash.Add(global::Hyperfluid.Equality.Hash(ObjectCount));
+        hash.Add(global::Hyperfluid.Equality.Hash(QuotaGb));
         hash.Add(global::Hyperfluid.Equality.Hash(ReadOnly));
         hash.Add(global::Hyperfluid.Equality.Hash(ReadOnlyReason));
         hash.Add(global::Hyperfluid.Equality.Hash(ReadOnlyReasonCode));
         hash.Add(global::Hyperfluid.Equality.Hash(Ready));
         hash.Add(global::Hyperfluid.Equality.Hash(ReadyReason));
+        hash.Add(global::Hyperfluid.Equality.Hash(SizeBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(Source));
         hash.Add(global::Hyperfluid.Equality.Hash(StatusMessage));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));

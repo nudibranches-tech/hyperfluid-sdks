@@ -31,13 +31,13 @@ public sealed partial record AccessLine
     public DateTimeOffset? CreatedAt { get; init; }
 
     /// <summary>
-    /// When the access ends; <c>None</c> lasts until revoked.
+    /// When the access ends; absent lasts until revoked.
     /// </summary>
     [JsonPropertyName("expires_at")]
     public DateTimeOffset? ExpiresAt { get; init; }
 
     /// <summary>
-    /// The grant row; <c>None</c> for an organization role, which is not a grant.
+    /// The grant row; absent for an organization role, which is not a grant.
     /// </summary>
     [JsonPropertyName("grant_id")]
     public Guid? GrantId { get; init; }
@@ -71,7 +71,7 @@ public sealed partial record AccessLine
     public RoleRef? Role { get; init; }
 
     /// <summary>
-    /// <c>None</c> is organization-wide.
+    /// Absent is organization-wide.
     /// </summary>
     [JsonPropertyName("scope_path")]
     public string? ScopePath { get; init; }

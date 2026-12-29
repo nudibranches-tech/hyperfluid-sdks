@@ -10,8 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Per-harbor posture rollup within one [<c>OrganizationWorkloadView</c>] — the
-/// SAME field shape as [<c>OrgPosture</c>]'s scan-derived counts, scoped one level
+/// Per-harbor posture rollup within one <c>OrganizationWorkloadView</c> — the
+/// SAME field shape as <c>OrgPosture</c>'s scan-derived counts, scoped one level
 /// narrower (harbor instead of org/platform/unattributed).
 /// </summary>
 public sealed partial record HarborPosture

@@ -13,23 +13,11 @@ namespace Hyperfluid.Models;
 /// One place a stored <c>GithubConnection</c> can register a runner pool, as GitHub
 /// itself reports it.
 /// </summary>
-/// <remarks>
-/// This is what makes the pool-create form self-filling: <c>login</c> is the value
-/// <c>scope</c> needs, and <c>installation_id</c> is the number the user used to copy out
-/// of an installation settings URL by hand.
-/// </remarks>
 public sealed partial record GithubConnectionTarget
 {
     /// <summary>
     /// Whether the credential really carries runner-management rights here.
     /// </summary>
-    /// <remarks>
-    /// For an App, derived from the installation's permissions
-    /// (<c>organization_self_hosted_runners: write</c>, or the broader
-    /// <c>administration: write</c>) — a <c>false</c> here is why a pool would otherwise
-    /// come up and then fail to register. For a PAT this is <c>true</c> by
-    /// assumption: GitHub does not report a token's scopes on these endpoints.
-    /// </remarks>
     [JsonPropertyName("can_manage_runners")]
     public required bool CanManageRunners { get; init; }
 

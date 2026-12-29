@@ -10,15 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A runtime-security detection fired on a node. Emitted by Falco and
-/// ingested through the internal runtime-security router.
+/// A runtime-security detection fired on a node.
 /// </summary>
-/// <remarks>
-/// Attribution is best-effort: the enclosing request's <c>organization_id</c>
-/// is <c>None</c> for platform namespaces and for anything the namespace-label
-/// resolver could not place. Those are surfaced as "unattributed", never
-/// silently dropped — see <c>runtime_security::attribution</c>.
-/// </remarks>
 public sealed partial record AuditLogEventRuntimeSecurityAlertVariant
 {
     /// <summary>The <c>data</c> property.</summary>

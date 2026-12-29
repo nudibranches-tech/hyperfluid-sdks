@@ -20,7 +20,8 @@ public interface IRegistryViewsProjectsImagesApi
 
     /// <summary>
     /// Delete a whole image: resolve every tag's digest and delete each manifest.
-    /// Editor role. Idempotent in spirit — an image with no tags is a no-op <c>204</c>.
+    /// Requires <c>registry:admin</c> on the harbor. Idempotent in spirit — an image with
+    /// no tags is a no-op <c>204</c>.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -42,7 +43,8 @@ public interface IRegistryViewsProjectsImagesApi
 
     /// <summary>
     /// Delete a single manifest by digest. Every tag pointing at this digest is
-    /// removed with it (registry v2 deletes by digest). Editor role.
+    /// removed with it (registry v2 deletes by digest).
+    /// Requires <c>registry:admin</c> on the harbor.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -66,7 +68,7 @@ public interface IRegistryViewsProjectsImagesApi
 
     /// <summary>
     /// Fetch the stored scan report for an image reference's digest. <c>404</c> when the
-    /// caller has no org role or the digest has no recorded scan.
+    /// digest has no recorded scan.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -89,10 +91,8 @@ public interface IRegistryViewsProjectsImagesApi
     );
 
     /// <summary>
-    /// Request a manual scan of an image reference. Records a <c>pending</c> row and
-    /// creates a <c>RegistryScan</c> CR (operator → Trivy Job → report). Editor role.
-    /// Idempotent: re-requesting the same digest resets the row to <c>pending</c> and the
-    /// CR create is a no-op on the deterministic name.
+    /// Request a manual scan of an image reference. Requesting the same image again resets its scan to
+    /// <c>pending</c>. Requires <c>registry:manage</c> on the harbor.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -116,14 +116,9 @@ public interface IRegistryViewsProjectsImagesApi
 
     /// <summary>
     /// List tags for <c>&lt;harbor&gt;/&lt;project&gt;/&lt;image&gt;</c>, with each tag's manifest digest and
-    /// best-effort size, **gated on the caller's Hyperfluid org role**.
+    /// best-effort size, whatever the project. Requires <c>registry:read</c> on the
+    /// harbor.
     /// </summary>
-    /// <remarks>
-    /// Any org member (viewer / editor / owner) can read tags for any project in
-    /// the harbor's registry. A caller with no org role gets <c>404</c> (indistinguishable
-    /// from "no such project" — no existence leak). This mirrors how caas / dbaas /
-    /// buckets are gated — a single org-level role, no per-project membership table.
-    /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="projectId">The <c>project_id</c> path parameter.</param>

@@ -10,10 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One Falco detection, after redaction, dedup and attribution — the shape
-/// actually persisted. Fields Falco's <c>output_fields</c> may omit (rule
-/// dependent — see falcosidekick's own docs) are <c>Option</c>; forcing them
-/// non-optional would make ingestion brittle to Falco's own rule authoring.
+/// One runtime security detection, after its secrets are masked and duplicates are merged. A field
+/// is absent when the rule that fired does not report it.
 /// </summary>
 public sealed partial record RuntimeSecurityAlertLog
 {
@@ -38,7 +36,7 @@ public sealed partial record RuntimeSecurityAlertLog
     public Guid? HarborId { get; init; }
 
     /// <summary>
-    /// <c>true</c> when the namespace resolver (D3) placed this alert in a
+    /// <c>true</c> when the namespace resolver placed this alert in a
     /// platform namespace rather than a tenant one — distinct from
     /// unattributed (no organization AND <c>is_platform_namespace == false</c>).
     /// </summary>
@@ -58,13 +56,13 @@ public sealed partial record RuntimeSecurityAlertLog
     public required string Node { get; init; }
 
     /// <summary>
-    /// Repeats collapsed by the ingestion dedup window (D4). <c>1</c> when unique.
+    /// Repeats collapsed by the ingestion dedup window. <c>1</c> when unique.
     /// </summary>
     [JsonPropertyName("occurrences")]
     public required int Occurrences { get; init; }
 
     /// <summary>
-    /// Falco's rendered message, **after the D4 scrubber** — never verbatim.
+    /// The alert's message, after secrets are masked. Never verbatim.
     /// </summary>
     [JsonPropertyName("output")]
     public required string Output { get; init; }
@@ -82,8 +80,7 @@ public sealed partial record RuntimeSecurityAlertLog
     public string? Process { get; init; }
 
     /// <summary>
-    /// Scrubbed and length-capped before storage — see
-    /// <c>runtime_security::redact</c>. Never verbatim.
+    /// Masked and shortened before storage. Never verbatim.
     /// </summary>
     [JsonPropertyName("process_cmdline")]
     public string? ProcessCmdline { get; init; }

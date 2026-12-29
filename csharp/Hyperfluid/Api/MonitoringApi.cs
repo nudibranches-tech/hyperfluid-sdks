@@ -52,20 +52,65 @@ public interface IMonitoringApi
     IMonitoringModelServingsApi ModelServings { get; }
 
     /// <summary>
+    /// Get the historical logs of one Flink deployment, newest first.
+    /// </summary>
+    /// <param name="deploymentId">The <c>deployment_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ResourceLogsResponse> ListFlinkDeploymentLogsAsync(
+        Guid deploymentId,
+        MonitoringListFlinkDeploymentLogsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Get the metrics of one Flink deployment.
+    /// </summary>
+    /// <param name="deploymentId">The <c>deployment_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ResourceMetricsResponse> ListFlinkDeploymentMetricsAsync(
+        Guid deploymentId,
+        MonitoringListFlinkDeploymentMetricsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Get the metrics of one Kafka replication.
+    /// </summary>
+    /// <param name="replicationId">The <c>replication_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ResourceMetricsResponse> ListKafkaReplicationMetricsAsync(
+        Guid replicationId,
+        MonitoringListKafkaReplicationMetricsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Get metrics for an AI agent — the routing pod and every capability it dispatches to.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// One target covering several pods on purpose: an agent is a routing pod plus one per
-    /// capability, and a dashboard showing only the router would describe the part that does
-    /// the least. The series are named after the agent and its capabilities rather than after
-    /// pods, so the legend reads like the Capabilities tab.
-    /// </para>
-    /// <para>
-    /// There is deliberately no matching <c>/logs</c> route: an agent's log lines carry the tool
-    /// names, dispatch decisions and preamble fragments that are our machinery rather than
-    /// anything the person who owns the agent can act on.
-    /// </para>
+    /// Covers the agent and each of its capabilities; every series is named after one of
+    /// them.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="agentId">The <c>agent_id</c> path parameter.</param>
@@ -85,8 +130,7 @@ public interface IMonitoringApi
 
     /// <summary>
     /// Get historical logs for an Airflow environment's component pods
-    /// (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are
-    /// out of scope — see <c>MonitoringTarget::AirflowEnvironment</c>.
+    /// (api-server/scheduler/dag-processor/triggerer/db-migrate).
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
@@ -110,9 +154,8 @@ public interface IMonitoringApi
     /// Get org-level logs across all of the organization's namespaces.
     /// </summary>
     /// <remarks>
-    /// Restricted to organization editors/admins: viewers keep the per-resource
-    /// logs tabs, but the org-wide view spans every namespace (including the CNPG
-    /// pods) and is refused outright for non-editors instead of redacted.
+    /// For organization editors and admins only. Viewers read the logs of each resource
+    /// instead.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -135,9 +178,7 @@ public interface IMonitoringApi
     /// ones Nextflow already deleted) and its cleanup Job.
     /// </summary>
     /// <remarks>
-    /// A run whose head has not been scheduled yet (no task namespace on its CR)
-    /// answers **200 with an empty entry list**, so the Logs tab shows its empty
-    /// state instead of an error while the run is queued.
+    /// A run that has not started yet answers **200 with an empty entry list**.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="nextflowId">The <c>nextflow_id</c> path parameter.</param>
@@ -181,9 +222,8 @@ public interface IMonitoringApi
     /// Get metrics for a scheduled query.
     /// </summary>
     /// <remarks>
-    /// One panel, the query's consecutive failed scheduled runs. A query without
-    /// a live schedule answers 200 with an empty series: nothing pushes a streak
-    /// for it.
+    /// One panel: the query's consecutive failed scheduled runs. A query without a live
+    /// schedule answers 200 with an empty series.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="queryId">The <c>query_id</c> path parameter.</param>
@@ -238,6 +278,42 @@ public interface IMonitoringApiWithRawResponse
 
     /// <summary>The <c>model_servings</c> operations, returning the status and headers of the response with its body.</summary>
     IMonitoringModelServingsApiWithRawResponse ModelServings { get; }
+
+    /// <summary><see cref="IMonitoringApi.ListFlinkDeploymentLogsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="deploymentId">The <c>deployment_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ResourceLogsResponse>> ListFlinkDeploymentLogsAsync(
+        Guid deploymentId,
+        MonitoringListFlinkDeploymentLogsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IMonitoringApi.ListFlinkDeploymentMetricsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="deploymentId">The <c>deployment_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ResourceMetricsResponse>> ListFlinkDeploymentMetricsAsync(
+        Guid deploymentId,
+        MonitoringListFlinkDeploymentMetricsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IMonitoringApi.ListKafkaReplicationMetricsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="replicationId">The <c>replication_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ResourceMetricsResponse>> ListKafkaReplicationMetricsAsync(
+        Guid replicationId,
+        MonitoringListKafkaReplicationMetricsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 
     /// <summary><see cref="IMonitoringApi.ListAiAgentMetricsAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
@@ -400,6 +476,48 @@ public sealed partial class MonitoringApi : IMonitoringApi
     public MonitoringModelServingsApi ModelServings { get; }
 
     IMonitoringModelServingsApi IMonitoringApi.ModelServings => ModelServings;
+
+    /// <inheritdoc/>
+    public async Task<ResourceLogsResponse> ListFlinkDeploymentLogsAsync(
+        Guid deploymentId,
+        MonitoringListFlinkDeploymentLogsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListFlinkDeploymentLogsAsync(deploymentId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<ResourceMetricsResponse> ListFlinkDeploymentMetricsAsync(
+        Guid deploymentId,
+        MonitoringListFlinkDeploymentMetricsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListFlinkDeploymentMetricsAsync(deploymentId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<ResourceMetricsResponse> ListKafkaReplicationMetricsAsync(
+        Guid replicationId,
+        MonitoringListKafkaReplicationMetricsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListKafkaReplicationMetricsAsync(replicationId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 
     /// <inheritdoc/>
     public async Task<ResourceMetricsResponse> ListAiAgentMetricsAsync(
@@ -567,6 +685,130 @@ public sealed class MonitoringApiWithRawResponse : IMonitoringApiWithRawResponse
     public MonitoringModelServingsApiWithRawResponse ModelServings { get; }
 
     IMonitoringModelServingsApiWithRawResponse IMonitoringApiWithRawResponse.ModelServings => ModelServings;
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ResourceLogsResponse>> ListFlinkDeploymentLogsAsync(
+        Guid deploymentId,
+        MonitoringListFlinkDeploymentLogsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var deploymentIdSegment = ApiRequest.EncodePathParam(
+            "deployment_id",
+            deploymentId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/flink-deployments/{deploymentIdSegment}/logs",
+            "monitoring.list_flink_deployment_logs"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("504", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("range", options?.Range);
+        request.AddQuery("search", options?.Search);
+        request.AddQuery("search_mode", options?.SearchMode);
+        request.AddQuery("pod", options?.Pod);
+        request.AddQuery("container", options?.Container);
+        request.AddQuery("stream", options?.Stream);
+        request.AddQuery("level", options?.Level);
+        request.AddQuery("start", options?.Start);
+        request.AddQuery("end", options?.End);
+        request.AddQuery("limit", options?.Limit);
+        request.AddQuery("include", options?.Include);
+        request.AddQuery("component", options?.Component);
+        request.AddQuery("tail", options?.Tail);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ResourceLogsResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ResourceMetricsResponse>> ListFlinkDeploymentMetricsAsync(
+        Guid deploymentId,
+        MonitoringListFlinkDeploymentMetricsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var deploymentIdSegment = ApiRequest.EncodePathParam(
+            "deployment_id",
+            deploymentId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/flink-deployments/{deploymentIdSegment}/metrics",
+            "monitoring.list_flink_deployment_metrics"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("range", options?.Range);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ResourceMetricsResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ResourceMetricsResponse>> ListKafkaReplicationMetricsAsync(
+        Guid replicationId,
+        MonitoringListKafkaReplicationMetricsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var replicationIdSegment = ApiRequest.EncodePathParam(
+            "replication_id",
+            replicationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/kafka-replications/{replicationIdSegment}/metrics",
+            "monitoring.list_kafka_replication_metrics"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("range", options?.Range);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ResourceMetricsResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
 
     /// <inheritdoc/>
     public Task<ApiResponse<ResourceMetricsResponse>> ListAiAgentMetricsAsync(

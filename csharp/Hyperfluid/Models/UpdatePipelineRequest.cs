@@ -19,12 +19,6 @@ public sealed partial record UpdatePipelineRequest
     /// the budget back to the schedule — three times its interval, clamped into
     /// 15 minutes ..= 6 hours.
     /// </summary>
-    /// <remarks>
-    /// Applied as stated rather than as a patch, like <c>suspend</c> beside it: this
-    /// is the value the pipeline should end up with. An omitted field therefore
-    /// means "automatic", which is what every pipeline had before the column
-    /// existed, so a caller written against the older shape is unaffected.
-    /// </remarks>
     [JsonPropertyName("max_duration_minutes")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<int?>))]

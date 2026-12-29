@@ -7,11 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Why a step failed, as far as the model and the UI may know.
 /// </summary>
-/// <remarks>
-/// There is no <c>not_found</c>, <c>out_of_scope</c> or <c>forbidden</c>: they are one code,
-/// <c>unavailable</c>, so the agent cannot tell a missing id from a denied one
-/// (ADR-0080 H5). The detail stays in the server logs and the audit trail.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ToolErrorCode>))]
 public readonly partial record struct ToolErrorCode(string Value) : IStringEnum<ToolErrorCode>

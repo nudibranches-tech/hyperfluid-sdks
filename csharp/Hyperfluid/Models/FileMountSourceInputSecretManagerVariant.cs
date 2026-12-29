@@ -10,8 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Reference to a platform secret by name. Resolved at reconcile time and
-/// dropped at <c>mount_path</c> inside the container.
+/// Reference to a platform secret by name. The secret is mounted at <c>mount_path</c> inside the
+/// container.
 /// </summary>
 public sealed partial record FileMountSourceInputSecretManagerVariant
 {

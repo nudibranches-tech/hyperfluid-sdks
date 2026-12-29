@@ -19,8 +19,8 @@ public sealed partial record UpdateIdentityProviderRequest
     public string? ClientId { get; init; }
 
     /// <summary>
-    /// Optional on update — when omitted or empty, the secret already stored in
-    /// Keycloak is left untouched.
+    /// Optional on update: when omitted or empty, the stored secret is left
+    /// untouched.
     /// </summary>
     [JsonPropertyName("client_secret")]
     public string? ClientSecret { get; init; }

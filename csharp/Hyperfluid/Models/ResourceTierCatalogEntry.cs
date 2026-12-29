@@ -10,10 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One row of the tier catalog: everything <c>ResourceTier::to_resource_requirements</c>
-/// would put on a new container app's CRD spec, plus the derived bonus,
-/// spelled out for direct display rather than requiring the frontend to
-/// parse <c>"312m"</c>-style quantity strings.
+/// One row of the tier catalog: the resources a new container app gets with this tier, and its
+/// bonus.
 /// </summary>
 public sealed partial record ResourceTierCatalogEntry
 {
@@ -25,21 +23,21 @@ public sealed partial record ResourceTierCatalogEntry
     public required long BonusCpuMillis { get; init; }
 
     /// <summary>
-    /// The burst ceiling: <c>CaasTierConfig::limit_ratio</c> of
-    /// <c>entitlement_cpu_millis</c>, floored at <c>CaasTierConfig::limit_floor_millis</c>.
+    /// The burst ceiling, in millicores: derived from <c>entitlement_cpu_millis</c> by the platform's
+    /// settings, with a minimum.
     /// </summary>
     [JsonPropertyName("cpu_limit_millis")]
     public required long CpuLimitMillis { get; init; }
 
     /// <summary>
-    /// What the scheduler actually reserves: <c>CaasTierConfig::reserved_ratio</c>
-    /// of <c>entitlement_cpu_millis</c>.
+    /// What the scheduler reserves, in millicores: the share of <c>entitlement_cpu_millis</c> set by the
+    /// platform.
     /// </summary>
     [JsonPropertyName("cpu_request_millis")]
     public required long CpuRequestMillis { get; init; }
 
     /// <summary>
-    /// What the customer buys and is billed for (ADR-0012 <c>× replicas</c>).
+    /// What the customer buys and is billed for.
     /// </summary>
     [JsonPropertyName("entitlement_cpu_millis")]
     public required long EntitlementCpuMillis { get; init; }

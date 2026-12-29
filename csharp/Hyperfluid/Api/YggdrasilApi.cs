@@ -53,8 +53,7 @@ public interface IYggdrasilApi
 
     /// <summary>
     /// One attempt to wake an app of the organization (a Preview's, or Staging's or Production's, which
-    /// may run in another harbor) before it is opened: one request to the address the operator
-    /// reported for it, which wakes a Preview asleep. <c>awake</c> once the app answers with something other
+    /// may run in another environment) before it is opened. <c>awake</c> once the app answers with something other
     /// than a 5xx; until then the page asks again, so a person never lands on the <c>502</c> a cold start
     /// may answer. Nothing is written: the request is the one a browser would send. The app is read as
     /// the caller may read it: one they may not read is <c>unreadable</c>, never knocked on.

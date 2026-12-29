@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Ceiling on the task namespace. <c>None</c> fields resolve to the platform
+/// Ceiling on the task namespace. Absent fields resolve to the platform
 /// defaults.
 /// </summary>
 public sealed partial record NextflowTaskQuotaRequest

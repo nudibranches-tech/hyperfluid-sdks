@@ -22,9 +22,8 @@ public interface IMonitoringContainerAppsCustomMetricsApi
     /// List the metric names a container app exposes.
     /// </summary>
     /// <remarks>
-    /// Names come from the app's own <c>spec.metrics</c> endpoint, as collected by the
-    /// <c>tenant-apps</c> scrape job. Empty when the app declares no metrics endpoint or
-    /// has not been scraped in the window.
+    /// The names come from the metrics endpoint the app declares. Empty when it declares
+    /// none, or when nothing was collected in the window.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="appId">The <c>app_id</c> path parameter.</param>
@@ -46,10 +45,8 @@ public interface IMonitoringContainerAppsCustomMetricsApi
     /// Run a PromQL query over a container app's own custom metrics.
     /// </summary>
     /// <remarks>
-    /// This is the one place a caller-written PromQL expression reaches the metrics
-    /// store (ADR-0051). It cannot read anything but this app's series: the store
-    /// applies <c>{job="tenant-apps",namespace=…,container_app=…}</c> to every selector
-    /// of the query. Malformed PromQL is a 400 carrying the store's message.
+    /// The query reads only this app's series. Malformed PromQL is a 400 that carries the
+    /// metrics store's message.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="appId">The <c>app_id</c> path parameter.</param>

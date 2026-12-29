@@ -7,10 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Outcome of the latest attempt to e-mail an invitation.
 /// </summary>
-/// <remarks>
-/// Records *our* attempt only: <c>sent</c> means the SMTP relay accepted the
-/// message, not that it reached the mailbox (bounces are not tracked).
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<InvitationEmailStatus>))]
 public readonly partial record struct InvitationEmailStatus(string Value) : IStringEnum<InvitationEmailStatus>

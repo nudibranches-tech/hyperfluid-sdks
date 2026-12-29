@@ -25,8 +25,8 @@ public sealed partial record SignalThresholdsDto
     public required int CriticalPct { get; init; }
 
     /// <summary>
-    /// <c>pvc_disk</c> | <c>bucket_quota</c> | <c>storage_limit</c>. <c>cfs_throttling</c> never appears here — its
-    /// threshold is fixed platform-wide (see <c>AlertSignal::is_overridable</c>).
+    /// <c>pvc_disk</c> | <c>bucket_quota</c> | <c>storage_limit</c>. <c>cfs_throttling</c> never appears here: its
+    /// threshold is the same for the whole platform.
     /// </summary>
     [JsonPropertyName("signal")]
     public required string Signal { get; init; }

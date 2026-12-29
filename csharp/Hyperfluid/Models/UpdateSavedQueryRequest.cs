@@ -26,12 +26,6 @@ public sealed partial record UpdateSavedQueryRequest
     /// Absent = keep the current schedule; <c>null</c> = unschedule the query;
     /// a string = replace the cron.
     /// </summary>
-    /// <remarks>
-    /// This is a double option on purpose. With a plain <c>Option&lt;String&gt;</c> serde
-    /// folds "absent" and "explicit null" together, and the repository's
-    /// <c>.or(current)</c> fallback then writes the old cron back — which left no
-    /// request at all that could stop a scheduled query.
-    /// </remarks>
     [JsonPropertyName("schedule")]
     public string? Schedule { get; init; }
 
@@ -50,7 +44,7 @@ public sealed partial record UpdateSavedQueryRequest
     public string? SqlText { get; init; }
 
     /// <summary>
-    /// Omitted leaves suspended state unchanged. <c>Some(false)</c> (an explicit
+    /// Omitted leaves suspended state unchanged. <c>false</c> (an explicit
     /// resume) with no schedule text change also recomputes <c>next_run_at</c>
     /// fresh from now, rather than firing immediately on a stale, long-past
     /// value.

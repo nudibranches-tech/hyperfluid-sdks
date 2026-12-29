@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Live progress, read from the CR's status while the run is active.
+/// Live progress, while the run is active.
 /// </summary>
 public sealed partial record RedTeamRunProgressResponse
 {

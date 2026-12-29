@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record SpendBudget
 {
     /// <summary>
-    /// <c>None</c> for the organization-wide ceiling.
+    /// Absent for the organization-wide ceiling.
     /// </summary>
     [JsonPropertyName("api_key_id")]
     public Guid? ApiKeyId { get; init; }

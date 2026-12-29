@@ -27,7 +27,7 @@ public sealed partial record FileSummary
     public required IntakeFormat Format { get; init; }
 
     /// <summary>
-    /// Columns left out of <c>columns</c> (a sheet wider than [<c>COLUMNS_MAX</c>]).
+    /// Columns left out of <c>columns</c> (a sheet wider than 40).
     /// </summary>
     [JsonPropertyName("more_columns")]
     public int? MoreColumns { get; init; }

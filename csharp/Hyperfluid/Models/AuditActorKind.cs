@@ -5,11 +5,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Which kind of principal an audited <c>oauth_id</c> resolved to. <c>Platform</c> is a
-/// client the operator provisioned for the platform's own components in the
-/// org's realm (Bifrost, the dock's Trino OAuth client, object-storage STS —
-/// see <c>platform_identities</c>). <c>Unknown</c> covers both a human with no
-/// <c>user_identities</c> row yet and a subject nobody owns.
+/// Which kind of principal an audited <c>oauth_id</c> belongs to. <c>Platform</c> is a client the platform
+/// created for its own components. <c>Unknown</c> is an id that matches no known principal, such as a
+/// person the console has not recorded yet.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<AuditActorKind>))]

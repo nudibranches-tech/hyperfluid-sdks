@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Never add <c>SecretAccessKey</c> or <c>SessionToken</c> here — the same line
-/// <c>outbound::sts_service::redact::SECRET_ELEMENTS</c> draws.
+/// S3 session credentials were issued. The secret and the session token are never recorded.
 /// </summary>
 public sealed partial record S3GatewaySessionIssuedLog
 {
@@ -43,8 +42,7 @@ public sealed partial record S3GatewaySessionIssuedLog
     public required string ResourceId { get; init; }
 
     /// <summary>
-    /// The prefixed bundle subject key (<c>user:&lt;oidc sub&gt;</c> / <c>sa:&lt;keycloak client id&gt;</c>),
-    /// as the gateway's decision records key it.
+    /// The subject the session was issued to: <c>user:&lt;oidc sub&gt;</c> or <c>sa:&lt;client id&gt;</c>.
     /// </summary>
     [JsonPropertyName("subject_key")]
     public required string SubjectKey { get; init; }

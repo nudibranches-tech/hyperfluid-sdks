@@ -16,8 +16,15 @@ namespace Hyperfluid.Models;
 public sealed partial record AuditLogFreshness
 {
     /// <summary>
+    /// <c>false</c> when this platform has no audit warehouse: every audit read is then empty because
+    /// nothing is recorded, not because nothing happened.
+    /// </summary>
+    [JsonPropertyName("collection_enabled")]
+    public required bool CollectionEnabled { get; init; }
+
+    /// <summary>
     /// Every decision ingested up to this instant has been rolled up into the durable log;
-    /// <c>None</c> until the first rollup has run (or with no audit warehouse configured).
+    /// absent until the first rollup has run (or with no audit warehouse configured).
     /// </summary>
     [JsonPropertyName("complete_as_of")]
     public DateTimeOffset? CompleteAsOf { get; init; }
@@ -31,6 +38,7 @@ public sealed partial record AuditLogFreshness
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(AuditLogFreshness? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(CollectionEnabled, other.CollectionEnabled)
         && global::Hyperfluid.Equality.Equal(CompleteAsOf, other.CompleteAsOf)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -38,6 +46,7 @@ public sealed partial record AuditLogFreshness
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(CollectionEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(CompleteAsOf));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

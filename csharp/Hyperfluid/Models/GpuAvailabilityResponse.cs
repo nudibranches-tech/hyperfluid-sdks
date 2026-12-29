@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// What the deploy surface needs to decide whether to offer the form at all,
-/// and how big a GPU count it may offer (#3710).
+/// and how big a GPU count it may offer.
 /// </summary>
 public sealed partial record GpuAvailabilityResponse
 {

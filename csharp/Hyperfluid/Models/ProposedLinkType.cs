@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One proposed [<c>LinkType</c>], with its endpoints named by <c>api_name</c> (not
+/// One proposed <c>LinkType</c>, with its endpoints named by <c>api_name</c> (not
 /// <c>Uuid</c> — those don't exist yet) so it can only ever reference an object
 /// type present in the same proposal.
 /// </summary>
@@ -21,9 +21,7 @@ public sealed partial record ProposedLinkType
     public required string ApiName { get; init; }
 
     /// <summary>
-    /// One of [<c>LINK_CARDINALITIES</c>] — re-validated by both
-    /// <c>OntologyCopilotService::generate</c> and <c>apply_proposal</c>; an invalid
-    /// value is dropped, never trusted as-is.
+    /// <c>one_to_one</c>, <c>one_to_many</c> or <c>many_to_many</c>. An invalid value is dropped.
     /// </summary>
     [JsonPropertyName("cardinality")]
     public required string Cardinality { get; init; }

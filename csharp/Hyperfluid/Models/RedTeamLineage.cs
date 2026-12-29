@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Decided at admission and stored (D9).
+/// Decided at admission and stored.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<RedTeamLineage>))]

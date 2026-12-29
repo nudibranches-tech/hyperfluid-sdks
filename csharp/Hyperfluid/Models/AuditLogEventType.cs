@@ -116,6 +116,15 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>virtual_machine_change</c></summary>
     public static AuditLogEventType VirtualMachineChange { get; } = new("virtual_machine_change");
 
+    /// <summary><c>archive_transfer</c></summary>
+    public static AuditLogEventType ArchiveTransfer { get; } = new("archive_transfer");
+
+    /// <summary><c>bucket_objects_copy</c></summary>
+    public static AuditLogEventType BucketObjectsCopy { get; } = new("bucket_objects_copy");
+
+    /// <summary><c>bucket_objects_move</c></summary>
+    public static AuditLogEventType BucketObjectsMove { get; } = new("bucket_objects_move");
+
     /// <summary><c>port_forward</c></summary>
     public static AuditLogEventType PortForward { get; } = new("port_forward");
 
@@ -125,6 +134,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>service_account_credentials_issued</c></summary>
     public static AuditLogEventType ServiceAccountCredentialsIssued { get; } =
         new("service_account_credentials_issued");
+
+    /// <summary><c>kafka_data_plane</c></summary>
+    public static AuditLogEventType KafkaDataPlane { get; } = new("kafka_data_plane");
 
     /// <summary><c>red_team_repository_registered</c></summary>
     public static AuditLogEventType RedTeamRepositoryRegistered { get; } = new("red_team_repository_registered");
@@ -215,6 +227,26 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>sftp_key_revoked</c></summary>
     public static AuditLogEventType SftpKeyRevoked { get; } = new("sftp_key_revoked");
 
+    /// <summary><c>managed_postgresql_identity_login_enrolled</c></summary>
+    public static AuditLogEventType ManagedPostgresqlIdentityLoginEnrolled { get; } =
+        new("managed_postgresql_identity_login_enrolled");
+
+    /// <summary><c>managed_postgresql_identity_login_unenrolled</c></summary>
+    public static AuditLogEventType ManagedPostgresqlIdentityLoginUnenrolled { get; } =
+        new("managed_postgresql_identity_login_unenrolled");
+
+    /// <summary><c>managed_postgresql_identity_role_password_cleared</c></summary>
+    public static AuditLogEventType ManagedPostgresqlIdentityRolePasswordCleared { get; } =
+        new("managed_postgresql_identity_role_password_cleared");
+
+    /// <summary><c>managed_postgresql_temporary_password_issued</c></summary>
+    public static AuditLogEventType ManagedPostgresqlTemporaryPasswordIssued { get; } =
+        new("managed_postgresql_temporary_password_issued");
+
+    /// <summary><c>managed_postgresql_temporary_password_revoked</c></summary>
+    public static AuditLogEventType ManagedPostgresqlTemporaryPasswordRevoked { get; } =
+        new("managed_postgresql_temporary_password_revoked");
+
     /// <summary><c>yggdrasil_process</c></summary>
     public static AuditLogEventType YggdrasilProcess { get; } = new("yggdrasil_process");
 
@@ -223,6 +255,12 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
     /// <summary><c>virtual_desktop_transport</c></summary>
     public static AuditLogEventType VirtualDesktopTransport { get; } = new("virtual_desktop_transport");
+
+    /// <summary><c>virtual_desktop_channel_rules</c></summary>
+    public static AuditLogEventType VirtualDesktopChannelRules { get; } = new("virtual_desktop_channel_rules");
+
+    /// <summary><c>virtual_desktop_channel</c></summary>
+    public static AuditLogEventType VirtualDesktopChannel { get; } = new("virtual_desktop_channel");
 
     /// <summary><c>access_request_created</c></summary>
     public static AuditLogEventType AccessRequestCreated { get; } = new("access_request_created");
@@ -324,8 +362,47 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>mcp_tool_call</c></summary>
     public static AuditLogEventType McpToolCall { get; } = new("mcp_tool_call");
 
+    /// <summary><c>mcp_gateway_call</c></summary>
+    public static AuditLogEventType McpGatewayCall { get; } = new("mcp_gateway_call");
+
+    /// <summary><c>federation_peer_call</c></summary>
+    public static AuditLogEventType FederationPeerCall { get; } = new("federation_peer_call");
+
     /// <summary><c>security_rule_changed</c></summary>
     public static AuditLogEventType SecurityRuleChanged { get; } = new("security_rule_changed");
+
+    /// <summary><c>cve_rule_changed</c></summary>
+    public static AuditLogEventType CveRuleChanged { get; } = new("cve_rule_changed");
+
+    /// <summary><c>workload_vulnerabilities_exported</c></summary>
+    public static AuditLogEventType WorkloadVulnerabilitiesExported { get; } = new("workload_vulnerabilities_exported");
+
+    /// <summary><c>mcp_server_changed</c></summary>
+    public static AuditLogEventType McpServerChanged { get; } = new("mcp_server_changed");
+
+    /// <summary><c>tags_rewrite</c></summary>
+    public static AuditLogEventType TagsRewrite { get; } = new("tags_rewrite");
+
+    /// <summary><c>egress_list_changed</c></summary>
+    public static AuditLogEventType EgressListChanged { get; } = new("egress_list_changed");
+
+    /// <summary><c>egress_item_reviewed</c></summary>
+    public static AuditLogEventType EgressItemReviewed { get; } = new("egress_item_reviewed");
+
+    /// <summary><c>egress_organization_list_changed</c></summary>
+    public static AuditLogEventType EgressOrganizationListChanged { get; } = new("egress_organization_list_changed");
+
+    /// <summary><c>egress_environment_list_changed</c></summary>
+    public static AuditLogEventType EgressEnvironmentListChanged { get; } = new("egress_environment_list_changed");
+
+    /// <summary><c>egress_offer_accepted</c></summary>
+    public static AuditLogEventType EgressOfferAccepted { get; } = new("egress_offer_accepted");
+
+    /// <summary><c>egress_entry_expiring</c></summary>
+    public static AuditLogEventType EgressEntryExpiring { get; } = new("egress_entry_expiring");
+
+    /// <summary><c>egress_entry_expired</c></summary>
+    public static AuditLogEventType EgressEntryExpired { get; } = new("egress_entry_expired");
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
@@ -365,9 +442,13 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "network_edge_restored"
                 or "volume_lifecycle"
                 or "virtual_machine_change"
+                or "archive_transfer"
+                or "bucket_objects_copy"
+                or "bucket_objects_move"
                 or "port_forward"
                 or "platform_uplink_event"
                 or "service_account_credentials_issued"
+                or "kafka_data_plane"
                 or "red_team_repository_registered"
                 or "red_team_run_requested"
                 or "red_team_run_cancelled"
@@ -396,9 +477,16 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "sftp_account_updated"
                 or "sftp_key_added"
                 or "sftp_key_revoked"
+                or "managed_postgresql_identity_login_enrolled"
+                or "managed_postgresql_identity_login_unenrolled"
+                or "managed_postgresql_identity_role_password_cleared"
+                or "managed_postgresql_temporary_password_issued"
+                or "managed_postgresql_temporary_password_revoked"
                 or "yggdrasil_process"
                 or "virtual_desktop_session"
                 or "virtual_desktop_transport"
+                or "virtual_desktop_channel_rules"
+                or "virtual_desktop_channel"
                 or "access_request_created"
                 or "access_request_approved"
                 or "access_request_approval_invalidated"
@@ -432,7 +520,20 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "argocd_revision_changed"
                 or "argocd_application_deleted"
                 or "mcp_tool_call"
-                or "security_rule_changed";
+                or "mcp_gateway_call"
+                or "federation_peer_call"
+                or "security_rule_changed"
+                or "cve_rule_changed"
+                or "workload_vulnerabilities_exported"
+                or "mcp_server_changed"
+                or "tags_rewrite"
+                or "egress_list_changed"
+                or "egress_item_reviewed"
+                or "egress_organization_list_changed"
+                or "egress_environment_list_changed"
+                or "egress_offer_accepted"
+                or "egress_entry_expiring"
+                or "egress_entry_expired";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -542,6 +643,15 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
         /// <summary><c>virtual_machine_change</c></summary>
         public const string VirtualMachineChange = "virtual_machine_change";
 
+        /// <summary><c>archive_transfer</c></summary>
+        public const string ArchiveTransfer = "archive_transfer";
+
+        /// <summary><c>bucket_objects_copy</c></summary>
+        public const string BucketObjectsCopy = "bucket_objects_copy";
+
+        /// <summary><c>bucket_objects_move</c></summary>
+        public const string BucketObjectsMove = "bucket_objects_move";
+
         /// <summary><c>port_forward</c></summary>
         public const string PortForward = "port_forward";
 
@@ -550,6 +660,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>service_account_credentials_issued</c></summary>
         public const string ServiceAccountCredentialsIssued = "service_account_credentials_issued";
+
+        /// <summary><c>kafka_data_plane</c></summary>
+        public const string KafkaDataPlane = "kafka_data_plane";
 
         /// <summary><c>red_team_repository_registered</c></summary>
         public const string RedTeamRepositoryRegistered = "red_team_repository_registered";
@@ -635,6 +748,22 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
         /// <summary><c>sftp_key_revoked</c></summary>
         public const string SftpKeyRevoked = "sftp_key_revoked";
 
+        /// <summary><c>managed_postgresql_identity_login_enrolled</c></summary>
+        public const string ManagedPostgresqlIdentityLoginEnrolled = "managed_postgresql_identity_login_enrolled";
+
+        /// <summary><c>managed_postgresql_identity_login_unenrolled</c></summary>
+        public const string ManagedPostgresqlIdentityLoginUnenrolled = "managed_postgresql_identity_login_unenrolled";
+
+        /// <summary><c>managed_postgresql_identity_role_password_cleared</c></summary>
+        public const string ManagedPostgresqlIdentityRolePasswordCleared =
+            "managed_postgresql_identity_role_password_cleared";
+
+        /// <summary><c>managed_postgresql_temporary_password_issued</c></summary>
+        public const string ManagedPostgresqlTemporaryPasswordIssued = "managed_postgresql_temporary_password_issued";
+
+        /// <summary><c>managed_postgresql_temporary_password_revoked</c></summary>
+        public const string ManagedPostgresqlTemporaryPasswordRevoked = "managed_postgresql_temporary_password_revoked";
+
         /// <summary><c>yggdrasil_process</c></summary>
         public const string YggdrasilProcess = "yggdrasil_process";
 
@@ -643,6 +772,12 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>virtual_desktop_transport</c></summary>
         public const string VirtualDesktopTransport = "virtual_desktop_transport";
+
+        /// <summary><c>virtual_desktop_channel_rules</c></summary>
+        public const string VirtualDesktopChannelRules = "virtual_desktop_channel_rules";
+
+        /// <summary><c>virtual_desktop_channel</c></summary>
+        public const string VirtualDesktopChannel = "virtual_desktop_channel";
 
         /// <summary><c>access_request_created</c></summary>
         public const string AccessRequestCreated = "access_request_created";
@@ -743,8 +878,47 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
         /// <summary><c>mcp_tool_call</c></summary>
         public const string McpToolCall = "mcp_tool_call";
 
+        /// <summary><c>mcp_gateway_call</c></summary>
+        public const string McpGatewayCall = "mcp_gateway_call";
+
+        /// <summary><c>federation_peer_call</c></summary>
+        public const string FederationPeerCall = "federation_peer_call";
+
         /// <summary><c>security_rule_changed</c></summary>
         public const string SecurityRuleChanged = "security_rule_changed";
+
+        /// <summary><c>cve_rule_changed</c></summary>
+        public const string CveRuleChanged = "cve_rule_changed";
+
+        /// <summary><c>workload_vulnerabilities_exported</c></summary>
+        public const string WorkloadVulnerabilitiesExported = "workload_vulnerabilities_exported";
+
+        /// <summary><c>mcp_server_changed</c></summary>
+        public const string McpServerChanged = "mcp_server_changed";
+
+        /// <summary><c>tags_rewrite</c></summary>
+        public const string TagsRewrite = "tags_rewrite";
+
+        /// <summary><c>egress_list_changed</c></summary>
+        public const string EgressListChanged = "egress_list_changed";
+
+        /// <summary><c>egress_item_reviewed</c></summary>
+        public const string EgressItemReviewed = "egress_item_reviewed";
+
+        /// <summary><c>egress_organization_list_changed</c></summary>
+        public const string EgressOrganizationListChanged = "egress_organization_list_changed";
+
+        /// <summary><c>egress_environment_list_changed</c></summary>
+        public const string EgressEnvironmentListChanged = "egress_environment_list_changed";
+
+        /// <summary><c>egress_offer_accepted</c></summary>
+        public const string EgressOfferAccepted = "egress_offer_accepted";
+
+        /// <summary><c>egress_entry_expiring</c></summary>
+        public const string EgressEntryExpiring = "egress_entry_expiring";
+
+        /// <summary><c>egress_entry_expired</c></summary>
+        public const string EgressEntryExpired = "egress_entry_expired";
     }
 
     static AuditLogEventType IStringEnum<AuditLogEventType>.FromValue(string value) => new(value);

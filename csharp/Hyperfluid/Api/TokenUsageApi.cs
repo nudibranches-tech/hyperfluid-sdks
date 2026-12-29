@@ -27,7 +27,9 @@ public interface ITokenUsageApi
     /// </summary>
     /// <remarks>
     /// The implicit local site is listed when the model runs in the cluster and a
-    /// local site name is configured.
+    /// local site name is configured. Each site says whether its engines keep the
+    /// organization's prompt cache apart from other organizations'
+    /// (<c>cache_isolated</c>, read from the gateway; <c>null</c> when it cannot tell).
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>

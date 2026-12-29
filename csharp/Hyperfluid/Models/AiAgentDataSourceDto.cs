@@ -14,11 +14,16 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record AiAgentDataSourceDto
 {
-    /// <summary>The <c>data_dock_id</c> property.</summary>
+    /// <summary>
+    /// A data dock of the agent's own environment.
+    /// </summary>
     [JsonPropertyName("data_dock_id")]
     public required Guid DataDockId { get; init; }
 
-    /// <summary>The <c>slug</c> property.</summary>
+    /// <summary>
+    /// The data dock's slug. Read from the data dock: the value sent in a request
+    /// is ignored.
+    /// </summary>
     [JsonPropertyName("slug")]
     public required string Slug { get; init; }
 

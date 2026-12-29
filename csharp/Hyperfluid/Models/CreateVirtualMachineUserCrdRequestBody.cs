@@ -26,7 +26,7 @@ public sealed partial record CreateVirtualMachineUserCrdRequestBody
     public string? SshPublicKeySecretName { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only).
+    /// User-defined tags, under the platform tag rule.
     /// </summary>
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }

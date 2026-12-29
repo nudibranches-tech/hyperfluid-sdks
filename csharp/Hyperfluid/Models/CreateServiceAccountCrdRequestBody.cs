@@ -10,24 +10,12 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The Keycloak client settings that can be chosen up front.
+/// The client settings that can be chosen when the service account is created.
 /// </summary>
-/// <remarks>
-/// <para>
-/// All of them are optional and fall back to the confidential-machine-account
-/// defaults this endpoint has always applied, so a caller that only sends
-/// <c>client_id</c> gets exactly the account it used to get.
-/// </para>
-/// <para>
-/// <c>public_client</c> is worth setting here rather than editing afterwards:
-/// switching a confidential client to public later destroys its stored secret
-/// and there is no way to recover the old one.
-/// </para>
-/// </remarks>
 public sealed partial record CreateServiceAccountCrdRequestBody
 {
     /// <summary>
-    /// The Keycloak client id, also the name of the <c>ServiceAccount</c> resource:
+    /// The client id, also the name of the service account:
     /// lowercase letters, digits and hyphens. Clients usually derive it from
     /// <c>display_name</c> as a slug.
     /// </summary>

@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A port-forward session (ADR-0062) was opened, is still open (a periodic
+/// A port-forward session was opened, is still open (a periodic
 /// <c>active</c> row with the bytes so far), or closed. Generic across the kinds
 /// a tunnel can reach (<c>target_kind</c>); the console writes every row from
 /// its session table, and a session whose relay vanished is closed <c>lost</c>.

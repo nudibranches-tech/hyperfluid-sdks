@@ -25,6 +25,7 @@ public interface IIcebergCreateTableApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<IcebergTableMetadata> CreateDataContainerIcebergTableAsync(
         Guid dataContainerId,
@@ -119,6 +120,7 @@ public sealed class IcebergCreateTableApiWithRawResponse : IIcebergCreateTableAp
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(

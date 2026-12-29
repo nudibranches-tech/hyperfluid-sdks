@@ -10,19 +10,21 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// CRD status summary for a single <c>TrinoCatalog</c>, as returned by
-/// <c>GET /api/v1/data-docks/{data_dock_id}/catalogs</c>.
+/// Status of one catalog, as returned by <c>GET /api/v1/data-docks/{data_dock_id}/catalogs</c>.
 /// </summary>
-/// <remarks>
-/// Carries the connector <c>kind</c> and the current operator reconcile <c>phase</c>
-/// that the Trino metadata endpoint (<c>/catalog</c>) does not expose, letting the
-/// SQL Engine Catalogs UI show type + status badges.
-/// </remarks>
 public sealed partial record DataDockCatalogInfo
 {
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
+    /// <summary>The <c>egress_status</c> property.</summary>
+    [JsonPropertyName("egress_status")]
+    public WorkloadEgressStatus? EgressStatus { get; init; }
+
     /// <summary>
     /// Connector kind as a lowercase string (e.g. <c>"iceberg"</c>, <c>"tpch"</c>).
-    /// Derived from <c>spec.type</c> via [<c>TrinoCatalogType</c>]'s <c>Display</c> impl.
+    /// Derived from <c>spec.type</c> via <c>TrinoCatalogType</c>'s <c>Display</c> impl.
     /// </summary>
     [JsonPropertyName("kind")]
     public required string Kind { get; init; }
@@ -34,14 +36,13 @@ public sealed partial record DataDockCatalogInfo
     public string? Message { get; init; }
 
     /// <summary>
-    /// Catalog name (<c>spec.name</c> on the <c>TrinoCatalog</c> CR).
+    /// Catalog name.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
     /// <summary>
-    /// Current reconcile phase (<c>status.phase</c>), or <c>null</c> if the operator
-    /// has not yet written a status (CR just applied, no reconcile yet).
+    /// Current phase of the catalog, or <c>null</c> when the platform has not reported one yet.
     /// </summary>
     [JsonPropertyName("phase")]
     public string? Phase { get; init; }
@@ -55,6 +56,8 @@ public sealed partial record DataDockCatalogInfo
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(DataDockCatalogInfo? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
+        && global::Hyperfluid.Equality.Equal(EgressStatus, other.EgressStatus)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(Message, other.Message)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
@@ -65,6 +68,8 @@ public sealed partial record DataDockCatalogInfo
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
+        hash.Add(global::Hyperfluid.Equality.Hash(EgressStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(Message));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));

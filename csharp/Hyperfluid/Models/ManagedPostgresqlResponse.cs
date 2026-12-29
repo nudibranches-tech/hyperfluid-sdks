@@ -16,14 +16,6 @@ public sealed partial record ManagedPostgresqlResponse
     /// How long this database may go without shipping a WAL segment, in
     /// seconds — its worst-case recovery point objective while idle.
     /// </summary>
-    /// <remarks>
-    /// This is the value the running cluster is configured with, not the one
-    /// its spec asks for, so it bounds a point-in-time restore picker on a fact
-    /// rather than on an assumption. <c>0</c> means no forced segment switch, so
-    /// nothing bounds the lag on an idle database; <c>null</c> means the platform
-    /// has nothing to say — the database archives nowhere, or the operator has
-    /// not reported on it yet.
-    /// </remarks>
     [JsonPropertyName("archive_interval_seconds")]
     public int? ArchiveIntervalSeconds { get; init; }
 

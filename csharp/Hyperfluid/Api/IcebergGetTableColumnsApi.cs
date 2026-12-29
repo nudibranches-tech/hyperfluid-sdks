@@ -19,11 +19,11 @@ public interface IIcebergGetTableColumnsApi
     IIcebergGetTableColumnsApiWithRawResponse WithRawResponse { get; }
 
     /// <summary>
-    /// Returns the live column definitions for a Trino table, formatted so the
-    /// "Adopt as CRD" UI flow can prefill its editor and POST straight into the
-    /// structured <c>create_table</c> endpoint. Lives separately from <c>get_tables</c> so
-    /// the expensive per-column introspection isn't paid on every list refresh.
+    /// Returns the live column definitions of a table.
     /// </summary>
+    /// <remarks>
+    /// The answer has the shape the create-table endpoint takes.
+    /// </remarks>
     /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
     /// <param name="schemaName">The <c>schema_name</c> path parameter.</param>
     /// <param name="tableName">The <c>table_name</c> path parameter.</param>

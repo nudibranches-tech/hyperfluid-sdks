@@ -11,14 +11,6 @@ namespace Hyperfluid.Models;
 /// case-insensitively, so the two can differ where only the case of a name's
 /// first letters tells principals apart.
 /// </summary>
-/// <remarks>
-/// The server does not know the screen's translated labels, so the columns
-/// whose cell is a sentence sort on what the sentence is built from: <c>what</c> on
-/// the role's name or the permission key, <c>through</c> and <c>origin</c> on their
-/// kind. Empty values (an organization-wide line under <c>where</c>, access without
-/// an end under <c>until</c>, an unrecorded date or origin) come last in both
-/// directions.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<AccessInventorySort>))]
 public readonly partial record struct AccessInventorySort(string Value) : IStringEnum<AccessInventorySort>

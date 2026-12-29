@@ -10,10 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One of the SFTP conditions the operator sets (<c>SftpReady</c>, <c>SftpExposed</c>).
-/// The console turns <c>reason</c> into its own words. The operator's message is
-/// left out: it names the platform's Helm keys, Gateway and port range, which
-/// are the platform operator's business, not the organization's (ADR-0067 D9).
+/// One of the SFTP conditions the platform sets (<c>SftpReady</c>, <c>SftpExposed</c>).
+/// The console turns <c>reason</c> into its own words.
 /// </summary>
 public sealed partial record SftpConditionView
 {

@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What a flavor resolves to on the pod, as the operator renders it —
+/// What a flavor resolves to on the pod, as the platform renders it —
 /// request = limit on each container, and the data-root PVC size.
 /// </summary>
 public sealed partial record RunnerResourcesDto

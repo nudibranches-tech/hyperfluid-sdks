@@ -45,13 +45,17 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
     /// <summary>The <c>engine</c> property.</summary>
     [JsonPropertyName("engine")]
     public Engine? Engine { get; init; }
 
     /// <summary>
-    /// When true, the operator creates an external NodePort Service and publishes
-    /// the endpoint. Defaults to false — clusters are private (in-cluster only)
+    /// When true, the instance gets an external endpoint, published in its status.
+    /// Defaults to false — clusters are private (in-cluster only)
     /// unless explicitly opted in.
     /// </summary>
     [JsonPropertyName("expose_to_internet")]
@@ -80,7 +84,7 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
     public PitrRequest? Pitr { get; init; }
 
     /// <summary>
-    /// The placement group to run in (ADR-0070), <c>shared-pool</c> included: id
+    /// The placement group to run in, <c>shared-pool</c> included: id
     /// from <c>GET .../placement-groups?product=ManagedPostgreSQL</c>. Absent takes
     /// the defaults, resolved by the platform when the database is created and
     /// never written into it. The instances and the connection pooler run
@@ -93,7 +97,7 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
     public string? PlacementGroup { get; init; }
 
     /// <summary>
-    /// ADR-0062: lets principals holding <c>managed_postgresql:port_forward</c> on
+    /// Lets principals holding <c>managed_postgresql:port_forward</c> on
     /// this database open <c>hfctl port-forward</c> tunnels to its PostgreSQL port.
     /// Absent is off, and the field stays absent in the resource: it is never
     /// defaulted. <c>true</c> is refused with 403 <c>PORT_FORWARD_DISABLED</c> while the
@@ -126,13 +130,11 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
     public string? Version { get; init; }
 
     /// <summary>
-    /// Volume backend (a <c>VolumeBackend</c> id, from
-    /// <c>GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL</c>)
-    /// to place the database volume on, WAL included. Absent, the platform
-    /// resolves the default (environment, organization, then platform) when
-    /// the database is reconciled, and nothing is stored in the resource; a
-    /// restore does not inherit the source's backend. <c>403</c> when the backend
-    /// is not granted to the environment, <c>422</c> when it is not ready.
+    /// Volume backend (a <c>VolumeBackend</c> id, from <c>GET
+    /// /organizations/{id}/volume-backends?product=ManagedPostgreSQL</c>) to place the database volume
+    /// on, WAL included. Absent, the platform applies the default of the environment, else of the
+    /// organization, else its own. A restore does not take the source's backend. <c>403</c> when the
+    /// backend is not granted to the environment, <c>422</c> when it is not ready.
     /// </summary>
     [JsonPropertyName("volume_backend")]
     public string? VolumeBackend { get; init; }
@@ -152,6 +154,7 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
         && global::Hyperfluid.Equality.Equal(Configuration, other.Configuration)
         && global::Hyperfluid.Equality.Equal(DatabaseName, other.DatabaseName)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Engine, other.Engine)
         && global::Hyperfluid.Equality.Equal(ExposeToInternet, other.ExposeToInternet)
         && global::Hyperfluid.Equality.Equal(Extensions, other.Extensions)
@@ -177,6 +180,7 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(Configuration));
         hash.Add(global::Hyperfluid.Equality.Hash(DatabaseName));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Engine));
         hash.Add(global::Hyperfluid.Equality.Hash(ExposeToInternet));
         hash.Add(global::Hyperfluid.Equality.Hash(Extensions));

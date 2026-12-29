@@ -40,7 +40,7 @@ public sealed partial record AgentVerdictDto
     public DateTimeOffset? LiftedAt { get; init; }
 
     /// <summary>
-    /// The Keycloak subject of the human who lifted it.
+    /// The identity subject of the human who lifted it.
     /// </summary>
     [JsonPropertyName("lifted_by")]
     public string? LiftedBy { get; init; }

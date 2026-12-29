@@ -46,11 +46,8 @@ public interface IAiAgentsApi
     /// Create an agent, or one of its capabilities.
     /// </summary>
     /// <remarks>
-    /// A capability is an agent too: it names its router in <c>subagent_of</c> and what it
-    /// answers in <c>speciality</c>, and omits everything the platform decides about that
-    /// capability — its preamble, its tool subset, and the name it is known by, all
-    /// filled in here (see <c>compose_from_catalogue</c>) so that no client carries a copy of
-    /// a prompt and two clients cannot create the same capability differently.
+    /// A capability is an agent too: it names its router in <c>subagent_of</c> and what it answers
+    /// in <c>speciality</c>. The platform fills in its preamble, its tools and its name.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="createAiAgentRequest">The request body.</param>
@@ -58,6 +55,7 @@ public interface IAiAgentsApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<AiAgentResponse> CreateAsync(
         Guid organizationId,
@@ -556,6 +554,7 @@ public sealed class AiAgentsApiWithRawResponse : IAiAgentsApiWithRawResponse
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(createAiAgentRequest, HyperfluidJsonContext.Default.CreateAiAgentRequest);

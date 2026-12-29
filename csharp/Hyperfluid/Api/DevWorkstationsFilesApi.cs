@@ -40,10 +40,8 @@ public interface IDevWorkstationsFilesApi
     /// Search the text of the files of one clone.
     /// </summary>
     /// <remarks>
-    /// One read-exec permit per workstation is held for the whole search; a
-    /// request waits up to 5 s for it before it is answered 429, so a fan-out over
-    /// several clones queues instead of failing. The clone must still be the
-    /// registered repository.
+    /// A request waits up to 5 s while another one reads the same workstation, then is
+    /// answered 429. The clone must still be a registered repository.
     /// </remarks>
     /// <param name="id">The <c>id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>

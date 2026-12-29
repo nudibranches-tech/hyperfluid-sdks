@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Compute engine backing the dock. v1 ships <c>Slurm</c> only; the enum is the
-/// extension point for a future engine, mirroring the CRD's <c>ComputeEngine</c>.
+/// Compute engine backing the dock.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ComputeEngineInput>))]

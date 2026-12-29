@@ -17,8 +17,14 @@ public readonly partial record struct ArchiveOperationType(string Value) : IStri
     /// <summary><c>export</c></summary>
     public static ArchiveOperationType Export { get; } = new("export");
 
+    /// <summary><c>copy</c></summary>
+    public static ArchiveOperationType Copy { get; } = new("copy");
+
+    /// <summary><c>move</c></summary>
+    public static ArchiveOperationType Move { get; } = new("move");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "import" or "export";
+    public bool IsKnown => Value is "import" or "export" or "copy" or "move";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -28,6 +34,12 @@ public readonly partial record struct ArchiveOperationType(string Value) : IStri
 
         /// <summary><c>export</c></summary>
         public const string Export = "export";
+
+        /// <summary><c>copy</c></summary>
+        public const string Copy = "copy";
+
+        /// <summary><c>move</c></summary>
+        public const string Move = "move";
     }
 
     static ArchiveOperationType IStringEnum<ArchiveOperationType>.FromValue(string value) => new(value);

@@ -28,7 +28,7 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
     /// Attach a backup target (by id) to a database that has none yet, which
     /// enables its backups. Refused with 409 once it archives somewhere: moving
     /// it would strand its backups on the old target. Re-sending the current
-    /// target is a no-op. <c>None</c> leaves the current target unchanged.
+    /// target is a no-op. Absent leaves the current target unchanged.
     /// </summary>
     [JsonPropertyName("backup_target_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -42,12 +42,18 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
     public MaybeUnset<Configuration?> Configuration { get; init; }
 
     /// <summary>
-    /// Optional description (DB-only, not stored in CRD)
+    /// Optional description
     /// </summary>
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
     public MaybeUnset<string?> Description { get; init; }
+
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<WorkloadEgress?>))]
+    public MaybeUnset<WorkloadEgress?> Egress { get; init; }
 
     /// <summary>
     /// When false, no external NodePort Service is created and no public endpoint
@@ -57,6 +63,20 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
     public MaybeUnset<bool?> ExposeToInternet { get; init; }
+
+    /// <summary>
+    /// <c>true</c> lets the organization's members who hold
+    /// <c>managed_postgresql:sql_read</c> or <c>managed_postgresql:sql_write</c> on this
+    /// database sign in to it with their own account; <c>false</c> takes the field
+    /// off the resource. Either way the instances restart one at a time.
+    /// Absent leaves it unchanged. <c>true</c> needs PostgreSQL or PostGIS 18 and
+    /// the organization's <c>managed_postgresql_identity_login</c> security rule;
+    /// <c>false</c> is always accepted.
+    /// </summary>
+    [JsonPropertyName("identity_login")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> IdentityLogin { get; init; }
 
     /// <summary>The <c>node_tier</c> property.</summary>
     [JsonPropertyName("node_tier")]
@@ -77,10 +97,10 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
     public MaybeUnset<PlacementEditDto?> Placement { get; init; }
 
     /// <summary>
-    /// ADR-0062: <c>true</c> lets principals holding
+    /// <c>true</c> lets principals holding
     /// <c>managed_postgresql:port_forward</c> on this database open
     /// <c>hfctl port-forward</c> tunnels to its PostgreSQL port; <c>false</c> turns it
-    /// off (written to the resource as <c>false</c>). <c>None</c> leaves it unchanged.
+    /// off (written to the resource as <c>false</c>). Absent leaves it unchanged.
     /// <c>true</c> is refused with 403 <c>PORT_FORWARD_DISABLED</c> while the platform
     /// administrator keeps the <c>managed_postgresql_port_forward</c> security rule
     /// off; <c>false</c> is always accepted.
@@ -99,7 +119,7 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
     public MaybeUnset<int?> StorageCapacity { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only, not stored in CRD)
+    /// User-defined tags
     /// </summary>
     [JsonPropertyName("tags")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -120,7 +140,9 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
         && global::Hyperfluid.Equality.Equal(BackupTargetId, other.BackupTargetId)
         && global::Hyperfluid.Equality.Equal(Configuration, other.Configuration)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(ExposeToInternet, other.ExposeToInternet)
+        && global::Hyperfluid.Equality.Equal(IdentityLogin, other.IdentityLogin)
         && global::Hyperfluid.Equality.Equal(NodeTier, other.NodeTier)
         && global::Hyperfluid.Equality.Equal(Pitr, other.Pitr)
         && global::Hyperfluid.Equality.Equal(Placement, other.Placement)
@@ -138,7 +160,9 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(BackupTargetId));
         hash.Add(global::Hyperfluid.Equality.Hash(Configuration));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(ExposeToInternet));
+        hash.Add(global::Hyperfluid.Equality.Hash(IdentityLogin));
         hash.Add(global::Hyperfluid.Equality.Hash(NodeTier));
         hash.Add(global::Hyperfluid.Equality.Hash(Pitr));
         hash.Add(global::Hyperfluid.Equality.Hash(Placement));

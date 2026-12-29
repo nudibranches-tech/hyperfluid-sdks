@@ -15,9 +15,8 @@ namespace Hyperfluid.Models;
 public sealed partial record RegistryProjectUsageResponse
 {
     /// <summary>
-    /// Best-effort sum of manifest sizes (<c>config + layers</c>) across this
-    /// project's tags, in bytes. **Approximate** — see
-    /// [<c>byte_usage_pending</c>](RegistryUsageResponse::byte_usage_pending).
+    /// Best-effort sum of manifest sizes (<c>config + layers</c>) across this project's tags, in bytes.
+    /// **Approximate** while the usage's <c>byte_usage_pending</c> is <c>true</c>.
     /// </summary>
     [JsonPropertyName("approximate_size_bytes")]
     public required long ApproximateSizeBytes { get; init; }

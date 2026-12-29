@@ -14,9 +14,21 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record PrepareArchiveImportResponseSimpleVariant
 {
+    /// <summary>
+    /// The explicit staging bucket; absent for a transit upload.
+    /// </summary>
+    [JsonPropertyName("bucket")]
+    public string? Bucket { get; init; }
+
     /// <summary>The <c>file_path</c> property.</summary>
     [JsonPropertyName("file_path")]
     public required string FilePath { get; init; }
+
+    /// <summary>
+    /// The transit upload reservation <c>archive-import</c> names.
+    /// </summary>
+    [JsonPropertyName("upload_operation_id")]
+    public Guid? UploadOperationId { get; init; }
 
     /// <summary>The <c>upload_type</c> property.</summary>
     [JsonPropertyName("upload_type")]
@@ -35,7 +47,9 @@ public sealed partial record PrepareArchiveImportResponseSimpleVariant
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(PrepareArchiveImportResponseSimpleVariant? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Bucket, other.Bucket)
         && global::Hyperfluid.Equality.Equal(FilePath, other.FilePath)
+        && global::Hyperfluid.Equality.Equal(UploadOperationId, other.UploadOperationId)
         && global::Hyperfluid.Equality.Equal(UploadType, other.UploadType)
         && global::Hyperfluid.Equality.Equal(UploadUrl, other.UploadUrl)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -44,7 +58,9 @@ public sealed partial record PrepareArchiveImportResponseSimpleVariant
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Bucket));
         hash.Add(global::Hyperfluid.Equality.Hash(FilePath));
+        hash.Add(global::Hyperfluid.Equality.Hash(UploadOperationId));
         hash.Add(global::Hyperfluid.Equality.Hash(UploadType));
         hash.Add(global::Hyperfluid.Equality.Hash(UploadUrl));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

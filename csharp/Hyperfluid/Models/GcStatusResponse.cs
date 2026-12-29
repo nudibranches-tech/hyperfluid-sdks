@@ -15,8 +15,8 @@ namespace Hyperfluid.Models;
 public sealed partial record GcStatusResponse
 {
     /// <summary>
-    /// Result of the most-recent GC job: <c>"WaitingForBackup"</c>, <c>"Running"</c>,
-    /// <c>"Succeeded"</c>, or <c>"Failed"</c>. <c>null</c> until the first GC run is recorded.
+    /// Result of the most-recent GC job: <c>"WaitingForBackup"</c>,
+    /// <c>"WaitingForReadOnly"</c>, <c>"Running"</c>, <c>"Succeeded"</c>, or <c>"Failed"</c>. <c>null</c> until the first GC run is recorded.
     /// </summary>
     [JsonPropertyName("last_gc_result")]
     public string? LastGcResult { get; init; }
@@ -30,7 +30,7 @@ public sealed partial record GcStatusResponse
 
     /// <summary>
     /// Active cron schedule (5-field). Falls back to <c>"0 3 * * *"</c> when not
-    /// set on the spec — matches the operator default.
+    /// set on the spec — matches the platform default.
     /// </summary>
     [JsonPropertyName("schedule")]
     public required string Schedule { get; init; }

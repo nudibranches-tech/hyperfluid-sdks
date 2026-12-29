@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One proposed [<c>ObjectType</c>], ungrounded (no <c>id</c>/<c>organization_id</c> — those
+/// One proposed <c>ObjectType</c>, ungrounded (no <c>id</c>/<c>organization_id</c> — those
 /// only exist once <c>apply_proposal</c> persists it).
 /// </summary>
 public sealed partial record ProposedObjectType

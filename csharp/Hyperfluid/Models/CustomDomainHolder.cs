@@ -15,19 +15,19 @@ namespace Hyperfluid.Models;
 public sealed partial record CustomDomainHolder
 {
     /// <summary>
-    /// Slug of the holding app. <c>None</c> for holders in another organization.
+    /// Slug of the holding app. Absent for holders in another organization.
     /// </summary>
     [JsonPropertyName("app_slug")]
     public string? AppSlug { get; init; }
 
     /// <summary>
-    /// Console id of the holding app. <c>None</c> for holders in another organization.
+    /// Console id of the holding app. Absent for holders in another organization.
     /// </summary>
     [JsonPropertyName("container_app_id")]
     public Guid? ContainerAppId { get; init; }
 
     /// <summary>
-    /// Harbor the holding app lives in, needed to link to it. <c>None</c> for holders in
+    /// Harbor the holding app lives in, needed to link to it. Absent for holders in
     /// another organization.
     /// </summary>
     [JsonPropertyName("harbor_slug")]

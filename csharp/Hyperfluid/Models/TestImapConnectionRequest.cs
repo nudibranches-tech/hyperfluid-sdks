@@ -27,14 +27,6 @@ public sealed partial record TestImapConnectionRequest
     /// <summary>
     /// The mailbox password, as a literal.
     /// </summary>
-    /// <remarks>
-    /// Optional since #4237: a caller whose password already lives in the
-    /// secret manager sends <c>password_secret_id</c> instead, and exactly one of the
-    /// two is required. Nothing is persisted either way — this endpoint opens a
-    /// session and closes it — but the literal form means the password travels
-    /// in a request body, and a console that only ever holds a secret id can now
-    /// avoid that.
-    /// </remarks>
     [JsonPropertyName("password")]
     public string? Password { get; init; }
 
@@ -42,14 +34,6 @@ public sealed partial record TestImapConnectionRequest
     /// A <c>plaintext</c> Passe-Partout secret in **this** organization holding the
     /// password.
     /// </summary>
-    /// <remarks>
-    /// Deliberately a bare id and not a <c>{organization_id, secret_id}</c> pair: the
-    /// organization is the route's, so this endpoint cannot express a read
-    /// outside the caller's own tenant. The secret is still put through the
-    /// admission gate ([<c>SecretUsage::PipelineImapProbePassword</c>]), so one member
-    /// cannot dereference another's private secret by probing a mail server
-    /// with it.
-    /// </remarks>
     [JsonPropertyName("password_secret_id")]
     public Guid? PasswordSecretId { get; init; }
 

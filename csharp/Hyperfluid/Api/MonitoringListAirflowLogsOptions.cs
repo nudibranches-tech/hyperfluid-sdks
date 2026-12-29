@@ -15,9 +15,7 @@ public sealed record MonitoringListAirflowLogsOptions
     public MetricsRange? Range { get; init; }
 
     /// <summary>
-    /// Optional free-text search term, matched against the log message.
-    /// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-    /// raw query syntax. Interpreted according to <c>search_mode</c>.
+    /// Optional free-text search term, matched against the log message. Interpreted according to <c>search_mode</c>.
     /// </summary>
     public string? Search { get; init; }
 
@@ -42,15 +40,12 @@ public sealed record MonitoringListAirflowLogsOptions
     public string? Container { get; init; }
 
     /// <summary>
-    /// Optional CRI stream filter (<c>stdout</c> | <c>stderr</c>). Maps to a static exact
-    /// <c>stream:="…"</c> LogsQL filter.
+    /// Optional CRI stream filter (<c>stdout</c> | <c>stderr</c>).
     /// </summary>
     public LogStream? Stream { get; init; }
 
     /// <summary>
-    /// Optional severity filter. Maps to a static case-insensitive
-    /// prefix-token LogsQL clause over the unstructured message text
-    /// (heuristic — see ADR-0020; false positives accepted).
+    /// Optional severity filter.
     /// </summary>
     public LogLevel? Level { get; init; }
 
@@ -78,7 +73,7 @@ public sealed record MonitoringListAirflowLogsOptions
     /// Which parts of the answer to compute: <c>all</c> (default), <c>entries</c> (one
     /// query; <c>sources</c> and <c>histogram</c> are empty and <c>skipped</c>) or <c>facets</c>
     /// (the two facet queries; <c>entries</c> is empty and <c>skipped</c>). The answer's
-    /// <c>parts</c> field says what each part holds (ADR-0064 §4.1).
+    /// <c>parts</c> field says what each part holds.
     /// </summary>
     public LogsInclude? Include { get; init; }
 }

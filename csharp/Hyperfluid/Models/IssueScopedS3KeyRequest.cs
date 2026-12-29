@@ -25,11 +25,8 @@ public sealed partial record IssueScopedS3KeyRequest
     public required IReadOnlyList<string> Permissions { get; init; }
 
     /// <summary>
-    /// The buckets (and, per bucket, optional prefixes within it) the key is
-    /// confined to. At least one is required. Every bucket here is resolved
-    /// under the SAME gateway target (see <c>issue_scoped_s3_key</c>'s doc comment)
-    /// -- one zone, one Ceph tenant -- so they must all live in that one zone;
-    /// the frontend enforces this by only offering same-zone buckets.
+    /// The buckets (and, per bucket, optional prefixes within it) the key is confined to. At least
+    /// one is required. Every bucket must be in the same storage zone.
     /// </summary>
     [JsonPropertyName("scopes")]
     public required IReadOnlyList<ScopedBucketRequest> Scopes { get; init; }

@@ -15,10 +15,10 @@ namespace Hyperfluid.Models;
 public sealed partial record ContainerAppPlatformUrlResponse
 {
     /// <summary>
-    /// The hostname under the platform apps base domain. <c>None</c> when the
+    /// The hostname under the platform apps base domain. Absent when the
     /// platform has not published its apps base domain to the console: the app
-    /// still gets a platform route, but its name is only known once the
-    /// operator reports it in <c>status.endpoint</c>.
+    /// still gets a platform route, but its name is only known once
+    /// <c>status.endpoint</c> reports it.
     /// </summary>
     [JsonPropertyName("fqdn")]
     public string? Fqdn { get; init; }
@@ -31,7 +31,7 @@ public sealed partial record ContainerAppPlatformUrlResponse
 
     /// <summary>
     /// <c>https://&lt;fqdn&gt;</c> — the URL the app answers on with no custom domain.
-    /// <c>None</c> iff <c>fqdn</c> is.
+    /// Absent iff <c>fqdn</c> is.
     /// </summary>
     [JsonPropertyName("url")]
     public string? Url { get; init; }

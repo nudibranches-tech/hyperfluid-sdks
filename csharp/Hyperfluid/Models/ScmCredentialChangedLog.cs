@@ -13,11 +13,6 @@ namespace Hyperfluid.Models;
 /// Audit payload for a change to a dev workstation's git credential. The actor
 /// is the enclosing request's <c>oauth_id</c>.
 /// </summary>
-/// <remarks>
-/// Never carries a token, a username or a base URL: only the ids of the
-/// secrets involved and, when known, the forge logins, which are what a
-/// reviewer needs to see that a credential moved to another identity.
-/// </remarks>
 public sealed partial record ScmCredentialChangedLog
 {
     /// <summary>The <c>action</c> property.</summary>

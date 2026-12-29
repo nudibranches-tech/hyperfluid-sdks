@@ -24,6 +24,9 @@ public interface IBucketsApi
     /// <summary>The <c>objects</c> operations.</summary>
     IBucketsObjectsApi Objects { get; }
 
+    /// <summary>The <c>tags</c> operations.</summary>
+    IBucketsTagsApi Tags { get; }
+
     /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/buckets</c>.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -72,6 +75,7 @@ public interface IBucketsApi
     /// <summary>Calls <c>DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}</c>.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
@@ -82,6 +86,7 @@ public interface IBucketsApi
     Task DeleteAsync(
         Guid harborId,
         string bucketName,
+        BucketsDeleteOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -112,6 +117,8 @@ public interface IBucketsApi
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<BucketArchiveOperation> ArchiveExportAsync(
         Guid harborId,
         string bucketName,
@@ -129,6 +136,9 @@ public interface IBucketsApi
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ApiException">413: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<BucketArchiveOperation> ArchiveImportAsync(
         Guid harborId,
         string bucketName,
@@ -161,10 +171,34 @@ public interface IBucketsApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ApiException">413: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task ArchiveImportCompleteMultipartAsync(
         Guid harborId,
         string bucketName,
         CompleteMultipartUploadRequest completeMultipartUploadRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Sign parts of a transit upload again. A part URL lives 15
+    /// minutes, so an upload that lasts longer asks for the next ones as it goes:
+    /// the caller is authorized anew each time, on their own open reservation, and
+    /// every URL still signs the length the size declared at prepare gives it.
+    /// </summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="signArchivePartUrlsRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ArchivePartUrls> ArchiveImportPartUrlsAsync(
+        Guid harborId,
+        string bucketName,
+        SignArchivePartUrlsRequest signArchivePartUrlsRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -178,6 +212,9 @@ public interface IBucketsApi
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ApiException">413: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<PrepareArchiveImportResponse> ArchiveImportPrepareAsync(
         Guid harborId,
         string bucketName,
@@ -187,17 +224,46 @@ public interface IBucketsApi
     );
 
     /// <summary>
-    /// Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned
-    /// identity (<c>PlatformS3Consumer::BucketCredentialsReveal</c>) holding the full
-    /// data-plane verb set on this ONE bucket, in place of the harbor-wide RGW
-    /// tenant-owner key this replaced. Requires <c>bucket:credentials_read</c> (Owner
-    /// tier) — deliberately stricter than <c>bucket:read</c>, which only gates
-    /// metadata.
+    /// Release a transit upload reservation whose upload or import failed, by the
+    /// <c>upload_operation_id</c> prepare returned: the creator's slot is free at once
+    /// rather than two hours later, and what was uploaded is removed.
+    /// </summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="uploadOperationId">The <c>upload_operation_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task DeleteArchiveImportUploadAsync(
+        Guid harborId,
+        string bucketName,
+        Guid uploadOperationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit</c>.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ArchiveTransitInfo> ArchiveTransitAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns an S3 key that reads and writes this one bucket. Requires
+    /// <c>bucket:credentials_read</c> (Owner tier), not only <c>bucket:read</c>.
     /// </summary>
     /// <remarks>
-    /// Idempotent, like the static secret it replaces: the identity and its key
-    /// are ensured, not recreated, so a repeat call returns the SAME credential
-    /// until it is rotated or revoked.
+    /// Idempotent: a repeat call returns the same credential until it is rotated or
+    /// revoked.
     /// </remarks>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
@@ -308,23 +374,20 @@ public interface IBucketsApi
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>
-    /// Removes the bucket's tags. With the zone's tagging available the tag set
-    /// is emptied; with it unavailable (a create-time tag set the zone refused)
-    /// the setting is removed altogether, so the bucket's other changes stop
-    /// waiting on it.
-    /// </summary>
+    /// <summary>Calls <c>POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers</c>.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="transferObjectsRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task DeleteTagsAsync(
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BucketArchiveOperation> CreateObjectTransferAsync(
         Guid harborId,
         string bucketName,
+        TransferObjectsRequest transferObjectsRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -375,6 +438,9 @@ public interface IBucketsApiWithRawResponse
     /// <summary>The <c>objects</c> operations, returning the status and headers of the response with its body.</summary>
     IBucketsObjectsApiWithRawResponse Objects { get; }
 
+    /// <summary>The <c>tags</c> operations, returning the status and headers of the response with its body.</summary>
+    IBucketsTagsApiWithRawResponse Tags { get; }
+
     /// <summary><see cref="IBucketsApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -414,11 +480,13 @@ public interface IBucketsApiWithRawResponse
     /// <summary><see cref="IBucketsApi.DeleteAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse> DeleteAsync(
         Guid harborId,
         string bucketName,
+        BucketsDeleteOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -493,6 +561,20 @@ public interface IBucketsApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
+    /// <summary><see cref="IBucketsApi.ArchiveImportPartUrlsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="signArchivePartUrlsRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ArchivePartUrls>> ArchiveImportPartUrlsAsync(
+        Guid harborId,
+        string bucketName,
+        SignArchivePartUrlsRequest signArchivePartUrlsRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary><see cref="IBucketsApi.ArchiveImportPrepareAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
@@ -503,6 +585,32 @@ public interface IBucketsApiWithRawResponse
         Guid harborId,
         string bucketName,
         PrepareArchiveImportRequest prepareArchiveImportRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IBucketsApi.DeleteArchiveImportUploadAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="uploadOperationId">The <c>upload_operation_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse> DeleteArchiveImportUploadAsync(
+        Guid harborId,
+        string bucketName,
+        Guid uploadOperationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IBucketsApi.ArchiveTransitAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ArchiveTransitInfo>> ArchiveTransitAsync(
+        Guid harborId,
+        string bucketName,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -583,14 +691,16 @@ public interface IBucketsApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IBucketsApi.DeleteTagsAsync"/>, with the status and headers of the response.</summary>
+    /// <summary><see cref="IBucketsApi.CreateObjectTransferAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="transferObjectsRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> DeleteTagsAsync(
+    Task<ApiResponse<BucketArchiveOperation>> CreateObjectTransferAsync(
         Guid harborId,
         string bucketName,
+        TransferObjectsRequest transferObjectsRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -630,6 +740,7 @@ public sealed partial class BucketsApi : IBucketsApi
         WithRawResponse = new(transport);
         ArchiveOperations = new(transport);
         Objects = new(transport);
+        Tags = new(transport);
     }
 
     /// <inheritdoc cref="IBucketsApi.WithRawResponse"/>
@@ -646,6 +757,11 @@ public sealed partial class BucketsApi : IBucketsApi
     public BucketsObjectsApi Objects { get; }
 
     IBucketsObjectsApi IBucketsApi.Objects => Objects;
+
+    /// <inheritdoc cref="IBucketsApi.Tags"/>
+    public BucketsTagsApi Tags { get; }
+
+    IBucketsTagsApi IBucketsApi.Tags => Tags;
 
     /// <inheritdoc/>
     public async Task<List<HfBucketView>> ListAsync(
@@ -693,9 +809,10 @@ public sealed partial class BucketsApi : IBucketsApi
     public Task DeleteAsync(
         Guid harborId,
         string bucketName,
+        BucketsDeleteOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
-    ) => WithRawResponse.DeleteAsync(harborId, bucketName, requestOptions, cancellationToken);
+    ) => WithRawResponse.DeleteAsync(harborId, bucketName, options, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
     public async Task<HfBucketView> UpdateAsync(
@@ -775,6 +892,27 @@ public sealed partial class BucketsApi : IBucketsApi
         );
 
     /// <inheritdoc/>
+    public async Task<ArchivePartUrls> ArchiveImportPartUrlsAsync(
+        Guid harborId,
+        string bucketName,
+        SignArchivePartUrlsRequest signArchivePartUrlsRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ArchiveImportPartUrlsAsync(
+                harborId,
+                bucketName,
+                signArchivePartUrlsRequest,
+                requestOptions,
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
     public async Task<PrepareArchiveImportResponse> ArchiveImportPrepareAsync(
         Guid harborId,
         string bucketName,
@@ -791,6 +929,36 @@ public sealed partial class BucketsApi : IBucketsApi
                 requestOptions,
                 cancellationToken
             )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public Task DeleteArchiveImportUploadAsync(
+        Guid harborId,
+        string bucketName,
+        Guid uploadOperationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        WithRawResponse.DeleteArchiveImportUploadAsync(
+            harborId,
+            bucketName,
+            uploadOperationId,
+            requestOptions,
+            cancellationToken
+        );
+
+    /// <inheritdoc/>
+    public async Task<ArchiveTransitInfo> ArchiveTransitAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ArchiveTransitAsync(harborId, bucketName, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -882,12 +1050,19 @@ public sealed partial class BucketsApi : IBucketsApi
     }
 
     /// <inheritdoc/>
-    public Task DeleteTagsAsync(
+    public async Task<BucketArchiveOperation> CreateObjectTransferAsync(
         Guid harborId,
         string bucketName,
+        TransferObjectsRequest transferObjectsRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
-    ) => WithRawResponse.DeleteTagsAsync(harborId, bucketName, requestOptions, cancellationToken);
+    )
+    {
+        var response = await WithRawResponse
+            .CreateObjectTransferAsync(harborId, bucketName, transferObjectsRequest, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 
     /// <inheritdoc/>
     public async Task<BucketVersioningResponse> RetrieveVersioningAsync(
@@ -929,6 +1104,7 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
         _transport = transport;
         ArchiveOperations = new(transport);
         Objects = new(transport);
+        Tags = new(transport);
     }
 
     /// <inheritdoc cref="IBucketsApiWithRawResponse.ArchiveOperations"/>
@@ -940,6 +1116,11 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
     public BucketsObjectsApiWithRawResponse Objects { get; }
 
     IBucketsObjectsApiWithRawResponse IBucketsApiWithRawResponse.Objects => Objects;
+
+    /// <inheritdoc cref="IBucketsApiWithRawResponse.Tags"/>
+    public BucketsTagsApiWithRawResponse Tags { get; }
+
+    IBucketsTagsApiWithRawResponse IBucketsApiWithRawResponse.Tags => Tags;
 
     /// <inheritdoc/>
     public Task<ApiResponse<List<HfBucketView>>> ListAsync(
@@ -1045,6 +1226,7 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
     public Task<ApiResponse> DeleteAsync(
         Guid harborId,
         string bucketName,
+        BucketsDeleteOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
@@ -1071,6 +1253,7 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
             new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
+        request.AddQuery("delete_contents", options?.DeleteContents);
         return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 
@@ -1142,6 +1325,8 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(archiveExportRequest, HyperfluidJsonContext.Default.ArchiveExportRequest);
         return _transport.SendJsonAsync(
@@ -1181,6 +1366,9 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("413", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(archiveImportRequest, HyperfluidJsonContext.Default.ArchiveImportRequest);
         return _transport.SendJsonAsync(
@@ -1252,12 +1440,53 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("413", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(
             completeMultipartUploadRequest,
             HyperfluidJsonContext.Default.CompleteMultipartUploadRequest
         );
         return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ArchivePartUrls>> ArchiveImportPartUrlsAsync(
+        Guid harborId,
+        string bucketName,
+        SignArchivePartUrlsRequest signArchivePartUrlsRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(bucketName);
+        ArgumentNullException.ThrowIfNull(signArchivePartUrlsRequest);
+
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/archive-import/part-urls",
+            "buckets.archive_import_part_urls"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(signArchivePartUrlsRequest, HyperfluidJsonContext.Default.SignArchivePartUrlsRequest);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ArchivePartUrls,
+            requestOptions,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
@@ -1289,11 +1518,87 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("413", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(prepareArchiveImportRequest, HyperfluidJsonContext.Default.PrepareArchiveImportRequest);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.PrepareArchiveImportResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse> DeleteArchiveImportUploadAsync(
+        Guid harborId,
+        string bucketName,
+        Guid uploadOperationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(bucketName);
+
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var uploadOperationIdSegment = ApiRequest.EncodePathParam(
+            "upload_operation_id",
+            uploadOperationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Delete,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/archive-import/uploads/{uploadOperationIdSegment}",
+            "buckets.delete_archive_import_upload"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ArchiveTransitInfo>> ArchiveTransitAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(bucketName);
+
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/archive-transit",
+            "buckets.archive_transit"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ArchiveTransitInfo,
             requestOptions,
             cancellationToken
         );
@@ -1525,14 +1830,16 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse> DeleteTagsAsync(
+    public Task<ApiResponse<BucketArchiveOperation>> CreateObjectTransferAsync(
         Guid harborId,
         string bucketName,
+        TransferObjectsRequest transferObjectsRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         ArgumentException.ThrowIfNullOrEmpty(bucketName);
+        ArgumentNullException.ThrowIfNull(transferObjectsRequest);
 
         var harborIdSegment = ApiRequest.EncodePathParam(
             "harbor_id",
@@ -1542,18 +1849,24 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
             false
         );
         var request = new ApiRequest(
-            HttpMethod.Delete,
-            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/tags",
-            "buckets.delete_tags"
+            HttpMethod.Post,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/object-transfers",
+            "buckets.create_object_transfer"
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
         };
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
+        request.SetJsonBody(transferObjectsRequest, HyperfluidJsonContext.Default.TransferObjectsRequest);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BucketArchiveOperation,
+            requestOptions,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>

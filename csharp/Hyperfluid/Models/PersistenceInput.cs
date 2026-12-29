@@ -12,12 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One persistent volume attached to the container.
 /// </summary>
-/// <remarks>
-/// Lifecycle is coupled to the <c>ContainerApp</c> — deleting the app deletes the
-/// PVC, which in turn releases the PV per its StorageClass <c>reclaimPolicy</c>.
-/// <c>size</c>, <c>storageClass</c> and <c>access</c> are immutable after creation (volume
-/// expansion is out of scope for v1).
-/// </remarks>
 public sealed partial record PersistenceInput
 {
     /// <summary>The <c>access</c> property.</summary>
@@ -64,12 +58,10 @@ public sealed partial record PersistenceInput
     public string? StorageClass { get; init; }
 
     /// <summary>
-    /// Volume backend (a <c>VolumeBackend</c> id, from
-    /// <c>GET /organizations/{id}/volume-backends</c>) to place the volume on.
-    /// Omitted, the platform resolves the default at reconcile time and
-    /// nothing is stored. Mutually exclusive with <c>storage_class</c>; <c>403</c> when
-    /// the backend is not granted to the environment, <c>422</c> when it is not
-    /// ready or does not serve this volume's access mode.
+    /// Volume backend (a <c>VolumeBackend</c> id, from <c>GET /organizations/{id}/volume-backends</c>) to
+    /// place the volume on. Omitted, the platform chooses the default. Mutually exclusive with
+    /// <c>storage_class</c>; <c>403</c> when the backend is not granted to the environment, <c>422</c> when it is
+    /// not ready or does not serve this volume's access mode.
     /// </summary>
     [JsonPropertyName("volume_backend")]
     public string? VolumeBackend { get; init; }

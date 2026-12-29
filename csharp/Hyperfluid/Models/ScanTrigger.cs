@@ -5,9 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What requested a scan (DB <c>registry_scan_trigger</c> ENUM). Mirrors the
-/// <c>ScanTrigger</c> carried on the <c>RegistryScan</c> CRD (<c>hf_lib_domain_core</c>); kept
-/// as a separate console-DB enum so the domain crate takes no console dep.
+/// What requested a scan.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ScanTrigger>))]

@@ -12,12 +12,17 @@ namespace Hyperfluid;
 public sealed record KafkaServicesListOptions
 {
     /// <summary>
-    /// Maximum results (default 100).
+    /// Zero-based page (default 0).
+    /// </summary>
+    public long? Page { get; init; }
+
+    /// <summary>
+    /// Page size, clamped to 1..=200 (default 50).
     /// </summary>
     public long? Limit { get; init; }
 
     /// <summary>
-    /// Pagination offset (default 0).
+    /// Case-insensitive part of the name.
     /// </summary>
-    public long? Offset { get; init; }
+    public string? Search { get; init; }
 }

@@ -19,12 +19,10 @@ public interface IForgejoRunnersApi
     IForgejoRunnersApiWithRawResponse WithRawResponse { get; }
 
     /// <summary>
-    /// List all <c>ForgejoRunner</c> CRs for the harbor.
+    /// List the environment's Forgejo runners.
     /// </summary>
     /// <remarks>
-    /// Filters by the <c>hyperfluid.nudibranches.tech/harbor-id</c> label set on
-    /// creation, so runners from other harbors sharing the same org namespace are
-    /// excluded.
+    /// The runners of other environments are not listed.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -41,45 +39,13 @@ public interface IForgejoRunnersApi
     );
 
     /// <summary>
-    /// Create a <c>ForgejoRunner</c> CR for the harbor's forge.
+    /// Create a runner for the environment's forge. 409 if a runner with that name
+    /// already exists.
     /// </summary>
     /// <remarks>
-    /// <para>
     /// The forge coordinates are resolved automatically from <c>harbor_id</c> —
     /// the caller never supplies <c>forge_namespace</c> or <c>forge_container_app</c>
-    /// directly.  Returns 201 on success; 409 if a runner with that name already
-    /// exists in the forge namespace.
-    /// </para>
-    /// <para>
-    /// ## CI registry wiring (best-effort, console-internal)
-    /// </para>
-    /// <para>
-    /// After the CR is created the console automatically:
-    /// 1. Creates (or rotates) a harbor-scoped service account with the <c>editor</c>
-    ///    role so CI jobs can pull, push, and delete images within the harbor's
-    ///    registry projects.
-    /// 2. Sets three org-level Forgejo Actions secrets (<c>REGISTRY_HOST</c>,
-    ///    <c>REGISTRY_USERNAME</c>, <c>REGISTRY_PASSWORD</c>) so workflow steps can
-    ///    <c>docker login</c> without any manual configuration.
-    /// </para>
-    /// <para>
-    /// The registry host (<c>&lt;org&gt;.rg.&lt;base-domain&gt;</c>) is injected into
-    /// <c>spec.extra_egress_fqdns</c> so the operator's <c>CiliumNetworkPolicy</c> allows
-    /// outbound HTTPS to the registry from inside the Kata microVM.
-    /// </para>
-    /// <para>
-    /// On clusters with a private platform CA (mkcert / corporate PKI) the
-    /// operator additionally mounts the CA cert into the <c>dind</c> sidecar at
-    /// <c>/etc/docker/certs.d/&lt;registry_host&gt;/ca.crt</c>; this is driven by
-    /// <c>spec.registry_host</c> (set here) and the operator's <c>platform_ca_cert_b64</c>.
-    /// </para>
-    /// <para>
-    /// **Provisioning failures do not roll back the CR.** The runner itself is
-    /// functional regardless. If provisioning fails it is logged as a warning;
-    /// deleting and re-creating the runner retries it (idempotent via Vault).
-    /// The best-effort choice matches the operator's own pattern of decoupling
-    /// CR creation from reconciliation: the CR is the authority, wiring is async.
-    /// </para>
+    /// directly.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -100,10 +66,10 @@ public interface IForgejoRunnersApi
     );
 
     /// <summary>
-    /// Get a single <c>ForgejoRunner</c> CR by name.
+    /// Get a Forgejo runner by name.
     /// </summary>
     /// <remarks>
-    /// Useful for polling status while the operator provisions the runner.
+    /// Useful for polling status while the platform provisions the runner.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -122,12 +88,10 @@ public interface IForgejoRunnersApi
     );
 
     /// <summary>
-    /// Delete a <c>ForgejoRunner</c> CR by name.
+    /// Delete a Forgejo runner by name.
     /// </summary>
     /// <remarks>
-    /// Idempotent: returns 204 even when the CR does not exist (already deleted or
-    /// never created).  The operator's finalizer will clean up the Pod and
-    /// <c>CiliumNetworkPolicy</c> before the CR is fully removed.
+    /// Idempotent: returns 204 even when the runner does not exist.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -145,13 +109,12 @@ public interface IForgejoRunnersApi
     );
 
     /// <summary>
-    /// Partially update a <c>ForgejoRunner</c> CR.
+    /// Partially update a Forgejo runner.
     /// </summary>
     /// <remarks>
-    /// Only the fields present in the body are written. Sizing and label changes
-    /// roll the runner Deployment; egress changes re-render the network policy in
-    /// place. The platform registry host stays in <c>extra_egress_fqdns</c> whatever the
-    /// caller sends, and every attached allow-list must exist in this harbor.
+    /// Only the fields present in the body are written. A sizing or label change restarts the
+    /// runner; an egress change applies in place. Every newly attached egress list must exist
+    /// in this environment.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>

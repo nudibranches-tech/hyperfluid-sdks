@@ -31,7 +31,7 @@ public sealed record SecretsListOptions
 
     /// <summary>
     /// <c>user</c> keeps the secrets people created; <c>platform</c> keeps the
-    /// credentials the operator provisions for platform services (DBaaS, Ceph,
+    /// credentials provisioned for platform services (databases, object storage,
     /// KV cache, mail). Omitted = both.
     /// </summary>
     public SecretOrigin? Origin { get; init; }

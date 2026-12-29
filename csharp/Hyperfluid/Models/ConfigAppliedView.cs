@@ -13,13 +13,13 @@ namespace Hyperfluid.Models;
 public sealed partial record ConfigAppliedView
 {
     /// <summary>
-    /// The operator's message, in its own words.
+    /// The platform's message, in its own words.
     /// </summary>
     [JsonPropertyName("message")]
     public string? Message { get; init; }
 
     /// <summary>
-    /// The operator's reason code (<c>CapabilityMissing</c>, <c>VersioningNotOpen</c>,
+    /// The platform's reason code (<c>CapabilityMissing</c>, <c>VersioningNotOpen</c>,
     /// <c>InvalidConfig</c>, <c>UnknownStorageClass</c>, <c>ObjectLockNotOpen</c>,
     /// <c>ObjectLockNotEnabledAtCreation</c>, <c>&lt;Kind&gt;NotApplied</c>, <c>QuotaNotApplied</c>,
     /// <c>BackendNotReady</c>...). Absent when nothing names one.

@@ -135,6 +135,7 @@ public interface IAirflowsApi
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
@@ -142,6 +143,7 @@ public interface IAirflowsApi
     Task<List<AirflowResponse>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        AirflowsListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -264,11 +266,13 @@ public interface IAirflowsApiWithRawResponse
     /// <summary><see cref="IAirflowsApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<List<AirflowResponse>>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        AirflowsListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -400,12 +404,13 @@ public sealed partial class AirflowsApi : IAirflowsApi
     public async Task<List<AirflowResponse>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        AirflowsListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         var response = await WithRawResponse
-            .ListAsync(organizationId, harborId, requestOptions, cancellationToken)
+            .ListAsync(organizationId, harborId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -721,6 +726,7 @@ public sealed class AirflowsApiWithRawResponse : IAirflowsApiWithRawResponse
     public Task<ApiResponse<List<AirflowResponse>>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        AirflowsListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
@@ -749,6 +755,7 @@ public sealed class AirflowsApiWithRawResponse : IAirflowsApiWithRawResponse
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
+        request.AddQuery("slug", options?.Slug);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.JsonListAirflowResponse,

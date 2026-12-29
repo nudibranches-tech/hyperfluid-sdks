@@ -13,10 +13,6 @@ namespace Hyperfluid.Models;
 /// Audit payload for an import started into a managed PostgreSQL instance.
 /// The actor is the enclosing request's <c>oauth_id</c>.
 /// </summary>
-/// <remarks>
-/// Identifies what was loaded and as whom; never the object's contents or a
-/// presigned URL.
-/// </remarks>
 public sealed partial record ManagedPostgresqlImportCreatedLog
 {
     /// <summary>The <c>bucket_name</c> property.</summary>

@@ -10,23 +10,27 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The channels a desktop is created with. Both are off unless the
-/// organization's matching security rule allows them and the caller asks.
+/// The channel opt-outs a desktop is created with. The
+/// organization's channel rule decides what a session gets; a desktop can only
+/// turn a channel off, for good.
 /// </summary>
 public sealed partial record CreateVirtualMachineDesktopBody
 {
     /// <summary>
-    /// Clipboard redirection between the browser and the desktop. Absent is
-    /// off. <c>true</c> is refused with 422 <c>DESKTOP_POLICY_FORBIDS</c> while the
-    /// <c>virtual_desktops_clipboard</c> rule is off.
+    /// <c>false</c> keeps the clipboard off on this desktop whatever the
+    /// organization allows. Absent (or <c>true</c>) follows the organization's
+    /// channel rule. <c>true</c> is refused with 422 <c>DESKTOP_POLICY_FORBIDS</c> while
+    /// the <c>virtual_desktops_clipboard</c> security rule is off.
     /// </summary>
     [JsonPropertyName("clipboard")]
     public bool? Clipboard { get; init; }
 
     /// <summary>
-    /// File transfer between the browser and the desktop. Absent is off.
-    /// <c>true</c> is refused with 422 <c>DESKTOP_POLICY_FORBIDS</c> while the
-    /// <c>virtual_desktops_file_transfer</c> rule is off.
+    /// <c>false</c> keeps file transfer and the shared folder off on this desktop
+    /// whatever the organization allows. Absent (or <c>true</c>) follows the
+    /// organization's channel rule. <c>true</c> is refused with 422
+    /// <c>DESKTOP_POLICY_FORBIDS</c> while the <c>virtual_desktops_file_transfer</c>
+    /// security rule is off.
     /// </summary>
     [JsonPropertyName("file_transfer")]
     public bool? FileTransfer { get; init; }

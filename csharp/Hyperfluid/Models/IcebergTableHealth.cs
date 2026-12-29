@@ -12,11 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One table, measured and graded.
 /// </summary>
-/// <remarks>
-/// The raw measurement travels with the verdict on purpose: a badge nobody can
-/// check is a badge nobody believes, and the numbers are what make "compact
-/// this" an argument rather than an instruction.
-/// </remarks>
 public sealed partial record IcebergTableHealth
 {
     /// <summary>
@@ -59,11 +54,6 @@ public sealed partial record IcebergTableHealth
     /// <summary>
     /// Whether the catalog's maintenance schedule would touch this table.
     /// </summary>
-    /// <remarks>
-    /// A fragmented table its own schedule excludes is the finding nobody goes
-    /// looking for: the maintenance page says everything succeeded, because
-    /// everything it was allowed to touch did.
-    /// </remarks>
     [JsonPropertyName("in_maintenance_scope")]
     public required bool InMaintenanceScope { get; init; }
 

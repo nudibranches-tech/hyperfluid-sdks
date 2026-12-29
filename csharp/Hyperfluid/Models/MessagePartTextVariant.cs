@@ -15,8 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record MessagePartTextVariant
 {
     /// <summary>
-    /// opencode part id (<c>prt_...</c>). Optional for back-compat: rows from an
-    /// older BFF omit it and the reducer falls back to append-only ordering.
+    /// opencode part id (<c>prt_...</c>).
     /// </summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }

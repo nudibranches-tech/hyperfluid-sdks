@@ -45,7 +45,7 @@ public sealed partial record CreateWorkstationTemplateRequest
     public string? Language { get; init; }
 
     /// <summary>
-    /// Desired CRD name (ASCII, slugified by the server). When absent, the
+    /// Desired name (ASCII, slugified by the server). When absent, the
     /// server generates a name from <c>displayName</c>.
     /// </summary>
     [JsonPropertyName("name")]

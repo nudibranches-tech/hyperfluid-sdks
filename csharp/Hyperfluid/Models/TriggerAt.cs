@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// When a manual run of a pipeline starts (ADR-0084 D17).
+/// When a manual run of a pipeline starts.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<TriggerAt>))]

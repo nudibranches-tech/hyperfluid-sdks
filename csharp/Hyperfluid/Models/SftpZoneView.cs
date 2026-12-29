@@ -19,16 +19,14 @@ public sealed partial record SftpZoneView
     public SftpClientAddress? ClientAddress { get; init; }
 
     /// <summary>
-    /// <c>SftpReady</c> and <c>SftpExposed</c>, when the operator has set them.
+    /// <c>SftpReady</c> and <c>SftpExposed</c>, when the platform has set them.
     /// </summary>
     [JsonPropertyName("conditions")]
     public required IReadOnlyList<SftpConditionView> Conditions { get; init; }
 
     /// <summary>
-    /// Whether the partner's client must pin 32 KiB reads (<c>sftp -B 32768</c>):
-    /// an SFTP s0 below 0.8.0 stalls a download past about 25 MB at OpenSSH's
-    /// default read size. True while the operator has not stamped the zone's
-    /// SFTP release (<c>status.sftpRelease</c>), since the console cannot tell.
+    /// Whether the partner's client must pin 32 KiB reads (<c>sftp -B 32768</c>): without it, a download
+    /// past about 25 MB stalls. True while the platform does not know the zone's SFTP release.
     /// </summary>
     [JsonPropertyName("downloads_need_small_reads")]
     public required bool DownloadsNeedSmallReads { get; init; }
@@ -57,9 +55,8 @@ public sealed partial record SftpZoneView
     public required IReadOnlyList<string> HostKeyFingerprints { get; init; }
 
     /// <summary>
-    /// Whether <c>ssh-keyscan</c> reads this zone's host keys: an SFTP s0 below
-    /// 0.8.0 closes its connection before sending one. False while the
-    /// release is not stamped.
+    /// Whether <c>ssh-keyscan</c> reads this zone's host keys. False while the zone's SFTP release is
+    /// not known.
     /// </summary>
     [JsonPropertyName("host_keys_scannable")]
     public required bool HostKeysScannable { get; init; }

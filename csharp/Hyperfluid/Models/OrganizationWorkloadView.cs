@@ -29,10 +29,8 @@ public sealed partial record OrganizationWorkloadView
     public required OrgPosture Posture { get; init; }
 
     /// <summary>
-    /// Org/bucket-scoped: <c>%</c> of THIS view's own distinct digests currently
-    /// <c>Fresh</c> under the org's effective interval (mirrors the platform-wide
-    /// <c>WorkloadSecurityTiles::scanned_within_schedule_pct</c>, narrowed to this
-    /// view).
+    /// Percentage of the images in this view whose last scan is recent enough for the
+    /// organization's scan interval.
     /// </summary>
     [JsonPropertyName("scanned_within_schedule_pct")]
     public required double ScannedWithinSchedulePct { get; init; }

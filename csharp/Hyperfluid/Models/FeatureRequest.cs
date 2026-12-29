@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A product (an [<c>OrgFeature</c>]) the organization does not have yet.
+/// A product (an <c>OrgFeature</c>) the organization does not have yet.
 /// </summary>
 public sealed partial record FeatureRequest
 {

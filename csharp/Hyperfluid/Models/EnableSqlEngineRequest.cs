@@ -12,12 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Request body for <c>POST /api/v1/harbors/{harbor_id}/sql-engine/enable</c>.
 /// </summary>
-/// <remarks>
-/// Creates a TrinoInternal DataDock CRD and (optionally) a demo Iceberg
-/// catalog + backing HFBucket in one declarative shot. Returns immediately;
-/// the operator reconciles all three CRDs in dependency order without any
-/// synchronous wait from the console.
-/// </remarks>
 public sealed partial record EnableSqlEngineRequest
 {
     /// <summary>
@@ -37,19 +31,9 @@ public sealed partial record EnableSqlEngineRequest
     public string? CatalogName { get; init; }
 
     /// <summary>
-    /// Whether the operator publishes an internet-facing Ingress in front of
-    /// the new cluster's Trino coordinator.
+    /// Whether the new cluster's Trino endpoint is reachable from the internet.
+    /// Absent takes the platform default (exposed); <c>false</c> creates it private.
     /// </summary>
-    /// <remarks>
-    /// Absent (the default) leaves <c>spec.config.expose_to_internet</c> out of the
-    /// DataDock CR entirely, so the operator resolves the platform default —
-    /// exposed — at reconcile time and the resolved value is never frozen into
-    /// the spec (CLAUDE.md). <c>false</c> creates the cluster private: Trino is
-    /// reachable in-cluster only (Bifrost, Petite Requête, pipelines), with no
-    /// public route ever published, which is why this belongs on the create
-    /// call rather than a follow-up <c>PUT .../internet-exposure</c> that would race
-    /// the first reconcile. Flippable afterwards from that same endpoint.
-    /// </remarks>
     [JsonPropertyName("expose_to_internet")]
     public bool? ExposeToInternet { get; init; }
 
@@ -68,19 +52,16 @@ public sealed partial record EnableSqlEngineRequest
     public bool? SeedDemoCatalog { get; init; }
 
     /// <summary>
-    /// K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock
-    /// CRD name and as the <c>data_dock_ref</c> in the TrinoCatalog.
+    /// K8s-safe slug (lowercase alphanumeric + hyphens).
     /// </summary>
     [JsonPropertyName("slug")]
     public required string Slug { get; init; }
 
     /// <summary>
-    /// Volume backend (a <c>VolumeBackend</c> id, from
-    /// <c>GET /organizations/{id}/volume-backends?product=Trino</c>) the cluster's
-    /// Trino volume sits on. Absent, the platform resolves the default when
-    /// the cluster is reconciled and nothing is stored in the DataDock spec.
-    /// <c>403</c> when the backend is not granted to the environment, <c>422</c> when
-    /// it is not ready or cannot serve a <c>ReadWriteOnce</c> filesystem volume.
+    /// Volume backend (a <c>VolumeBackend</c> id, from <c>GET
+    /// /organizations/{id}/volume-backends?product=Trino</c>) the cluster's Trino volume sits on.
+    /// Absent, the platform chooses the default. <c>403</c> when the backend is not granted to the
+    /// environment, <c>422</c> when it is not ready or cannot serve a <c>ReadWriteOnce</c> filesystem volume.
     /// </summary>
     [JsonPropertyName("volume_backend")]
     public string? VolumeBackend { get; init; }

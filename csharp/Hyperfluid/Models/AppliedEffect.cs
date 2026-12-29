@@ -6,7 +6,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// What applying an approved permission or role request did to the access of
-/// the requester (ADR-0077 cycle 2, B6). Stored in <c>requests.result</c> as
+/// the requester. Stored in <c>requests.result</c> as
 /// <c>applied_effect</c>, so the response tells the truth instead of the console
 /// recomputing it from the clock.
 /// </summary>

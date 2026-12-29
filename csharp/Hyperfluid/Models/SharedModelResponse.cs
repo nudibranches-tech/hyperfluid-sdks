@@ -44,8 +44,7 @@ public sealed partial record SharedModelResponse
     /// Decision surfaces the serving declares (<c>systemone</c>, <c>chat-logprobs</c>,
     /// <c>score</c>); a decision flavor carries its active target's. Empty for a
     /// model that declares none — a generation model still answers decisions
-    /// through <c>chat-logprobs</c> without declaring it. <c>serde(default)</c> so a
-    /// gateway that predates decision models parses as "none declared".
+    /// through <c>chat-logprobs</c> without declaring it.
     /// </summary>
     [JsonPropertyName("decision_surfaces")]
     public IReadOnlyList<DecisionSurface>? DecisionSurfaces { get; init; }
@@ -53,8 +52,7 @@ public sealed partial record SharedModelResponse
     /// <summary>
     /// The effort that runs when a request names none, one of
     /// <c>reasoning_efforts</c>; a flavor carries its active target's. <c>null</c> when
-    /// the model declares no default. <c>serde(default)</c> for a gateway that
-    /// predates the field.
+    /// the model declares no default.
     /// </summary>
     [JsonPropertyName("default_reasoning_effort")]
     public string? DefaultReasoningEffort { get; init; }
@@ -73,9 +71,16 @@ public sealed partial record SharedModelResponse
     public required int Gpu { get; init; }
 
     /// <summary>
+    /// Input modalities the serving accepts (<c>text</c>, <c>image</c>, <c>audio</c>,
+    /// <c>video</c>); a flavor carries its active target's. Empty = text only.
+    /// </summary>
+    [JsonPropertyName("input_modalities")]
+    public IReadOnlyList<string>? InputModalities { get; init; }
+
+    /// <summary>
     /// <c>"model"</c> for a raw shared model, <c>"flavor"</c> for a platform-owned
-    /// <c>ModelFlavor</c> binding (ADR-0032). Existing entries carry <c>kind:
-    /// "model"</c> and <c>None</c> for the fields below, so this stays
+    /// <c>ModelFlavor</c> binding. Existing entries carry <c>kind:
+    /// "model"</c> and absent for the fields below, so this stays
     /// backward-compatible for callers that don't know about flavors yet.
     /// </summary>
     [JsonPropertyName("kind")]
@@ -83,8 +88,7 @@ public sealed partial record SharedModelResponse
 
     /// <summary>
     /// Output limit the serving reports to clients (a flavor carries its
-    /// active target's); <c>null</c> when unknown. <c>serde(default)</c> for a gateway
-    /// that predates the field.
+    /// active target's); <c>null</c> when unknown.
     /// </summary>
     [JsonPropertyName("max_output_tokens")]
     public int? MaxOutputTokens { get; init; }
@@ -129,16 +133,14 @@ public sealed partial record SharedModelResponse
 
     /// <summary>
     /// Quantization label of the served weights (<c>FP8</c>, <c>AWQ</c>, <c>Q4_K_M</c>…); a
-    /// flavor carries its active target's. <c>null</c> when unknown. <c>serde(default)</c>
-    /// for a gateway that predates the field.
+    /// flavor carries its active target's. <c>null</c> when unknown.
     /// </summary>
     [JsonPropertyName("quantization")]
     public string? Quantization { get; init; }
 
     /// <summary>
     /// Reasoning efforts the serving declares (a flavor carries its active
-    /// target's); empty = no effort menu. <c>serde(default)</c> for a gateway that
-    /// predates the field.
+    /// target's); empty = no effort menu.
     /// </summary>
     [JsonPropertyName("reasoning_efforts")]
     public IReadOnlyList<string>? ReasoningEfforts { get; init; }
@@ -159,7 +161,9 @@ public sealed partial record SharedModelResponse
 
     /// <summary>
     /// Inference engine (<c>vllm</c>, <c>sglang</c>, <c>tgi</c>, …), <c>external</c> for a model
-    /// hosted off-cluster, or <c>unknown</c> when the serving's spec names none.
+    /// hosted off-cluster, <c>declared</c> for a model only declared inference
+    /// backends serve (federation on), <c>flavor</c> for a flavor row, or <c>unknown</c>
+    /// when the serving's spec names none.
     /// </summary>
     [JsonPropertyName("runtime")]
     public required string Runtime { get; init; }
@@ -167,21 +171,6 @@ public sealed partial record SharedModelResponse
     /// <summary>
     /// Whether the platform can actually serve traffic to this model.
     /// </summary>
-    /// <remarks>
-    /// <para>
-    /// The default is <c>true</c>, NOT <c>serde</c>'s default for a <c>bool</c>. This struct
-    /// also parses the gateway's catalog JSON, and during a rollout the
-    /// gateway may still be a build that predates the field: defaulting to
-    /// <c>false</c> there would mark every model unservable at once and empty every
-    /// picker in the console. "Assume usable unless told otherwise" is the
-    /// only safe direction for a compatibility default.
-    /// </para>
-    /// <para>
-    /// This is a read-only response DTO, not a CRD spec — the platform rule
-    /// against persisting a default into a <c>spec</c> does not apply: nothing here
-    /// is ever written back to Kubernetes.
-    /// </para>
-    /// </remarks>
     [JsonPropertyName("servable")]
     public bool? Servable { get; init; }
 
@@ -218,7 +207,7 @@ public sealed partial record SharedModelResponse
     /// <summary>
     /// Stable machine code for why not (<c>unsupported_protocol</c> /
     /// <c>unknown_protocol</c>), <c>null</c> when <c>servable</c>. The console translates the
-    /// code; the operator branches on it.
+    /// code; the platform branches on it.
     /// </summary>
     [JsonPropertyName("unservable_reason")]
     public string? UnservableReason { get; init; }
@@ -240,6 +229,7 @@ public sealed partial record SharedModelResponse
         && global::Hyperfluid.Equality.Equal(DefaultReasoningEffort, other.DefaultReasoningEffort)
         && global::Hyperfluid.Equality.Equal(Endpoint, other.Endpoint)
         && global::Hyperfluid.Equality.Equal(Gpu, other.Gpu)
+        && global::Hyperfluid.Equality.Equal(InputModalities, other.InputModalities)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(MaxOutputTokens, other.MaxOutputTokens)
         && global::Hyperfluid.Equality.Equal(MaxReplicas, other.MaxReplicas)
@@ -276,6 +266,7 @@ public sealed partial record SharedModelResponse
         hash.Add(global::Hyperfluid.Equality.Hash(DefaultReasoningEffort));
         hash.Add(global::Hyperfluid.Equality.Hash(Endpoint));
         hash.Add(global::Hyperfluid.Equality.Hash(Gpu));
+        hash.Add(global::Hyperfluid.Equality.Hash(InputModalities));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxOutputTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxReplicas));

@@ -27,7 +27,7 @@ public sealed partial record DesignView
     public DesignSystemFact? DesignSystem { get; init; }
 
     /// <summary>
-    /// Pages the last crawl of the app found (Describe what's built); <c>None</c>: never crawled.
+    /// Pages the last crawl of the app found (Describe what's built); absent: never crawled.
     /// </summary>
     [JsonPropertyName("discovered_pages")]
     public int? DiscoveredPages { get; init; }

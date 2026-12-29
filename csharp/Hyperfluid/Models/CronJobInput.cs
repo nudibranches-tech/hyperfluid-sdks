@@ -15,10 +15,6 @@ namespace Hyperfluid.Models;
 /// be exposed to the internet, and have neither autoscaling, custom domains, a
 /// health check nor metrics.
 /// </summary>
-/// <remarks>
-/// Every field but <c>schedule</c> is optional and, when left out, takes the platform
-/// default at reconcile time (<c>Forbid</c>, 1 retry, no deadline, not suspended).
-/// </remarks>
 public sealed partial record CronJobInput
 {
     /// <summary>

@@ -69,7 +69,7 @@ public class RegistryViewsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"approximate_size_bytes\":-9007199254740993,\"byte_usage_pending\":true,\"projects\":[{\"approximate_size_bytes\":9007199254740993,\"project\":\"sample\",\"repository_count\":9007199254740993,\"tag_count\":-9007199254740993}],\"repository_count\":-9007199254740993,\"tag_count\":9007199254740993}"
+            "{\"approximate_size_bytes\":-9007199254740993,\"byte_usage_pending\":true,\"projects\":[{\"approximate_size_bytes\":-9007199254740993,\"project\":\"sample\",\"repository_count\":9007199254740993,\"tag_count\":9007199254740993}],\"repository_count\":-9007199254740993,\"tag_count\":-9007199254740993}"
         );
         await mock.Client.RegistryViews.RetrieveOrganizationHarborRegistryUsageAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

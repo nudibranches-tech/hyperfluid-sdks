@@ -22,19 +22,6 @@ public sealed partial record AskAiAgentRequest
     /// Conversation this question belongs to, so the agent can answer with the
     /// history of the exchange rather than treating every message as the first.
     /// </summary>
-    /// <remarks>
-    /// <para>
-    /// Omit it to start a new conversation — the response carries the id that was
-    /// minted, and sending it back on the next question continues the thread. Mail
-    /// needs no equivalent: it derives its conversation from the message headers.
-    /// </para>
-    /// <para>
-    /// This id IS the conversation's key: the same value comes back from
-    /// <c>GET …/sessions</c> and addresses the transcript and delete routes. Typed as a
-    /// <c>Uuid</c> so a value the read routes could not accept is rejected here rather
-    /// than reaching the agent.
-    /// </para>
-    /// </remarks>
     [JsonPropertyName("session_id")]
     public Guid? SessionId { get; init; }
 

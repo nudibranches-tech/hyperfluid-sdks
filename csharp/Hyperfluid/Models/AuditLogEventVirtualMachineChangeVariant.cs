@@ -12,7 +12,7 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// A principal changed a virtual machine's configuration through the
 /// console: staged a hardware or layout change, requested the restart that
-/// applies it, discarded it, or released the root disk (ADR-0079).
+/// applies it, discarded it, or released the root disk.
 /// </summary>
 public sealed partial record AuditLogEventVirtualMachineChangeVariant
 {

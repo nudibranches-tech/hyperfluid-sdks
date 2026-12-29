@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// An environment was labelled, or its discoverability changed (ADR-0077
-/// cycle 2, B22). The label is organizational metadata, never a guess.
+/// An environment was labelled, or its discoverability changed. The label is organizational metadata, never a guess.
 /// </summary>
 public sealed partial record EnvironmentClassifiedLog
 {

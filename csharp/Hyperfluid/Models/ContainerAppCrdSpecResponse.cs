@@ -41,7 +41,7 @@ public sealed partial record ContainerAppCrdSpecResponse
     /// The free burst above the sold envelope, in millicores
     /// (<c>cpu_limit millis - entitlement_cpu_millis</c>), read directly off the live
     /// <c>cpu_limit</c>/entitlement — not re-derived from <c>CaasTierConfig</c> ratios, which
-    /// would be undefined for a <c>resource_tier: null</c> app. <c>None</c> when the spec
+    /// would be undefined for a <c>resource_tier: null</c> app. Absent when the spec
     /// renders no explicit CPU limit (nothing to compute a ceiling from) or failed
     /// to parse.
     /// </summary>
@@ -74,18 +74,21 @@ public sealed partial record ContainerAppCrdSpecResponse
     [JsonPropertyName("custom_domains")]
     public required IReadOnlyList<CustomDomainResponse> CustomDomains { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
+    /// <summary>The <c>egress_status</c> property.</summary>
+    [JsonPropertyName("egress_status")]
+    public WorkloadEgressStatus? EgressStatus { get; init; }
+
     /// <summary>The <c>enabled</c> property.</summary>
     [JsonPropertyName("enabled")]
     public required bool Enabled { get; init; }
 
     /// <summary>
-    /// What this app's live CRD spec sells, in millicores — <c>resources.entitlement.cpu</c>
-    /// via <c>footprint_from_spec</c> (ADR-0012 <c>× replicas</c>), with the same pre-#3628
-    /// fallback to <c>resources.requests.cpu</c> <c>footprint_from_spec</c> applies. Populated
-    /// even when <c>resource_tier</c> is <c>None</c> (a legacy CRD or a custom entitlement that
-    /// doesn't match any tier on the table exactly) — self-sufficient for the detail
-    /// screen so it never has to invent a sold number from the catalog (#3631).
-    /// <c>None</c> only when the live spec itself failed to parse.
+    /// CPU this app is sold, in millicores, for all its replicas. Set even when <c>resource_tier</c> is
+    /// absent. Absent only when the live spec cannot be read.
     /// </summary>
     [JsonPropertyName("entitlement_cpu_millis")]
     public long? EntitlementCpuMillis { get; init; }
@@ -95,21 +98,20 @@ public sealed partial record ContainerAppCrdSpecResponse
     public required IReadOnlyList<EnvVarSpecResponse> Env { get; init; }
 
     /// <summary>
-    /// Whether internet-facing routes are enabled for this app. Reflects the live CRD
-    /// value so the edit dialog can prefill the current state.
+    /// Whether internet-facing routes are enabled for this app.
     /// </summary>
     [JsonPropertyName("expose_to_internet")]
     public required bool ExposeToInternet { get; init; }
 
     /// <summary>
-    /// The external networks (ADR-0093) the app is attached to, as written in
+    /// The external networks the app is attached to, as written in
     /// <c>spec.network.externalNetworks</c>. Absent when none.
     /// </summary>
     [JsonPropertyName("external_networks")]
     public IReadOnlyList<ExternalNetworkAttachment>? ExternalNetworks { get; init; }
 
     /// <summary>
-    /// What the operator observes of each attachment
+    /// What the platform observes of each attachment
     /// (<c>status.externalNetworks</c>): the range carved, the pods' addresses, the
     /// rules digest and the <c>Attached</c> condition. Absent until it reports.
     /// </summary>
@@ -155,10 +157,8 @@ public sealed partial record ContainerAppCrdSpecResponse
     public required string ImageTag { get; init; }
 
     /// <summary>
-    /// Init containers, run to completion (in order) before the main
-    /// container starts. Defaults to empty so a newer hfctl (or any other
-    /// generated client) talking to a server that predates this field does
-    /// not fail to deserialize the response.
+    /// Init containers, run to completion (in order) before the main container starts. Empty when
+    /// there is none.
     /// </summary>
     [JsonPropertyName("init_containers")]
     public IReadOnlyList<InitContainerResponse>? InitContainers { get; init; }
@@ -172,7 +172,7 @@ public sealed partial record ContainerAppCrdSpecResponse
     /// Equal to <c>memory_request_bytes</c> for every tier (RAM gets no burst
     /// headroom: it is incompressible, so headroom above the reservation
     /// would only make the pod evictable under pressure); reported separately
-    /// so a spec where the two do differ is shown as it is. <c>None</c> when the
+    /// so a spec where the two do differ is shown as it is. Absent when the
     /// spec declares no memory limit or the quantity failed to parse.
     /// </summary>
     [JsonPropertyName("memory_limit_bytes")]
@@ -188,7 +188,7 @@ public sealed partial record ContainerAppCrdSpecResponse
     /// Same rationale as <c>entitlement_cpu_millis</c>: the detail screen draws
     /// live working-set bytes against this figure, so it is handed over in
     /// the metric's own unit instead of as a <c>"256Mi"</c> string the frontend
-    /// would have to parse. <c>None</c> when the spec declares no memory request
+    /// would have to parse. Absent when the spec declares no memory request
     /// or the quantity failed to parse.
     /// </summary>
     [JsonPropertyName("memory_request_bytes")]
@@ -203,8 +203,8 @@ public sealed partial record ContainerAppCrdSpecResponse
     public required IReadOnlyList<PersistenceResponse> Persistence { get; init; }
 
     /// <summary>
-    /// The placement group the owner chose (ADR-0070 D5), <c>spec.placementGroup</c>.
-    /// <c>None</c>: the app takes the defaults (where it runs is in the app's
+    /// The placement group the owner chose, <c>spec.placementGroup</c>.
+    /// Absent: the app takes the defaults (where it runs is in the app's
     /// <c>placement</c>).
     /// </summary>
     [JsonPropertyName("placement_group")]
@@ -219,11 +219,9 @@ public sealed partial record ContainerAppCrdSpecResponse
     public int? Port { get; init; }
 
     /// <summary>
-    /// Whether port forwarding (<c>spec.portForward</c>, ADR-0062) is on for this
-    /// app: principals holding <c>container_app:port_forward</c> on it can open
-    /// tunnels to its TCP ports. Tunnels open only while the platform's rules
-    /// allow them too (<c>port_forward_allowed</c>). Absent (an older console)
-    /// reads as off.
+    /// Whether port forwarding (<c>spec.portForward</c>) is on for this app: principals holding
+    /// <c>container_app:port_forward</c> on it can open tunnels to its TCP ports. Tunnels open only
+    /// while the platform's rules allow them too (<c>port_forward_allowed</c>). Absent reads as off.
     /// </summary>
     [JsonPropertyName("port_forward")]
     public bool? PortForward { get; init; }
@@ -267,18 +265,6 @@ public sealed partial record ContainerAppCrdSpecResponse
     /// verbatim as <c>resource_version</c> in PATCH requests; the server returns 409
     /// Conflict when someone else has edited the spec in the meantime.
     /// </summary>
-    /// <remarks>
-    /// It carries <c>metadata.generation</c>, not <c>metadata.resourceVersion</c>, and
-    /// the difference is the whole point: the operator writes <c>.status</c> on
-    /// every reconcile, which bumps <c>resourceVersion</c> without touching the
-    /// spec. Keying the check on <c>resourceVersion</c> meant a busy app — a
-    /// crashlooping one reconciles every few seconds — invalidated the token
-    /// between the read and the user pressing Save, so the edit was rejected
-    /// as a conflict with a change that had never happened. <c>generation</c>
-    /// advances only when <c>.spec</c> does, which is exactly the thing two editors
-    /// can race on. The field name is kept for wire compatibility; treat the
-    /// value as opaque.
-    /// </remarks>
     [JsonPropertyName("resource_version")]
     public required string ResourceVersion { get; init; }
 
@@ -302,7 +288,7 @@ public sealed partial record ContainerAppCrdSpecResponse
     public required bool TagIsFloating { get; init; }
 
     /// <summary>
-    /// Whether the app's volumes are backed up (ADR-0063 D2): its <c>volumeBackup</c> choice, or
+    /// Whether the app's volumes are backed up: its <c>volumeBackup</c> choice, or
     /// always for the source-control forge.
     /// </summary>
     [JsonPropertyName("volume_backup_enabled")]
@@ -336,6 +322,8 @@ public sealed partial record ContainerAppCrdSpecResponse
         && global::Hyperfluid.Equality.Equal(CpuRequest, other.CpuRequest)
         && global::Hyperfluid.Equality.Equal(CronJob, other.CronJob)
         && global::Hyperfluid.Equality.Equal(CustomDomains, other.CustomDomains)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
+        && global::Hyperfluid.Equality.Equal(EgressStatus, other.EgressStatus)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(EntitlementCpuMillis, other.EntitlementCpuMillis)
         && global::Hyperfluid.Equality.Equal(Env, other.Env)
@@ -390,6 +378,8 @@ public sealed partial record ContainerAppCrdSpecResponse
         hash.Add(global::Hyperfluid.Equality.Hash(CpuRequest));
         hash.Add(global::Hyperfluid.Equality.Hash(CronJob));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomDomains));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
+        hash.Add(global::Hyperfluid.Equality.Hash(EgressStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(EntitlementCpuMillis));
         hash.Add(global::Hyperfluid.Equality.Hash(Env));

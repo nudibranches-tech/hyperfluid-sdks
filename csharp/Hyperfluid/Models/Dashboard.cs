@@ -14,7 +14,7 @@ public sealed partial record Dashboard
 {
     /// <summary>
     /// The Container App this dashboard belongs to, when it charts its custom
-    /// metrics (issue #4727).
+    /// metrics.
     /// </summary>
     [JsonPropertyName("container_app_id")]
     public Guid? ContainerAppId { get; init; }
@@ -48,7 +48,7 @@ public sealed partial record Dashboard
     public required Guid OrganizationId { get; init; }
 
     /// <summary>
-    /// Auto-refresh cadence in seconds; <c>None</c> = manual only (issue #2958).
+    /// Auto-refresh cadence in seconds; absent = manual only.
     /// </summary>
     [JsonPropertyName("refresh_interval_seconds")]
     public int? RefreshIntervalSeconds { get; init; }
@@ -66,7 +66,7 @@ public sealed partial record Dashboard
     public required DateTimeOffset UpdatedAt { get; init; }
 
     /// <summary>
-    /// Dashboard-level filters (issue #2948).
+    /// Dashboard-level filters.
     /// </summary>
     [JsonPropertyName("variables")]
     public IReadOnlyList<DashboardVariable>? Variables { get; init; }

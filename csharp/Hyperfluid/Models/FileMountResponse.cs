@@ -10,12 +10,12 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A single file-mount entry returned as part of the CRD GET response.
+/// A file mounted in the app's container.
 /// </summary>
 public sealed partial record FileMountResponse
 {
     /// <summary>
-    /// Octal file mode, e.g. <c>"0644"</c>. <c>None</c> means the platform default will
+    /// Octal file mode, e.g. <c>"0644"</c>. Absent means the platform default will
     /// be used (<c>0644</c> for inline, <c>0400</c> for secret-backed).
     /// </summary>
     [JsonPropertyName("mode")]

@@ -13,13 +13,6 @@ namespace Hyperfluid.Models;
 /// A Passe-Partout secret, addressed the way the secret store addresses one:
 /// <c>organizations/{organization_id}/{secret_id}</c>.
 /// </summary>
-/// <remarks>
-/// Deliberately not <c>hf_lib_domain_core::dev_workstations::crd::ScmSecretRef</c>,
-/// which carries the same two fields for the agent's model key: that one is
-/// named for source-control credentials, lives in the workstation module, and
-/// derives neither <c>PartialEq</c> nor <c>ToSchema</c>, both of which this needs. Kept
-/// structurally identical so the two can be merged if a neutral home appears.
-/// </remarks>
 public sealed partial record SecretRef
 {
     /// <summary>The <c>organization_id</c> property.</summary>

@@ -33,9 +33,8 @@ public sealed partial record Ref
     public required string Key { get; init; }
 
     /// <summary>
-    /// ARN-style metadata accumulated per step for this ref. Append-only.
-    /// Format <c>hf:pipelines:{kind}[:{qualifier}]::{value}</c> — see
-    /// <c>crate::models::labels</c> for builders. Used by retriable steps to skip
+    /// ARN-style metadata accumulated per step for this ref. Append-only. Format
+    /// <c>hf:pipelines:{kind}[:{qualifier}]::{value}</c>. Used by retriable steps to skip
     /// already-completed work and by routing steps to record produced paths.
     /// </summary>
     [JsonPropertyName("labels")]

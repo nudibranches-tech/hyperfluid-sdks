@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// When a job's items may run: any time, or only inside the off-peak windows (ADR-0084).
+/// When a job's items may run: any time, or only inside the off-peak windows.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<LlmAsyncRunWindow>))]

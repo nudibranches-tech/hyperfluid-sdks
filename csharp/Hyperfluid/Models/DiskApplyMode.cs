@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// When a disk change reaches the guest (ADR-0079 D5).
+/// When a disk change reaches the guest.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<DiskApplyMode>))]

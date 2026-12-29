@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Audit payload of the platform uplink (ADR-0071). Rows carry no
+/// Audit payload of the platform uplink. Rows carry no
 /// organization and the nil <c>oauth_id</c>: the actor is here.
 /// </summary>
 public sealed partial record PlatformUplinkEventLog
@@ -84,7 +84,7 @@ public sealed partial record PlatformUplinkEventLog
     public int? PartCount { get; init; }
 
     /// <summary>
-    /// <c>UplinkFailure::as_str()</c>.
+    /// Why the link failed.
     /// </summary>
     [JsonPropertyName("reason")]
     public string? Reason { get; init; }

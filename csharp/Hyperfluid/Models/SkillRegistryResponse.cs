@@ -35,14 +35,13 @@ public sealed partial record SkillRegistryResponse
     public string? DisplayName { get; init; }
 
     /// <summary>
-    /// <c>null</c> for a platform registry (no DB row; address it by <c>name</c>).
+    /// <c>null</c> for a platform registry: address it by <c>name</c>.
     /// </summary>
     [JsonPropertyName("id")]
     public Guid? Id { get; init; }
 
     /// <summary>
-    /// Slug. Immutable once created: it is the CR name and the in-pod mount
-    /// directory, so renaming would move every attached workstation's path.
+    /// Slug. Immutable once created.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -55,8 +54,7 @@ public sealed partial record SkillRegistryResponse
     public required bool ReadOnly { get; init; }
 
     /// <summary>
-    /// Bumped on every mutation; stamped onto the projected CR so the operator
-    /// can tell a real change from a re-apply.
+    /// Raised on every change of the registry.
     /// </summary>
     [JsonPropertyName("revision")]
     public required long Revision { get; init; }

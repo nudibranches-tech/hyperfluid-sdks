@@ -12,28 +12,23 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Response for <c>POST /api/v1/harbors/{harbor_id}/sql-engine/enable</c>.
 /// </summary>
-/// <remarks>
-/// Returned immediately after the CRDs are applied; the operator reconciles
-/// asynchronously. <c>catalog_name</c> is <c>null</c> when <c>seed_demo_catalog</c> was
-/// <c>false</c>.
-/// </remarks>
 public sealed partial record EnableSqlEngineResponse
 {
     /// <summary>
-    /// Name of the Iceberg catalog CRD that was created, or <c>null</c> when
-    /// <c>seed_demo_catalog</c> was <c>false</c>.
+    /// Name of the Iceberg catalog that was created, or <c>null</c> when <c>seed_demo_catalog</c> was
+    /// <c>false</c>.
     /// </summary>
     [JsonPropertyName("catalog_name")]
     public string? CatalogName { get; init; }
 
     /// <summary>
-    /// Slug of the DataDock CRD that was created.
+    /// Slug of the data dock that was created.
     /// </summary>
     [JsonPropertyName("data_dock_slug")]
     public required string DataDockSlug { get; init; }
 
     /// <summary>
-    /// ADR-0048 D6/P10: set when the demo bucket name is already taken by a
+    /// Set when the demo bucket name is already taken by a
     /// DIFFERENT (harbor, zone) — the slug of the harbor that actually owns
     /// it. The demo catalog is skipped (no catalog, best-effort), but the
     /// <c>/enable</c> call itself still succeeds. <c>null</c> on a clean create, or on

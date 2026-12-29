@@ -12,13 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Result of an interactive image-pull credential test.
 /// </summary>
-/// <remarks>
-/// The endpoint always returns <c>200 OK</c> on a completed test — <c>ok</c> discriminates
-/// between a successful manifest probe and a structured registry-side failure.
-/// Surfacing failures as part of a single response shape (rather than a 4xx with
-/// a different body) keeps the generated OpenAPI client typed and lets the UI
-/// branch on <c>reason</c> without piggy-backing on HTTP status codes.
-/// </remarks>
 public sealed partial record TestImagePullResponse
 {
     /// <summary>The <c>failure</c> property.</summary>

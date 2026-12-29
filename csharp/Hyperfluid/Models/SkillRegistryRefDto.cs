@@ -17,8 +17,8 @@ namespace Hyperfluid.Models;
 public sealed partial record SkillRegistryRefDto
 {
     /// <summary>
-    /// Registry name (the CR name, and the directory it is mounted at inside the
-    /// pod: <c>/run/skills/&lt;name&gt;</c>).
+    /// Registry name, and the directory it is mounted at inside the workstation:
+    /// <c>/run/skills/&lt;name&gt;</c>.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }

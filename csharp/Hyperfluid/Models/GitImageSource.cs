@@ -12,10 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// A repository file (<c>hyperfluid.toml</c>) that declares the app's image.
 /// </summary>
-/// <remarks>
-/// Every optional field is a platform default when absent, resolved at
-/// reconcile and never written into the spec.
-/// </remarks>
 public sealed partial record GitImageSource
 {
     /// <summary>

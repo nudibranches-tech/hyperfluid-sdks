@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The service class the organization gets on one model (D8).
+/// The service class the organization gets on one model.
 /// </summary>
 public sealed partial record ModelServiceClass
 {

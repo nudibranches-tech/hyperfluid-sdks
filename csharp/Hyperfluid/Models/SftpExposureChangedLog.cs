@@ -14,17 +14,10 @@ namespace Hyperfluid.Models;
 /// once per request that moves at least one zone, before any zone is written;
 /// a request that moves none records nothing.
 /// </summary>
-/// <remarks>
-/// Zones can disagree before the change (one written by an earlier request,
-/// another not reached by the feature sync yet), so the previous exposure is
-/// recorded per zone rather than as one value. Zones already at the requested
-/// exposure are left out: they did not change.
-/// </remarks>
 public sealed partial record SftpExposureChangedLog
 {
     /// <summary>
-    /// The caller's validated Keycloak subject, the same value as the
-    /// entry's <c>oauth_id</c>.
+    /// The caller's validated identity subject, the same value as the entry's <c>oauth_id</c>.
     /// </summary>
     [JsonPropertyName("actor")]
     public required Guid Actor { get; init; }

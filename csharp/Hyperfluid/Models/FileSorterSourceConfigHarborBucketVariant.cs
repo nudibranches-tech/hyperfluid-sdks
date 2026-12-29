@@ -10,12 +10,12 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// ADR-0008 path: resolve via Harbor-scoped HFBucket CRD.
+/// A bucket of the environment, by its name.
 /// </summary>
 public sealed partial record FileSorterSourceConfigHarborBucketVariant
 {
     /// <summary>
-    /// HFBucket CRD name (must be Ready)
+    /// Name of the destination bucket (must be Ready)
     /// </summary>
     [JsonPropertyName("bucket_name")]
     public required string BucketName { get; init; }

@@ -10,15 +10,13 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The last sync of IAM grants onto the environment's Keycloak roles. The
-/// operator re-runs it on every reconcile (at least every 5 minutes), so a
-/// grant change reaches Airflow within that delay.
+/// The last sync of access grants onto the environment's Airflow roles. It runs again at least
+/// every 5 minutes, so a grant change reaches Airflow within that delay.
 /// </summary>
 public sealed partial record AirflowUiPermissionsResponse
 {
     /// <summary>
-    /// Revision of the grants now applied in Keycloak — equal to the
-    /// <c>revision</c> of the internal <c>ui-permissions</c> read at that time.
+    /// Revision of the grants Airflow now applies.
     /// </summary>
     [JsonPropertyName("applied_revision")]
     public string? AppliedRevision { get; init; }

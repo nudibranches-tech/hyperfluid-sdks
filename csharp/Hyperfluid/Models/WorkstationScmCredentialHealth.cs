@@ -39,7 +39,7 @@ public sealed partial record WorkstationScmCredentialHealth
     public required string Provider { get; init; }
 
     /// <summary>
-    /// The operator applied the last refresh request.
+    /// The platform applied the last refresh request.
     /// </summary>
     [JsonPropertyName("refresh_observed")]
     public required bool RefreshObserved { get; init; }
@@ -56,7 +56,7 @@ public sealed partial record WorkstationScmCredentialHealth
     public string? RemintError { get; init; }
 
     /// <summary>
-    /// The operator handled the last re-mint request (it may have failed: see
+    /// The platform handled the last re-mint request (it may have failed: see
     /// <c>remint_error</c>).
     /// </summary>
     [JsonPropertyName("remint_observed")]
@@ -69,7 +69,7 @@ public sealed partial record WorkstationScmCredentialHealth
     public DateTimeOffset? RemintRequestedAt { get; init; }
 
     /// <summary>
-    /// The operator recreated the pod for the last restart request.
+    /// The platform recreated the pod for the last restart request.
     /// </summary>
     [JsonPropertyName("restart_observed")]
     public required bool RestartObserved { get; init; }

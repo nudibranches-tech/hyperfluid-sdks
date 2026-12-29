@@ -15,10 +15,9 @@ namespace Hyperfluid.Models;
 public sealed partial record PlacementGroupListing
 {
     /// <summary>
-    /// The asked product takes a tenant choice (D8: virtual machines do,
-    /// dev workstations take their defaults only). <c>false</c> without a
+    /// The asked product takes a tenant choice. <c>false</c> without a
     /// product. The console shows its picker only when this is <c>true</c> and
-    /// there is more than one option (D5).
+    /// there is more than one option.
     /// </summary>
     [JsonPropertyName("choice_allowed")]
     public required bool ChoiceAllowed { get; init; }

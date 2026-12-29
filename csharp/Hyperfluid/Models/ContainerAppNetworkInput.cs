@@ -16,7 +16,7 @@ namespace Hyperfluid.Models;
 public sealed partial record ContainerAppNetworkInput
 {
     /// <summary>
-    /// The external networks (ADR-0093) the app is attached to, with the
+    /// The external networks the app is attached to, with the
     /// destinations of each it may reach. Needs <c>external_network:attach</c> on
     /// the environment whenever it is set or changed. On create, absent or
     /// empty means none. On patch, absent leaves the attachments untouched and

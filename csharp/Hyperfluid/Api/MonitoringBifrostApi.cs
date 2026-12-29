@@ -83,13 +83,6 @@ public interface IMonitoringBifrostApi
     /// Get Bifrost data-consumption top-N breakdown by table, principal,
     /// protocol, or sensitivity tier.
     /// </summary>
-    /// <remarks>
-    /// <c>dimension=tier</c> is NOT a LogsQL grouping (Bifrost events carry no
-    /// sensitivity tier — classification lives in Console/Vauban, not Bifrost):
-    /// this handler runs the <c>table</c> grouping and joins each table's tier from
-    /// <c>table_classifications_service</c> at read time (ADR-0022), bucketing any
-    /// table with no classification row as <c>"unclassified"</c> — never fabricated.
-    /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>

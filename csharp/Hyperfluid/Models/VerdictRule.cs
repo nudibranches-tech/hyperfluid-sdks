@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The detector that produced a verdict. The wire names are the <c>rule</c> column
-/// and what OPA reports in <c>agent_verdicts[&lt;subject&gt;].rule</c>.
+/// The detector that produced a verdict.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<VerdictRule>))]

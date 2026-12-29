@@ -10,11 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One image attached to a user turn. The BFF re-encodes it as the <c>data:</c>
-/// URL <c>file</c> part opencode expects — verified on opencode 1.18.18: a
-/// <c>{ type: "file", mime, filename, url: "data:&lt;mime&gt;;base64,…" }</c> part is
-/// accepted on <c>/session/{id}/message</c>, stored verbatim in the message list,
-/// and handed to the model as an image.
+/// One image attached to a user turn.
 /// </summary>
 public sealed partial record MessageAttachment
 {

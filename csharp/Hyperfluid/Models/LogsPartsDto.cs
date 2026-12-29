@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Which parts of a logs answer were computed (ADR-0064 §4.1). A part that is
+/// Which parts of a logs answer were computed. A part that is
 /// <c>skipped</c>, <c>failed</c>, <c>timeout</c> or <c>busy</c> is empty on purpose: the status is
 /// what tells "nothing matched" from "not answered".
 /// </summary>

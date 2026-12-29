@@ -284,7 +284,7 @@ public class CodeSessionsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"access\":\"limited\",\"allowed\":[\"sample\"],\"always_allowed\":[\"platform_api\"],\"blocked\":[{\"count\":-9007199254740993,\"destination\":\"sample\",\"last_seen\":\"2024-03-15T10:30:45.123+02:00\"}],\"blocked_available\":false,\"package_managers\":true,\"window_secs\":-9007199254740993}"
+            "{\"always_allowed\":[\"platform_api\"],\"blocked\":[{\"count\":-9007199254740993,\"destination\":\"sample\",\"last_seen\":\"2023-12-31T23:59:59.999-05:30\"}],\"blocked_available\":false,\"lists\":[\"sample\"],\"window_secs\":9007199254740993}"
         );
         await mock.Client.Code.Sessions.RetrieveNetworkAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -403,6 +403,29 @@ public class CodeSessionsTests
             new[]
             {
                 "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/retry",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task RetrieveShellOutput()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"cursor\":-9007199254740993,\"output\":\"sample\",\"skipped\":false}"
+        );
+        await mock.Client.Code.Sessions.RetrieveShellOutputAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "command_id"
+        );
+        Assert.Equal(
+            new[]
+            {
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/shell/command_id/output",
             },
             mock.Requests
         );

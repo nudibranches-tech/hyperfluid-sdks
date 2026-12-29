@@ -10,15 +10,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// <c>api_name</c> and <c>object_type_id</c> are deliberately absent — like
-/// [<c>ObjectType::api_name</c>] and a link's endpoints, they are the action's
-/// structural identity; retargeting is modelled as delete+recreate.
+/// Update of an action type. <c>api_name</c> and <c>object_type_id</c> cannot change: delete the action type
+/// and create another.
 /// </summary>
-/// <remarks>
-/// PATCH semantics are COALESCE-based: an absent/<c>null</c> field is left
-/// unchanged, and the nullable <c>description</c> cannot be cleared back to
-/// <c>NULL</c> via PATCH (<c>parameters</c> is not nullable — send <c>[]</c> to empty it).
-/// </remarks>
 public sealed partial record UpdateActionTypeRequest
 {
     /// <summary>The <c>description</c> property.</summary>
@@ -34,7 +28,7 @@ public sealed partial record UpdateActionTypeRequest
     public MaybeUnset<string?> DisplayName { get; init; }
 
     /// <summary>
-    /// One of [<c>ACTION_OPERATIONS</c>] when present (validated by the service).
+    /// <c>create</c>, <c>modify</c> or <c>delete</c>, when present.
     /// </summary>
     [JsonPropertyName("operation")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

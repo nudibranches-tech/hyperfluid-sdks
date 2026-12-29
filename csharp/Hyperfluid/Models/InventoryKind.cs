@@ -92,6 +92,12 @@ public readonly partial record struct InventoryKind(string Value) : IStringEnum<
     /// <summary><c>user_pool</c></summary>
     public static InventoryKind UserPool { get; } = new("user_pool");
 
+    /// <summary><c>flink_deployment</c></summary>
+    public static InventoryKind FlinkDeployment { get; } = new("flink_deployment");
+
+    /// <summary><c>stream_connector</c></summary>
+    public static InventoryKind StreamConnector { get; } = new("stream_connector");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -121,7 +127,9 @@ public readonly partial record struct InventoryKind(string Value) : IStringEnum<
                 or "volume_backup_schedule"
                 or "github_runner"
                 or "forgejo_runner"
-                or "user_pool";
+                or "user_pool"
+                or "flink_deployment"
+                or "stream_connector";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -206,6 +214,12 @@ public readonly partial record struct InventoryKind(string Value) : IStringEnum<
 
         /// <summary><c>user_pool</c></summary>
         public const string UserPool = "user_pool";
+
+        /// <summary><c>flink_deployment</c></summary>
+        public const string FlinkDeployment = "flink_deployment";
+
+        /// <summary><c>stream_connector</c></summary>
+        public const string StreamConnector = "stream_connector";
     }
 
     static InventoryKind IStringEnum<InventoryKind>.FromValue(string value) => new(value);

@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A member opened an access request (ADR-0077).
+/// A member opened an access request.
 /// </summary>
 public sealed partial record AuditLogEventAccessRequestCreatedVariant
 {

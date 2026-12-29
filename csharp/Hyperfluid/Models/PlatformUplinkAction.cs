@@ -5,8 +5,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What a [<c>PlatformUplinkEventLog</c>] records. Closed: each writer accepts
-/// one subset ([<c>Self::subset</c>]) and refuses the others.
+/// What a <c>PlatformUplinkEventLog</c> records. Closed: each writer accepts
+/// one subset (<c>subset</c>) and refuses the others.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<PlatformUplinkAction>))]

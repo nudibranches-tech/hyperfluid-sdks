@@ -25,8 +25,7 @@ public interface ILlmCreditsApi
     /// What the organization holds.
     /// </summary>
     /// <remarks>
-    /// An organization that has never been granted anything gets a zero balance
-    /// rather than a 404: holding nothing is a state, not an absence.
+    /// An organization that was never granted credits gets a zero balance, not a 404.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>

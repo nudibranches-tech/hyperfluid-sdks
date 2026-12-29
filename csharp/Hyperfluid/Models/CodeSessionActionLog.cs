@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Audit payload for a write on a Code session by someone other than its
-/// owner (ADR-0074).
+/// owner.
 /// </summary>
 public sealed partial record CodeSessionActionLog
 {

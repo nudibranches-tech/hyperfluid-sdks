@@ -10,13 +10,10 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One opencode permission request that is CURRENTLY pending (awaiting a user
-/// decision), normalized into the same <c>{ id, sessionId, action, resources }</c>
-/// shape the frontend already derives from the live <c>permission.asked</c> event
-/// stream. The list endpoint returns ALL pending requests across ALL sessions
-/// of the workstation (parent + <c>task</c> sub-agents) so the browser can reconcile
-/// prompts it never saw on the socket (reconnect, connection gap) and so a
-/// prompt is never lost.
+/// One opencode permission request that is CURRENTLY pending (awaiting a user decision), normalized
+/// into the same <c>{ id, sessionId, action, resources }</c> shape the frontend already derives from the
+/// live <c>permission.asked</c> event stream. The list returns every pending request of the workstation,
+/// across all its sessions.
 /// </summary>
 public sealed partial record PendingPermission
 {

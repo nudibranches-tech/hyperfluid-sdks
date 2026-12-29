@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// How an environment was labelled by the organization (D-C2-13). Production
+/// How an environment was labelled by the organization. Production
 /// is a label, never a guess: until an organization labels it, an environment
 /// is <c>unlabelled</c>.
 /// </summary>

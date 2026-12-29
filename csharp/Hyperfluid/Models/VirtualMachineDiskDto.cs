@@ -41,7 +41,7 @@ public sealed partial record VirtualMachineDiskDto
     public required VirtualMachineDiskState State { get; init; }
 
     /// <summary>
-    /// The volume's console id, once the operator has registered it.
+    /// The volume's console id, once the platform has registered it.
     /// </summary>
     [JsonPropertyName("volume_id")]
     public Guid? VolumeId { get; init; }

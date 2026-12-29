@@ -12,7 +12,7 @@ namespace Hyperfluid;
 public sealed record ContainerAppsCrdDeleteOptions
 {
     /// <summary>
-    /// Delete the app without taking the final restore point of its volumes (ADR-0063 D9).
+    /// Delete the app without taking the final restore point of its volumes.
     /// The volumes are lost with the app. Audited. Defaults to <c>false</c>.
     /// </summary>
     public bool? SkipFinalBackup { get; init; }

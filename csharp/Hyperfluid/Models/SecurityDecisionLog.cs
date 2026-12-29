@@ -12,9 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// A security decision log entry for the audit log system.
 /// </summary>
-/// <remarks>
-/// This is the data payload stored in the <c>event</c> JSONB column of the <c>audit_logs</c> table.
-/// </remarks>
 public sealed partial record SecurityDecisionLog
 {
     /// <summary>

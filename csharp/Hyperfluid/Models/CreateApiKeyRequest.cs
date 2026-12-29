@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record CreateApiKeyRequest
 {
     /// <summary>
-    /// Data tags bound to the key (ADR-0098), for example <c>sante</c>: every call
+    /// Data tags bound to the key, for example <c>sante</c>: every call
     /// made with the key is served only by sites that meet what the tag
     /// requires. Each matches <c>^[a-z0-9][a-z0-9-]{0,31}$</c>, at most 8. Needs
     /// the <c>api_key:set_data_tags</c> permission (403 without it). Whether a tag
@@ -35,8 +35,7 @@ public sealed partial record CreateApiKeyRequest
     public int? ExpiresInDays { get; init; }
 
     /// <summary>
-    /// The environment (harbor) the key is bound to, for the LLM token budgets
-    /// (ADR-0084 D14). It must belong to the organization, is fixed at creation,
+    /// The environment (harbor) the key is bound to, for the LLM token budgets. It must belong to the organization, is fixed at creation,
     /// and is REQUIRED once the organization has an environment-scoped token
     /// budget: an unbound key would otherwise be a way out of it. Absent on an
     /// organization with no such budget: the key counts under the
@@ -46,7 +45,7 @@ public sealed partial record CreateApiKeyRequest
     public Guid? HarborId { get; init; }
 
     /// <summary>
-    /// Optional per-key inference rate ceilings (ADR-0040) — how much of the
+    /// Optional per-key inference rate ceilings — how much of the
     /// organization's own rate this key may use. Absent = no key-level ceiling;
     /// the org's ceiling and the platform policy still apply.
     /// </summary>
@@ -90,7 +89,7 @@ public sealed partial record CreateApiKeyRequest
 
     /// <summary>
     /// Tokens an organization key may count per 2h slot, stored as the
-    /// organization's own <c>api_key</c> budget (ADR-0084). Positive, not above the
+    /// organization's own <c>api_key</c> budget. Positive, not above the
     /// contract, its environment's budget nor the organization budget. Refused
     /// on a personal key, which draws on its owner's user limit.
     /// </summary>

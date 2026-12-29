@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// How the mailbox is provisioned (ADR-0027 / PRD-006). <c>External</c> is the
+/// How the mailbox is provisioned. <c>External</c> is the
 /// default: the create-agent payload predating this field (or one that omits
 /// <c>mode</c>) keeps today's bring-your-own behaviour.
 /// </summary>

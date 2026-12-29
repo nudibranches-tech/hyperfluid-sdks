@@ -119,11 +119,7 @@ public interface IPetiteRequeteApi
     /// trust boundary as the SQL editor and <c>execute_query_handler</c>). Unlike the
     /// dashboards copilot, the result is not restricted to SELECT — Tiny Query is
     /// a general SQL IDE — and it lands in the editor as a draft; running it is
-    /// still a separate, explicit action. One repair round if the generated SQL
-    /// fails schema validation (<c>TinyQueryService::validate_sql</c>, a
-    /// non-executing <c>EXPLAIN (TYPE VALIDATE)</c>), so a hallucinated table/column
-    /// name is corrected — or clearly still wrong — before the caller sees it,
-    /// rather than silently returned.
+    /// still a separate, explicit action.
     /// </summary>
     /// <param name="sqlCopilotRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -141,9 +137,8 @@ public interface IPetiteRequeteApi
     /// Run a query and wait for its result
     /// </summary>
     /// <remarks>
-    /// The request stays silent for the whole run, so a gateway idle timeout
-    /// (300 s on Cilium) cuts off a longer one: start those with
-    /// <c>POST /api/v1/tiny-query/runs</c> and poll instead.
+    /// The answer comes only when the query ends, so a gateway may cut a query longer than 300 s: start
+    /// those with <c>POST /api/v1/tiny-query/runs</c> and poll instead.
     /// </remarks>
     /// <param name="executeRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>

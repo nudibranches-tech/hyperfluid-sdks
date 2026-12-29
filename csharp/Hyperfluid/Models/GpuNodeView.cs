@@ -34,7 +34,7 @@ public sealed partial record GpuNodeView
 
     /// <summary>
     /// Workloads consuming GPUs on this node, tenancy-redacted (see
-    /// [<c>GpuConsumerView</c>]).
+    /// <c>GpuConsumerView</c>).
     /// </summary>
     [JsonPropertyName("consumers")]
     public required IReadOnlyList<GpuConsumerView> Consumers { get; init; }
@@ -52,13 +52,13 @@ public sealed partial record GpuNodeView
     public required string GpuResourceKey { get; init; }
 
     /// <summary>
-    /// When the operator last observed this node (RFC3339).
+    /// When the platform last observed this node (RFC3339).
     /// </summary>
     [JsonPropertyName("last_observed")]
     public string? LastObserved { get; init; }
 
     /// <summary>
-    /// Node name (== <c>GpuNode</c> CR name).
+    /// Name of the node.
     /// </summary>
     [JsonPropertyName("node_name")]
     public required string NodeName { get; init; }

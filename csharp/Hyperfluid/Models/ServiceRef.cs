@@ -27,7 +27,7 @@ public sealed partial record ServiceRef
     /// Immutable UID of the endpoint object this link was authorised for. The
     /// console stamps it for an <c>HfVirtualMachine</c> or <c>DevWorkstation</c> endpoint,
     /// so a later object that reuses the name never inherits the link
-    /// (<c>EndpointReplaced</c>). Absent on a link created by hand: the operator then
+    /// (<c>EndpointReplaced</c>). Absent on a link created by hand: the platform then
     /// pins the UID it first resolves in <c>status.resolved*Uid</c>.
     /// </summary>
     [JsonPropertyName("uid")]

@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What an edit of a role's permission bundle would do (ADR-0077 cycle 2,
-/// D-C2-15).
+/// What an edit of a role's permission bundle would do.
 /// </summary>
 public sealed partial record RoleChangePreview
 {

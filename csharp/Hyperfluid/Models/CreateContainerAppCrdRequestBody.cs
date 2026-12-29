@@ -32,7 +32,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
 
     /// <summary>
     /// Env vars resolved from a bucket of the organization (endpoint, name,
-    /// credentials…). See [<c>BucketRefInput</c>].
+    /// credentials…). See <c>BucketRefInput</c>.
     /// </summary>
     [JsonPropertyName("bucket_refs")]
     public IReadOnlyList<BucketRefInput>? BucketRefs { get; init; }
@@ -50,7 +50,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
 
     /// <summary>
     /// Bring-your-own custom domains. Each FQDN's apex must have a <c>Verified</c>
-    /// <c>DomainVerification</c> for the operator to provision a route + cert; otherwise
+    /// <c>DomainVerification</c> for the platform to provision a route + cert; otherwise
     /// the per-domain status sits in <c>PendingVerification</c> until the user completes
     /// ownership verification.
     /// </summary>
@@ -68,6 +68,10 @@ public sealed partial record CreateContainerAppCrdRequestBody
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
     /// <summary>The <c>enabled</c> property.</summary>
     [JsonPropertyName("enabled")]
     public required bool Enabled { get; init; }
@@ -79,7 +83,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
     /// <summary>
     /// Whether to create internet-facing routes (platform host route and custom-domain
     /// routes) for this app. Defaults to <c>false</c> — new apps are private by default.
-    /// When <c>false</c>, the operator keeps the ClusterIP Service so the app is still
+    /// When <c>false</c>, the platform keeps the ClusterIP Service so the app is still
     /// reachable in-cluster. Set to <c>true</c> to opt into a public endpoint explicitly.
     /// </summary>
     [JsonPropertyName("expose_to_internet")]
@@ -158,8 +162,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
     public ContainerAppNetworkInput? Network { get; init; }
 
     /// <summary>
-    /// Persistent volumes attached to the container. Each entry is reconciled
-    /// into a <c>PersistentVolumeClaim</c> owned by the <c>ContainerApp</c>. Capped at 8
+    /// Persistent volumes attached to the container. Capped at 8
     /// entries. PVCs are always <c>ReadWriteOnce</c>; <c>size</c> and <c>storageClass</c> are
     /// immutable after creation in v1 — volume expansion is not yet supported.
     /// </summary>
@@ -167,7 +170,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
     public IReadOnlyList<PersistenceInput>? Persistence { get; init; }
 
     /// <summary>
-    /// The placement group to run in (ADR-0070), <c>shared-pool</c> included: id
+    /// The placement group to run in, <c>shared-pool</c> included: id
     /// from <c>GET .../placement-groups?product=ContainerApp</c>. Absent takes the
     /// defaults, resolved by the platform when the app is created and never
     /// written into the app. A group that does not exist or that the
@@ -180,13 +183,13 @@ public sealed partial record CreateContainerAppCrdRequestBody
 
     /// <summary>
     /// **Deprecated — use <c>ports</c>.** With <c>ports</c> omitted, it becomes the
-    /// app's single <c>http</c> port; it is never written to the CR itself.
+    /// app's single <c>http</c> port; it is never stored on the app itself.
     /// </summary>
     [JsonPropertyName("port")]
     public int? Port { get; init; }
 
     /// <summary>
-    /// Port forwarding (ADR-0062): <c>true</c> lets principals holding
+    /// Port forwarding: <c>true</c> lets principals holding
     /// <c>container_app:port_forward</c> on this app open tunnels to its TCP ports
     /// with <c>hfctl port-forward app/&lt;slug&gt; &lt;port&gt;</c>. Omit, or <c>false</c>, to keep
     /// it off. <c>true</c> is refused with 403 <c>PORT_FORWARD_DISABLED</c> while the
@@ -234,7 +237,8 @@ public sealed partial record CreateContainerAppCrdRequestBody
     public string? Slug { get; init; }
 
     /// <summary>
-    /// Tags shown on the app: at most 20, none blank, each at most 64 characters.
+    /// Tags shown on the app, under the platform tag rule: at most 20, none
+    /// blank, each at most 64 bytes, none reserved for the platform.
     /// </summary>
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }
@@ -261,6 +265,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(CustomDomains, other.CustomDomains)
         && global::Hyperfluid.Equality.Equal(CustomResources, other.CustomResources)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Env, other.Env)
         && global::Hyperfluid.Equality.Equal(ExposeToInternet, other.ExposeToInternet)
@@ -303,6 +308,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(CustomDomains));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomResources));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Env));
         hash.Add(global::Hyperfluid.Equality.Hash(ExposeToInternet));

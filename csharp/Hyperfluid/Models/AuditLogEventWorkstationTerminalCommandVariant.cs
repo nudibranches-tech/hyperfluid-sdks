@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// A command line submitted in a dev workstation terminal. Same audience
-/// and same exclusion as [<c>Self::WorkstationAgentRequest</c>].
+/// and same exclusion as <c>WorkstationAgentRequest</c>.
 /// </summary>
 public sealed partial record AuditLogEventWorkstationTerminalCommandVariant
 {

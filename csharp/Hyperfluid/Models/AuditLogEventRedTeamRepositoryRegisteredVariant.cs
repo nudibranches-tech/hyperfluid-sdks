@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A repository was registered for Red Team audits (ADR-0066), with the
+/// A repository was registered for Red Team audits, with the
 /// registrant's attestation that the organization may audit it. Ids and
 /// the tracked ref only.
 /// </summary>

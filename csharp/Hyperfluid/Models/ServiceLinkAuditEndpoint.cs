@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// One end of an audited service link: the kind as its wire string, the name,
-/// and the UID of the live object the console authorised (<c>None</c> for the kinds
+/// and the UID of the live object the console authorised (absent for the kinds
 /// whose objects the console does not pin).
 /// </summary>
 public sealed partial record ServiceLinkAuditEndpoint

@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Which IDE file operation a [<c>WorkstationFileAccessLog</c>] records.
+/// Which IDE file operation a <c>WorkstationFileAccessLog</c> records.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<WorkstationFileOp>))]

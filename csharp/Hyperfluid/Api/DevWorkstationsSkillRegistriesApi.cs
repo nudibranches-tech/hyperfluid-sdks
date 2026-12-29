@@ -28,13 +28,8 @@ public interface IDevWorkstationsSkillRegistriesApi
     /// create wizard's picker without a second call.
     /// </summary>
     /// <remarks>
-    /// A harbor registry shadows a platform registry of the same name. The agent
-    /// catalog dedups the other way (built-ins win), but here the two cannot
-    /// coexist on a workstation regardless of scope: a registry is mounted at
-    /// <c>/run/skills/&lt;name&gt;</c>, so attaching both would be two volumes claiming one
-    /// path. Hiding the platform row keeps the picker from offering a pair that
-    /// cannot both be attached, and the harbor's own authored content is the more
-    /// specific answer of the two.
+    /// A registry of the environment hides a platform registry of the same name: a
+    /// workstation cannot have both attached.
     /// </remarks>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -66,8 +61,7 @@ public interface IDevWorkstationsSkillRegistriesApi
     );
 
     /// <summary>
-    /// One platform registry, by name, with every skill body. Read-only: it is a
-    /// chart-installed CR with no row behind it, so nothing here can be edited.
+    /// One platform registry, by name, with every skill body.
     /// </summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="name">The <c>name</c> path parameter.</param>
@@ -101,12 +95,10 @@ public interface IDevWorkstationsSkillRegistriesApi
     );
 
     /// <summary>
-    /// Delete a registry and its projected CR.
+    /// Delete a skill registry.
     /// </summary>
     /// <remarks>
-    /// Workstations that still name it keep the reference: the operator skips a
-    /// reference that resolves to nothing rather than failing the reconcile, so a
-    /// delete can never wedge a running pod. The console shows such an attachment as
+    /// Workstations that still name it keep running and keep the reference, which the console shows as
     /// unresolved.
     /// </remarks>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -124,9 +116,8 @@ public interface IDevWorkstationsSkillRegistriesApi
     );
 
     /// <summary>
-    /// Patch a registry's metadata or root doc. <c>name</c> cannot change: it is the CR
-    /// name and the in-pod mount directory. Absent fields are untouched; an empty
-    /// string clears a nullable one.
+    /// Patch a registry's metadata or root doc. <c>name</c> cannot change. Absent fields are untouched; an
+    /// empty string clears a nullable one.
     /// </summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="registryId">The <c>registry_id</c> path parameter.</param>

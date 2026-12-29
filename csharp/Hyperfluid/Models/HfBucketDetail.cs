@@ -22,11 +22,8 @@ public sealed partial record HfBucketDetail
     public bool? BackupLockMetadataNotPreserved { get; init; }
 
     /// <summary>
-    /// Tenant-prefixed bucket name materialized by the operator on RGW
-    /// (i.e. <c>.status.bucket_name</c>). Equals <c>name</c> for non-prefixed
-    /// deployments; surfaced separately so the UI can show what the
-    /// underlying object store actually sees. <c>None</c> while the operator
-    /// has not yet stamped the status field.
+    /// Name of the bucket on the S3 endpoint, which may carry an organization prefix. Absent until
+    /// the bucket is created.
     /// </summary>
     [JsonPropertyName("bucket_name")]
     public string? BucketName { get; init; }
@@ -40,9 +37,8 @@ public sealed partial record HfBucketDetail
     public required string CreatedAt { get; init; }
 
     /// <summary>
-    /// True once the bucket is being deleted (the HFBucket has a
-    /// <c>deletionTimestamp</c>) and the operator's finalizer has not let it go
-    /// yet: whatever <c>ready</c> says, the bucket is on its way out.
+    /// True once the bucket is being deleted and is not gone yet: whatever <c>ready</c> says, the bucket
+    /// is on its way out.
     /// </summary>
     [JsonPropertyName("deleting")]
     public bool? Deleting { get; init; }
@@ -68,40 +64,38 @@ public sealed partial record HfBucketDetail
     public required string Name { get; init; }
 
     /// <summary>
-    /// Object count from the same reading. <c>None</c> likewise.
+    /// Object count from the same reading. Absent likewise.
     /// </summary>
     [JsonPropertyName("object_count")]
     public long? ObjectCount { get; init; }
 
     /// <summary>
-    /// Effective per-bucket quota in GB actually enforced on RGW: an explicit
-    /// <c>spec.quotaGb</c> override if set, otherwise the org-wide default. <c>None</c>
-    /// means no quota is enforced (genuinely unlimited).
+    /// Effective per-bucket quota in GB: an explicit <c>spec.quotaGb</c> override if
+    /// set, otherwise the org-wide default, capped by the organization's grant
+    /// on the zone. Absent means no quota is enforced (genuinely unlimited).
     /// </summary>
     [JsonPropertyName("quota_gb")]
     public int? QuotaGb { get; init; }
 
     /// <summary>
-    /// True when <c>quota_gb</c> reflects the org-wide default rather than an
-    /// explicit per-bucket override (the bucket has no <c>spec.quotaGb</c> and
-    /// inherits <c>OrgStorage.defaultPerBucketQuotaGb</c>). Lets the UI show the
-    /// inherited value without pinning it as an override on save.
+    /// True when <c>quota_gb</c> is inherited rather than an explicit per-bucket
+    /// override: the bucket has no <c>spec.quotaGb</c> and gets
+    /// <c>OrgStorage.defaultPerBucketQuotaGb</c>, or the grant's cap. Lets the UI
+    /// show the inherited value without pinning it as an override on save.
     /// </summary>
     [JsonPropertyName("quota_is_default")]
     public required bool QuotaIsDefault { get; init; }
 
     /// <summary>
-    /// True when the bucket's grant on its backend is gone (ADR-0048 D4, the
-    /// HFBucket's <c>GrantRevoked</c> condition): the bucket is kept and readable,
+    /// True when the bucket's grant on its backend is gone: the bucket is kept and readable,
     /// but writes are refused and nothing new is created on it.
     /// </summary>
     [JsonPropertyName("read_only")]
     public bool? ReadOnly { get; init; }
 
     /// <summary>
-    /// Why the bucket is read-only: the <c>GrantRevoked</c> condition's message,
-    /// in the operator's words (it names CRD fields). Secondary detail: a
-    /// tenant-facing UI words <c>read_only_reason_code</c> instead.
+    /// Why the bucket is read-only, in the platform's words. For a message shown to users, use
+    /// <c>read_only_reason_code</c> instead.
     /// </summary>
     [JsonPropertyName("read_only_reason")]
     public string? ReadOnlyReason { get; init; }
@@ -110,7 +104,7 @@ public sealed partial record HfBucketDetail
     /// The <c>GrantRevoked</c> condition's reason, a stable code for why the
     /// bucket is read-only: <c>NoGrant</c>, <c>HarborNotGranted</c>, <c>DuplicateGrant</c>,
     /// <c>BackendNotFound</c>, <c>PlatformBackend</c>, <c>SharedIsolationNotAccepted</c>
-    /// (the operator's <c>GrantRefusal</c> reasons), or <c>GrantRevoked</c> when it
+    /// (the platform's <c>GrantRefusal</c> reasons), or <c>GrantRevoked</c> when it
     /// gave none.
     /// </summary>
     [JsonPropertyName("read_only_reason_code")]
@@ -129,9 +123,8 @@ public sealed partial record HfBucketDetail
     public string? ReadyReason { get; init; }
 
     /// <summary>
-    /// S3-protocol region clients must sign with. This is the RGW zonegroup
-    /// <c>api_name</c> the backend signs SigV4 against (<c>"default"</c>), **not** a
-    /// physical location — surfaced so SDKs can be configured correctly.
+    /// S3-protocol region clients must sign with. Sign the requests with it: it is **not** a
+    /// physical location.
     /// </summary>
     [JsonPropertyName("region")]
     public required string Region { get; init; }
@@ -148,7 +141,7 @@ public sealed partial record HfBucketDetail
     /// <summary>
     /// Bytes the bucket holds on its backend, unfinished multipart uploads
     /// and noncurrent versions included, as the platform's usage sweep last
-    /// read it (every 15 minutes). <c>None</c> until the bucket has a reading less
+    /// read it (every 15 minutes). Absent until the bucket has a reading less
     /// than an hour old.
     /// </summary>
     [JsonPropertyName("size_bytes")]
@@ -175,14 +168,14 @@ public sealed partial record HfBucketDetail
     /// <summary>
     /// The zone's display name, from the backend catalogue — present even
     /// while the zone is not granted (and so absent from the zone list).
-    /// <c>None</c> when no backend serves the zone any more.
+    /// Absent when no backend serves the zone any more.
     /// </summary>
     [JsonPropertyName("zone_name")]
     public string? ZoneName { get; init; }
 
     /// <summary>
     /// The zone backend's free-form tier label (<c>spec.tier</c>), from the same
-    /// catalogue; <c>None</c> when it has none or no backend serves the zone.
+    /// catalogue; absent when it has none or no backend serves the zone.
     /// </summary>
     [JsonPropertyName("zone_tier")]
     public string? ZoneTier { get; init; }

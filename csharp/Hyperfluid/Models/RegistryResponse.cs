@@ -10,25 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The <c>registries</c> row returned by both the internal (operator) and external
-/// (UI) registry routes. Defined once here to avoid the <c>RegistryResponse</c> /
-/// <c>RegistryCrdResponse</c> split that previously existed across the bridge and
-/// external create handlers — both structs had identical fields and identical
-/// <c>From&lt;domain::Registry&gt;</c> impls.
+/// The environment's registry.
 /// </summary>
-/// <remarks>
-/// <para>
-/// <c>is_ready</c> and <c>external_endpoint</c> are operator-synced status fields
-/// (persisted via the internal <c>update_registry_status</c> endpoint). External
-/// read handlers (list, get) serve these from the DB — never from the K8s API
-/// server (CLAUDE.md operator architecture rule).
-/// </para>
-/// <para>
-/// Referenced in both <c>InternalRegistriesApi</c> and <c>ExternalRegistriesApi</c>
-/// OpenAPI component schemas; utoipa deduplicates by schema name so the single
-/// <c>RegistryResponse</c> definition is emitted once in each generated spec.
-/// </para>
-/// </remarks>
 public sealed partial record RegistryResponse
 {
     /// <summary>The <c>created_at</c> property.</summary>
@@ -36,15 +19,13 @@ public sealed partial record RegistryResponse
     public required DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// The external registry host once the reconciler reconciles the
-    /// Gateway/HTTPRoute — the per-org subdomain <c>&lt;org&gt;.rg.&lt;base-domain&gt;</c>
-    /// (ADR-0014 §Scoping amendment). <c>None</c> until ready.
+    /// The registry host, <c>&lt;org&gt;.rg.&lt;base-domain&gt;</c>. Absent until ready.
     /// </summary>
     [JsonPropertyName("external_endpoint")]
     public string? ExternalEndpoint { get; init; }
 
     /// <summary>
-    /// Harbor that owns this registry (one-per-harbor, ADR-0014 §Scoping).
+    /// Environment that owns this registry (one per environment).
     /// </summary>
     [JsonPropertyName("harbor_id")]
     public required Guid HarborId { get; init; }
@@ -54,7 +35,7 @@ public sealed partial record RegistryResponse
     public required Guid Id { get; init; }
 
     /// <summary>
-    /// <c>true</c> once the Registry reconciler stamps <c>Ready=True</c>.
+    /// <c>true</c> once the registry can be used.
     /// </summary>
     [JsonPropertyName("is_ready")]
     public required bool IsReady { get; init; }

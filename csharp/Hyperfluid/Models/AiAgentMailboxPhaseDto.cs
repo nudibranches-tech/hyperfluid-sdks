@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Managed-mode mailbox phase (PRD-006 FR7), mirroring the owned
-/// <c>MailAccount</c>'s status.
+/// Phase of the agent's mailbox, in managed mode.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<AiAgentMailboxPhaseDto>))]

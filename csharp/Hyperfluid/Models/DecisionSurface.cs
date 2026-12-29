@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A decision API a serving exposes (<c>docs/architecture/decision-models.md</c> §3).
+/// A decision API a serving exposes.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<DecisionSurface>))]

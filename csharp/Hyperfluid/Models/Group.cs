@@ -10,9 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A named, org-scoped collection of principals. Binding an access level to a
-/// group (a [<c>Grant</c>] with <c>principal_type = "group"</c> and <c>principal_id</c> = this
-/// id) applies that access to every member, resolved through the OPA projection.
+/// A named, org-scoped collection of principals. A grant whose <c>principal_type</c> is <c>group</c> and
+/// whose <c>principal_id</c> is this id applies to every member.
 /// </summary>
 public sealed partial record Group
 {

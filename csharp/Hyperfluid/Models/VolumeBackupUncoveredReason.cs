@@ -6,7 +6,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Why a volume is not backed up, in the tenant's terms: every reason the platform has to fix
-/// is <c>PausedByPlatform</c>, so no operator detail (classes, repositories) leaks.
+/// is <c>PausedByPlatform</c>.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<VolumeBackupUncoveredReason>))]

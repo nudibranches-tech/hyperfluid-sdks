@@ -5,9 +5,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What the operator last reported of an <c>HfVolume</c>'s phase, as the console
+/// What the platform last reported of an <c>HfVolume</c>'s phase, as the console
 /// serves it: a closed list, so the generated TypeScript type is an exhaustive
-/// union. The operator's open phase enum folds a phase this build does not
+/// union. The platform's open phase enum folds a phase this build does not
 /// know into <c>Pending</c> before it reaches the wire.
 /// </summary>
 /// <param name="Value">The JSON value.</param>

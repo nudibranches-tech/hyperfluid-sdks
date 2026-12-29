@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Audit payload for a Matrix re-login request on an organization's alert bot
-/// (ADR-0069). The actor is the enclosing request's <c>oauth_id</c>.
+/// Audit payload for a Matrix re-login request on an organization's alert bot. The actor is the enclosing request's <c>oauth_id</c>.
 /// </summary>
 public sealed partial record MatrixBotReloginRequestedLog
 {

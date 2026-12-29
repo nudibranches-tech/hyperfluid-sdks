@@ -43,7 +43,7 @@ public sealed partial record UserPoolClientStatus
     public string? SecretName { get; init; }
 
     /// <summary>
-    /// The <c>ROTATE_SECRET_ANNOTATION</c> value the current secret answers.
+    /// The last rotation request the current secret answers.
     /// </summary>
     [JsonPropertyName("secretRotation")]
     public string? SecretRotation { get; init; }

@@ -36,8 +36,9 @@ public sealed partial record DirectAccessChangeResponse
 
     /// <summary>
     /// <c>grant</c>, <c>revoke</c>, <c>role_bind</c>, <c>role_unbind</c>, <c>member_add</c>,
-    /// <c>member_remove</c>, <c>role_widen</c>, <c>role_narrow</c>, <c>org_role_assign</c>,
-    /// <c>invitation_role</c>, <c>deny_lifted</c>, <c>attribute_set</c> or <c>guardrail_removed</c>.
+    /// <c>member_remove</c>, <c>org_member_remove</c>, <c>role_widen</c>, <c>role_narrow</c>,
+    /// <c>org_role_assign</c>, <c>invitation_role</c>, <c>deny_lifted</c>, <c>attribute_set</c> or
+    /// <c>guardrail_removed</c>.
     /// </summary>
     [JsonPropertyName("change")]
     public required string Change { get; init; }

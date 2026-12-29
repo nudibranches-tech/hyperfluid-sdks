@@ -12,13 +12,10 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Response for <c>POST /api/v1/data-docks/{data_dock_id}/catalogs</c>.
 /// </summary>
-/// <remarks>
-/// Returned immediately after the <c>TrinoCatalog</c> CRD is applied.
-/// </remarks>
 public sealed partial record CreateDataDockCatalogResponse
 {
     /// <summary>
-    /// Name of the <c>TrinoCatalog</c> CR that was created.
+    /// Name of the catalog that was created.
     /// </summary>
     [JsonPropertyName("catalog_name")]
     public required string CatalogName { get; init; }

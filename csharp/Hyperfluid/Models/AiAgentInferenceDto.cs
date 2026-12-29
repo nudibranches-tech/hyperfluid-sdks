@@ -22,7 +22,7 @@ public sealed partial record AiAgentInferenceDto
     public Guid? ApiKeySecretId { get; init; }
 
     /// <summary>
-    /// TEST-ONLY (#3021): OpenAI-compatible base URL for the <c>custom</c> provider.
+    /// TEST-ONLY: OpenAI-compatible base URL for the <c>custom</c> provider.
     /// </summary>
     [JsonPropertyName("endpoint_url")]
     public string? EndpointUrl { get; init; }

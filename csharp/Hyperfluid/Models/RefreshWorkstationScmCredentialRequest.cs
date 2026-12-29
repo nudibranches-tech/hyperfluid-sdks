@@ -14,7 +14,7 @@ public sealed partial record RefreshWorkstationScmCredentialRequest
 {
     /// <summary>
     /// Mint a new Forgejo token instead of re-applying the stored one. Minted
-    /// credentials only; the previous token stays valid (#3603).
+    /// credentials only; the previous token stays valid.
     /// </summary>
     [JsonPropertyName("remint")]
     public bool? Remint { get; init; }

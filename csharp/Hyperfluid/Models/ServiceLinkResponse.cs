@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A service link as surfaced to the console UI. Built directly from the CRD —
-/// there is no database row (links are pure custom resources).
+/// A service link as surfaced to the console UI.
 /// </summary>
 public sealed partial record ServiceLinkResponse
 {
@@ -24,20 +23,20 @@ public sealed partial record ServiceLinkResponse
     public required HarborRef Harbor { get; init; }
 
     /// <summary>
-    /// The CRD object name (also the link's identifier within a harbor).
+    /// Name of the link, its identifier within an environment. Empty when the caller may not read
+    /// one of the two ends, since it can spell it.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
     /// <summary>
-    /// The <c>(port, protocol)</c> pairs the operator opened for this link; empty
-    /// until it has reconciled.
+    /// The <c>(port, protocol)</c> pairs opened for this link; empty until the link is applied.
     /// </summary>
     [JsonPropertyName("ports")]
     public required IReadOnlyList<ServiceLinkPort> Ports { get; init; }
 
     /// <summary>
-    /// Aggregate readiness from the CRD status conditions.
+    /// Whether the link is ready.
     /// </summary>
     [JsonPropertyName("ready")]
     public required bool Ready { get; init; }

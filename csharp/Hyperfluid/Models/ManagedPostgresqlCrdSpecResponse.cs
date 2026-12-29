@@ -32,6 +32,14 @@ public sealed partial record ManagedPostgresqlCrdSpecResponse
     [JsonPropertyName("effective_volume_backend")]
     public EffectiveVolumeBackend? EffectiveVolumeBackend { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
+    /// <summary>The <c>egress_status</c> property.</summary>
+    [JsonPropertyName("egress_status")]
+    public WorkloadEgressStatus? EgressStatus { get; init; }
+
     /// <summary>The <c>enable_superuser_access</c> property.</summary>
     [JsonPropertyName("enable_superuser_access")]
     public required bool EnableSuperuserAccess { get; init; }
@@ -72,8 +80,8 @@ public sealed partial record ManagedPostgresqlCrdSpecResponse
     public string? MemoryRequest { get; init; }
 
     /// <summary>
-    /// The placement group the owner chose (ADR-0070 D5), <c>spec.placementGroup</c>.
-    /// <c>None</c>: the database takes the defaults (where it runs is in the
+    /// The placement group the owner chose, <c>spec.placementGroup</c>.
+    /// Absent: the database takes the defaults (where it runs is in the
     /// instance's <c>placement</c>).
     /// </summary>
     [JsonPropertyName("placement_group")]
@@ -87,7 +95,7 @@ public sealed partial record ManagedPostgresqlCrdSpecResponse
     public required bool PlatformPlaced { get; init; }
 
     /// <summary>
-    /// ADR-0062: <c>spec.portForward</c> is on, so principals holding
+    /// <c>spec.portForward</c> is on, so principals holding
     /// <c>managed_postgresql:port_forward</c> on this database may open
     /// <c>hfctl port-forward</c> tunnels to its PostgreSQL port. <c>false</c> when the
     /// owner never set it. Absent (an older console) reads as off.
@@ -132,6 +140,8 @@ public sealed partial record ManagedPostgresqlCrdSpecResponse
         && global::Hyperfluid.Equality.Equal(CpuLimit, other.CpuLimit)
         && global::Hyperfluid.Equality.Equal(CpuRequest, other.CpuRequest)
         && global::Hyperfluid.Equality.Equal(EffectiveVolumeBackend, other.EffectiveVolumeBackend)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
+        && global::Hyperfluid.Equality.Equal(EgressStatus, other.EgressStatus)
         && global::Hyperfluid.Equality.Equal(EnableSuperuserAccess, other.EnableSuperuserAccess)
         && global::Hyperfluid.Equality.Equal(Engine, other.Engine)
         && global::Hyperfluid.Equality.Equal(ExposeToInternet, other.ExposeToInternet)
@@ -159,6 +169,8 @@ public sealed partial record ManagedPostgresqlCrdSpecResponse
         hash.Add(global::Hyperfluid.Equality.Hash(CpuLimit));
         hash.Add(global::Hyperfluid.Equality.Hash(CpuRequest));
         hash.Add(global::Hyperfluid.Equality.Hash(EffectiveVolumeBackend));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
+        hash.Add(global::Hyperfluid.Equality.Hash(EgressStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(EnableSuperuserAccess));
         hash.Add(global::Hyperfluid.Equality.Hash(Engine));
         hash.Add(global::Hyperfluid.Equality.Hash(ExposeToInternet));

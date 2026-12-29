@@ -45,10 +45,9 @@ public interface IOpenDataApi
     );
 
     /// <summary>
-    /// Triggers an opendata connector ingestion by creating a Pipeline CRD.
-    /// The connector identified by <c>connector_slug</c> fetches data and writes a
-    /// Parquet object to the per-org Ceph RGW bucket resolved from
-    /// <c>data_container_id</c>.  Requires org-editor role on the pipeline's org.
+    /// Starts an open-data ingestion: the connector <c>connector_slug</c> fetches its
+    /// data and writes a Parquet object to the bucket of <c>data_container_id</c>.
+    /// Requires the org-editor role on the pipeline's organization.
     /// </summary>
     /// <param name="createConnectorIngestRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>

@@ -10,10 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Platform defaults an absent environment/run field resolves to at reconcile
-/// (ADR-0050 §5) - read straight off <c>hf_lib_domain_nextflow</c>'s constants, so
-/// this is the single source of truth the frontend's placeholders follow
-/// instead of a hand-copied TypeScript duplicate that can drift.
+/// The platform defaults that apply to a field an environment or a run leaves absent.
 /// </summary>
 public sealed partial record NextflowDefaultsResponse
 {

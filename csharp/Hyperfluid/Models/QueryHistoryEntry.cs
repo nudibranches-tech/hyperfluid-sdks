@@ -37,18 +37,8 @@ public sealed partial record QueryHistoryEntry
     public string? ErrorMessage { get; init; }
 
     /// <summary>
-    /// The service account whose token actually executed this run, and which
-    /// Trino/OPA therefore authorized it as.
+    /// The service account that ran this query, and whose rights applied to it.
     /// </summary>
-    /// <remarks>
-    /// Distinct from <c>user_id</c>, which is who the run is attributed to. For an
-    /// interactive run they are the same person and this is <c>None</c>. For a
-    /// scheduled run they differ by design (see ADR-0041): the query belongs
-    /// to its author, but it reads the data as the account assigned to it.
-    /// Recorded per run rather than derived from the schedule, because a
-    /// schedule's account can be reassigned and the audit question is about
-    /// the identity that held the token at run time.
-    /// </remarks>
     [JsonPropertyName("executed_as_service_account_id")]
     public Guid? ExecutedAsServiceAccountId { get; init; }
 
@@ -93,11 +83,8 @@ public sealed partial record QueryHistoryEntry
     public long? QueuedTimeMs { get; init; }
 
     /// <summary>
-    /// The run's actual output — <c>{columns, rows, total_rows, truncated}</c> —
-    /// populated only for scheduled runs (<c>scheduled_query_id.is_some()</c>),
-    /// capped to <c>MAX_STORED_RESULT_ROWS</c>. <c>None</c> on every row returned by
-    /// <c>list()</c> (kept out of that query to stay light for the interactive
-    /// History tab); only a single-entry fetch selects it.
+    /// The output of a scheduled run, <c>{columns, rows, total_rows, truncated}</c>. Returned
+    /// when a single entry is read, never in a list.
     /// </summary>
     [JsonPropertyName("result_data")]
     public JsonNode? ResultData { get; init; }
@@ -115,14 +102,6 @@ public sealed partial record QueryHistoryEntry
     /// whose <c>schedule</c> came due — <c>saved_query_id</c> alone cannot tell a
     /// scheduled run from a user clicking Run on the same saved query.
     /// </summary>
-    /// <remarks>
-    /// Reserved by the original SQL Runner design (PRD-001), which modelled a
-    /// scheduled query as its own entity. A schedule is a property of a saved
-    /// query instead, so this now points at that saved query rather than at a
-    /// separate row. Populated whenever a run is schedule-triggered — the
-    /// cron poller or an on-demand <c>run_saved_query</c> call — and <c>None</c> for
-    /// ordinary interactive runs.
-    /// </remarks>
     [JsonPropertyName("scheduled_query_id")]
     public Guid? ScheduledQueryId { get; init; }
 

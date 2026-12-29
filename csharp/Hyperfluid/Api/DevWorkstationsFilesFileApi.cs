@@ -111,10 +111,8 @@ public interface IDevWorkstationsFilesFileApi
     /// Upload one file into a clone, streamed.
     /// </summary>
     /// <remarks>
-    /// Two execs, as a write is (a kube exec fed stdin drops its stdout when stdin
-    /// closes): the body streams into a temp file whose sha256 is computed on the
-    /// way, then a stdin-less exec verifies it, applies the same confinement and
-    /// conflict rules as a create or a save, and moves it into place.
+    /// The upload is checked against its SHA-256, then moved into place under the same path
+    /// and conflict rules as a create or a save.
     /// </remarks>
     /// <param name="id">The <c>id</c> path parameter.</param>
     /// <param name="body">The request body.</param>

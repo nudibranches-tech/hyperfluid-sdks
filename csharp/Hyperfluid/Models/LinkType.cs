@@ -21,7 +21,7 @@ public sealed partial record LinkType
     public required string ApiName { get; init; }
 
     /// <summary>
-    /// One of [<c>LINK_CARDINALITIES</c>].
+    /// <c>one_to_one</c>, <c>one_to_many</c> or <c>many_to_many</c>.
     /// </summary>
     [JsonPropertyName("cardinality")]
     public required string Cardinality { get; init; }

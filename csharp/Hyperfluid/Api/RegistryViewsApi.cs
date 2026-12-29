@@ -25,16 +25,9 @@ public interface IRegistryViewsApi
     IRegistryViewsProxiesApi Proxies { get; }
 
     /// <summary>
-    /// List the repositories under the harbor's registry, **filtered by the caller's
-    /// Hyperfluid org role**.
+    /// List the repositories of the harbor's registry, every project included.
+    /// Requires <c>registry:read</c> on the harbor.
     /// </summary>
-    /// <remarks>
-    /// Any org member (viewer / editor / owner) can see ALL projects in the org's
-    /// registry (access is now determined solely by org role, not per-project
-    /// membership). A caller with no org role sees an empty list. This mirrors how
-    /// caas / dbaas / buckets are gated — a single org-level role, no per-project
-    /// membership table.
-    /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -50,8 +43,7 @@ public interface IRegistryViewsApi
     );
 
     /// <summary>
-    /// Get the GC schedule and last-run status for the harbor's registry. Reads
-    /// the Registry CR directly (no DB). Member role.
+    /// Get the GC schedule and last-run status for the harbor's registry. Requires <c>registry:read</c> on the harbor.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -68,9 +60,8 @@ public interface IRegistryViewsApi
     );
 
     /// <summary>
-    /// Trigger a manual GC run on the harbor's registry. Patches the Registry CR
-    /// annotation <c>hyperfluid.nudibranches.tech/gc-requested-at</c> to the current
-    /// RFC3339 time; the operator reconciler creates a one-shot Job. Editor role.
+    /// Trigger a manual GC run on the harbor's registry.
+    /// Requires <c>registry:manage</c> on the harbor.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -90,10 +81,7 @@ public interface IRegistryViewsApi
     /// The usage / quota read view for the harbor's registry.
     /// </summary>
     /// <remarks>
-    /// Any org member (viewer / editor / owner) can see all project usage. A caller
-    /// with no org role receives an empty usage response. This mirrors how caas /
-    /// dbaas / buckets are gated — a single org-level role, no per-project
-    /// membership table.
+    /// Covers every project. Requires <c>registry:read</c> on the harbor.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>

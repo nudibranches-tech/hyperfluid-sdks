@@ -19,7 +19,7 @@ public interface ICreateSignupRequestApi
     ICreateSignupRequestApiWithRawResponse WithRawResponse { get; }
 
     /// <summary>
-    /// Submit a public trial-signup request (ADR-0026 signup-v1). Sends a 6-digit
+    /// Submit a public trial-signup request. Sends a 6-digit
     /// email verification code; the id returned here is used by
     /// <c>/signup-requests/{id}/verify</c>.
     /// </summary>

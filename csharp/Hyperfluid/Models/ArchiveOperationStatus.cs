@@ -23,8 +23,11 @@ public readonly partial record struct ArchiveOperationStatus(string Value) : ISt
     /// <summary><c>failed</c></summary>
     public static ArchiveOperationStatus Failed { get; } = new("failed");
 
+    /// <summary><c>expired</c></summary>
+    public static ArchiveOperationStatus Expired { get; } = new("expired");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "pending" or "processing" or "completed" or "failed";
+    public bool IsKnown => Value is "pending" or "processing" or "completed" or "failed" or "expired";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -40,6 +43,9 @@ public readonly partial record struct ArchiveOperationStatus(string Value) : ISt
 
         /// <summary><c>failed</c></summary>
         public const string Failed = "failed";
+
+        /// <summary><c>expired</c></summary>
+        public const string Expired = "expired";
     }
 
     static ArchiveOperationStatus IStringEnum<ArchiveOperationStatus>.FromValue(string value) => new(value);

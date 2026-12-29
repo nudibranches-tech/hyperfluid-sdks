@@ -29,8 +29,8 @@ public sealed partial record S3SessionCredentials
     public required string InternalEndpoint { get; init; }
 
     /// <summary>
-    /// SigV4 signs over the region: ours is the RGW zonegroup <c>api_name</c>
-    /// (<c>default</c>), not <c>us-east-1</c>. Wrong value fails every signature check.
+    /// Region to sign the requests for: <c>default</c>, not <c>us-east-1</c>. Wrong value fails every
+    /// signature check.
     /// </summary>
     [JsonPropertyName("region")]
     public required string Region { get; init; }

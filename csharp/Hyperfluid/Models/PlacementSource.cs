@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The level of the D5 chain that chose the group.
+/// What chose the group: the workload's own spec, or one of the defaults.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<PlacementSource>))]

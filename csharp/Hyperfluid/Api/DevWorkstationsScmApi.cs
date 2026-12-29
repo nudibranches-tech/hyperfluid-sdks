@@ -27,7 +27,9 @@ public interface IDevWorkstationsScmApi
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<ScmBranch>> ListDevScmBranchesAsync(
         Guid secretId,
         DevWorkstationsScmListDevScmBranchesOptions options,
@@ -44,7 +46,9 @@ public interface IDevWorkstationsScmApi
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<ScmRepository>> ListDevScmRepositoriesAsync(
         Guid secretId,
         DevWorkstationsScmListDevScmRepositoriesOptions? options = null,
@@ -61,7 +65,9 @@ public interface IDevWorkstationsScmApi
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<ScmBranch>> ListScmBranchesAsync(
         Guid secretId,
         DevWorkstationsScmListScmBranchesOptions options,
@@ -78,7 +84,9 @@ public interface IDevWorkstationsScmApi
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<ScmRepository>> ListScmRepositoriesAsync(
         Guid secretId,
         DevWorkstationsScmListScmRepositoriesOptions? options = null,
@@ -247,7 +255,9 @@ public sealed class DevWorkstationsScmApiWithRawResponse : IDevWorkstationsScmAp
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("502", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("repo", options.Repo);
         return _transport.SendJsonAsync(
@@ -284,7 +294,9 @@ public sealed class DevWorkstationsScmApiWithRawResponse : IDevWorkstationsScmAp
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("502", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("q", options?.Q);
         return _transport.SendJsonAsync(
@@ -323,7 +335,9 @@ public sealed class DevWorkstationsScmApiWithRawResponse : IDevWorkstationsScmAp
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("502", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("repo", options.Repo);
         return _transport.SendJsonAsync(
@@ -360,7 +374,9 @@ public sealed class DevWorkstationsScmApiWithRawResponse : IDevWorkstationsScmAp
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("502", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("q", options?.Q);
         return _transport.SendJsonAsync(

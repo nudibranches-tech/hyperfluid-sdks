@@ -19,7 +19,7 @@ public sealed partial record SftpKeyView
     public required DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// <c>SHA256:…</c>, what <c>ssh-keygen -lf</c> prints and what s0 matches.
+    /// <c>SHA256:…</c>, what <c>ssh-keygen -lf</c> prints.
     /// </summary>
     [JsonPropertyName("fingerprint")]
     public required string Fingerprint { get; init; }

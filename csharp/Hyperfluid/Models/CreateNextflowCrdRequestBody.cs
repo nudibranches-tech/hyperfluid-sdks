@@ -13,20 +13,19 @@ namespace Hyperfluid.Models;
 public sealed partial record CreateNextflowCrdRequestBody
 {
     /// <summary>
-    /// Harbor buckets the head may read and write (ADR-0050 §6).
+    /// Harbor buckets the head may read and write.
     /// </summary>
     [JsonPropertyName("buckets")]
     public IReadOnlyList<string>? Buckets { get; init; }
 
     /// <summary>
-    /// Nextflow configuration applied to every run of the environment.
-    /// Capped at <c>validation::MAX_CONFIG_BYTES</c>.
+    /// Nextflow configuration applied to every run of the environment. At most 64 KiB.
     /// </summary>
     [JsonPropertyName("config")]
     public string? Config { get; init; }
 
     /// <summary>
-    /// Optional description (DB-only, not stored in the CRD).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
@@ -41,16 +40,14 @@ public sealed partial record CreateNextflowCrdRequestBody
 
     /// <summary>
     /// Must be a valid slug: lowercase letters, digits, and hyphens only;
-    /// cannot start or end with a hyphen. Also the environment's CR name, so
-    /// it must compose into a task namespace under 63 characters.
+    /// cannot start or end with a hyphen.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
     /// <summary>
-    /// Override the platform Nextflow runtime image. When omitted, the
-    /// operator-default image is used. Replaces the platform image wholesale,
-    /// including its launch wrapper and plugin allowlist.
+    /// Override the platform Nextflow runtime image. When omitted, the platform's image is used.
+    /// Replaces the platform image wholesale, including its launch wrapper and plugin allowlist.
     /// </summary>
     [JsonPropertyName("runtime_image")]
     public string? RuntimeImage { get; init; }
@@ -64,8 +61,8 @@ public sealed partial record CreateNextflowCrdRequestBody
     public NextflowStorageRequest? Storage { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only, not stored in the CRD). At most 20, each
-    /// at most 64 characters.
+    /// User-defined tags, under the platform
+    /// tag rule: at most 20, each 1 to 64 bytes.
     /// </summary>
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }

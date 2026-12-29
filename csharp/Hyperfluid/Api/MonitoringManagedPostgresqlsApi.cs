@@ -22,8 +22,7 @@ public interface IMonitoringManagedPostgresqlsApi
     /// Get historical logs for a managed PostgreSQL instance.
     /// </summary>
     /// <remarks>
-    /// Sensitive-line parity with the live SSE path: non-editor members get the
-    /// same <c>is_sensitive_postgres_log</c> redaction the streaming endpoint applies.
+    /// Sensitive lines are redacted for members who are not editors, as in the live stream.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>

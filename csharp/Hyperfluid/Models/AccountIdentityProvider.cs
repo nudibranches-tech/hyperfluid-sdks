@@ -13,7 +13,8 @@ namespace Hyperfluid.Models;
 public sealed partial record AccountIdentityProvider
 {
     /// <summary>
-    /// Alias in the organization's realm, the argument of Keycloak's <c>idp_link</c> action.
+    /// Alias of the provider in the organization's realm, the argument of the <c>idp_link</c> account
+    /// action.
     /// </summary>
     [JsonPropertyName("alias")]
     public required string Alias { get; init; }

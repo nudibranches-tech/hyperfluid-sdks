@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A product whose volumes the catalogue places. The wire form is the variant
-/// name (PascalCase, no <c>rename_all</c>).
+/// A product whose volumes the catalogue places.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<VolumeProduct>))]

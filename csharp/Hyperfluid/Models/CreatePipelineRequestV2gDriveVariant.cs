@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record CreatePipelineRequestV2gDriveVariant
 {
     /// <summary>
-    /// HFBucket CRD name (must be Ready). Exactly one of <c>bucket_name</c> and
+    /// Name of the destination bucket (must be Ready). Exactly one of <c>bucket_name</c> and
     /// <c>external_destination</c> is required.
     /// </summary>
     [JsonPropertyName("bucket_name")]

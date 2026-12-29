@@ -10,28 +10,18 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Response for <c>GET /api/dev/workstations/{id}/egress</c> and the network PATCH.
+/// The egress lists attached to a workstation, and what is in force for them: mode, compliance and
+/// the status of each item. <c>status</c> is <c>null</c> until the lists are first applied.
 /// </summary>
 public sealed partial record DevWorkstationEgressResponse
 {
-    /// <summary>
-    /// The FQDN allow-list the operator actually rendered into the
-    /// <c>CiliumNetworkPolicy</c> on its most recent successful apply.
-    /// </summary>
-    [JsonPropertyName("effective_fqdns")]
-    public required IReadOnlyList<string> EffectiveFqdns { get; init; }
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
 
-    /// <summary>The <c>network</c> property.</summary>
-    [JsonPropertyName("network")]
-    public required DevWorkstationNetworkResponse Network { get; init; }
-
-    /// <summary>
-    /// <c>true</c> when the CR's <c>spec</c> has moved ahead of what the operator last
-    /// observed (<c>status.egressObservedGeneration != metadata.generation</c>) —
-    /// i.e. <c>effective_fqdns</c> may not reflect <c>network</c> yet.
-    /// </summary>
-    [JsonPropertyName("pending")]
-    public required bool Pending { get; init; }
+    /// <summary>The <c>status</c> property.</summary>
+    [JsonPropertyName("status")]
+    public WorkloadEgressStatus? Status { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
@@ -42,18 +32,16 @@ public sealed partial record DevWorkstationEgressResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(DevWorkstationEgressResponse? other) =>
         other is not null
-        && global::Hyperfluid.Equality.Equal(EffectiveFqdns, other.EffectiveFqdns)
-        && global::Hyperfluid.Equality.Equal(Network, other.Network)
-        && global::Hyperfluid.Equality.Equal(Pending, other.Pending)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
+        && global::Hyperfluid.Equality.Equal(Status, other.Status)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
     public override int GetHashCode()
     {
         var hash = new HashCode();
-        hash.Add(global::Hyperfluid.Equality.Hash(EffectiveFqdns));
-        hash.Add(global::Hyperfluid.Equality.Hash(Network));
-        hash.Add(global::Hyperfluid.Equality.Hash(Pending));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
+        hash.Add(global::Hyperfluid.Equality.Hash(Status));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

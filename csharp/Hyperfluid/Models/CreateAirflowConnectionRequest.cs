@@ -22,32 +22,6 @@ public sealed partial record CreateAirflowConnectionRequest
     /// The Trino catalog every session on the connection opens against.
     /// REQUIRED with <c>trino_ref</c>, and refused with either other target.
     /// </summary>
-    /// <remarks>
-    /// <para>
-    /// The session **default** for unqualified table names, and not a scope:
-    /// OPA decides every statement against the catalog of the table being
-    /// touched, so a DAG that writes <c>other_catalog.schema.table</c> in full
-    /// reaches it, bounded by the grants the environment's service account
-    /// already holds. Two connections on one dock naming different catalogs
-    /// therefore carry identical authority — this field is ergonomics, not
-    /// isolation.
-    /// </para>
-    /// <para>
-    /// Required rather than defaulted because <c>TrinoHook</c> falls back to
-    /// <c>catalog="hive"</c>, which exists on no Hyperfluid dock: a row without one
-    /// aims every query at something that is not there. The platform cannot
-    /// pick for the user either — a dock carries as many catalogs as the harbor
-    /// has data containers.
-    /// </para>
-    /// <para>
-    /// The charset is the CRD's own (<c>^[A-Za-z0-9_-]{1,63}$</c>) because the value
-    /// leaves as the <c>X-Trino-Catalog</c> header, and it is answered here with a
-    /// <c>400</c> rather than deferred to the Kubernetes API server: a <c>catalog</c>
-    /// the CEL rule refuses — <c>hive.default</c>, say, which is what a caller
-    /// reaching for <c>catalog.schema</c> writes first — comes back as a field
-    /// error naming the rule instead of an opaque failure.
-    /// </para>
-    /// </remarks>
     [JsonPropertyName("catalog")]
     public string? Catalog { get; init; }
 
@@ -65,7 +39,7 @@ public sealed partial record CreateAirflowConnectionRequest
 
     /// <summary>The <c>permission_level</c> property.</summary>
     [JsonPropertyName("permission_level")]
-    public PermissionLevel? PermissionLevel { get; init; }
+    public AirflowConnectionPermissionLevel? PermissionLevel { get; init; }
 
     /// <summary>
     /// Name of the Trino <c>DataDock</c> to connect to, for a Trino connection.

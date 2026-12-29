@@ -20,6 +20,10 @@ public sealed partial record StartHelmConversionRunRequest
     [JsonPropertyName("chart_path")]
     public required string ChartPath { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
     /// <summary>The <c>engine</c> property.</summary>
     [JsonPropertyName("engine")]
     public required HelmConversionEngine Engine { get; init; }
@@ -51,6 +55,7 @@ public sealed partial record StartHelmConversionRunRequest
     public bool Equals(StartHelmConversionRunRequest? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(ChartPath, other.ChartPath)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Engine, other.Engine)
         && global::Hyperfluid.Equality.Equal(Ref, other.Ref)
         && global::Hyperfluid.Equality.Equal(RepositoryId, other.RepositoryId)
@@ -62,6 +67,7 @@ public sealed partial record StartHelmConversionRunRequest
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(ChartPath));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Engine));
         hash.Add(global::Hyperfluid.Equality.Hash(Ref));
         hash.Add(global::Hyperfluid.Equality.Hash(RepositoryId));

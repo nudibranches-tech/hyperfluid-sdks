@@ -6,10 +6,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Whether the backup was user-initiated or produced by a scheduled run that
-/// the operator adopted. Mirrored into the DB column <c>origin</c> (VARCHAR(16)
-/// with a CHECK constraint on the same vocabulary) and into the OpenAPI spec
-/// as an <c>enum</c>, so every consumer (operator via progenitor, frontend via
-/// hey-api, SDK users) sees the same closed set.
+/// the platform adopted.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<BackupOrigin>))]

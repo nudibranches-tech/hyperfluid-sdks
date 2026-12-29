@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Audit payload for an edge of the network map that was cut or restored
-/// (#5723), by an organization member from the console or a platform
+/// Audit payload for an edge of the network map that was cut or restored, by an organization member from the console or a platform
 /// administrator from the cockpit.
 /// </summary>
 public sealed partial record NetworkEdgeAuditLog
@@ -61,7 +60,7 @@ public sealed partial record NetworkEdgeAuditLog
     public required string Owner { get; init; }
 
     /// <summary>
-    /// The destination port, <c>None</c> for a protocol without one.
+    /// The destination port, absent for a protocol without one.
     /// </summary>
     [JsonPropertyName("port")]
     public int? Port { get; init; }

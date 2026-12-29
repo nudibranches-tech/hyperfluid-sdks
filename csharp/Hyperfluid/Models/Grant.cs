@@ -31,7 +31,7 @@ public sealed partial record Grant
 
     /// <summary>
     /// Who wrote it: <c>user:&lt;id&gt;</c>, <c>service_account:&lt;id&gt;</c>, <c>request:&lt;id&gt;</c> or
-    /// <c>system</c>. <c>None</c> for a row that predates the column.
+    /// <c>system</c>. Absent when it was not recorded.
     /// </summary>
     [JsonPropertyName("created_by")]
     public string? CreatedBy { get; init; }
@@ -73,11 +73,8 @@ public sealed partial record Grant
     public required string PrincipalType { get; init; }
 
     /// <summary>
-    /// Two-tier key. <c>Some</c> = ATTACHED tier: bound to one concrete resource by
-    /// its immutable DB id, so it survives a slug rename and is cascade-GC'd by
-    /// exact uuid match on that resource's delete (and <c>scope_path</c> is that
-    /// resource's exact path, never a wildcard). <c>None</c> = PATTERN tier: keyed
-    /// only by <c>scope_path</c>. Never enters the OPA projection — GC/identity only.
+    /// Two-tier key. Present = ATTACHED tier: bound to one resource by its id, so it survives a
+    /// rename. Absent = PATTERN tier: keyed only by <c>scope_path</c>.
     /// </summary>
     [JsonPropertyName("resource_uuid")]
     public Guid? ResourceUuid { get; init; }
@@ -88,14 +85,14 @@ public sealed partial record Grant
 
     /// <summary>
     /// A path in the org's resource tree the grant is scoped to: exact, an
-    /// ancestor folder (matches descendants), or a <c>*</c>-suffixed wildcard. <c>None</c>
-    /// = org-wide. The enforcement key the OPA projection composes into an HRN.
+    /// ancestor folder (matches descendants), or a <c>*</c>-suffixed wildcard. Absent
+    /// = org-wide.
     /// </summary>
     [JsonPropertyName("scope_path")]
     public string? ScopePath { get; init; }
 
     /// <summary>
-    /// The access request (ADR-0077) that produced this grant, if any.
+    /// The access request that produced this grant, if any.
     /// </summary>
     [JsonPropertyName("source_request_id")]
     public Guid? SourceRequestId { get; init; }

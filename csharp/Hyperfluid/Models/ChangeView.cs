@@ -60,7 +60,7 @@ public sealed partial record ChangeView
     public required Change Change { get; init; }
 
     /// <summary>
-    /// The Change's code fingerprint (ADR-0060 D13.4), part of what a rule approval binds to; <c>None</c>
+    /// The Change's code fingerprint, part of what a rule approval binds to; absent
     /// once the Change is applied or closed.
     /// </summary>
     [JsonPropertyName("code_fingerprint")]

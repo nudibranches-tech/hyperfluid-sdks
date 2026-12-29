@@ -10,10 +10,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The CPU rightsizing suggestion for one app (#3635 measures it, #3636
-/// surfaces it). <c>None</c> on <c>ContainerAppCrdSpecResponse</c> when this app has
-/// never been measured, has fewer than 48h of history, or
-/// <c>resource_mode != Advisory</c> — see [<c>classify_rightsizing</c>].
+/// The CPU rightsizing suggestion for one app. Absent when
+/// this app has never been measured, has fewer than 48h of history, or when its <c>resource_mode</c> is
+/// not <c>Advisory</c>.
 /// </summary>
 public sealed partial record RightsizingSuggestionResponse
 {
@@ -31,13 +30,13 @@ public sealed partial record RightsizingSuggestionResponse
     public required int EntitlementCpuMillisAtMeasurement { get; init; }
 
     /// <summary>
-    /// When the #3635 job last measured this app.
+    /// When this app was last measured.
     /// </summary>
     [JsonPropertyName("measured_at")]
     public required DateTimeOffset MeasuredAt { get; init; }
 
     /// <summary>
-    /// p95 CPU usage over the trailing 7 days, millicores. <c>None</c> when the
+    /// p95 CPU usage over the trailing 7 days, millicores. Absent when the
     /// job ran but the query returned no series.
     /// </summary>
     [JsonPropertyName("p95_cpu_millis")]
@@ -48,19 +47,15 @@ public sealed partial record RightsizingSuggestionResponse
     public DateTimeOffset? RecommendedAt { get; init; }
 
     /// <summary>
-    /// The #3635 policy's last recommended <c>reserved_vcpu_millis</c>. <c>None</c>
-    /// until 48h of history has cleared the guard for this app.
+    /// The last recommended CPU reservation, in millicores. Absent until there are 48h of history
+    /// for this app.
     /// </summary>
     [JsonPropertyName("recommended_reserved_cpu_millis")]
     public int? RecommendedReservedCpuMillis { get; init; }
 
     /// <summary>
-    /// The guaranteed reservation the measurement was classified against —
-    /// <c>ResourceTier::cpu_request_millis</c> for the tier matching
-    /// <c>entitlement_cpu_millis_at_measurement</c>, under this deployment's
-    /// <c>CaasTierConfig</c>. What the under-sized banner's "guaranteed only …"
-    /// figure is. <c>None</c> when <c>direction</c> is <c>None</c> (nothing was classified,
-    /// so there is nothing this number would explain).
+    /// The guaranteed CPU reservation the measurement was compared with, in millicores. Absent when
+    /// <c>direction</c> is absent.
     /// </summary>
     [JsonPropertyName("reservation_cpu_millis_at_measurement")]
     public int? ReservationCpuMillisAtMeasurement { get; init; }

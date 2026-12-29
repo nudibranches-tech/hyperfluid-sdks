@@ -24,7 +24,7 @@ public sealed partial record AuditLogPageListAuditLogItem
     public required bool HasMore { get; init; }
 
     /// <summary>
-    /// Pass back as <c>cursor</c> for the next page; <c>None</c> on the last page.
+    /// Pass back as <c>cursor</c> for the next page; absent on the last page.
     /// </summary>
     [JsonPropertyName("next_cursor")]
     public string? NextCursor { get; init; }

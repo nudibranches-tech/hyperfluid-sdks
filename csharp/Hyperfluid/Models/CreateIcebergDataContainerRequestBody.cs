@@ -17,9 +17,9 @@ public sealed partial record CreateIcebergDataContainerRequestBody
     public required Guid DataDockId { get; init; }
 
     /// <summary>
-    /// Becomes the <c>metadata.name</c> of the <c>TrinoCatalog</c> CR and the Trino
-    /// catalog name: lowercase letters, digits and <c>-</c>, starting and ending
-    /// with a letter or digit (e.g. <c>open-data-catalog</c>).
+    /// Name of the container and of its Trino catalog: lowercase letters, digits
+    /// and <c>-</c>, starting and ending with a letter or digit (e.g.
+    /// <c>open-data-catalog</c>).
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }

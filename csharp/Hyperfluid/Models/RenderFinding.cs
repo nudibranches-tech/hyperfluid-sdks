@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One check's finding on one render (UX revision 9.5 "Checks").
+/// One check's finding on one render.
 /// </summary>
 public sealed partial record RenderFinding
 {

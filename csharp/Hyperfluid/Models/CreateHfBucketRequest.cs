@@ -22,7 +22,7 @@ public sealed partial record CreateHfBucketRequest
 
     /// <summary>
     /// On an <c>s3</c>-driver zone this is the suffix only: the console prepends
-    /// the organization's prefix (ADR-0048 D6) before anything is created.
+    /// the organization's prefix before anything is created.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -35,15 +35,15 @@ public sealed partial record CreateHfBucketRequest
     /// Per-bucket quota in GB, at least 1. Omit it to take the organization's
     /// default per-bucket quota on the zone. A quota above the ceiling of the
     /// organization's grant on the zone's backend is refused (403), never
-    /// lowered (ADR-0048 D4).
+    /// lowered.
     /// </summary>
     [JsonPropertyName("quota_gb")]
     public int? QuotaGb { get; init; }
 
     /// <summary>
-    /// Data classification (ADR-0048 D3, decision 13). <c>High</c> is refused when
+    /// Data classification. <c>High</c> is refused when
     /// the zone's resolved backend perimeter is <c>Outside</c> the customer's
-    /// certified perimeter. <c>None</c> means "unset / low default".
+    /// certified perimeter. Absent means "unset / low default".
     /// </summary>
     [JsonPropertyName("sensitivity")]
     public string? Sensitivity { get; init; }

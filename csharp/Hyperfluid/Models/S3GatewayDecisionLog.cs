@@ -96,16 +96,15 @@ public sealed partial record S3GatewayDecisionLog
     public required string Reason { get; init; }
 
     /// <summary>
-    /// The Object Lock state the request asked for (<c>mode</c>, <c>retain_until</c>,
-    /// <c>retain_days</c>, <c>legal_hold</c>), as s0 put it in the input: present on a
-    /// retention or legal-hold request and on a write carrying the inline
-    /// lock headers, so the record names the hold or the period.
+    /// The Object Lock state the request asked for (<c>mode</c>, <c>retain_until</c>, <c>retain_days</c>,
+    /// <c>legal_hold</c>): present on a retention or legal-hold request and on a write carrying the
+    /// inline lock headers.
     /// </summary>
     [JsonPropertyName("requested_retention")]
     public IReadOnlyDictionary<string, JsonNode>? RequestedRetention { get; init; }
 
     /// <summary>
-    /// <c>gateway.session.session_id</c>: joins the decision to its [<c>SftpSessionEventLog</c>] rows.
+    /// <c>gateway.session.session_id</c>: joins the decision to its <c>SftpSessionEventLog</c> rows.
     /// </summary>
     [JsonPropertyName("session_id")]
     public string? SessionId { get; init; }

@@ -41,8 +41,7 @@ public sealed partial record UserPoolStatus
     public string? PoolId { get; init; }
 
     /// <summary>
-    /// Codes of the security rules the operator applied to the spec
-    /// (<c>Restriction::code</c>), for the console to explain.
+    /// Codes of the security rules the platform applied to the spec.
     /// </summary>
     [JsonPropertyName("restrictions")]
     public IReadOnlyList<string>? Restrictions { get; init; }

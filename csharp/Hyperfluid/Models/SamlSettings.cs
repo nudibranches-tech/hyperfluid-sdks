@@ -60,8 +60,8 @@ public sealed partial record SamlSettings
     public required string SingleSignOnServiceUrl { get; init; }
 
     /// <summary>
-    /// Entity ID presented to the provider. Absent means the organization realm's
-    /// issuer URL (<c>&lt;keycloak&gt;/realms/&lt;organization&gt;</c>).
+    /// Entity ID presented to the provider. Absent means the issuer URL of the organization's
+    /// realm.
     /// </summary>
     [JsonPropertyName("sp_entity_id")]
     public string? SpEntityId { get; init; }

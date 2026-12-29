@@ -12,25 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Full label definition supporting both static and dynamic types.
 /// This is the primary type used for document classification labels.
-///
-/// Example YAML:
-/// ```yaml
-/// # Static label
-/// - id: facture_eau
-///   type: static
-///   description: "Water utility invoices"
-///
-/// # Dynamic label with placeholders
-/// - id: travaux
-///   type: dynamic
-///   description: "Construction work documents"
-///   format: "TRAVAUX/{year}/{date}-{work_name}"
-///   placeholders:
-///     - id: year
-///       source: "Extract the year from the document"
-///       format: "YYYY"
-///       rules: ["Must be 4 digits"]
-/// ```
 /// </summary>
 /// <remarks>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API

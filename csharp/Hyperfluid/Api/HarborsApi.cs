@@ -129,8 +129,7 @@ public interface IHarborsApi
     /// Switch a harbor between <c>lenient</c> and <c>strict</c> east-west isolation.
     /// </summary>
     /// <remarks>
-    /// Writes <c>spec.networkIsolation</c> on the Harbor CR; the operator re-renders
-    /// the network policies of the harbor's workloads on its next reconcile.
+    /// The network policies of the environment's workloads follow shortly after.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>

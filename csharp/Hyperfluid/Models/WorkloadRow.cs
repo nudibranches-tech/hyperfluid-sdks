@@ -56,10 +56,8 @@ public sealed partial record WorkloadRow
     public required bool IngressPolicy { get; init; }
 
     /// <summary>
-    /// Every container of this workload is platform machinery (the per-org
-    /// OPA, the DataDock's Trino, Strimzi's entity operator…). Only ever
-    /// <c>true</c> in a cockpit ([<c>Audience::Platform</c>]) response — an
-    /// organization never sees such a workload at all.
+    /// Every container of this workload belongs to the platform, not to the organization. An
+    /// organization never sees such a workload.
     /// </summary>
     [JsonPropertyName("internal")]
     public required bool Internal { get; init; }

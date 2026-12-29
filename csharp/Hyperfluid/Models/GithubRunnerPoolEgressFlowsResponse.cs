@@ -12,21 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Aggregated egress flows for one CI Farm runner pool, forwarded and blocked.
 /// </summary>
-/// <remarks>
-/// <para>
-/// Scoped to the pool the same way the logs are — by the
-/// <c>hyperfluid.io/github-runner</c> pod label — because runner pods are ephemeral
-/// (ARC replaces them after every job) and every pool of a harbor shares one
-/// namespace, so neither the pod name nor the namespace identifies a pool.
-/// </para>
-/// <para>
-/// Best-effort by construction: Hubble Relay keeps a bounded in-memory ring
-/// buffer, so this answers "what happened in the last few minutes", never "what
-/// has this pool ever dialled". That is the right shape for the job it does —
-/// a user reads it right after a workflow step failed, and the destination they
-/// need is the one that was just blocked.
-/// </para>
-/// </remarks>
 public sealed partial record GithubRunnerPoolEgressFlowsResponse
 {
     /// <summary>The <c>flows</c> property.</summary>
@@ -34,7 +19,7 @@ public sealed partial record GithubRunnerPoolEgressFlowsResponse
     public required IReadOnlyList<EgressFlowSummaryDto> Flows { get; init; }
 
     /// <summary>
-    /// <c>"{harbor_id}/{pool_name}"</c> — see [<c>pool_resource_id</c>].
+    /// <c>"{harbor_id}/{pool_name}"</c>.
     /// </summary>
     [JsonPropertyName("resource_id")]
     public required string ResourceId { get; init; }

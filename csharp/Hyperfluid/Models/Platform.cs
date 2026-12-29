@@ -10,9 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// An OS/architecture pair. Shared with the registry read views
-/// ([<c>TagResponse</c>](crate::hf_console::inbound::http::handlers::registry_views::TagResponse)<c>::platforms</c>)
-/// — a single <c>Platform</c> DTO rather than a second one per consumer.
+/// An OS/architecture pair.
 /// </summary>
 public sealed partial record Platform
 {

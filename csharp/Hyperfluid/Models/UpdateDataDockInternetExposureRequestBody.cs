@@ -13,12 +13,9 @@ namespace Hyperfluid.Models;
 public sealed partial record UpdateDataDockInternetExposureRequestBody
 {
     /// <summary>
-    /// <c>false</c> prunes the public Trino Ingress: the URL the console and
-    /// <c>hfctl data-docks connect</c> hand out is cleared on the operator's next
-    /// reconcile, and native clients (JDBC, DBeaver, the Trino CLI) can no
-    /// longer reach the coordinator from outside the cluster — Bifrost and every
-    /// in-cluster consumer are unaffected, they use the Service address. <c>true</c>
-    /// restores it.
+    /// <c>false</c> removes the public Trino endpoint: native clients (JDBC, DBeaver,
+    /// the Trino CLI) can no longer connect from outside the platform. Bifrost and
+    /// the platform's own consumers are unaffected. <c>true</c> restores it.
     /// </summary>
     [JsonPropertyName("expose_to_internet")]
     public required bool ExposeToInternet { get; init; }

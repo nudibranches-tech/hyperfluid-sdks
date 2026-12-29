@@ -19,7 +19,7 @@ public interface IBifrostApi
     IBifrostApiWithRawResponse WithRawResponse { get; }
 
     /// <summary>
-    /// Handler to get the current Bifrost feature configuration
+    /// The current Bifrost feature configuration
     /// </summary>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -30,7 +30,7 @@ public interface IBifrostApi
     );
 
     /// <summary>
-    /// Handler to get Bifrost connection endpoints (REST / pgwire / GraphQL).
+    /// The Bifrost connection endpoints (REST / pgwire / GraphQL).
     /// </summary>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>

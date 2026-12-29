@@ -32,7 +32,7 @@ public sealed partial record ContainerAppVolumeUsageDto
     public required string ClaimName { get; init; }
 
     /// <summary>
-    /// The class the volume is actually on: the class the operator recorded
+    /// The class the volume is actually on: the class the platform recorded
     /// for it (<c>status.volumes</c>), else the cluster default's name when the
     /// volume took it, else <c>storage_class</c>. <c>null</c> when none is known.
     /// </summary>

@@ -12,10 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// An image source and the images it offers.
 /// </summary>
-/// <remarks>
-/// Carries no endpoint, bucket or credential: where the platform keeps its
-/// images is not a tenant's business.
-/// </remarks>
 public sealed partial record VirtualMachineImageCatalogSource
 {
     /// <summary>The <c>images</c> property.</summary>

@@ -16,7 +16,7 @@ public sealed partial record ContainerAppPodInfo
     /// Name of the container <c>status_reason</c>/<c>status_message</c> describe, when
     /// it names an init container specifically (e.g. <c>Init:0/1</c> surfaces as
     /// "blocked on init container <c>bootstrap-oidc</c>" rather than a bare
-    /// phase). <c>None</c> when the app has no init containers, every init
+    /// phase). Absent when the app has no init containers, every init
     /// container has already completed, or the pod is ready.
     /// </summary>
     [JsonPropertyName("blocking_container")]
@@ -24,10 +24,7 @@ public sealed partial record ContainerAppPodInfo
 
     /// <summary>
     /// Every container this pod actually has, app container first then init
-    /// containers in declared order (<c>pod_container_names</c>). The log-picker
-    /// UI builds its options from here, not from the CRD's current spec, so
-    /// an older or newer pod mid-rollout only ever offers containers it
-    /// really has.
+    /// containers in declared order (<c>pod_container_names</c>).
     /// </summary>
     [JsonPropertyName("containers")]
     public required IReadOnlyList<string> Containers { get; init; }
@@ -70,24 +67,23 @@ public sealed partial record ContainerAppPodInfo
     public string? StartedAt { get; init; }
 
     /// <summary>
-    /// True = still starting up (no readiness verdict yet, e.g.
-    /// ContainerCreating / PodInitializing); False = container running but
-    /// probe actively failing / unready; None when <c>ready == true</c>.
+    /// True = still starting up (no readiness verdict yet, e.g. ContainerCreating /
+    /// PodInitializing); False = container running but probe actively failing / unready; absent
+    /// when <c>ready == true</c>.
     /// </summary>
     [JsonPropertyName("starting")]
     public bool? Starting { get; init; }
 
     /// <summary>
-    /// Longer human-readable explanation (waiting.message / prior-termination
-    /// detail / Ready-condition message). None when <c>ready == true</c>.
+    /// Longer human-readable explanation (waiting.message / prior-termination detail /
+    /// Ready-condition message). Absent when <c>ready == true</c>.
     /// </summary>
     [JsonPropertyName("status_message")]
     public string? StatusMessage { get; init; }
 
     /// <summary>
-    /// Short, machine-ish reason a non-ready instance is unhealthy, e.g.
-    /// "ContainerCreating", "CrashLoopBackOff", "ImagePullBackOff",
-    /// "ContainersNotReady". None when <c>ready == true</c>.
+    /// Short, machine-ish reason a non-ready instance is unhealthy, e.g. "ContainerCreating",
+    /// "CrashLoopBackOff", "ImagePullBackOff", "ContainersNotReady". Absent when <c>ready == true</c>.
     /// </summary>
     [JsonPropertyName("status_reason")]
     public string? StatusReason { get; init; }

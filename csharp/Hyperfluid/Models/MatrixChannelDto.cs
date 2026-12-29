@@ -19,7 +19,7 @@ public sealed partial record MatrixChannelDto
     public required Guid BotId { get; init; }
 
     /// <summary>
-    /// The bot's display name, <c>None</c> for a bot that no longer exists.
+    /// The bot's display name, absent for a bot that no longer exists.
     /// </summary>
     [JsonPropertyName("bot_name")]
     public string? BotName { get; init; }

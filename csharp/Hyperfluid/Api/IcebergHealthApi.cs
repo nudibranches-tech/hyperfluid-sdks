@@ -25,9 +25,7 @@ public interface IIcebergHealthApi
     /// Every measured table in the catalog, graded, worst first.
     /// </summary>
     /// <remarks>
-    /// Returns an empty report rather than a 404 for a catalog nobody has scanned:
-    /// "no table has been measured yet" is a state the UI has a screen for, and it
-    /// is the state every catalog starts in.
+    /// A catalog that was never scanned returns an empty report, not a 404.
     /// </remarks>
     /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -44,8 +42,7 @@ public interface IIcebergHealthApi
     /// One table's layout and grade, for its detail page.
     /// </summary>
     /// <remarks>
-    /// <c>null</c> for a table nobody has measured — which is a different answer from
-    /// "this table is fine", and the page says so.
+    /// <c>null</c> for a table that has not been measured yet.
     /// </remarks>
     /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
     /// <param name="schemaName">The <c>schema_name</c> path parameter.</param>

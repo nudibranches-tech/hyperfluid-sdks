@@ -12,12 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One ticket as the tenant sees it.
 /// </summary>
-/// <remarks>
-/// Carries no <c>assigned_admin_sub</c>: which member of the platform team owns a
-/// ticket is internal routing, and a customer learning the team's structure
-/// from a ticket payload is a detail nobody asked to publish. The display name
-/// on a reply is all the attribution the thread needs.
-/// </remarks>
 public sealed partial record SupportTicketResponse
 {
     /// <summary>The <c>category</c> property.</summary>
@@ -52,6 +46,10 @@ public sealed partial record SupportTicketResponse
     [JsonPropertyName("last_activity_at")]
     public required DateTimeOffset LastActivityAt { get; init; }
 
+    /// <summary>The <c>locale</c> property.</summary>
+    [JsonPropertyName("locale")]
+    public string? Locale { get; init; }
+
     /// <summary>The <c>organization_id</c> property.</summary>
     [JsonPropertyName("organization_id")]
     public required Guid OrganizationId { get; init; }
@@ -73,6 +71,10 @@ public sealed partial record SupportTicketResponse
     /// <summary>The <c>resource_kind</c> property.</summary>
     [JsonPropertyName("resource_kind")]
     public string? ResourceKind { get; init; }
+
+    /// <summary>The <c>route</c> property.</summary>
+    [JsonPropertyName("route")]
+    public string? Route { get; init; }
 
     /// <summary>The <c>status</c> property.</summary>
     [JsonPropertyName("status")]
@@ -103,11 +105,13 @@ public sealed partial record SupportTicketResponse
         && global::Hyperfluid.Equality.Equal(HyperfluidVersion, other.HyperfluidVersion)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(LastActivityAt, other.LastActivityAt)
+        && global::Hyperfluid.Equality.Equal(Locale, other.Locale)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Priority, other.Priority)
         && global::Hyperfluid.Equality.Equal(Reference, other.Reference)
         && global::Hyperfluid.Equality.Equal(ResourceId, other.ResourceId)
         && global::Hyperfluid.Equality.Equal(ResourceKind, other.ResourceKind)
+        && global::Hyperfluid.Equality.Equal(Route, other.Route)
         && global::Hyperfluid.Equality.Equal(Status, other.Status)
         && global::Hyperfluid.Equality.Equal(Subject, other.Subject)
         && global::Hyperfluid.Equality.Equal(UpdatedAt, other.UpdatedAt)
@@ -125,11 +129,13 @@ public sealed partial record SupportTicketResponse
         hash.Add(global::Hyperfluid.Equality.Hash(HyperfluidVersion));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(LastActivityAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Locale));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Priority));
         hash.Add(global::Hyperfluid.Equality.Hash(Reference));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceId));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceKind));
+        hash.Add(global::Hyperfluid.Equality.Hash(Route));
         hash.Add(global::Hyperfluid.Equality.Hash(Status));
         hash.Add(global::Hyperfluid.Equality.Hash(Subject));
         hash.Add(global::Hyperfluid.Equality.Hash(UpdatedAt));

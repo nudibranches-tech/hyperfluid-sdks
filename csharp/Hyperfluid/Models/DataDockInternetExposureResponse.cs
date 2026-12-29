@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record DataDockInternetExposureResponse
 {
     /// <summary>
-    /// What the operator resolves that to — the REQUESTED state. An unset toggle
+    /// What the platform resolves that to — the REQUESTED state. An unset toggle
     /// resolves to <c>true</c>, so every Data Dock created before the toggle existed
     /// stays public. Never render a security claim off this alone: it says what
     /// was asked for, not what exists.
@@ -22,16 +22,15 @@ public sealed partial record DataDockInternetExposureResponse
     public required bool DesiredExposed { get; init; }
 
     /// <summary>
-    /// <c>DataDockStatus.exposed_to_internet</c>: what the operator's last successful
-    /// reconcile actually left in place. <c>null</c> on a dock that has not
-    /// reconciled since the field was introduced.
+    /// Whether the data dock is really reachable from the internet, as last applied. <c>null</c> on a
+    /// dock where it was never reported.
     /// </summary>
     [JsonPropertyName("enforced_exposed")]
     public bool? EnforcedExposed { get; init; }
 
     /// <summary>
     /// The spec value as written: <c>null</c> when the toggle was never set.
-    /// Distinguishing "never set" from "set to true" is what lets the operator
+    /// Distinguishing "never set" from "set to true" is what lets the platform
     /// keep a resolved default out of the spec.
     /// </summary>
     [JsonPropertyName("expose_to_internet")]

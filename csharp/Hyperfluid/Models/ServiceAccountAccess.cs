@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The access of a service account (ADR-0077 cycle 2, B14).
+/// The access of a service account.
 /// </summary>
 public sealed partial record ServiceAccountAccess
 {

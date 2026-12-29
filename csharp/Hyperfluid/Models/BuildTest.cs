@@ -37,8 +37,7 @@ public sealed partial record BuildTest
     public required string Name { get; init; }
 
     /// <summary>
-    /// What the report printed about it (the traceback and assertion of a failure), cut to
-    /// [<c>TEST_OUTPUT_MAX</c>].
+    /// What the report printed about it (the traceback and assertion of a failure), cut to 8 KiB.
     /// </summary>
     [JsonPropertyName("output")]
     public string? Output { get; init; }

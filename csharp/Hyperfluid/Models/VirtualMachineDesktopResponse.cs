@@ -10,17 +10,39 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The desktop block of a virtual machine response (ADR-0078).
+/// The desktop block of a virtual machine response.
 /// </summary>
 public sealed partial record VirtualMachineDesktopResponse
 {
-    /// <summary>The <c>clipboard</c> property.</summary>
+    /// <summary>
+    /// The desktop was created asking for the clipboard. It does not say what a
+    /// session gets: the organization's channel rule decides, and
+    /// <c>clipboard_opted_out</c> turns it off on this desktop.
+    /// </summary>
     [JsonPropertyName("clipboard")]
     public required bool Clipboard { get; init; }
 
-    /// <summary>The <c>file_transfer</c> property.</summary>
+    /// <summary>
+    /// The clipboard is off on this desktop for good, whatever its
+    /// organization allows. <c>false</c>: the desktop follows its
+    /// organization's channel rule.
+    /// </summary>
+    [JsonPropertyName("clipboard_opted_out")]
+    public bool? ClipboardOptedOut { get; init; }
+
+    /// <summary>
+    /// The same for file transfer; see <c>file_transfer_opted_out</c>.
+    /// </summary>
     [JsonPropertyName("file_transfer")]
     public required bool FileTransfer { get; init; }
+
+    /// <summary>
+    /// File transfer and the shared folder are off on this desktop for good,
+    /// whatever its organization allows. <c>false</c>: the desktop
+    /// follows its organization's channel rule.
+    /// </summary>
+    [JsonPropertyName("file_transfer_opted_out")]
+    public bool? FileTransferOptedOut { get; init; }
 
     /// <summary>
     /// The guest account the owner logs into.
@@ -30,7 +52,7 @@ public sealed partial record VirtualMachineDesktopResponse
 
     /// <summary>
     /// That condition's reason while it is not <c>True</c>; absent when ready or
-    /// when the operator has not reported the condition yet.
+    /// when the platform has not reported the condition yet.
     /// </summary>
     [JsonPropertyName("not_ready_reason")]
     public string? NotReadyReason { get; init; }
@@ -66,7 +88,9 @@ public sealed partial record VirtualMachineDesktopResponse
     public bool Equals(VirtualMachineDesktopResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Clipboard, other.Clipboard)
+        && global::Hyperfluid.Equality.Equal(ClipboardOptedOut, other.ClipboardOptedOut)
         && global::Hyperfluid.Equality.Equal(FileTransfer, other.FileTransfer)
+        && global::Hyperfluid.Equality.Equal(FileTransferOptedOut, other.FileTransferOptedOut)
         && global::Hyperfluid.Equality.Equal(GuestUsername, other.GuestUsername)
         && global::Hyperfluid.Equality.Equal(NotReadyReason, other.NotReadyReason)
         && global::Hyperfluid.Equality.Equal(OwnerIsMember, other.OwnerIsMember)
@@ -79,7 +103,9 @@ public sealed partial record VirtualMachineDesktopResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Clipboard));
+        hash.Add(global::Hyperfluid.Equality.Hash(ClipboardOptedOut));
         hash.Add(global::Hyperfluid.Equality.Hash(FileTransfer));
+        hash.Add(global::Hyperfluid.Equality.Hash(FileTransferOptedOut));
         hash.Add(global::Hyperfluid.Equality.Hash(GuestUsername));
         hash.Add(global::Hyperfluid.Equality.Hash(NotReadyReason));
         hash.Add(global::Hyperfluid.Equality.Hash(OwnerIsMember));

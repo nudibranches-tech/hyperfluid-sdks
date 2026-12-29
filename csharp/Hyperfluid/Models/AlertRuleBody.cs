@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Write payload; maps 1:1 to [<c>AlertRuleInput</c>].
+/// Write payload; maps 1:1 to <c>AlertRuleInput</c>.
 /// </summary>
 public sealed partial record AlertRuleBody
 {
@@ -42,8 +42,8 @@ public sealed partial record AlertRuleBody
     public int? ForSeconds { get; init; }
 
     /// <summary>
-    /// <c>PanelSpec::id</c> from the catalog, e.g. <c>trino_queued_queries</c> — see
-    /// <c>GET /alertable-panels</c>.
+    /// Id of the panel in the catalog, e.g. <c>trino_queued_queries</c>. The list comes from <c>GET
+    /// /alertable-panels</c>.
     /// </summary>
     [JsonPropertyName("panel_id")]
     public required string PanelId { get; init; }

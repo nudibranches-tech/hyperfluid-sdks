@@ -165,6 +165,7 @@ public sealed class AlertingSettingsApiWithRawResponse : IAlertingSettingsApiWit
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("limit", options?.Limit);
+        request.AddQuery("before", options?.Before);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.JsonListAlertEventDto,

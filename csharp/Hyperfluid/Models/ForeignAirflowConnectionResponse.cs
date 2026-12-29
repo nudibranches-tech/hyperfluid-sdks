@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One foreign row: exactly what the operator publishes (D8), plus the verdict.
+/// One foreign row: exactly what the platform publishes, plus the verdict.
 /// </summary>
 public sealed partial record ForeignAirflowConnectionResponse
 {

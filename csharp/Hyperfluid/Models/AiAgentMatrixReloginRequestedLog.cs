@@ -16,7 +16,7 @@ namespace Hyperfluid.Models;
 public sealed partial record AiAgentMatrixReloginRequestedLog
 {
     /// <summary>
-    /// The agent's object name (<c>AiAgent</c> CR).
+    /// The agent's name.
     /// </summary>
     [JsonPropertyName("agent")]
     public required string Agent { get; init; }

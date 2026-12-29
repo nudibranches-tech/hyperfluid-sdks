@@ -21,7 +21,7 @@ public sealed partial record CodeCompare
     public required int Ahead { get; init; }
 
     /// <summary>
-    /// The commit compared from; <c>None</c> for a repository's first commit, which has no parent.
+    /// The commit compared from; absent for a repository's first commit, which has no parent.
     /// </summary>
     [JsonPropertyName("base")]
     public string? Base { get; init; }

@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Audit payload for a Red Team repository registration (ADR-0066). The actor
+/// Audit payload for a Red Team repository registration. The actor
 /// is the enclosing request's <c>oauth_id</c>; ids and the tracked ref only.
 /// </summary>
 public sealed partial record RedTeamRepositoryRegisteredLog

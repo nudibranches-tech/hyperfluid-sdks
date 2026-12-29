@@ -10,31 +10,21 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Response DTO for a <c>ForgejoRunner</c> CR, including live status fields for
-/// polling in the UI.
+/// A Forgejo runner, with its live status.
 /// </summary>
 public sealed partial record ForgejoRunnerResponse
 {
-    /// <summary>
-    /// Names of the egress allow-lists attached to this runner.
-    /// </summary>
-    [JsonPropertyName("allowlists")]
-    public required IReadOnlyList<string> Allowlists { get; init; }
-
-    /// <summary>
-    /// Extra egress FQDNs as stored on the CR, including the platform registry
-    /// host the console injects at creation.
-    /// </summary>
-    [JsonPropertyName("extra_egress_fqdns")]
-    public required IReadOnlyList<string> ExtraEgressFqdns { get; init; }
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
 
     /// <summary>The <c>flavor</c> property.</summary>
     [JsonPropertyName("flavor")]
     public required RunnerFlavorDto Flavor { get; init; }
 
     /// <summary>
-    /// <c>metadata.generation</c> of the CR; compare with
-    /// <c>status.egress_observed_generation</c> to detect a pending network change.
+    /// Generation of the runner's spec; compare it with <c>status.egress.observedGeneration</c> to
+    /// detect a pending network change.
     /// </summary>
     [JsonPropertyName("generation")]
     public long? Generation { get; init; }
@@ -52,7 +42,7 @@ public sealed partial record ForgejoRunnerResponse
     public IReadOnlyList<string>? Labels { get; init; }
 
     /// <summary>
-    /// CR <c>metadata.name</c>.
+    /// Name of the runner.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -98,8 +88,7 @@ public sealed partial record ForgejoRunnerResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(ForgejoRunnerResponse? other) =>
         other is not null
-        && global::Hyperfluid.Equality.Equal(Allowlists, other.Allowlists)
-        && global::Hyperfluid.Equality.Equal(ExtraEgressFqdns, other.ExtraEgressFqdns)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Flavor, other.Flavor)
         && global::Hyperfluid.Equality.Equal(Generation, other.Generation)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
@@ -117,8 +106,7 @@ public sealed partial record ForgejoRunnerResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
-        hash.Add(global::Hyperfluid.Equality.Hash(Allowlists));
-        hash.Add(global::Hyperfluid.Equality.Hash(ExtraEgressFqdns));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Flavor));
         hash.Add(global::Hyperfluid.Equality.Hash(Generation));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));

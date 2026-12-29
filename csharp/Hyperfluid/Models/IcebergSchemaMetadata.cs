@@ -13,8 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record IcebergSchemaMetadata
 {
     /// <summary>
-    /// Annotations mirrored from the <c>TrinoSchema</c> CRD metadata when
-    /// <c>source = Crd</c>. Empty otherwise.
+    /// Annotations of the schema when <c>source = Crd</c>. Empty otherwise.
     /// </summary>
     [JsonPropertyName("annotations")]
     public IReadOnlyDictionary<string, string>? Annotations { get; init; }

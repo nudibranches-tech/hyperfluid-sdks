@@ -48,6 +48,14 @@ public sealed partial record MessagePartFileVariant
     public required string Mime { get; init; }
 
     /// <summary>
+    /// Where the console wrote the file in the sandbox, for a file the
+    /// turn's model could not read natively. Its content is then served
+    /// from the sandbox while it runs.
+    /// </summary>
+    [JsonPropertyName("path")]
+    public string? Path { get; init; }
+
+    /// <summary>
     /// Decoded size in bytes, when the content is embedded.
     /// </summary>
     [JsonPropertyName("size")]
@@ -67,6 +75,7 @@ public sealed partial record MessagePartFileVariant
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(Mime, other.Mime)
+        && global::Hyperfluid.Equality.Equal(Path, other.Path)
         && global::Hyperfluid.Equality.Equal(Size, other.Size)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -79,6 +88,7 @@ public sealed partial record MessagePartFileVariant
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(Mime));
+        hash.Add(global::Hyperfluid.Equality.Hash(Path));
         hash.Add(global::Hyperfluid.Equality.Hash(Size));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

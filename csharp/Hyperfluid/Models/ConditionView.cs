@@ -12,13 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Generic Kubernetes-style condition surfaced to the console UI.
 /// </summary>
-/// <remarks>
-/// Mirrors the shape used on <c>OrgStorageStatus.conditions</c> and
-/// <c>HarborStorageBindingStatus.conditions</c>. The CRD-side enums for
-/// <c>type_</c> are flattened to plain strings (the variant names) so the
-/// frontend can render unknown future condition types without a code
-/// update.
-/// </remarks>
 public sealed partial record ConditionView
 {
     /// <summary>The <c>last_transition_time</c> property.</summary>

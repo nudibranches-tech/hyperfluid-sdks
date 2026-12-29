@@ -20,26 +20,9 @@ public sealed partial record CreateDevWorkstationRequest
     [JsonPropertyName("additional_repositories")]
     public IReadOnlyList<WorkstationRepositoryInput>? AdditionalRepositories { get; init; }
 
-    /// <summary>
-    /// Names of <c>EgressAllowlist</c> CRs (created via the harbor-scoped
-    /// egress-allowlists API) this workstation may reach on top of
-    /// <c>extra_fqdns</c>. Each must already exist in the harbor's workstation
-    /// namespace.
-    /// </summary>
-    [JsonPropertyName("allowlists")]
-    public IReadOnlyList<string>? Allowlists { get; init; }
-
-    /// <summary>
-    /// Egress allow-list profile: <c>default</c> | <c>restricted</c> | <c>extended</c>.
-    /// </summary>
-    [JsonPropertyName("egress_profile")]
-    public string? EgressProfile { get; init; }
-
-    /// <summary>
-    /// Extra FQDNs this workstation may reach, on top of the profile.
-    /// </summary>
-    [JsonPropertyName("extra_fqdns")]
-    public IReadOnlyList<string>? ExtraFqdns { get; init; }
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
 
     /// <summary>The <c>harbor_id</c> property.</summary>
     [JsonPropertyName("harbor_id")]
@@ -61,29 +44,14 @@ public sealed partial record CreateDevWorkstationRequest
     [JsonPropertyName("inference_provider")]
     public string? InferenceProvider { get; init; }
 
-    /// <summary>
-    /// Managed external LLM providers the agent may reach (openrouter,
-    /// anthropic, openai, gemini). Defaults to [openrouter] when omitted.
-    /// </summary>
-    [JsonPropertyName("llm_providers")]
-    public IReadOnlyList<string>? LlmProviders { get; init; }
-
     /// <summary>The <c>name</c> property.</summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
     /// <summary>
-    /// OCI container runtime (Docker engine sidecar + Block-mode PVC store per
-    /// ADR-0019, amended; requires the Kata runtime class). When enabled, the
-    /// operator provisions a privileged dockerd sidecar whose privilege is
-    /// confined to the workstation microVM.
+    /// Run a Docker engine in the workstation. Omitted takes the platform default;
+    /// <c>false</c> opts this workstation out.
     /// </summary>
-    /// <remarks>
-    /// Omitted takes the platform default, which is ON wherever workstations run
-    /// under Kata (ADR-0019 amendment 2) — pass <c>false</c> to opt this workstation
-    /// out. A template that declares it needs the runtime turns containers on
-    /// regardless, since its image and setup script assume an engine.
-    /// </remarks>
     [JsonPropertyName("oci_enabled")]
     public bool? OciEnabled { get; init; }
 
@@ -131,7 +99,7 @@ public sealed partial record CreateDevWorkstationRequest
 
     /// <summary>
     /// A restore point (<c>GET /volume-backups</c>) of a workspace to start the new workstation's
-    /// <c>/workspace</c> volume from (ADR-0063 D9). The restore is started before the workstation
+    /// <c>/workspace</c> volume from. The restore is started before the workstation
     /// and holds the volume until it is done. The caller must own the point, or hold
     /// <c>volume_backup:manage_workspaces</c> (audited), and hold <c>volume_backup:restore</c>. <c>409</c>
     /// when the point is not complete.
@@ -143,39 +111,32 @@ public sealed partial record CreateDevWorkstationRequest
     /// Id of a Passe Partout secret of type <c>scm_credential</c> holding the git token.
     /// Required for <c>github</c> and <c>gitlab</c>, where it also carries the instance URL
     /// that identifies a self-managed GitLab; omit for an in-cluster <c>forgejo</c>
-    /// workstation — the operator mints a token from the owner's OIDC identity
-    /// (ADR-0016 phase 2).
+    /// workstation — the platform mints a token from the owner's OIDC identity.
     /// </summary>
     [JsonPropertyName("scm_secret_id")]
     public Guid? ScmSecretId { get; init; }
 
     /// <summary>
     /// Id of a Hyperfluid Service-Account to authenticate hfctl with inside the
-    /// workstation pod. When set, the operator resolves the SA credentials and
+    /// workstation pod. When set, the platform resolves the SA credentials and
     /// mounts them at /run/secrets/hfctl/sa.json. Optional.
     /// </summary>
     [JsonPropertyName("service_account_id")]
     public Guid? ServiceAccountId { get; init; }
 
     /// <summary>
-    /// Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped
+    /// Skill registries to attach, by name + scope. Harbor-scoped
     /// entries must already exist in this harbor; platform ones are the stock
     /// registries the chart installs.
     /// </summary>
-    /// <remarks>
-    /// Empty is the wire default. Attach-by-default (the wizard pre-checking the
-    /// platform essentials registry and any <c>auto_attach</c> harbor registry) is
-    /// console policy applied by the caller, never a default filled in here.
-    /// Capped at <c>MAX_SKILL_REGISTRIES_PER_WORKSTATION</c>.
-    /// </remarks>
     [JsonPropertyName("skill_registries")]
     public IReadOnlyList<SkillRegistryRefDto>? SkillRegistries { get; init; }
 
     /// <summary>
-    /// CRD name of a [<c>WorkstationTemplate</c>] to resolve as the workstation's
-    /// environment (ADR-0015). When set, the template is resolved at create time
-    /// and the resulting base image + setup script are embedded in the CR spec.
-    /// When absent, the workstation uses the platform default base, no extra setup.
+    /// Name of a workstation template to build the environment from. The template
+    /// is read at creation: its base image and setup script are copied into the
+    /// workstation. When absent, the workstation uses the platform default base, no
+    /// extra setup.
     /// </summary>
     [JsonPropertyName("template_ref")]
     public string? TemplateRef { get; init; }
@@ -202,13 +163,10 @@ public sealed partial record CreateDevWorkstationRequest
     public bool Equals(CreateDevWorkstationRequest? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(AdditionalRepositories, other.AdditionalRepositories)
-        && global::Hyperfluid.Equality.Equal(Allowlists, other.Allowlists)
-        && global::Hyperfluid.Equality.Equal(EgressProfile, other.EgressProfile)
-        && global::Hyperfluid.Equality.Equal(ExtraFqdns, other.ExtraFqdns)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(InferenceModel, other.InferenceModel)
         && global::Hyperfluid.Equality.Equal(InferenceProvider, other.InferenceProvider)
-        && global::Hyperfluid.Equality.Equal(LlmProviders, other.LlmProviders)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(OciEnabled, other.OciEnabled)
         && global::Hyperfluid.Equality.Equal(OciStoreSize, other.OciStoreSize)
@@ -231,13 +189,10 @@ public sealed partial record CreateDevWorkstationRequest
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalRepositories));
-        hash.Add(global::Hyperfluid.Equality.Hash(Allowlists));
-        hash.Add(global::Hyperfluid.Equality.Hash(EgressProfile));
-        hash.Add(global::Hyperfluid.Equality.Hash(ExtraFqdns));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(InferenceModel));
         hash.Add(global::Hyperfluid.Equality.Hash(InferenceProvider));
-        hash.Add(global::Hyperfluid.Equality.Hash(LlmProviders));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(OciEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(OciStoreSize));

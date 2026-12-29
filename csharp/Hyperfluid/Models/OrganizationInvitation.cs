@@ -12,12 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// An invitation row as returned to API callers.
 /// </summary>
-/// <remarks>
-/// The token itself is deliberately absent: only its SHA-256 hash is persisted
-/// (<c>token_hash</c>), and the raw token only ever leaves the console once, by
-/// email or in the response that generated a link. This keeps the
-/// org-viewer-gated list endpoint from ever exposing a usable token.
-/// </remarks>
 public sealed partial record OrganizationInvitation
 {
     /// <summary>The <c>access_mode</c> property.</summary>
@@ -47,7 +41,7 @@ public sealed partial record OrganizationInvitation
     public string? EmailError { get; init; }
 
     /// <summary>
-    /// When the invitation e-mail was last attempted, <c>None</c> before any attempt.
+    /// When the invitation e-mail was last attempted, absent before any attempt.
     /// </summary>
     [JsonPropertyName("email_last_attempt_at")]
     public DateTimeOffset? EmailLastAttemptAt { get; init; }
@@ -65,7 +59,7 @@ public sealed partial record OrganizationInvitation
     public required Guid Id { get; init; }
 
     /// <summary>
-    /// <c>None</c> for invitations sent by the platform cockpit, whose admins are
+    /// Absent for invitations sent by the platform cockpit, whose admins are
     /// not console users.
     /// </summary>
     [JsonPropertyName("invited_by")]

@@ -53,7 +53,7 @@ public sealed partial record DraftCapability
     public IReadOnlyList<YggRule>? Rules { get; init; }
 
     /// <summary>
-    /// The pages of the feature, with their states (ADR-0060 D14).
+    /// The pages of the feature, with their states.
     /// </summary>
     [JsonPropertyName("screens")]
     public IReadOnlyList<Screen>? Screens { get; init; }

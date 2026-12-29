@@ -10,27 +10,16 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Partial update of a <c>ForgejoRunner</c> CR. Every field is optional; an absent
-/// field leaves the current value untouched.
+/// Partial update of a Forgejo runner. Every field is optional; an absent field leaves the current
+/// value untouched.
 /// </summary>
 public sealed partial record UpdateForgejoRunnerRequest
 {
-    /// <summary>
-    /// Replacement allow-list references. An empty list detaches them all.
-    /// </summary>
-    [JsonPropertyName("allowlists")]
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-    [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<string>?>))]
-    public MaybeUnset<IReadOnlyList<string>?> Allowlists { get; init; }
-
-    /// <summary>
-    /// Replacement extra egress FQDNs. The platform registry host the console
-    /// injected at creation is always kept, so an empty list leaves only that.
-    /// </summary>
-    [JsonPropertyName("extra_egress_fqdns")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-    [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<string>?>))]
-    public MaybeUnset<IReadOnlyList<string>?> ExtraEgressFqdns { get; init; }
+    [JsonConverter(typeof(MaybeUnsetConverter<WorkloadEgress?>))]
+    public MaybeUnset<WorkloadEgress?> Egress { get; init; }
 
     /// <summary>The <c>flavor</c> property.</summary>
     [JsonPropertyName("flavor")]
@@ -56,8 +45,7 @@ public sealed partial record UpdateForgejoRunnerRequest
     public MaybeUnset<int?> Replicas { get; init; }
 
     /// <summary>
-    /// Replacement runner image. An empty string returns the runner to the
-    /// platform default, which is resolved at reconcile time.
+    /// Replacement runner image. An empty string returns the runner to the platform default.
     /// </summary>
     [JsonPropertyName("runner_image")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -73,8 +61,7 @@ public sealed partial record UpdateForgejoRunnerRequest
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(UpdateForgejoRunnerRequest? other) =>
         other is not null
-        && global::Hyperfluid.Equality.Equal(Allowlists, other.Allowlists)
-        && global::Hyperfluid.Equality.Equal(ExtraEgressFqdns, other.ExtraEgressFqdns)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Flavor, other.Flavor)
         && global::Hyperfluid.Equality.Equal(Labels, other.Labels)
         && global::Hyperfluid.Equality.Equal(Replicas, other.Replicas)
@@ -85,8 +72,7 @@ public sealed partial record UpdateForgejoRunnerRequest
     public override int GetHashCode()
     {
         var hash = new HashCode();
-        hash.Add(global::Hyperfluid.Equality.Hash(Allowlists));
-        hash.Add(global::Hyperfluid.Equality.Hash(ExtraEgressFqdns));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Flavor));
         hash.Add(global::Hyperfluid.Equality.Hash(Labels));
         hash.Add(global::Hyperfluid.Equality.Hash(Replicas));

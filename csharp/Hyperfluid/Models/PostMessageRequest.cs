@@ -28,7 +28,7 @@ public sealed partial record PostMessageRequest
     public IReadOnlyList<MessageAttachment>? Attachments { get; init; }
 
     /// <summary>
-    /// Raw user content; the BFF wraps it in the opencode message envelope.
+    /// The message, as the user wrote it.
     /// </summary>
     [JsonPropertyName("content")]
     public required string Content { get; init; }

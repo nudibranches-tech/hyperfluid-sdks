@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record AuditLogPageAuditEntryDataItem
 {
     /// <summary>
-    /// The OPA operation for an event (<c>GetObject</c>, …); <c>None</c> for a query row.
+    /// The authorized operation for an event (<c>GetObject</c>, …); absent for a query row.
     /// </summary>
     [JsonPropertyName("action")]
     public string? Action { get; init; }
@@ -25,7 +25,7 @@ public sealed partial record AuditLogPageAuditEntryDataItem
     public required AuditActorKind ActorKind { get; init; }
 
     /// <summary>
-    /// Overall verdict; <c>None</c> when no boolean decision contributed one (filter-only).
+    /// Overall verdict; absent when no boolean decision contributed one (filter-only).
     /// </summary>
     [JsonPropertyName("allow")]
     public bool? Allow { get; init; }
@@ -38,7 +38,7 @@ public sealed partial record AuditLogPageAuditEntryDataItem
 
     /// <summary>
     /// The submitting Hyperfluid client's own id for the statement (tinyQuery
-    /// history id, Bifrost access-event <c>query_id</c>); <c>None</c> for other clients.
+    /// history id, Bifrost access-event <c>query_id</c>); absent for other clients.
     /// </summary>
     [JsonPropertyName("client_trace_tag")]
     public string? ClientTraceTag { get; init; }
@@ -62,7 +62,7 @@ public sealed partial record AuditLogPageAuditEntryDataItem
     public string? DataDockId { get; init; }
 
     /// <summary>
-    /// Number of OPA decisions compacted into a query row; <c>None</c> for events.
+    /// Number of access decisions compacted into a query row; absent for events.
     /// </summary>
     [JsonPropertyName("decision_count")]
     public long? DecisionCount { get; init; }
@@ -135,8 +135,8 @@ public sealed partial record AuditLogPageAuditEntryDataItem
     public long? PeakMemoryBytes { get; init; }
 
     /// <summary>
-    /// Set only when <c>actor_kind</c> is <c>platform</c> — the provisioned client's
-    /// Keycloak <c>client_id</c> (<c>&lt;dock&gt;-bifrost-sa</c>, <c>&lt;org&gt;-storage-sa</c>, …).
+    /// Set only when <c>actor_kind</c> is <c>platform</c>: the client id of the platform component
+    /// (<c>&lt;dock&gt;-bifrost-sa</c>, <c>&lt;org&gt;-storage-sa</c>, …).
     /// </summary>
     [JsonPropertyName("platform_client_id")]
     public string? PlatformClientId { get; init; }
@@ -182,8 +182,8 @@ public sealed partial record AuditLogPageAuditEntryDataItem
 
     /// <summary>
     /// The rest of this block is populated only once the Trino query-completion
-    /// listener's event has landed for this query (ADR-0040 roadmap item 4) —
-    /// <c>None</c>/empty on a query row until then, and always <c>None</c>/empty on an
+    /// listener's event has landed for this query —
+    /// absent/empty on a query row until then, and always absent/empty on an
     /// event row (the <c>access_events</c> branch of the union projects NULLs).
     /// </summary>
     [JsonPropertyName("sql")]

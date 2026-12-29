@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record RedTeamRepositoryResponse
 {
     /// <summary>
-    /// The run in flight on this repository, if any (one at a time, D7).
+    /// The run in flight on this repository, if any (one at a time).
     /// </summary>
     [JsonPropertyName("active_run_id")]
     public Guid? ActiveRunId { get; init; }

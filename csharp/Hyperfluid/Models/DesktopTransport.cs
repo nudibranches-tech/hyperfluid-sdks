@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// How a desktop is reached, or was: a new start is always Bluewarp
-/// (ADR-0097).
+/// How a desktop is reached, or was: a new start is always Bluewarp.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<DesktopTransport>))]

@@ -12,8 +12,7 @@ namespace Hyperfluid;
 public sealed record DevWorkstationsDeleteDevWorkstationOptions
 {
     /// <summary>
-    /// Delete the workstation without taking the final restore point of its workspace
-    /// (ADR-0063 D9). The workspace is lost with the workstation. Audited. Defaults to <c>false</c>.
+    /// Delete the workstation without taking the final restore point of its workspace. The workspace is lost with the workstation. Audited. Defaults to <c>false</c>.
     /// </summary>
     public bool? SkipFinalBackup { get; init; }
 }

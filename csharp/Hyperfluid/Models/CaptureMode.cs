@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What a capture renders: the Screens of the Spec, or the pages a crawl from <c>/</c> finds
-/// (Describe what's built, UX revision 9.8).
+/// What a capture renders: the Screens of the Spec, or the pages a crawl from <c>/</c> finds.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<CaptureMode>))]

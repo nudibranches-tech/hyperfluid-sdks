@@ -46,6 +46,14 @@ public sealed partial record DirectAccessChangeBypassedRuleLog
     [JsonPropertyName("rule_key")]
     public required string RuleKey { get; init; }
 
+    /// <summary>
+    /// The change passed because no request for it could ever be decided: the
+    /// organization had too few eligible approvers besides the actor. Absent when the organization lets such
+    /// changes through and reports them (<c>allow_and_report</c>).
+    /// </summary>
+    [JsonPropertyName("rule_unsatisfiable")]
+    public bool? RuleUnsatisfiable { get; init; }
+
     /// <summary>The <c>scope_path</c> property.</summary>
     [JsonPropertyName("scope_path")]
     public string? ScopePath { get; init; }
@@ -74,6 +82,7 @@ public sealed partial record DirectAccessChangeBypassedRuleLog
         && global::Hyperfluid.Equality.Equal(RequiredApprovals, other.RequiredApprovals)
         && global::Hyperfluid.Equality.Equal(RoleId, other.RoleId)
         && global::Hyperfluid.Equality.Equal(RuleKey, other.RuleKey)
+        && global::Hyperfluid.Equality.Equal(RuleUnsatisfiable, other.RuleUnsatisfiable)
         && global::Hyperfluid.Equality.Equal(ScopePath, other.ScopePath)
         && global::Hyperfluid.Equality.Equal(TargetPrincipalId, other.TargetPrincipalId)
         && global::Hyperfluid.Equality.Equal(TargetPrincipalType, other.TargetPrincipalType)
@@ -90,6 +99,7 @@ public sealed partial record DirectAccessChangeBypassedRuleLog
         hash.Add(global::Hyperfluid.Equality.Hash(RequiredApprovals));
         hash.Add(global::Hyperfluid.Equality.Hash(RoleId));
         hash.Add(global::Hyperfluid.Equality.Hash(RuleKey));
+        hash.Add(global::Hyperfluid.Equality.Hash(RuleUnsatisfiable));
         hash.Add(global::Hyperfluid.Equality.Hash(ScopePath));
         hash.Add(global::Hyperfluid.Equality.Hash(TargetPrincipalId));
         hash.Add(global::Hyperfluid.Equality.Hash(TargetPrincipalType));

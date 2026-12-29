@@ -40,7 +40,7 @@ public sealed partial record DevWorkstationAuditStatus
     public required bool Recording { get; init; }
 
     /// <summary>
-    /// Days a record is kept. <c>None</c> when nothing is being recorded.
+    /// Days a record is kept. Absent when nothing is being recorded.
     /// </summary>
     [JsonPropertyName("retention_days")]
     public int? RetentionDays { get; init; }

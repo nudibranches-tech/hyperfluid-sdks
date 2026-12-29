@@ -38,7 +38,7 @@ public sealed partial record UpdateProductRequest
 
     /// <summary>
     /// Preview's harbor: only the catalog's own, the one every environment is in. Any other is
-    /// refused with 409 <c>harbor_not_in_catalog</c> (ADR-0060 D12).
+    /// refused with 409 <c>harbor_not_in_catalog</c>.
     /// </summary>
     [JsonPropertyName("staging_harbor_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

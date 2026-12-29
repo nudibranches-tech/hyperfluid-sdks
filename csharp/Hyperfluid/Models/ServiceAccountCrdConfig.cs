@@ -10,9 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Keycloak-client settings read back from the <c>ServiceAccount</c> CRD, for the
-/// console's configuration screen. These live only on the CRD — the console
-/// database row carries identity and credentials, not client settings.
+/// Client settings of a service account.
 /// </summary>
 public sealed partial record ServiceAccountCrdConfig
 {
@@ -40,7 +38,7 @@ public sealed partial record ServiceAccountCrdConfig
     public required bool PublicClient { get; init; }
 
     /// <summary>
-    /// <c>true</c> once the operator has reconciled the spec into Keycloak.
+    /// <c>true</c> once the platform has applied the settings.
     /// </summary>
     [JsonPropertyName("ready")]
     public required bool Ready { get; init; }

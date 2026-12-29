@@ -12,14 +12,10 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Reference to a ContainerApp that has a custom domain under this apex.
 /// </summary>
-/// <remarks>
-/// Populated by walking the org namespace's ContainerApps and matching FQDNs that
-/// fall under the apex. Empty in list responses; populated on detail.
-/// </remarks>
 public sealed partial record AppUsageRef
 {
     /// <summary>
-    /// Console DB id of the ContainerApp. <c>None</c> before the operator's first reconcile.
+    /// Console id of the container app. Absent until the platform has registered it.
     /// </summary>
     [JsonPropertyName("containerAppId")]
     public Guid? ContainerAppId { get; init; }
@@ -31,7 +27,7 @@ public sealed partial record AppUsageRef
     public required string Fqdn { get; init; }
 
     /// <summary>
-    /// Container app slug (also the CRD name in the org namespace).
+    /// Slug of the container app.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }

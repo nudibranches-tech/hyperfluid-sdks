@@ -15,13 +15,6 @@ namespace Hyperfluid.Models;
 /// endpoint.
 /// </summary>
 /// <remarks>
-/// <para>
-/// Deliberately **not** <c>Serialize</c> (nothing serializes an inbound credential —
-/// the stored document is built from the domain type) and its [<c>fmt::Debug</c>] is
-/// hand-written to redact the secret material: a derived <c>Debug</c> puts the raw
-/// PAT or App private key one <c>{:?}</c> — an axum rejection log, a <c>dbg!</c>, a
-/// <c>tracing</c> field — away from the log pipeline.
-/// </para>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API
 /// after this SDK version, as raw JSON.
 /// </remarks>

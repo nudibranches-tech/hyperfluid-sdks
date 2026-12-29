@@ -10,8 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A caller applied (or dry-ran) a set of manifests to an environment
-/// (<c>manifests/apply</c>, ADR-0072). Counts only: never a document.
+/// A caller applied (or dry-ran) a set of manifests to an environment. Counts only: never a
+/// document.
 /// </summary>
 public sealed partial record AuditLogEventManifestsAppliedVariant
 {

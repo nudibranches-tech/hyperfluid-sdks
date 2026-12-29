@@ -5,17 +5,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Grouping dimension for <c>GET .../bifrost/top</c> (ADR-0022).
+/// Grouping dimension for <c>GET .../bifrost/top</c>.
 /// </summary>
-/// <remarks>
-/// <c>Tier</c> is NOT a LogsQL grouping field — Bifrost events carry no
-/// <c>sensitivity_tier</c> (classification lives in Console/Vauban, not Bifrost).
-/// The inbound handler serves it by running the <c>Table</c> grouping and joining
-/// each table's tier from <c>table_classifications_service</c> at read time (see
-/// <c>handlers::monitoring::bifrost::get_bifrost_top</c>), which is why the
-/// domain-level [<c>super::ports::BifrostConsumptionService::top</c>] method takes
-/// the narrower [<c>TopGroupBy</c>] instead of this wire enum.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<TopDimension>))]
 public readonly partial record struct TopDimension(string Value) : IStringEnum<TopDimension>

@@ -12,8 +12,7 @@ namespace Hyperfluid;
 public sealed record MonitoringHarborsGithubRunnersListEgressFlowsOptions
 {
     /// <summary>
-    /// Lookback window in seconds. Default 900 (15 min), clamped to
-    /// [<c>MAX_SINCE_SECS</c>].
+    /// Lookback window in seconds. Default 900 (15 min), at most 3600.
     /// </summary>
     public long? SinceSecs { get; init; }
 

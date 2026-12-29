@@ -14,7 +14,7 @@ public class CodeProfilesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"can_edit\":false,\"display_name\":\"sample\",\"name\":\"sample\",\"network\":{},\"secrets\":[{\"name\":\"sample\",\"secret\":{\"name\":\"sample\"}}],\"sharing\":\"personal\",\"variables\":[{\"name\":\"sample\",\"value\":\"sample\"}]}]"
+            "[{\"can_edit\":false,\"display_name\":\"sample\",\"name\":\"sample\",\"secrets\":[{\"name\":\"sample\",\"secret\":{\"name\":\"sample\"}}],\"sharing\":\"personal\",\"variables\":[{\"name\":\"sample\",\"value\":\"sample\"}]}]"
         );
         await mock.Client.Code.Profiles.ListAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -35,13 +35,13 @@ public class CodeProfilesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"can_edit\":false,\"display_name\":\"sample\",\"name\":\"sample\",\"network\":{},\"secrets\":[{\"name\":\"sample\",\"secret\":{\"name\":\"sample\"}}],\"sharing\":\"personal\",\"variables\":[{\"name\":\"sample\",\"value\":\"sample\"}]}"
+            "{\"can_edit\":false,\"display_name\":\"sample\",\"name\":\"sample\",\"secrets\":[{\"name\":\"sample\",\"secret\":{\"name\":\"sample\"}}],\"sharing\":\"personal\",\"variables\":[{\"name\":\"sample\",\"value\":\"sample\"}]}"
         );
         await mock.Client.Code.Profiles.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.UpsertCodeProfileRequest>(
-                "{\"display_name\":\"sample\",\"network\":{},\"sharing\":\"personal\"}"
+                "{\"display_name\":\"sample\",\"sharing\":\"personal\"}"
             )
         );
         Assert.Equal(
@@ -59,7 +59,7 @@ public class CodeProfilesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"can_edit\":false,\"display_name\":\"sample\",\"name\":\"sample\",\"network\":{},\"secrets\":[{\"name\":\"sample\",\"secret\":{\"name\":\"sample\"}}],\"sharing\":\"personal\",\"variables\":[{\"name\":\"sample\",\"value\":\"sample\"}]}"
+            "{\"can_edit\":false,\"display_name\":\"sample\",\"name\":\"sample\",\"secrets\":[{\"name\":\"sample\",\"secret\":{\"name\":\"sample\"}}],\"sharing\":\"personal\",\"variables\":[{\"name\":\"sample\",\"value\":\"sample\"}]}"
         );
         await mock.Client.Code.Profiles.RetrieveAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -81,14 +81,14 @@ public class CodeProfilesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"can_edit\":false,\"display_name\":\"sample\",\"name\":\"sample\",\"network\":{},\"secrets\":[{\"name\":\"sample\",\"secret\":{\"name\":\"sample\"}}],\"sharing\":\"personal\",\"variables\":[{\"name\":\"sample\",\"value\":\"sample\"}]}"
+            "{\"can_edit\":false,\"display_name\":\"sample\",\"name\":\"sample\",\"secrets\":[{\"name\":\"sample\",\"secret\":{\"name\":\"sample\"}}],\"sharing\":\"personal\",\"variables\":[{\"name\":\"sample\",\"value\":\"sample\"}]}"
         );
         await mock.Client.Code.Profiles.UpdateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             "name",
             PerseidMock.Decode<global::Hyperfluid.Models.UpsertCodeProfileRequest>(
-                "{\"display_name\":\"sample\",\"network\":{},\"sharing\":\"personal\"}"
+                "{\"display_name\":\"sample\",\"sharing\":\"personal\"}"
             )
         );
         Assert.Equal(

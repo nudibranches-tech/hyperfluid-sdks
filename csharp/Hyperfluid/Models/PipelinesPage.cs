@@ -12,10 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One page of <c>GET /organizations/{organization_id}/pipelines</c>.
 /// </summary>
-/// <remarks>
-/// Shape mirrors <c>ManagedPostgresqlBackupsPage</c> (<c>data</c>/<c>total</c>/<c>page</c>/<c>limit</c>) —
-/// same pagination contract, different resource.
-/// </remarks>
 public sealed partial record PipelinesPage
 {
     /// <summary>The <c>data</c> property.</summary>

@@ -13,9 +13,8 @@ namespace Hyperfluid.Models;
 public sealed partial record BifrostTopRowDto
 {
     /// <summary>
-    /// The dimension's key. For <c>dimension=table</c>/<c>tier</c>, a blank/"unclassified"
-    /// key means the underlying events had no captured <c>table</c> (raw-SQL paths
-    /// — ADR-0022 non-goal, no SQL parser yet).
+    /// The dimension's key. For <c>dimension=table</c> or <c>tier</c>, a blank or "unclassified" key means
+    /// that the table of these queries is not known.
     /// </summary>
     [JsonPropertyName("key")]
     public required string Key { get; init; }

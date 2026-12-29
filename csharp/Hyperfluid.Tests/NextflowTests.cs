@@ -99,7 +99,7 @@ public class NextflowTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"buckets\":[\"sample\"],\"config\":\"sample\",\"status\":{\"granted_buckets\":[\"sample\"],\"phase\":\"sample\",\"spec_observed\":true,\"unresolved_allowlists\":[\"sample\"]}}"
+            "{\"buckets\":[\"sample\"],\"config\":\"sample\",\"status\":{\"granted_buckets\":[\"sample\"],\"phase\":\"sample\",\"spec_observed\":false}}"
         );
         await mock.Client.Nextflow.RetrieveCrdAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

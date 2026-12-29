@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One member of a [<c>Group</c>]: a polymorphic principal (a user or a service
+/// One member of a <c>Group</c>: a polymorphic principal (a user or a service
 /// account), keyed the same way <c>grants</c> keys a principal. Carries the
 /// principal's human-readable name so the management UI can list members without
 /// an N+1 lookup.

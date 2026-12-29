@@ -12,22 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Request body for updating a <c>GithubConnection</c>.
 /// </summary>
-/// <remarks>
-/// <para>
-/// Not <c>Serialize</c>, for the same reason as [<c>CreateGithubConnectionRequest</c>].
-/// </para>
-/// <para>
-/// The credential is mandatory even when only the host is moving. A stored
-/// credential is write-only — no endpoint hands one back — so there is nothing
-/// to partially edit, and re-proving the replacement against the effective host
-/// is what keeps "I updated the connection" from meaning "my pools start
-/// failing at the next token refresh".
-/// </para>
-/// <para>
-/// The name is not editable: it is what every pool's <c>connection_secret_name</c>
-/// resolves through, so a rename is a delete plus a create, not an update.
-/// </para>
-/// </remarks>
 public sealed partial record UpdateGithubConnectionRequest
 {
     /// <summary>

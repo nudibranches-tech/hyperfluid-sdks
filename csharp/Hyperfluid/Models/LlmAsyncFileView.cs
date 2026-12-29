@@ -40,9 +40,18 @@ public sealed partial record LlmAsyncFileView
     [JsonPropertyName("expires_at")]
     public required DateTimeOffset ExpiresAt { get; init; }
 
-    /// <summary>The <c>filename</c> property.</summary>
+    /// <summary>
+    /// Empty when <c>filename_sealed</c>.
+    /// </summary>
     [JsonPropertyName("filename")]
     public required string Filename { get; init; }
+
+    /// <summary>
+    /// The name is sealed (a file that requires <c>hds</c>): only the gateway can open it, so <c>filename</c>
+    /// is empty and the console shows it as protected.
+    /// </summary>
+    [JsonPropertyName("filename_sealed")]
+    public bool? FilenameSealed { get; init; }
 
     /// <summary>The <c>id</c> property.</summary>
     [JsonPropertyName("id")]
@@ -104,6 +113,7 @@ public sealed partial record LlmAsyncFileView
         && global::Hyperfluid.Equality.Equal(DeletedAt, other.DeletedAt)
         && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
         && global::Hyperfluid.Equality.Equal(Filename, other.Filename)
+        && global::Hyperfluid.Equality.Equal(FilenameSealed, other.FilenameSealed)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(JobId, other.JobId)
         && global::Hyperfluid.Equality.Equal(LineCount, other.LineCount)
@@ -127,6 +137,7 @@ public sealed partial record LlmAsyncFileView
         hash.Add(global::Hyperfluid.Equality.Hash(DeletedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Filename));
+        hash.Add(global::Hyperfluid.Equality.Hash(FilenameSealed));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(JobId));
         hash.Add(global::Hyperfluid.Equality.Hash(LineCount));

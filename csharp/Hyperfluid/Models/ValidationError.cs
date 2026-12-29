@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// One line-level error of a rejected batch (at most <c>VALIDATION_ERRORS_MAX</c>). <c>line</c> is 0-based;
-/// <c>None</c> for a file-level error.
+/// absent for a file-level error.
 /// </summary>
 public sealed partial record ValidationError
 {

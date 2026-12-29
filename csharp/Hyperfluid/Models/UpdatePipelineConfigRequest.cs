@@ -14,12 +14,6 @@ namespace Hyperfluid.Models;
 /// pipeline shape, plus <c>schedule</c> for the edit every pipeline accepts.
 /// </summary>
 /// <remarks>
-/// <para>
-/// A body states the settings the pipeline should end up with, not a patch.
-/// The exceptions are credentials (left blank, a stored one is kept) and
-/// <c>schedule</c> (omitted, the current one is kept). Name and environment never
-/// change, nor does the one-off/recurring kind of the schedule.
-/// </para>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API
 /// after this SDK version, as raw JSON.
 /// </remarks>

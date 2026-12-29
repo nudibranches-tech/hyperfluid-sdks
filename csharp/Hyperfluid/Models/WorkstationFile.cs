@@ -26,13 +26,13 @@ public sealed partial record WorkstationFile
     public bool? IsDir { get; init; }
 
     /// <summary>
-    /// Basename, e.g. <c>main.rs</c>.
+    /// Basename, e.g. <c>main.ts</c>.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
     /// <summary>
-    /// Repo-relative path, e.g. <c>src/main.rs</c>.
+    /// Repo-relative path, e.g. <c>src/main.ts</c>.
     /// </summary>
     [JsonPropertyName("path")]
     public required string Path { get; init; }

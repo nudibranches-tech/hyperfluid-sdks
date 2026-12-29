@@ -42,11 +42,7 @@ public interface IDevWorkstationsAgentChatFilesApi
     /// <c>.gitignore</c> is honoured).
     /// </summary>
     /// <remarks>
-    /// The browser ranks the listing it already holds and calls this only for a
-    /// root whose listing came back truncated (D10.4). The query is data: it is
-    /// turned into a case-insensitive subsequence pattern here, every character
-    /// escaped, so nothing the user types is ever a regex. The permit, the origin
-    /// check and the hardened git are the listing's.
+    /// The query is plain text matched case-insensitively, never a pattern.
     /// </remarks>
     /// <param name="id">The <c>id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>

@@ -17,7 +17,7 @@ namespace Hyperfluid.Models;
 public sealed partial record DevWorkstationTranscriptEntry
 {
     /// <summary>
-    /// Keycloak subject of the person who did this.
+    /// Identity subject of the person who did this.
     /// </summary>
     [JsonPropertyName("actor")]
     public required Guid Actor { get; init; }

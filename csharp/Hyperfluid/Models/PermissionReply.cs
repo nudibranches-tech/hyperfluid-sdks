@@ -5,10 +5,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// How the user answered an opencode permission prompt. Mirrors opencode's
-/// reply endpoint contract: <c>once</c> allows this single invocation, <c>always</c>
-/// allows future invocations of the same action, <c>reject</c> denies it. Invalid
-/// values are rejected at deserialize time so the BFF never forwards garbage.
+/// How the user answered an opencode permission prompt. Mirrors opencode's reply endpoint contract:
+/// <c>once</c> allows this single invocation, <c>always</c> allows future invocations of the same action,
+/// <c>reject</c> denies it. Any other value is refused.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<PermissionReply>))]

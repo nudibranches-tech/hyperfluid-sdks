@@ -5,13 +5,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Which parts of a logs answer the caller wants computed (ADR-0064 §4.1).
+/// Which parts of a logs answer the caller wants computed.
 /// </summary>
-/// <remarks>
-/// <c>all</c> (default) is the historical behaviour: entries, sources and
-/// histogram in one answer. <c>entries</c> sends one query, <c>facets</c> sends the two
-/// facet queries and never the entries query.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<LogsInclude>))]
 public readonly partial record struct LogsInclude(string Value) : IStringEnum<LogsInclude>

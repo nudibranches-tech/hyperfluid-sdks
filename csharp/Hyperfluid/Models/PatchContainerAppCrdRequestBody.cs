@@ -145,6 +145,12 @@ public sealed partial record PatchContainerAppCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<CustomResourceInput?>))]
     public MaybeUnset<CustomResourceInput?> CustomResources { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<WorkloadEgress?>))]
+    public MaybeUnset<WorkloadEgress?> Egress { get; init; }
+
     /// <summary>
     /// Stop (<c>false</c>) or start (<c>true</c>) the application. <c>false</c> scales the
     /// workload to zero while keeping <c>replicas</c> in the spec; <c>true</c> runs that
@@ -266,22 +272,6 @@ public sealed partial record PatchContainerAppCrdRequestBody
     /// (omit) leaves existing entries alone; an empty array removes every
     /// entry from the spec; a non-empty array replaces the full list.
     /// </summary>
-    /// <remarks>
-    /// <para>
-    /// Note: removing an entry does NOT delete the underlying PVC. The
-    /// operator surfaces <c>PersistenceReady=False</c> (<c>OrphanPersistenceVolumes</c>)
-    /// listing the now-unreferenced PVCs and leaves them intact so data is
-    /// never lost by accident. The only way to release the volumes is to
-    /// delete the <c>ContainerApp</c> itself, at which point owner-reference GC
-    /// releases the underlying PVs per the StorageClass <c>reclaimPolicy</c>.
-    /// </para>
-    /// <para>
-    /// <c>size</c> and <c>storageClass</c> are immutable per entry —
-    /// the operator surfaces <c>PersistenceReady=False</c> (<c>ImmutablePersistenceChanged</c>)
-    /// and refuses to apply the workload until the change is reverted. Adding
-    /// or removing entries is allowed (subject to the orphan behavior above).
-    /// </para>
-    /// </remarks>
     [JsonPropertyName("persistence")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<PersistenceInput>?>))]
@@ -296,7 +286,7 @@ public sealed partial record PatchContainerAppCrdRequestBody
     /// <summary>
     /// **Deprecated — use <c>ports</c>.** On an app without <c>ports</c> it becomes the
     /// app's single <c>http</c> port; once the app has <c>ports</c> it is ignored. It is
-    /// never written to the CR itself.
+    /// never stored on the app itself.
     /// </summary>
     [JsonPropertyName("port")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -304,7 +294,7 @@ public sealed partial record PatchContainerAppCrdRequestBody
     public MaybeUnset<int?> Port { get; init; }
 
     /// <summary>
-    /// Turn port forwarding (ADR-0062) on (<c>true</c>) or off (<c>false</c>) for this
+    /// Turn port forwarding on (<c>true</c>) or off (<c>false</c>) for this
     /// app: while on, principals holding <c>container_app:port_forward</c> on it can
     /// open tunnels to its TCP ports with <c>hfctl port-forward app/&lt;slug&gt; &lt;port&gt;</c>.
     /// Omit to leave it unchanged. <c>true</c> is refused with 403
@@ -392,6 +382,7 @@ public sealed partial record PatchContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(CronJob, other.CronJob)
         && global::Hyperfluid.Equality.Equal(CustomDomains, other.CustomDomains)
         && global::Hyperfluid.Equality.Equal(CustomResources, other.CustomResources)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Env, other.Env)
         && global::Hyperfluid.Equality.Equal(ExposeToInternet, other.ExposeToInternet)
@@ -438,6 +429,7 @@ public sealed partial record PatchContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(CronJob));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomDomains));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomResources));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Env));
         hash.Add(global::Hyperfluid.Equality.Hash(ExposeToInternet));

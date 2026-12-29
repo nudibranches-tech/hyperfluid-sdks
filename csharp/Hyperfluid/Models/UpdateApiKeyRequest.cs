@@ -70,9 +70,11 @@ public sealed partial record UpdateApiKeyRequest
     public MaybeUnset<bool?> OffPeakOnly { get; init; }
 
     /// <summary>
-    /// The models the key may call, replacing the whole list: <c>model:*</c> or
-    /// <c>model:&lt;name&gt;</c>. A key cannot have none: <c>null</c> and an empty list are
-    /// refused (400). Refused for a managed key (409), like <c>name</c>.
+    /// What the key may call, replacing the whole list: <c>model:*</c> or
+    /// <c>model:&lt;name&gt;</c> for models, <c>mcp:&lt;server&gt;</c> or <c>mcp:&lt;server&gt;/&lt;tool&gt;</c> for
+    /// tool servers. A key cannot have none: <c>null</c> and an empty list are
+    /// refused (400). Every tool server named needs <c>mcp_server:invoke</c> on it
+    /// (403 without it). Refused for a managed key (409), like <c>name</c>.
     /// </summary>
     [JsonPropertyName("scopes")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

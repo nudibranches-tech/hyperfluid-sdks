@@ -19,9 +19,7 @@ public interface IRegistriesApi
     IRegistriesApiWithRawResponse WithRawResponse { get; }
 
     /// <summary>
-    /// List the harbor's registries (zero or one in v1 — one-per-harbor). Reads
-    /// from the console DB; status fields (<c>is_ready</c>, <c>external_endpoint</c>) are
-    /// operator-synced via the internal <c>update_registry_status</c> endpoint.
+    /// List the harbor's registries (zero or one in v1 — one-per-harbor).
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -38,24 +36,11 @@ public interface IRegistriesApi
     );
 
     /// <summary>
-    /// Create the harbor's single <c>Registry</c> CR and block on the CR↔DB bridge.
+    /// Create the environment's registry. An environment has one: when it already
+    /// exists, it is returned.
     /// </summary>
     /// <remarks>
-    /// Lifecycle (mirrors <c>container_apps/create_crd.rs</c>):
-    /// 1. resolve the org → slug (for the CR namespace <c>hf-&lt;org-slug&gt;</c>),
-    /// 2. resolve the harbor → slug (for the CR name <c>&lt;harbor-slug&gt;-registry</c>),
-    /// 3. validate the harbor belongs to the org,
-    /// 4. validate the harbor slug / resulting CR name fits RFC1123 63 chars,
-    /// 5. if the harbor already has a registry row, return it (one-per-harbor, idempotent),
-    /// 6. build the <c>Registry</c> CR spec — <c>registry_base_domain</c> is templated from
-    ///    the console's configured ingress base domain (<c>registry_base_domain</c>
-    ///    config, falling back to <c>console_base_domain</c>), **never hardcoded**;
-    ///    <c>bucket_prefix</c> uses the CRD's <c>registry/</c> default,
-    /// 7. create the CR (the console never touches K8s infra — the operator
-    ///    reconciles it),
-    /// 8. <c>wait_for_registry_id</c> until the reconciler stamps the DB-row id; on
-    ///    timeout, DELETE the CR so we don't leave an orphan,
-    /// 9. fetch the row from the DB and return it.
+    /// Waits until the registry is recorded. On a timeout nothing is kept.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -73,10 +58,7 @@ public interface IRegistriesApi
     );
 
     /// <summary>
-    /// Delete the harbor's <c>Registry</c> CR. The operator's finalizer cascades the
-    /// in-namespace children (Deployment/Service/route/ConfigMaps/creds Secret) and
-    /// <c>registries</c> row CASCADEs away with the harbor-scoped FK; the harbor's Ceph
-    /// RGW tenant + data are intentionally retained (the tenant outlives the registry).
+    /// Delete the environment's registry. Its images stay in object storage.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -93,9 +75,7 @@ public interface IRegistriesApi
     );
 
     /// <summary>
-    /// Get the harbor's single registry. Reads from the console DB; status fields
-    /// (<c>is_ready</c>, <c>external_endpoint</c>) are operator-synced via the internal
-    /// <c>update_registry_status</c> endpoint.
+    /// Get the harbor's single registry.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>

@@ -15,14 +15,14 @@ namespace Hyperfluid.Models;
 public sealed partial record PlacementGroupOption
 {
     /// <summary>
-    /// Written by the platform administrator, shown as is. <c>None</c> for the
+    /// Written by the platform administrator, shown as is. Absent for the
     /// shared pool.
     /// </summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
     /// <summary>
-    /// Written by the platform administrator. <c>None</c> for the shared pool,
+    /// Written by the platform administrator. Absent for the shared pool,
     /// whose name the console takes from its translations.
     /// </summary>
     [JsonPropertyName("display_name")]
@@ -43,14 +43,14 @@ public sealed partial record PlacementGroupOption
     public required bool IsDefault { get; init; }
 
     /// <summary>
-    /// Machines a workload placed there can land on (overlapping and closed
-    /// machines left out, D2, D14).
+    /// Machines a workload placed there can land on. Machines shared with another group and closed
+    /// machines are left out.
     /// </summary>
     [JsonPropertyName("machine_count")]
     public required int MachineCount { get; init; }
 
     /// <summary>
-    /// Whether this option is the built-in shared pool (D7).
+    /// Whether this option is the built-in shared pool.
     /// </summary>
     [JsonPropertyName("shared_pool")]
     public required bool SharedPool { get; init; }

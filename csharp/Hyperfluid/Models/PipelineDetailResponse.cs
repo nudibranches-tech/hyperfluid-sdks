@@ -23,6 +23,14 @@ public sealed partial record PipelineDetailResponse
     [JsonPropertyName("destination_prefix")]
     public string? DestinationPrefix { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
+    /// <summary>The <c>egress_status</c> property.</summary>
+    [JsonPropertyName("egress_status")]
+    public WorkloadEgressStatus? EgressStatus { get; init; }
+
     /// <summary>The <c>groups</c> property.</summary>
     [JsonPropertyName("groups")]
     public required IReadOnlyList<PipelineDetailGroup> Groups { get; init; }
@@ -75,6 +83,8 @@ public sealed partial record PipelineDetailResponse
         other is not null
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(DestinationPrefix, other.DestinationPrefix)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
+        && global::Hyperfluid.Equality.Equal(EgressStatus, other.EgressStatus)
         && global::Hyperfluid.Equality.Equal(Groups, other.Groups)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
@@ -92,6 +102,8 @@ public sealed partial record PipelineDetailResponse
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(DestinationPrefix));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
+        hash.Add(global::Hyperfluid.Equality.Hash(EgressStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(Groups));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));

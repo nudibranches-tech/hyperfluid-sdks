@@ -20,7 +20,7 @@ public sealed partial record CodeRepositoryInput
 
     /// <summary>
     /// The working branch, created from <c>base_ref</c> when it does not exist
-    /// yet; absent = a branch the operator generates. A git ref: letters,
+    /// yet; absent = a branch the platform generates. A git ref: letters,
     /// digits, <c>.</c>, <c>_</c>, <c>-</c> and <c>/</c>, at most 255 characters, not starting
     /// with <c>-</c>, not holding <c>..</c>, not ending in <c>.lock</c> or <c>/</c>.
     /// </summary>

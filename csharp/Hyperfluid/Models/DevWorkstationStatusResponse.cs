@@ -29,7 +29,7 @@ public sealed partial record DevWorkstationStatusResponse
     public string? PodNamespace { get; init; }
 
     /// <summary>
-    /// <c>WorkstationTemplate</c> name the workstation was created from. <c>None</c> =
+    /// <c>WorkstationTemplate</c> name the workstation was created from. Absent =
     /// platform default base.
     /// </summary>
     [JsonPropertyName("template_ref")]

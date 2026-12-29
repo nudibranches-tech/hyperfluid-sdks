@@ -14,15 +14,8 @@ namespace Hyperfluid.Models;
 /// markdown only, from none):
 /// - SQL: <c>data_dock_id</c> + <c>sql</c>, run through Bifrost as the viewer;
 /// - app metrics: <c>container_app_id</c> + <c>promql</c>, run against the app's own
-///   custom metrics through the tenant-scoped monitoring API (ADR-0051).
+///   custom metrics through the tenant-scoped monitoring API.
 /// </summary>
-/// <remarks>
-/// The source is a set of optional fields rather than a tagged enum so every
-/// widget already stored in <c>dashboards.widgets</c> (top-level <c>data_dock_id</c> and
-/// <c>sql</c>) deserialises untouched, with no migration and no <c>#[serde(untagged)]</c>
-/// fallback. [<c>DashboardWidget::source</c>] gives the typed view; <c>spec.rs</c>
-/// enforces "exactly one source" on save.
-/// </remarks>
 public sealed partial record DashboardWidget
 {
     /// <summary>The <c>chart</c> property.</summary>

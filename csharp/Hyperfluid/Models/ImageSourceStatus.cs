@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Current state of a Git image source. History lives in the console
-/// database, never here.
+/// Current state of a Git image source.
 /// </summary>
 public sealed partial record ImageSourceStatus
 {
@@ -56,15 +55,13 @@ public sealed partial record ImageSourceStatus
     public string? LastAttemptAt { get; init; }
 
     /// <summary>
-    /// <c>hyperfluid.nudibranches.tech/check-requested-at</c> annotation the
-    /// operator last acted on.
+    /// The last check request the platform handled.
     /// </summary>
     [JsonPropertyName("lastObservedCheckRequestedAt")]
     public string? LastObservedCheckRequestedAt { get; init; }
 
     /// <summary>
-    /// <c>hyperfluid.nudibranches.tech/sync-requested-at</c> annotation the
-    /// operator last acted on.
+    /// The last sync request the platform handled.
     /// </summary>
     [JsonPropertyName("lastObservedSyncRequestedAt")]
     public string? LastObservedSyncRequestedAt { get; init; }

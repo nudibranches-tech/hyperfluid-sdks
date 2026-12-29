@@ -81,7 +81,7 @@ public interface IVolumeBackupsApi
     );
 
     /// <summary>
-    /// Back up a volume now. <c>202</c>: the operator takes the point; poll it until it is no longer
+    /// Back up a volume now. <c>202</c>: the platform takes the point; poll it until it is no longer
     /// <c>in_flight</c>. <c>409</c> while a point of the volume is in flight or the volume is not backed up.
     /// A workstation's volume needs its owner, or <c>volume_backup:manage_workspaces</c> (audited).
     /// </summary>
@@ -143,7 +143,7 @@ public interface IVolumeBackupsApi
     );
 
     /// <summary>
-    /// Restores a restore point. <c>202</c>: the operator does the work; poll the restore until it is
+    /// Restores a restore point. <c>202</c>: the platform does the work; poll the restore until it is
     /// no longer <c>in_flight</c>.
     /// </summary>
     /// <remarks>
@@ -200,7 +200,7 @@ public interface IVolumeBackupsApi
     /// <summary>
     /// Releases the hold of a failed restore: "start with an empty volume". Only a restore that
     /// failed after the old volume was deleted, and kept the volume held, can be released (<c>409</c>
-    /// otherwise); the operator then lets the app create the volume empty. The release is audited.
+    /// otherwise); the platform then lets the app create the volume empty. The release is audited.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>

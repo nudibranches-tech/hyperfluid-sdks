@@ -10,10 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A preview session was opened into a workstation while the organization
-/// was in audit mode with <c>PreviewPosture::Record</c>. Records that an
-/// unrecorded interactive channel was available, and for how long, which
-/// is the fact a reviewer needs even without its contents.
+/// A preview session was opened into a workstation while the organization was in audit mode. It
+/// records that an unrecorded interactive channel was available, and for how long.
 /// </summary>
 public sealed partial record AuditLogEventWorkstationPreviewSessionVariant
 {

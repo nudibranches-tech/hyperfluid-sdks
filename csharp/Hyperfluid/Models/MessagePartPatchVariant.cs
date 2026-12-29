@@ -19,7 +19,7 @@ public sealed partial record MessagePartPatchVariant
     public required IReadOnlyList<string> Files { get; init; }
 
     /// <summary>
-    /// opencode part id (<c>prt_...</c>); see <c>Text::id</c>.
+    /// Id of the part (<c>prt_...</c>).
     /// </summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }

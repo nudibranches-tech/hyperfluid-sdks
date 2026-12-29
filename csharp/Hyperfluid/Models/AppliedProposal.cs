@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Result of persisting an [<c>OntologyProposal</c>] — counts only, not the
+/// Result of persisting an <c>OntologyProposal</c> — counts only, not the
 /// created rows themselves (the caller re-lists if it needs them). An
 /// existing <c>api_name</c> (object type or link type) is skipped rather than
 /// failing the whole batch, so re-applying a proposal after editing it is

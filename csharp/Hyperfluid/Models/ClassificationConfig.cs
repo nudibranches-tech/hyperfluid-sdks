@@ -17,11 +17,6 @@ public sealed partial record ClassificationConfig
     /// <summary>
     /// API key for the AI model (e.g., Mistral), as a literal.
     /// </summary>
-    /// <remarks>
-    /// Optional since #3691: a caller may send <c>api_key_secret</c> instead, and
-    /// exactly one of the two is required. It stays a plain string so every
-    /// client written before the secret form keeps working unchanged.
-    /// </remarks>
     [JsonPropertyName("api_key")]
     public string? ApiKey { get; init; }
 
@@ -40,19 +35,12 @@ public sealed partial record ClassificationConfig
     /// Oversize content is reduced via map-reduce summarization. Uses the
     /// executor's library default (120_000) when absent.
     /// </summary>
-    /// <remarks>
-    /// The cap is in characters while the model bounds its input in tokens, so
-    /// the safe value depends on the corpus: dense text (OCR'd accounting
-    /// tables, amounts, dates, accented French) costs more tokens per character
-    /// than the default assumes, and the default then overflows the context
-    /// window. Lower it for such a corpus; raise it for a wider-context model.
-    /// </remarks>
     [JsonPropertyName("max_content_chars")]
     public long? MaxContentChars { get; init; }
 
     /// <summary>
-    /// Base URL for the model API. Defaults to Mistral API when not set.
-    /// Set to a vLLM/KServe endpoint for self-hosted models (e.g., "http://ministral-3-8b-rocm-predictor.kserve.svc.cluster.local/v1").
+    /// Base URL for the model API. Defaults to Mistral API when not set. Set it to use a
+    /// self-hosted model.
     /// </summary>
     [JsonPropertyName("model_base_url")]
     public string? ModelBaseUrl { get; init; }

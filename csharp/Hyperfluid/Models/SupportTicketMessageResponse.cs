@@ -12,12 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One message in a thread.
 /// </summary>
-/// <remarks>
-/// There is no <c>internal_note</c> field, and that is deliberate: the tenant read
-/// filters internal notes out in SQL, so a flag here could only ever be
-/// <c>false</c> — and publishing it would invite a future caller to trust it
-/// instead of the query.
-/// </remarks>
 public sealed partial record SupportTicketMessageResponse
 {
     /// <summary>The <c>author_display</c> property.</summary>

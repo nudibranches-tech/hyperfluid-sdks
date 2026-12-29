@@ -25,7 +25,7 @@ public sealed partial record PlannedWrite
     public required PlannedEffect Effect { get; init; }
 
     /// <summary>
-    /// When the access would end if approved now; <c>None</c> has no end.
+    /// When the access would end if approved now; absent has no end.
     /// </summary>
     [JsonPropertyName("ends_at")]
     public DateTimeOffset? EndsAt { get; init; }
@@ -35,7 +35,7 @@ public sealed partial record PlannedWrite
     public required PrincipalRef Principal { get; init; }
 
     /// <summary>
-    /// <c>None</c> is organization-wide.
+    /// Absent is organization-wide.
     /// </summary>
     [JsonPropertyName("scope_path")]
     public string? ScopePath { get; init; }

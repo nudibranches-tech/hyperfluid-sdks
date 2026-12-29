@@ -19,14 +19,9 @@ public sealed partial record PatchAirflowConnectionRequest
     public MaybeUnset<string?> BucketRef { get; init; }
 
     /// <summary>
-    /// Travels with <c>trino_ref</c>, never alone: a target edit replaces the whole
-    /// payload (see the <c>PATCH</c> handler), so changing the catalog of a Trino
-    /// connection names its dock again in the same request. The console form
-    /// reads both back from the projection, so it always has them to send.
+    /// Travels with <c>trino_ref</c>, never alone: an edit replaces the whole target, so changing the
+    /// catalog of a Trino connection names its dock again in the same request.
     /// </summary>
-    /// <remarks>
-    /// Same charset as the create body's, and checked for the same reason.
-    /// </remarks>
     [JsonPropertyName("catalog")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
@@ -41,12 +36,12 @@ public sealed partial record PatchAirflowConnectionRequest
     /// <summary>The <c>permission_level</c> property.</summary>
     [JsonPropertyName("permission_level")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-    [JsonConverter(typeof(MaybeUnsetConverter<PermissionLevel?>))]
-    public MaybeUnset<PermissionLevel?> PermissionLevel { get; init; }
+    [JsonConverter(typeof(MaybeUnsetConverter<AirflowConnectionPermissionLevel?>))]
+    public MaybeUnset<AirflowConnectionPermissionLevel?> PermissionLevel { get; init; }
 
     /// <summary>
-    /// A collision challenge copied from the current safe projection. The
-    /// controller consumes it once after its own final observation.
+    /// A collision challenge copied from the current safe projection,
+    /// usable once.
     /// </summary>
     [JsonPropertyName("takeover_challenge")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

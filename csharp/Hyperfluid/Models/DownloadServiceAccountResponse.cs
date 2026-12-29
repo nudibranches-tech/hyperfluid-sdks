@@ -14,25 +14,6 @@ namespace Hyperfluid.Models;
 /// fields (<c>org</c>, <c>org_id</c>, <c>api_url</c>) required by
 /// <c>hfctl auth login --service-account</c>.
 /// </summary>
-/// <remarks>
-/// <para>
-/// This is the ONE wire shape for service-account credentials in this crate —
-/// shared, verbatim, by two handlers:
-/// - <c>download_service_account_handler</c> (user-facing, <c>GET
-///   /api/v1/orgs/{organization_id}/service-accounts/{service_account_id}/download</c>)
-/// - <c>dev_workstations::internal_handlers::get_workstation_service_account_credentials</c>
-///   (operator-only, <c>GET
-///   /internal/orgs/{organization_id}/service-accounts/{service_account_id}/credentials</c>)
-/// </para>
-/// <para>
-/// Both routes appear in different OpenAPI documents (external vs internal)
-/// but reference this same Rust type, so their schemas can never drift from
-/// each other. <c>hf_bin_cli::commands::auth::ServiceAccountFile</c> is the CLI's
-/// parse target for the JSON this struct serializes to (either downloaded by
-/// hand from the console, or materialized into a dev workstation by the
-/// operator) — see the compile-time shape guard next to that struct.
-/// </para>
-/// </remarks>
 public sealed partial record DownloadServiceAccountResponse
 {
     /// <summary>

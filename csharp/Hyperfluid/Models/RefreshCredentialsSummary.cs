@@ -10,9 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Summary returned by <c>PipelineCrdPublisher::refresh_pipeline_credentials</c>.
-/// Lists which backing source supplied creds for each S3 connection that was
-/// rewritten: always <c>s0</c>, the org's S3 gateway.
+/// The S3 connections whose credentials were refreshed, with where each new credential came from.
 /// </summary>
 public sealed partial record RefreshCredentialsSummary
 {
@@ -25,8 +23,8 @@ public sealed partial record RefreshCredentialsSummary
     public required DateTimeOffset RefreshedAt { get; init; }
 
     /// <summary>
-    /// Backing source per refreshed S3 connection: <c>"s0"</c>. Duplicates are kept
-    /// so callers can see one entry per connection that was patched.
+    /// Where the credentials of each refreshed S3 connection came from. Duplicates are kept so
+    /// callers can see one entry per connection.
     /// </summary>
     [JsonPropertyName("sources")]
     public required IReadOnlyList<string> Sources { get; init; }

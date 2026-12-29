@@ -10,13 +10,10 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Audit payload for one step of a virtual desktop session (ADR-0078). The
+/// Audit payload for one step of a virtual desktop session. The
 /// actor is the enclosing request's <c>oauth_id</c>, or the console job's identity
 /// for the steps it observes.
 /// </summary>
-/// <remarks>
-/// It never carries the guest password, a token or what the session shows.
-/// </remarks>
 public sealed partial record VirtualDesktopSessionLog
 {
     /// <summary>
@@ -24,6 +21,10 @@ public sealed partial record VirtualDesktopSessionLog
     /// </summary>
     [JsonPropertyName("break_glass_reason")]
     public string? BreakGlassReason { get; init; }
+
+    /// <summary>The <c>channel_limits</c> property.</summary>
+    [JsonPropertyName("channel_limits")]
+    public VirtualDesktopChannelLimits? ChannelLimits { get; init; }
 
     /// <summary>
     /// The client kind of a Bluewarp session (<c>web</c>). Absent on RDP.
@@ -52,6 +53,13 @@ public sealed partial record VirtualDesktopSessionLog
     /// </summary>
     [JsonPropertyName("file_transfer")]
     public required bool FileTransfer { get; init; }
+
+    /// <summary>
+    /// The session's grants: <c>view</c>, <c>control</c> and the channel grants (<c>clipboard_to_host</c>,
+    /// <c>file_from_host</c>, <c>audio_out</c>, <c>drive_to_host</c>…). Absent on older entries and on RDP.
+    /// </summary>
+    [JsonPropertyName("grants")]
+    public IReadOnlyList<string>? Grants { get; init; }
 
     /// <summary>
     /// The guest account the session logs in as.
@@ -119,11 +127,13 @@ public sealed partial record VirtualDesktopSessionLog
     public bool Equals(VirtualDesktopSessionLog? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(BreakGlassReason, other.BreakGlassReason)
+        && global::Hyperfluid.Equality.Equal(ChannelLimits, other.ChannelLimits)
         && global::Hyperfluid.Equality.Equal(Client, other.Client)
         && global::Hyperfluid.Equality.Equal(Clipboard, other.Clipboard)
         && global::Hyperfluid.Equality.Equal(DurationSeconds, other.DurationSeconds)
         && global::Hyperfluid.Equality.Equal(EndReason, other.EndReason)
         && global::Hyperfluid.Equality.Equal(FileTransfer, other.FileTransfer)
+        && global::Hyperfluid.Equality.Equal(Grants, other.Grants)
         && global::Hyperfluid.Equality.Equal(GuestUsername, other.GuestUsername)
         && global::Hyperfluid.Equality.Equal(HostReason, other.HostReason)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
@@ -140,11 +150,13 @@ public sealed partial record VirtualDesktopSessionLog
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(BreakGlassReason));
+        hash.Add(global::Hyperfluid.Equality.Hash(ChannelLimits));
         hash.Add(global::Hyperfluid.Equality.Hash(Client));
         hash.Add(global::Hyperfluid.Equality.Hash(Clipboard));
         hash.Add(global::Hyperfluid.Equality.Hash(DurationSeconds));
         hash.Add(global::Hyperfluid.Equality.Hash(EndReason));
         hash.Add(global::Hyperfluid.Equality.Hash(FileTransfer));
+        hash.Add(global::Hyperfluid.Equality.Hash(Grants));
         hash.Add(global::Hyperfluid.Equality.Hash(GuestUsername));
         hash.Add(global::Hyperfluid.Equality.Hash(HostReason));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));

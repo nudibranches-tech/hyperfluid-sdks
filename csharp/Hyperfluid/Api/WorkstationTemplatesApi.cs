@@ -64,7 +64,7 @@ public interface IWorkstationTemplatesApi
     );
 
     /// <summary>
-    /// Get a single workstation template by its CRD name.
+    /// Get a workstation template by name.
     /// </summary>
     /// <param name="name">The <c>name</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>

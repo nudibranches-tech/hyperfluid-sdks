@@ -7,17 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// The dimensions that can be capacity-constrained.
 /// </summary>
-/// <remarks>
-/// <para>
-/// Profile limits use integer columns (<c>max_vcpu</c> cores, <c>max_ram_gb</c> GiB,
-/// <c>max_storage_gb</c> GiB, <c>max_gpus</c> devices). [<c>QuotaProfile::capacity_limit</c>]
-/// converts them to the canonical units used throughout the enforcement path.
-/// </para>
-/// <para>
-/// Not every dimension is measured the same way, and that difference is
-/// load-bearing — see [<c>QuotaCapacityDimension::COMPUTE</c>].
-/// </para>
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<QuotaCapacityDimension>))]
 public readonly partial record struct QuotaCapacityDimension(string Value) : IStringEnum<QuotaCapacityDimension>

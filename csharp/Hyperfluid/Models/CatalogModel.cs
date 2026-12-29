@@ -12,11 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// A model in the catalog, in our units.
 /// </summary>
-/// <remarks>
-/// Token prices are micro-credits per million tokens; unit prices are
-/// micro-credits per image / request / search. One credit is one US dollar of
-/// upstream cost — see [<c>price</c>](super::price) for why none of this is a float.
-/// </remarks>
 public sealed partial record CatalogModel
 {
     /// <summary>The <c>available</c> property.</summary>

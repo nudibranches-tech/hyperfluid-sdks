@@ -19,33 +19,10 @@ public interface IIcebergDeleteTableApi
     IIcebergDeleteTableApiWithRawResponse WithRawResponse { get; }
 
     /// <summary>
-    /// Drops an Iceberg table and removes every trace of it the console owns:
-    /// the Trino table itself, the declarative <c>TrinoTable</c> CRD (when the table
-    /// was declared rather than ad-hoc) and the DB metadata row.
+    /// Drops an Iceberg table and its declaration.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// Addressed by <c>(schema_name, table_name)</c> rather than a UUID because the
-    /// list endpoint synthesizes rows for CRD-declared tables that have no DB
-    /// row yet — those carry a nil id and would be undeletable by id.
-    /// </para>
-    /// <para>
-    /// The <c>DROP TABLE</c> runs first, as the user, so Trino/OPA enforce the
-    /// caller's own privileges and a permission failure aborts before anything
-    /// is unwound. The CRD is force-removed afterwards: its finalizer only
-    /// drops the table when <c>reclaimPolicy: Delete</c>, and the table is already
-    /// gone by then either way.
-    /// </para>
-    /// <para>
-    /// That ordering is deliberate but not atomic: if the CRD removal fails
-    /// after the DROP succeeded, the declaration outlives the table and the
-    /// operator's drift reconciler recreates it *empty* within one
-    /// <c>DRIFT_CHECK_INTERVAL</c>. The error message says so, because the user has
-    /// to delete the <c>TrinoTable</c> object to make it stick. The reverse order
-    /// would be worse: a caller whom OPA then refuses would have stripped the
-    /// declaration off a table that is still standing, turning a governed table
-    /// into an unmanaged one without ever holding the privilege to drop it.
-    /// </para>
+    /// Runs with the caller's own privileges: a refused drop changes nothing.
     /// </remarks>
     /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
     /// <param name="schemaName">The <c>schema_name</c> path parameter.</param>

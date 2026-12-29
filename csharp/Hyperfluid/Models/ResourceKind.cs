@@ -9,15 +9,6 @@ namespace Hyperfluid.Models;
 /// <c>MonitoringTarget</c>, because that is what decides how <c>resource_ref</c> is
 /// resolved into a live target at evaluation time.
 /// </summary>
-/// <remarks>
-/// ## <c>resource_ref</c> spellings
-/// Every kind but one stores a single identifier: a resource UUID, or — for
-/// [<c>ResourceKind::Model</c>] — the ISVC name (its namespace is derived from the
-/// org itself). [<c>ResourceKind::GithubRunnerPool</c>] is the exception and stores
-/// <c>"{harbor_id}/{pool_name}"</c>, because a CI Farm pool has no row and no id of
-/// its own: it is keyed by the harbor that owns it plus its <c>metadata.name</c>,
-/// and the pool name alone is not unique across an org's harbors.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ResourceKind>))]
 public readonly partial record struct ResourceKind(string Value) : IStringEnum<ResourceKind>
@@ -52,6 +43,15 @@ public readonly partial record struct ResourceKind(string Value) : IStringEnum<R
     /// <summary><c>scheduled_query</c></summary>
     public static ResourceKind ScheduledQuery { get; } = new("scheduled_query");
 
+    /// <summary><c>stream_connector</c></summary>
+    public static ResourceKind StreamConnector { get; } = new("stream_connector");
+
+    /// <summary><c>flink_deployment</c></summary>
+    public static ResourceKind FlinkDeployment { get; } = new("flink_deployment");
+
+    /// <summary><c>kafka_replication</c></summary>
+    public static ResourceKind KafkaReplication { get; } = new("kafka_replication");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -64,7 +64,10 @@ public readonly partial record struct ResourceKind(string Value) : IStringEnum<R
                 or "hf_rabbitmq"
                 or "dev_workstation"
                 or "github_runner_pool"
-                or "scheduled_query";
+                or "scheduled_query"
+                or "stream_connector"
+                or "flink_deployment"
+                or "kafka_replication";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -98,6 +101,15 @@ public readonly partial record struct ResourceKind(string Value) : IStringEnum<R
 
         /// <summary><c>scheduled_query</c></summary>
         public const string ScheduledQuery = "scheduled_query";
+
+        /// <summary><c>stream_connector</c></summary>
+        public const string StreamConnector = "stream_connector";
+
+        /// <summary><c>flink_deployment</c></summary>
+        public const string FlinkDeployment = "flink_deployment";
+
+        /// <summary><c>kafka_replication</c></summary>
+        public const string KafkaReplication = "kafka_replication";
     }
 
     static ResourceKind IStringEnum<ResourceKind>.FromValue(string value) => new(value);

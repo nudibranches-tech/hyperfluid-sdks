@@ -41,12 +41,6 @@ public sealed partial record ImapTransportConfig
     /// <summary>
     /// The mailbox password, as a literal.
     /// </summary>
-    /// <remarks>
-    /// Optional since #4237: a caller may send <c>password_secret</c> instead, and
-    /// exactly one of the two is required. It stays a plain string so every
-    /// client written before the secret form keeps working unchanged — and it
-    /// remains the only form an already-created connector has.
-    /// </remarks>
     [JsonPropertyName("password")]
     public string? Password { get; init; }
 

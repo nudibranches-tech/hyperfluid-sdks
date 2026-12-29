@@ -13,12 +13,6 @@ namespace Hyperfluid.Models;
 /// Which revision of the repository the file is read at.
 /// </summary>
 /// <remarks>
-/// <para>
-/// Serialized with a <c>type</c> discriminator (<c>{type: Branch, name}</c> /
-/// <c>{type: Tag, pattern}</c>). Its CRD schema is written by hand: the one schemars
-/// derives for a multi-variant tagged enum is a <c>oneOf</c> that kube cannot make
-/// structural.
-/// </para>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API
 /// after this SDK version, as raw JSON.
 /// </remarks>

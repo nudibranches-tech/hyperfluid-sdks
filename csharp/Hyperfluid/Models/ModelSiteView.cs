@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Wire shape of [<c>ModelSite</c>] with the share as a percentage, so the console
+/// Wire shape of <c>ModelSite</c> with the share as a percentage, so the console
 /// does not format a fraction.
 /// </summary>
 public sealed partial record ModelSiteView
@@ -22,6 +22,17 @@ public sealed partial record ModelSiteView
     /// <summary>The <c>backends_total</c> property.</summary>
     [JsonPropertyName("backends_total")]
     public required int BackendsTotal { get; init; }
+
+    /// <summary>
+    /// Whether every backend of the site for this model partitions its prompt
+    /// cache per organization, as a probe verified: <c>true</c> when
+    /// all are verified, <c>false</c> when one is not, <c>null</c> when the console
+    /// cannot tell (the gateway did not answer, or lists no backend of the
+    /// site for the model). Read from the gateway's cache isolation state.
+    /// Carries no endpoint and no backend name.
+    /// </summary>
+    [JsonPropertyName("cache_isolated")]
+    public bool? CacheIsolated { get; init; }
 
     /// <summary>The <c>certifications</c> property.</summary>
     [JsonPropertyName("certifications")]
@@ -68,6 +79,7 @@ public sealed partial record ModelSiteView
         other is not null
         && global::Hyperfluid.Equality.Equal(BackendsReady, other.BackendsReady)
         && global::Hyperfluid.Equality.Equal(BackendsTotal, other.BackendsTotal)
+        && global::Hyperfluid.Equality.Equal(CacheIsolated, other.CacheIsolated)
         && global::Hyperfluid.Equality.Equal(Certifications, other.Certifications)
         && global::Hyperfluid.Equality.Equal(Country, other.Country)
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
@@ -84,6 +96,7 @@ public sealed partial record ModelSiteView
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(BackendsReady));
         hash.Add(global::Hyperfluid.Equality.Hash(BackendsTotal));
+        hash.Add(global::Hyperfluid.Equality.Hash(CacheIsolated));
         hash.Add(global::Hyperfluid.Equality.Hash(Certifications));
         hash.Add(global::Hyperfluid.Equality.Hash(Country));
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));

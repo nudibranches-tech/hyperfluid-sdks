@@ -10,10 +10,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A bucket was created through the console's REST door or s0's
-/// delegated <c>CreateBucket</c>, with the options it was created with
-/// (versioning, tag keys, lifecycle rule ids, Object Lock). Written once
-/// the creation succeeded; never for one rolled back.
+/// A bucket was created, through the console or the S3 endpoint, with the options it was
+/// created with (versioning, tag keys, lifecycle rule ids, Object Lock). Written once the
+/// creation succeeded; never for one rolled back.
 /// </summary>
 public sealed partial record AuditLogEventBucketCreatedVariant
 {

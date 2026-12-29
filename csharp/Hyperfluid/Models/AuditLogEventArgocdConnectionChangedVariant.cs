@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The organization's Argo CD connection was created, changed or removed (ADR-0081).
+/// The organization's Argo CD connection was created, changed or removed.
 /// </summary>
 public sealed partial record AuditLogEventArgocdConnectionChangedVariant
 {

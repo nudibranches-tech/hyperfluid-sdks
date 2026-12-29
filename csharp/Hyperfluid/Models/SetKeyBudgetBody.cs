@@ -12,11 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Set one ceiling on one API key.
 /// </summary>
-/// <remarks>
-/// Organization-wide ceilings are deliberately NOT settable here: they bound
-/// the platform's exposure and are the cockpit's to set. An org admin
-/// allocates inside what was sold.
-/// </remarks>
 public sealed partial record SetKeyBudgetBody
 {
     /// <summary>The <c>api_key_id</c> property.</summary>

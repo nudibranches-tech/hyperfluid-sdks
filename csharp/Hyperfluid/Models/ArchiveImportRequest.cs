@@ -17,10 +17,11 @@ public sealed partial record ArchiveImportRequest
     public DedupingStrategy? DedupingStrategy { get; init; }
 
     /// <summary>
-    /// Staging bucket the archive was uploaded to (from prepare).
+    /// Staging bucket the archive was uploaded to (from prepare); absent for a
+    /// transit upload.
     /// </summary>
     [JsonPropertyName("destination_bucket_name")]
-    public required string DestinationBucketName { get; init; }
+    public string? DestinationBucketName { get; init; }
 
     /// <summary>
     /// Full path to the uploaded archive (from the prepare response).
@@ -33,6 +34,12 @@ public sealed partial record ArchiveImportRequest
     /// </summary>
     [JsonPropertyName("prefix")]
     public string? Prefix { get; init; }
+
+    /// <summary>
+    /// The transit upload reservation prepare returned; required for transit.
+    /// </summary>
+    [JsonPropertyName("upload_operation_id")]
+    public Guid? UploadOperationId { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
@@ -47,6 +54,7 @@ public sealed partial record ArchiveImportRequest
         && global::Hyperfluid.Equality.Equal(DestinationBucketName, other.DestinationBucketName)
         && global::Hyperfluid.Equality.Equal(FilePath, other.FilePath)
         && global::Hyperfluid.Equality.Equal(Prefix, other.Prefix)
+        && global::Hyperfluid.Equality.Equal(UploadOperationId, other.UploadOperationId)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -57,6 +65,7 @@ public sealed partial record ArchiveImportRequest
         hash.Add(global::Hyperfluid.Equality.Hash(DestinationBucketName));
         hash.Add(global::Hyperfluid.Equality.Hash(FilePath));
         hash.Add(global::Hyperfluid.Equality.Hash(Prefix));
+        hash.Add(global::Hyperfluid.Equality.Hash(UploadOperationId));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

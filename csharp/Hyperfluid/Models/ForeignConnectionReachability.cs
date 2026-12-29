@@ -6,8 +6,8 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Whether the environment's task pods have a network path to a foreign row's
-/// host and port, read from what the operator renders (C26). Advisory only
-/// (D11): never a control.
+/// host and port, read from the egress the task pods resolve to.
+/// Advisory only: never a control.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ForeignConnectionReachability>))]
@@ -20,14 +20,11 @@ public readonly partial record struct ForeignConnectionReachability(string Value
     /// <summary><c>no_path</c></summary>
     public static ForeignConnectionReachability NoPath { get; } = new("no_path");
 
-    /// <summary><c>disabled_by_rule</c></summary>
-    public static ForeignConnectionReachability DisabledByRule { get; } = new("disabled_by_rule");
-
     /// <summary><c>unknown</c></summary>
     public static ForeignConnectionReachability Unknown { get; } = new("unknown");
 
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "open" or "no_path" or "disabled_by_rule" or "unknown";
+    public bool IsKnown => Value is "open" or "no_path" or "unknown";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -37,9 +34,6 @@ public readonly partial record struct ForeignConnectionReachability(string Value
 
         /// <summary><c>no_path</c></summary>
         public const string NoPath = "no_path";
-
-        /// <summary><c>disabled_by_rule</c></summary>
-        public const string DisabledByRule = "disabled_by_rule";
 
         /// <summary><c>unknown</c></summary>
         public const string Unknown = "unknown";

@@ -10,9 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Replace a role's whole permission bundle in one request. The role editor
-/// stages adds/removes locally and saves the final set here, so a save is one
-/// round-trip + one projection refresh instead of one per toggle.
+/// Replace a role's whole permission bundle in one request.
 /// </summary>
 public sealed partial record SetRolePermissionsRequestBody
 {

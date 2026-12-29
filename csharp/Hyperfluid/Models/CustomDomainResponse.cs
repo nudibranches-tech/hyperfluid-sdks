@@ -25,22 +25,22 @@ public sealed partial record CustomDomainResponse
     public required string Fqdn { get; init; }
 
     /// <summary>
-    /// Operator-supplied explanation for every non-<c>ready</c> state.
+    /// Platform-supplied explanation for every non-<c>ready</c> state.
     /// </summary>
     [JsonPropertyName("message")]
     public string? Message { get; init; }
 
     /// <summary>
-    /// Addresses this FQDN currently resolves to, as last observed by the operator.
+    /// Addresses this FQDN currently resolves to, as last observed by the platform.
     /// Populated when the entry is stuck in <c>pendingDns</c>.
     /// </summary>
     [JsonPropertyName("observed_addresses")]
     public IReadOnlyList<string>? ObservedAddresses { get; init; }
 
     /// <summary>
-    /// Per-domain lifecycle from <c>status.customDomains[]</c>. One of
-    /// <c>pendingVerification</c>, <c>conflict</c>, <c>pendingDns</c>, <c>provisioning</c>, <c>ready</c>,
-    /// <c>error</c>. <c>None</c> until the operator has reconciled this entry.
+    /// Per-domain lifecycle from <c>status.customDomains[]</c>. One of <c>pendingVerification</c>,
+    /// <c>conflict</c>, <c>pendingDns</c>, <c>provisioning</c>, <c>ready</c>, <c>error</c>. Absent until the platform has
+    /// handled this entry.
     /// </summary>
     [JsonPropertyName("state")]
     public string? State { get; init; }

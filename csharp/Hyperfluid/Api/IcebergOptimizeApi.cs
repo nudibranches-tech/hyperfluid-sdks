@@ -83,9 +83,7 @@ public interface IIcebergOptimizeApi
     /// Rolling outcome of this catalog's maintenance.
     /// </summary>
     /// <remarks>
-    /// Read from the runs the console recorded, not from the metrics store: the
-    /// runner is a batch pod that is gone by the time anyone looks, so what it did
-    /// is reported to us and kept rather than scraped.
+    /// Computed from the recorded maintenance runs.
     /// </remarks>
     /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>

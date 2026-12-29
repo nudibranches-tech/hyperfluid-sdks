@@ -23,8 +23,8 @@ public sealed partial record CreateIdentityProviderRequest
     public string? ClientId { get; init; }
 
     /// <summary>
-    /// Required for <c>github</c>, <c>google</c> and <c>oidc</c>; pushed to Keycloak and never
-    /// stored console-side. Must be absent for <c>saml</c>.
+    /// Required for <c>github</c>, <c>google</c> and <c>oidc</c>; never stored by the console.
+    /// Must be absent for <c>saml</c>.
     /// </summary>
     [JsonPropertyName("client_secret")]
     public string? ClientSecret { get; init; }

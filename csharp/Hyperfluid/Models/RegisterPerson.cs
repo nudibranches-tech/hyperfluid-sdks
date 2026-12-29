@@ -34,7 +34,7 @@ public sealed partial record RegisterPerson
     public required string Email { get; init; }
 
     /// <summary>
-    /// <c>None</c> once the account was deleted.
+    /// Absent once the account was deleted.
     /// </summary>
     [JsonPropertyName("user_id")]
     public Guid? UserId { get; init; }

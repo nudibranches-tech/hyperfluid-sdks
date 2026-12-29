@@ -120,7 +120,7 @@ public interface IDevWorkstationsApi
     );
 
     /// <summary>
-    /// The skill registries this workstation attaches, read straight off its CR.
+    /// The skill registries this workstation attaches.
     /// </summary>
     /// <param name="id">The <c>id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -137,16 +137,8 @@ public interface IDevWorkstationsApi
     /// Replace the workstation's attached skill registries.
     /// </summary>
     /// <remarks>
-    /// <para>
     /// A replace, not a merge: the request carries the complete list, so an empty
-    /// one detaches everything. The operator watches the registry CRs and fans a
-    /// change out onto the workstations referencing them, so this patch is all the
-    /// console has to do — no pod restart, no ConfigMap written from here.
-    /// </para>
-    /// <para>
-    /// Follows [<c>update_dev_workstation_network</c>]: owner-scoped, validate, patch the
-    /// CR, read the result back so the response reflects what the cluster now holds.
-    /// </para>
+    /// one detaches everything.
     /// </remarks>
     /// <param name="id">The <c>id</c> path parameter.</param>
     /// <param name="updateWorkstationSkillRegistriesRequest">The request body.</param>

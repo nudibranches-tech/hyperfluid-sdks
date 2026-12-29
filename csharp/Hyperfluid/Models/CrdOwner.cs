@@ -10,9 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Who "owns" a CRD from the console's point of view — derived purely
-/// from metadata markers, never from the CRD's spec. Useful to explain to
-/// the user what will happen when they delete it.
+/// Where the declaration of a table or a schema comes from, as far as the console can tell. It
+/// explains what deleting it will do.
 /// </summary>
 /// <remarks>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API

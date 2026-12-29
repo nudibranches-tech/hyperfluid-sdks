@@ -26,7 +26,7 @@ public sealed partial record RedTeamFindingsExport
     public required string Format { get; init; }
 
     /// <summary>
-    /// The method (ADR-0066 Licence): the skill, its licence and commit.
+    /// The method: the skill, its licence and commit.
     /// </summary>
     [JsonPropertyName("method")]
     public required string Method { get; init; }

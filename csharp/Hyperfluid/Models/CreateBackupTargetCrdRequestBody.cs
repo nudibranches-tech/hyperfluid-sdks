@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record CreateBackupTargetCrdRequestBody
 {
     /// <summary>
-    /// Optional description (DB-only, not stored in CRD)
+    /// Optional description
     /// </summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
@@ -45,7 +45,7 @@ public sealed partial record CreateBackupTargetCrdRequestBody
     public required BackupTargetSourceRequest Source { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only, not stored in CRD)
+    /// User-defined tags
     /// </summary>
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }

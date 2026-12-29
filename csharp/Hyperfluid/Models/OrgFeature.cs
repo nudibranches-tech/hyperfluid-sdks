@@ -7,14 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// The per-org sellable feature entitlements.
 /// </summary>
-/// <remarks>
-/// Every variant maps 1:1 onto a [<c>ConsoleConfigFeatureFlag</c>] variant — the
-/// deployment-wide Helm flag stays the kill switch and the org entitlement
-/// decides within it (<c>effective = global AND org</c>). Deployment-posture flags
-/// (<c>ShowMarketing</c>, <c>ShowDemoBanner</c>) deliberately have no
-/// counterpart here: they are unauthenticated-bootstrap state, not
-/// entitlements.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<OrgFeature>))]
 public readonly partial record struct OrgFeature(string Value) : IStringEnum<OrgFeature>
@@ -127,6 +119,15 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
     /// <summary><c>llm_async_enabled</c></summary>
     public static OrgFeature LlmAsyncEnabled { get; } = new("llm_async_enabled");
 
+    /// <summary><c>mcp_gateway_enabled</c></summary>
+    public static OrgFeature McpGatewayEnabled { get; } = new("mcp_gateway_enabled");
+
+    /// <summary><c>stream_connect_enabled</c></summary>
+    public static OrgFeature StreamConnectEnabled { get; } = new("stream_connect_enabled");
+
+    /// <summary><c>flink_enabled</c></summary>
+    public static OrgFeature FlinkEnabled { get; } = new("flink_enabled");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -165,7 +166,10 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
                 or "argocd_enabled"
                 or "yggdrasil_enabled"
                 or "user_pools_enabled"
-                or "llm_async_enabled";
+                or "llm_async_enabled"
+                or "mcp_gateway_enabled"
+                or "stream_connect_enabled"
+                or "flink_enabled";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -277,6 +281,15 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
 
         /// <summary><c>llm_async_enabled</c></summary>
         public const string LlmAsyncEnabled = "llm_async_enabled";
+
+        /// <summary><c>mcp_gateway_enabled</c></summary>
+        public const string McpGatewayEnabled = "mcp_gateway_enabled";
+
+        /// <summary><c>stream_connect_enabled</c></summary>
+        public const string StreamConnectEnabled = "stream_connect_enabled";
+
+        /// <summary><c>flink_enabled</c></summary>
+        public const string FlinkEnabled = "flink_enabled";
     }
 
     static OrgFeature IStringEnum<OrgFeature>.FromValue(string value) => new(value);

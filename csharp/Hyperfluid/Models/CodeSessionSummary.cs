@@ -44,8 +44,7 @@ public sealed partial record CodeSessionSummary
     public Guid? ForkedFrom { get; init; }
 
     /// <summary>
-    /// The console id. For an <c>unregistered</c> session, the CR's uid: no
-    /// per-session route takes it.
+    /// The console id. For an <c>unregistered</c> session, an id that no per-session route accepts.
     /// </summary>
     [JsonPropertyName("id")]
     public required Guid Id { get; init; }
@@ -63,7 +62,7 @@ public sealed partial record CodeSessionSummary
     public required DateTimeOffset LastActivityAt { get; init; }
 
     /// <summary>
-    /// The CR name (<c>cs-…</c>).
+    /// The session's name (<c>cs-…</c>).
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }

@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Condition of the import CR, as the operator last wrote it.
+/// Condition of the import, as the platform last reported it.
 /// </summary>
 public sealed partial record ManagedPostgresqlImportCondition
 {

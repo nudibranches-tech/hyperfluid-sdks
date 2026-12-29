@@ -37,20 +37,8 @@ public interface IGitHubRunnersApi
     /// credential (PAT or App key). Write-only — no read endpoint ever returns it.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// ## The credential is proved against GitHub before it is stored
-    /// A credential is only worth storing if GitHub accepts it, and the cost of
-    /// finding out later is high: an unusable credential is accepted silently
-    /// today, and the first symptom is a pool that never comes online, with the
-    /// real reason buried in an ARC listener log the user cannot see. So the
-    /// connection is used, once, before anything is written — and if GitHub
-    /// refuses it, the 400 carries GitHub's own sentence ("Bad credentials",
-    /// "Integration not found", …).
-    /// </para>
-    /// <para>
-    /// The same round trip is what makes <c>installation_id</c> optional for the App
-    /// case: <c>GET /app/installations</c> answers it. See [<c>resolve_app_installation</c>].
-    /// </para>
+    /// The credential is checked against GitHub before it is stored. When GitHub refuses it,
+    /// the 400 carries GitHub's own message ("Bad credentials", "Integration not found", …).
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="createGithubConnectionRequest">The request body.</param>
@@ -73,26 +61,9 @@ public interface IGitHubRunnersApi
     /// optionally move the connection to a different GitHub host.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// ## Why the credential is always required
-    /// The stored credential is write-only — no endpoint hands one back — so there
-    /// is nothing here to partially edit. Requiring it also means every update
-    /// re-proves a working credential against the *effective* host before anything
-    /// is overwritten, which is what makes the failure mode "GitHub refused this,
-    /// nothing changed" instead of "your pools stop renewing their registration
-    /// token an hour from now".
-    /// </para>
-    /// <para>
-    /// The name is not editable: it is what every pool's <c>connection_secret_name</c>
-    /// resolves through, and renaming it would orphan them. Rename = create the new
-    /// one, move the pools, delete the old one.
-    /// </para>
-    /// <para>
-    /// ## Propagation
-    /// The operator re-projects each pool's <c>githubConfigSecret</c> from this secret
-    /// on every reconcile, so a rotation reaches running pools on their next tick
-    /// (~2 minutes for a healthy pool) with no pool edit and no restart.
-    /// </para>
+    /// The credential is always required, because the stored one is never returned. It is
+    /// checked against GitHub before anything is overwritten, so a refused credential changes
+    /// nothing.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="name">The <c>name</c> path parameter.</param>
@@ -117,9 +88,7 @@ public interface IGitHubRunnersApi
     /// Delete a <c>GithubConnection</c> by name.
     /// </summary>
     /// <remarks>
-    /// Refuses while any pool still references it (409): a pool whose connection
-    /// disappeared keeps its already-projected <c>githubConfigSecret</c> and then starts
-    /// failing token refreshes with no local signal — delete the pools first.
+    /// Answers 409 while a pool still references the connection: delete its pools first.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="name">The <c>name</c> path parameter.</param>
@@ -140,27 +109,8 @@ public interface IGitHubRunnersApi
     /// List every org/user a stored connection can register a runner pool on.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// This is what makes the pool-create form fill itself in: the response carries
-    /// the organization login (the value <c>scope</c> needs) and, for a GitHub App, the
-    /// installation id — the number users were previously copying out of the tail
-    /// of a GitHub settings URL.
-    /// </para>
-    /// <para>
-    /// For an App connection the result is filtered to the installation the
-    /// connection is pinned to. Offering the App's other installations would be
-    /// offering pools that cannot work: ARC authenticates with one installation id,
-    /// and a pool registered on a different org than that installation covers fails
-    /// at listener startup. An empty result for an App connection therefore means
-    /// the installation was removed on GitHub's side — which is itself the signal
-    /// the user needs.
-    /// </para>
-    /// <para>
-    /// Requires <c>secret:read</c> on the backing secret in addition to
-    /// <c>forgejo_runner:read</c>: nothing is returned *from* the credential, but the
-    /// credential is used to act as the organization on GitHub, and an org that
-    /// denies <c>secret:read</c> to a role must not have that role drive it.
-    /// </para>
+    /// Each target carries the organization login (the value <c>scope</c> needs) and, for a GitHub
+    /// App, the installation id.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="name">The <c>name</c> path parameter.</param>
@@ -179,7 +129,7 @@ public interface IGitHubRunnersApi
     );
 
     /// <summary>
-    /// List all <c>GithubRunner</c> pool CRs for the harbor.
+    /// List the environment's GitHub runner pools.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -196,12 +146,11 @@ public interface IGitHubRunnersApi
     );
 
     /// <summary>
-    /// Create a <c>GithubRunner</c> pool CR for this harbor.
+    /// Create a GitHub runner pool in the environment. 409 if a pool with that name
+    /// already exists.
     /// </summary>
     /// <remarks>
-    /// Validates that the referenced <c>GithubConnection</c> exists before creating the
-    /// CR (fail fast in the UI rather than at reconcile time). Returns 201; 409 if
-    /// a pool with that name already exists.
+    /// The GitHub connection it names must exist.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -222,7 +171,7 @@ public interface IGitHubRunnersApi
     );
 
     /// <summary>
-    /// Get a single <c>GithubRunner</c> pool CR by name (status polling).
+    /// Get a GitHub runner pool and its status by name.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -241,20 +190,10 @@ public interface IGitHubRunnersApi
     );
 
     /// <summary>
-    /// Delete a <c>GithubRunner</c> pool CR by name.
+    /// Delete a GitHub runner pool by name.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// Idempotent: 204 even when already absent. The operator's finalizer tears
-    /// down the <c>AutoscalingRunnerSet</c> (ARC deregisters the scale set from
-    /// GitHub), the config secret, and the network policy via ownerReference GC.
-    /// </para>
-    /// <para>
-    /// The 204 is held until the CR is observed gone (bounded — see
-    /// [<c>DELETE_SETTLE_BUDGET</c>]). <c>Api::delete</c> only *marks* a finalized object,
-    /// so returning on its acknowledgement made the client's post-delete refetch
-    /// race the finalizer and re-render the pool it had just deleted.
-    /// </para>
+    /// Idempotent: 204 even when already absent.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -276,44 +215,8 @@ public interface IGitHubRunnersApi
     /// Edit a <c>GithubRunner</c> pool in place.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// Exists because the alternative — delete and recreate — deregisters the scale
-    /// set from GitHub, which drops the <c>runs-on:</c> target and interrupts whatever
-    /// was running. Every field below can change without that happening.
-    /// </para>
-    /// <para>
-    /// ## What the operator does with each field
-    /// - **<c>min_runners</c> / <c>max_runners</c>** — a live resize. ARC moves the target
-    ///   count on the existing <c>AutoscalingRunnerSet</c>; no pod is recreated and no
-    ///   running job is touched.
-    /// - **<c>flavor</c> / <c>runner_image</c>** — a template change. The runner pod spec is
-    ///   rewritten, so jobs already executing finish on the old template and the
-    ///   next ones start on the new one. Nothing is killed mid-job.
-    /// - **<c>runner_group</c>** — re-registers the scale set into another GitHub runner
-    ///   group. Brief, and the scale-set name is unchanged, so <c>runs-on:</c> keeps
-    ///   working.
-    /// - **<c>runs_on</c>** — deregisters the scale set and registers it again under a
-    ///   new name. The one edit here that workflows can see, and the one with
-    ///   downtime: GitHub will not move a registration's runner label in place, so
-    ///   the <c>AutoscalingRunnerSet</c> is deleted and re-applied (its Kubernetes name
-    ///   is unchanged, as is every other object). ARC drains in-flight runners
-    ///   first, so no job is killed, but the pool accepts nothing until the new
-    ///   registration is live, and a workflow still naming the old value queues
-    ///   until it is updated. <c>""</c> hands the name back to the derived one.
-    /// - **<c>extra_egress_fqdns</c>** — the pool's network policy is re-rendered. It
-    ///   replaces the previous list wholesale rather than merging into it. Entries
-    ///   are <c>host</c> (443/TCP) or <c>host:port</c>.
-    /// - **<c>egress_mode</c>** — the pool's network policy is re-rendered, in place and
-    ///   without recreating a pod. Cilium applies the new policy to the live
-    ///   endpoints, so a job already running keeps its established connections and
-    ///   only its *next* connect is judged by the new posture.
-    /// - **<c>connection</c>** — the pool's config secret is re-projected from the new
-    ///   credential. This is the rotation path: swap in a fresh App key or PAT
-    ///   without the scale set ever leaving GitHub.
-    /// </para>
-    /// <para>
-    /// <c>scope</c> is deliberately not editable; see [<c>UpdateGithubRunnerRequest</c>].
-    /// </para>
+    /// The pool stays registered with GitHub: its <c>runs-on:</c> target and its running jobs are
+    /// kept.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>

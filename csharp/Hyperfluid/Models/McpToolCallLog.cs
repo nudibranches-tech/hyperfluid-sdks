@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record McpToolCallLog
 {
     /// <summary>
-    /// The signed-in user's Keycloak subject.
+    /// The signed-in user's identity subject.
     /// </summary>
     [JsonPropertyName("actor")]
     public required Guid Actor { get; init; }

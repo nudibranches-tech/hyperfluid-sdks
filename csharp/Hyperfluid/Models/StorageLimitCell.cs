@@ -32,7 +32,7 @@ public sealed partial record StorageLimitCell
     public required bool Inert { get; init; }
 
     /// <summary>
-    /// The key in <c>storage_limits</c>, e.g. <c>by_backend.ceph-block</c>.
+    /// The key in <c>storage_limits</c>, e.g. <c>by_backend.fast-ssd</c>.
     /// </summary>
     [JsonPropertyName("key")]
     public required string Key { get; init; }

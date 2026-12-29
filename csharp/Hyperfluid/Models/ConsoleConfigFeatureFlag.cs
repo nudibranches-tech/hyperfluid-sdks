@@ -119,6 +119,12 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
     /// <summary><c>argocd_enabled</c></summary>
     public static ConsoleConfigFeatureFlag ArgocdEnabled { get; } = new("argocd_enabled");
 
+    /// <summary><c>stream_connect_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag StreamConnectEnabled { get; } = new("stream_connect_enabled");
+
+    /// <summary><c>flink_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag FlinkEnabled { get; } = new("flink_enabled");
+
     /// <summary><c>show_signup_page</c></summary>
     public static ConsoleConfigFeatureFlag ShowSignupPage { get; } = new("show_signup_page");
 
@@ -127,6 +133,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
 
     /// <summary><c>llm_async_enabled</c></summary>
     public static ConsoleConfigFeatureFlag LlmAsyncEnabled { get; } = new("llm_async_enabled");
+
+    /// <summary><c>mcp_gateway_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag McpGatewayEnabled { get; } = new("mcp_gateway_enabled");
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
@@ -167,9 +176,12 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
                 or "virtual_desktops_enabled"
                 or "transcription_models_enabled"
                 or "argocd_enabled"
+                or "stream_connect_enabled"
+                or "flink_enabled"
                 or "show_signup_page"
                 or "yggdrasil_enabled"
-                or "llm_async_enabled";
+                or "llm_async_enabled"
+                or "mcp_gateway_enabled";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -282,6 +294,12 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
         /// <summary><c>argocd_enabled</c></summary>
         public const string ArgocdEnabled = "argocd_enabled";
 
+        /// <summary><c>stream_connect_enabled</c></summary>
+        public const string StreamConnectEnabled = "stream_connect_enabled";
+
+        /// <summary><c>flink_enabled</c></summary>
+        public const string FlinkEnabled = "flink_enabled";
+
         /// <summary><c>show_signup_page</c></summary>
         public const string ShowSignupPage = "show_signup_page";
 
@@ -290,6 +308,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
 
         /// <summary><c>llm_async_enabled</c></summary>
         public const string LlmAsyncEnabled = "llm_async_enabled";
+
+        /// <summary><c>mcp_gateway_enabled</c></summary>
+        public const string McpGatewayEnabled = "mcp_gateway_enabled";
     }
 
     static ConsoleConfigFeatureFlag IStringEnum<ConsoleConfigFeatureFlag>.FromValue(string value) => new(value);

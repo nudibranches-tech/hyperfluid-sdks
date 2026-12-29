@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Why a run ended <c>Failed</c> (§1.9). Stored on the console row as
-/// <c>failure_reason</c>, and the key of the console's <c>failure.&lt;reason&gt;</c> copy.
+/// Why a run ended <c>Failed</c>.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<HelmConversionRunFailureReason>))]

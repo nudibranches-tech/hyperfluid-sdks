@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Which step of a virtual desktop session a [<c>VirtualDesktopSessionLog</c>]
+/// Which step of a virtual desktop session a <c>VirtualDesktopSessionLog</c>
 /// records.
 /// </summary>
 /// <param name="Value">The JSON value.</param>

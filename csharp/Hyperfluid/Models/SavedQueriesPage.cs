@@ -12,10 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One page of <c>GET /api/v1/tiny-query/queries</c>.
 /// </summary>
-/// <remarks>
-/// Shape mirrors <c>PipelinesPage</c> (<c>data</c>/<c>total</c>/<c>page</c>/<c>limit</c>) — same
-/// pagination contract, different resource.
-/// </remarks>
 public sealed partial record SavedQueriesPage
 {
     /// <summary>The <c>data</c> property.</summary>

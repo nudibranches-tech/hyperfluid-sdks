@@ -18,7 +18,13 @@ public interface IIcebergCreateIcebergDataContainerApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IIcebergCreateIcebergDataContainerApiWithRawResponse WithRawResponse { get; }
 
-    /// <summary>Calls <c>POST /api/v1/data-containers/iceberg</c>.</summary>
+    /// <summary>
+    /// Create an Iceberg data container, and wait for its catalog to be ready.
+    /// </summary>
+    /// <remarks>
+    /// Deprecated: <c>POST /api/v1/data-docks/{data_dock_id}/catalogs</c> declares the
+    /// same catalog without blocking.
+    /// </remarks>
     /// <param name="createIcebergDataContainerRequestBody">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -27,6 +33,7 @@ public interface IIcebergCreateIcebergDataContainerApi
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    [Obsolete("Deprecated by the API.")]
     Task<DataContainerOverview> CreateIcebergDataContainerAsync(
         CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody,
         RequestOptions? requestOptions = null,
@@ -41,6 +48,7 @@ public interface IIcebergCreateIcebergDataContainerApiWithRawResponse
     /// <param name="createIcebergDataContainerRequestBody">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    [Obsolete("Deprecated by the API.")]
     Task<ApiResponse<DataContainerOverview>> CreateIcebergDataContainerAsync(
         CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody,
         RequestOptions? requestOptions = null,
@@ -63,6 +71,7 @@ public sealed partial class IcebergCreateIcebergDataContainerApi : IIcebergCreat
         WithRawResponse;
 
     /// <inheritdoc/>
+    [Obsolete("Deprecated by the API.")]
     public async Task<DataContainerOverview> CreateIcebergDataContainerAsync(
         CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody,
         RequestOptions? requestOptions = null,
@@ -88,6 +97,7 @@ public sealed class IcebergCreateIcebergDataContainerApiWithRawResponse
     }
 
     /// <inheritdoc/>
+    [Obsolete("Deprecated by the API.")]
     public Task<ApiResponse<DataContainerOverview>> CreateIcebergDataContainerAsync(
         CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody,
         RequestOptions? requestOptions = null,

@@ -26,6 +26,12 @@ public sealed partial record CodeMessage
     public required bool Completed { get; init; }
 
     /// <summary>
+    /// ISO-8601 time the message was finished, once it is.
+    /// </summary>
+    [JsonPropertyName("completed_at")]
+    public string? CompletedAt { get; init; }
+
+    /// <summary>
     /// Concatenated text of every <c>text</c> part, in order.
     /// </summary>
     [JsonPropertyName("content")]
@@ -58,6 +64,12 @@ public sealed partial record CodeMessage
     /// </summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }
+
+    /// <summary>
+    /// The user stopped the turn while this message was written.
+    /// </summary>
+    [JsonPropertyName("interrupted")]
+    public bool? Interrupted { get; init; }
 
     /// <summary>
     /// Ordered agentic parts: prose, reasoning, tool calls, patches.
@@ -97,11 +109,13 @@ public sealed partial record CodeMessage
     public bool Equals(CodeMessage? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Completed, other.Completed)
+        && global::Hyperfluid.Equality.Equal(CompletedAt, other.CompletedAt)
         && global::Hyperfluid.Equality.Equal(Content, other.Content)
         && global::Hyperfluid.Equality.Equal(Cost, other.Cost)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(Error, other.Error)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
+        && global::Hyperfluid.Equality.Equal(Interrupted, other.Interrupted)
         && global::Hyperfluid.Equality.Equal(Parts, other.Parts)
         && global::Hyperfluid.Equality.Equal(Retry, other.Retry)
         && global::Hyperfluid.Equality.Equal(Role, other.Role)
@@ -115,11 +129,13 @@ public sealed partial record CodeMessage
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Completed));
+        hash.Add(global::Hyperfluid.Equality.Hash(CompletedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Content));
         hash.Add(global::Hyperfluid.Equality.Hash(Cost));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Error));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
+        hash.Add(global::Hyperfluid.Equality.Hash(Interrupted));
         hash.Add(global::Hyperfluid.Equality.Hash(Parts));
         hash.Add(global::Hyperfluid.Equality.Hash(Retry));
         hash.Add(global::Hyperfluid.Equality.Hash(Role));

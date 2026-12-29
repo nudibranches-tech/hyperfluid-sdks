@@ -10,9 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A harbor is a collection of [DataDocks](super::datadock::Datadock)
-/// Each harbor belongs to an [Org](super::org::Org)
-/// Each harbor has an owner who is a [User](super::user::User)
+/// An environment: it groups data docks, belongs to an organization and has an owner.
 /// </summary>
 public sealed partial record Harbor
 {

@@ -13,11 +13,6 @@ namespace Hyperfluid.Models;
 /// Mailbox configuration for the <c>mail</c> interface: one account used for both
 /// IMAP (inbound) and SMTP (replies).
 /// </summary>
-/// <remarks>
-/// Every field below <c>mode</c> besides <c>display_name</c>/<c>allowed_senders</c> is
-/// meaningful, and accepted, **only** in <c>External</c> mode (FR6): a <c>Managed</c>
-/// payload need not — and, per <c>validate_mail</c>, must not — set them.
-/// </remarks>
 public sealed partial record AiAgentMailDto
 {
     /// <summary>

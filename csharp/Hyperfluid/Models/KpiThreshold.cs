@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A colored KPI threshold (issue #2959): when the stat value crosses <c>at</c>,
+/// A colored KPI threshold: when the stat value crosses <c>at</c>,
 /// render it in <c>color</c>.
 /// </summary>
 public sealed partial record KpiThreshold

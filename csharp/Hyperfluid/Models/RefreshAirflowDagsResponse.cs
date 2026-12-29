@@ -10,8 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The request the operator will answer: <c>status.dagsRefresh.requestedAt</c> of
-/// the CRD read carries this same value once the run has started.
+/// The accepted refresh request: <c>status.dagsRefresh.requestedAt</c> carries this same value once the
+/// refresh has started.
 /// </summary>
 public sealed partial record RefreshAirflowDagsResponse
 {

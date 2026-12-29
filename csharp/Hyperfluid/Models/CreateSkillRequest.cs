@@ -21,7 +21,7 @@ public sealed partial record CreateSkillRequest
     public required string Content { get; init; }
 
     /// <summary>
-    /// One-line summary. The operator puts it in the rendered front matter, so
+    /// One-line summary. The platform puts it in the rendered front matter, so
     /// it is what an agent reads when deciding whether to load the skill.
     /// </summary>
     [JsonPropertyName("description")]

@@ -12,30 +12,10 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Update a SharePoint connector's settings without recreating the pipeline.
 /// </summary>
-/// <remarks>
-/// <para>
-/// Every field here states the value the connector should end up with, the
-/// same "not a patch" contract [<c>UpdatePipelineRequest</c>] already uses for
-/// <c>suspend</c>/<c>max_duration_minutes</c> - except the credential pair, which is the
-/// one field the console can never echo back into a form (it is never
-/// resolved server-side, let alone sent to the browser). Leaving both
-/// <c>client_secret</c> and <c>client_secret_secret</c> unset means "keep the credential
-/// this connector already has"; naming exactly one replaces it, the same
-/// choice [<c>api_key::exactly_one_key</c>] enforces at creation.
-/// </para>
-/// <para>
-/// <c>pipeline.name</c>/<c>id</c>, <c>harbor_id</c> and text extraction are deliberately
-/// absent: a pipeline's name is its identity and never changes, and moving a
-/// connector to a different Harbor means moving its CRD to a different
-/// namespace, which is not a field update. Extraction is a structural change
-/// (new steps, new Trino connections), not a value swap, so it stays
-/// read-only from this endpoint too.
-/// </para>
-/// </remarks>
 public sealed partial record UpdateSharePointPipelineRequest
 {
     /// <summary>
-    /// HFBucket CRD name (must be Ready). The destination is resolved in the
+    /// Name of the destination bucket (must be Ready). The destination is resolved in the
     /// harbor that owns the bucket, which may differ from the pipeline's.
     /// Exactly one of <c>bucket_name</c> and <c>external_destination</c> is required.
     /// </summary>
@@ -57,7 +37,7 @@ public sealed partial record UpdateSharePointPipelineRequest
     /// unchanged. Must keep the pipeline's existing run cadence *kind* - a
     /// one-off connector cannot become recurring through this endpoint, and
     /// vice versa, because that also means swapping the underlying
-    /// Kubernetes <c>Job</c> for a <c>CronJob</c> (or back), which the operator does
+    /// Kubernetes <c>Job</c> for a <c>CronJob</c> (or back), which the platform does
     /// not do to a live pipeline. Delete and recreate the connector to change
     /// that.
     /// </summary>

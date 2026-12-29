@@ -7,12 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Outcome of a saved query's most recent scheduled run.
 /// </summary>
-/// <remarks>
-/// Mirrored into the DB column <c>last_status</c> (TEXT with a CHECK constraint on
-/// the same vocabulary) and into the OpenAPI spec as an <c>enum</c>, so every
-/// consumer — frontend via hey-api, operator via progenitor, SDK users — sees
-/// the same closed set instead of guessing at free-form text.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ScheduledRunStatus>))]
 public readonly partial record struct ScheduledRunStatus(string Value) : IStringEnum<ScheduledRunStatus>

@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// An SFTP exposure as the audit trail records it, spelled like the console's
-/// SFTP settings API (<c>none</c>, <c>tcp_route</c>), not like the CRD (<c>tcpRoute</c>).
+/// An SFTP exposure, spelled as in the SFTP settings API (<c>none</c>, <c>tcp_route</c>).
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<SftpExposureSetting>))]

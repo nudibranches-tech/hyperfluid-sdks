@@ -21,8 +21,8 @@ public sealed partial record SpecRole
     public IReadOnlyList<string>? ComesTo { get; init; }
 
     /// <summary>
-    /// <c>desktop</c>, <c>tablet</c>, <c>phone</c>. None written reads desktop and tablet; that default is never
-    /// written into the file.
+    /// <c>desktop</c>, <c>tablet</c>, <c>phone</c>. When none is written, the Screen has desktop and tablet; that
+    /// default is never written into the file.
     /// </summary>
     [JsonPropertyName("devices")]
     public IReadOnlyList<string>? Devices { get; init; }

@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Response DTO for a <c>GithubRunner</c> pool CR, including live status for
-/// polling in the UI.
+/// A pool of GitHub runners, with its live status.
 /// </summary>
 public sealed partial record GithubRunnerResponse
 {
@@ -21,24 +20,9 @@ public sealed partial record GithubRunnerResponse
     [JsonPropertyName("connection")]
     public required string Connection { get; init; }
 
-    /// <summary>The <c>egress_mode</c> property.</summary>
-    [JsonPropertyName("egress_mode")]
-    public required GithubRunnerEgressModeDto EgressMode { get; init; }
-
-    /// <summary>
-    /// Destinations allowed for this pool ON TOP of the mandatory GitHub
-    /// Actions / registry preset every runner gets — the user-editable half of
-    /// the pool's egress policy.
-    /// </summary>
-    /// <remarks>
-    /// Returned so a client can APPEND to it. Without it the only safe edit is
-    /// to replace the whole list, which means the user has to retype every
-    /// entry to add one — and makes the "allow this blocked destination"
-    /// action on the pool's network tab impossible to write correctly.
-    /// <c>null</c> when the pool has no extras, which is how it is stored.
-    /// </remarks>
-    [JsonPropertyName("extra_egress_fqdns")]
-    public IReadOnlyList<string>? ExtraEgressFqdns { get; init; }
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
 
     /// <summary>The <c>flavor</c> property.</summary>
     [JsonPropertyName("flavor")]
@@ -64,8 +48,8 @@ public sealed partial record GithubRunnerResponse
     public required int MinRunners { get; init; }
 
     /// <summary>
-    /// CR <c>metadata.name</c>. The <c>runs-on:</c> target is
-    /// <c>status.runner_scale_set_name</c>, which the operator derives from this.
+    /// Name of the pool. The <c>runs-on:</c> target is <c>status.runner_scale_set_name</c>, which the
+    /// platform derives from this.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -110,8 +94,7 @@ public sealed partial record GithubRunnerResponse
     public bool Equals(GithubRunnerResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Connection, other.Connection)
-        && global::Hyperfluid.Equality.Equal(EgressMode, other.EgressMode)
-        && global::Hyperfluid.Equality.Equal(ExtraEgressFqdns, other.ExtraEgressFqdns)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Flavor, other.Flavor)
         && global::Hyperfluid.Equality.Equal(GithubConfigUrl, other.GithubConfigUrl)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
@@ -131,8 +114,7 @@ public sealed partial record GithubRunnerResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Connection));
-        hash.Add(global::Hyperfluid.Equality.Hash(EgressMode));
-        hash.Add(global::Hyperfluid.Equality.Hash(ExtraEgressFqdns));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Flavor));
         hash.Add(global::Hyperfluid.Equality.Hash(GithubConfigUrl));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));

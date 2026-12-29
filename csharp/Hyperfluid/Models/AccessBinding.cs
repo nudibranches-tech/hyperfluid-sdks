@@ -76,7 +76,7 @@ public sealed partial record AccessBinding
 
     /// <summary>
     /// Attached-tier anchor: the concrete resource id when bound from the
-    /// resource itself (survives a slug rename). <c>None</c> = pattern-tier.
+    /// resource itself (survives a slug rename). Absent = pattern-tier.
     /// </summary>
     [JsonPropertyName("resource_uuid")]
     public Guid? ResourceUuid { get; init; }
@@ -98,7 +98,7 @@ public sealed partial record AccessBinding
     public string? ScopePath { get; init; }
 
     /// <summary>
-    /// The access request (ADR-0077) that produced the binding, if any.
+    /// The access request that produced the binding, if any.
     /// </summary>
     [JsonPropertyName("source_request_id")]
     public Guid? SourceRequestId { get; init; }

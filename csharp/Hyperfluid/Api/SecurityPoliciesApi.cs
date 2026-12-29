@@ -18,6 +18,9 @@ public interface ISecurityPoliciesApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     ISecurityPoliciesApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>inference_rules</c> operations.</summary>
+    ISecurityPoliciesInferenceRulesApi InferenceRules { get; }
+
     /// <summary>
     /// Effective security policies for the organization.
     /// </summary>
@@ -35,6 +38,9 @@ public interface ISecurityPoliciesApi
 /// <summary>The <c>security_policies</c> operations, returning the status and headers of the response with its body.</summary>
 public interface ISecurityPoliciesApiWithRawResponse
 {
+    /// <summary>The <c>inference_rules</c> operations, returning the status and headers of the response with its body.</summary>
+    ISecurityPoliciesInferenceRulesApiWithRawResponse InferenceRules { get; }
+
     /// <summary><see cref="ISecurityPoliciesApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -52,12 +58,18 @@ public sealed partial class SecurityPoliciesApi : ISecurityPoliciesApi
     internal SecurityPoliciesApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        InferenceRules = new(transport);
     }
 
     /// <inheritdoc cref="ISecurityPoliciesApi.WithRawResponse"/>
     public SecurityPoliciesApiWithRawResponse WithRawResponse { get; }
 
     ISecurityPoliciesApiWithRawResponse ISecurityPoliciesApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="ISecurityPoliciesApi.InferenceRules"/>
+    public SecurityPoliciesInferenceRulesApi InferenceRules { get; }
+
+    ISecurityPoliciesInferenceRulesApi ISecurityPoliciesApi.InferenceRules => InferenceRules;
 
     /// <inheritdoc/>
     public async Task<OrgSecurityPoliciesResponse> ListAsync(
@@ -81,7 +93,14 @@ public sealed class SecurityPoliciesApiWithRawResponse : ISecurityPoliciesApiWit
     internal SecurityPoliciesApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        InferenceRules = new(transport);
     }
+
+    /// <inheritdoc cref="ISecurityPoliciesApiWithRawResponse.InferenceRules"/>
+    public SecurityPoliciesInferenceRulesApiWithRawResponse InferenceRules { get; }
+
+    ISecurityPoliciesInferenceRulesApiWithRawResponse ISecurityPoliciesApiWithRawResponse.InferenceRules =>
+        InferenceRules;
 
     /// <inheritdoc/>
     public Task<ApiResponse<OrgSecurityPoliciesResponse>> ListAsync(

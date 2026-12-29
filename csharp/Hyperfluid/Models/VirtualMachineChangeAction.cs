@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What a principal did to a virtual machine's configuration (ADR-0079).
+/// What a principal did to a virtual machine's configuration.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<VirtualMachineChangeAction>))]
@@ -26,6 +26,9 @@ public readonly partial record struct VirtualMachineChangeAction(string Value) :
     /// <summary><c>root_disk_released</c></summary>
     public static VirtualMachineChangeAction RootDiskReleased { get; } = new("root_disk_released");
 
+    /// <summary><c>desktop_channels_opted_out</c></summary>
+    public static VirtualMachineChangeAction DesktopChannelsOptedOut { get; } = new("desktop_channels_opted_out");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -33,7 +36,8 @@ public readonly partial record struct VirtualMachineChangeAction(string Value) :
                 or "layout_staged"
                 or "restart_requested"
                 or "pending_changes_discarded"
-                or "root_disk_released";
+                or "root_disk_released"
+                or "desktop_channels_opted_out";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -52,6 +56,9 @@ public readonly partial record struct VirtualMachineChangeAction(string Value) :
 
         /// <summary><c>root_disk_released</c></summary>
         public const string RootDiskReleased = "root_disk_released";
+
+        /// <summary><c>desktop_channels_opted_out</c></summary>
+        public const string DesktopChannelsOptedOut = "desktop_channels_opted_out";
     }
 
     static VirtualMachineChangeAction IStringEnum<VirtualMachineChangeAction>.FromValue(string value) => new(value);

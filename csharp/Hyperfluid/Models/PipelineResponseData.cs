@@ -36,16 +36,21 @@ public sealed partial record PipelineResponseData
     public required Guid OrgId { get; init; }
 
     /// <summary>
+    /// Cron expression, <c>one_off</c> or <c>manual</c>: a manual pipeline has no
+    /// schedule to suspend.
+    /// </summary>
+    [JsonPropertyName("schedule")]
+    public string? Schedule { get; init; }
+
+    /// <summary>
     /// <c>true</c> while the pipeline is scheduling runs — the inverse of
-    /// [<c>Self::suspended</c>], kept as the field older clients read.
+    /// <c>suspended</c>, kept as the field older clients read.
     /// </summary>
     [JsonPropertyName("status")]
     public required bool Status { get; init; }
 
     /// <summary>
     /// Whether the underlying CronJob is suspended (no new scheduled runs).
-    /// Read from the pipeline CRD, so it reflects what the cluster will do
-    /// rather than what the console last asked for.
     /// </summary>
     [JsonPropertyName("suspended")]
     public required bool Suspended { get; init; }
@@ -68,6 +73,7 @@ public sealed partial record PipelineResponseData
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(OrgId, other.OrgId)
+        && global::Hyperfluid.Equality.Equal(Schedule, other.Schedule)
         && global::Hyperfluid.Equality.Equal(Status, other.Status)
         && global::Hyperfluid.Equality.Equal(Suspended, other.Suspended)
         && global::Hyperfluid.Equality.Equal(Type, other.Type)
@@ -82,6 +88,7 @@ public sealed partial record PipelineResponseData
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(OrgId));
+        hash.Add(global::Hyperfluid.Equality.Hash(Schedule));
         hash.Add(global::Hyperfluid.Equality.Hash(Status));
         hash.Add(global::Hyperfluid.Equality.Hash(Suspended));
         hash.Add(global::Hyperfluid.Equality.Hash(Type));

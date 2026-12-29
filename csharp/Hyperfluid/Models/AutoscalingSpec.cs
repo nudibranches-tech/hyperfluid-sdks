@@ -10,17 +10,14 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Horizontal autoscaling of a ContainerApp, reconciled into a KEDA
-/// <c>ScaledObject</c>.
+/// Horizontal autoscaling of a container app.
 /// </summary>
-/// <remarks>
-/// Every target is optional and resolved by the operator, never written here:
-/// an app that names no metric scales on CPU at
-/// <c>DEFAULT_TARGET_CPU_UTILIZATION</c>, and <c>minReplicas: 0</c> without an HTTP
-/// target scales on <c>DEFAULT_TARGET_HTTP_CONCURRENCY</c>.
-/// </remarks>
 public sealed partial record AutoscalingSpec
 {
+    /// <summary>The <c>kafka</c> property.</summary>
+    [JsonPropertyName("kafka")]
+    public KafkaLagTrigger? Kafka { get; init; }
+
     /// <summary>
     /// Most replicas the autoscaler may run. The quota reserves this many.
     /// </summary>
@@ -28,17 +25,15 @@ public sealed partial record AutoscalingSpec
     public required int MaxReplicas { get; init; }
 
     /// <summary>
-    /// Fewest replicas kept running. Absent means 1. <c>0</c> lets the app scale to
-    /// zero when it receives no HTTP traffic: its routes then go through the
-    /// KEDA HTTP interceptor, which holds the first request while a replica
-    /// starts.
+    /// Fewest replicas kept running. Absent means 1. <c>0</c> lets the app scale to zero when it
+    /// receives no HTTP traffic: the first request is then held while a replica starts.
     /// </summary>
     [JsonPropertyName("minReplicas")]
     public int? MinReplicas { get; init; }
 
     /// <summary>
-    /// Seconds without traffic before an app with <c>minReplicas: 0</c> is scaled to
-    /// zero. Absent means KEDA's default, 300.
+    /// Seconds without traffic before an app with <c>minReplicas: 0</c> is scaled to zero. Absent means
+    /// 300.
     /// </summary>
     [JsonPropertyName("scaleToZeroAfterSeconds")]
     public int? ScaleToZeroAfterSeconds { get; init; }
@@ -51,8 +46,7 @@ public sealed partial record AutoscalingSpec
     public int? TargetCpuUtilization { get; init; }
 
     /// <summary>
-    /// Target concurrent HTTP requests per replica. Setting it routes the
-    /// app's traffic through the KEDA HTTP interceptor, which counts them.
+    /// Target concurrent HTTP requests per replica.
     /// </summary>
     [JsonPropertyName("targetHttpConcurrency")]
     public int? TargetHttpConcurrency { get; init; }
@@ -73,6 +67,7 @@ public sealed partial record AutoscalingSpec
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(AutoscalingSpec? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Kafka, other.Kafka)
         && global::Hyperfluid.Equality.Equal(MaxReplicas, other.MaxReplicas)
         && global::Hyperfluid.Equality.Equal(MinReplicas, other.MinReplicas)
         && global::Hyperfluid.Equality.Equal(ScaleToZeroAfterSeconds, other.ScaleToZeroAfterSeconds)
@@ -85,6 +80,7 @@ public sealed partial record AutoscalingSpec
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Kafka));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxReplicas));
         hash.Add(global::Hyperfluid.Equality.Hash(MinReplicas));
         hash.Add(global::Hyperfluid.Equality.Hash(ScaleToZeroAfterSeconds));

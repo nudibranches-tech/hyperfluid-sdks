@@ -12,7 +12,7 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Stamped with <c>source=pipeline</c>. Deleting is legit (one-shot
 /// imports, cleanup after a bad run) but should be explicit —
-/// <c>name</c> carries whichever pipeline identifier the operator wrote.
+/// <c>name</c> carries whichever pipeline identifier the platform wrote.
 /// </summary>
 public sealed partial record CrdOwnerPipelineVariant
 {

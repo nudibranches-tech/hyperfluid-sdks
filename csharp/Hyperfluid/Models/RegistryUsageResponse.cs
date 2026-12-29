@@ -10,17 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The per-harbor registry usage / quota read model (ADR-0014 #2303).
+/// The per-harbor registry usage / quota read model.
 /// </summary>
-/// <remarks>
-/// Returns the **exact per-harbor quota limit** (from the Registry CR
-/// <c>spec.storage_quota_gb</c>; <c>null</c> ⇒ inherits the org <c>OrgStorage</c> quota), plus
-/// repository / tag **counts** and a **best-effort** size sum derived from the
-/// manifests the caller can pull. **Byte-level per-project usage accounting is
-/// DEFERRED to #2300** (push-time blob accounting in the broker); until then
-/// <c>byte_usage_pending = true</c> flags every size field as approximate and not
-/// authoritative — the UI (#2307) must label it as such.
-/// </remarks>
 public sealed partial record RegistryUsageResponse
 {
     /// <summary>
@@ -31,13 +22,20 @@ public sealed partial record RegistryUsageResponse
     public required long ApproximateSizeBytes { get; init; }
 
     /// <summary>
-    /// <c>true</c> in v1: byte-level usage is best-effort (summed from manifests the
-    /// caller can see, blobs double-counted across projects à la Harbor) and
-    /// **authoritative per-project byte accounting is pending #2300**. The UI
-    /// must surface size as approximate while this is <c>true</c>.
+    /// <c>true</c> while byte-level usage is approximate: it is summed from the manifests the caller can
+    /// see, and a layer shared by two projects counts twice. Show the size as approximate while
+    /// this is <c>true</c>.
     /// </summary>
     [JsonPropertyName("byte_usage_pending")]
     public required bool ByteUsagePending { get; init; }
+
+    /// <summary>
+    /// The quota enforced on the registry's storage, in bytes, whether set on
+    /// the registry or inherited. <c>null</c> when none is enforced, or when it
+    /// could not be read.
+    /// </summary>
+    [JsonPropertyName("effective_quota_bytes")]
+    public long? EffectiveQuotaBytes { get; init; }
 
     /// <summary>
     /// Per-project rollup.
@@ -46,18 +44,33 @@ public sealed partial record RegistryUsageResponse
     public required IReadOnlyList<RegistryProjectUsageResponse> Projects { get; init; }
 
     /// <summary>
-    /// Per-org storage quota in GB (exact, via the Ceph tenant <c>max_size</c>).
-    /// <c>null</c> means the registry inherits the org's <c>OrgStorage</c> quota (the
-    /// effective limit is resolved by the operator and not on the CR spec).
+    /// The quota set on this registry, in GB. <c>null</c> means it inherits one:
+    /// <c>effective_quota_bytes</c> says which quota applies either way.
     /// </summary>
     [JsonPropertyName("quota_limit_gb")]
     public int? QuotaLimitGb { get; init; }
 
     /// <summary>
-    /// Total repositories the caller can see (all projects, gated by org role).
+    /// The quota is reached: pushes are refused until storage is freed or the
+    /// quota is raised.
+    /// </summary>
+    [JsonPropertyName("quota_reached")]
+    public bool? QuotaReached { get; init; }
+
+    /// <summary>
+    /// Total repositories the caller can see (all projects of the environment).
     /// </summary>
     [JsonPropertyName("repository_count")]
     public required long RepositoryCount { get; init; }
+
+    /// <summary>
+    /// What the registry's storage holds, in bytes, everything included (images
+    /// deleted but not yet garbage-collected too). This is what the quota is
+    /// checked against, measured every 15 minutes. <c>null</c> when there is no
+    /// recent measure.
+    /// </summary>
+    [JsonPropertyName("storage_used_bytes")]
+    public long? StorageUsedBytes { get; init; }
 
     /// <summary>
     /// Total tags across those repositories.
@@ -76,9 +89,12 @@ public sealed partial record RegistryUsageResponse
         other is not null
         && global::Hyperfluid.Equality.Equal(ApproximateSizeBytes, other.ApproximateSizeBytes)
         && global::Hyperfluid.Equality.Equal(ByteUsagePending, other.ByteUsagePending)
+        && global::Hyperfluid.Equality.Equal(EffectiveQuotaBytes, other.EffectiveQuotaBytes)
         && global::Hyperfluid.Equality.Equal(Projects, other.Projects)
         && global::Hyperfluid.Equality.Equal(QuotaLimitGb, other.QuotaLimitGb)
+        && global::Hyperfluid.Equality.Equal(QuotaReached, other.QuotaReached)
         && global::Hyperfluid.Equality.Equal(RepositoryCount, other.RepositoryCount)
+        && global::Hyperfluid.Equality.Equal(StorageUsedBytes, other.StorageUsedBytes)
         && global::Hyperfluid.Equality.Equal(TagCount, other.TagCount)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -88,9 +104,12 @@ public sealed partial record RegistryUsageResponse
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(ApproximateSizeBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(ByteUsagePending));
+        hash.Add(global::Hyperfluid.Equality.Hash(EffectiveQuotaBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(Projects));
         hash.Add(global::Hyperfluid.Equality.Hash(QuotaLimitGb));
+        hash.Add(global::Hyperfluid.Equality.Hash(QuotaReached));
         hash.Add(global::Hyperfluid.Equality.Hash(RepositoryCount));
+        hash.Add(global::Hyperfluid.Equality.Hash(StorageUsedBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(TagCount));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

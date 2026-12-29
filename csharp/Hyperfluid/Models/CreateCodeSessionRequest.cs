@@ -18,10 +18,6 @@ public sealed partial record CreateCodeSessionRequest
     [JsonPropertyName("agent")]
     public string? Agent { get; init; }
 
-    /// <summary>The <c>attachments</c> property.</summary>
-    [JsonPropertyName("attachments")]
-    public IReadOnlyList<MessageAttachment>? Attachments { get; init; }
-
     /// <summary>
     /// One of the model's <c>efforts</c>.
     /// </summary>
@@ -50,10 +46,19 @@ public sealed partial record CreateCodeSessionRequest
 
     /// <summary>
     /// The first prompt; it also names the session and its working branch.
-    /// Empty with <c>handoff</c>, which brings its own.
+    /// Empty with <c>handoff</c>, which brings its own, or with <c>prompt_follows</c>.
     /// </summary>
     [JsonPropertyName("prompt")]
     public string? Prompt { get; init; }
+
+    /// <summary>
+    /// The first prompt carries files, which can only be uploaded to a session
+    /// that exists: <c>prompt</c> still names the session, but is not queued or
+    /// recorded here, and the caller sends it (with the files' references) to
+    /// the new session once they are uploaded.
+    /// </summary>
+    [JsonPropertyName("prompt_follows")]
+    public bool? PromptFollows { get; init; }
 
     /// <summary>
     /// At most 10, on any hosts; empty = a scratch sandbox with an empty
@@ -76,13 +81,13 @@ public sealed partial record CreateCodeSessionRequest
     public bool Equals(CreateCodeSessionRequest? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Agent, other.Agent)
-        && global::Hyperfluid.Equality.Equal(Attachments, other.Attachments)
         && global::Hyperfluid.Equality.Equal(Effort, other.Effort)
         && global::Hyperfluid.Equality.Equal(Handoff, other.Handoff)
         && global::Hyperfluid.Equality.Equal(Model, other.Model)
         && global::Hyperfluid.Equality.Equal(PermissionMode, other.PermissionMode)
         && global::Hyperfluid.Equality.Equal(Profile, other.Profile)
         && global::Hyperfluid.Equality.Equal(Prompt, other.Prompt)
+        && global::Hyperfluid.Equality.Equal(PromptFollows, other.PromptFollows)
         && global::Hyperfluid.Equality.Equal(Repositories, other.Repositories)
         && global::Hyperfluid.Equality.Equal(Visibility, other.Visibility)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -92,13 +97,13 @@ public sealed partial record CreateCodeSessionRequest
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Agent));
-        hash.Add(global::Hyperfluid.Equality.Hash(Attachments));
         hash.Add(global::Hyperfluid.Equality.Hash(Effort));
         hash.Add(global::Hyperfluid.Equality.Hash(Handoff));
         hash.Add(global::Hyperfluid.Equality.Hash(Model));
         hash.Add(global::Hyperfluid.Equality.Hash(PermissionMode));
         hash.Add(global::Hyperfluid.Equality.Hash(Profile));
         hash.Add(global::Hyperfluid.Equality.Hash(Prompt));
+        hash.Add(global::Hyperfluid.Equality.Hash(PromptFollows));
         hash.Add(global::Hyperfluid.Equality.Hash(Repositories));
         hash.Add(global::Hyperfluid.Equality.Hash(Visibility));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

@@ -17,8 +17,11 @@ public readonly partial record struct PermissionLevel(string Value) : IStringEnu
     /// <summary><c>editor</c></summary>
     public static PermissionLevel Editor { get; } = new("editor");
 
+    /// <summary><c>writer</c></summary>
+    public static PermissionLevel Writer { get; } = new("writer");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "viewer" or "editor";
+    public bool IsKnown => Value is "viewer" or "editor" or "writer";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -28,6 +31,9 @@ public readonly partial record struct PermissionLevel(string Value) : IStringEnu
 
         /// <summary><c>editor</c></summary>
         public const string Editor = "editor";
+
+        /// <summary><c>writer</c></summary>
+        public const string Writer = "writer";
     }
 
     static PermissionLevel IStringEnum<PermissionLevel>.FromValue(string value) => new(value);

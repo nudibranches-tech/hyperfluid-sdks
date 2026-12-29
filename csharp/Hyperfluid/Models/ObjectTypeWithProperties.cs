@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// [<c>ObjectType</c>] plus its [<c>PropertyDefinition</c>]s — what <c>get_object_type</c>
+/// <c>ObjectType</c> plus its <c>PropertyDefinition</c>s — what <c>get_object_type</c>
 /// returns, so a single call gets the whole shape of the type.
 /// </summary>
 public sealed partial record ObjectTypeWithProperties

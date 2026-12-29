@@ -5,15 +5,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Log severity filter (ADR-0020, Decision 3).
+/// Log severity filter.
 /// </summary>
-/// <remarks>
-/// Maps to a STATIC LogsQL clause (see <c>logsql::level_clause</c>) — it never
-/// interpolates user text, so it adds zero injection surface. The mapping is a
-/// case-insensitive prefix-token heuristic over the unstructured message text
-/// (platform binaries do not emit structured levels — see the ADR non-goals),
-/// so false positives (a line merely containing the word "error") are accepted.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<LogLevel>))]
 public readonly partial record struct LogLevel(string Value) : IStringEnum<LogLevel>

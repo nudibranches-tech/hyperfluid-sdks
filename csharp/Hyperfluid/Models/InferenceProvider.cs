@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The inference providers a model can come from, as the dev workstation and every other
-/// surface that picks a model (a Yggdrasil catalog, ADR-0060 D11) name them on the wire.
+/// The inference providers a model can come from.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<InferenceProvider>))]

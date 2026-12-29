@@ -13,18 +13,10 @@ namespace Hyperfluid.Models;
 /// Create a SharePoint connector: copy files from a SharePoint document library
 /// into an S3 bucket, optionally extracting their text into an Iceberg table.
 /// </summary>
-/// <remarks>
-/// The extraction block is [<c>GDriveExtractionConfig</c>], reused rather than
-/// copied. Nothing in it is specific to Google Drive — it is "the extraction
-/// step a file connector appends", with the same two variants and the same OCR
-/// configuration — and the name lags for the reason [<c>api_key::ApiKey</c>]'s does:
-/// renaming it would churn the OpenAPI schema, the generated console client and
-/// the CLI's progenitor types for no behavioural gain.
-/// </remarks>
 public sealed partial record CreateSharePointPipelineRequest
 {
     /// <summary>
-    /// HFBucket CRD name (must be Ready). Exactly one of <c>bucket_name</c> and
+    /// Name of the destination bucket (must be Ready). Exactly one of <c>bucket_name</c> and
     /// <c>external_destination</c> is required.
     /// </summary>
     [JsonPropertyName("bucket_name")]

@@ -19,14 +19,14 @@ public sealed partial record PoolConnectionSpec
     public IReadOnlyList<string>? AllowedGroups { get; init; }
 
     /// <summary>
-    /// Not used by <c>HyperfluidOrganization</c>, whose client the operator manages.
+    /// Not used by <c>HyperfluidOrganization</c>, whose client the platform manages.
     /// </summary>
     [JsonPropertyName("clientId")]
     public string? ClientId { get; init; }
 
     /// <summary>
     /// Secret Manager secret of the organization holding the client secret,
-    /// resolved by the operator like a container app's env secret reference.
+    /// resolved by the platform like a container app's env secret reference.
     /// </summary>
     [JsonPropertyName("clientSecretName")]
     public string? ClientSecretName { get; init; }

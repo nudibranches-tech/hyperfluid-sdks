@@ -16,8 +16,7 @@ public sealed partial record AiAgentCapabilityResponse
 {
     /// <summary>
     /// The word a user and the CLI use for it (<c>documents</c>, <c>platform-ops</c>), and the
-    /// value to send as <c>speciality</c> when creating it. Named for what a user is
-    /// choosing rather than for the CR field it lands in.
+    /// value to send as <c>speciality</c> when creating it.
     /// </summary>
     [JsonPropertyName("capability")]
     public required string Capability { get; init; }
@@ -38,7 +37,7 @@ public sealed partial record AiAgentCapabilityResponse
 
     /// <summary>
     /// What the capability is called, and what a correspondent sees when it answers
-    /// their mail (#3479). Not translated, on purpose — a name that changed with the
+    /// their mail. Not translated, on purpose — a name that changed with the
     /// locale of whoever created the agent would make that attribution unstable.
     /// </summary>
     [JsonPropertyName("name")]

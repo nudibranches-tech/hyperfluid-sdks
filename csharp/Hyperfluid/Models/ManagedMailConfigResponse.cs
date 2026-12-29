@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Managed agent-mail availability (ADR-0027 / PRD-006). Contract with the
+/// Managed agent-mail availability. Contract with the
 /// console wizard — keep this exact shape: <c>enabled</c> is always present,
 /// <c>domain</c> is the platform mail domain (e.g. <c>"agents.acme-cloud.eu"</c>) and
 /// <c>null</c> when managed mail is disabled.

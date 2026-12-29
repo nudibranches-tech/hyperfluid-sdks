@@ -6,7 +6,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// The kinds an in-place edit writes: the functional items the drafted Spec carries, and on the
-/// technical half the entities (with their fields) and the decisions (UX revision W3-E).
+/// technical half the entities (with their fields) and the decisions.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<EditKind>))]

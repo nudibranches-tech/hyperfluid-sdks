@@ -35,6 +35,21 @@ public readonly partial record struct CustomLimitField(string Value) : IStringEn
     /// <summary><c>max_kafka_services</c></summary>
     public static CustomLimitField MaxKafkaServices { get; } = new("max_kafka_services");
 
+    /// <summary><c>max_kafka_clients</c></summary>
+    public static CustomLimitField MaxKafkaClients { get; } = new("max_kafka_clients");
+
+    /// <summary><c>max_stream_connectors</c></summary>
+    public static CustomLimitField MaxStreamConnectors { get; } = new("max_stream_connectors");
+
+    /// <summary><c>max_kafka_replications</c></summary>
+    public static CustomLimitField MaxKafkaReplications { get; } = new("max_kafka_replications");
+
+    /// <summary><c>max_flink_deployments</c></summary>
+    public static CustomLimitField MaxFlinkDeployments { get; } = new("max_flink_deployments");
+
+    /// <summary><c>max_kafka_gateway_ports</c></summary>
+    public static CustomLimitField MaxKafkaGatewayPorts { get; } = new("max_kafka_gateway_ports");
+
     /// <summary><c>max_nextflow_environments</c></summary>
     public static CustomLimitField MaxNextflowEnvironments { get; } = new("max_nextflow_environments");
 
@@ -82,6 +97,11 @@ public readonly partial record struct CustomLimitField(string Value) : IStringEn
                 or "max_api_keys"
                 or "max_service_accounts"
                 or "max_kafka_services"
+                or "max_kafka_clients"
+                or "max_stream_connectors"
+                or "max_kafka_replications"
+                or "max_flink_deployments"
+                or "max_kafka_gateway_ports"
                 or "max_nextflow_environments"
                 or "max_storage_gb"
                 or "max_vcpu"
@@ -121,6 +141,21 @@ public readonly partial record struct CustomLimitField(string Value) : IStringEn
 
         /// <summary><c>max_kafka_services</c></summary>
         public const string MaxKafkaServices = "max_kafka_services";
+
+        /// <summary><c>max_kafka_clients</c></summary>
+        public const string MaxKafkaClients = "max_kafka_clients";
+
+        /// <summary><c>max_stream_connectors</c></summary>
+        public const string MaxStreamConnectors = "max_stream_connectors";
+
+        /// <summary><c>max_kafka_replications</c></summary>
+        public const string MaxKafkaReplications = "max_kafka_replications";
+
+        /// <summary><c>max_flink_deployments</c></summary>
+        public const string MaxFlinkDeployments = "max_flink_deployments";
+
+        /// <summary><c>max_kafka_gateway_ports</c></summary>
+        public const string MaxKafkaGatewayPorts = "max_kafka_gateway_ports";
 
         /// <summary><c>max_nextflow_environments</c></summary>
         public const string MaxNextflowEnvironments = "max_nextflow_environments";

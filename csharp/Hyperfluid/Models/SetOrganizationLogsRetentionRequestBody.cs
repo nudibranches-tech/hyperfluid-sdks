@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Body to set an org's per-org logs retention (ADR-0020 query-time visibility
-/// clamp). <c>null</c> clears the clamp (the org sees the full global window); a
+/// Body to set an org's per-org logs retention. <c>null</c> clears the clamp (the org sees the full global window); a
 /// value must be within <c>1..=30</c> days.
 /// </summary>
 public sealed partial record SetOrganizationLogsRetentionRequestBody

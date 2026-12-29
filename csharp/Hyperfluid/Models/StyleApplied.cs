@@ -16,7 +16,7 @@ namespace Hyperfluid.Models;
 public sealed partial record StyleApplied
 {
     /// <summary>
-    /// The Build queued for the Change's head; <c>None</c> for an open Change that already had one.
+    /// The Build queued for the Change's head; absent for an open Change that already had one.
     /// </summary>
     [JsonPropertyName("build_id")]
     public Guid? BuildId { get; init; }

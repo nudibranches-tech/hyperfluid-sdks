@@ -12,10 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Request body for creating a <c>GithubConnection</c>.
 /// </summary>
-/// <remarks>
-/// Not <c>Serialize</c> for the same reason as [<c>GithubConnectionCredentialDto</c>]:
-/// it carries one.
-/// </remarks>
 public sealed partial record CreateGithubConnectionRequest
 {
     /// <summary>

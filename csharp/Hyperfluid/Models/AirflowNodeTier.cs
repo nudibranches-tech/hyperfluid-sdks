@@ -6,32 +6,8 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Predefined resource tiers for the Airflow api-server/scheduler/dag-processor/
-/// triggerer pods. Memory request and limit are always equal. Kept as its own
-/// type rather than shared with <c>handlers::managed_postgresqls::tier::NodeTier</c>
-/// because it is independently user-facing API surface for a different
-/// resource family.
+/// triggerer pods. Memory request and limit are always equal.
 /// </summary>
-/// <remarks>
-/// <para>
-/// The catalogue starts at <c>Micro</c>: there is no <c>Nano</c>. 512Mi cannot hold an Airflow 3 triggerer, which pairs an asyncio
-/// loop with its own uvicorn log server and settles at ~620Mi *idle, with zero
-/// DAGs loaded* (measured against a 1Gi limit; under a 512Mi one it was simply
-/// OOMKilled on the way there, at ~490Mi). Every environment created at Nano
-/// with <c>triggerer_enabled</c> (the default) therefore crash-looped from birth —
-/// the tier could never schedule, so it was removed rather than documented as
-/// a trap. Keep the smallest tier clear of the triggerer's idle floor when
-/// revising these numbers.
-/// </para>
-/// <para>
-/// Published as <c>AirflowNodeTier</c>, not <c>NodeTier</c>: ManagedPostgreSQL
-/// (<c>handlers::managed_postgresqls::tier</c>) declares an enum of that same
-/// name, and utoipa keys <c>components.schemas</c> by the type's short name — so
-/// the two silently collapsed into one schema and the other's won. That was
-/// invisible while both listed the same variants; dropping <c>Nano</c> here
-/// makes it load-bearing, because the shared schema would otherwise keep
-/// advertising a tier this endpoint now rejects with a 422.
-/// </para>
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<AirflowNodeTier>))]
 public readonly partial record struct AirflowNodeTier(string Value) : IStringEnum<AirflowNodeTier>

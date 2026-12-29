@@ -20,12 +20,6 @@ public sealed partial record CreateSecretRequestBody
     /// Hierarchical name, <c>/</c>-separated (<c>prod/db</c>). Max 255 characters and 10
     /// segments of at least 3 characters each.
     /// </summary>
-    /// <remarks>
-    /// With <c>scope: user</c> this is a **leaf**: the stored name becomes
-    /// <c>users/&lt;your oidc sub&gt;/&lt;name&gt;</c>, so the budget left for it is 212
-    /// characters and 8 segments. <c>users</c> is a reserved top-level segment and is
-    /// refused in either scope. Every response echoes the full stored name.
-    /// </remarks>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 

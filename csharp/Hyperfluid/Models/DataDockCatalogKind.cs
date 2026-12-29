@@ -7,24 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Connector kind — the non-blocking management-UI-facing catalog variants.
 /// </summary>
-/// <remarks>
-/// <para>
-/// A <c>Postgresql</c> catalog takes exactly one credential source:
-/// </para>
-/// <para>
-/// * <c>managed_postgresql_user_id</c> — a Hyperfluid-managed database. Only a
-///   synced, read-only (<c>viewer</c>) user may back it, the same contract the
-///   legacy <c>POST /data-containers/postgresql</c> endpoint enforces (see
-///   <c>resolve_viewer_backed_secret</c>).
-/// * <c>connection_secret_name</c> — a database Hyperfluid does not operate,
-///   reached with a credential bundle the user supplied.
-/// </para>
-/// <para>
-/// Every other bundle-configured connector takes <c>connection_secret_name</c>
-/// only. In every case the CR carries a secret *reference*; the operator
-/// resolves live credentials at reconcile time.
-/// </para>
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<DataDockCatalogKind>))]
 public readonly partial record struct DataDockCatalogKind(string Value) : IStringEnum<DataDockCatalogKind>
@@ -44,6 +26,36 @@ public readonly partial record struct DataDockCatalogKind(string Value) : IStrin
     /// <summary><c>Postgresql</c></summary>
     public static DataDockCatalogKind Postgresql { get; } = new("Postgresql");
 
+    /// <summary><c>Sqlserver</c></summary>
+    public static DataDockCatalogKind Sqlserver { get; } = new("Sqlserver");
+
+    /// <summary><c>Singlestore</c></summary>
+    public static DataDockCatalogKind Singlestore { get; } = new("Singlestore");
+
+    /// <summary><c>Opensearch</c></summary>
+    public static DataDockCatalogKind Opensearch { get; } = new("Opensearch");
+
+    /// <summary><c>Cassandra</c></summary>
+    public static DataDockCatalogKind Cassandra { get; } = new("Cassandra");
+
+    /// <summary><c>Bigquery</c></summary>
+    public static DataDockCatalogKind Bigquery { get; } = new("Bigquery");
+
+    /// <summary><c>Redshift</c></summary>
+    public static DataDockCatalogKind Redshift { get; } = new("Redshift");
+
+    /// <summary><c>Exasol</c></summary>
+    public static DataDockCatalogKind Exasol { get; } = new("Exasol");
+
+    /// <summary><c>Druid</c></summary>
+    public static DataDockCatalogKind Druid { get; } = new("Druid");
+
+    /// <summary><c>Elasticsearch</c></summary>
+    public static DataDockCatalogKind Elasticsearch { get; } = new("Elasticsearch");
+
+    /// <summary><c>Mongodb</c></summary>
+    public static DataDockCatalogKind Mongodb { get; } = new("Mongodb");
+
     /// <summary><c>Tpch</c></summary>
     public static DataDockCatalogKind Tpch { get; } = new("Tpch");
 
@@ -55,7 +67,25 @@ public readonly partial record struct DataDockCatalogKind(string Value) : IStrin
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
-        Value is "Iceberg" or "Clickhouse" or "Mariadb" or "Mysql" or "Postgresql" or "Tpch" or "Tpcds" or "Faker";
+        Value
+            is "Iceberg"
+                or "Clickhouse"
+                or "Mariadb"
+                or "Mysql"
+                or "Postgresql"
+                or "Sqlserver"
+                or "Singlestore"
+                or "Opensearch"
+                or "Cassandra"
+                or "Bigquery"
+                or "Redshift"
+                or "Exasol"
+                or "Druid"
+                or "Elasticsearch"
+                or "Mongodb"
+                or "Tpch"
+                or "Tpcds"
+                or "Faker";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -74,6 +104,36 @@ public readonly partial record struct DataDockCatalogKind(string Value) : IStrin
 
         /// <summary><c>Postgresql</c></summary>
         public const string Postgresql = "Postgresql";
+
+        /// <summary><c>Sqlserver</c></summary>
+        public const string Sqlserver = "Sqlserver";
+
+        /// <summary><c>Singlestore</c></summary>
+        public const string Singlestore = "Singlestore";
+
+        /// <summary><c>Opensearch</c></summary>
+        public const string Opensearch = "Opensearch";
+
+        /// <summary><c>Cassandra</c></summary>
+        public const string Cassandra = "Cassandra";
+
+        /// <summary><c>Bigquery</c></summary>
+        public const string Bigquery = "Bigquery";
+
+        /// <summary><c>Redshift</c></summary>
+        public const string Redshift = "Redshift";
+
+        /// <summary><c>Exasol</c></summary>
+        public const string Exasol = "Exasol";
+
+        /// <summary><c>Druid</c></summary>
+        public const string Druid = "Druid";
+
+        /// <summary><c>Elasticsearch</c></summary>
+        public const string Elasticsearch = "Elasticsearch";
+
+        /// <summary><c>Mongodb</c></summary>
+        public const string Mongodb = "Mongodb";
 
         /// <summary><c>Tpch</c></summary>
         public const string Tpch = "Tpch";

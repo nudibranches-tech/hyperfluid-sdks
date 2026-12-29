@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What the operator reports about the bot's notifier, read live from its custom resource.
+/// What the platform reports about the bot's notifier, read live from its custom resource.
 /// </summary>
 public sealed partial record MatrixBotStatusDto
 {

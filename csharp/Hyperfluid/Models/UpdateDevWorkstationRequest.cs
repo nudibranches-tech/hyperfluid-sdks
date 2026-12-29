@@ -10,8 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Partial update of a workstation's inference settings. Every field is
-/// optional; only present fields are applied to the CR <c>spec.inference</c>.
+/// Partial update of a workstation's inference settings. Every field is optional; only present
+/// fields are applied.
 /// </summary>
 public sealed partial record UpdateDevWorkstationRequest
 {

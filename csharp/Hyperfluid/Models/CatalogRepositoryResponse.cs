@@ -34,8 +34,8 @@ public sealed partial record CatalogRepositoryResponse
     public required string Project { get; init; }
 
     /// <summary>
-    /// Full repository path <c>&lt;harbor-slug&gt;/&lt;project-name&gt;/&lt;image&gt;</c> (the org is
-    /// in the registry Host, not the path — ADR-0014 §Scoping amendment).
+    /// Full repository path <c>&lt;harbor-slug&gt;/&lt;project-name&gt;/&lt;image&gt;</c>. The organization is in the
+    /// registry host, not in the path.
     /// </summary>
     [JsonPropertyName("repository")]
     public required string Repository { get; init; }

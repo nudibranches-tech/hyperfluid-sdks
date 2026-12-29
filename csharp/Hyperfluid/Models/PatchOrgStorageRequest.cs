@@ -30,7 +30,7 @@ public sealed partial record PatchOrgStorageRequest
     public MaybeUnset<bool?> FreezeWrites { get; init; }
 
     /// <summary>
-    /// RGW gateway replicas.
+    /// Object storage gateway replicas.
     /// </summary>
     [JsonPropertyName("rgw_instances")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

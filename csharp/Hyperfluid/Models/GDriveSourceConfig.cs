@@ -23,12 +23,6 @@ public sealed partial record GDriveSourceConfig
     /// <summary>
     /// The service account's PEM-encoded private key, as a literal.
     /// </summary>
-    /// <remarks>
-    /// Optional since #4002: a caller may send <c>private_key_secret</c> instead, and
-    /// exactly one of the two is required. It stays a plain string so every
-    /// client written before the secret form keeps working unchanged — and it
-    /// remains the only form an already-created pipeline has.
-    /// </remarks>
     [JsonPropertyName("private_key")]
     public string? PrivateKey { get; init; }
 

@@ -39,7 +39,7 @@ public sealed partial record WorkstationTemplateResponse
     public string? Language { get; init; }
 
     /// <summary>
-    /// Kubernetes CRD name — the stable identifier for subsequent API calls.
+    /// Name of the template, its stable identifier for subsequent API calls.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -57,7 +57,7 @@ public sealed partial record WorkstationTemplateResponse
     public required WorkstationTemplateScopeDto Scope { get; init; }
 
     /// <summary>
-    /// The resolved setup script that the operator runs at provisioning.
+    /// The resolved setup script that the platform runs at provisioning.
     /// <c>null</c> when neither tooling nor an explicit script is declared.
     /// </summary>
     [JsonPropertyName("setupScript")]

@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record GpuResourcesResponse
 {
     /// <summary>
-    /// Per-node inventory + allocation, one entry per <c>GpuNode</c> CR.
+    /// Inventory and allocation, one entry per GPU node.
     /// </summary>
     [JsonPropertyName("nodes")]
     public required IReadOnlyList<GpuNodeView> Nodes { get; init; }

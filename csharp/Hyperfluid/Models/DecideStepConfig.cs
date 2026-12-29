@@ -35,7 +35,7 @@ public sealed partial record DecideStepConfig
 
     /// <summary>
     /// Per-model gateway URL <c>&lt;gw&gt;/v1/organizations/&lt;org&gt;/(models|shared-models)/&lt;model&gt;</c>.
-    /// The operator mints the pipeline's gateway key for it.
+    /// The platform mints the pipeline's gateway key for it.
     /// </summary>
     [JsonPropertyName("url")]
     public required string Url { get; init; }

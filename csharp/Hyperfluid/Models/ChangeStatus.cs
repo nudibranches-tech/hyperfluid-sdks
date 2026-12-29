@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Where a Change stands (ADR-0060 D13.2). The UI words are Draft, In review, Applied, Closed.
+/// Where a Change stands. The UI words are Draft, In review, Applied, Closed.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ChangeStatus>))]

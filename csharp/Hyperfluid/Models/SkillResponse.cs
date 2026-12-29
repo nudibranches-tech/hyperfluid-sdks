@@ -12,12 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One skill of a registry, with its markdown body.
 /// </summary>
-/// <remarks>
-/// <c>content</c> is the body **only**: the YAML front matter (including the skill's
-/// <c>name</c> and <c>description</c>) is composed by the operator when it renders the
-/// file into the workstation, so a body that starts with <c>---</c> is rejected on
-/// write.
-/// </remarks>
 public sealed partial record SkillResponse
 {
     /// <summary>The <c>content</c> property.</summary>

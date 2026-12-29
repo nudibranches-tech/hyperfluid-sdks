@@ -10,15 +10,13 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Mail runtime state (PRD-006 FR7): mode, resolved address, and — managed
-/// mode only — a phase/message mirroring the owned <c>MailAccount</c>. Read-only,
-/// sourced verbatim from <c>AiAgent.status.mail</c> (the console never talks to
-/// Stalwart, ADR-0027 §2).
+/// State of the agent's mail: mode, address and, in managed mode, the phase and message of its
+/// mailbox. Read-only.
 /// </summary>
 public sealed partial record AiAgentMailStatusDto
 {
     /// <summary>
-    /// The address the agent is reachable at. <c>None</c> in managed mode until
+    /// The address the agent is reachable at. Absent in managed mode until
     /// the mailbox is provisioned.
     /// </summary>
     [JsonPropertyName("address")]

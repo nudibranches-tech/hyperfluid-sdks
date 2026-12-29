@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Permissions added to a custom role (ADR-0077 cycle 2, D-C2-15). Additions
+/// Permissions added to a custom role. Additions
 /// only: a role is live, so the keys reach every holder at the moment of apply.
 /// </summary>
 public sealed partial record RoleChangeRequest

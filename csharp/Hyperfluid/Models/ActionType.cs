@@ -11,16 +11,12 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// A governed, parameterized write-back to an object type's backing Iceberg
-/// table — the Kinetic layer's unit. Declares WHAT a write may do (target,
-/// operation, parameter shape); executing it builds ONE constrained DML
-/// statement run through the caller's JWT (Vauban/OPA + Trino authorize the
-/// actual write, and it is recorded in query history). Never arbitrary DML.
+/// table — the Kinetic layer's unit. Never arbitrary DML.
 /// </summary>
 public sealed partial record ActionType
 {
     /// <summary>
-    /// Stable machine name, unique per org. Immutable after creation (same
-    /// rationale as [<c>ObjectType::api_name</c>]).
+    /// Stable machine name, unique per org. Immutable after creation.
     /// </summary>
     [JsonPropertyName("api_name")]
     public required string ApiName { get; init; }
@@ -50,7 +46,7 @@ public sealed partial record ActionType
     public required Guid ObjectTypeId { get; init; }
 
     /// <summary>
-    /// One of [<c>ACTION_OPERATIONS</c>].
+    /// <c>create</c>, <c>modify</c> or <c>delete</c>.
     /// </summary>
     [JsonPropertyName("operation")]
     public required string Operation { get; init; }

@@ -10,12 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A console-mediated read returned the raw value of a Ceph RGW
-/// tenant-owner key (a Secret-Manager entry named under
-/// <c>services/ceph/&lt;binding&gt;/owner/</c> or tagged <c>ceph-harbor-owner-user</c>).
-/// The only observability left once that credential leaves Secret Manager —
-/// see <c>handlers::secrets::read_secret_value</c>. Recorded through the acked
-/// emitter: a reveal that cannot be recorded is refused.
+/// The raw value of an object-storage owner key was read through the console. A reveal that
+/// cannot be recorded is refused.
 /// </summary>
 public sealed partial record AuditLogEventObjectStorageOwnerKeyRevealedVariant
 {

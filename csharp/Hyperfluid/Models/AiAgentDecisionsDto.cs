@@ -12,11 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Decision models the agent consults (decision-models.md section 6.2).
 /// </summary>
-/// <remarks>
-/// <c>routing</c> is accepted on a routing agent only, <c>grounding</c> on an agent that can
-/// retrieve content (<c>search</c> or <c>query</c>). A threshold left out is the runtime's
-/// constant (routing 0.80, grounding 0.50) and is never filled in here.
-/// </remarks>
 public sealed partial record AiAgentDecisionsDto
 {
     /// <summary>The <c>grounding</c> property.</summary>

@@ -23,7 +23,7 @@ public sealed partial record VolumeResponse
     public long? CapacityBytes { get; init; }
 
     /// <summary>
-    /// The conditions the operator last reported.
+    /// The conditions the platform last reported.
     /// </summary>
     [JsonPropertyName("conditions")]
     public required JsonNode Conditions { get; init; }
@@ -42,7 +42,7 @@ public sealed partial record VolumeResponse
 
     /// <summary>
     /// Whether the volume's storage class can grow a bound claim. Absent
-    /// until the operator has found out.
+    /// until the platform has found out.
     /// </summary>
     [JsonPropertyName("expandable")]
     public bool? Expandable { get; init; }

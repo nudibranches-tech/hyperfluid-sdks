@@ -13,12 +13,6 @@ namespace Hyperfluid.Models;
 /// A request a user made of the agent inside a dev workstation, recorded
 /// because the organization is in workstation audit mode.
 /// </summary>
-/// <remarks>
-/// Content, not a decision. Not part of the tenant audit trail: it is
-/// served only by the workstation transcript endpoint, behind
-/// <c>Permission::DevWorkstationAuditRead</c>, and is filtered out of
-/// <c>GET /api/v1/audit-logs</c> the way platform-admin actions are.
-/// </remarks>
 public sealed partial record AuditLogEventWorkstationAgentRequestVariant
 {
     /// <summary>The <c>data</c> property.</summary>

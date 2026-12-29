@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// A run, as the console reports it. Ids, enums, timestamps, counts and what
-/// the operator reported; the ledger and the validation errors are the two
+/// the platform reported; the ledger and the validation errors are the two
 /// pieces of text that came from the pod.
 /// </summary>
 public sealed partial record HelmConversionRunResponse
@@ -29,7 +29,8 @@ public sealed partial record HelmConversionRunResponse
     public required string ChartPath { get; init; }
 
     /// <summary>
-    /// The bundle was converted against another CRD copy than this console's.
+    /// The bundle was converted against another version of the platform's resource definitions than
+    /// this console's.
     /// </summary>
     [JsonPropertyName("crd_skew")]
     public bool? CrdSkew { get; init; }
@@ -81,7 +82,7 @@ public sealed partial record HelmConversionRunResponse
     public string? Model { get; init; }
 
     /// <summary>
-    /// The concrete model the operator resolved.
+    /// The concrete model the platform resolved.
     /// </summary>
     [JsonPropertyName("model_resolved")]
     public string? ModelResolved { get; init; }
@@ -95,7 +96,7 @@ public sealed partial record HelmConversionRunResponse
     public required string OutputDir { get; init; }
 
     /// <summary>
-    /// The operator's last reported phase.
+    /// The platform's last reported phase.
     /// </summary>
     [JsonPropertyName("phase")]
     public string? Phase { get; init; }

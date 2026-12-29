@@ -12,14 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One timeline entry.
 /// </summary>
-/// <remarks>
-/// On the tenant plane <c>actor_display</c> has already been redacted to a generic
-/// label for a platform actor, and assignment rows are absent entirely — both
-/// in SQL, by <c>list_events_for_tenant</c>. Which member of the platform team
-/// acted is internal routing, exactly as it is on [<c>SupportTicketResponse</c>];
-/// the timeline is the one surface where that could otherwise leak, because
-/// <c>PlatformAdminIdentity::actor()</c> is an email address.
-/// </remarks>
 public sealed partial record SupportTicketEventResponse
 {
     /// <summary>The <c>actor_display</c> property.</summary>

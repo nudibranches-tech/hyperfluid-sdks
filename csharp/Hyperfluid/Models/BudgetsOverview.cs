@@ -21,7 +21,7 @@ public sealed partial record BudgetsOverview
     public required string DefaultClass { get; init; }
 
     /// <summary>
-    /// Month budgets are enforced (D7). Month limits are listed either way.
+    /// Month budgets are enforced. Month limits are listed either way.
     /// </summary>
     [JsonPropertyName("enforce_monthly")]
     public required bool EnforceMonthly { get; init; }

@@ -10,11 +10,6 @@ namespace Hyperfluid.Models;
 /// through its LLM gateway with a key minted for the run. The kind is
 /// declared, never sniffed from the value.
 /// </summary>
-/// <remarks>
-/// The two Anthropic kinds served the retired <c>claudeCode</c> engine. Like it,
-/// they are read and never written: settings naming one are refused, and a
-/// CR or a row an earlier release stored still parses.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<HelmConversionInferenceKeyKind>))]
 public readonly partial record struct HelmConversionInferenceKeyKind(string Value)

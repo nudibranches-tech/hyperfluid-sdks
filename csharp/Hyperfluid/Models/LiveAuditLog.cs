@@ -16,7 +16,7 @@ public sealed partial record LiveAuditLog
 {
     /// <summary>
     /// The durable log's watermark; rows start one rollup overlap before it, so the newest few
-    /// minutes of the durable log also appear here. <c>None</c> when no rollup has run yet, in which
+    /// minutes of the durable log also appear here. Absent when no rollup has run yet, in which
     /// case the tail is bounded to the last hour instead.
     /// </summary>
     [JsonPropertyName("complete_as_of")]

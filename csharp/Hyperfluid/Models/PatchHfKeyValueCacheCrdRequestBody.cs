@@ -13,12 +13,18 @@ namespace Hyperfluid.Models;
 public sealed partial record PatchHfKeyValueCacheCrdRequestBody
 {
     /// <summary>
-    /// Optional description (DB-only, not in CRD).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
     public MaybeUnset<string?> Description { get; init; }
+
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<WorkloadEgress?>))]
+    public MaybeUnset<WorkloadEgress?> Egress { get; init; }
 
     /// <summary>
     /// Valkey container image.
@@ -45,7 +51,7 @@ public sealed partial record PatchHfKeyValueCacheCrdRequestBody
     public MaybeUnset<string?> MaxmemoryPolicy { get; init; }
 
     /// <summary>
-    /// Port forwarding (ADR-0062). <c>Some(v)</c> sets <c>spec.portForward</c> to <c>v</c>
+    /// Port forwarding. <c>v</c> sets <c>spec.portForward</c> to <c>v</c>
     /// (<c>false</c> is written, not dropped); absent leaves it as it is. <c>true</c> is
     /// refused with 403 <c>PORT_FORWARD_DISABLED</c> while the platform
     /// administrator keeps the <c>key_value_caches_port_forward</c> rule off.
@@ -62,7 +68,7 @@ public sealed partial record PatchHfKeyValueCacheCrdRequestBody
     public MaybeUnset<ResourceRequirementsSpec?> Resources { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only, not in CRD).
+    /// User-defined tags.
     /// </summary>
     [JsonPropertyName("tags")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -79,6 +85,7 @@ public sealed partial record PatchHfKeyValueCacheCrdRequestBody
     public bool Equals(PatchHfKeyValueCacheCrdRequestBody? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Image, other.Image)
         && global::Hyperfluid.Equality.Equal(Maxmemory, other.Maxmemory)
         && global::Hyperfluid.Equality.Equal(MaxmemoryPolicy, other.MaxmemoryPolicy)
@@ -92,6 +99,7 @@ public sealed partial record PatchHfKeyValueCacheCrdRequestBody
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Image));
         hash.Add(global::Hyperfluid.Equality.Hash(Maxmemory));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxmemoryPolicy));

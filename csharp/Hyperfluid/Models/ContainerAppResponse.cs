@@ -39,8 +39,7 @@ public sealed partial record ContainerAppResponse
     /// <summary>
     /// Every public URL this app answers on: the platform endpoint when it is still
     /// advertised, plus each custom domain that is serving. Empty when the app has no
-    /// public route. Populated on list/get; the <c>From</c> impl leaves it empty because the
-    /// DB row alone does not know about custom domains.
+    /// public route.
     /// </summary>
     [JsonPropertyName("endpoints")]
     public IReadOnlyList<string>? Endpoints { get; init; }
@@ -54,11 +53,9 @@ public sealed partial record ContainerAppResponse
     public required Guid Id { get; init; }
 
     /// <summary>
-    /// The image reference the app runs, from its CRD: <c>spec.image</c>, or the
-    /// image its Git source resolved. Populated on list only. Absent when the
-    /// CRD could not be read, when a Git source has resolved nothing yet, and
-    /// for a freshly created app until the operator has written its console id
-    /// back to the CRD status (that id is what the CRD is matched on).
+    /// The image reference the app runs: <c>spec.image</c>, or the image its Git source resolved.
+    /// Populated on list only. Absent when it could not be read, when a Git source has resolved
+    /// nothing yet, and for an app that was just created.
     /// </summary>
     [JsonPropertyName("image")]
     public string? Image { get; init; }

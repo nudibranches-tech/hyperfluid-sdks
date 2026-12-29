@@ -22,21 +22,21 @@ public sealed partial record EdgeLink
     public required DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// <c>None</c> when an end of the link is hidden from the caller: the name would
+    /// Absent when an end of the link is hidden from the caller: the name would
     /// spell it.
     /// </summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
     /// <summary>
-    /// The <c>(port, protocol)</c> pairs the link opens; empty until the operator
+    /// The <c>(port, protocol)</c> pairs the link opens; empty until the platform
     /// resolved them.
     /// </summary>
     [JsonPropertyName("ports")]
     public required IReadOnlyList<LinkPort> Ports { get; init; }
 
     /// <summary>
-    /// The operator reports the link ready.
+    /// The platform reports the link ready.
     /// </summary>
     [JsonPropertyName("ready")]
     public required bool Ready { get; init; }

@@ -12,21 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Audit payload for one command line submitted in a workstation terminal.
 /// </summary>
-/// <remarks>
-/// <para>
-/// METADATA ONLY, and that is a deliberate contract rather than a limitation
-/// to be lifted quietly. There is no field for the command text, so no defect
-/// in the capture path can put a password into an audit record. See
-/// <c>domain::workstation_audit::terminal_capture</c> for why the previous,
-/// content-carrying design was withdrawn, and ADR-0045 D2 for the shell-hook
-/// mechanism that is the supported route to content.
-/// </para>
-/// <para>
-/// What a reviewer gets: who was at a terminal, when, in which session, and at
-/// what volume. What they do not get: what was run. Do not describe this event
-/// as a command history.
-/// </para>
-/// </remarks>
 public sealed partial record WorkstationTerminalCommandLog
 {
     /// <summary>
@@ -45,13 +30,13 @@ public sealed partial record WorkstationTerminalCommandLog
     public required bool Approximate { get; init; }
 
     /// <summary>
-    /// The terminal WebSocket this line arrived on. See [<c>Self::sequence</c>].
+    /// The terminal WebSocket this line arrived on. See <c>sequence</c>.
     /// </summary>
     [JsonPropertyName("connection_id")]
     public required Guid ConnectionId { get; init; }
 
     /// <summary>
-    /// See [<c>WorkstationAgentRequestLog::resource_id</c>].
+    /// Id of the workstation.
     /// </summary>
     [JsonPropertyName("resource_id")]
     public required string ResourceId { get; init; }
@@ -59,16 +44,11 @@ public sealed partial record WorkstationTerminalCommandLog
     /// <summary>
     /// Position of this line within one WebSocket connection, from 1.
     /// </summary>
-    /// <remarks>
-    /// Scoped to <c>connection_id</c>, not to the tmux session: a tmux session
-    /// outlives its sockets, so a sequence restarting at 1 is a reconnect and
-    /// not a gap. Without the pair, a reviewer cannot tell those apart.
-    /// </remarks>
     [JsonPropertyName("sequence")]
     public required long Sequence { get; init; }
 
     /// <summary>
-    /// tmux session the line was typed into; <c>None</c> for a plain login shell.
+    /// tmux session the line was typed into; absent for a plain login shell.
     /// </summary>
     [JsonPropertyName("tmux_session")]
     public string? TmuxSession { get; init; }

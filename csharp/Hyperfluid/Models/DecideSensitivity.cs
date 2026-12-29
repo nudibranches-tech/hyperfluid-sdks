@@ -12,11 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// When a columns-mode scan raises the table's sensitivity.
 /// </summary>
-/// <remarks>
-/// <c>PartialEq</c> only, like the <c>f64</c> it holds; the executor's step arguments
-/// write their <c>Eq</c> by hand, which holds because [<c>validate_decide_questions</c>]
-/// refuses a non-finite threshold.
-/// </remarks>
 public sealed partial record DecideSensitivity
 {
     /// <summary>

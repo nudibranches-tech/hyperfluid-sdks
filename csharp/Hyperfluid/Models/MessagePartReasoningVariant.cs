@@ -15,7 +15,14 @@ namespace Hyperfluid.Models;
 public sealed partial record MessagePartReasoningVariant
 {
     /// <summary>
-    /// opencode part id (<c>prt_...</c>); see <c>Text::id</c>.
+    /// How long it took, in milliseconds; absent while it runs and on
+    /// engines that do not say.
+    /// </summary>
+    [JsonPropertyName("duration_ms")]
+    public long? DurationMs { get; init; }
+
+    /// <summary>
+    /// Id of the part (<c>prt_...</c>).
     /// </summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
@@ -37,6 +44,7 @@ public sealed partial record MessagePartReasoningVariant
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(MessagePartReasoningVariant? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(DurationMs, other.DurationMs)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(Text, other.Text)
@@ -46,6 +54,7 @@ public sealed partial record MessagePartReasoningVariant
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(DurationMs));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(Text));

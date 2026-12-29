@@ -40,7 +40,7 @@ public sealed partial record CreateDecisionScanPipelineRequest
     public required MetadataStorageConfig Source { get; init; }
 
     /// <summary>
-    /// Per-model gateway URL, as in [<c>DecideStepConfig::url</c>].
+    /// Per-model gateway URL, as in <c>url</c>.
     /// </summary>
     [JsonPropertyName("url")]
     public required string Url { get; init; }

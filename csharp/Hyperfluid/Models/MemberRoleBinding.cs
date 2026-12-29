@@ -20,19 +20,19 @@ public sealed partial record MemberRoleBinding
 
     /// <summary>
     /// Who wrote it: <c>user:&lt;id&gt;</c>, <c>service_account:&lt;id&gt;</c>, <c>request:&lt;id&gt;</c> or
-    /// <c>system</c>; <c>None</c> when unknown.
+    /// <c>system</c>; absent when unknown.
     /// </summary>
     [JsonPropertyName("created_by")]
     public string? CreatedBy { get; init; }
 
     /// <summary>
-    /// When the binding ends; <c>None</c> lasts until revoked.
+    /// When the binding ends; absent lasts until revoked.
     /// </summary>
     [JsonPropertyName("expires_at")]
     public DateTimeOffset? ExpiresAt { get; init; }
 
     /// <summary>
-    /// The grant row; <c>None</c> for a <c>user_roles</c> membership that has no grant.
+    /// The grant row; absent for a <c>user_roles</c> membership that has no grant.
     /// </summary>
     [JsonPropertyName("grant_id")]
     public Guid? GrantId { get; init; }

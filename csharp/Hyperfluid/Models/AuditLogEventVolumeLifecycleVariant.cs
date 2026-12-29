@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// A tenant volume was created, resized, attached to or detached from a
-/// virtual machine, or deleted (ADR-0060 D-K). The decision log records
+/// virtual machine, or deleted. The decision log records
 /// who called which route; this records what happened to the data.
 /// </summary>
 public sealed partial record AuditLogEventVolumeLifecycleVariant

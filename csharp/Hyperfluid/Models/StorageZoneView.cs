@@ -49,9 +49,7 @@ public sealed partial record StorageZoneView
     public string? Endpoint { get; init; }
 
     /// <summary>
-    /// External S3 endpoint of the zone's OrgStorage, once provisioned. s0's
-    /// own external endpoint (ADR-0048 Amendment 1 / decommission PR 7,
-    /// decision 7, 2026-09-30: RGW no longer has one at all).
+    /// External S3 endpoint of the zone's OrgStorage, once provisioned.
     /// </summary>
     [JsonPropertyName("external_endpoint")]
     public string? ExternalEndpoint { get; init; }
@@ -66,7 +64,7 @@ public sealed partial record StorageZoneView
 
     /// <summary>
     /// Always <c>true</c>: this listing already excludes every zone the
-    /// organization's grant does not cover (ADR-0048 D4). Kept explicit so a
+    /// organization's grant does not cover. Kept explicit so a
     /// client never has to infer "granted" from list membership alone.
     /// </summary>
     [JsonPropertyName("granted")]
@@ -92,7 +90,7 @@ public sealed partial record StorageZoneView
 
     /// <summary>
     /// The fixed prefix every bucket's S3 name gets on this zone, present only
-    /// when its driver is <c>s3</c> (ADR-0048 D6): the console always prepends it,
+    /// when its driver is <c>s3</c>: the console always prepends it,
     /// so the create form shows it as a non-editable part of the name instead
     /// of letting the tenant type a name the backend would refuse.
     /// </summary>
@@ -101,7 +99,7 @@ public sealed partial record StorageZoneView
 
     /// <summary>
     /// The backend's free-form tier label (<c>standard</c>, <c>archive</c>, <c>nvme-hot</c>,
-    /// ...), presentation only (ADR-0048 decision 43). Absent when the backend
+    /// ...), presentation only. Absent when the backend
     /// declares none: no default is resolved, and no tier is shown.
     /// </summary>
     [JsonPropertyName("tier")]

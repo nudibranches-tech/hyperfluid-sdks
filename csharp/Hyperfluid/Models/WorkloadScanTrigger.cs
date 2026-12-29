@@ -5,13 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Wire form is snake_case (<c>first_sight</c>), matching every other API enum in
-/// this module (<c>Attribution</c>, <c>ScanState</c>, <c>FlowDirection</c>, <c>FlowVerdict</c>,
-/// <c>RescanScope</c>) — camelCase stays confined to the CRD's OWN
-/// <c>WorkloadScanTrigger</c> (<c>hf_lib_domain_core::workload_security::scan_crd</c>),
-/// a genuinely different type this crate never derives <c>Serialize</c> for on
-/// the API surface (see <c>crd_trigger()</c> in <c>workload_scan_sweeper_job.rs</c>,
-/// the one place the two meet).
+/// What triggered a scan.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<WorkloadScanTrigger>))]

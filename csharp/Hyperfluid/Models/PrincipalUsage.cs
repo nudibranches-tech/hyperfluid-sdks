@@ -10,11 +10,10 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Token totals grouped by principal. <c>principal_type</c> is <c>"api_key"</c> |
-/// <c>"service_account"</c> | <c>"user"</c> | <c>"unknown"</c>; <c>principal_id</c> is the
-/// principal's console DB row id (or <c>"unknown"</c>). <c>name</c> is <c>None</c> for the
-/// unknown sentinel or a principal that has since been deleted; <c>key_prefix</c> is
-/// populated for API-key principals only.
+/// Token totals grouped by principal. <c>principal_type</c> is <c>"api_key"</c> | <c>"service_account"</c> |
+/// <c>"user"</c> | <c>"unknown"</c>; <c>principal_id</c> is the principal's id (or <c>"unknown"</c>). <c>name</c> is absent
+/// for the unknown sentinel or a principal that has since been deleted; <c>key_prefix</c> is populated
+/// for API-key principals only.
 /// </summary>
 public sealed partial record PrincipalUsage
 {

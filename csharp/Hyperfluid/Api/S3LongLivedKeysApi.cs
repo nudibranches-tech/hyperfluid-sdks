@@ -27,25 +27,9 @@ public interface IS3LongLivedKeysApi
     /// of them.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// This is the "generate a scoped key" flow: rather than the caller bringing a
-    /// service account, the console creates a dedicated, customer-owned one carrying
-    /// exactly the requested grants and mints the key for it. The account is a normal
-    /// service account — visible in IAM, deletable by the customer — so revoking the
-    /// key is either revoking it or deleting the account. The grants are unanchored
-    /// (not platform-owned), so the customer keeps full control of them.
-    /// </para>
-    /// <para>
-    /// The route resolves exactly ONE gateway target (one zone, hence one Ceph
-    /// <c>target.tenant</c>) for the whole request, so every bucket in <c>scopes</c> is
-    /// granted under that same tenant. This is correct only because all requested
-    /// buckets belong to that one resolved zone — the frontend must only ever offer
-    /// same-zone buckets in the picker. See [<c>scoped_bucket_paths</c>].
-    /// </para>
-    /// <para>
-    /// If anything after the account is created fails, the account is torn down
-    /// best-effort so a half-provisioned identity is not left behind.
-    /// </para>
+    /// A dedicated service account is created with exactly the requested grants, and the key
+    /// is issued for it. The account belongs to the organization: revoke the key, or delete
+    /// the account, to end the access.
     /// </remarks>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="issueScopedS3KeyRequest">The request body.</param>

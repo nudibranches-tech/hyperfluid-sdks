@@ -21,6 +21,15 @@ public sealed partial record AiUsageTotals
     public required long ActiveOrganizations { get; init; }
 
     /// <summary>
+    /// Prompt tokens the engines served from their prefix cache,
+    /// from <c>llm_gateway_cached_prompt_tokens</c>. <c>null</c> when the window has no
+    /// such series (no engine reported), never <c>0</c>; <c>null</c> on the hourly
+    /// source. Billing does not read it.
+    /// </summary>
+    [JsonPropertyName("cached_input_tokens")]
+    public long? CachedInputTokens { get; init; }
+
+    /// <summary>
     /// The part of <c>error_count</c> the caller caused: a 4xx, a guardrail block
     /// included. <c>null</c> on the hourly source.
     /// </summary>
@@ -91,6 +100,7 @@ public sealed partial record AiUsageTotals
     public bool Equals(AiUsageTotals? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(ActiveOrganizations, other.ActiveOrganizations)
+        && global::Hyperfluid.Equality.Equal(CachedInputTokens, other.CachedInputTokens)
         && global::Hyperfluid.Equality.Equal(ClientErrorCount, other.ClientErrorCount)
         && global::Hyperfluid.Equality.Equal(Decisions, other.Decisions)
         && global::Hyperfluid.Equality.Equal(ErrorCount, other.ErrorCount)
@@ -109,6 +119,7 @@ public sealed partial record AiUsageTotals
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(ActiveOrganizations));
+        hash.Add(global::Hyperfluid.Equality.Hash(CachedInputTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(ClientErrorCount));
         hash.Add(global::Hyperfluid.Equality.Hash(Decisions));
         hash.Add(global::Hyperfluid.Equality.Hash(ErrorCount));

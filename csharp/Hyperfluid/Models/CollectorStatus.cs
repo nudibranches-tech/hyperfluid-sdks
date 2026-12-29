@@ -33,10 +33,8 @@ public sealed partial record CollectorStatus
     public required CollectorState State { get; init; }
 
     /// <summary>
-    /// Seconds at the start of the last pass's window that a node's Hubble
-    /// ring buffer had already overwritten: traffic of those seconds on that
-    /// node is missing. Any of these three above 0 means the map may be
-    /// incomplete.
+    /// Seconds at the start of the last pass whose traffic was lost on a node before it was read.
+    /// Any of these three above 0 means the map may be incomplete.
     /// </summary>
     [JsonPropertyName("uncovered_secs")]
     public required long UncoveredSecs { get; init; }
