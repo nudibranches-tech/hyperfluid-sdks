@@ -1,19 +1,23 @@
 // this file is @generated
 use super::{
     rabbit_mq_plugin::RabbitMqPlugin, resource_requirements_spec::ResourceRequirementsSpec,
+    workload_egress::WorkloadEgress, workload_egress_status::WorkloadEgressStatus,
 };
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct HfRabbitMqCrdSpecResponse {
-    /// The image the broker runs: the operator's resolved image once it has
-    /// reconciled, otherwise the pinned `spec.image`. Absent only before the
-    /// first reconcile of a broker that pins none.
+    pub egress: Option<WorkloadEgress>,
+
+    pub egress_status: Option<WorkloadEgressStatus>,
+
+    /// The image the broker runs: the platform's image, or the pinned `spec.image` until the broker
+    /// has started. Absent before that when no image is pinned.
     pub image: Option<String>,
 
     pub plugins: Vec<RabbitMqPlugin>,
 
-    /// Nodes that are ready, from the CR status.
+    /// Nodes that are ready.
     pub ready_replicas: Option<i32>,
 
     /// Pinned node count; absent when the broker tracks the platform default.
@@ -33,6 +37,8 @@ impl HfRabbitMqCrdSpecResponse {
     #[must_use]
     pub fn new(plugins: Vec<RabbitMqPlugin>) -> Self {
         Self {
+            egress: None,
+            egress_status: None,
             image: None,
             plugins,
             ready_replicas: None,
@@ -47,20 +53,24 @@ impl HfRabbitMqCrdSpecResponse {
 impl crate::models::codec::Decode for HfRabbitMqCrdSpecResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.optional("image")?;
-        let field_1 = fields.required("plugins")?;
-        let field_2 = fields.optional("ready_replicas")?;
-        let field_3 = fields.optional("replicas")?;
-        let field_4 = fields.optional("resources")?;
-        let field_5 = fields.optional("storage")?;
+        let field_0 = fields.optional("egress")?;
+        let field_1 = fields.optional("egress_status")?;
+        let field_2 = fields.optional("image")?;
+        let field_3 = fields.required("plugins")?;
+        let field_4 = fields.optional("ready_replicas")?;
+        let field_5 = fields.optional("replicas")?;
+        let field_6 = fields.optional("resources")?;
+        let field_7 = fields.optional("storage")?;
         let rest = fields.rest()?;
         Ok(Self {
-            image: field_0,
-            plugins: field_1,
-            ready_replicas: field_2,
-            replicas: field_3,
-            resources: field_4,
-            storage: field_5,
+            egress: field_0,
+            egress_status: field_1,
+            image: field_2,
+            plugins: field_3,
+            ready_replicas: field_4,
+            replicas: field_5,
+            resources: field_6,
+            storage: field_7,
             extra: rest,
         })
     }
@@ -71,6 +81,8 @@ impl crate::models::codec::Encode for HfRabbitMqCrdSpecResponse {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
+        crate::models::codec::put_some(out, "egress_status", &self.egress_status)?;
         crate::models::codec::put_some(out, "image", &self.image)?;
         out.put("plugins", &self.plugins)?;
         crate::models::codec::put_some(out, "ready_replicas", &self.ready_replicas)?;

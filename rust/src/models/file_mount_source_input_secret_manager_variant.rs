@@ -1,7 +1,7 @@
 // this file is @generated
 
-/// Reference to a platform secret by name. Resolved at reconcile time and
-/// dropped at `mount_path` inside the container.
+/// Reference to a platform secret by name. The secret is mounted at `mount_path` inside the
+/// container.
 #[derive(Clone, Debug, PartialEq)]
 pub struct FileMountSourceInputSecretManagerVariant {
     pub secret_name: String,

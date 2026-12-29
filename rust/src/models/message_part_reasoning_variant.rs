@@ -4,7 +4,11 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct MessagePartReasoningVariant {
-    /// opencode part id (`prt_...`); see `Text::id`.
+    /// How long it took, in milliseconds; absent while it runs and on
+    /// engines that do not say.
+    pub duration_ms: Option<i64>,
+
+    /// Id of the part (`prt_...`).
     pub id: Option<String>,
 
     pub kind: String,
@@ -20,6 +24,7 @@ impl MessagePartReasoningVariant {
     #[must_use]
     pub fn new(text: impl Into<String>) -> Self {
         Self {
+            duration_ms: None,
             id: None,
             kind: "reasoning".into(),
             text: text.into(),
@@ -31,14 +36,16 @@ impl MessagePartReasoningVariant {
 impl crate::models::codec::Decode for MessagePartReasoningVariant {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.optional("id")?;
-        let field_1 = fields.required("kind")?;
-        let field_2 = fields.required("text")?;
+        let field_0 = fields.optional("duration_ms")?;
+        let field_1 = fields.optional("id")?;
+        let field_2 = fields.required("kind")?;
+        let field_3 = fields.required("text")?;
         let rest = fields.rest()?;
         Ok(Self {
-            id: field_0,
-            kind: field_1,
-            text: field_2,
+            duration_ms: field_0,
+            id: field_1,
+            kind: field_2,
+            text: field_3,
             extra: rest,
         })
     }
@@ -49,6 +56,7 @@ impl crate::models::codec::Encode for MessagePartReasoningVariant {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "duration_ms", &self.duration_ms)?;
         crate::models::codec::put_some(out, "id", &self.id)?;
         out.put("kind", &self.kind)?;
         out.put("text", &self.text)?;

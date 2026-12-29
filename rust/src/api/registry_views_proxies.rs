@@ -36,7 +36,8 @@ impl RegistryViewsProxies {
         self
     }
 
-    /// List the harbor's registry proxies with their state. Member role.
+    /// List the harbor's registry proxies with their state. Requires `registry:read`
+    /// on the harbor.
     ///
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies`.
     ///
@@ -58,8 +59,9 @@ impl RegistryViewsProxies {
         .json(&self.cfg)
     }
 
-    /// Declare a registry proxy: writes the `RegistryProxy` CR, which the operator
-    /// reconciles. Editor role.
+    /// Declare a registry proxy. Requires `registry:manage` on the environment.
+    ///
+    /// Returns as soon as the proxy is declared; it is set up in the background.
     ///
     /// `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies`.
     ///
@@ -83,9 +85,9 @@ impl RegistryViewsProxies {
         .json(&self.cfg)
     }
 
-    /// Remove a registry proxy: deletes the CR, the operator's children go with it.
-    /// What it cached is no longer reachable: its tags leave the admission index,
-    /// the traceability record stays until the registry is deleted. Editor role.
+    /// Remove a registry proxy. What it cached is no longer reachable; its
+    /// traceability record stays until the registry is deleted. Requires
+    /// `registry:manage` on the environment.
     ///
     /// `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}`.
     ///
@@ -107,8 +109,33 @@ impl RegistryViewsProxies {
         .empty(&self.cfg)
     }
 
+    /// Edit a registry proxy: replaces the egress lists attached to it. Requires the editor role.
+    ///
+    /// `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
+    pub fn update(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        upstream: &str,
+        patch_registry_proxy_request_body: crate::models::PatchRegistryProxyRequestBody,
+    ) -> crate::api::Call<crate::models::RegistryProxyResponse> {
+        crate::request::Request::new(http::Method::PATCH, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_path_param("upstream", upstream)
+            .with_body_param(patch_registry_proxy_request_body)
+            .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// The images a proxy cached, most recently synced first, with their upstream
-    /// reference, digest, sync times and scan state. Member role.
+    /// reference, digest, sync times and scan state. Requires `registry:read` on the
+    /// harbor.
     ///
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}/images`.
     ///

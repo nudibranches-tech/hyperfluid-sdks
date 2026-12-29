@@ -3,8 +3,9 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// A capability of a Bluewarp session. Increment 1 signs `view` and
-/// `control`; the four channel grants are reserved and refused by the signer.
+/// A capability of a Bluewarp session (Bluewarp's grant names). `view`, `control` and the
+/// clipboard, file, `audio_out`, `audio_in`, `display_resize` and drive grants can be given; `usb`
+/// is listed and cannot be given yet.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum BluewarpGrant {
@@ -14,6 +15,12 @@ pub enum BluewarpGrant {
     ClipboardFromHost,
     FileToHost,
     FileFromHost,
+    AudioOut,
+    AudioIn,
+    DisplayResize,
+    DriveToHost,
+    DriveFromHost,
+    Usb,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -29,6 +36,12 @@ impl BluewarpGrant {
             Self::ClipboardFromHost => "clipboard_from_host",
             Self::FileToHost => "file_to_host",
             Self::FileFromHost => "file_from_host",
+            Self::AudioOut => "audio_out",
+            Self::AudioIn => "audio_in",
+            Self::DisplayResize => "display_resize",
+            Self::DriveToHost => "drive_to_host",
+            Self::DriveFromHost => "drive_from_host",
+            Self::Usb => "usb",
             Self::Unknown(value) => value,
         }
     }
@@ -43,6 +56,12 @@ impl From<&str> for BluewarpGrant {
             "clipboard_from_host" => Self::ClipboardFromHost,
             "file_to_host" => Self::FileToHost,
             "file_from_host" => Self::FileFromHost,
+            "audio_out" => Self::AudioOut,
+            "audio_in" => Self::AudioIn,
+            "display_resize" => Self::DisplayResize,
+            "drive_to_host" => Self::DriveToHost,
+            "drive_from_host" => Self::DriveFromHost,
+            "usb" => Self::Usb,
             other => Self::Unknown(other.to_owned()),
         }
     }

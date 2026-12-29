@@ -3,8 +3,8 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Whether a grant confers or withdraws access. Deny is evaluated with strict
-/// precedence: any matching deny overrides every allow (see the Rego).
+/// Whether a grant confers or withdraws access. Deny takes precedence: any matching deny overrides
+/// every allow.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum Effect {

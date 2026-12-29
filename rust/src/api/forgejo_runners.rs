@@ -36,11 +36,9 @@ impl ForgejoRunners {
         self
     }
 
-    /// List all `ForgejoRunner` CRs for the harbor.
+    /// List the environment's Forgejo runners.
     ///
-    /// Filters by the `hyperfluid.nudibranches.tech/harbor-id` label set on
-    /// creation, so runners from other harbors sharing the same org namespace are
-    /// excluded.
+    /// The runners of other environments are not listed.
     ///
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners`.
     ///
@@ -62,37 +60,12 @@ impl ForgejoRunners {
         .json(&self.cfg)
     }
 
-    /// Create a `ForgejoRunner` CR for the harbor's forge.
+    /// Create a runner for the environment's forge. 409 if a runner with that name
+    /// already exists.
     ///
     /// The forge coordinates are resolved automatically from `harbor_id` —
     /// the caller never supplies `forge_namespace` or `forge_container_app`
-    /// directly.  Returns 201 on success; 409 if a runner with that name already
-    /// exists in the forge namespace.
-    ///
-    /// ## CI registry wiring (best-effort, console-internal)
-    ///
-    /// After the CR is created the console automatically:
-    /// 1. Creates (or rotates) a harbor-scoped service account with the `editor`
-    ///    role so CI jobs can pull, push, and delete images within the harbor's
-    ///    registry projects.
-    /// 2. Sets three org-level Forgejo Actions secrets (`REGISTRY_HOST`,
-    ///    `REGISTRY_USERNAME`, `REGISTRY_PASSWORD`) so workflow steps can
-    ///    `docker login` without any manual configuration.
-    ///
-    /// The registry host (`<org>.rg.<base-domain>`) is injected into
-    /// `spec.extra_egress_fqdns` so the operator's `CiliumNetworkPolicy` allows
-    /// outbound HTTPS to the registry from inside the Kata microVM.
-    ///
-    /// On clusters with a private platform CA (mkcert / corporate PKI) the
-    /// operator additionally mounts the CA cert into the `dind` sidecar at
-    /// `/etc/docker/certs.d/<registry_host>/ca.crt`; this is driven by
-    /// `spec.registry_host` (set here) and the operator's `platform_ca_cert_b64`.
-    ///
-    /// **Provisioning failures do not roll back the CR.** The runner itself is
-    /// functional regardless. If provisioning fails it is logged as a warning;
-    /// deleting and re-creating the runner retries it (idempotent via Vault).
-    /// The best-effort choice matches the operator's own pattern of decoupling
-    /// CR creation from reconciliation: the CR is the authority, wiring is async.
+    /// directly.
     ///
     /// `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners`.
     ///
@@ -116,9 +89,9 @@ impl ForgejoRunners {
         .json(&self.cfg)
     }
 
-    /// Get a single `ForgejoRunner` CR by name.
+    /// Get a Forgejo runner by name.
     ///
-    /// Useful for polling status while the operator provisions the runner.
+    /// Useful for polling status while the platform provisions the runner.
     ///
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners/{name}`.
     ///
@@ -142,11 +115,9 @@ impl ForgejoRunners {
         .json(&self.cfg)
     }
 
-    /// Delete a `ForgejoRunner` CR by name.
+    /// Delete a Forgejo runner by name.
     ///
-    /// Idempotent: returns 204 even when the CR does not exist (already deleted or
-    /// never created).  The operator's finalizer will clean up the Pod and
-    /// `CiliumNetworkPolicy` before the CR is fully removed.
+    /// Idempotent: returns 204 even when the runner does not exist.
     ///
     /// `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners/{name}`.
     ///
@@ -170,12 +141,11 @@ impl ForgejoRunners {
         .empty(&self.cfg)
     }
 
-    /// Partially update a `ForgejoRunner` CR.
+    /// Partially update a Forgejo runner.
     ///
-    /// Only the fields present in the body are written. Sizing and label changes
-    /// roll the runner Deployment; egress changes re-render the network policy in
-    /// place. The platform registry host stays in `extra_egress_fqdns` whatever the
-    /// caller sends, and every attached allow-list must exist in this harbor.
+    /// Only the fields present in the body are written. A sizing or label change restarts the
+    /// runner; an egress change applies in place. Every newly attached egress list must exist
+    /// in this environment.
     ///
     /// `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners/{name}`.
     ///

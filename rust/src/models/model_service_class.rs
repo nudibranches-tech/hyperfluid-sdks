@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{class_source::ClassSource, model_owner::ModelOwner};
 
-/// The service class the organization gets on one model (D8).
+/// The service class the organization gets on one model.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ModelServiceClass {

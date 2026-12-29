@@ -5,7 +5,7 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AiAgentMatrixReloginRequestedLog {
-    /// The agent's object name (`AiAgent` CR).
+    /// The agent's name.
     pub agent: String,
 
     pub ai_agent_id: uuid::Uuid,

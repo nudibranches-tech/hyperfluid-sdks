@@ -40,7 +40,7 @@ pub struct AccessBinding {
     pub principal_type: String,
 
     /// Attached-tier anchor: the concrete resource id when bound from the
-    /// resource itself (survives a slug rename). `None` = pattern-tier.
+    /// resource itself (survives a slug rename). Absent = pattern-tier.
     pub resource_uuid: Option<uuid::Uuid>,
 
     /// Set when the binding confers a whole role bundle; `role_name` is its label.
@@ -51,7 +51,7 @@ pub struct AccessBinding {
     /// The resource path the binding is scoped to (matches the query `scope_path`).
     pub scope_path: Option<String>,
 
-    /// The access request (ADR-0077) that produced the binding, if any.
+    /// The access request that produced the binding, if any.
     pub source_request_id: Option<uuid::Uuid>,
 
     /// Properties this version of the SDK does not know, sent back as received.

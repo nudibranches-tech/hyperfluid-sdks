@@ -4,11 +4,6 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// What class of failure hit a catalog.
-///
-/// Carried separately from the message so the console can enrich the ones it
-/// has something to say about (a trust failure earns the Data Dock's attached
-/// CA bundles) without parsing engine text back out of a string, and so the UI
-/// can tell "this connector is misconfigured" from "this connector is slow".
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum CatalogFailureKind {

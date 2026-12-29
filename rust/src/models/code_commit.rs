@@ -4,7 +4,7 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CodeCommit {
-    /// Lines it added and removed; `None` when the forge does not count them.
+    /// Lines it added and removed; absent when the forge does not count them.
     pub additions: Option<i32>,
 
     pub author_email: String,

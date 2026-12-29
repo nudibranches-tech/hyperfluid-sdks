@@ -64,6 +64,25 @@ impl CodeSessionsCodeListSessionsOptions {
     }
 }
 
+/// Query and header parameters of [`CodeSessions::create_attachment`], built
+/// with the required ones by [`new`](Self::new).
+#[derive(Clone, Debug)]
+#[non_exhaustive]
+pub struct CodeSessionsCreateAttachmentOptions {
+    /// The file's name as the user knows it. Cleaned of separators, control
+    /// and invisible characters and leading dots; the response gives the name
+    /// kept.
+    pub name: String,
+}
+
+impl CodeSessionsCreateAttachmentOptions {
+    /// Options with the required parameters set.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self { name: name.into() }
+    }
+}
+
 /// Query and header parameters of [`CodeSessions::list_changes`].
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
@@ -124,6 +143,37 @@ impl CodeSessionsRetrieveNetworkOptions {
     }
 }
 
+/// Query and header parameters of [`CodeSessions::retrieve_shell_output`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct CodeSessionsRetrieveShellOutputOptions {
+    /// Read what was printed since: the `cursor` of the previous read. Absent =
+    /// from the start.
+    pub cursor: Option<i64>,
+}
+
+impl CodeSessionsRetrieveShellOutputOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self { cursor: None }
+    }
+
+    /// Sets the `cursor` query parameter.
+    #[must_use]
+    pub fn cursor(mut self, cursor: impl Into<i64>) -> Self {
+        self.cursor = Some(cursor.into());
+        self
+    }
+
+    /// Sets the `cursor` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_cursor(mut self, cursor: Option<i64>) -> Self {
+        self.cursor = cursor;
+        self
+    }
+}
+
 /// The code sessions API, from
 /// [`Code::sessions`](crate::api::Code::sessions).
 #[derive(Clone)]
@@ -162,6 +212,12 @@ impl CodeSessions {
         super::CodeSessionsAccessAsks::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
+    /// The background API, with the options of this one.
+    #[must_use]
+    pub fn background(&self) -> super::CodeSessionsBackground {
+        super::CodeSessionsBackground::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// The by name API, with the options of this one.
     #[must_use]
     pub fn by_name(&self) -> super::CodeSessionsByName {
@@ -196,6 +252,12 @@ impl CodeSessions {
     #[must_use]
     pub fn queue(&self) -> super::CodeSessionsQueue {
         super::CodeSessionsQueue::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
+    /// The subagents API, with the options of this one.
+    #[must_use]
+    pub fn subagents(&self) -> super::CodeSessionsSubagents {
+        super::CodeSessionsSubagents::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// `GET /api/v1/organizations/{organization_id}/code/sessions`.
@@ -366,6 +428,38 @@ impl CodeSessions {
             .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_styled_path_param("session_id", session_id, "simple", false)
             .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Upload one file into the session's sandbox, to refer to it in a prompt.
+    ///
+    /// The request wakes a sleeping sandbox and waits up to two minutes for it to
+    /// accept prompts; a sandbox still not ready is a 409 `SESSION_NOT_READY`,
+    /// answered before the body is read, and the browser sends the file again.
+    ///
+    /// `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 408, 409, 413, 429, 504).
+    pub fn create_attachment(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        session_id: uuid::Uuid,
+        body: crate::api::Upload,
+        options: CodeSessionsCreateAttachmentOptions,
+    ) -> crate::api::Call<crate::models::AttachmentRef> {
+        let CodeSessionsCreateAttachmentOptions { name } = options;
+
+        crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("session_id", session_id, "simple", false)
+            .with_query_param("name", &name)
+            .with_upload_body(Some(body), "application/octet-stream")
+        .with_options(&self.options)
         .json(&self.cfg)
     }
 
@@ -599,6 +693,32 @@ impl CodeSessions {
         .with_styled_path_param("organization_id", organization_id, "simple", false)
             .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_styled_path_param("session_id", session_id, "simple", false)
+            .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409).
+    pub fn retrieve_shell_output(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        session_id: uuid::Uuid,
+        command_id: &str,
+        options: impl Into<Option<CodeSessionsRetrieveShellOutputOptions>>,
+    ) -> crate::api::Call<crate::models::CodeCommandOutput> {
+        let CodeSessionsRetrieveShellOutputOptions { cursor } = options.into().unwrap_or_default();
+
+        crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("session_id", session_id, "simple", false)
+            .with_path_param("command_id", command_id)
+            .with_optional_query_param("cursor", cursor)
             .with_options(&self.options)
         .json(&self.cfg)
     }

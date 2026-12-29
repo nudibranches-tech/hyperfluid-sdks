@@ -13,7 +13,7 @@ pub struct RedTeamFindingsExport {
     /// Always `hyperfluid.red_team.findings`.
     pub format: String,
 
-    /// The method (ADR-0066 Licence): the skill, its licence and commit.
+    /// The method: the skill, its licence and commit.
     pub method: String,
 
     pub run: RedTeamExportedRun,

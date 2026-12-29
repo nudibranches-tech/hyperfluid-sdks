@@ -1,7 +1,7 @@
 // this file is @generated
 use super::part_status::PartStatus;
 
-/// Which parts of a logs answer were computed (ADR-0064 §4.1). A part that is
+/// Which parts of a logs answer were computed. A part that is
 /// `skipped`, `failed`, `timeout` or `busy` is empty on purpose: the status is
 /// what tells "nothing matched" from "not answered".
 #[derive(Clone, Debug, PartialEq)]

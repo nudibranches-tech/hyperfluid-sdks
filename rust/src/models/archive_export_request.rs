@@ -1,16 +1,22 @@
 // this file is @generated
+use super::archive_selection::ArchiveSelection;
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct ArchiveExportRequest {
     /// Staging bucket the exported archive is written to (same Harbor).
-    pub destination_bucket_name: String,
+    /// Absent: the environment's transit space.
+    pub destination_bucket_name: Option<Option<String>>,
 
-    pub destination_file_name: String,
+    /// Defaults to `<bucket_name>.zip`.
+    pub destination_file_name: Option<Option<String>>,
 
+    /// Path within an explicit staging bucket. Refused with transit.
     pub destination_file_path: Option<Option<String>>,
 
     /// Prefix filtering which objects are included in the archive.
     pub prefix: Option<Option<String>>,
+
+    pub selection: Option<Option<ArchiveSelection>>,
 
     /// Whether to strip the prefix from paths inside the archive.
     pub strip_prefix: Option<Option<bool>>,
@@ -20,20 +26,46 @@ pub struct ArchiveExportRequest {
 }
 
 impl ArchiveExportRequest {
-    /// Creates a value from its required fields.
+    /// Creates a value with every field unset.
     #[must_use]
-    pub fn new(
-        destination_bucket_name: impl Into<String>,
-        destination_file_name: impl Into<String>,
-    ) -> Self {
+    pub fn new() -> Self {
         Self {
-            destination_bucket_name: destination_bucket_name.into(),
-            destination_file_name: destination_file_name.into(),
+            destination_bucket_name: None,
+            destination_file_name: None,
             destination_file_path: None,
             prefix: None,
+            selection: None,
             strip_prefix: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `destination_bucket_name`.
+    #[must_use]
+    pub fn destination_bucket_name(mut self, destination_bucket_name: impl Into<String>) -> Self {
+        self.destination_bucket_name = Some(Some(destination_bucket_name.into()));
+        self
+    }
+
+    /// Sends `destination_bucket_name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_destination_bucket_name(mut self) -> Self {
+        self.destination_bucket_name = Some(None);
+        self
+    }
+
+    /// Sets `destination_file_name`.
+    #[must_use]
+    pub fn destination_file_name(mut self, destination_file_name: impl Into<String>) -> Self {
+        self.destination_file_name = Some(Some(destination_file_name.into()));
+        self
+    }
+
+    /// Sends `destination_file_name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_destination_file_name(mut self) -> Self {
+        self.destination_file_name = Some(None);
+        self
     }
 
     /// Sets `destination_file_path`.
@@ -64,6 +96,20 @@ impl ArchiveExportRequest {
         self
     }
 
+    /// Sets `selection`.
+    #[must_use]
+    pub fn selection(mut self, selection: impl Into<ArchiveSelection>) -> Self {
+        self.selection = Some(Some(selection.into()));
+        self
+    }
+
+    /// Sends `selection` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_selection(mut self) -> Self {
+        self.selection = Some(None);
+        self
+    }
+
     /// Sets `strip_prefix`.
     #[must_use]
     pub fn strip_prefix(mut self, strip_prefix: impl Into<bool>) -> Self {
@@ -82,18 +128,20 @@ impl ArchiveExportRequest {
 impl crate::models::codec::Decode for ArchiveExportRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("destination_bucket_name")?;
-        let field_1 = fields.required("destination_file_name")?;
+        let field_0 = fields.nullable("destination_bucket_name")?;
+        let field_1 = fields.nullable("destination_file_name")?;
         let field_2 = fields.nullable("destination_file_path")?;
         let field_3 = fields.nullable("prefix")?;
-        let field_4 = fields.nullable("strip_prefix")?;
+        let field_4 = fields.nullable("selection")?;
+        let field_5 = fields.nullable("strip_prefix")?;
         let rest = fields.rest()?;
         Ok(Self {
             destination_bucket_name: field_0,
             destination_file_name: field_1,
             destination_file_path: field_2,
             prefix: field_3,
-            strip_prefix: field_4,
+            selection: field_4,
+            strip_prefix: field_5,
             extra: rest,
         })
     }
@@ -104,10 +152,15 @@ impl crate::models::codec::Encode for ArchiveExportRequest {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
-        out.put("destination_bucket_name", &self.destination_bucket_name)?;
-        out.put("destination_file_name", &self.destination_file_name)?;
+        crate::models::codec::put_some(
+            out,
+            "destination_bucket_name",
+            &self.destination_bucket_name,
+        )?;
+        crate::models::codec::put_some(out, "destination_file_name", &self.destination_file_name)?;
         crate::models::codec::put_some(out, "destination_file_path", &self.destination_file_path)?;
         crate::models::codec::put_some(out, "prefix", &self.prefix)?;
+        crate::models::codec::put_some(out, "selection", &self.selection)?;
         crate::models::codec::put_some(out, "strip_prefix", &self.strip_prefix)?;
         crate::models::codec::flatten(out, &self.extra)
     }

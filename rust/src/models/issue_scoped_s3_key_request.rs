@@ -10,11 +10,8 @@ pub struct IssueScopedS3KeyRequest {
     /// of the data-plane verbs; control-plane verbs are refused.
     pub permissions: Vec<String>,
 
-    /// The buckets (and, per bucket, optional prefixes within it) the key is
-    /// confined to. At least one is required. Every bucket here is resolved
-    /// under the SAME gateway target (see `issue_scoped_s3_key`'s doc comment)
-    /// -- one zone, one Ceph tenant -- so they must all live in that one zone;
-    /// the frontend enforces this by only offering same-zone buckets.
+    /// The buckets (and, per bucket, optional prefixes within it) the key is confined to. At least
+    /// one is required. Every bucket must be in the same storage zone.
     pub scopes: Vec<ScopedBucketRequest>,
 
     pub zone_id: Option<Option<String>>,

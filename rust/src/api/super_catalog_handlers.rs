@@ -93,4 +93,26 @@ impl SuperCatalogHandlers {
         .with_options(&self.options)
         .empty(&self.cfg)
     }
+
+    /// `PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
+    pub fn update_data_dock_catalog(
+        &self,
+        data_dock_id: uuid::Uuid,
+        catalog_name: &str,
+        patch_data_dock_catalog_request: crate::models::PatchDataDockCatalogRequest,
+    ) -> crate::api::Call<crate::models::DataDockCatalogInfo> {
+        crate::request::Request::new(
+            http::Method::PATCH,
+            "/api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}",
+        )
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
+        .with_path_param("catalog_name", catalog_name)
+        .with_body_param(patch_data_dock_catalog_request)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
 }

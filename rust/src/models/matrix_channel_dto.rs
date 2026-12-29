@@ -6,7 +6,7 @@
 pub struct MatrixChannelDto {
     pub bot_id: uuid::Uuid,
 
-    /// The bot's display name, `None` for a bot that no longer exists.
+    /// The bot's display name, absent for a bot that no longer exists.
     pub bot_name: Option<String>,
 
     /// The room id the alerts are posted to.

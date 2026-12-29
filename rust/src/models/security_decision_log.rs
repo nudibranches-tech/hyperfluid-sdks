@@ -5,8 +5,6 @@ use super::{
 };
 
 /// A security decision log entry for the audit log system.
-///
-/// This is the data payload stored in the `event` JSONB column of the `audit_logs` table.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct SecurityDecisionLog {

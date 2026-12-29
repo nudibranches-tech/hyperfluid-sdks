@@ -2,9 +2,6 @@
 use super::github_connection_credential_dto::GithubConnectionCredentialDto;
 
 /// Request body for creating a `GithubConnection`.
-///
-/// Not `Serialize` for the same reason as [`GithubConnectionCredentialDto`]:
-/// it carries one.
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateGithubConnectionRequest {
     /// GitHub base URL. Defaults to `https://github.com`; set for GHES.

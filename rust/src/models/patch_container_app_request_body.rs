@@ -1,9 +1,6 @@
 // this file is @generated
 
 /// PATCH body for updating a container app's display metadata.
-///
-/// All fields are optional; omitting a field leaves the stored value unchanged.
-/// To explicitly clear `description`, pass `"description": null`.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchContainerAppRequestBody {
     /// Optional free-text description, at most 1000 characters. Pass `null` (or a
@@ -13,8 +10,10 @@ pub struct PatchContainerAppRequestBody {
     /// Human-readable display name. Must not be empty when provided; at most 255 characters.
     pub name: Option<Option<String>>,
 
-    /// Replacement tag list: at most 20, none blank, each at most 64 characters.
-    /// Pass an empty array to clear all tags.
+    /// Replacement tag list, under the platform tag rule: at most 20, none
+    /// blank, each at most 64 bytes, none reserved for the platform. A tag
+    /// already stored on the app is accepted as it is. Pass an empty array to
+    /// clear all tags.
     pub tags: Option<Option<Vec<String>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.

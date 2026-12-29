@@ -11,8 +11,8 @@ pub struct S3SessionCredentials {
 
     pub internal_endpoint: String,
 
-    /// SigV4 signs over the region: ours is the RGW zonegroup `api_name`
-    /// (`default`), not `us-east-1`. Wrong value fails every signature check.
+    /// Region to sign the requests for: `default`, not `us-east-1`. Wrong value fails every
+    /// signature check.
     pub region: String,
 
     pub secret_access_key: String,

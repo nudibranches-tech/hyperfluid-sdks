@@ -2,10 +2,6 @@
 use super::{table_health_finding::TableHealthFinding, table_health_severity::TableHealthSeverity};
 
 /// One table, measured and graded.
-///
-/// The raw measurement travels with the verdict on purpose: a badge nobody can
-/// check is a badge nobody believes, and the numbers are what make "compact
-/// this" an argument rather than an instruction.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct IcebergTableHealth {
@@ -29,10 +25,6 @@ pub struct IcebergTableHealth {
     pub findings: Vec<TableHealthFinding>,
 
     /// Whether the catalog's maintenance schedule would touch this table.
-    ///
-    /// A fragmented table its own schedule excludes is the finding nobody goes
-    /// looking for: the maintenance page says everything succeeded, because
-    /// everything it was allowed to touch did.
     pub in_maintenance_scope: bool,
 
     pub last_commit_at: Option<chrono::DateTime<chrono::Utc>>,

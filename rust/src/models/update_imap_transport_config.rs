@@ -1,7 +1,7 @@
 // this file is @generated
 use super::secret_ref::SecretRef;
 
-/// [`ImapTransportConfig`] for an edit: leaving both `password` and
+/// `ImapTransportConfig` for an edit: leaving both `password` and
 /// `password_secret` unset keeps the mailbox password the connector has.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

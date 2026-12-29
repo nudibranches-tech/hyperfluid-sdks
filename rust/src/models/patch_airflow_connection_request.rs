@@ -1,24 +1,20 @@
 // this file is @generated
-use super::permission_level::PermissionLevel;
+use super::airflow_connection_permission_level::AirflowConnectionPermissionLevel;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchAirflowConnectionRequest {
     pub bucket_ref: Option<Option<String>>,
 
-    /// Travels with `trino_ref`, never alone: a target edit replaces the whole
-    /// payload (see the `PATCH` handler), so changing the catalog of a Trino
-    /// connection names its dock again in the same request. The console form
-    /// reads both back from the projection, so it always has them to send.
-    ///
-    /// Same charset as the create body's, and checked for the same reason.
+    /// Travels with `trino_ref`, never alone: an edit replaces the whole target, so changing the
+    /// catalog of a Trino connection names its dock again in the same request.
     pub catalog: Option<Option<String>>,
 
     pub managed_postgresql_ref: Option<Option<String>>,
 
-    pub permission_level: Option<Option<PermissionLevel>>,
+    pub permission_level: Option<Option<AirflowConnectionPermissionLevel>>,
 
-    /// A collision challenge copied from the current safe projection. The
-    /// controller consumes it once after its own final observation.
+    /// A collision challenge copied from the current safe projection,
+    /// usable once.
     pub takeover_challenge: Option<Option<uuid::Uuid>>,
 
     pub trino_ref: Option<Option<String>>,
@@ -86,7 +82,10 @@ impl PatchAirflowConnectionRequest {
 
     /// Sets `permission_level`.
     #[must_use]
-    pub fn permission_level(mut self, permission_level: impl Into<PermissionLevel>) -> Self {
+    pub fn permission_level(
+        mut self,
+        permission_level: impl Into<AirflowConnectionPermissionLevel>,
+    ) -> Self {
         self.permission_level = Some(Some(permission_level.into()));
         self
     }

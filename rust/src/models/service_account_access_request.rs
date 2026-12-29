@@ -1,7 +1,7 @@
 // this file is @generated
 use super::permission_request::PermissionRequest;
 
-/// Temporary access for a service account (ADR-0077 cycle 2, B19), asked by
+/// Temporary access for a service account, asked by
 /// its sponsor. The access is the one a member would ask for, with a required
 /// end; the grant lands on the account, never on the sponsor.
 #[derive(Clone, Debug, PartialEq)]

@@ -9,7 +9,7 @@ pub struct Node {
 
     pub created_by: uuid::Uuid,
 
-    /// The harbor of the catalog the node belongs to (ADR-0060 D12).
+    /// The harbor of the catalog the node belongs to.
     pub harbor_id: uuid::Uuid,
 
     pub id: uuid::Uuid,

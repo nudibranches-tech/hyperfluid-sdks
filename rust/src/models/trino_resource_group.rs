@@ -1,10 +1,6 @@
 // this file is @generated
 
 /// One resource group.
-///
-/// `hard_concurrency_limit` and `max_queued` are required by Trino itself, so
-/// they are required here rather than defaulted — a default would be a number
-/// the platform invented and then froze into the user's configuration.
 #[derive(Clone, Debug, PartialEq)]
 pub struct TrinoResourceGroup {
     /// Queries this group may run at once.

@@ -1,7 +1,7 @@
 // this file is @generated
 
 /// One task pod of a `NextflowRun` - a pod `nf-k8s` created for one process
-/// invocation, labelled with the run (ADR-0050 §3).
+/// invocation, labelled with the run.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct NextflowRunTaskResponse {
@@ -10,8 +10,8 @@ pub struct NextflowRunTaskResponse {
 
     pub finished_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    /// Termination message, same fallback as `reason` (for `Unschedulable`,
-    /// the scheduler's own message), capped at [`MAX_TASK_MESSAGE_BYTES`].
+    /// Termination message, same fallback as `reason` (for `Unschedulable`, the scheduler's own
+    /// message), at most 1024 bytes.
     pub message: Option<String>,
 
     pub name: String,

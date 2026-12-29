@@ -3,7 +3,7 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct UserPoolPolicy {
-    /// `OrgFeature::UserPoolsEnabled`, deployment kill switch included.
+    /// Whether user pools are available to the organization.
     pub enabled: bool,
 
     pub open_sign_up: bool,

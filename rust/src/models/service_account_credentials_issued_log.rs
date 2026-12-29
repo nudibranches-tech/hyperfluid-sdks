@@ -1,10 +1,8 @@
 // this file is @generated
 use super::service_account_credentials_action::ServiceAccountCredentialsAction;
 
-/// Audit payload for a service account's credentials taken or renewed. The
-/// enclosing request's `oauth_id` is the caller's Keycloak subject.
-///
-/// Never carries the secret: only who took which account's.
+/// Audit payload for a service account's credentials taken or renewed. The caller is the enclosing
+/// request's `oauth_id`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ServiceAccountCredentialsIssuedLog {

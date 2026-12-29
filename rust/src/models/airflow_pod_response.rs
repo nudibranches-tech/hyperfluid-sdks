@@ -26,7 +26,7 @@ pub struct AirflowPodResponse {
     pub started_at: Option<String>,
 
     /// Why a non-ready pod is unhealthy — `"<reason>: <message>"` (e.g.
-    /// `CrashLoopBackOff: back-off 5m0s restarting failed container…`). `None`
+    /// `CrashLoopBackOff: back-off 5m0s restarting failed container…`). Absent
     /// when ready.
     pub status_detail: Option<String>,
 

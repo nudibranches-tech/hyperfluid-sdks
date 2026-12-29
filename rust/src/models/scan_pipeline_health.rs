@@ -1,7 +1,6 @@
 // this file is @generated
 
-/// The pipeline's own health, independent of any single scan's outcome — see
-/// [`crate::hf_console::domain::workload_security::risk::pipeline_health`].
+/// Health of the scan pipeline itself, whatever the outcome of any one scan.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ScanPipelineHealth {

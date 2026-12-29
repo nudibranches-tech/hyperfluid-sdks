@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// An attachment of a queued message: its type and name, never its bytes.
+/// An attachment of a queued message: its type and name.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CodeQueuedAttachment {

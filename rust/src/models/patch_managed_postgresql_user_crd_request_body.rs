@@ -3,12 +3,12 @@ use super::permission_level::PermissionLevel;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchManagedPostgresqlUserCrdRequestBody {
-    /// Optional description (DB-only).
+    /// Optional description.
     pub description: Option<Option<String>>,
 
     pub permission_level: Option<Option<PermissionLevel>>,
 
-    /// User-defined tags (DB-only).
+    /// User-defined tags.
     pub tags: Option<Option<Vec<String>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.

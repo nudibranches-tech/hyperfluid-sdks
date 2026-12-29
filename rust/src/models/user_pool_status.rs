@@ -18,8 +18,7 @@ pub struct UserPoolStatus {
     /// The facade's id for the pool, stable for its whole life.
     pub pool_id: Option<String>,
 
-    /// Codes of the security rules the operator applied to the spec
-    /// (`Restriction::code`), for the console to explain.
+    /// Codes of the security rules the platform applied to the spec.
     pub restrictions: Option<Vec<String>>,
 
     /// The pool's client in the organization's realm, deleted once the staff

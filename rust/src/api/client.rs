@@ -129,6 +129,12 @@ impl Hyperfluid {
         super::Airflows::new(self.cfg.clone())
     }
 
+    /// The alert rule templates API.
+    #[must_use]
+    pub fn alert_rule_templates(&self) -> super::AlertRuleTemplates {
+        super::AlertRuleTemplates::new(self.cfg.clone())
+    }
+
     /// The alert rules API.
     #[must_use]
     pub fn alert_rules(&self) -> super::AlertRules {
@@ -359,12 +365,6 @@ impl Hyperfluid {
         super::DevWorkstationsAudit::new(self.cfg.clone())
     }
 
-    /// The dev workstations egress allowlists API.
-    #[must_use]
-    pub fn dev_workstations_egress_allowlists(&self) -> super::DevWorkstationsEgressAllowlists {
-        super::DevWorkstationsEgressAllowlists::new(self.cfg.clone())
-    }
-
     /// The dev workstations egress flows API.
     #[must_use]
     pub fn dev_workstations_egress_flows(&self) -> super::DevWorkstationsEgressFlows {
@@ -437,6 +437,12 @@ impl Hyperfluid {
         super::DomainVerifications::new(self.cfg.clone())
     }
 
+    /// The egress API.
+    #[must_use]
+    pub fn egress(&self) -> super::Egress {
+        super::Egress::new(self.cfg.clone())
+    }
+
     /// The faker create schema API.
     #[must_use]
     pub fn faker_create_schema(&self) -> super::FakerCreateSchema {
@@ -507,6 +513,36 @@ impl Hyperfluid {
     #[must_use]
     pub fn faker_update_table(&self) -> super::FakerUpdateTable {
         super::FakerUpdateTable::new(self.cfg.clone())
+    }
+
+    /// The flink artifacts API.
+    #[must_use]
+    pub fn flink_artifacts(&self) -> super::FlinkArtifacts {
+        super::FlinkArtifacts::new(self.cfg.clone())
+    }
+
+    /// The flink deployments API.
+    #[must_use]
+    pub fn flink_deployments(&self) -> super::FlinkDeployments {
+        super::FlinkDeployments::new(self.cfg.clone())
+    }
+
+    /// The flink jobs API.
+    #[must_use]
+    pub fn flink_jobs(&self) -> super::FlinkJobs {
+        super::FlinkJobs::new(self.cfg.clone())
+    }
+
+    /// The flink savepoints API.
+    #[must_use]
+    pub fn flink_savepoints(&self) -> super::FlinkSavepoints {
+        super::FlinkSavepoints::new(self.cfg.clone())
+    }
+
+    /// The flink sql API.
+    #[must_use]
+    pub fn flink_sql(&self) -> super::FlinkSql {
+        super::FlinkSql::new(self.cfg.clone())
     }
 
     /// The forgejo runners API.
@@ -667,6 +703,42 @@ impl Hyperfluid {
         super::Inventory::new(self.cfg.clone())
     }
 
+    /// The kafka accesses API.
+    #[must_use]
+    pub fn kafka_accesses(&self) -> super::KafkaAccesses {
+        super::KafkaAccesses::new(self.cfg.clone())
+    }
+
+    /// The kafka clients API.
+    #[must_use]
+    pub fn kafka_clients(&self) -> super::KafkaClients {
+        super::KafkaClients::new(self.cfg.clone())
+    }
+
+    /// The kafka consumer groups API.
+    #[must_use]
+    pub fn kafka_consumer_groups(&self) -> super::KafkaConsumerGroups {
+        super::KafkaConsumerGroups::new(self.cfg.clone())
+    }
+
+    /// The kafka messages API.
+    #[must_use]
+    pub fn kafka_messages(&self) -> super::KafkaMessages {
+        super::KafkaMessages::new(self.cfg.clone())
+    }
+
+    /// The kafka replication API.
+    #[must_use]
+    pub fn kafka_replication(&self) -> super::KafkaReplication {
+        super::KafkaReplication::new(self.cfg.clone())
+    }
+
+    /// The kafka schemas API.
+    #[must_use]
+    pub fn kafka_schemas(&self) -> super::KafkaSchemas {
+        super::KafkaSchemas::new(self.cfg.clone())
+    }
+
     /// The kafka services API.
     #[must_use]
     pub fn kafka_services(&self) -> super::KafkaServices {
@@ -725,6 +797,12 @@ impl Hyperfluid {
     #[must_use]
     pub fn managed_postgresql_backups(&self) -> super::ManagedPostgresqlBackups {
         super::ManagedPostgresqlBackups::new(self.cfg.clone())
+    }
+
+    /// The managed postgresql identity login API.
+    #[must_use]
+    pub fn managed_postgresql_identity_login(&self) -> super::ManagedPostgresqlIdentityLogin {
+        super::ManagedPostgresqlIdentityLogin::new(self.cfg.clone())
     }
 
     /// The managed postgresql imports API.
@@ -953,6 +1031,12 @@ impl Hyperfluid {
         super::SharedModels::new(self.cfg.clone())
     }
 
+    /// The stream connectors API.
+    #[must_use]
+    pub fn stream_connectors(&self) -> super::StreamConnectors {
+        super::StreamConnectors::new(self.cfg.clone())
+    }
+
     /// The super catalog exposure handlers API.
     #[must_use]
     pub fn super_catalog_exposure_handlers(&self) -> super::SuperCatalogExposureHandlers {
@@ -1007,6 +1091,12 @@ impl Hyperfluid {
         super::TableClassifications::new(self.cfg.clone())
     }
 
+    /// The tags API.
+    #[must_use]
+    pub fn tags(&self) -> super::Tags {
+        super::Tags::new(self.cfg.clone())
+    }
+
     /// The terraform registry API.
     #[must_use]
     pub fn terraform_registry(&self) -> super::TerraformRegistry {
@@ -1017,6 +1107,12 @@ impl Hyperfluid {
     #[must_use]
     pub fn token_usage(&self) -> super::TokenUsage {
         super::TokenUsage::new(self.cfg.clone())
+    }
+
+    /// The tool servers API.
+    #[must_use]
+    pub fn tool_servers(&self) -> super::ToolServers {
+        super::ToolServers::new(self.cfg.clone())
     }
 
     /// The trino connectors API.

@@ -3,6 +3,7 @@ use super::{
     backup_placement::BackupPlacement, backup_policy::BackupPolicy,
     configuration_model::ConfigurationModel, engine::Engine, node_tier::NodeTier,
     pitr_request::PitrRequest, restore_from_backup::RestoreFromBackup,
+    workload_egress::WorkloadEgress,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -25,10 +26,12 @@ pub struct CreateManagedPostgresqlCrdRequestBody {
     /// Optional description for this database instance
     pub description: Option<Option<String>>,
 
+    pub egress: Option<Option<WorkloadEgress>>,
+
     pub engine: Option<Option<Engine>>,
 
-    /// When true, the operator creates an external NodePort Service and publishes
-    /// the endpoint. Defaults to false — clusters are private (in-cluster only)
+    /// When true, the instance gets an external endpoint, published in its status.
+    /// Defaults to false — clusters are private (in-cluster only)
     /// unless explicitly opted in.
     pub expose_to_internet: Option<bool>,
 
@@ -44,7 +47,7 @@ pub struct CreateManagedPostgresqlCrdRequestBody {
 
     pub pitr: Option<Option<PitrRequest>>,
 
-    /// The placement group to run in (ADR-0070), `shared-pool` included: id
+    /// The placement group to run in, `shared-pool` included: id
     /// from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes
     /// the defaults, resolved by the platform when the database is created and
     /// never written into it. The instances and the connection pooler run
@@ -54,7 +57,7 @@ pub struct CreateManagedPostgresqlCrdRequestBody {
     /// land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
     pub placement_group: Option<Option<String>>,
 
-    /// ADR-0062: lets principals holding `managed_postgresql:port_forward` on
+    /// Lets principals holding `managed_postgresql:port_forward` on
     /// this database open `hfctl port-forward` tunnels to its PostgreSQL port.
     /// Absent is off, and the field stays absent in the resource: it is never
     /// defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
@@ -73,13 +76,11 @@ pub struct CreateManagedPostgresqlCrdRequestBody {
     /// PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
     pub version: Option<String>,
 
-    /// Volume backend (a `VolumeBackend` id, from
-    /// `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`)
-    /// to place the database volume on, WAL included. Absent, the platform
-    /// resolves the default (environment, organization, then platform) when
-    /// the database is reconciled, and nothing is stored in the resource; a
-    /// restore does not inherit the source's backend. `403` when the backend
-    /// is not granted to the environment, `422` when it is not ready.
+    /// Volume backend (a `VolumeBackend` id, from `GET
+    /// /organizations/{id}/volume-backends?product=ManagedPostgreSQL`) to place the database volume
+    /// on, WAL included. Absent, the platform applies the default of the environment, else of the
+    /// organization, else its own. A restore does not take the source's backend. `403` when the
+    /// backend is not granted to the environment, `422` when it is not ready.
     pub volume_backend: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -97,6 +98,7 @@ impl CreateManagedPostgresqlCrdRequestBody {
             configuration: None,
             database_name: database_name.into(),
             description: None,
+            egress: None,
             engine: None,
             expose_to_internet: None,
             extensions: None,
@@ -174,6 +176,20 @@ impl CreateManagedPostgresqlCrdRequestBody {
     #[must_use]
     pub fn clear_description(mut self) -> Self {
         self.description = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -313,19 +329,20 @@ impl crate::models::codec::Decode for CreateManagedPostgresqlCrdRequestBody {
         let field_3 = fields.optional("configuration")?;
         let field_4 = fields.required("database_name")?;
         let field_5 = fields.nullable("description")?;
-        let field_6 = fields.nullable("engine")?;
-        let field_7 = fields.optional("expose_to_internet")?;
-        let field_8 = fields.optional("extensions")?;
-        let field_9 = fields.required("name")?;
-        let field_10 = fields.optional("node_tier")?;
-        let field_11 = fields.nullable("pitr")?;
-        let field_12 = fields.nullable("placement_group")?;
-        let field_13 = fields.nullable("port_forward")?;
-        let field_14 = fields.nullable("restore")?;
-        let field_15 = fields.optional("storage_capacity")?;
-        let field_16 = fields.optional("tags")?;
-        let field_17 = fields.optional("version")?;
-        let field_18 = fields.nullable("volume_backend")?;
+        let field_6 = fields.nullable("egress")?;
+        let field_7 = fields.nullable("engine")?;
+        let field_8 = fields.optional("expose_to_internet")?;
+        let field_9 = fields.optional("extensions")?;
+        let field_10 = fields.required("name")?;
+        let field_11 = fields.optional("node_tier")?;
+        let field_12 = fields.nullable("pitr")?;
+        let field_13 = fields.nullable("placement_group")?;
+        let field_14 = fields.nullable("port_forward")?;
+        let field_15 = fields.nullable("restore")?;
+        let field_16 = fields.optional("storage_capacity")?;
+        let field_17 = fields.optional("tags")?;
+        let field_18 = fields.optional("version")?;
+        let field_19 = fields.nullable("volume_backend")?;
         let rest = fields.rest()?;
         Ok(Self {
             backup_placement: field_0,
@@ -334,19 +351,20 @@ impl crate::models::codec::Decode for CreateManagedPostgresqlCrdRequestBody {
             configuration: field_3,
             database_name: field_4,
             description: field_5,
-            engine: field_6,
-            expose_to_internet: field_7,
-            extensions: field_8,
-            name: field_9,
-            node_tier: field_10,
-            pitr: field_11,
-            placement_group: field_12,
-            port_forward: field_13,
-            restore: field_14,
-            storage_capacity: field_15,
-            tags: field_16,
-            version: field_17,
-            volume_backend: field_18,
+            egress: field_6,
+            engine: field_7,
+            expose_to_internet: field_8,
+            extensions: field_9,
+            name: field_10,
+            node_tier: field_11,
+            pitr: field_12,
+            placement_group: field_13,
+            port_forward: field_14,
+            restore: field_15,
+            storage_capacity: field_16,
+            tags: field_17,
+            version: field_18,
+            volume_backend: field_19,
             extra: rest,
         })
     }
@@ -363,6 +381,7 @@ impl crate::models::codec::Encode for CreateManagedPostgresqlCrdRequestBody {
         crate::models::codec::put_some(out, "configuration", &self.configuration)?;
         out.put("database_name", &self.database_name)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "engine", &self.engine)?;
         crate::models::codec::put_some(out, "expose_to_internet", &self.expose_to_internet)?;
         crate::models::codec::put_some(out, "extensions", &self.extensions)?;

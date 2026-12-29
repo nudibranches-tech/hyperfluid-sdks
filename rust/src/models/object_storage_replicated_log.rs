@@ -28,7 +28,7 @@ pub struct ObjectStorageReplicatedLog {
 
     pub objects_copied: i64,
 
-    /// Always [`OBJECT_REPLICATION_PRINCIPAL`].
+    /// Always `replication-manager`.
     pub principal: String,
 
     /// The run's Job name.

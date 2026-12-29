@@ -12,7 +12,7 @@ pub struct VolumeResponse {
     /// Usable capacity of the claim in bytes, once the claim is bound.
     pub capacity_bytes: Option<i64>,
 
-    /// The conditions the operator last reported.
+    /// The conditions the platform last reported.
     pub conditions: serde_json::Value,
 
     pub created_at: chrono::DateTime<chrono::Utc>,
@@ -22,7 +22,7 @@ pub struct VolumeResponse {
     pub effective_volume_backend: Option<EffectiveVolumeBackend>,
 
     /// Whether the volume's storage class can grow a bound claim. Absent
-    /// until the operator has found out.
+    /// until the platform has found out.
     pub expandable: Option<bool>,
 
     pub harbor_id: uuid::Uuid,

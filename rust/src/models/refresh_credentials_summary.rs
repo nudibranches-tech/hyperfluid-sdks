@@ -1,8 +1,6 @@
 // this file is @generated
 
-/// Summary returned by `PipelineCrdPublisher::refresh_pipeline_credentials`.
-/// Lists which backing source supplied creds for each S3 connection that was
-/// rewritten: always `s0`, the org's S3 gateway.
+/// The S3 connections whose credentials were refreshed, with where each new credential came from.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct RefreshCredentialsSummary {
@@ -10,8 +8,8 @@ pub struct RefreshCredentialsSummary {
 
     pub refreshed_at: chrono::DateTime<chrono::Utc>,
 
-    /// Backing source per refreshed S3 connection: `"s0"`. Duplicates are kept
-    /// so callers can see one entry per connection that was patched.
+    /// Where the credentials of each refreshed S3 connection came from. Duplicates are kept so
+    /// callers can see one entry per connection.
     pub sources: Vec<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.

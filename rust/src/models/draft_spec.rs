@@ -13,7 +13,7 @@ pub struct DraftSpec {
     /// The ordered steps a Role takes through Needs and Screens (`project.md`'s Journeys).
     pub journeys: Option<Vec<Journey>>,
 
-    /// Who uses the product (`project.md`'s Roles, ADR-0060 D14).
+    /// Who uses the product (the Roles of `project.md`).
     pub roles: Option<Vec<SpecRole>>,
 
     /// The words of the product (`project.md`'s Vocabulary).
@@ -21,7 +21,7 @@ pub struct DraftSpec {
 
     /// The versions the draft is sliced into ("Choose a first version"): version 1 first. Not
     /// written to the repository: a product is created from one version, the others are kept
-    /// beside it ([`super::versions::NextVersion`]).
+    /// beside it (`NextVersion`).
     pub versions: Option<Vec<DraftVersion>>,
 
     /// Properties this version of the SDK does not know, sent back as received.

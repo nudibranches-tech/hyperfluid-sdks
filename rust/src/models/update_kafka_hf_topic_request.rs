@@ -7,10 +7,8 @@ pub struct UpdateKafkaHfTopicRequest {
 
     pub partitions: Option<Option<i32>>,
 
-    /// Distinguish "field absent" (`None` = keep current value) from "field
-    /// set to JSON `null`" (`Some(None)` = clear the override, reverting to
-    /// inheriting the service's replication factor) — mirrors
-    /// `UpdateKafkaHFServiceRequest`'s `cpu_request`/etc double-Option.
+    /// Replication factor of the topic. Omit it to keep the current value; `null` clears it,
+    /// and the topic follows the cluster's replication factor.
     pub replicas: Option<Option<i32>>,
 
     /// Properties this version of the SDK does not know, sent back as received.

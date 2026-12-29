@@ -4,7 +4,7 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// What a proposal is about: the Spec's behaviour, or how its Screens look, are laid out, flow and
-/// read (UX revision 9.6, W4-7).
+/// read.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ProposalKind {

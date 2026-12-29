@@ -4,8 +4,7 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct MessagePartTextVariant {
-    /// opencode part id (`prt_...`). Optional for back-compat: rows from an
-    /// older BFF omit it and the reducer falls back to append-only ordering.
+    /// opencode part id (`prt_...`).
     pub id: Option<String>,
 
     pub kind: String,

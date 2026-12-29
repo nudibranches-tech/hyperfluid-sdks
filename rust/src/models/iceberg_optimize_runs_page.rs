@@ -2,8 +2,6 @@
 use super::iceberg_optimize_run::IcebergOptimizeRun;
 
 /// One page of `GET /data-containers/{data_container_id}/optimize/history`.
-///
-/// Same pagination contract as `PipelinesPage` (`data`/`total`/`page`/`limit`).
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct IcebergOptimizeRunsPage {

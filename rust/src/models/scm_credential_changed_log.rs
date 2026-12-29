@@ -3,10 +3,6 @@ use super::scm_credential_change_action::ScmCredentialChangeAction;
 
 /// Audit payload for a change to a dev workstation's git credential. The actor
 /// is the enclosing request's `oauth_id`.
-///
-/// Never carries a token, a username or a base URL: only the ids of the
-/// secrets involved and, when known, the forge logins, which are what a
-/// reviewer needs to see that a credential moved to another identity.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ScmCredentialChangedLog {

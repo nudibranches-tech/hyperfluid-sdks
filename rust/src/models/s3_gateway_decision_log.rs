@@ -46,13 +46,12 @@ pub struct S3GatewayDecisionLog {
 
     pub reason: String,
 
-    /// The Object Lock state the request asked for (`mode`, `retain_until`,
-    /// `retain_days`, `legal_hold`), as s0 put it in the input: present on a
-    /// retention or legal-hold request and on a write carrying the inline
-    /// lock headers, so the record names the hold or the period.
+    /// The Object Lock state the request asked for (`mode`, `retain_until`, `retain_days`,
+    /// `legal_hold`): present on a retention or legal-hold request and on a write carrying the
+    /// inline lock headers.
     pub requested_retention: Option<std::collections::HashMap<String, serde_json::Value>>,
 
-    /// `gateway.session.session_id`: joins the decision to its [`SftpSessionEventLog`] rows.
+    /// `gateway.session.session_id`: joins the decision to its `SftpSessionEventLog` rows.
     pub session_id: Option<String>,
 
     /// `gateway.session.sftp_op`: the SFTP request (`OPEN`, `RENAME`…).

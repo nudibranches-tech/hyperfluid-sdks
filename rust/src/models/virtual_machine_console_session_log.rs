@@ -3,10 +3,6 @@ use super::console_session_phase::ConsoleSessionPhase;
 
 /// Audit payload for a browser console session on a virtual machine. The
 /// actor is the enclosing request's `oauth_id`.
-///
-/// The console carries keyboard-and-screen control of the guest, so the ledger
-/// records who attached to which VM and for how long; the bytes relayed are
-/// never captured.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct VirtualMachineConsoleSessionLog {

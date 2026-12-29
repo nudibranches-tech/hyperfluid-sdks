@@ -22,11 +22,8 @@ pub struct OrgStorageView {
 
     pub rgw_instances: i32,
 
-    /// External HTTPS endpoint of the per-org s0 gateway — the org's only
-    /// path to object storage (ADR-0048 Amendment 1: s0 is mandatory). `None`
-    /// until the operator's first reconcile publishes it. Replaces the RGW
-    /// endpoint this field used to carry (`hfctl storage get`'s data source;
-    /// decommission PR 5e).
+    /// External HTTPS S3 endpoint of the organization, the only path to its object storage. Absent
+    /// until provisioned.
     pub s3_gateway_endpoint: Option<String>,
 
     pub storage_quota_gb: i32,

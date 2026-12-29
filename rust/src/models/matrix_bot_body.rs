@@ -20,7 +20,7 @@ pub struct MatrixBotBody {
     /// Plaintext secret holding the recovery key the account showed at setup.
     pub recovery_key_secret_id: uuid::Uuid,
 
-    /// The bot's MXID, e.g. `@bot-alerts:agent.dinum.tchap.gouv.fr`.
+    /// The bot's MXID, e.g. `@bot-alerts:agent.example.tchap.gouv.fr`.
     pub user_id: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

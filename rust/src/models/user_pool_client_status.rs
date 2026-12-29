@@ -20,7 +20,7 @@ pub struct UserPoolClientStatus {
     /// `issuer` (Confidential and Machine only).
     pub secret_name: Option<String>,
 
-    /// The `ROTATE_SECRET_ANNOTATION` value the current secret answers.
+    /// The last rotation request the current secret answers.
     pub secret_rotation: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.

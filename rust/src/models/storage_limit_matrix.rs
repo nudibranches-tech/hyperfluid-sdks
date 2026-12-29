@@ -23,7 +23,7 @@ pub struct StorageLimitMatrix {
     pub products: Vec<VolumeProduct>,
 
     /// GiB of volumes whose backend is not resolved yet (a legacy class, or a
-    /// row the operator has not registered). They count in every level that
+    /// row the platform has not registered). They count in every level that
     /// names no backend.
     pub unplaced_gib: i64,
 

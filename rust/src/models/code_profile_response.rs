@@ -1,9 +1,9 @@
 // this file is @generated
 use super::{
-    code_network_dto::CodeNetworkDto, code_owner_dto::CodeOwnerDto,
-    code_profile_sharing_dto::CodeProfileSharingDto, code_sandbox_size_dto::CodeSandboxSizeDto,
-    code_secret_ref_dto::CodeSecretRefDto, code_secret_variable_dto::CodeSecretVariableDto,
-    code_variable_dto::CodeVariableDto, skill_registry_ref_dto::SkillRegistryRefDto,
+    code_owner_dto::CodeOwnerDto, code_profile_sharing_dto::CodeProfileSharingDto,
+    code_sandbox_size_dto::CodeSandboxSizeDto, code_secret_ref_dto::CodeSecretRefDto,
+    code_secret_variable_dto::CodeSecretVariableDto, code_variable_dto::CodeVariableDto,
+    skill_registry_ref_dto::SkillRegistryRefDto, workload_egress::WorkloadEgress,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -18,6 +18,8 @@ pub struct CodeProfileResponse {
 
     pub docker: Option<bool>,
 
+    pub egress: Option<WorkloadEgress>,
+
     pub idle_timeout_minutes: Option<i32>,
 
     /// The platform feature that keeps this profile in sync itself. It is
@@ -26,8 +28,6 @@ pub struct CodeProfileResponse {
     pub managed_by: Option<String>,
 
     pub name: String,
-
-    pub network: CodeNetworkDto,
 
     pub openrouter_key: Option<CodeSecretRefDto>,
 
@@ -61,7 +61,6 @@ impl CodeProfileResponse {
         can_edit: bool,
         display_name: impl Into<String>,
         name: impl Into<String>,
-        network: CodeNetworkDto,
         secrets: Vec<CodeSecretVariableDto>,
         sharing: impl Into<CodeProfileSharingDto>,
         variables: Vec<CodeVariableDto>,
@@ -71,10 +70,10 @@ impl CodeProfileResponse {
             description: None,
             display_name: display_name.into(),
             docker: None,
+            egress: None,
             idle_timeout_minutes: None,
             managed_by: None,
             name: name.into(),
-            network,
             openrouter_key: None,
             owner: None,
             secrets,
@@ -96,10 +95,10 @@ impl crate::models::codec::Decode for CodeProfileResponse {
         let field_1 = fields.optional("description")?;
         let field_2 = fields.required("display_name")?;
         let field_3 = fields.optional("docker")?;
-        let field_4 = fields.optional("idle_timeout_minutes")?;
-        let field_5 = fields.optional("managed_by")?;
-        let field_6 = fields.required("name")?;
-        let field_7 = fields.required("network")?;
+        let field_4 = fields.optional("egress")?;
+        let field_5 = fields.optional("idle_timeout_minutes")?;
+        let field_6 = fields.optional("managed_by")?;
+        let field_7 = fields.required("name")?;
         let field_8 = fields.optional("openrouter_key")?;
         let field_9 = fields.optional("owner")?;
         let field_10 = fields.required("secrets")?;
@@ -115,10 +114,10 @@ impl crate::models::codec::Decode for CodeProfileResponse {
             description: field_1,
             display_name: field_2,
             docker: field_3,
-            idle_timeout_minutes: field_4,
-            managed_by: field_5,
-            name: field_6,
-            network: field_7,
+            egress: field_4,
+            idle_timeout_minutes: field_5,
+            managed_by: field_6,
+            name: field_7,
             openrouter_key: field_8,
             owner: field_9,
             secrets: field_10,
@@ -142,10 +141,10 @@ impl crate::models::codec::Encode for CodeProfileResponse {
         crate::models::codec::put_some(out, "description", &self.description)?;
         out.put("display_name", &self.display_name)?;
         crate::models::codec::put_some(out, "docker", &self.docker)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "idle_timeout_minutes", &self.idle_timeout_minutes)?;
         crate::models::codec::put_some(out, "managed_by", &self.managed_by)?;
         out.put("name", &self.name)?;
-        out.put("network", &self.network)?;
         crate::models::codec::put_some(out, "openrouter_key", &self.openrouter_key)?;
         crate::models::codec::put_some(out, "owner", &self.owner)?;
         out.put("secrets", &self.secrets)?;

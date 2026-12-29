@@ -10,9 +10,8 @@ pub struct ModelConfig {
     /// Extra CLI arguments passed to the runtime
     pub extra_args: Option<Vec<String>>,
 
-    /// Container image override (decision and transcription servings). Absent means the
-    /// platform default, resolved at reconcile time and never written here,
-    /// so an image bump reaches existing servings.
+    /// Container image override (decision and transcription servings). Absent means the platform
+    /// default.
     pub image: Option<String>,
 
     /// Maximum model context length (vLLM --max-model-len)

@@ -8,7 +8,7 @@ use super::{
 #[non_exhaustive]
 pub struct Dashboard {
     /// The Container App this dashboard belongs to, when it charts its custom
-    /// metrics (issue #4727).
+    /// metrics.
     pub container_app_id: Option<uuid::Uuid>,
 
     pub created_at: chrono::DateTime<chrono::Utc>,
@@ -25,7 +25,7 @@ pub struct Dashboard {
 
     pub organization_id: uuid::Uuid,
 
-    /// Auto-refresh cadence in seconds; `None` = manual only (issue #2958).
+    /// Auto-refresh cadence in seconds; absent = manual only.
     pub refresh_interval_seconds: Option<i32>,
 
     pub spec_version: i32,
@@ -34,7 +34,7 @@ pub struct Dashboard {
 
     pub updated_at: chrono::DateTime<chrono::Utc>,
 
-    /// Dashboard-level filters (issue #2948).
+    /// Dashboard-level filters.
     pub variables: Option<Vec<DashboardVariable>>,
 
     pub widgets: Vec<DashboardWidget>,

@@ -3,18 +3,16 @@ use super::permission_level::PermissionLevel;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateManagedPostgresqlUserCrdRequestBody {
-    /// Optional description (DB-only).
+    /// Optional description.
     pub description: Option<Option<String>>,
 
     pub permission_level: Option<PermissionLevel>,
 
-    /// User-defined tags (DB-only).
+    /// User-defined tags.
     pub tags: Option<Vec<String>>,
 
     /// Postgres role name. Lowercase letters, digits and underscores; must start
-    /// with a letter or underscore. The CRD `metadata.name` is derived by
-    /// replacing `_` with `-`, so the same identifier shows up in the UI, the
-    /// Postgres cluster, and Kubernetes.
+    /// with a letter or underscore.
     pub username: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

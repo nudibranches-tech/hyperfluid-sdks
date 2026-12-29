@@ -2,7 +2,7 @@
 use super::volume_backup_workspace_accessed_log::VolumeBackupWorkspaceAccessedLog;
 
 /// A principal reached the restore points of another user's workstation through
-/// `volume_backup:manage_workspaces` (ADR-0063 D11). Recorded on every such use.
+/// `volume_backup:manage_workspaces`. Recorded on every such use.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventVolumeBackupWorkspaceAccessedVariant {

@@ -23,7 +23,7 @@ pub struct CreateWorkstationTemplateRequest {
     /// Facet badge for catalog filtering (e.g. `"python"`, `"rust"`).
     pub language: Option<Option<String>>,
 
-    /// Desired CRD name (ASCII, slugified by the server). When absent, the
+    /// Desired name (ASCII, slugified by the server). When absent, the
     /// server generates a name from `displayName`.
     pub name: Option<Option<String>>,
 

@@ -3,11 +3,8 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Whether a schema / table was declared via a Hyperfluid CRD
-/// (`TrinoSchema`, `TrinoTable`) or materialized ad-hoc through Trino DDL.
-///
-/// Lives here (domain layer) rather than in the HTTP DTO layer because
-/// both domain models and HTTP responses carry this label.
+/// Whether a schema or a table is declared on the platform (`Crd`) or was created directly in Trino
+/// (`Adhoc`).
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ResourceSource {

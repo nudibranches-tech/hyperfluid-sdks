@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// A condition the operator reports on a session.
+/// A condition the platform reports on a session.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CodeSessionConditionDto {

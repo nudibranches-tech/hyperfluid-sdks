@@ -18,11 +18,6 @@ pub struct ImapTransportConfig {
     pub host: String,
 
     /// The mailbox password, as a literal.
-    ///
-    /// Optional since #4237: a caller may send `password_secret` instead, and
-    /// exactly one of the two is required. It stays a plain string so every
-    /// client written before the secret form keeps working unchanged — and it
-    /// remains the only form an already-created connector has.
     pub password: Option<String>,
 
     pub password_secret: Option<SecretRef>,

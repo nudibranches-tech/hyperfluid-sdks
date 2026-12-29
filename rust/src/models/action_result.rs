@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// Result of executing an [`ActionType`] — the DML ran (and was audited via
+/// Result of executing an `ActionType` — the DML ran (and was audited via
 /// query history); this reports the outcome, not the affected rows.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

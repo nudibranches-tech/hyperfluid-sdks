@@ -24,21 +24,28 @@ pub struct QuotaProfileResponse {
 
     pub max_data_docks: i32,
 
-    /// GPUs the org may hold at once, across every workload kind (#3708).
+    pub max_flink_deployments: i32,
+
+    /// GPUs the org may hold at once, across every workload kind.
     pub max_gpus: i32,
 
     pub max_harbors: i32,
 
+    pub max_kafka_clients: i32,
+
+    pub max_kafka_gateway_ports: i32,
+
+    pub max_kafka_replications: i32,
+
     pub max_kafka_services: i32,
 
-    /// Inference requests per minute allowed through the LLM gateway
-    /// (ADR-0039). `-1` = unlimited, in which case the platform's
+    /// Inference requests per minute allowed through the LLM gateway. `-1` = unlimited, in which case the platform's
     /// `InferencePolicy` defaults apply instead.
     pub max_llm_rpm: i32,
 
     pub max_llm_tokens_monthly: i64,
 
-    /// Counted tokens per 2h slot (ADR-0084). `-1` = unlimited. Optional in the
+    /// Counted tokens per 2h slot. `-1` = unlimited. Optional in the
     /// schema so a client generated from this spec still reads a console that
     /// predates the field.
     pub max_llm_tokens_per_slot: Option<i64>,
@@ -61,6 +68,8 @@ pub struct QuotaProfileResponse {
     pub max_service_accounts: i32,
 
     pub max_storage_gb: i32,
+
+    pub max_stream_connectors: i32,
 
     pub max_users: i32,
 
@@ -87,8 +96,12 @@ impl QuotaProfileResponse {
         max_api_calls_daily: i64,
         max_api_keys: i32,
         max_data_docks: i32,
+        max_flink_deployments: i32,
         max_gpus: i32,
         max_harbors: i32,
+        max_kafka_clients: i32,
+        max_kafka_gateway_ports: i32,
+        max_kafka_replications: i32,
         max_kafka_services: i32,
         max_llm_rpm: i32,
         max_llm_tokens_monthly: i64,
@@ -101,6 +114,7 @@ impl QuotaProfileResponse {
         max_red_team_runs_monthly: i32,
         max_service_accounts: i32,
         max_storage_gb: i32,
+        max_stream_connectors: i32,
         max_users: i32,
         max_vcpu: i32,
         max_virtual_machines: i32,
@@ -116,8 +130,12 @@ impl QuotaProfileResponse {
             max_api_calls_daily,
             max_api_keys,
             max_data_docks,
+            max_flink_deployments,
             max_gpus,
             max_harbors,
+            max_kafka_clients,
+            max_kafka_gateway_ports,
+            max_kafka_replications,
             max_kafka_services,
             max_llm_rpm,
             max_llm_tokens_monthly,
@@ -131,6 +149,7 @@ impl QuotaProfileResponse {
             max_red_team_runs_monthly,
             max_service_accounts,
             max_storage_gb,
+            max_stream_connectors,
             max_users,
             max_vcpu,
             max_virtual_machines,
@@ -153,27 +172,32 @@ impl crate::models::codec::Decode for QuotaProfileResponse {
         let field_5 = fields.required("max_api_calls_daily")?;
         let field_6 = fields.required("max_api_keys")?;
         let field_7 = fields.required("max_data_docks")?;
-        let field_8 = fields.required("max_gpus")?;
-        let field_9 = fields.required("max_harbors")?;
-        let field_10 = fields.required("max_kafka_services")?;
-        let field_11 = fields.required("max_llm_rpm")?;
-        let field_12 = fields.required("max_llm_tokens_monthly")?;
-        let field_13 = fields.optional("max_llm_tokens_per_slot")?;
-        let field_14 = fields.required("max_llm_tpm")?;
-        let field_15 = fields.required("max_model_servings")?;
-        let field_16 = fields.required("max_nextflow_environments")?;
-        let field_17 = fields.required("max_pipeline_runs_monthly")?;
-        let field_18 = fields.required("max_pipelines")?;
-        let field_19 = fields.required("max_ram_gb")?;
-        let field_20 = fields.required("max_red_team_runs_monthly")?;
-        let field_21 = fields.required("max_service_accounts")?;
-        let field_22 = fields.required("max_storage_gb")?;
-        let field_23 = fields.required("max_users")?;
-        let field_24 = fields.required("max_vcpu")?;
-        let field_25 = fields.required("max_virtual_machines")?;
-        let field_26 = fields.required("name")?;
-        let field_27 = fields.required("slug")?;
-        let field_28 = fields.optional("storage_limits")?;
+        let field_8 = fields.required("max_flink_deployments")?;
+        let field_9 = fields.required("max_gpus")?;
+        let field_10 = fields.required("max_harbors")?;
+        let field_11 = fields.required("max_kafka_clients")?;
+        let field_12 = fields.required("max_kafka_gateway_ports")?;
+        let field_13 = fields.required("max_kafka_replications")?;
+        let field_14 = fields.required("max_kafka_services")?;
+        let field_15 = fields.required("max_llm_rpm")?;
+        let field_16 = fields.required("max_llm_tokens_monthly")?;
+        let field_17 = fields.optional("max_llm_tokens_per_slot")?;
+        let field_18 = fields.required("max_llm_tpm")?;
+        let field_19 = fields.required("max_model_servings")?;
+        let field_20 = fields.required("max_nextflow_environments")?;
+        let field_21 = fields.required("max_pipeline_runs_monthly")?;
+        let field_22 = fields.required("max_pipelines")?;
+        let field_23 = fields.required("max_ram_gb")?;
+        let field_24 = fields.required("max_red_team_runs_monthly")?;
+        let field_25 = fields.required("max_service_accounts")?;
+        let field_26 = fields.required("max_storage_gb")?;
+        let field_27 = fields.required("max_stream_connectors")?;
+        let field_28 = fields.required("max_users")?;
+        let field_29 = fields.required("max_vcpu")?;
+        let field_30 = fields.required("max_virtual_machines")?;
+        let field_31 = fields.required("name")?;
+        let field_32 = fields.required("slug")?;
+        let field_33 = fields.optional("storage_limits")?;
         let rest = fields.rest()?;
         Ok(Self {
             description: field_0,
@@ -184,27 +208,32 @@ impl crate::models::codec::Decode for QuotaProfileResponse {
             max_api_calls_daily: field_5,
             max_api_keys: field_6,
             max_data_docks: field_7,
-            max_gpus: field_8,
-            max_harbors: field_9,
-            max_kafka_services: field_10,
-            max_llm_rpm: field_11,
-            max_llm_tokens_monthly: field_12,
-            max_llm_tokens_per_slot: field_13,
-            max_llm_tpm: field_14,
-            max_model_servings: field_15,
-            max_nextflow_environments: field_16,
-            max_pipeline_runs_monthly: field_17,
-            max_pipelines: field_18,
-            max_ram_gb: field_19,
-            max_red_team_runs_monthly: field_20,
-            max_service_accounts: field_21,
-            max_storage_gb: field_22,
-            max_users: field_23,
-            max_vcpu: field_24,
-            max_virtual_machines: field_25,
-            name: field_26,
-            slug: field_27,
-            storage_limits: field_28,
+            max_flink_deployments: field_8,
+            max_gpus: field_9,
+            max_harbors: field_10,
+            max_kafka_clients: field_11,
+            max_kafka_gateway_ports: field_12,
+            max_kafka_replications: field_13,
+            max_kafka_services: field_14,
+            max_llm_rpm: field_15,
+            max_llm_tokens_monthly: field_16,
+            max_llm_tokens_per_slot: field_17,
+            max_llm_tpm: field_18,
+            max_model_servings: field_19,
+            max_nextflow_environments: field_20,
+            max_pipeline_runs_monthly: field_21,
+            max_pipelines: field_22,
+            max_ram_gb: field_23,
+            max_red_team_runs_monthly: field_24,
+            max_service_accounts: field_25,
+            max_storage_gb: field_26,
+            max_stream_connectors: field_27,
+            max_users: field_28,
+            max_vcpu: field_29,
+            max_virtual_machines: field_30,
+            name: field_31,
+            slug: field_32,
+            storage_limits: field_33,
             extra: rest,
         })
     }
@@ -223,8 +252,12 @@ impl crate::models::codec::Encode for QuotaProfileResponse {
         out.put("max_api_calls_daily", &self.max_api_calls_daily)?;
         out.put("max_api_keys", &self.max_api_keys)?;
         out.put("max_data_docks", &self.max_data_docks)?;
+        out.put("max_flink_deployments", &self.max_flink_deployments)?;
         out.put("max_gpus", &self.max_gpus)?;
         out.put("max_harbors", &self.max_harbors)?;
+        out.put("max_kafka_clients", &self.max_kafka_clients)?;
+        out.put("max_kafka_gateway_ports", &self.max_kafka_gateway_ports)?;
+        out.put("max_kafka_replications", &self.max_kafka_replications)?;
         out.put("max_kafka_services", &self.max_kafka_services)?;
         out.put("max_llm_rpm", &self.max_llm_rpm)?;
         out.put("max_llm_tokens_monthly", &self.max_llm_tokens_monthly)?;
@@ -242,6 +275,7 @@ impl crate::models::codec::Encode for QuotaProfileResponse {
         out.put("max_red_team_runs_monthly", &self.max_red_team_runs_monthly)?;
         out.put("max_service_accounts", &self.max_service_accounts)?;
         out.put("max_storage_gb", &self.max_storage_gb)?;
+        out.put("max_stream_connectors", &self.max_stream_connectors)?;
         out.put("max_users", &self.max_users)?;
         out.put("max_vcpu", &self.max_vcpu)?;
         out.put("max_virtual_machines", &self.max_virtual_machines)?;

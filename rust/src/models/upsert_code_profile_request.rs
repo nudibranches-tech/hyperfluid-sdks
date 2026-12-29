@@ -1,9 +1,9 @@
 // this file is @generated
 use super::{
-    code_network_dto::CodeNetworkDto, code_profile_sharing_dto::CodeProfileSharingDto,
-    code_sandbox_size_dto::CodeSandboxSizeDto, code_secret_ref_dto::CodeSecretRefDto,
-    code_secret_variable_dto::CodeSecretVariableDto, code_variable_dto::CodeVariableDto,
-    skill_registry_ref_dto::SkillRegistryRefDto,
+    code_profile_sharing_dto::CodeProfileSharingDto, code_sandbox_size_dto::CodeSandboxSizeDto,
+    code_secret_ref_dto::CodeSecretRefDto, code_secret_variable_dto::CodeSecretVariableDto,
+    code_variable_dto::CodeVariableDto, skill_registry_ref_dto::SkillRegistryRefDto,
+    workload_egress::WorkloadEgress,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -14,13 +14,13 @@ pub struct UpsertCodeProfileRequest {
 
     pub docker: Option<Option<bool>>,
 
+    pub egress: Option<Option<WorkloadEgress>>,
+
     pub idle_timeout_minutes: Option<Option<i32>>,
 
     /// DNS label (`[a-z0-9-]`, at most 63). Required on create, ignored on
     /// update.
     pub name: Option<Option<String>>,
-
-    pub network: CodeNetworkDto,
 
     pub openrouter_key: Option<Option<CodeSecretRefDto>>,
 
@@ -47,18 +47,14 @@ pub struct UpsertCodeProfileRequest {
 impl UpsertCodeProfileRequest {
     /// Creates a value from its required fields.
     #[must_use]
-    pub fn new(
-        display_name: impl Into<String>,
-        network: CodeNetworkDto,
-        sharing: impl Into<CodeProfileSharingDto>,
-    ) -> Self {
+    pub fn new(display_name: impl Into<String>, sharing: impl Into<CodeProfileSharingDto>) -> Self {
         Self {
             description: None,
             display_name: display_name.into(),
             docker: None,
+            egress: None,
             idle_timeout_minutes: None,
             name: None,
-            network,
             openrouter_key: None,
             secrets: None,
             service_account: None,
@@ -96,6 +92,20 @@ impl UpsertCodeProfileRequest {
     #[must_use]
     pub fn clear_docker(mut self) -> Self {
         self.docker = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -221,9 +231,9 @@ impl crate::models::codec::Decode for UpsertCodeProfileRequest {
         let field_0 = fields.nullable("description")?;
         let field_1 = fields.required("display_name")?;
         let field_2 = fields.nullable("docker")?;
-        let field_3 = fields.nullable("idle_timeout_minutes")?;
-        let field_4 = fields.nullable("name")?;
-        let field_5 = fields.required("network")?;
+        let field_3 = fields.nullable("egress")?;
+        let field_4 = fields.nullable("idle_timeout_minutes")?;
+        let field_5 = fields.nullable("name")?;
         let field_6 = fields.nullable("openrouter_key")?;
         let field_7 = fields.optional("secrets")?;
         let field_8 = fields.nullable("service_account")?;
@@ -237,9 +247,9 @@ impl crate::models::codec::Decode for UpsertCodeProfileRequest {
             description: field_0,
             display_name: field_1,
             docker: field_2,
-            idle_timeout_minutes: field_3,
-            name: field_4,
-            network: field_5,
+            egress: field_3,
+            idle_timeout_minutes: field_4,
+            name: field_5,
             openrouter_key: field_6,
             secrets: field_7,
             service_account: field_8,
@@ -261,9 +271,9 @@ impl crate::models::codec::Encode for UpsertCodeProfileRequest {
         crate::models::codec::put_some(out, "description", &self.description)?;
         out.put("display_name", &self.display_name)?;
         crate::models::codec::put_some(out, "docker", &self.docker)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "idle_timeout_minutes", &self.idle_timeout_minutes)?;
         crate::models::codec::put_some(out, "name", &self.name)?;
-        out.put("network", &self.network)?;
         crate::models::codec::put_some(out, "openrouter_key", &self.openrouter_key)?;
         crate::models::codec::put_some(out, "secrets", &self.secrets)?;
         crate::models::codec::put_some(out, "service_account", &self.service_account)?;

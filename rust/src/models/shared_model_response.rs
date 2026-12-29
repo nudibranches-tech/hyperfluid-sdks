@@ -25,14 +25,12 @@ pub struct SharedModelResponse {
     /// Decision surfaces the serving declares (`systemone`, `chat-logprobs`,
     /// `score`); a decision flavor carries its active target's. Empty for a
     /// model that declares none — a generation model still answers decisions
-    /// through `chat-logprobs` without declaring it. `serde(default)` so a
-    /// gateway that predates decision models parses as "none declared".
+    /// through `chat-logprobs` without declaring it.
     pub decision_surfaces: Option<Vec<DecisionSurface>>,
 
     /// The effort that runs when a request names none, one of
     /// `reasoning_efforts`; a flavor carries its active target's. `null` when
-    /// the model declares no default. `serde(default)` for a gateway that
-    /// predates the field.
+    /// the model declares no default.
     pub default_reasoning_effort: Option<String>,
 
     /// Endpoint URL
@@ -42,15 +40,18 @@ pub struct SharedModelResponse {
     /// `replicas` for what the model occupies cluster-wide.
     pub gpu: i32,
 
+    /// Input modalities the serving accepts (`text`, `image`, `audio`,
+    /// `video`); a flavor carries its active target's. Empty = text only.
+    pub input_modalities: Option<Vec<String>>,
+
     /// `"model"` for a raw shared model, `"flavor"` for a platform-owned
-    /// `ModelFlavor` binding (ADR-0032). Existing entries carry `kind:
-    /// "model"` and `None` for the fields below, so this stays
+    /// `ModelFlavor` binding. Existing entries carry `kind:
+    /// "model"` and absent for the fields below, so this stays
     /// backward-compatible for callers that don't know about flavors yet.
     pub kind: String,
 
     /// Output limit the serving reports to clients (a flavor carries its
-    /// active target's); `null` when unknown. `serde(default)` for a gateway
-    /// that predates the field.
+    /// active target's); `null` when unknown.
     pub max_output_tokens: Option<i32>,
 
     /// Autoscaler ceiling (`spec.scaling.maxReplicas`, or a classic
@@ -75,13 +76,11 @@ pub struct SharedModelResponse {
     pub protocol: Option<ModelProtocol>,
 
     /// Quantization label of the served weights (`FP8`, `AWQ`, `Q4_K_M`…); a
-    /// flavor carries its active target's. `null` when unknown. `serde(default)`
-    /// for a gateway that predates the field.
+    /// flavor carries its active target's. `null` when unknown.
     pub quantization: Option<String>,
 
     /// Reasoning efforts the serving declares (a flavor carries its active
-    /// target's); empty = no effort menu. `serde(default)` for a gateway that
-    /// predates the field.
+    /// target's); empty = no effort menu.
     pub reasoning_efforts: Option<Vec<String>>,
 
     pub reasoning_kind: Option<ReasoningKind>,
@@ -94,21 +93,12 @@ pub struct SharedModelResponse {
     pub replicas: Option<i32>,
 
     /// Inference engine (`vllm`, `sglang`, `tgi`, …), `external` for a model
-    /// hosted off-cluster, or `unknown` when the serving's spec names none.
+    /// hosted off-cluster, `declared` for a model only declared inference
+    /// backends serve (federation on), `flavor` for a flavor row, or `unknown`
+    /// when the serving's spec names none.
     pub runtime: String,
 
     /// Whether the platform can actually serve traffic to this model.
-    ///
-    /// The default is `true`, NOT `serde`'s default for a `bool`. This struct
-    /// also parses the gateway's catalog JSON, and during a rollout the
-    /// gateway may still be a build that predates the field: defaulting to
-    /// `false` there would mark every model unservable at once and empty every
-    /// picker in the console. "Assume usable unless told otherwise" is the
-    /// only safe direction for a compatibility default.
-    ///
-    /// This is a read-only response DTO, not a CRD spec — the platform rule
-    /// against persisting a default into a `spec` does not apply: nothing here
-    /// is ever written back to Kubernetes.
     pub servable: Option<bool>,
 
     /// Served model name (the OpenAI `model` id)
@@ -131,7 +121,7 @@ pub struct SharedModelResponse {
 
     /// Stable machine code for why not (`unsupported_protocol` /
     /// `unknown_protocol`), `null` when `servable`. The console translates the
-    /// code; the operator branches on it.
+    /// code; the platform branches on it.
     pub unservable_reason: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -160,6 +150,7 @@ impl SharedModelResponse {
             default_reasoning_effort: None,
             endpoint: None,
             gpu,
+            input_modalities: None,
             kind: kind.into(),
             max_output_tokens: None,
             max_replicas: None,
@@ -195,25 +186,26 @@ impl crate::models::codec::Decode for SharedModelResponse {
         let field_5 = fields.optional("default_reasoning_effort")?;
         let field_6 = fields.optional("endpoint")?;
         let field_7 = fields.required("gpu")?;
-        let field_8 = fields.required("kind")?;
-        let field_9 = fields.optional("max_output_tokens")?;
-        let field_10 = fields.optional("max_replicas")?;
-        let field_11 = fields.required("memory")?;
-        let field_12 = fields.required("model_type")?;
-        let field_13 = fields.required("name")?;
-        let field_14 = fields.required("phase")?;
-        let field_15 = fields.optional("protocol")?;
-        let field_16 = fields.optional("quantization")?;
-        let field_17 = fields.optional("reasoning_efforts")?;
-        let field_18 = fields.optional("reasoning_kind")?;
-        let field_19 = fields.optional("replicas")?;
-        let field_20 = fields.required("runtime")?;
-        let field_21 = fields.optional("servable")?;
-        let field_22 = fields.optional("served_model_name")?;
-        let field_23 = fields.optional("tool_calling")?;
-        let field_24 = fields.optional("transcription_price_micro_credits_per_second")?;
-        let field_25 = fields.optional("unservable_detail")?;
-        let field_26 = fields.optional("unservable_reason")?;
+        let field_8 = fields.optional("input_modalities")?;
+        let field_9 = fields.required("kind")?;
+        let field_10 = fields.optional("max_output_tokens")?;
+        let field_11 = fields.optional("max_replicas")?;
+        let field_12 = fields.required("memory")?;
+        let field_13 = fields.required("model_type")?;
+        let field_14 = fields.required("name")?;
+        let field_15 = fields.required("phase")?;
+        let field_16 = fields.optional("protocol")?;
+        let field_17 = fields.optional("quantization")?;
+        let field_18 = fields.optional("reasoning_efforts")?;
+        let field_19 = fields.optional("reasoning_kind")?;
+        let field_20 = fields.optional("replicas")?;
+        let field_21 = fields.required("runtime")?;
+        let field_22 = fields.optional("servable")?;
+        let field_23 = fields.optional("served_model_name")?;
+        let field_24 = fields.optional("tool_calling")?;
+        let field_25 = fields.optional("transcription_price_micro_credits_per_second")?;
+        let field_26 = fields.optional("unservable_detail")?;
+        let field_27 = fields.optional("unservable_reason")?;
         let rest = fields.rest()?;
         Ok(Self {
             active_model: field_0,
@@ -224,25 +216,26 @@ impl crate::models::codec::Decode for SharedModelResponse {
             default_reasoning_effort: field_5,
             endpoint: field_6,
             gpu: field_7,
-            kind: field_8,
-            max_output_tokens: field_9,
-            max_replicas: field_10,
-            memory: field_11,
-            model_type: field_12,
-            name: field_13,
-            phase: field_14,
-            protocol: field_15,
-            quantization: field_16,
-            reasoning_efforts: field_17,
-            reasoning_kind: field_18,
-            replicas: field_19,
-            runtime: field_20,
-            servable: field_21,
-            served_model_name: field_22,
-            tool_calling: field_23,
-            transcription_price_micro_credits_per_second: field_24,
-            unservable_detail: field_25,
-            unservable_reason: field_26,
+            input_modalities: field_8,
+            kind: field_9,
+            max_output_tokens: field_10,
+            max_replicas: field_11,
+            memory: field_12,
+            model_type: field_13,
+            name: field_14,
+            phase: field_15,
+            protocol: field_16,
+            quantization: field_17,
+            reasoning_efforts: field_18,
+            reasoning_kind: field_19,
+            replicas: field_20,
+            runtime: field_21,
+            servable: field_22,
+            served_model_name: field_23,
+            tool_calling: field_24,
+            transcription_price_micro_credits_per_second: field_25,
+            unservable_detail: field_26,
+            unservable_reason: field_27,
             extra: rest,
         })
     }
@@ -269,6 +262,7 @@ impl crate::models::codec::Encode for SharedModelResponse {
         )?;
         crate::models::codec::put_some(out, "endpoint", &self.endpoint)?;
         out.put("gpu", &self.gpu)?;
+        crate::models::codec::put_some(out, "input_modalities", &self.input_modalities)?;
         out.put("kind", &self.kind)?;
         crate::models::codec::put_some(out, "max_output_tokens", &self.max_output_tokens)?;
         crate::models::codec::put_some(out, "max_replicas", &self.max_replicas)?;

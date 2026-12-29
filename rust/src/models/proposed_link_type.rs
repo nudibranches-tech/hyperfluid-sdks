@@ -1,15 +1,13 @@
 // this file is @generated
 
-/// One proposed [`LinkType`], with its endpoints named by `api_name` (not
+/// One proposed `LinkType`, with its endpoints named by `api_name` (not
 /// `Uuid` — those don't exist yet) so it can only ever reference an object
 /// type present in the same proposal.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ProposedLinkType {
     pub api_name: String,
 
-    /// One of [`LINK_CARDINALITIES`] — re-validated by both
-    /// `OntologyCopilotService::generate` and `apply_proposal`; an invalid
-    /// value is dropped, never trusted as-is.
+    /// `one_to_one`, `one_to_many` or `many_to_many`. An invalid value is dropped.
     pub cardinality: String,
 
     pub description: Option<String>,

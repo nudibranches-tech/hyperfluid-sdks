@@ -56,6 +56,10 @@ pub struct LlmAsyncJobView {
     /// The batch's `metadata`: at most 16 string pairs.
     pub metadata: Option<std::collections::HashMap<String, serde_json::Value>>,
 
+    /// The metadata is sealed (a job that requires `hds`): only the gateway can open it, so
+    /// `metadata` is absent and the console shows it as protected.
+    pub metadata_sealed: Option<bool>,
+
     pub organization_id: uuid::Uuid,
 
     pub output_file_id: Option<uuid::Uuid>,
@@ -145,6 +149,7 @@ impl LlmAsyncJobView {
             input_tokens,
             kind: kind.into(),
             metadata: None,
+            metadata_sealed: None,
             organization_id,
             output_file_id: None,
             output_tokens,
@@ -189,20 +194,21 @@ impl crate::models::codec::Decode for LlmAsyncJobView {
         let field_19 = fields.required("input_tokens")?;
         let field_20 = fields.required("kind")?;
         let field_21 = fields.optional("metadata")?;
-        let field_22 = fields.required("organization_id")?;
-        let field_23 = fields.optional("output_file_id")?;
-        let field_24 = fields.required("output_tokens")?;
-        let field_25 = fields.required("public_id")?;
-        let field_26 = fields.optional("purge_after")?;
-        let field_27 = fields.optional("purged_at")?;
-        let field_28 = fields.required("required_certifications")?;
-        let field_29 = fields.required("run_window")?;
-        let field_30 = fields.required("site")?;
-        let field_31 = fields.required("state")?;
-        let field_32 = fields.optional("terminal_state")?;
-        let field_33 = fields.required("total_items")?;
-        let field_34 = fields.optional("validated_at")?;
-        let field_35 = fields.required("validation_errors")?;
+        let field_22 = fields.optional("metadata_sealed")?;
+        let field_23 = fields.required("organization_id")?;
+        let field_24 = fields.optional("output_file_id")?;
+        let field_25 = fields.required("output_tokens")?;
+        let field_26 = fields.required("public_id")?;
+        let field_27 = fields.optional("purge_after")?;
+        let field_28 = fields.optional("purged_at")?;
+        let field_29 = fields.required("required_certifications")?;
+        let field_30 = fields.required("run_window")?;
+        let field_31 = fields.required("site")?;
+        let field_32 = fields.required("state")?;
+        let field_33 = fields.optional("terminal_state")?;
+        let field_34 = fields.required("total_items")?;
+        let field_35 = fields.optional("validated_at")?;
+        let field_36 = fields.required("validation_errors")?;
         let rest = fields.rest()?;
         Ok(Self {
             api_key_id: field_0,
@@ -227,20 +233,21 @@ impl crate::models::codec::Decode for LlmAsyncJobView {
             input_tokens: field_19,
             kind: field_20,
             metadata: field_21,
-            organization_id: field_22,
-            output_file_id: field_23,
-            output_tokens: field_24,
-            public_id: field_25,
-            purge_after: field_26,
-            purged_at: field_27,
-            required_certifications: field_28,
-            run_window: field_29,
-            site: field_30,
-            state: field_31,
-            terminal_state: field_32,
-            total_items: field_33,
-            validated_at: field_34,
-            validation_errors: field_35,
+            metadata_sealed: field_22,
+            organization_id: field_23,
+            output_file_id: field_24,
+            output_tokens: field_25,
+            public_id: field_26,
+            purge_after: field_27,
+            purged_at: field_28,
+            required_certifications: field_29,
+            run_window: field_30,
+            site: field_31,
+            state: field_32,
+            terminal_state: field_33,
+            total_items: field_34,
+            validated_at: field_35,
+            validation_errors: field_36,
             extra: rest,
         })
     }
@@ -273,6 +280,7 @@ impl crate::models::codec::Encode for LlmAsyncJobView {
         out.put("input_tokens", &self.input_tokens)?;
         out.put("kind", &self.kind)?;
         crate::models::codec::put_some(out, "metadata", &self.metadata)?;
+        crate::models::codec::put_some(out, "metadata_sealed", &self.metadata_sealed)?;
         out.put("organization_id", &self.organization_id)?;
         crate::models::codec::put_some(out, "output_file_id", &self.output_file_id)?;
         out.put("output_tokens", &self.output_tokens)?;

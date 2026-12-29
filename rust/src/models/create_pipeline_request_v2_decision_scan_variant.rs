@@ -5,7 +5,7 @@ use super::{
 };
 
 /// DecisionScan: label an Iceberg table's columns with a decision model and
-/// raise its sensitivity level (#5186)
+/// raise its sensitivity level
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreatePipelineRequestV2DecisionScanVariant {
     pub pipeline: PipelineMetadata,
@@ -20,7 +20,7 @@ pub struct CreatePipelineRequestV2DecisionScanVariant {
 
     pub source: MetadataStorageConfig,
 
-    /// Per-model gateway URL, as in [`DecideStepConfig::url`].
+    /// Per-model gateway URL, as in `url`.
     pub url: String,
 
     pub r#type: String,

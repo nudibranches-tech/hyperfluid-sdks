@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// Audit payload for a Red Team repository registration (ADR-0066). The actor
+/// Audit payload for a Red Team repository registration. The actor
 /// is the enclosing request's `oauth_id`; ids and the tracked ref only.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

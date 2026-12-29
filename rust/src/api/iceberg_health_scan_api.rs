@@ -38,19 +38,8 @@ impl IcebergHealthScanApi {
 
     /// Measure every table in the catalog, now.
     ///
-    /// Returns as soon as the scan row exists rather than when the walk finishes,
-    /// because a catalog of a few thousand tables takes minutes and a request that
-    /// blocks for minutes reads as a hung page. Poll `GET …/health/scan` for
-    /// progress.
-    ///
-    /// The sweep runs with the DATA DOCK's introspection service account, not the
-    /// caller's token. Who may ask for a sweep is settled by the route guard above;
-    /// what a sweep may then read is a separate question, and the caller's bearer is
-    /// the wrong answer to it — it expires in minutes while a sweep is budgeted for
-    /// twenty, so a sweep of any catalog slow enough to matter would lose its
-    /// credentials halfway and report the remainder as unmeasurable. It is also the
-    /// identity the maintenance runner already writes health rows with, so the two
-    /// now describe one catalog instead of two overlapping subsets of it.
+    /// Returns as soon as the scan is recorded: a catalog of a few thousand tables takes
+    /// minutes. Poll `GET …/health/scan` for progress.
     ///
     /// `POST /api/v1/data-containers/{data_container_id}/health/scan`.
     ///

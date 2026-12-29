@@ -6,9 +6,6 @@ use super::{
 };
 
 /// The answer of an edit of a pending invitation's access.
-///
-/// `invite_url` is the new link of a `link` invitation whose token was rotated because the
-/// edit widened it, and only when the editor may hand out every row of the result.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct UpdatedInvitationAccess {
@@ -25,7 +22,7 @@ pub struct UpdatedInvitationAccess {
     /// Why the latest attempt failed, set only when `email_status` is `failed`.
     pub email_error: Option<String>,
 
-    /// When the invitation e-mail was last attempted, `None` before any attempt.
+    /// When the invitation e-mail was last attempted, absent before any attempt.
     pub email_last_attempt_at: Option<chrono::DateTime<chrono::Utc>>,
 
     pub email_status: InvitationEmailStatus,
@@ -34,7 +31,7 @@ pub struct UpdatedInvitationAccess {
 
     pub id: uuid::Uuid,
 
-    /// `None` for invitations sent by the platform cockpit, whose admins are
+    /// Absent for invitations sent by the platform cockpit, whose admins are
     /// not console users.
     pub invited_by: Option<uuid::Uuid>,
 

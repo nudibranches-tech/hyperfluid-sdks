@@ -10,12 +10,12 @@ pub struct PlannedWrite {
 
     pub effect: PlannedEffect,
 
-    /// When the access would end if approved now; `None` has no end.
+    /// When the access would end if approved now; absent has no end.
     pub ends_at: Option<chrono::DateTime<chrono::Utc>>,
 
     pub principal: PrincipalRef,
 
-    /// `None` is organization-wide.
+    /// Absent is organization-wide.
     pub scope_path: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.

@@ -8,8 +8,8 @@ use super::{
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct NetworkEdge {
-    /// `flow_count` over the edge's life, in seconds (at least 60). Hubble flow
-    /// events, not connections: the weight of a line, never a rate "now".
+    /// `flow_count` over the edge's life, in seconds (at least 60). It counts flow events, not
+    /// connections: the weight of a line, never a rate "now".
     pub avg_flows_per_sec: Option<f64>,
 
     pub class: Option<EdgeClass>,
@@ -22,7 +22,7 @@ pub struct NetworkEdge {
 
     pub declared_by: Option<DeclaredBy>,
 
-    /// A [`NetworkNode::id`].
+    /// A `id`.
     pub destination: String,
 
     pub direction: NetworkDirection,
@@ -52,15 +52,15 @@ pub struct NetworkEdge {
     pub observed: Option<bool>,
 
     /// `class == platform` only: whether the platform component's role explains
-    /// this flow. `None` for the other classes.
+    /// this flow. Absent for the other classes.
     pub platform_expected: Option<bool>,
 
-    /// The destination port; `None` for ICMP.
+    /// The destination port; absent for ICMP.
     pub port: Option<i32>,
 
     pub protocol: NetworkProtocol,
 
-    /// A [`NetworkNode::id`].
+    /// A `id`.
     pub source: String,
 
     pub verdict: NetworkVerdict,

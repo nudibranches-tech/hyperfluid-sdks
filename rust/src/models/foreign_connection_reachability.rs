@@ -4,14 +4,13 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// Whether the environment's task pods have a network path to a foreign row's
-/// host and port, read from what the operator renders (C26). Advisory only
-/// (D11): never a control.
+/// host and port, read from the egress the task pods resolve to.
+/// Advisory only: never a control.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ForeignConnectionReachability {
     Open,
     NoPath,
-    DisabledByRule,
     Unknown,
     /// A value this version of the SDK does not know yet.
     Other(String),
@@ -24,7 +23,6 @@ impl ForeignConnectionReachability {
         match self {
             Self::Open => "open",
             Self::NoPath => "no_path",
-            Self::DisabledByRule => "disabled_by_rule",
             Self::Unknown => "unknown",
             Self::Other(value) => value,
         }
@@ -36,7 +34,6 @@ impl From<&str> for ForeignConnectionReachability {
         match value {
             "open" => Self::Open,
             "no_path" => Self::NoPath,
-            "disabled_by_rule" => Self::DisabledByRule,
             "unknown" => Self::Unknown,
             other => Self::Other(other.to_owned()),
         }

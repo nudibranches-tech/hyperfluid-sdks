@@ -87,6 +87,23 @@ impl BucketsObjectsDeleteOptions {
     }
 }
 
+/// Query and header parameters of [`BucketsObjects::list_details`], built
+/// with the required ones by [`new`](Self::new).
+#[derive(Clone, Debug)]
+#[non_exhaustive]
+pub struct BucketsObjectsListDetailsOptions {
+    /// The `key` query parameter.
+    pub key: String,
+}
+
+impl BucketsObjectsListDetailsOptions {
+    /// Options with the required parameters set.
+    #[must_use]
+    pub fn new(key: impl Into<String>) -> Self {
+        Self { key: key.into() }
+    }
+}
+
 /// Query and header parameters of [`BucketsObjects::download`], built
 /// with the required ones by [`new`](Self::new).
 #[derive(Clone, Debug)]
@@ -251,11 +268,37 @@ impl BucketsObjects {
         .empty(&self.cfg)
     }
 
-    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`.
+    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details`.
     ///
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn list_details(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+        options: BucketsObjectsListDetailsOptions,
+    ) -> crate::api::Call<crate::models::BucketObjectDetails> {
+        let BucketsObjectsListDetailsOptions { key } = options;
+
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_path_param("bucket_name", bucket_name)
+        .with_query_param("key", &key)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Streams an object. A `Range` header (`bytes=0-1023`) reads only these bytes.
+    ///
+    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 416).
     pub fn download(
         &self,
         harbor_id: uuid::Uuid,

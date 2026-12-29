@@ -15,7 +15,7 @@ pub struct GpuNodeView {
     pub capacity: i32,
 
     /// Workloads consuming GPUs on this node, tenancy-redacted (see
-    /// [`GpuConsumerView`]).
+    /// `GpuConsumerView`).
     pub consumers: Vec<GpuConsumerView>,
 
     /// Free GPUs (`allocatable − allocated`).
@@ -24,10 +24,10 @@ pub struct GpuNodeView {
     /// GPU extended-resource key, e.g. "amd.com/gpu".
     pub gpu_resource_key: String,
 
-    /// When the operator last observed this node (RFC3339).
+    /// When the platform last observed this node (RFC3339).
     pub last_observed: Option<String>,
 
-    /// Node name (== `GpuNode` CR name).
+    /// Name of the node.
     pub node_name: String,
 
     /// GPU product model (from the `*.product-name` label).

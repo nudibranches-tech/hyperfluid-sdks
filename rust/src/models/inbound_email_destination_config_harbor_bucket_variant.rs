@@ -1,9 +1,9 @@
 // this file is @generated
 
-/// ADR-0008 path: resolve via Harbor-scoped HFBucket CRD.
+/// A bucket of the environment, by its name.
 #[derive(Clone, Debug, PartialEq)]
 pub struct InboundEmailDestinationConfigHarborBucketVariant {
-    /// HFBucket CRD name (must be Ready)
+    /// Name of the destination bucket (must be Ready)
     pub bucket_name: String,
 
     /// Optional prefix path within the destination bucket

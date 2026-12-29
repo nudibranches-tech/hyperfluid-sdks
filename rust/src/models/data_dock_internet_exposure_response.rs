@@ -4,19 +4,18 @@ use super::internet_exposure_state::InternetExposureState;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct DataDockInternetExposureResponse {
-    /// What the operator resolves that to — the REQUESTED state. An unset toggle
+    /// What the platform resolves that to — the REQUESTED state. An unset toggle
     /// resolves to `true`, so every Data Dock created before the toggle existed
     /// stays public. Never render a security claim off this alone: it says what
     /// was asked for, not what exists.
     pub desired_exposed: bool,
 
-    /// `DataDockStatus.exposed_to_internet`: what the operator's last successful
-    /// reconcile actually left in place. `null` on a dock that has not
-    /// reconciled since the field was introduced.
+    /// Whether the data dock is really reachable from the internet, as last applied. `null` on a
+    /// dock where it was never reported.
     pub enforced_exposed: Option<bool>,
 
     /// The spec value as written: `null` when the toggle was never set.
-    /// Distinguishing "never set" from "set to true" is what lets the operator
+    /// Distinguishing "never set" from "set to true" is what lets the platform
     /// keep a resolved default out of the spec.
     pub expose_to_internet: Option<bool>,
 

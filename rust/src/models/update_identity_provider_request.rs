@@ -6,8 +6,8 @@ pub struct UpdateIdentityProviderRequest {
     /// Required for `github`, `google` and `oidc`; must be absent for `saml`.
     pub client_id: Option<Option<String>>,
 
-    /// Optional on update — when omitted or empty, the secret already stored in
-    /// Keycloak is left untouched.
+    /// Optional on update: when omitted or empty, the stored secret is left
+    /// untouched.
     pub client_secret: Option<Option<String>>,
 
     pub display_name: String,

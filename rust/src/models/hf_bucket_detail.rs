@@ -13,20 +13,16 @@ pub struct HfBucketDetail {
     /// as the bucket is. False for a bucket the platform does not back up.
     pub backup_lock_metadata_not_preserved: Option<bool>,
 
-    /// Tenant-prefixed bucket name materialized by the operator on RGW
-    /// (i.e. `.status.bucket_name`). Equals `name` for non-prefixed
-    /// deployments; surfaced separately so the UI can show what the
-    /// underlying object store actually sees. `None` while the operator
-    /// has not yet stamped the status field.
+    /// Name of the bucket on the S3 endpoint, which may carry an organization prefix. Absent until
+    /// the bucket is created.
     pub bucket_name: Option<String>,
 
     pub config_applied: ConfigAppliedView,
 
     pub created_at: String,
 
-    /// True once the bucket is being deleted (the HFBucket has a
-    /// `deletionTimestamp`) and the operator's finalizer has not let it go
-    /// yet: whatever `ready` says, the bucket is on its way out.
+    /// True once the bucket is being deleted and is not gone yet: whatever `ready` says, the bucket
+    /// is on its way out.
     pub deleting: Option<bool>,
 
     /// External HTTPS S3 endpoint URL clients use to reach this bucket.
@@ -39,34 +35,32 @@ pub struct HfBucketDetail {
 
     pub name: String,
 
-    /// Object count from the same reading. `None` likewise.
+    /// Object count from the same reading. Absent likewise.
     pub object_count: Option<i64>,
 
-    /// Effective per-bucket quota in GB actually enforced on RGW: an explicit
-    /// `spec.quotaGb` override if set, otherwise the org-wide default. `None`
-    /// means no quota is enforced (genuinely unlimited).
+    /// Effective per-bucket quota in GB: an explicit `spec.quotaGb` override if
+    /// set, otherwise the org-wide default, capped by the organization's grant
+    /// on the zone. Absent means no quota is enforced (genuinely unlimited).
     pub quota_gb: Option<i32>,
 
-    /// True when `quota_gb` reflects the org-wide default rather than an
-    /// explicit per-bucket override (the bucket has no `spec.quotaGb` and
-    /// inherits `OrgStorage.defaultPerBucketQuotaGb`). Lets the UI show the
-    /// inherited value without pinning it as an override on save.
+    /// True when `quota_gb` is inherited rather than an explicit per-bucket
+    /// override: the bucket has no `spec.quotaGb` and gets
+    /// `OrgStorage.defaultPerBucketQuotaGb`, or the grant's cap. Lets the UI
+    /// show the inherited value without pinning it as an override on save.
     pub quota_is_default: bool,
 
-    /// True when the bucket's grant on its backend is gone (ADR-0048 D4, the
-    /// HFBucket's `GrantRevoked` condition): the bucket is kept and readable,
+    /// True when the bucket's grant on its backend is gone: the bucket is kept and readable,
     /// but writes are refused and nothing new is created on it.
     pub read_only: Option<bool>,
 
-    /// Why the bucket is read-only: the `GrantRevoked` condition's message,
-    /// in the operator's words (it names CRD fields). Secondary detail: a
-    /// tenant-facing UI words `read_only_reason_code` instead.
+    /// Why the bucket is read-only, in the platform's words. For a message shown to users, use
+    /// `read_only_reason_code` instead.
     pub read_only_reason: Option<String>,
 
     /// The `GrantRevoked` condition's reason, a stable code for why the
     /// bucket is read-only: `NoGrant`, `HarborNotGranted`, `DuplicateGrant`,
     /// `BackendNotFound`, `PlatformBackend`, `SharedIsolationNotAccepted`
-    /// (the operator's `GrantRefusal` reasons), or `GrantRevoked` when it
+    /// (the platform's `GrantRefusal` reasons), or `GrantRevoked` when it
     /// gave none.
     pub read_only_reason_code: Option<String>,
 
@@ -77,9 +71,8 @@ pub struct HfBucketDetail {
     /// bucket from one still provisioning.
     pub ready_reason: Option<String>,
 
-    /// S3-protocol region clients must sign with. This is the RGW zonegroup
-    /// `api_name` the backend signs SigV4 against (`"default"`), **not** a
-    /// physical location — surfaced so SDKs can be configured correctly.
+    /// S3-protocol region clients must sign with. Sign the requests with it: it is **not** a
+    /// physical location.
     pub region: String,
 
     /// True when this bucket's zone runs an S3 gateway, i.e. when a session
@@ -90,7 +83,7 @@ pub struct HfBucketDetail {
 
     /// Bytes the bucket holds on its backend, unfinished multipart uploads
     /// and noncurrent versions included, as the platform's usage sweep last
-    /// read it (every 15 minutes). `None` until the bucket has a reading less
+    /// read it (every 15 minutes). Absent until the bucket has a reading less
     /// than an hour old.
     pub size_bytes: Option<i64>,
 
@@ -105,11 +98,11 @@ pub struct HfBucketDetail {
 
     /// The zone's display name, from the backend catalogue — present even
     /// while the zone is not granted (and so absent from the zone list).
-    /// `None` when no backend serves the zone any more.
+    /// Absent when no backend serves the zone any more.
     pub zone_name: Option<String>,
 
     /// The zone backend's free-form tier label (`spec.tier`), from the same
-    /// catalogue; `None` when it has none or no backend serves the zone.
+    /// catalogue; absent when it has none or no backend serves the zone.
     pub zone_tier: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.

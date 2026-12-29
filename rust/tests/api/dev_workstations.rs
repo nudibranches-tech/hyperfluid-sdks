@@ -85,11 +85,7 @@ async fn update_dev_workstation() {
 
 #[tokio::test]
 async fn retrieve_dev_workstation_egress() {
-    let (client, requests) = mock(
-        200,
-        Some("application/json"),
-        r#"{"effective_fqdns":["sample"],"network":{"allowlists":["sample"],"egress_profile":"sample","extra_fqdns":["sample"],"llm_providers":["sample"]},"pending":false}"#,
-    );
+    let (client, requests) = mock(200, Some("application/json"), r#"{}"#);
     client
         .dev_workstations()
         .retrieve_dev_workstation_egress("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
@@ -103,11 +99,7 @@ async fn retrieve_dev_workstation_egress() {
 
 #[tokio::test]
 async fn update_dev_workstation_network() {
-    let (client, requests) = mock(
-        200,
-        Some("application/json"),
-        r#"{"effective_fqdns":["sample"],"network":{"allowlists":["sample"],"egress_profile":"sample","extra_fqdns":["sample"],"llm_providers":["sample"]},"pending":false}"#,
-    );
+    let (client, requests) = mock(200, Some("application/json"), r#"{}"#);
     client
         .dev_workstations()
         .update_dev_workstation_network(

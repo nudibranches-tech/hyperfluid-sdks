@@ -4,9 +4,7 @@ use super::{crd_status_snapshot::CrdStatusSnapshot, resource_source::ResourceSou
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct IcebergTableResponseData {
-    /// Metadata annotations copied from the CRD when `source = Crd`. The UI
-    /// surfaces well-known keys (e.g. `hyperfluid.nudibranches.tech/source`,
-    /// `hyperfluid.nudibranches.tech/pipeline`) as coloured badges.
+    /// Annotations of the table when `source = Crd`.
     pub annotations: std::collections::HashMap<String, String>,
 
     pub created_at: chrono::DateTime<chrono::Utc>,

@@ -2,12 +2,6 @@
 use super::test_image_pull_failure::TestImagePullFailure;
 
 /// Result of an interactive image-pull credential test.
-///
-/// The endpoint always returns `200 OK` on a completed test — `ok` discriminates
-/// between a successful manifest probe and a structured registry-side failure.
-/// Surfacing failures as part of a single response shape (rather than a 4xx with
-/// a different body) keeps the generated OpenAPI client typed and lets the UI
-/// branch on `reason` without piggy-backing on HTTP status codes.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct TestImagePullResponse {

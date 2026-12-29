@@ -10,14 +10,6 @@ use crate::models::codec;
 
 /// S3 source configuration for S3-to-S3 copy.
 ///
-/// Two variants are accepted:
-///
-/// * **`DataContainer`** (legacy) — a `DataContainerBucket` UUID from Postgres.
-///   Behaves identically to `FileSorterSourceConfig::DataContainer`.
-///
-/// * **`HarborBucket`** (ADR-0008) — an `HFBucket` CRD name under a Harbor UUID.
-///   The bucket must exist and be Ready. No legacy fallback.
-///
 /// Variants are told apart by `type`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

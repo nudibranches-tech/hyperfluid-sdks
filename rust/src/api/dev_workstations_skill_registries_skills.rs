@@ -37,7 +37,7 @@ impl DevWorkstationsSkillRegistriesSkills {
     }
 
     /// Add a skill to a harbor registry. The body is markdown **without** front
-    /// matter — the operator composes it when rendering the file into the pod.
+    /// matter — the platform composes it when rendering the file into the pod.
     ///
     /// `POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills`.
     ///
@@ -61,8 +61,7 @@ impl DevWorkstationsSkillRegistriesSkills {
         .json(&self.cfg)
     }
 
-    /// Delete a skill. The registry's revision is bumped and the CR re-applied, so
-    /// the skill stops reaching attached pods on the operator's next pass.
+    /// Delete a skill.
     ///
     /// `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}`.
     ///

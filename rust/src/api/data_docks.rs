@@ -46,7 +46,7 @@ impl DataDocks {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 422, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 409, 422, 500).
     pub fn create_crd(
         &self,
         create_data_dock_request_body: crate::models::CreateDataDockRequestBody,

@@ -1,7 +1,6 @@
 // this file is @generated
 
-/// What was masked before the text left the platform, per secret kind
-/// (`SecretKind::as_str`).
+/// What was masked before the text left the platform, per kind of secret.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct MaskedCount {

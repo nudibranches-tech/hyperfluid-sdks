@@ -22,15 +22,14 @@ pub struct BifrostOverviewResponse {
 
     pub start: i64,
 
-    /// `None` under the same empty-window rule as `total_rows`; also honestly
-    /// PARTIAL by construction — `bytes_scanned` is Trino-only (ADR-0022:
-    /// null on graphql/fts/vector paths), so a non-`None` value still
+    /// Absent under the same empty-window rule as `total_rows`; also honestly
+    /// PARTIAL by construction — `bytes_scanned` is Trino-only, so a non-absent value still
     /// undercounts non-Trino consumption.
     pub total_bytes: Option<i64>,
 
     pub total_queries: i64,
 
-    /// `None` when the window has zero matching events.
+    /// Absent when the window has zero matching events.
     pub total_rows: Option<i64>,
 
     /// Properties this version of the SDK does not know, sent back as received.

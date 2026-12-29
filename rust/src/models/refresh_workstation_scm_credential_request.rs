@@ -3,7 +3,7 @@
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct RefreshWorkstationScmCredentialRequest {
     /// Mint a new Forgejo token instead of re-applying the stored one. Minted
-    /// credentials only; the previous token stays valid (#3603).
+    /// credentials only; the previous token stays valid.
     pub remint: Option<bool>,
 
     /// Properties this version of the SDK does not know, sent back as received.

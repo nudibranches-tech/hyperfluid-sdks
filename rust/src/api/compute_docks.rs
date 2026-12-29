@@ -4,6 +4,37 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
+/// Query and header parameters of [`ComputeDocks::list`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct ComputeDocksListOptions {
+    /// Keep only the resource with this exact slug (case-sensitive). Absent:
+    /// no slug filter.
+    pub slug: Option<String>,
+}
+
+impl ComputeDocksListOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self { slug: None }
+    }
+
+    /// Sets the `slug` query parameter.
+    #[must_use]
+    pub fn slug(mut self, slug: impl Into<String>) -> Self {
+        self.slug = Some(slug.into());
+        self
+    }
+
+    /// Sets the `slug` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_slug(mut self, slug: Option<String>) -> Self {
+        self.slug = slug;
+        self
+    }
+}
+
 /// The compute docks API, from the client's
 /// [`compute_docks`](crate::api::Hyperfluid::compute_docks).
 #[derive(Clone)]
@@ -149,13 +180,17 @@ impl ComputeDocks {
         &self,
         organization_id: uuid::Uuid,
         harbor_id: uuid::Uuid,
+        options: impl Into<Option<ComputeDocksListOptions>>,
     ) -> crate::api::Call<Vec<crate::models::ComputeDockResponse>> {
+        let ComputeDocksListOptions { slug } = options.into().unwrap_or_default();
+
         crate::request::Request::new(
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks",
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_optional_query_param("slug", slug)
         .with_options(&self.options)
         .json(&self.cfg)
     }

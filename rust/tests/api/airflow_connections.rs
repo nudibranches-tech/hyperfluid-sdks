@@ -6,7 +6,7 @@ async fn list_organization_airflow_foreign_connections() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"connections":[{"conn_id":"sample","conn_type":"sample","reachability":"disabled_by_rule"}],"truncated":false}"#,
+        r#"{"connections":[{"conn_id":"sample","conn_type":"sample","reachability":"unknown"}],"truncated":false}"#,
     );
     client
         .airflow_connections()

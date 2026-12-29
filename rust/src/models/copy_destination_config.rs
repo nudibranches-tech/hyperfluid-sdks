@@ -10,18 +10,6 @@ use crate::models::codec;
 
 /// Copy pipeline destination configuration (S3 bucket).
 ///
-/// Symmetric with [`CopyS3SourceConfig`]. Two variants are accepted:
-///
-/// * **`DataContainer`** (legacy) — a `DataContainerBucket` UUID from Postgres.
-///   The DataDock that owns the container is resolved automatically, and the
-///   shared-RGW path is attempted first with a fallback to the legacy per-DataDock
-///   Vault credentials.
-///
-/// * **`HarborBucket`** (ADR-0008) — an `HFBucket` CRD name under a Harbor UUID.
-///   The bucket must exist and be Ready. **No legacy fallback** — if the Harbor
-///   has no `HarborStorageBinding` pointing at a Ready `OrgStorage`, the request
-///   fails immediately with a clear error.
-///
 /// Variants are told apart by `type`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

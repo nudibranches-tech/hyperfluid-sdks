@@ -21,7 +21,7 @@ pub struct ObjectStorageUsageCollectedLog {
 
     pub finished_at: chrono::DateTime<chrono::Utc>,
 
-    /// Always [`OBJECT_STORAGE_USAGE_COLLECTOR_PRINCIPAL`].
+    /// Always `object-storage-usage-collector`.
     pub principal: String,
 
     pub started_at: chrono::DateTime<chrono::Utc>,

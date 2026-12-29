@@ -3,15 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Grouping dimension for `GET .../bifrost/top` (ADR-0022).
-///
-/// `Tier` is NOT a LogsQL grouping field — Bifrost events carry no
-/// `sensitivity_tier` (classification lives in Console/Vauban, not Bifrost).
-/// The inbound handler serves it by running the `Table` grouping and joining
-/// each table's tier from `table_classifications_service` at read time (see
-/// `handlers::monitoring::bifrost::get_bifrost_top`), which is why the
-/// domain-level [`super::ports::BifrostConsumptionService::top`] method takes
-/// the narrower [`TopGroupBy`] instead of this wire enum.
+/// Grouping dimension for `GET .../bifrost/top`.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum TopDimension {

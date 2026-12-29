@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// A compute partition (one Slinky NodeSet + Slurm partition).
+/// A compute partition: a set of nodes and its Slurm partition.
 #[derive(Clone, Debug, PartialEq)]
 pub struct PartitionInput {
     /// CPU per compute node (e.g. `"2"`).

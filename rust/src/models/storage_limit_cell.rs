@@ -17,7 +17,7 @@ pub struct StorageLimitCell {
     /// inert (a plan is platform-wide, so this is legal, just worth a look).
     pub inert: bool,
 
-    /// The key in `storage_limits`, e.g. `by_backend.ceph-block`.
+    /// The key in `storage_limits`, e.g. `by_backend.fast-ssd`.
     pub key: String,
 
     /// Usage is above the effective limit (a limit lowered below what is in

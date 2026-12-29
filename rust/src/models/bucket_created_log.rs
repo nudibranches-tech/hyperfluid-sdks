@@ -23,7 +23,7 @@ pub struct BucketCreatedLog {
 
     pub object_lock_retention_years: Option<i32>,
 
-    /// `console` (REST) or `s3` (s0's delegated `CreateBucket`).
+    /// `console` (the console and its API) or `s3` (the S3 endpoint).
     pub origin: String,
 
     pub quota_gb: Option<i32>,

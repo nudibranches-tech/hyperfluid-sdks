@@ -1,10 +1,6 @@
 // this file is @generated
 
 /// A model in the catalog, in our units.
-///
-/// Token prices are micro-credits per million tokens; unit prices are
-/// micro-credits per image / request / search. One credit is one US dollar of
-/// upstream cost — see [`price`](super::price) for why none of this is a float.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CatalogModel {

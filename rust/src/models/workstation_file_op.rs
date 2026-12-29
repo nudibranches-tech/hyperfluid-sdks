@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Which IDE file operation a [`WorkstationFileAccessLog`] records.
+/// Which IDE file operation a `WorkstationFileAccessLog` records.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum WorkstationFileOp {

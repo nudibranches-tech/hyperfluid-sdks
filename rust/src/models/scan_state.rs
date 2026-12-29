@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// The lifecycle of a scanned digest as the UI should read it — derived, not
-/// stored (see [`crate::hf_console::domain::workload_security::risk::scan_state`]).
+/// Where the scan of an image stands.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ScanState {

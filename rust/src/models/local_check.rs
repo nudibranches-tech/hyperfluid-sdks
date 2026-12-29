@@ -6,7 +6,7 @@ use super::check_method::CheckMethod;
 pub struct LocalCheck {
     pub agent_id: String,
 
-    /// Always `null` in v1 (`method: "source"`); serialized as `null`.
+    /// Always `null` in v1 (`method: "source"`).
     pub artifact: Option<String>,
 
     pub invariant: String,

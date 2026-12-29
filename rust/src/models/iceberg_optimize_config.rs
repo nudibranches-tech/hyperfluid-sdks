@@ -29,7 +29,7 @@ pub struct IcebergOptimizeConfig {
 
     pub last_run_status: Option<String>,
 
-    /// Wall-clock budget for a run. `None` means unbounded, which is also what
+    /// Wall-clock budget for a run. Absent means unbounded, which is also what
     /// every pre-existing config has.
     pub max_duration_minutes: Option<i32>,
 

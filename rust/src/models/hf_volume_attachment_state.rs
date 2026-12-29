@@ -4,7 +4,7 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// Whether the volume's holder owns the claim (`Claimed`) or is giving it up
-/// (`Releasing`). The operator's open enum folds an unknown state into
+/// (`Releasing`). The platform's open enum folds an unknown state into
 /// `Releasing`: held, nothing granted, nothing rendered.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]

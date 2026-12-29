@@ -6,7 +6,7 @@ async fn list() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"data":[{"created_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","org_id":"00000000-0000-0000-0000-000000000000","status":true,"suspended":true,"type":"sample"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}"#,
+        r#"{"data":[{"created_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","org_id":"00000000-0000-0000-0000-000000000000","status":true,"suspended":false,"type":"sample"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}"#,
     );
     client
         .pipelines()
@@ -58,7 +58,7 @@ async fn retrieve() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"created_at":"2023-12-31T23:59:59.999-05:30","groups":[{"fields":[{"copyable":false,"label":"sample","sensitive":false,"value":"sample"}],"title":"sample"}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","schedule":"sample","status":false,"suspended":true,"type":"sample"}"#,
+        r#"{"created_at":"2023-12-31T23:59:59.999-05:30","groups":[{"fields":[{"copyable":false,"label":"sample","sensitive":true,"value":"sample"}],"title":"sample"}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","schedule":"sample","status":false,"suspended":true,"type":"sample"}"#,
     );
     client
         .pipelines()
@@ -123,6 +123,21 @@ async fn update_config() {
     let (client, requests) = mock(204, None, r#""#);
     client.pipelines().update_config("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(), "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(), decode::<hyperfluid::models::UpdatePipelineConfigRequest>(r#"{"type":"share_point","source":{"client_id":"sample","site_url":"sample","tenant_id":"sample"}}"#)).await.unwrap();
     assert_eq!(*requests.lock().unwrap(), ["PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/config"]);
+}
+
+#[tokio::test]
+async fn update_egress() {
+    let (client, requests) = mock(204, None, r#""#);
+    client
+        .pipelines()
+        .update_egress(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            decode::<hyperfluid::models::SetPipelineEgressRequest>(r#"{}"#),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/egress"]);
 }
 
 #[tokio::test]
@@ -254,8 +269,8 @@ async fn create() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"created_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","org_id":"00000000-0000-0000-0000-000000000000","status":true,"suspended":false,"type":"sample"}"#,
+        r#"{"created_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","org_id":"00000000-0000-0000-0000-000000000000","status":false,"suspended":true,"type":"sample"}"#,
     );
-    client.pipelines().create(decode::<hyperfluid::models::CreatePipelineRequestV2>(r#"{"type":"file_sorter","classification":{"labels":[{"type":"static","description":"sample","id":"sample"}],"model_name":"sample"},"destination":{},"metadata_storage":{"data_container_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","schema_name":"sample","table_name":"sample"},"pipeline":{"harbor_id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","organization_slug":"sample"},"routing":{},"source":{"type":"data_container","data_container_id":"00000000-0000-0000-0000-000000000000"}}"#)).await.unwrap();
+    client.pipelines().create(decode::<hyperfluid::models::CreatePipelineRequestV2>(r#"{"type":"file_sorter","classification":{"labels":[{"type":"static","description":"sample","id":"sample"}],"model_name":"sample"},"destination":{},"metadata_storage":{"data_container_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","schema_name":"sample","table_name":"sample"},"pipeline":{"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_slug":"sample"},"routing":{},"source":{"type":"data_container","data_container_id":"00000000-0000-0000-0000-000000000000"}}"#)).await.unwrap();
     assert_eq!(*requests.lock().unwrap(), ["POST /api/v2/pipelines"]);
 }

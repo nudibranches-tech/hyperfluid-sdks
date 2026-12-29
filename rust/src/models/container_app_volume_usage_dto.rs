@@ -17,7 +17,7 @@ pub struct ContainerAppVolumeUsageDto {
     /// The `PersistentVolumeClaim` backing it (`<app>-<name>`).
     pub claim_name: String,
 
-    /// The class the volume is actually on: the class the operator recorded
+    /// The class the volume is actually on: the class the platform recorded
     /// for it (`status.volumes`), else the cluster default's name when the
     /// volume took it, else `storage_class`. `null` when none is known.
     pub effective_storage_class: Option<String>,

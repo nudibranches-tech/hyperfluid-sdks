@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// What a principal did to a virtual machine's configuration (ADR-0079).
+/// What a principal did to a virtual machine's configuration.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum VirtualMachineChangeAction {
@@ -12,6 +12,7 @@ pub enum VirtualMachineChangeAction {
     RestartRequested,
     PendingChangesDiscarded,
     RootDiskReleased,
+    DesktopChannelsOptedOut,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -26,6 +27,7 @@ impl VirtualMachineChangeAction {
             Self::RestartRequested => "restart_requested",
             Self::PendingChangesDiscarded => "pending_changes_discarded",
             Self::RootDiskReleased => "root_disk_released",
+            Self::DesktopChannelsOptedOut => "desktop_channels_opted_out",
             Self::Unknown(value) => value,
         }
     }
@@ -39,6 +41,7 @@ impl From<&str> for VirtualMachineChangeAction {
             "restart_requested" => Self::RestartRequested,
             "pending_changes_discarded" => Self::PendingChangesDiscarded,
             "root_disk_released" => Self::RootDiskReleased,
+            "desktop_channels_opted_out" => Self::DesktopChannelsOptedOut,
             other => Self::Unknown(other.to_owned()),
         }
     }

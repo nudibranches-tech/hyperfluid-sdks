@@ -1,7 +1,7 @@
 // this file is @generated
 use super::platform_uplink_event_log::PlatformUplinkEventLog;
 
-/// A platform-level record of the platform uplink (ADR-0071): an admin
+/// A platform-level record of the platform uplink: an admin
 /// changed an uplink, or the uplink acted. Carries no organization.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

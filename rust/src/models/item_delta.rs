@@ -2,7 +2,7 @@
 use super::{ai_drafted::AiDrafted, delta_op::DeltaOp, layer::Layer};
 
 /// One item that differs between two Specs read from git: its hash before and after, which is what
-/// approvals bind to (ADR-0060 D7). Edges are items.
+/// approvals bind to. Edges are items.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ItemDelta {

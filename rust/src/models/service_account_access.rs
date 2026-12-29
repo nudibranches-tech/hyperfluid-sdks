@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{access_line::AccessLine, person_ref::PersonRef};
 
-/// The access of a service account (ADR-0077 cycle 2, B14).
+/// The access of a service account.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ServiceAccountAccess {

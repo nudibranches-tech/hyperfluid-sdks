@@ -3,8 +3,8 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// What a [`PlatformUplinkEventLog`] records. Closed: each writer accepts
-/// one subset ([`Self::subset`]) and refuses the others.
+/// What a `PlatformUplinkEventLog` records. Closed: each writer accepts
+/// one subset (`subset`) and refuses the others.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum PlatformUplinkAction {

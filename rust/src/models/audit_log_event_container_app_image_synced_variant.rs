@@ -1,8 +1,7 @@
 // this file is @generated
 use super::container_app_image_synced_log::ContainerAppImageSyncedLog;
 
-/// A ContainerApp's Git source resolved a new image and rolled it out
-/// (ADR-0052 §7): pushing to the tracked branch or tag is deploy access, so
+/// A ContainerApp's Git source resolved a new image and rolled it out: pushing to the tracked branch or tag is deploy access, so
 /// every such change is attributed to the commit and its author.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

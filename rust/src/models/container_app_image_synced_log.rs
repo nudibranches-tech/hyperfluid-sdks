@@ -15,7 +15,7 @@ pub struct ContainerAppImageSyncedLog {
 
     pub image: String,
 
-    /// Image reference that ran before, `None` for the first sync.
+    /// Image reference that ran before, absent for the first sync.
     pub previous_image: Option<String>,
 
     /// `<provider>:<repository>`.

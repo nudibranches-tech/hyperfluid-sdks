@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// Condition of the import CR, as the operator last wrote it.
+/// Condition of the import, as the platform last reported it.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ManagedPostgresqlImportCondition {

@@ -1,8 +1,8 @@
 // this file is @generated
 use super::bucket_object_lock_updated_log::BucketObjectLockUpdatedLog;
 
-/// A locked bucket's default retention was set, changed or cleared,
-/// through the console or s0's delegated `PutObjectLockConfiguration`.
+/// A locked bucket's default retention was set, changed or cleared, through the console or the
+/// S3 endpoint.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventBucketObjectLockUpdatedVariant {

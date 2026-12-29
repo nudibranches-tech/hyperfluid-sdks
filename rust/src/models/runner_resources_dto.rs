@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// What a flavor resolves to on the pod, as the operator renders it —
+/// What a flavor resolves to on the pod, as the platform renders it —
 /// request = limit on each container, and the data-root PVC size.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

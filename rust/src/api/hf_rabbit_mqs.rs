@@ -4,6 +4,37 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
+/// Query and header parameters of [`HfRabbitMqs::list`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct HfRabbitMqsListOptions {
+    /// Keep only the resource with this exact slug (case-sensitive). Absent:
+    /// no slug filter.
+    pub slug: Option<String>,
+}
+
+impl HfRabbitMqsListOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self { slug: None }
+    }
+
+    /// Sets the `slug` query parameter.
+    #[must_use]
+    pub fn slug(mut self, slug: impl Into<String>) -> Self {
+        self.slug = Some(slug.into());
+        self
+    }
+
+    /// Sets the `slug` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_slug(mut self, slug: Option<String>) -> Self {
+        self.slug = slug;
+        self
+    }
+}
+
 /// The hf rabbit mqs API, from the client's
 /// [`hf_rabbit_mqs`](crate::api::Hyperfluid::hf_rabbit_mqs).
 #[derive(Clone)]
@@ -45,13 +76,17 @@ impl HfRabbitMqs {
         &self,
         organization_id: uuid::Uuid,
         harbor_id: uuid::Uuid,
+        options: impl Into<Option<HfRabbitMqsListOptions>>,
     ) -> crate::api::Call<Vec<crate::models::HfRabbitMqResponse>> {
+        let HfRabbitMqsListOptions { slug } = options.into().unwrap_or_default();
+
         crate::request::Request::new(
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs",
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_optional_query_param("slug", slug)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -162,7 +197,7 @@ impl HfRabbitMqs {
 
     /// Rotate the broker's admin password.
     ///
-    /// The request is asynchronous: the operator changes the password on the
+    /// The request is asynchronous: the platform changes the password on the
     /// running broker, then updates the connection secrets in place. The broker
     /// stays available; clients holding the old password must reconnect with the
     /// new one.

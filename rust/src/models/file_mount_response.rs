@@ -1,11 +1,11 @@
 // this file is @generated
 use super::file_mount_source_response::FileMountSourceResponse;
 
-/// A single file-mount entry returned as part of the CRD GET response.
+/// A file mounted in the app's container.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct FileMountResponse {
-    /// Octal file mode, e.g. `"0644"`. `None` means the platform default will
+    /// Octal file mode, e.g. `"0644"`. Absent means the platform default will
     /// be used (`0644` for inline, `0400` for secret-backed).
     pub mode: Option<String>,
 

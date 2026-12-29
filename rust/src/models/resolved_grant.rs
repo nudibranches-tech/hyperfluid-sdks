@@ -2,9 +2,7 @@
 
 /// One fully-resolved effective permission for a principal: a permission the
 /// principal can exercise — directly, expanded from a role bundle, or inherited
-/// through a group — together with the scope it applies at and its effect. This
-/// is the exact projection the OPA enforcement reads, filtered to one subject,
-/// so the "resolved access" preview can never drift from what is enforced.
+/// through a group — together with the scope it applies at and its effect.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ResolvedGrant {
@@ -19,10 +17,10 @@ pub struct ResolvedGrant {
     pub permission_key: String,
 
     /// Scope key within the family (a harbor slug, a folder path, or a `*`
-    /// wildcard); `None` with `resource_type` = organization-wide.
+    /// wildcard); absent with `resource_type` = organization-wide.
     pub resource_id: Option<String>,
 
-    /// Resource family the scope targets; `None` = organization-wide.
+    /// Resource family the scope targets; absent = organization-wide.
     pub resource_type: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.

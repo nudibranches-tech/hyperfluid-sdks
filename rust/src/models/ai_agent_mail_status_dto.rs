@@ -3,14 +3,12 @@ use super::{
     ai_agent_mail_mode_dto::AiAgentMailModeDto, ai_agent_mailbox_phase_dto::AiAgentMailboxPhaseDto,
 };
 
-/// Mail runtime state (PRD-006 FR7): mode, resolved address, and — managed
-/// mode only — a phase/message mirroring the owned `MailAccount`. Read-only,
-/// sourced verbatim from `AiAgent.status.mail` (the console never talks to
-/// Stalwart, ADR-0027 §2).
+/// State of the agent's mail: mode, address and, in managed mode, the phase and message of its
+/// mailbox. Read-only.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AiAgentMailStatusDto {
-    /// The address the agent is reachable at. `None` in managed mode until
+    /// The address the agent is reachable at. Absent in managed mode until
     /// the mailbox is provisioned.
     pub address: Option<String>,
 

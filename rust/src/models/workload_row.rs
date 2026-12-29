@@ -29,10 +29,8 @@ pub struct WorkloadRow {
 
     pub ingress_policy: bool,
 
-    /// Every container of this workload is platform machinery (the per-org
-    /// OPA, the DataDock's Trino, Strimzi's entity operator…). Only ever
-    /// `true` in a cockpit ([`Audience::Platform`]) response — an
-    /// organization never sees such a workload at all.
+    /// Every container of this workload belongs to the platform, not to the organization. An
+    /// organization never sees such a workload.
     pub internal: bool,
 
     pub kind: WorkloadKind,

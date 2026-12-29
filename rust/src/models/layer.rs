@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// What an approval covers (ADR-0060 D7): the Spec layers bind to the hash of the items a Change
+/// What an approval covers: the Spec layers bind to the hash of the items a Change
 /// touches in a node, `code` to the commit, `plan` to the Plan's hash.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]

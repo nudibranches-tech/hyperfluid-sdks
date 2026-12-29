@@ -6,7 +6,7 @@ use super::bucket_tag_input::BucketTagInput;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct BucketTagsView {
-    /// The tags the backend holds, as the operator last read them back, the
+    /// The tags the backend holds, as the platform last read them back, the
     /// platform's ownership tag left out. Absent: not read back yet, or the
     /// backend cannot say.
     pub applied: Option<Vec<BucketTagInput>>,

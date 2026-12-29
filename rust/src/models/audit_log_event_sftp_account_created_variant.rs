@@ -1,7 +1,7 @@
 // this file is @generated
 use super::sftp_account_created_log::SftpAccountCreatedLog;
 
-/// An SFTP account was created (ADR-0067 D7). Best-effort emitter,
+/// An SFTP account was created. Best-effort emitter,
 /// recorded before the account is provisioned.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

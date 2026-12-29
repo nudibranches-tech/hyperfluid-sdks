@@ -2,7 +2,7 @@
 
 /// Stamped with `source=pipeline`. Deleting is legit (one-shot
 /// imports, cleanup after a bad run) but should be explicit —
-/// `name` carries whichever pipeline identifier the operator wrote.
+/// `name` carries whichever pipeline identifier the platform wrote.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CrdOwnerPipelineVariant {

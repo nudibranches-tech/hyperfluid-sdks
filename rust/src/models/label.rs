@@ -9,25 +9,6 @@ use crate::models::codec;
 
 /// Full label definition supporting both static and dynamic types.
 /// This is the primary type used for document classification labels.
-///
-/// Example YAML:
-/// ```yaml
-/// # Static label
-/// - id: facture_eau
-///   type: static
-///   description: "Water utility invoices"
-///
-/// # Dynamic label with placeholders
-/// - id: travaux
-///   type: dynamic
-///   description: "Construction work documents"
-///   format: "TRAVAUX/{year}/{date}-{work_name}"
-///   placeholders:
-///     - id: year
-///       source: "Extract the year from the document"
-///       format: "YYYY"
-///       rules: ["Must be 4 digits"]
-/// ```
 #[derive(Clone, Debug, PartialEq)]
 pub struct Label {
     /// Human-readable description for LLM classification

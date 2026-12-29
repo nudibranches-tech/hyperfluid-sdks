@@ -1,19 +1,21 @@
 // this file is @generated
 use super::{
-    desktop_transport::DesktopTransport, virtual_desktop_end_reason::VirtualDesktopEndReason,
+    desktop_transport::DesktopTransport,
+    virtual_desktop_channel_limits::VirtualDesktopChannelLimits,
+    virtual_desktop_end_reason::VirtualDesktopEndReason,
     virtual_desktop_session_phase::VirtualDesktopSessionPhase,
 };
 
-/// Audit payload for one step of a virtual desktop session (ADR-0078). The
+/// Audit payload for one step of a virtual desktop session. The
 /// actor is the enclosing request's `oauth_id`, or the console job's identity
 /// for the steps it observes.
-///
-/// It never carries the guest password, a token or what the session shows.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct VirtualDesktopSessionLog {
     /// The reason the caller gave. `break_glass` only.
     pub break_glass_reason: Option<String>,
+
+    pub channel_limits: Option<VirtualDesktopChannelLimits>,
 
     /// The client kind of a Bluewarp session (`web`). Absent on RDP.
     pub client: Option<String>,
@@ -28,6 +30,10 @@ pub struct VirtualDesktopSessionLog {
 
     /// The file-transfer channel was allowed for this session.
     pub file_transfer: bool,
+
+    /// The session's grants: `view`, `control` and the channel grants (`clipboard_to_host`,
+    /// `file_from_host`, `audio_out`, `drive_to_host`…). Absent on older entries and on RDP.
+    pub grants: Option<Vec<String>>,
 
     /// The guest account the session logs in as.
     pub guest_username: String,
@@ -79,11 +85,13 @@ impl VirtualDesktopSessionLog {
     ) -> Self {
         Self {
             break_glass_reason: None,
+            channel_limits: None,
             client: None,
             clipboard,
             duration_seconds: None,
             end_reason: None,
             file_transfer,
+            grants: None,
             guest_username: guest_username.into(),
             host_reason: None,
             phase: phase.into(),
@@ -102,37 +110,41 @@ impl crate::models::codec::Decode for VirtualDesktopSessionLog {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("break_glass_reason")?;
-        let field_1 = fields.optional("client")?;
-        let field_2 = fields.required("clipboard")?;
-        let field_3 = fields.optional("duration_seconds")?;
-        let field_4 = fields.optional("end_reason")?;
-        let field_5 = fields.required("file_transfer")?;
-        let field_6 = fields.required("guest_username")?;
-        let field_7 = fields.optional("host_reason")?;
-        let field_8 = fields.required("phase")?;
-        let field_9 = fields.required("recording")?;
-        let field_10 = fields.required("resource_id")?;
-        let field_11 = fields.optional("revoke_check")?;
-        let field_12 = fields.optional("session_id")?;
-        let field_13 = fields.optional("transport")?;
-        let field_14 = fields.required("virtual_machine_id")?;
+        let field_1 = fields.optional("channel_limits")?;
+        let field_2 = fields.optional("client")?;
+        let field_3 = fields.required("clipboard")?;
+        let field_4 = fields.optional("duration_seconds")?;
+        let field_5 = fields.optional("end_reason")?;
+        let field_6 = fields.required("file_transfer")?;
+        let field_7 = fields.optional("grants")?;
+        let field_8 = fields.required("guest_username")?;
+        let field_9 = fields.optional("host_reason")?;
+        let field_10 = fields.required("phase")?;
+        let field_11 = fields.required("recording")?;
+        let field_12 = fields.required("resource_id")?;
+        let field_13 = fields.optional("revoke_check")?;
+        let field_14 = fields.optional("session_id")?;
+        let field_15 = fields.optional("transport")?;
+        let field_16 = fields.required("virtual_machine_id")?;
         let rest = fields.rest()?;
         Ok(Self {
             break_glass_reason: field_0,
-            client: field_1,
-            clipboard: field_2,
-            duration_seconds: field_3,
-            end_reason: field_4,
-            file_transfer: field_5,
-            guest_username: field_6,
-            host_reason: field_7,
-            phase: field_8,
-            recording: field_9,
-            resource_id: field_10,
-            revoke_check: field_11,
-            session_id: field_12,
-            transport: field_13,
-            virtual_machine_id: field_14,
+            channel_limits: field_1,
+            client: field_2,
+            clipboard: field_3,
+            duration_seconds: field_4,
+            end_reason: field_5,
+            file_transfer: field_6,
+            grants: field_7,
+            guest_username: field_8,
+            host_reason: field_9,
+            phase: field_10,
+            recording: field_11,
+            resource_id: field_12,
+            revoke_check: field_13,
+            session_id: field_14,
+            transport: field_15,
+            virtual_machine_id: field_16,
             extra: rest,
         })
     }
@@ -144,11 +156,13 @@ impl crate::models::codec::Encode for VirtualDesktopSessionLog {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "break_glass_reason", &self.break_glass_reason)?;
+        crate::models::codec::put_some(out, "channel_limits", &self.channel_limits)?;
         crate::models::codec::put_some(out, "client", &self.client)?;
         out.put("clipboard", &self.clipboard)?;
         crate::models::codec::put_some(out, "duration_seconds", &self.duration_seconds)?;
         crate::models::codec::put_some(out, "end_reason", &self.end_reason)?;
         out.put("file_transfer", &self.file_transfer)?;
+        crate::models::codec::put_some(out, "grants", &self.grants)?;
         out.put("guest_username", &self.guest_username)?;
         crate::models::codec::put_some(out, "host_reason", &self.host_reason)?;
         out.put("phase", &self.phase)?;

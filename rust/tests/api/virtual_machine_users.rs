@@ -75,6 +75,26 @@ async fn retrieve_organization_virtual_machine_user() {
 }
 
 #[tokio::test]
+async fn update_organization_virtual_machine_user() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"created_at":"2024-03-15T10:30:45.123+02:00","has_password":false,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","username":"sample","virtual_machine_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}"#,
+    );
+    client
+        .virtual_machine_users()
+        .update_organization_virtual_machine_user(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            decode::<hyperfluid::models::PatchVirtualMachineUserRequestBody>(r#"{}"#),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6"]);
+}
+
+#[tokio::test]
 async fn delete_organization_virtual_machine_user_crd() {
     let (client, requests) = mock(204, None, r#""#);
     client

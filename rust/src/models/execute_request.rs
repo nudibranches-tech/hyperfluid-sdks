@@ -10,6 +10,10 @@ pub struct ExecuteRequest {
     /// the run while it executes. Generated server-side when absent.
     pub query_id: Option<Option<uuid::Uuid>>,
 
+    /// Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`,
+    /// `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then.
+    pub read_only: Option<bool>,
+
     pub sql: String,
 
     /// Seconds before the statement is cancelled. Must sit inside the range
@@ -29,6 +33,7 @@ impl ExecuteRequest {
             data_dock_id,
             limit: None,
             query_id: None,
+            read_only: None,
             sql: sql.into(),
             timeout_seconds: None,
             extra: serde_json::Map::new(),
@@ -63,6 +68,13 @@ impl ExecuteRequest {
         self
     }
 
+    /// Sets `read_only`.
+    #[must_use]
+    pub fn read_only(mut self, read_only: impl Into<bool>) -> Self {
+        self.read_only = Some(read_only.into());
+        self
+    }
+
     /// Sets `timeout_seconds`.
     #[must_use]
     pub fn timeout_seconds(mut self, timeout_seconds: impl Into<i64>) -> Self {
@@ -84,15 +96,17 @@ impl crate::models::codec::Decode for ExecuteRequest {
         let field_0 = fields.required("data_dock_id")?;
         let field_1 = fields.nullable("limit")?;
         let field_2 = fields.nullable("query_id")?;
-        let field_3 = fields.required("sql")?;
-        let field_4 = fields.nullable("timeout_seconds")?;
+        let field_3 = fields.optional("read_only")?;
+        let field_4 = fields.required("sql")?;
+        let field_5 = fields.nullable("timeout_seconds")?;
         let rest = fields.rest()?;
         Ok(Self {
             data_dock_id: field_0,
             limit: field_1,
             query_id: field_2,
-            sql: field_3,
-            timeout_seconds: field_4,
+            read_only: field_3,
+            sql: field_4,
+            timeout_seconds: field_5,
             extra: rest,
         })
     }
@@ -106,6 +120,7 @@ impl crate::models::codec::Encode for ExecuteRequest {
         out.put("data_dock_id", &self.data_dock_id)?;
         crate::models::codec::put_some(out, "limit", &self.limit)?;
         crate::models::codec::put_some(out, "query_id", &self.query_id)?;
+        crate::models::codec::put_some(out, "read_only", &self.read_only)?;
         out.put("sql", &self.sql)?;
         crate::models::codec::put_some(out, "timeout_seconds", &self.timeout_seconds)?;
         crate::models::codec::flatten(out, &self.extra)

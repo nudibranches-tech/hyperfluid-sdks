@@ -6,7 +6,7 @@ async fn list() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"proxies":[{"name":"sample","ready":true,"remote_url":"sample"}]}"#,
+        r#"{"proxies":[{"name":"sample","ready":false,"remote_url":"sample"}]}"#,
     );
     client
         .registry_views()
@@ -56,6 +56,27 @@ async fn delete() {
         .await
         .unwrap();
     assert_eq!(*requests.lock().unwrap(), ["DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream"]);
+}
+
+#[tokio::test]
+async fn update() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"name":"sample","ready":false,"remote_url":"sample"}"#,
+    );
+    client
+        .registry_views()
+        .proxies()
+        .update(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "upstream",
+            decode::<hyperfluid::models::PatchRegistryProxyRequestBody>(r#"{}"#),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream"]);
 }
 
 #[tokio::test]

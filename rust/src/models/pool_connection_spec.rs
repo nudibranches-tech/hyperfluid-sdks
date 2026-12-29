@@ -6,11 +6,11 @@ pub struct PoolConnectionSpec {
     /// `HyperfluidOrganization` only: groups allowed in. Empty = every member.
     pub allowed_groups: Option<Vec<String>>,
 
-    /// Not used by `HyperfluidOrganization`, whose client the operator manages.
+    /// Not used by `HyperfluidOrganization`, whose client the platform manages.
     pub client_id: Option<String>,
 
     /// Secret Manager secret of the organization holding the client secret,
-    /// resolved by the operator like a container app's env secret reference.
+    /// resolved by the platform like a container app's env secret reference.
     pub client_secret_name: Option<String>,
 
     /// Label of the sign-in button. Absent = the preset's name.

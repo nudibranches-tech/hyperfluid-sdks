@@ -1,7 +1,7 @@
 // this file is @generated
 use super::network_edge_audit_log::NetworkEdgeAuditLog;
 
-/// A principal cut an edge of the network map (#5723): the declaration that
+/// A principal cut an edge of the network map: the declaration that
 /// allowed the path now revokes it.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

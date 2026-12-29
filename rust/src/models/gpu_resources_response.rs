@@ -5,7 +5,7 @@ use super::{gpu_fleet_summary::GpuFleetSummary, gpu_node_view::GpuNodeView};
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct GpuResourcesResponse {
-    /// Per-node inventory + allocation, one entry per `GpuNode` CR.
+    /// Inventory and allocation, one entry per GPU node.
     pub nodes: Vec<GpuNodeView>,
 
     pub summary: GpuFleetSummary,

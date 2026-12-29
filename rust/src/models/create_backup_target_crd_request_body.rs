@@ -3,7 +3,7 @@ use super::backup_target_source_request::BackupTargetSourceRequest;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateBackupTargetCrdRequestBody {
-    /// Optional description (DB-only, not stored in CRD)
+    /// Optional description
     pub description: Option<Option<String>>,
 
     /// Skip TLS certificate verification when probing the S3 endpoint.
@@ -21,7 +21,7 @@ pub struct CreateBackupTargetCrdRequestBody {
 
     pub source: BackupTargetSourceRequest,
 
-    /// User-defined tags (DB-only, not stored in CRD)
+    /// User-defined tags
     pub tags: Option<Vec<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.

@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Compute engine backing the dock. v1 ships `Slurm` only; the enum is the
-/// extension point for a future engine, mirroring the CRD's `ComputeEngine`.
+/// Compute engine backing the dock.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ComputeEngineInput {

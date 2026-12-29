@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Lifecycle of an image scan row (DB `scan_status` ENUM). Mirrors the
-/// `registry_role` mapping pattern (`sqlx::Type` + `#[sqlx(type_name = ...)]`).
+/// Lifecycle of an image scan.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ScanStatus {

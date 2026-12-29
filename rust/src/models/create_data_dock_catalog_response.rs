@@ -1,12 +1,10 @@
 // this file is @generated
 
 /// Response for `POST /api/v1/data-docks/{data_dock_id}/catalogs`.
-///
-/// Returned immediately after the `TrinoCatalog` CRD is applied.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CreateDataDockCatalogResponse {
-    /// Name of the `TrinoCatalog` CR that was created.
+    /// Name of the catalog that was created.
     pub catalog_name: String,
 
     /// Slug of the DataDock that owns the catalog.

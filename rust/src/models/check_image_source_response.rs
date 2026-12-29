@@ -3,8 +3,8 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CheckImageSourceResponse {
-    /// The `hyperfluid.nudibranches.tech/check-requested-at` annotation
-    /// written on the ContainerApp.
+    /// Identifies the check request, compared with `lastObservedCheckRequestedAt` to know that it
+    /// was handled.
     pub requested_at: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

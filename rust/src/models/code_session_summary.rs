@@ -28,8 +28,7 @@ pub struct CodeSessionSummary {
     /// The id of the session this one forks, while it is registered.
     pub forked_from: Option<uuid::Uuid>,
 
-    /// The console id. For an `unregistered` session, the CR's uid: no
-    /// per-session route takes it.
+    /// The console id. For an `unregistered` session, an id that no per-session route accepts.
     pub id: uuid::Uuid,
 
     /// The caller owns the session.
@@ -38,7 +37,7 @@ pub struct CodeSessionSummary {
     /// Last prompt, answer or resume; the creation time before any.
     pub last_activity_at: chrono::DateTime<chrono::Utc>,
 
-    /// The CR name (`cs-…`).
+    /// The session's name (`cs-…`).
     pub name: String,
 
     pub owner: CodeOwnerDto,

@@ -6,7 +6,7 @@
 pub struct SftpKeyView {
     pub created_at: chrono::DateTime<chrono::Utc>,
 
-    /// `SHA256:…`, what `ssh-keygen -lf` prints and what s0 matches.
+    /// `SHA256:…`, what `ssh-keygen -lf` prints.
     pub fingerprint: String,
 
     pub id: uuid::Uuid,

@@ -8,8 +8,8 @@ pub struct CreateIdentityProviderRequest {
     /// Required for `github`, `google` and `oidc`; must be absent for `saml`.
     pub client_id: Option<Option<String>>,
 
-    /// Required for `github`, `google` and `oidc`; pushed to Keycloak and never
-    /// stored console-side. Must be absent for `saml`.
+    /// Required for `github`, `google` and `oidc`; never stored by the console.
+    /// Must be absent for `saml`.
     pub client_secret: Option<Option<String>>,
 
     pub display_name: String,

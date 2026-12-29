@@ -4,11 +4,6 @@ use super::{
 };
 
 /// One ticket as the tenant sees it.
-///
-/// Carries no `assigned_admin_sub`: which member of the platform team owns a
-/// ticket is internal routing, and a customer learning the team's structure
-/// from a ticket payload is a detail nobody asked to publish. The display name
-/// on a reply is all the attribution the thread needs.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct SupportTicketResponse {
@@ -28,6 +23,8 @@ pub struct SupportTicketResponse {
 
     pub last_activity_at: chrono::DateTime<chrono::Utc>,
 
+    pub locale: Option<String>,
+
     pub organization_id: uuid::Uuid,
 
     pub priority: TicketPriority,
@@ -38,6 +35,8 @@ pub struct SupportTicketResponse {
     pub resource_id: Option<String>,
 
     pub resource_kind: Option<String>,
+
+    pub route: Option<String>,
 
     pub status: TicketStatus,
 
@@ -74,11 +73,13 @@ impl SupportTicketResponse {
             hyperfluid_version: None,
             id,
             last_activity_at,
+            locale: None,
             organization_id,
             priority: priority.into(),
             reference: reference.into(),
             resource_id: None,
             resource_kind: None,
+            route: None,
             status: status.into(),
             subject: subject.into(),
             updated_at,
@@ -98,14 +99,16 @@ impl crate::models::codec::Decode for SupportTicketResponse {
         let field_5 = fields.optional("hyperfluid_version")?;
         let field_6 = fields.required("id")?;
         let field_7 = fields.required("last_activity_at")?;
-        let field_8 = fields.required("organization_id")?;
-        let field_9 = fields.required("priority")?;
-        let field_10 = fields.required("reference")?;
-        let field_11 = fields.optional("resource_id")?;
-        let field_12 = fields.optional("resource_kind")?;
-        let field_13 = fields.required("status")?;
-        let field_14 = fields.required("subject")?;
-        let field_15 = fields.required("updated_at")?;
+        let field_8 = fields.optional("locale")?;
+        let field_9 = fields.required("organization_id")?;
+        let field_10 = fields.required("priority")?;
+        let field_11 = fields.required("reference")?;
+        let field_12 = fields.optional("resource_id")?;
+        let field_13 = fields.optional("resource_kind")?;
+        let field_14 = fields.optional("route")?;
+        let field_15 = fields.required("status")?;
+        let field_16 = fields.required("subject")?;
+        let field_17 = fields.required("updated_at")?;
         let rest = fields.rest()?;
         Ok(Self {
             category: field_0,
@@ -116,14 +119,16 @@ impl crate::models::codec::Decode for SupportTicketResponse {
             hyperfluid_version: field_5,
             id: field_6,
             last_activity_at: field_7,
-            organization_id: field_8,
-            priority: field_9,
-            reference: field_10,
-            resource_id: field_11,
-            resource_kind: field_12,
-            status: field_13,
-            subject: field_14,
-            updated_at: field_15,
+            locale: field_8,
+            organization_id: field_9,
+            priority: field_10,
+            reference: field_11,
+            resource_id: field_12,
+            resource_kind: field_13,
+            route: field_14,
+            status: field_15,
+            subject: field_16,
+            updated_at: field_17,
             extra: rest,
         })
     }
@@ -142,11 +147,13 @@ impl crate::models::codec::Encode for SupportTicketResponse {
         crate::models::codec::put_some(out, "hyperfluid_version", &self.hyperfluid_version)?;
         out.put("id", &self.id)?;
         out.put("last_activity_at", &self.last_activity_at)?;
+        crate::models::codec::put_some(out, "locale", &self.locale)?;
         out.put("organization_id", &self.organization_id)?;
         out.put("priority", &self.priority)?;
         out.put("reference", &self.reference)?;
         crate::models::codec::put_some(out, "resource_id", &self.resource_id)?;
         crate::models::codec::put_some(out, "resource_kind", &self.resource_kind)?;
+        crate::models::codec::put_some(out, "route", &self.route)?;
         out.put("status", &self.status)?;
         out.put("subject", &self.subject)?;
         out.put("updated_at", &self.updated_at)?;

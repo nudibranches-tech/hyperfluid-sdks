@@ -4,6 +4,7 @@ use super::{
     ai_agent_decisions_dto::AiAgentDecisionsDto,
     ai_agent_desired_state_dto::AiAgentDesiredStateDto,
     ai_agent_inference_dto::AiAgentInferenceDto, ai_agent_mail_dto::AiAgentMailDto,
+    workload_egress::WorkloadEgress,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -22,6 +23,8 @@ pub struct CreateAiAgentRequest {
 
     pub desired_state: Option<Option<AiAgentDesiredStateDto>>,
 
+    pub egress: Option<Option<WorkloadEgress>>,
+
     /// Harbor (environment) the agent belongs to. Must be in the path org.
     pub harbor_id: uuid::Uuid,
 
@@ -35,15 +38,10 @@ pub struct CreateAiAgentRequest {
     /// The user's own instructions for a CAPABILITY, layered on top of the catalogue
     /// preamble in `system_prompt` — which, for a capability, is the console's rather
     /// than the user's. Kept separate so the runtime composes the two in a fixed order
-    /// and user text cannot contradict the tool subset the capability was given (#3477).
+    /// and user text cannot contradict the tool subset the capability was given.
     pub mission: Option<Option<String>>,
 
-    /// Agent name (unique within the organization; slugified for the CR name).
-    ///
-    /// Optional for a CAPABILITY: a request naming `subagent_of` and a `speciality`
-    /// the platform offers is named `"<agent name> <capability name>"`, so what a
-    /// capability is called does not depend on which client created it. Required for
-    /// anything else.
+    /// Agent name, unique within the organization.
     pub name: Option<Option<String>>,
 
     /// Intent-extraction question set.
@@ -58,25 +56,15 @@ pub struct CreateAiAgentRequest {
     /// your own. Omit for an unspecialized agent.
     pub speciality: Option<Option<String>>,
 
-    /// The routing agent this one answers for, by CR name. Omit for a standalone
+    /// The routing agent this one answers for, by its slug. Omit for a standalone
     /// agent. A subagent must declare a speciality and cannot have a mailbox.
     pub subagent_of: Option<Option<String>>,
 
     /// System prompt injected at the start of every agent run.
-    ///
-    /// Optional when `speciality` names a capability the platform offers: it is then
-    /// filled from that capability's catalogue preamble. A preamble is deliberately
-    /// not a client's to send — it is measured against the runtime, and a second copy
-    /// in a client is a second copy to keep in step. `routing` still requires one:
-    /// a router's prompt IS the user's own mission.
     pub system_prompt: Option<Option<String>>,
 
     /// Tools the agent may use: `ask_sender`, `hfctl` (all commands) or
     /// `hfctl:<command>`. An empty array means every tool and command.
-    ///
-    /// Omitting the field — which is not the same as sending `[]` — takes the subset
-    /// the `speciality` comes with: the capability's own from the catalogue, or
-    /// `ask_sender` + `ask_subagent` for `routing`.
     pub tools: Option<Option<Vec<String>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -94,6 +82,7 @@ impl CreateAiAgentRequest {
             decisions: None,
             description: None,
             desired_state: None,
+            egress: None,
             harbor_id,
             inference,
             interfaces: None,
@@ -184,6 +173,20 @@ impl CreateAiAgentRequest {
     #[must_use]
     pub fn clear_desired_state(mut self) -> Self {
         self.desired_state = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -330,18 +333,19 @@ impl crate::models::codec::Decode for CreateAiAgentRequest {
         let field_3 = fields.nullable("decisions")?;
         let field_4 = fields.nullable("description")?;
         let field_5 = fields.nullable("desired_state")?;
-        let field_6 = fields.required("harbor_id")?;
-        let field_7 = fields.required("inference")?;
-        let field_8 = fields.nullable("interfaces")?;
-        let field_9 = fields.nullable("mail")?;
-        let field_10 = fields.nullable("mission")?;
-        let field_11 = fields.nullable("name")?;
-        let field_12 = fields.optional("question_set")?;
-        let field_13 = fields.nullable("service_account_id")?;
-        let field_14 = fields.nullable("speciality")?;
-        let field_15 = fields.nullable("subagent_of")?;
-        let field_16 = fields.nullable("system_prompt")?;
-        let field_17 = fields.nullable("tools")?;
+        let field_6 = fields.nullable("egress")?;
+        let field_7 = fields.required("harbor_id")?;
+        let field_8 = fields.required("inference")?;
+        let field_9 = fields.nullable("interfaces")?;
+        let field_10 = fields.nullable("mail")?;
+        let field_11 = fields.nullable("mission")?;
+        let field_12 = fields.nullable("name")?;
+        let field_13 = fields.optional("question_set")?;
+        let field_14 = fields.nullable("service_account_id")?;
+        let field_15 = fields.nullable("speciality")?;
+        let field_16 = fields.nullable("subagent_of")?;
+        let field_17 = fields.nullable("system_prompt")?;
+        let field_18 = fields.nullable("tools")?;
         let rest = fields.rest()?;
         Ok(Self {
             budgets: field_0,
@@ -350,18 +354,19 @@ impl crate::models::codec::Decode for CreateAiAgentRequest {
             decisions: field_3,
             description: field_4,
             desired_state: field_5,
-            harbor_id: field_6,
-            inference: field_7,
-            interfaces: field_8,
-            mail: field_9,
-            mission: field_10,
-            name: field_11,
-            question_set: field_12,
-            service_account_id: field_13,
-            speciality: field_14,
-            subagent_of: field_15,
-            system_prompt: field_16,
-            tools: field_17,
+            egress: field_6,
+            harbor_id: field_7,
+            inference: field_8,
+            interfaces: field_9,
+            mail: field_10,
+            mission: field_11,
+            name: field_12,
+            question_set: field_13,
+            service_account_id: field_14,
+            speciality: field_15,
+            subagent_of: field_16,
+            system_prompt: field_17,
+            tools: field_18,
             extra: rest,
         })
     }
@@ -378,6 +383,7 @@ impl crate::models::codec::Encode for CreateAiAgentRequest {
         crate::models::codec::put_some(out, "decisions", &self.decisions)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
         crate::models::codec::put_some(out, "desired_state", &self.desired_state)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         out.put("harbor_id", &self.harbor_id)?;
         out.put("inference", &self.inference)?;
         crate::models::codec::put_some(out, "interfaces", &self.interfaces)?;

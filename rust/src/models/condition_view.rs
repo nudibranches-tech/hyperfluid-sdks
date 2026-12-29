@@ -1,12 +1,6 @@
 // this file is @generated
 
 /// Generic Kubernetes-style condition surfaced to the console UI.
-///
-/// Mirrors the shape used on `OrgStorageStatus.conditions` and
-/// `HarborStorageBindingStatus.conditions`. The CRD-side enums for
-/// `type_` are flattened to plain strings (the variant names) so the
-/// frontend can render unknown future condition types without a code
-/// update.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ConditionView {

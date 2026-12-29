@@ -2,10 +2,6 @@
 use super::spend_window::SpendWindow;
 
 /// Set one ceiling on one API key.
-///
-/// Organization-wide ceilings are deliberately NOT settable here: they bound
-/// the platform's exposure and are the cockpit's to set. An org admin
-/// allocates inside what was sold.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SetKeyBudgetBody {
     pub api_key_id: uuid::Uuid,

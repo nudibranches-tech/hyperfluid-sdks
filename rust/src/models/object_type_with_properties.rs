@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{object_type::ObjectType, property_definition::PropertyDefinition};
 
-/// [`ObjectType`] plus its [`PropertyDefinition`]s — what `get_object_type`
+/// `ObjectType` plus its `PropertyDefinition`s — what `get_object_type`
 /// returns, so a single call gets the whole shape of the type.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

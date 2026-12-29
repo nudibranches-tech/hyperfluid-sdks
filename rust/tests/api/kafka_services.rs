@@ -6,7 +6,7 @@ async fn retrieve() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}"#,
+        r#"{"authorization":"grants","broker_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":-2147483648,"schema_registry_enabled":false,"slug":"sample","status":"sample","storage_size_gb":-2147483648,"updated_at":"2023-12-31T23:59:59.999-05:30"}"#,
     );
     client
         .kafka_services()
@@ -38,7 +38,7 @@ async fn update() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}"#,
+        r#"{"authorization":"grants","broker_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":-2147483648,"schema_registry_enabled":false,"slug":"sample","status":"sample","storage_size_gb":-2147483648,"updated_at":"2023-12-31T23:59:59.999-05:30"}"#,
     );
     client
         .kafka_services()
@@ -55,22 +55,16 @@ async fn update() {
 }
 
 #[tokio::test]
-async fn retrieve_last_bundle() {
-    let (client, requests) = mock(200, Some("application/octet-stream"), r#"sample"#);
-    assert_eq!(
-        &client
-            .kafka_services()
-            .retrieve_last_bundle("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
-            .await
-            .unwrap()
-            .bytes()
-            .await
-            .unwrap()[..],
-        r#"sample"#.as_bytes()
-    );
+async fn retrieve_cluster_ca() {
+    let (client, requests) = mock(200, Some("application/json"), r#"{"pem":"sample"}"#);
+    client
+        .kafka_services()
+        .retrieve_cluster_ca("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
+        .await
+        .unwrap();
     assert_eq!(
         *requests.lock().unwrap(),
-        ["GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/last-bundle"]
+        ["GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/cluster-ca"]
     );
 }
 
@@ -89,11 +83,25 @@ async fn retrieve_metadata() {
 }
 
 #[tokio::test]
+async fn node_pool_migration() {
+    let (client, requests) = mock(200, Some("application/json"), r#"{"phase":"sample"}"#);
+    client
+        .kafka_services()
+        .node_pool_migration("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["POST /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/node-pool-migration"]
+    );
+}
+
+#[tokio::test]
 async fn list() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}]"#,
+        r#"{"data":[{"authorization":"grants","broker_replicas":2147483647,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":2147483647,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":-123456789,"updated_at":"2024-03-15T10:30:45.123+02:00"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}"#,
     );
     client
         .kafka_services()
@@ -112,7 +120,7 @@ async fn create() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}"#,
+        r#"{"authorization":"grants","broker_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":-2147483648,"schema_registry_enabled":false,"slug":"sample","status":"sample","storage_size_gb":-2147483648,"updated_at":"2023-12-31T23:59:59.999-05:30"}"#,
     );
     client
         .kafka_services()

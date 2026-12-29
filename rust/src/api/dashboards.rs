@@ -8,7 +8,7 @@ use crate::{error::Result, models::*, Configuration};
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct DashboardsListOptions {
-    /// Only dashboards attached to this Container App (issue #4727).
+    /// Only dashboards attached to this Container App.
     pub container_app_id: Option<uuid::Uuid>,
 }
 

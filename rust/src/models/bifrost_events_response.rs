@@ -8,7 +8,7 @@ pub struct BifrostEventsResponse {
 
     pub events: Vec<BifrostEventDto>,
 
-    /// Opaque cursor for the next page; `None` when this was the last page.
+    /// Opaque cursor for the next page; absent when this was the last page.
     pub next_cursor: Option<String>,
 
     /// The preset read (`1h`…), or `custom` for an explicit `from`/`to`.

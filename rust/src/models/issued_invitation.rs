@@ -23,7 +23,7 @@ pub struct IssuedInvitation {
     /// Why the latest attempt failed, set only when `email_status` is `failed`.
     pub email_error: Option<String>,
 
-    /// When the invitation e-mail was last attempted, `None` before any attempt.
+    /// When the invitation e-mail was last attempted, absent before any attempt.
     pub email_last_attempt_at: Option<chrono::DateTime<chrono::Utc>>,
 
     pub email_status: InvitationEmailStatus,
@@ -32,7 +32,7 @@ pub struct IssuedInvitation {
 
     pub id: uuid::Uuid,
 
-    /// `None` for invitations sent by the platform cockpit, whose admins are
+    /// Absent for invitations sent by the platform cockpit, whose admins are
     /// not console users.
     pub invited_by: Option<uuid::Uuid>,
 

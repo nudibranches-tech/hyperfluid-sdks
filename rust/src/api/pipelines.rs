@@ -15,6 +15,10 @@ pub struct PipelinesListOptions {
     /// Case-insensitive substring match on the pipeline name. Absent matches
     /// every name.
     pub search: Option<String>,
+    /// Exact, case-sensitive match on the pipeline name. Pipelines of two
+    /// harbors may share a name: add `harbor_id` to name one of them. Absent
+    /// matches every name.
+    pub name: Option<String>,
     /// Filter by suspend state. Absent behaves like `all`.
     pub status: Option<PipelineStatusFilter>,
     /// Restrict to one harbor of this organization (exact match). Absent
@@ -38,6 +42,7 @@ impl PipelinesListOptions {
             page: None,
             limit: None,
             search: None,
+            name: None,
             status: None,
             harbor_id: None,
             sort: None,
@@ -84,6 +89,20 @@ impl PipelinesListOptions {
     #[must_use]
     pub fn maybe_search(mut self, search: Option<String>) -> Self {
         self.search = search;
+        self
+    }
+
+    /// Sets the `name` query parameter.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+
+    /// Sets the `name` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_name(mut self, name: Option<String>) -> Self {
+        self.name = name;
         self
     }
 
@@ -538,6 +557,7 @@ impl Pipelines {
             page,
             limit,
             search,
+            name,
             status,
             harbor_id,
             sort,
@@ -552,6 +572,7 @@ impl Pipelines {
         .with_optional_query_param("page", page)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("search", search)
+        .with_optional_query_param("name", name)
         .with_optional_query_param("status", status)
         .with_optional_query_param("harbor_id", harbor_id)
         .with_optional_query_param("sort", sort)
@@ -726,7 +747,7 @@ impl Pipelines {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500, 503, 504).
     pub fn update_config(
         &self,
         organization_id: uuid::Uuid,
@@ -744,8 +765,32 @@ impl Pipelines {
         .empty(&self.cfg)
     }
 
+    /// Replace the egress lists attached to a pipeline, of any type. Allowed while a run is in progress.
+    ///
+    /// `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
+    pub fn update_egress(
+        &self,
+        organization_id: uuid::Uuid,
+        pipeline_id: uuid::Uuid,
+        set_pipeline_egress_request: crate::models::SetPipelineEgressRequest,
+    ) -> crate::api::Call<()> {
+        crate::request::Request::new(
+            http::Method::PUT,
+            "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
+        .with_body_param(set_pipeline_egress_request)
+        .with_options(&self.options)
+        .empty(&self.cfg)
+    }
+
     /// Restrict a pipeline to the platform's off-peak windows, or lift the
-    /// restriction (ADR-0084 D17).
+    /// restriction.
     ///
     /// A separate route rather than a field of the pipeline PATCH: that body is
     /// applied as stated, so an omitted field there means "automatic", and a
@@ -773,19 +818,11 @@ impl Pipelines {
         .empty(&self.cfg)
     }
 
-    /// Re-resolves S3 credentials for every S3 connection in the pipeline CRD and
-    /// patches the CRD `spec.pipelineConfig.raw`. Intended to be called after an
-    /// org has migrated off a legacy DataDock to the shared per-Org RGW (#2228) so
-    /// scheduled pipeline runs pick up the new credentials without operator
-    /// recreating the pipeline.
+    /// Refresh the S3 credentials of every S3 connection of a pipeline. `409` while
+    /// the pipeline has a run in progress.
     ///
-    /// Returns:
-    /// - `200` with the per-connection backing sources on success
-    /// - `404` if neither the DB row nor the CRD for the pipeline exists
-    /// - `409` if the pipeline currently has a run in `Running` status — swapping
-    ///    creds out from under a running task would corrupt the in-flight transfer
-    /// - `409` if the pipeline's CR runs outside its environment's namespace, where
-    ///    no refresh can reach it; deleting the pipeline and creating it again can
+    /// Call it when the storage credentials of the organization changed, so that the scheduled runs use
+    /// the new ones.
     ///
     /// `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials`.
     ///
@@ -965,10 +1002,6 @@ impl Pipelines {
     /// and a `200 []` means every key was already there. This route cannot promote an
     /// existing ref.
     ///
-    /// On the external router the batch must name exactly one pipeline and must not be
-    /// empty — that is the resource the request is authorized against — and a body that
-    /// breaks either rule answers 422 without reaching the authorization decision.
-    ///
     /// `POST /api/v1/refs/many`.
     ///
     /// # Errors
@@ -1001,13 +1034,13 @@ impl Pipelines {
             .json(&self.cfg)
     }
 
-    /// Creates a pipeline CRD using the new V2 API with discriminated union
+    /// Create a pipeline. The configuration is a union discriminated by pipeline type.
     ///
     /// `POST /api/v2/pipelines`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422, 500, 503, 504).
     pub fn create(
         &self,
         create_pipeline_request_v2: crate::models::CreatePipelineRequestV2,

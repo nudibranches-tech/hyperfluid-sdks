@@ -6,7 +6,7 @@ use super::list_audit_log_item::ListAuditLogItem;
 #[non_exhaustive]
 pub struct LiveAuditLog {
     /// The durable log's watermark; rows start one rollup overlap before it, so the newest few
-    /// minutes of the durable log also appear here. `None` when no rollup has run yet, in which
+    /// minutes of the durable log also appear here. Absent when no rollup has run yet, in which
     /// case the tail is bounded to the last hour instead.
     pub complete_as_of: Option<chrono::DateTime<chrono::Utc>>,
 

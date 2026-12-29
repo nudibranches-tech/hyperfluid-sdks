@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// A product whose workloads are placed. The wire form is the variant name
-/// (PascalCase, no `rename_all`), like `VolumeProduct`.
+/// A product whose workloads are placed.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum PlacementProduct {

@@ -2,7 +2,7 @@
 use super::workstation_terminal_command_log::WorkstationTerminalCommandLog;
 
 /// A command line submitted in a dev workstation terminal. Same audience
-/// and same exclusion as [`Self::WorkstationAgentRequest`].
+/// and same exclusion as `WorkstationAgentRequest`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventWorkstationTerminalCommandVariant {

@@ -5,7 +5,7 @@
 pub struct CreateApiKeyResponse {
     pub created_at: chrono::DateTime<chrono::Utc>,
 
-    /// The data tags bound to the key (ADR-0098).
+    /// The data tags bound to the key.
     pub data_tags: Option<Vec<String>>,
 
     pub expires_at: Option<chrono::DateTime<chrono::Utc>>,

@@ -67,7 +67,7 @@ async fn retrieve_transcript() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"bytes":-2147483648,"complete":true,"messages":[{"completed":false,"content":"sample","created_at":"sample","id":"sample","parts":[{"kind":"text","text":"sample"}],"role":"assistant","session_id":"sample"}],"parts":[{"kind":"message","role":"prompt","text":"sample"}],"run_id":"00000000-0000-0000-0000-000000000000","shape":"parts"}"#,
+        r#"{"bytes":-2147483648,"complete":true,"messages":[{"completed":false,"content":"sample","created_at":"sample","id":"sample","parts":[{"kind":"text","text":"sample"}],"role":"user","session_id":"sample"}],"parts":[{"kind":"message","role":"prompt","text":"sample"}],"run_id":"00000000-0000-0000-0000-000000000000","shape":"parts"}"#,
     );
     client
         .yggdrasil()

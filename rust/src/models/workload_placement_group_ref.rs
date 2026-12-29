@@ -5,7 +5,7 @@ use super::placement_source::PlacementSource;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct WorkloadPlacementGroupRef {
-    /// The group's name, as the platform administrator wrote it. `None` for
+    /// The group's name, as the platform administrator wrote it. Absent for
     /// the shared pool (the console names it from its translations) and for a
     /// group that no longer exists.
     pub display_name: Option<String>,
@@ -13,7 +13,7 @@ pub struct WorkloadPlacementGroupRef {
     /// The group id; `shared-pool` for the shared pool.
     pub group: String,
 
-    /// Whether this is the built-in shared pool (D7).
+    /// Whether this is the built-in shared pool.
     pub shared_pool: bool,
 
     pub source: PlacementSource,

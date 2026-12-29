@@ -36,6 +36,12 @@ impl VirtualDesktops {
         self
     }
 
+    /// The channel rules API, with the options of this one.
+    #[must_use]
+    pub fn channel_rules(&self) -> super::VirtualDesktopsChannelRules {
+        super::VirtualDesktopsChannelRules::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// The virtual desktops the caller owns in one environment, with whether each
     /// can be opened now.
     ///
@@ -61,12 +67,8 @@ impl VirtualDesktops {
 
     /// Opens a Bluewarp session on the caller's own desktop.
     ///
-    /// Every check runs first, in ADR-0078's order with the Bluewarp steps
-    /// (build contract 1.9, ADR-0097). The session is written and its `Authorized` audit
-    /// row acknowledged, the relay ticket registered, and only then the
-    /// 60-second token signed. The token is bound to the key whose thumbprint the
-    /// body names and is verified by the desktop's host; there is no username and
-    /// no password. Never cached.
+    /// The token lasts 60 seconds. It is bound to the key whose thumbprint the body names and is
+    /// verified by the desktop's host; there is no username and no password. Never cached.
     ///
     /// `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions`.
     ///
@@ -90,11 +92,9 @@ impl VirtualDesktops {
 
     /// Renews the caller's running Bluewarp session.
     ///
-    /// Re-runs the mint's checks (membership and permission by the route's
-    /// guards; feature, desktop, owner, transport, recording, quarantine here) and
-    /// signs a token with the same session, key, hard end and host, whose grants
-    /// can only narrow. A refusal answers its code and the host then ends the
-    /// session when its lease runs out. Never cached.
+    /// Runs the same checks as the creation of the session. The new token keeps the session,
+    /// its end and its host, and its rights can only narrow. A refusal answers its code, and
+    /// the session ends when its lease runs out.
     ///
     /// `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions/{session_id}/renew`.
     ///
@@ -112,6 +112,37 @@ impl VirtualDesktops {
         .with_styled_path_param("organization_id", organization_id, "simple", false)
             .with_styled_path_param("instance_id", instance_id, "simple", false)
             .with_styled_path_param("session_id", session_id, "simple", false)
+            .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Turns channels off on an existing desktop, for good.
+    ///
+    /// `{"clipboard": false}`, `{"file_transfer": false}` (which also turns the
+    /// shared folder off) or both. A desktop can only turn a channel off: nothing
+    /// turns it back on, whatever the organization's channel rule says. The
+    /// desktop does not restart; its next session gets the change, and a running
+    /// session at its next renewal, within about two minutes. Turning off what is
+    /// already off changes nothing and answers the same. Audited
+    /// (`virtual_machine_change`, action `desktop_channels_opted_out`) before it is
+    /// made.
+    ///
+    /// `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop/channels`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 422, 500, 503).
+    pub fn update_organization_virtual_machine_desktop_channels(
+        &self,
+        organization_id: uuid::Uuid,
+        instance_id: uuid::Uuid,
+        opt_out_of_desktop_channels_body: crate::models::OptOutOfDesktopChannelsBody,
+    ) -> crate::api::Call<crate::models::VirtualMachineDesktopResponse> {
+        crate::request::Request::new(http::Method::PATCH, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop/channels")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("instance_id", instance_id, "simple", false)
+            .with_body_param(opt_out_of_desktop_channels_body)
             .with_options(&self.options)
         .json(&self.cfg)
     }

@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{draft_spec::DraftSpec, next_version::NextVersion, release_mode::ReleaseMode};
 
-/// What a new product starts from (ADR-0060 D13.2, the v4 journey's New product).
+/// What a new product starts from.
 #[derive(Clone, Debug, PartialEq)]
 pub struct NodeSeed {
     /// The later versions the person chose not to build yet ("Choose a first version"): kept with

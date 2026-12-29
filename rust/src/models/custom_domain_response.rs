@@ -9,16 +9,16 @@ pub struct CustomDomainResponse {
 
     pub fqdn: String,
 
-    /// Operator-supplied explanation for every non-`ready` state.
+    /// Platform-supplied explanation for every non-`ready` state.
     pub message: Option<String>,
 
-    /// Addresses this FQDN currently resolves to, as last observed by the operator.
+    /// Addresses this FQDN currently resolves to, as last observed by the platform.
     /// Populated when the entry is stuck in `pendingDns`.
     pub observed_addresses: Option<Vec<String>>,
 
-    /// Per-domain lifecycle from `status.customDomains[]`. One of
-    /// `pendingVerification`, `conflict`, `pendingDns`, `provisioning`, `ready`,
-    /// `error`. `None` until the operator has reconciled this entry.
+    /// Per-domain lifecycle from `status.customDomains[]`. One of `pendingVerification`,
+    /// `conflict`, `pendingDns`, `provisioning`, `ready`, `error`. Absent until the platform has
+    /// handled this entry.
     pub state: Option<String>,
 
     /// IPv4 address the user must point this FQDN at with an `A` record.

@@ -4,9 +4,6 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// Outcome of the latest attempt to e-mail an invitation.
-///
-/// Records *our* attempt only: `sent` means the SMTP relay accepted the
-/// message, not that it reached the mailbox (bounces are not tracked).
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum InvitationEmailStatus {

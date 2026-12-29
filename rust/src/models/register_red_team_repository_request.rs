@@ -15,7 +15,7 @@ pub struct RegisterRedTeamRepositoryRequest {
     /// allows an anonymous clone; always required on the in-cluster forge.
     pub scm_secret_id: Option<Option<uuid::Uuid>>,
 
-    /// The branch whose runs build the environment's findings (D9).
+    /// The branch whose runs build the environment's findings.
     pub tracked_ref: String,
 
     /// The clone URL: `https://…` with no userinfo, query or fragment

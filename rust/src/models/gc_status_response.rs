@@ -4,8 +4,8 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct GcStatusResponse {
-    /// Result of the most-recent GC job: `"WaitingForBackup"`, `"Running"`,
-    /// `"Succeeded"`, or `"Failed"`. `null` until the first GC run is recorded.
+    /// Result of the most-recent GC job: `"WaitingForBackup"`,
+    /// `"WaitingForReadOnly"`, `"Running"`, `"Succeeded"`, or `"Failed"`. `null` until the first GC run is recorded.
     pub last_gc_result: Option<String>,
 
     /// RFC3339 timestamp of the most-recent GC job's completion (or creation
@@ -13,7 +13,7 @@ pub struct GcStatusResponse {
     pub last_gc_time: Option<String>,
 
     /// Active cron schedule (5-field). Falls back to `"0 3 * * *"` when not
-    /// set on the spec — matches the operator default.
+    /// set on the spec — matches the platform default.
     pub schedule: String,
 
     /// Whether the daily GC CronJob is suspended. `false` when not set on the spec.

@@ -1,19 +1,16 @@
 // this file is @generated
 
 /// Reference to a ContainerApp that has a custom domain under this apex.
-///
-/// Populated by walking the org namespace's ContainerApps and matching FQDNs that
-/// fall under the apex. Empty in list responses; populated on detail.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AppUsageRef {
-    /// Console DB id of the ContainerApp. `None` before the operator's first reconcile.
+    /// Console id of the container app. Absent until the platform has registered it.
     pub container_app_id: Option<uuid::Uuid>,
 
     /// Specific FQDN under this apex declared on the ContainerApp's `customDomains`.
     pub fqdn: String,
 
-    /// Container app slug (also the CRD name in the org namespace).
+    /// Slug of the container app.
     pub name: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

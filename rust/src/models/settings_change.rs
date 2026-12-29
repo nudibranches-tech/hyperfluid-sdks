@@ -4,7 +4,7 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct SettingsChange {
-    /// A key of [`rule`].
+    /// A key of `rule`.
     pub field: String,
 
     pub from: Option<String>,

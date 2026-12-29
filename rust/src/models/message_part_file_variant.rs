@@ -24,6 +24,11 @@ pub struct MessagePartFileVariant {
     /// MIME type as opencode recorded it (e.g. `image/png`).
     pub mime: String,
 
+    /// Where the console wrote the file in the sandbox, for a file the
+    /// turn's model could not read natively. Its content is then served
+    /// from the sandbox while it runs.
+    pub path: Option<String>,
+
     /// Decoded size in bytes, when the content is embedded.
     pub size: Option<i64>,
 
@@ -41,6 +46,7 @@ impl MessagePartFileVariant {
             id: None,
             kind: "file".into(),
             mime: mime.into(),
+            path: None,
             size: None,
             extra: serde_json::Map::new(),
         }
@@ -55,7 +61,8 @@ impl crate::models::codec::Decode for MessagePartFileVariant {
         let field_2 = fields.optional("id")?;
         let field_3 = fields.required("kind")?;
         let field_4 = fields.required("mime")?;
-        let field_5 = fields.optional("size")?;
+        let field_5 = fields.optional("path")?;
+        let field_6 = fields.optional("size")?;
         let rest = fields.rest()?;
         Ok(Self {
             embedded: field_0,
@@ -63,7 +70,8 @@ impl crate::models::codec::Decode for MessagePartFileVariant {
             id: field_2,
             kind: field_3,
             mime: field_4,
-            size: field_5,
+            path: field_5,
+            size: field_6,
             extra: rest,
         })
     }
@@ -79,6 +87,7 @@ impl crate::models::codec::Encode for MessagePartFileVariant {
         crate::models::codec::put_some(out, "id", &self.id)?;
         out.put("kind", &self.kind)?;
         out.put("mime", &self.mime)?;
+        crate::models::codec::put_some(out, "path", &self.path)?;
         crate::models::codec::put_some(out, "size", &self.size)?;
         crate::models::codec::flatten(out, &self.extra)
     }

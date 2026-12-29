@@ -1,5 +1,5 @@
 // this file is @generated
-use super::permission_level::PermissionLevel;
+use super::airflow_connection_permission_level::AirflowConnectionPermissionLevel;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateAirflowConnectionRequest {
@@ -8,27 +8,6 @@ pub struct CreateAirflowConnectionRequest {
 
     /// The Trino catalog every session on the connection opens against.
     /// REQUIRED with `trino_ref`, and refused with either other target.
-    ///
-    /// The session **default** for unqualified table names, and not a scope:
-    /// OPA decides every statement against the catalog of the table being
-    /// touched, so a DAG that writes `other_catalog.schema.table` in full
-    /// reaches it, bounded by the grants the environment's service account
-    /// already holds. Two connections on one dock naming different catalogs
-    /// therefore carry identical authority — this field is ergonomics, not
-    /// isolation.
-    ///
-    /// Required rather than defaulted because `TrinoHook` falls back to
-    /// `catalog="hive"`, which exists on no Hyperfluid dock: a row without one
-    /// aims every query at something that is not there. The platform cannot
-    /// pick for the user either — a dock carries as many catalogs as the harbor
-    /// has data containers.
-    ///
-    /// The charset is the CRD's own (`^[A-Za-z0-9_-]{1,63}$`) because the value
-    /// leaves as the `X-Trino-Catalog` header, and it is answered here with a
-    /// `400` rather than deferred to the Kubernetes API server: a `catalog`
-    /// the CEL rule refuses — `hive.default`, say, which is what a caller
-    /// reaching for `catalog.schema` writes first — comes back as a field
-    /// error naming the rule instead of an opaque failure.
     pub catalog: Option<Option<String>>,
 
     pub conn_id: String,
@@ -38,7 +17,7 @@ pub struct CreateAirflowConnectionRequest {
     /// and which one it is decides the connection's type.
     pub managed_postgresql_ref: Option<Option<String>>,
 
-    pub permission_level: Option<Option<PermissionLevel>>,
+    pub permission_level: Option<Option<AirflowConnectionPermissionLevel>>,
 
     /// Name of the Trino `DataDock` to connect to, for a Trino connection.
     /// Requires `catalog` beside it.
@@ -107,7 +86,10 @@ impl CreateAirflowConnectionRequest {
 
     /// Sets `permission_level`.
     #[must_use]
-    pub fn permission_level(mut self, permission_level: impl Into<PermissionLevel>) -> Self {
+    pub fn permission_level(
+        mut self,
+        permission_level: impl Into<AirflowConnectionPermissionLevel>,
+    ) -> Self {
         self.permission_level = Some(Some(permission_level.into()));
         self
     }

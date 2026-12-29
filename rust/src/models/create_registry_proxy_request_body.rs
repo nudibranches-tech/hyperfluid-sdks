@@ -1,5 +1,5 @@
 // this file is @generated
-use super::mirror_body::MirrorBody;
+use super::{mirror_body::MirrorBody, workload_egress::WorkloadEgress};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateRegistryProxyRequestBody {
@@ -8,6 +8,8 @@ pub struct CreateRegistryProxyRequestBody {
     /// The caller must be allowed to read it, and the upstream must be
     /// `https://`. Absent: anonymous pulls.
     pub credentials_secret: Option<Option<String>>,
+
+    pub egress: Option<Option<WorkloadEgress>>,
 
     pub mirror: Option<Option<MirrorBody>>,
 
@@ -34,6 +36,7 @@ impl CreateRegistryProxyRequestBody {
     pub fn new(name: impl Into<String>, remote_url: impl Into<String>) -> Self {
         Self {
             credentials_secret: None,
+            egress: None,
             mirror: None,
             name: name.into(),
             outbound_no_proxy: None,
@@ -54,6 +57,20 @@ impl CreateRegistryProxyRequestBody {
     #[must_use]
     pub fn clear_credentials_secret(mut self) -> Self {
         self.credentials_secret = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -104,19 +121,21 @@ impl crate::models::codec::Decode for CreateRegistryProxyRequestBody {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.nullable("credentials_secret")?;
-        let field_1 = fields.nullable("mirror")?;
-        let field_2 = fields.required("name")?;
-        let field_3 = fields.nullable("outbound_no_proxy")?;
-        let field_4 = fields.nullable("outbound_proxy_url")?;
-        let field_5 = fields.required("remote_url")?;
+        let field_1 = fields.nullable("egress")?;
+        let field_2 = fields.nullable("mirror")?;
+        let field_3 = fields.required("name")?;
+        let field_4 = fields.nullable("outbound_no_proxy")?;
+        let field_5 = fields.nullable("outbound_proxy_url")?;
+        let field_6 = fields.required("remote_url")?;
         let rest = fields.rest()?;
         Ok(Self {
             credentials_secret: field_0,
-            mirror: field_1,
-            name: field_2,
-            outbound_no_proxy: field_3,
-            outbound_proxy_url: field_4,
-            remote_url: field_5,
+            egress: field_1,
+            mirror: field_2,
+            name: field_3,
+            outbound_no_proxy: field_4,
+            outbound_proxy_url: field_5,
+            remote_url: field_6,
             extra: rest,
         })
     }
@@ -128,6 +147,7 @@ impl crate::models::codec::Encode for CreateRegistryProxyRequestBody {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "credentials_secret", &self.credentials_secret)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "mirror", &self.mirror)?;
         out.put("name", &self.name)?;
         crate::models::codec::put_some(out, "outbound_no_proxy", &self.outbound_no_proxy)?;

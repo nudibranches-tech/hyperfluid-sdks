@@ -12,8 +12,8 @@ pub struct DropReasonCount {
     /// The reason is a policy denial: the drop a missing link causes.
     pub policy_denied: bool,
 
-    /// Cilium's own value; the UI translates the ones it knows and shows the
-    /// raw value otherwise.
+    /// The reason as the network layer names it. A client translates the ones it knows and shows
+    /// the raw value otherwise.
     pub reason: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

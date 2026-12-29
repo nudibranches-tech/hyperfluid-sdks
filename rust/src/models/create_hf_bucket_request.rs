@@ -12,7 +12,7 @@ pub struct CreateHfBucketRequest {
     pub lifecycle: Option<Option<Vec<LifecycleRuleInput>>>,
 
     /// On an `s3`-driver zone this is the suffix only: the console prepends
-    /// the organization's prefix (ADR-0048 D6) before anything is created.
+    /// the organization's prefix before anything is created.
     pub name: String,
 
     pub object_lock: Option<Option<ObjectLockInput>>,
@@ -20,12 +20,12 @@ pub struct CreateHfBucketRequest {
     /// Per-bucket quota in GB, at least 1. Omit it to take the organization's
     /// default per-bucket quota on the zone. A quota above the ceiling of the
     /// organization's grant on the zone's backend is refused (403), never
-    /// lowered (ADR-0048 D4).
+    /// lowered.
     pub quota_gb: Option<Option<i32>>,
 
-    /// Data classification (ADR-0048 D3, decision 13). `High` is refused when
+    /// Data classification. `High` is refused when
     /// the zone's resolved backend perimeter is `Outside` the customer's
-    /// certified perimeter. `None` means "unset / low default".
+    /// certified perimeter. Absent means "unset / low default".
     pub sensitivity: Option<Option<String>>,
 
     /// Bucket tags. Omitted or empty writes nothing. Needs `bucket:update`.

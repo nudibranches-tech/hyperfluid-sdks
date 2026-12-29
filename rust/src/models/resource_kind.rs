@@ -6,14 +6,6 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 /// Which monitoring target family a rule watches. One variant per
 /// `MonitoringTarget`, because that is what decides how `resource_ref` is
 /// resolved into a live target at evaluation time.
-///
-/// ## `resource_ref` spellings
-/// Every kind but one stores a single identifier: a resource UUID, or — for
-/// [`ResourceKind::Model`] — the ISVC name (its namespace is derived from the
-/// org itself). [`ResourceKind::GithubRunnerPool`] is the exception and stores
-/// `"{harbor_id}/{pool_name}"`, because a CI Farm pool has no row and no id of
-/// its own: it is keyed by the harbor that owns it plus its `metadata.name`,
-/// and the pool name alone is not unique across an org's harbors.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ResourceKind {
@@ -27,6 +19,9 @@ pub enum ResourceKind {
     DevWorkstation,
     GithubRunnerPool,
     ScheduledQuery,
+    StreamConnector,
+    FlinkDeployment,
+    KafkaReplication,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -46,6 +41,9 @@ impl ResourceKind {
             Self::DevWorkstation => "dev_workstation",
             Self::GithubRunnerPool => "github_runner_pool",
             Self::ScheduledQuery => "scheduled_query",
+            Self::StreamConnector => "stream_connector",
+            Self::FlinkDeployment => "flink_deployment",
+            Self::KafkaReplication => "kafka_replication",
             Self::Unknown(value) => value,
         }
     }
@@ -64,6 +62,9 @@ impl From<&str> for ResourceKind {
             "dev_workstation" => Self::DevWorkstation,
             "github_runner_pool" => Self::GithubRunnerPool,
             "scheduled_query" => Self::ScheduledQuery,
+            "stream_connector" => Self::StreamConnector,
+            "flink_deployment" => Self::FlinkDeployment,
+            "kafka_replication" => Self::KafkaReplication,
             other => Self::Unknown(other.to_owned()),
         }
     }

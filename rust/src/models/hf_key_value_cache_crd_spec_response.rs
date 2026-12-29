@@ -1,20 +1,25 @@
 // this file is @generated
-use super::resource_requirements_spec::ResourceRequirementsSpec;
+use super::{
+    resource_requirements_spec::ResourceRequirementsSpec, workload_egress::WorkloadEgress,
+    workload_egress_status::WorkloadEgressStatus,
+};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct HfKeyValueCacheCrdSpecResponse {
+    pub egress: Option<WorkloadEgress>,
+
+    pub egress_status: Option<WorkloadEgressStatus>,
+
     pub image: String,
 
     pub maxmemory: Option<String>,
 
     pub maxmemory_policy: Option<String>,
 
-    /// Whether port forwarding (`spec.portForward`, ADR-0062) is on for this
-    /// cache: principals holding `hf_key_value_cache:port_forward` on it can
-    /// open a tunnel to its port. Tunnels open only while the platform's rules
-    /// allow them too (`port_forward_allowed`). Absent (an older console)
-    /// reads as off.
+    /// Whether port forwarding (`spec.portForward`) is on for this cache: principals holding
+    /// `hf_key_value_cache:port_forward` on it can open a tunnel to its port. Tunnels open only
+    /// while the platform's rules allow them too (`port_forward_allowed`). Absent reads as off.
     pub port_forward: Option<bool>,
 
     /// Whether the platform allows port forwarding for this cache's
@@ -36,6 +41,8 @@ impl HfKeyValueCacheCrdSpecResponse {
     #[must_use]
     pub fn new(image: impl Into<String>) -> Self {
         Self {
+            egress: None,
+            egress_status: None,
             image: image.into(),
             maxmemory: None,
             maxmemory_policy: None,
@@ -50,20 +57,24 @@ impl HfKeyValueCacheCrdSpecResponse {
 impl crate::models::codec::Decode for HfKeyValueCacheCrdSpecResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("image")?;
-        let field_1 = fields.optional("maxmemory")?;
-        let field_2 = fields.optional("maxmemory_policy")?;
-        let field_3 = fields.optional("port_forward")?;
-        let field_4 = fields.optional("port_forward_allowed")?;
-        let field_5 = fields.optional("resources")?;
+        let field_0 = fields.optional("egress")?;
+        let field_1 = fields.optional("egress_status")?;
+        let field_2 = fields.required("image")?;
+        let field_3 = fields.optional("maxmemory")?;
+        let field_4 = fields.optional("maxmemory_policy")?;
+        let field_5 = fields.optional("port_forward")?;
+        let field_6 = fields.optional("port_forward_allowed")?;
+        let field_7 = fields.optional("resources")?;
         let rest = fields.rest()?;
         Ok(Self {
-            image: field_0,
-            maxmemory: field_1,
-            maxmemory_policy: field_2,
-            port_forward: field_3,
-            port_forward_allowed: field_4,
-            resources: field_5,
+            egress: field_0,
+            egress_status: field_1,
+            image: field_2,
+            maxmemory: field_3,
+            maxmemory_policy: field_4,
+            port_forward: field_5,
+            port_forward_allowed: field_6,
+            resources: field_7,
             extra: rest,
         })
     }
@@ -74,6 +85,8 @@ impl crate::models::codec::Encode for HfKeyValueCacheCrdSpecResponse {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
+        crate::models::codec::put_some(out, "egress_status", &self.egress_status)?;
         out.put("image", &self.image)?;
         crate::models::codec::put_some(out, "maxmemory", &self.maxmemory)?;
         crate::models::codec::put_some(out, "maxmemory_policy", &self.maxmemory_policy)?;

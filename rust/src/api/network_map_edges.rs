@@ -69,9 +69,8 @@ impl NetworkMapEdges {
 
     /// Cut an edge: revoke the access it represents.
     ///
-    /// Writes the cut on the Hyperfluid object that declares the access (a
-    /// `ContainerApp`'s public ingress or internet egress, a `ServiceLink`); the
-    /// operator reconciles it. Needs the write permission on that resource.
+    /// The cut is written on the resource that declares the access (a container app's public ingress or
+    /// internet egress, a service link). Needs the write permission on that resource.
     ///
     /// `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/cut`.
     ///

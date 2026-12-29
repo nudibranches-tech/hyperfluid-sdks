@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// The release sign-off (ADR-0060 D13.5, "Validation" on the canvas): an approval of layer
+/// The release sign-off: an approval of layer
 /// `release` on its `content_hash`, given while it runs on Staging. It may accept known failures.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -8,8 +8,7 @@ pub struct SignOffView {
     /// The failing Examples the sign-off accepts ("1 failing: E-12, fix in C-215").
     pub accepted_failing: Vec<String>,
 
-    /// The Examples no Staging check ran, accepted explicitly by the person who signed off
-    /// (decision D9 of the UX revision).
+    /// The Examples no Staging check ran, accepted explicitly by the person who signed off.
     pub accepted_unchecked: Option<Vec<String>>,
 
     pub at: chrono::DateTime<chrono::Utc>,

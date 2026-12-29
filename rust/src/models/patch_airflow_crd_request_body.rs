@@ -7,7 +7,7 @@ pub struct PatchAirflowCrdRequestBody {
     /// clears them. Platform-owned keys are refused with a 400 listing them.
     pub config: Option<Option<std::collections::HashMap<String, String>>>,
 
-    /// Optional description (DB-only, not stored in the CRD).
+    /// Optional description.
     pub description: Option<Option<String>>,
 
     pub egress: Option<Option<AirflowEgressRequest>>,
@@ -28,7 +28,7 @@ pub struct PatchAirflowCrdRequestBody {
     /// Sleep mode: scale all components to 0.
     pub sleep_mode: Option<Option<bool>>,
 
-    /// User-defined tags (DB-only, not stored in the CRD).
+    /// User-defined tags.
     pub tags: Option<Option<Vec<String>>>,
 
     /// Replace the task namespace's `count/pods` ceiling. Omitted = unchanged;

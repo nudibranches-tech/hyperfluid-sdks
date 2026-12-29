@@ -8,6 +8,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum CodeSessionActivityDto {
     Working,
     Waiting,
+    Background,
     Idle,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
@@ -20,6 +21,7 @@ impl CodeSessionActivityDto {
         match self {
             Self::Working => "working",
             Self::Waiting => "waiting",
+            Self::Background => "background",
             Self::Idle => "idle",
             Self::Unknown(value) => value,
         }
@@ -31,6 +33,7 @@ impl From<&str> for CodeSessionActivityDto {
         match value {
             "working" => Self::Working,
             "waiting" => Self::Waiting,
+            "background" => Self::Background,
             "idle" => Self::Idle,
             other => Self::Unknown(other.to_owned()),
         }

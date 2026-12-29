@@ -2,7 +2,7 @@
 use super::red_team_schedule_disabled_log::RedTeamScheduleDisabledLog;
 
 /// A Red Team schedule was disabled because its owner no longer holds
-/// `red_team:manage` on its environment (ADR-0066 D8, LIF-7).
+/// `red_team:manage` on its environment.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventRedTeamScheduleDisabledVariant {

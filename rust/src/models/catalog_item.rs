@@ -20,7 +20,7 @@ pub struct CatalogItem {
 
     pub name: String,
 
-    /// Optional one-click scan prompt the dashboard layouts send. `None` for
+    /// Optional one-click scan prompt the dashboard layouts send. Absent for
     /// the built-ins (they use their own baked-in prompt).
     pub scan_prompt: Option<String>,
 

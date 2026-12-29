@@ -1,7 +1,7 @@
 // this file is @generated
 use super::argocd_connection_changed_log::ArgocdConnectionChangedLog;
 
-/// The organization's Argo CD connection was created, changed or removed (ADR-0081).
+/// The organization's Argo CD connection was created, changed or removed.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventArgocdConnectionChangedVariant {

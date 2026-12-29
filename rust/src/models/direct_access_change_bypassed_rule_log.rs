@@ -21,6 +21,11 @@ pub struct DirectAccessChangeBypassedRuleLog {
 
     pub rule_key: String,
 
+    /// The change passed because no request for it could ever be decided: the
+    /// organization had too few eligible approvers besides the actor. Absent when the organization lets such
+    /// changes through and reports them (`allow_and_report`).
+    pub rule_unsatisfiable: Option<bool>,
+
     pub scope_path: Option<String>,
 
     pub target_principal_id: uuid::Uuid,
@@ -49,6 +54,7 @@ impl DirectAccessChangeBypassedRuleLog {
             required_approvals,
             role_id: None,
             rule_key: rule_key.into(),
+            rule_unsatisfiable: None,
             scope_path: None,
             target_principal_id,
             target_principal_type: target_principal_type.into(),
@@ -67,9 +73,10 @@ impl crate::models::codec::Decode for DirectAccessChangeBypassedRuleLog {
         let field_4 = fields.required("required_approvals")?;
         let field_5 = fields.optional("role_id")?;
         let field_6 = fields.required("rule_key")?;
-        let field_7 = fields.optional("scope_path")?;
-        let field_8 = fields.required("target_principal_id")?;
-        let field_9 = fields.required("target_principal_type")?;
+        let field_7 = fields.optional("rule_unsatisfiable")?;
+        let field_8 = fields.optional("scope_path")?;
+        let field_9 = fields.required("target_principal_id")?;
+        let field_10 = fields.required("target_principal_type")?;
         let rest = fields.rest()?;
         Ok(Self {
             actor_user_id: field_0,
@@ -79,9 +86,10 @@ impl crate::models::codec::Decode for DirectAccessChangeBypassedRuleLog {
             required_approvals: field_4,
             role_id: field_5,
             rule_key: field_6,
-            scope_path: field_7,
-            target_principal_id: field_8,
-            target_principal_type: field_9,
+            rule_unsatisfiable: field_7,
+            scope_path: field_8,
+            target_principal_id: field_9,
+            target_principal_type: field_10,
             extra: rest,
         })
     }
@@ -99,6 +107,7 @@ impl crate::models::codec::Encode for DirectAccessChangeBypassedRuleLog {
         out.put("required_approvals", &self.required_approvals)?;
         crate::models::codec::put_some(out, "role_id", &self.role_id)?;
         out.put("rule_key", &self.rule_key)?;
+        crate::models::codec::put_some(out, "rule_unsatisfiable", &self.rule_unsatisfiable)?;
         crate::models::codec::put_some(out, "scope_path", &self.scope_path)?;
         out.put("target_principal_id", &self.target_principal_id)?;
         out.put("target_principal_type", &self.target_principal_type)?;

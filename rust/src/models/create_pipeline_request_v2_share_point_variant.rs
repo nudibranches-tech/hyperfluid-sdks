@@ -8,7 +8,7 @@ use super::{
 /// SharePoint: download files from a SharePoint document library into S3
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreatePipelineRequestV2SharePointVariant {
-    /// HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+    /// Name of the destination bucket (must be Ready). Exactly one of `bucket_name` and
     /// `external_destination` is required.
     pub bucket_name: Option<Option<String>>,
 

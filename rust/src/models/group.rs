@@ -1,8 +1,7 @@
 // this file is @generated
 
-/// A named, org-scoped collection of principals. Binding an access level to a
-/// group (a [`Grant`] with `principal_type = "group"` and `principal_id` = this
-/// id) applies that access to every member, resolved through the OPA projection.
+/// A named, org-scoped collection of principals. A grant whose `principal_type` is `group` and
+/// whose `principal_id` is this id applies to every member.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct Group {

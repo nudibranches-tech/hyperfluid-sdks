@@ -1,7 +1,7 @@
 // this file is @generated
 
-/// The request the operator will answer: `status.dagsRefresh.requestedAt` of
-/// the CRD read carries this same value once the run has started.
+/// The accepted refresh request: `status.dagsRefresh.requestedAt` carries this same value once the
+/// refresh has started.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct RefreshAirflowDagsResponse {

@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Which way (if any) this app's measured CPU usage diverges from its
-/// current plan — the banner variant for #3636's advisory surface.
+/// Whether this app's measured CPU usage is above or below what its current plan guarantees.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum RightsizingDirection {

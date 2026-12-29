@@ -1,7 +1,6 @@
 // this file is @generated
 
-/// The requester replaced an open request with a new one (ADR-0077 cycle 2,
-/// B10). The old request is closed `cancelled`; nothing approved on it carries
+/// The requester replaced an open request with a new one. The old request is closed `cancelled`; nothing approved on it carries
 /// over. Reasons are free text and are not copied here.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

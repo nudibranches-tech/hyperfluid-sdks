@@ -86,7 +86,7 @@ impl WorkstationTemplates {
             .json(&self.cfg)
     }
 
-    /// Get a single workstation template by its CRD name.
+    /// Get a workstation template by name.
     ///
     /// `GET /api/workstation-templates/{name}`.
     ///

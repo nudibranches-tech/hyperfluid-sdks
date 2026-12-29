@@ -1,8 +1,7 @@
 // this file is @generated
 
 /// A single volume-histogram bucket — a line count for one fixed time bucket.
-/// Powers the logs explorer's volume-over-time bar chart above the entries
-/// (ADR-0020). Unlike the sources facet, the histogram DOES reflect the active
+/// Powers the logs explorer's volume-over-time bar chart above the entries. Unlike the sources facet, the histogram DOES reflect the active
 /// search/level/pod/container filters and the query window.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

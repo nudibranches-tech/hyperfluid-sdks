@@ -10,6 +10,7 @@ pub enum AiUsagePrincipalType {
     ApiKey,
     ServiceAccount,
     User,
+    Peer,
     Unknown,
     /// A value this version of the SDK does not know yet.
     Other(String),
@@ -23,6 +24,7 @@ impl AiUsagePrincipalType {
             Self::ApiKey => "api_key",
             Self::ServiceAccount => "service_account",
             Self::User => "user",
+            Self::Peer => "peer",
             Self::Unknown => "unknown",
             Self::Other(value) => value,
         }
@@ -35,6 +37,7 @@ impl From<&str> for AiUsagePrincipalType {
             "api_key" => Self::ApiKey,
             "service_account" => Self::ServiceAccount,
             "user" => Self::User,
+            "peer" => Self::Peer,
             "unknown" => Self::Unknown,
             other => Self::Other(other.to_owned()),
         }

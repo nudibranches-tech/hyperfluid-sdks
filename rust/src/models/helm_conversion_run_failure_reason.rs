@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Why a run ended `Failed` (§1.9). Stored on the console row as
-/// `failure_reason`, and the key of the console's `failure.<reason>` copy.
+/// Why a run ended `Failed`.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum HelmConversionRunFailureReason {

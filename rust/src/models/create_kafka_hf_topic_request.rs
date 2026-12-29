@@ -8,7 +8,7 @@ pub struct CreateKafkaHfTopicRequest {
 
     pub partitions: Option<i32>,
 
-    /// `None` = inherit the owning KafkaHFService's `replication_factor`.
+    /// Absent = inherit the owning KafkaHFService's `replication_factor`.
     pub replicas: Option<Option<i32>>,
 
     /// Properties this version of the SDK does not know, sent back as received.

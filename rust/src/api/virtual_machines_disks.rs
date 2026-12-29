@@ -10,8 +10,7 @@ use crate::{error::Result, models::*, Configuration};
 pub struct VirtualMachinesDisksDetachOptions {
     /// Why the disk of a desktop that is not yours is detached (1 to 500
     /// characters). Required when the virtual machine is a desktop and the
-    /// caller is not its owner, where the change is break-glass (ADR-0078,
-    /// C-BG-1) and is audited with it; ignored otherwise.
+    /// caller is not its owner, where the change is break-glass and is audited with it; ignored otherwise.
     pub reason: Option<String>,
     /// `restart` (absent) stages the detach until the next restart; `now`
     /// detaches it from a running guest at once and applies every other

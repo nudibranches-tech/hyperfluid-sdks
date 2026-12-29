@@ -1,10 +1,8 @@
 // this file is @generated
 use super::workstation_preview_session_log::WorkstationPreviewSessionLog;
 
-/// A preview session was opened into a workstation while the organization
-/// was in audit mode with `PreviewPosture::Record`. Records that an
-/// unrecorded interactive channel was available, and for how long, which
-/// is the fact a reviewer needs even without its contents.
+/// A preview session was opened into a workstation while the organization was in audit mode. It
+/// records that an unrecorded interactive channel was available, and for how long.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventWorkstationPreviewSessionVariant {

@@ -2,12 +2,9 @@
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct UpdateDataDockInternetExposureRequestBody {
-    /// `false` prunes the public Trino Ingress: the URL the console and
-    /// `hfctl data-docks connect` hand out is cleared on the operator's next
-    /// reconcile, and native clients (JDBC, DBeaver, the Trino CLI) can no
-    /// longer reach the coordinator from outside the cluster — Bifrost and every
-    /// in-cluster consumer are unaffected, they use the Service address. `true`
-    /// restores it.
+    /// `false` removes the public Trino endpoint: native clients (JDBC, DBeaver,
+    /// the Trino CLI) can no longer connect from outside the platform. Bifrost and
+    /// the platform's own consumers are unaffected. `true` restores it.
     pub expose_to_internet: bool,
 
     /// Properties this version of the SDK does not know, sent back as received.

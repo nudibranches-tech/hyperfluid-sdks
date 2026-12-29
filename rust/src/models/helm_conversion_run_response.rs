@@ -11,7 +11,7 @@ use super::{
 };
 
 /// A run, as the console reports it. Ids, enums, timestamps, counts and what
-/// the operator reported; the ledger and the validation errors are the two
+/// the platform reported; the ledger and the validation errors are the two
 /// pieces of text that came from the pod.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -22,7 +22,8 @@ pub struct HelmConversionRunResponse {
 
     pub chart_path: String,
 
-    /// The bundle was converted against another CRD copy than this console's.
+    /// The bundle was converted against another version of the platform's resource definitions than
+    /// this console's.
     pub crd_skew: Option<bool>,
 
     pub created_at: chrono::DateTime<chrono::Utc>,
@@ -48,14 +49,14 @@ pub struct HelmConversionRunResponse {
     /// The model the environment chose, if it did.
     pub model: Option<String>,
 
-    /// The concrete model the operator resolved.
+    /// The concrete model the platform resolved.
     pub model_resolved: Option<String>,
 
     pub organization_id: uuid::Uuid,
 
     pub output_dir: String,
 
-    /// The operator's last reported phase.
+    /// The platform's last reported phase.
     pub phase: Option<String>,
 
     pub r#ref: String,

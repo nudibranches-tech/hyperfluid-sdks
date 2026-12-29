@@ -1,8 +1,8 @@
 // this file is @generated
 use super::volume_backup_input::VolumeBackupInput;
 
-/// Partial update of a workstation's inference settings. Every field is
-/// optional; only present fields are applied to the CR `spec.inference`.
+/// Partial update of a workstation's inference settings. Every field is optional; only present
+/// fields are applied.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateDevWorkstationRequest {
     /// Provider-qualified opencode model id to default to. When present (even

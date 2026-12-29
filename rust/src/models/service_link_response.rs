@@ -1,8 +1,7 @@
 // this file is @generated
 use super::{harbor_ref::HarborRef, service_link_port::ServiceLinkPort, service_ref::ServiceRef};
 
-/// A service link as surfaced to the console UI. Built directly from the CRD —
-/// there is no database row (links are pure custom resources).
+/// A service link as surfaced to the console UI.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ServiceLinkResponse {
@@ -10,14 +9,14 @@ pub struct ServiceLinkResponse {
 
     pub harbor: HarborRef,
 
-    /// The CRD object name (also the link's identifier within a harbor).
+    /// Name of the link, its identifier within an environment. Empty when the caller may not read
+    /// one of the two ends, since it can spell it.
     pub name: String,
 
-    /// The `(port, protocol)` pairs the operator opened for this link; empty
-    /// until it has reconciled.
+    /// The `(port, protocol)` pairs opened for this link; empty until the link is applied.
     pub ports: Vec<ServiceLinkPort>,
 
-    /// Aggregate readiness from the CRD status conditions.
+    /// Whether the link is ready.
     pub ready: bool,
 
     pub target: ServiceRef,

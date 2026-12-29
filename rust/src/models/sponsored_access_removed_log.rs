@@ -1,7 +1,7 @@
 // this file is @generated
 
 /// A request-born grant of a service account was removed because its sponsor
-/// does not hold the access it gives (ADR-0077 cycle 2, B18).
+/// does not hold the access it gives.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct SponsoredAccessRemovedLog {

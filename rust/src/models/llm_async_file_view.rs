@@ -18,7 +18,12 @@ pub struct LlmAsyncFileView {
 
     pub expires_at: chrono::DateTime<chrono::Utc>,
 
+    /// Empty when `filename_sealed`.
     pub filename: String,
+
+    /// The name is sealed (a file that requires `hds`): only the gateway can open it, so `filename`
+    /// is empty and the console shows it as protected.
+    pub filename_sealed: Option<bool>,
 
     pub id: uuid::Uuid,
 
@@ -70,6 +75,7 @@ impl LlmAsyncFileView {
             deleted_at: None,
             expires_at,
             filename: filename.into(),
+            filename_sealed: None,
             id,
             job_id: None,
             line_count: None,
@@ -95,16 +101,17 @@ impl crate::models::codec::Decode for LlmAsyncFileView {
         let field_4 = fields.optional("deleted_at")?;
         let field_5 = fields.required("expires_at")?;
         let field_6 = fields.required("filename")?;
-        let field_7 = fields.required("id")?;
-        let field_8 = fields.optional("job_id")?;
-        let field_9 = fields.optional("line_count")?;
-        let field_10 = fields.required("organization_id")?;
-        let field_11 = fields.required("public_id")?;
-        let field_12 = fields.optional("purged_at")?;
-        let field_13 = fields.required("purpose")?;
-        let field_14 = fields.required("site")?;
-        let field_15 = fields.required("state")?;
-        let field_16 = fields.optional("uploaded_at")?;
+        let field_7 = fields.optional("filename_sealed")?;
+        let field_8 = fields.required("id")?;
+        let field_9 = fields.optional("job_id")?;
+        let field_10 = fields.optional("line_count")?;
+        let field_11 = fields.required("organization_id")?;
+        let field_12 = fields.required("public_id")?;
+        let field_13 = fields.optional("purged_at")?;
+        let field_14 = fields.required("purpose")?;
+        let field_15 = fields.required("site")?;
+        let field_16 = fields.required("state")?;
+        let field_17 = fields.optional("uploaded_at")?;
         let rest = fields.rest()?;
         Ok(Self {
             api_key_id: field_0,
@@ -114,16 +121,17 @@ impl crate::models::codec::Decode for LlmAsyncFileView {
             deleted_at: field_4,
             expires_at: field_5,
             filename: field_6,
-            id: field_7,
-            job_id: field_8,
-            line_count: field_9,
-            organization_id: field_10,
-            public_id: field_11,
-            purged_at: field_12,
-            purpose: field_13,
-            site: field_14,
-            state: field_15,
-            uploaded_at: field_16,
+            filename_sealed: field_7,
+            id: field_8,
+            job_id: field_9,
+            line_count: field_10,
+            organization_id: field_11,
+            public_id: field_12,
+            purged_at: field_13,
+            purpose: field_14,
+            site: field_15,
+            state: field_16,
+            uploaded_at: field_17,
             extra: rest,
         })
     }
@@ -141,6 +149,7 @@ impl crate::models::codec::Encode for LlmAsyncFileView {
         crate::models::codec::put_some(out, "deleted_at", &self.deleted_at)?;
         out.put("expires_at", &self.expires_at)?;
         out.put("filename", &self.filename)?;
+        crate::models::codec::put_some(out, "filename_sealed", &self.filename_sealed)?;
         out.put("id", &self.id)?;
         crate::models::codec::put_some(out, "job_id", &self.job_id)?;
         crate::models::codec::put_some(out, "line_count", &self.line_count)?;

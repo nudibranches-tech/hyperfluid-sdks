@@ -1,7 +1,7 @@
 // this file is @generated
 
 /// The sponsor of a service account is gone (no user, no longer a member) or no
-/// longer holds `service_account:update` on it (ADR-0077 cycle 2, B20). One
+/// longer holds `service_account:update` on it. One
 /// record per account, when the sponsor watch first notices.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

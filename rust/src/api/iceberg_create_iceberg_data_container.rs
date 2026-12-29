@@ -36,11 +36,17 @@ impl IcebergCreateIcebergDataContainer {
         self
     }
 
+    /// Create an Iceberg data container, and wait for its catalog to be ready.
+    ///
+    /// Deprecated: `POST /api/v1/data-docks/{data_dock_id}/catalogs` declares the
+    /// same catalog without blocking.
+    ///
     /// `POST /api/v1/data-containers/iceberg`.
     ///
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 422, 500).
+    #[deprecated]
     pub fn create_iceberg_data_container(
         &self,
         create_iceberg_data_container_request_body: crate::models::CreateIcebergDataContainerRequestBody,

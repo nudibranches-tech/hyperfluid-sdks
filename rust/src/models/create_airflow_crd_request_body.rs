@@ -10,11 +10,11 @@ pub struct CreateAirflowCrdRequestBody {
     pub config: Option<Option<std::collections::HashMap<String, String>>>,
 
     /// Name of an existing bucket (in the Harbor namespace) to use for DAG
-    /// delivery. When omitted, the operator provisions a dedicated HFBucket
-    /// `{name}-airflow` (ADR-0021 §1).
+    /// delivery. When omitted, the platform provisions a dedicated HFBucket
+    /// `{name}-airflow`.
     pub dag_bucket_ref: Option<Option<String>>,
 
-    /// Optional description (DB-only, not stored in the CRD).
+    /// Optional description.
     pub description: Option<Option<String>>,
 
     pub egress: Option<Option<AirflowEgressRequest>>,
@@ -24,27 +24,24 @@ pub struct CreateAirflowCrdRequestBody {
 
     pub node_tier: Option<AirflowNodeTier>,
 
-    /// Name of an existing `ManagedPostgreSQL` (in the Harbor namespace) to host
-    /// Airflow's metadata DB. When omitted, the operator provisions a dedicated
-    /// `ManagedPostgreSQL`.
+    /// Name of an existing managed PostgreSQL of the environment to host Airflow's
+    /// metadata database. When omitted, a dedicated one is provisioned.
     pub postgres_ref: Option<Option<String>>,
 
-    /// Override the platform Airflow runtime image. When omitted, the
-    /// operator-default image is used.
+    /// Override the platform Airflow runtime image. When omitted, the platform's image is used.
     pub runtime_image: Option<Option<String>>,
 
     /// Sleep mode: scale all components to 0 (schedules stop firing).
     pub sleep_mode: Option<bool>,
 
-    /// User-defined tags (DB-only, not stored in the CRD).
+    /// User-defined tags.
     pub tags: Option<Vec<String>>,
 
     /// `count/pods` ceiling for the environment's task namespace. Omitted or
     /// `0` leaves the platform default in charge (nothing is persisted).
     pub task_quota_max_pods: Option<Option<i32>>,
 
-    /// Deferrable-operator (triggerer) support. Defaults to enabled
-    /// (ADR-0019 §2).
+    /// Deferrable-operator (triggerer) support. Defaults to enabled.
     pub triggerer_enabled: Option<bool>,
 
     /// Properties this version of the SDK does not know, sent back as received.

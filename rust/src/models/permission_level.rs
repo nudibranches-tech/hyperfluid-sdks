@@ -9,6 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum PermissionLevel {
     Viewer,
     Editor,
+    Writer,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -20,6 +21,7 @@ impl PermissionLevel {
         match self {
             Self::Viewer => "viewer",
             Self::Editor => "editor",
+            Self::Writer => "writer",
             Self::Unknown(value) => value,
         }
     }
@@ -30,6 +32,7 @@ impl From<&str> for PermissionLevel {
         match value {
             "viewer" => Self::Viewer,
             "editor" => Self::Editor,
+            "writer" => Self::Writer,
             other => Self::Unknown(other.to_owned()),
         }
     }

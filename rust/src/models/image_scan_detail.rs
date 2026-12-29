@@ -33,7 +33,7 @@ pub struct ImageScanDetail {
 
     pub scanned_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    /// `trivy` | `grype` — the backend of the last scan (ADR-0055 §4).
+    /// `trivy` | `grype` — the backend of the last scan.
     pub scanner: Option<String>,
 
     pub scanner_version: Option<String>,

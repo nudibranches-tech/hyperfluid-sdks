@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// The inference providers a model can come from, as the dev workstation and every other
-/// surface that picks a model (a Yggdrasil catalog, ADR-0060 D11) name them on the wire.
+/// The inference providers a model can come from.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum InferenceProvider {

@@ -1,7 +1,6 @@
 // this file is @generated
 
-/// Audit payload for an edge of the network map that was cut or restored
-/// (#5723), by an organization member from the console or a platform
+/// Audit payload for an edge of the network map that was cut or restored, by an organization member from the console or a platform
 /// administrator from the cockpit.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -29,7 +28,7 @@ pub struct NetworkEdgeAuditLog {
     /// `organization` or `platform`: whose lock the cut is.
     pub owner: String,
 
-    /// The destination port, `None` for a protocol without one.
+    /// The destination port, absent for a protocol without one.
     pub port: Option<i32>,
 
     pub protocol: String,

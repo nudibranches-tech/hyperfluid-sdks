@@ -11,7 +11,7 @@ pub struct CreateActionTypeRequest {
 
     pub object_type_id: uuid::Uuid,
 
-    /// One of [`ACTION_OPERATIONS`] (validated by the service).
+    /// `create`, `modify` or `delete`.
     pub operation: String,
 
     pub parameters: Option<Vec<ActionParameter>>,

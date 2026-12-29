@@ -1,7 +1,6 @@
 // this file is @generated
 
-/// Editable Keycloak-client settings. `client_id` is not among them — the CRD
-/// marks it immutable, since changing it would re-point the account's grants.
+/// The client settings that can be edited. `client_id` cannot change.
 #[derive(Clone, Debug, PartialEq)]
 pub struct UpdateServiceAccountCrdRequestBody {
     pub description: Option<Option<String>>,

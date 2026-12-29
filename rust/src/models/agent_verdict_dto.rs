@@ -18,7 +18,7 @@ pub struct AgentVerdictDto {
 
     pub lifted_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    /// The Keycloak subject of the human who lifted it.
+    /// The identity subject of the human who lifted it.
     pub lifted_by: Option<String>,
 
     /// The name of the human who lifted it, when it can be resolved.

@@ -9,7 +9,7 @@ pub struct PatchOrgStorageRequest {
     /// until flipped back. Reads stay unaffected.
     pub freeze_writes: Option<Option<bool>>,
 
-    /// RGW gateway replicas.
+    /// Object storage gateway replicas.
     pub rgw_instances: Option<Option<i32>>,
 
     /// Org-wide soft cap in GB. Advisory; sum-of-tenant quotas should fit.

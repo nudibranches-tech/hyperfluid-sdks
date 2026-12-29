@@ -1,10 +1,6 @@
 // this file is @generated
 
 /// When a columns-mode scan raises the table's sensitivity.
-///
-/// `PartialEq` only, like the `f64` it holds; the executor's step arguments
-/// write their `Eq` by hand, which holds because [`validate_decide_questions`]
-/// refuses a non-finite threshold.
 #[derive(Clone, Debug, PartialEq)]
 pub struct DecideSensitivity {
     /// `public`, `internal`, `confidential` or `restricted`.

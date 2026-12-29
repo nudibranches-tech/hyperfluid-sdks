@@ -1,4 +1,5 @@
 // this file is @generated
+use super::data_dock_search_filter::DataDockSearchFilter;
 
 /// Curated request: the Bifrost hybrid-search knobs (fusion strategy,
 /// per-leg candidate limits, precomputed vectors, column weights) stay behind
@@ -11,19 +12,16 @@ pub struct DataDockSearchRequest {
     /// Text columns the index is built over.
     pub columns: Vec<String>,
 
+    /// Optional conditions on columns of the table, at most 20. A result meets
+    /// all of them.
+    pub filters: Option<Option<Vec<DataDockSearchFilter>>>,
+
     /// Final number of results (default 20, max 100).
     pub limit: Option<Option<i32>>,
 
     /// Optional byte budget for the returned records. Whole records are dropped from
     /// the tail of the ranking until the set fits, while `total` keeps reporting how
     /// many matched — so a caller can tell a bounded set from an exhausted one.
-    ///
-    /// Why a byte budget as well as `limit`: rows have no fixed size, so a count
-    /// cannot express "fit in what I can read". A dozen hits are a few kilobytes on a
-    /// corpus of notes and 60 KB on a corpus of PDFs. The budget belongs to the
-    /// consumer — how much context it has — rather than to the data (#3234).
-    ///
-    /// Omit it for the previous behaviour: unbounded, however large the documents are.
     pub max_bytes: Option<Option<i64>>,
 
     /// Text to search for; used for both keyword (BM25) and semantic legs.
@@ -31,7 +29,7 @@ pub struct DataDockSearchRequest {
 
     /// Columns each returned record carries; defaults to `columns`. List what a
     /// reader needs beside the searched text, such as a document name or an id.
-    /// A row's `rls_labels` are never returned (#3788).
+    /// A row's `rls_labels` are never returned.
     pub return_columns: Option<Option<Vec<String>>>,
 
     /// Schema containing the table.
@@ -57,6 +55,7 @@ impl DataDockSearchRequest {
         Self {
             catalog: catalog.into(),
             columns,
+            filters: None,
             limit: None,
             max_bytes: None,
             query: query.into(),
@@ -65,6 +64,20 @@ impl DataDockSearchRequest {
             table: table.into(),
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `filters`.
+    #[must_use]
+    pub fn filters(mut self, filters: impl Into<Vec<DataDockSearchFilter>>) -> Self {
+        self.filters = Some(Some(filters.into()));
+        self
+    }
+
+    /// Sends `filters` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_filters(mut self) -> Self {
+        self.filters = Some(None);
+        self
     }
 
     /// Sets `limit`.
@@ -115,22 +128,24 @@ impl crate::models::codec::Decode for DataDockSearchRequest {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("catalog")?;
         let field_1 = fields.required("columns")?;
-        let field_2 = fields.nullable("limit")?;
-        let field_3 = fields.nullable("max_bytes")?;
-        let field_4 = fields.required("query")?;
-        let field_5 = fields.nullable("return_columns")?;
-        let field_6 = fields.required("schema")?;
-        let field_7 = fields.required("table")?;
+        let field_2 = fields.nullable("filters")?;
+        let field_3 = fields.nullable("limit")?;
+        let field_4 = fields.nullable("max_bytes")?;
+        let field_5 = fields.required("query")?;
+        let field_6 = fields.nullable("return_columns")?;
+        let field_7 = fields.required("schema")?;
+        let field_8 = fields.required("table")?;
         let rest = fields.rest()?;
         Ok(Self {
             catalog: field_0,
             columns: field_1,
-            limit: field_2,
-            max_bytes: field_3,
-            query: field_4,
-            return_columns: field_5,
-            schema: field_6,
-            table: field_7,
+            filters: field_2,
+            limit: field_3,
+            max_bytes: field_4,
+            query: field_5,
+            return_columns: field_6,
+            schema: field_7,
+            table: field_8,
             extra: rest,
         })
     }
@@ -143,6 +158,7 @@ impl crate::models::codec::Encode for DataDockSearchRequest {
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("catalog", &self.catalog)?;
         out.put("columns", &self.columns)?;
+        crate::models::codec::put_some(out, "filters", &self.filters)?;
         crate::models::codec::put_some(out, "limit", &self.limit)?;
         crate::models::codec::put_some(out, "max_bytes", &self.max_bytes)?;
         out.put("query", &self.query)?;

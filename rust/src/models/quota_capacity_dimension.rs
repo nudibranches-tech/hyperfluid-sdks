@@ -4,13 +4,6 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// The dimensions that can be capacity-constrained.
-///
-/// Profile limits use integer columns (`max_vcpu` cores, `max_ram_gb` GiB,
-/// `max_storage_gb` GiB, `max_gpus` devices). [`QuotaProfile::capacity_limit`]
-/// converts them to the canonical units used throughout the enforcement path.
-///
-/// Not every dimension is measured the same way, and that difference is
-/// load-bearing — see [`QuotaCapacityDimension::COMPUTE`].
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum QuotaCapacityDimension {

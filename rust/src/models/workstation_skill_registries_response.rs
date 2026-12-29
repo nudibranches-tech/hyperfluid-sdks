@@ -1,7 +1,7 @@
 // this file is @generated
 use super::skill_registry_ref_dto::SkillRegistryRefDto;
 
-/// A workstation's attached registries, as read back from its CR.
+/// The skill registries attached to a workstation.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct WorkstationSkillRegistriesResponse {

@@ -12,10 +12,10 @@ pub struct CopilotGenerateRequest {
     pub data_dock_id: uuid::Uuid,
 
     /// Titles of widgets already on the dashboard, so the copilot avoids
-    /// duplicates and builds complementary ones (issue #2955).
+    /// duplicates and builds complementary ones.
     pub existing_widget_titles: Option<Vec<String>>,
 
-    /// Prior conversation turns for context (issue #2955). Bounded server-side.
+    /// Prior conversation turns for context. Bounded server-side.
     pub history: Option<Vec<CopilotTurn>>,
 
     /// Model override; defaults to the platform's generation model.

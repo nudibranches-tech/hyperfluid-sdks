@@ -2,13 +2,7 @@
 use super::workstation_file_op::WorkstationFileOp;
 
 /// Audit payload for one IDE file operation on a dev workstation, recorded
-/// while the organization is in audit mode (ADR-0058 U-1).
-///
-/// METADATA ONLY, like [`WorkstationTerminalCommandLog`]: there is no field
-/// for file content, a search query or a match line, so no defect in a capture
-/// site can put a secret into the record. A search is identified by the
-/// sha256 of its query, which lets a reviewer match two searches without
-/// reading either.
+/// while the organization is in audit mode.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct WorkstationFileAccessLog {
@@ -32,7 +26,7 @@ pub struct WorkstationFileAccessLog {
     /// The clone dir the path is relative to.
     pub repo: String,
 
-    /// See [`WorkstationAgentRequestLog::resource_id`].
+    /// Id of the workstation.
     pub resource_id: String,
 
     /// sha256 of those bytes, when they are known.

@@ -8,7 +8,7 @@ use super::{
     env_var_input::EnvVarInput, file_mount_input::FileMountInput, image_source::ImageSource,
     init_container_input::InitContainerInput, persistence_input::PersistenceInput,
     resource_mode::ResourceMode, resource_tier::ResourceTier, secret_ref_input::SecretRefInput,
-    volume_backup_input::VolumeBackupInput,
+    volume_backup_input::VolumeBackupInput, workload_egress::WorkloadEgress,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -24,7 +24,7 @@ pub struct CreateContainerAppCrdRequestBody {
     pub autoscaling: Option<Option<AutoscalingSpec>>,
 
     /// Env vars resolved from a bucket of the organization (endpoint, name,
-    /// credentials…). See [`BucketRefInput`].
+    /// credentials…). See `BucketRefInput`.
     pub bucket_refs: Option<Vec<BucketRefInput>>,
 
     /// Entrypoint of the main container. Empty (or omitted) keeps the image's
@@ -34,7 +34,7 @@ pub struct CreateContainerAppCrdRequestBody {
     pub cron_job: Option<Option<CronJobInput>>,
 
     /// Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
-    /// `DomainVerification` for the operator to provision a route + cert; otherwise
+    /// `DomainVerification` for the platform to provision a route + cert; otherwise
     /// the per-domain status sits in `PendingVerification` until the user completes
     /// ownership verification.
     pub custom_domains: Option<Vec<CustomDomainInput>>,
@@ -45,13 +45,15 @@ pub struct CreateContainerAppCrdRequestBody {
     /// same as leaving it out.
     pub description: Option<Option<String>>,
 
+    pub egress: Option<Option<WorkloadEgress>>,
+
     pub enabled: bool,
 
     pub env: Option<Vec<EnvVarInput>>,
 
     /// Whether to create internet-facing routes (platform host route and custom-domain
     /// routes) for this app. Defaults to `false` — new apps are private by default.
-    /// When `false`, the operator keeps the ClusterIP Service so the app is still
+    /// When `false`, the platform keeps the ClusterIP Service so the app is still
     /// reachable in-cluster. Set to `true` to opt into a public endpoint explicitly.
     pub expose_to_internet: Option<bool>,
 
@@ -96,13 +98,12 @@ pub struct CreateContainerAppCrdRequestBody {
 
     pub network: Option<Option<ContainerAppNetworkInput>>,
 
-    /// Persistent volumes attached to the container. Each entry is reconciled
-    /// into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
+    /// Persistent volumes attached to the container. Capped at 8
     /// entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
     /// immutable after creation in v1 — volume expansion is not yet supported.
     pub persistence: Option<Vec<PersistenceInput>>,
 
-    /// The placement group to run in (ADR-0070), `shared-pool` included: id
+    /// The placement group to run in, `shared-pool` included: id
     /// from `GET .../placement-groups?product=ContainerApp`. Absent takes the
     /// defaults, resolved by the platform when the app is created and never
     /// written into the app. A group that does not exist or that the
@@ -112,10 +113,10 @@ pub struct CreateContainerAppCrdRequestBody {
     pub placement_group: Option<Option<String>>,
 
     /// **Deprecated — use `ports`.** With `ports` omitted, it becomes the
-    /// app's single `http` port; it is never written to the CR itself.
+    /// app's single `http` port; it is never stored on the app itself.
     pub port: Option<Option<i32>>,
 
-    /// Port forwarding (ADR-0062): `true` lets principals holding
+    /// Port forwarding: `true` lets principals holding
     /// `container_app:port_forward` on this app open tunnels to its TCP ports
     /// with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep
     /// it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
@@ -146,7 +147,8 @@ pub struct CreateContainerAppCrdRequestBody {
     /// already a valid slug is used as is.
     pub slug: Option<Option<String>>,
 
-    /// Tags shown on the app: at most 20, none blank, each at most 64 characters.
+    /// Tags shown on the app, under the platform tag rule: at most 20, none
+    /// blank, each at most 64 bytes, none reserved for the platform.
     pub tags: Option<Vec<String>>,
 
     pub volume_backup: Option<Option<VolumeBackupInput>>,
@@ -169,6 +171,7 @@ impl CreateContainerAppCrdRequestBody {
             custom_domains: None,
             custom_resources: None,
             description: None,
+            egress: None,
             enabled,
             env: None,
             expose_to_internet: None,
@@ -295,6 +298,20 @@ impl CreateContainerAppCrdRequestBody {
     #[must_use]
     pub fn clear_description(mut self) -> Self {
         self.description = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -584,33 +601,34 @@ impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
         let field_6 = fields.optional("custom_domains")?;
         let field_7 = fields.nullable("custom_resources")?;
         let field_8 = fields.nullable("description")?;
-        let field_9 = fields.required("enabled")?;
-        let field_10 = fields.optional("env")?;
-        let field_11 = fields.optional("expose_to_internet")?;
-        let field_12 = fields.optional("file_mounts")?;
-        let field_13 = fields.nullable("health_check_path")?;
-        let field_14 = fields.nullable("health_check_port")?;
-        let field_15 = fields.nullable("image_digest")?;
-        let field_16 = fields.optional("image_pull_secrets")?;
-        let field_17 = fields.optional("image_repository")?;
-        let field_18 = fields.nullable("image_source")?;
-        let field_19 = fields.optional("image_tag")?;
-        let field_20 = fields.optional("init_containers")?;
-        let field_21 = fields.nullable("metrics")?;
-        let field_22 = fields.required("name")?;
-        let field_23 = fields.nullable("network")?;
-        let field_24 = fields.optional("persistence")?;
-        let field_25 = fields.nullable("placement_group")?;
-        let field_26 = fields.nullable("port")?;
-        let field_27 = fields.nullable("port_forward")?;
-        let field_28 = fields.nullable("ports")?;
-        let field_29 = fields.optional("replicas")?;
-        let field_30 = fields.nullable("resource_mode")?;
-        let field_31 = fields.nullable("resource_tier")?;
-        let field_32 = fields.optional("secret_refs")?;
-        let field_33 = fields.nullable("slug")?;
-        let field_34 = fields.optional("tags")?;
-        let field_35 = fields.nullable("volume_backup")?;
+        let field_9 = fields.nullable("egress")?;
+        let field_10 = fields.required("enabled")?;
+        let field_11 = fields.optional("env")?;
+        let field_12 = fields.optional("expose_to_internet")?;
+        let field_13 = fields.optional("file_mounts")?;
+        let field_14 = fields.nullable("health_check_path")?;
+        let field_15 = fields.nullable("health_check_port")?;
+        let field_16 = fields.nullable("image_digest")?;
+        let field_17 = fields.optional("image_pull_secrets")?;
+        let field_18 = fields.optional("image_repository")?;
+        let field_19 = fields.nullable("image_source")?;
+        let field_20 = fields.optional("image_tag")?;
+        let field_21 = fields.optional("init_containers")?;
+        let field_22 = fields.nullable("metrics")?;
+        let field_23 = fields.required("name")?;
+        let field_24 = fields.nullable("network")?;
+        let field_25 = fields.optional("persistence")?;
+        let field_26 = fields.nullable("placement_group")?;
+        let field_27 = fields.nullable("port")?;
+        let field_28 = fields.nullable("port_forward")?;
+        let field_29 = fields.nullable("ports")?;
+        let field_30 = fields.optional("replicas")?;
+        let field_31 = fields.nullable("resource_mode")?;
+        let field_32 = fields.nullable("resource_tier")?;
+        let field_33 = fields.optional("secret_refs")?;
+        let field_34 = fields.nullable("slug")?;
+        let field_35 = fields.optional("tags")?;
+        let field_36 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -622,33 +640,34 @@ impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
             custom_domains: field_6,
             custom_resources: field_7,
             description: field_8,
-            enabled: field_9,
-            env: field_10,
-            expose_to_internet: field_11,
-            file_mounts: field_12,
-            health_check_path: field_13,
-            health_check_port: field_14,
-            image_digest: field_15,
-            image_pull_secrets: field_16,
-            image_repository: field_17,
-            image_source: field_18,
-            image_tag: field_19,
-            init_containers: field_20,
-            metrics: field_21,
-            name: field_22,
-            network: field_23,
-            persistence: field_24,
-            placement_group: field_25,
-            port: field_26,
-            port_forward: field_27,
-            ports: field_28,
-            replicas: field_29,
-            resource_mode: field_30,
-            resource_tier: field_31,
-            secret_refs: field_32,
-            slug: field_33,
-            tags: field_34,
-            volume_backup: field_35,
+            egress: field_9,
+            enabled: field_10,
+            env: field_11,
+            expose_to_internet: field_12,
+            file_mounts: field_13,
+            health_check_path: field_14,
+            health_check_port: field_15,
+            image_digest: field_16,
+            image_pull_secrets: field_17,
+            image_repository: field_18,
+            image_source: field_19,
+            image_tag: field_20,
+            init_containers: field_21,
+            metrics: field_22,
+            name: field_23,
+            network: field_24,
+            persistence: field_25,
+            placement_group: field_26,
+            port: field_27,
+            port_forward: field_28,
+            ports: field_29,
+            replicas: field_30,
+            resource_mode: field_31,
+            resource_tier: field_32,
+            secret_refs: field_33,
+            slug: field_34,
+            tags: field_35,
+            volume_backup: field_36,
             extra: rest,
         })
     }
@@ -668,6 +687,7 @@ impl crate::models::codec::Encode for CreateContainerAppCrdRequestBody {
         crate::models::codec::put_some(out, "custom_domains", &self.custom_domains)?;
         crate::models::codec::put_some(out, "custom_resources", &self.custom_resources)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         out.put("enabled", &self.enabled)?;
         crate::models::codec::put_some(out, "env", &self.env)?;
         crate::models::codec::put_some(out, "expose_to_internet", &self.expose_to_internet)?;

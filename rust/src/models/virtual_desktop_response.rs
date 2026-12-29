@@ -5,9 +5,21 @@ use super::virtual_desktop_transport_response::VirtualDesktopTransportResponse;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct VirtualDesktopResponse {
+    /// The desktop was created asking for the clipboard. It does not say what a
+    /// session gets: see `clipboard_opted_out`.
     pub clipboard: bool,
 
+    /// The clipboard is off on this desktop for good, whatever its
+    /// organization allows. `false`: the desktop follows its
+    /// organization's channel rule.
+    pub clipboard_opted_out: Option<bool>,
+
+    /// The same for file transfer; see `file_transfer_opted_out`.
     pub file_transfer: bool,
+
+    /// File transfer and the shared folder are off on this desktop for good,
+    /// whatever its organization allows.
+    pub file_transfer_opted_out: Option<bool>,
 
     pub guest_username: String,
 
@@ -22,11 +34,11 @@ pub struct VirtualDesktopResponse {
     /// Sessions open now.
     pub open_sessions: i32,
 
-    /// The VM's phase, as the operator last reported it.
+    /// The VM's phase, as the platform last reported it.
     pub phase: Option<String>,
 
-    /// Whether a Bluewarp session can be opened now (ADR-0097): the
-    /// operator's readiness verdict, and a host that answers with its
+    /// Whether a Bluewarp session can be opened now: the
+    /// platform's readiness verdict, and a host that answers with its
     /// encoder and the owner's session running.
     pub ready: bool,
 
@@ -54,7 +66,9 @@ impl VirtualDesktopResponse {
     ) -> Self {
         Self {
             clipboard,
+            clipboard_opted_out: None,
             file_transfer,
+            file_transfer_opted_out: None,
             guest_username: guest_username.into(),
             harbor_id,
             name: name.into(),
@@ -73,29 +87,33 @@ impl crate::models::codec::Decode for VirtualDesktopResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("clipboard")?;
-        let field_1 = fields.required("file_transfer")?;
-        let field_2 = fields.required("guest_username")?;
-        let field_3 = fields.required("harbor_id")?;
-        let field_4 = fields.required("name")?;
-        let field_5 = fields.optional("not_ready_reason")?;
-        let field_6 = fields.required("open_sessions")?;
-        let field_7 = fields.optional("phase")?;
-        let field_8 = fields.required("ready")?;
-        let field_9 = fields.required("transport")?;
-        let field_10 = fields.required("virtual_machine_id")?;
+        let field_1 = fields.optional("clipboard_opted_out")?;
+        let field_2 = fields.required("file_transfer")?;
+        let field_3 = fields.optional("file_transfer_opted_out")?;
+        let field_4 = fields.required("guest_username")?;
+        let field_5 = fields.required("harbor_id")?;
+        let field_6 = fields.required("name")?;
+        let field_7 = fields.optional("not_ready_reason")?;
+        let field_8 = fields.required("open_sessions")?;
+        let field_9 = fields.optional("phase")?;
+        let field_10 = fields.required("ready")?;
+        let field_11 = fields.required("transport")?;
+        let field_12 = fields.required("virtual_machine_id")?;
         let rest = fields.rest()?;
         Ok(Self {
             clipboard: field_0,
-            file_transfer: field_1,
-            guest_username: field_2,
-            harbor_id: field_3,
-            name: field_4,
-            not_ready_reason: field_5,
-            open_sessions: field_6,
-            phase: field_7,
-            ready: field_8,
-            transport: field_9,
-            virtual_machine_id: field_10,
+            clipboard_opted_out: field_1,
+            file_transfer: field_2,
+            file_transfer_opted_out: field_3,
+            guest_username: field_4,
+            harbor_id: field_5,
+            name: field_6,
+            not_ready_reason: field_7,
+            open_sessions: field_8,
+            phase: field_9,
+            ready: field_10,
+            transport: field_11,
+            virtual_machine_id: field_12,
             extra: rest,
         })
     }
@@ -107,7 +125,13 @@ impl crate::models::codec::Encode for VirtualDesktopResponse {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("clipboard", &self.clipboard)?;
+        crate::models::codec::put_some(out, "clipboard_opted_out", &self.clipboard_opted_out)?;
         out.put("file_transfer", &self.file_transfer)?;
+        crate::models::codec::put_some(
+            out,
+            "file_transfer_opted_out",
+            &self.file_transfer_opted_out,
+        )?;
         out.put("guest_username", &self.guest_username)?;
         out.put("harbor_id", &self.harbor_id)?;
         out.put("name", &self.name)?;

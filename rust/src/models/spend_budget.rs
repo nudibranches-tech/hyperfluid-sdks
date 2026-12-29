@@ -5,7 +5,7 @@ use super::{budget_author::BudgetAuthor, spend_window::SpendWindow};
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct SpendBudget {
-    /// `None` for the organization-wide ceiling.
+    /// Absent for the organization-wide ceiling.
     pub api_key_id: Option<uuid::Uuid>,
 
     pub created_at: chrono::DateTime<chrono::Utc>,

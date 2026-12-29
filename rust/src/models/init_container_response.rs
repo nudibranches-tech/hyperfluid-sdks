@@ -8,7 +8,7 @@ pub struct InitContainerResponse {
 
     pub command: Vec<String>,
 
-    /// `None` when this init container follows the app's own image.
+    /// Absent when this init container follows the app's own image.
     pub image_repository: Option<String>,
 
     pub image_tag: Option<String>,

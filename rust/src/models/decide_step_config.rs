@@ -15,7 +15,7 @@ pub struct DecideStepConfig {
     pub route_by: Option<String>,
 
     /// Per-model gateway URL `<gw>/v1/organizations/<org>/(models|shared-models)/<model>`.
-    /// The operator mints the pipeline's gateway key for it.
+    /// The platform mints the pipeline's gateway key for it.
     pub url: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

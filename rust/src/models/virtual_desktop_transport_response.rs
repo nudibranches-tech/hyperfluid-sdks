@@ -5,7 +5,7 @@ use super::{bluewarp_host_state::BluewarpHostState, desktop_transport::DesktopTr
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct VirtualDesktopTransportResponse {
-    /// The operator's `DesktopReady` is `True`: a Bluewarp session can reach
+    /// The platform's `DesktopReady` is `True`: a Bluewarp session can reach
     /// the desktop.
     pub bluewarp_ready: bool,
 

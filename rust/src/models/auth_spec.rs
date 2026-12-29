@@ -2,15 +2,6 @@
 use super::{auth_provider::AuthProvider, oidc_client_kind::OidcClientKind};
 
 /// OIDC authentication for a container app.
-///
-/// When present and `enabled`, the operator provisions an OIDC client in the
-/// harbor's organization realm and injects its configuration into the pod as
-/// environment variables (`OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_SCOPES`,
-/// and — for `Confidential` clients — `OIDC_CLIENT_SECRET`). The container is
-/// responsible for performing the OIDC flow itself against that config.
-///
-/// The provisioned client is deleted when the app is removed or when `enabled`
-/// flips to false.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct AuthSpec {
     /// Paths the identity provider may redirect back to, on each of the app's
@@ -20,7 +11,7 @@ pub struct AuthSpec {
 
     pub client_kind: Option<OidcClientKind>,
 
-    /// Whether the operator provisions an OIDC client for this app.
+    /// Whether the platform provisions an OIDC client for this app.
     pub enabled: Option<bool>,
 
     /// Absolute redirect URIs accepted on top of the app's hostnames, e.g. a

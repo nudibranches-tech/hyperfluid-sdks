@@ -1,30 +1,17 @@
 // this file is @generated
 use super::{
-    github_runner_egress_mode_dto::GithubRunnerEgressModeDto,
     github_runner_status_response::GithubRunnerStatusResponse, runner_flavor_dto::RunnerFlavorDto,
-    runner_resources_dto::RunnerResourcesDto,
+    runner_resources_dto::RunnerResourcesDto, workload_egress::WorkloadEgress,
 };
 
-/// Response DTO for a `GithubRunner` pool CR, including live status for
-/// polling in the UI.
+/// A pool of GitHub runners, with its live status.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct GithubRunnerResponse {
     /// Leaf name of the `GithubConnection` backing this pool.
     pub connection: String,
 
-    pub egress_mode: GithubRunnerEgressModeDto,
-
-    /// Destinations allowed for this pool ON TOP of the mandatory GitHub
-    /// Actions / registry preset every runner gets — the user-editable half of
-    /// the pool's egress policy.
-    ///
-    /// Returned so a client can APPEND to it. Without it the only safe edit is
-    /// to replace the whole list, which means the user has to retype every
-    /// entry to add one — and makes the "allow this blocked destination"
-    /// action on the pool's network tab impossible to write correctly.
-    /// `null` when the pool has no extras, which is how it is stored.
-    pub extra_egress_fqdns: Option<Vec<String>>,
+    pub egress: Option<WorkloadEgress>,
 
     pub flavor: RunnerFlavorDto,
 
@@ -38,8 +25,8 @@ pub struct GithubRunnerResponse {
 
     pub min_runners: i32,
 
-    /// CR `metadata.name`. The `runs-on:` target is
-    /// `status.runner_scale_set_name`, which the operator derives from this.
+    /// Name of the pool. The `runs-on:` target is `status.runner_scale_set_name`, which the
+    /// platform derives from this.
     pub name: String,
 
     pub organization_id: uuid::Uuid,
@@ -68,7 +55,6 @@ impl GithubRunnerResponse {
     #[must_use]
     pub fn new(
         connection: impl Into<String>,
-        egress_mode: impl Into<GithubRunnerEgressModeDto>,
         flavor: impl Into<RunnerFlavorDto>,
         github_config_url: impl Into<String>,
         harbor_id: uuid::Uuid,
@@ -81,8 +67,7 @@ impl GithubRunnerResponse {
     ) -> Self {
         Self {
             connection: connection.into(),
-            egress_mode: egress_mode.into(),
-            extra_egress_fqdns: None,
+            egress: None,
             flavor: flavor.into(),
             github_config_url: github_config_url.into(),
             harbor_id,
@@ -104,37 +89,35 @@ impl crate::models::codec::Decode for GithubRunnerResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("connection")?;
-        let field_1 = fields.required("egress_mode")?;
-        let field_2 = fields.optional("extra_egress_fqdns")?;
-        let field_3 = fields.required("flavor")?;
-        let field_4 = fields.required("github_config_url")?;
-        let field_5 = fields.required("harbor_id")?;
-        let field_6 = fields.required("max_runners")?;
-        let field_7 = fields.required("min_runners")?;
-        let field_8 = fields.required("name")?;
-        let field_9 = fields.required("organization_id")?;
-        let field_10 = fields.required("resources")?;
-        let field_11 = fields.optional("runner_group")?;
-        let field_12 = fields.optional("runner_image")?;
-        let field_13 = fields.optional("runs_on")?;
-        let field_14 = fields.required("status")?;
+        let field_1 = fields.optional("egress")?;
+        let field_2 = fields.required("flavor")?;
+        let field_3 = fields.required("github_config_url")?;
+        let field_4 = fields.required("harbor_id")?;
+        let field_5 = fields.required("max_runners")?;
+        let field_6 = fields.required("min_runners")?;
+        let field_7 = fields.required("name")?;
+        let field_8 = fields.required("organization_id")?;
+        let field_9 = fields.required("resources")?;
+        let field_10 = fields.optional("runner_group")?;
+        let field_11 = fields.optional("runner_image")?;
+        let field_12 = fields.optional("runs_on")?;
+        let field_13 = fields.required("status")?;
         let rest = fields.rest()?;
         Ok(Self {
             connection: field_0,
-            egress_mode: field_1,
-            extra_egress_fqdns: field_2,
-            flavor: field_3,
-            github_config_url: field_4,
-            harbor_id: field_5,
-            max_runners: field_6,
-            min_runners: field_7,
-            name: field_8,
-            organization_id: field_9,
-            resources: field_10,
-            runner_group: field_11,
-            runner_image: field_12,
-            runs_on: field_13,
-            status: field_14,
+            egress: field_1,
+            flavor: field_2,
+            github_config_url: field_3,
+            harbor_id: field_4,
+            max_runners: field_5,
+            min_runners: field_6,
+            name: field_7,
+            organization_id: field_8,
+            resources: field_9,
+            runner_group: field_10,
+            runner_image: field_11,
+            runs_on: field_12,
+            status: field_13,
             extra: rest,
         })
     }
@@ -146,8 +129,7 @@ impl crate::models::codec::Encode for GithubRunnerResponse {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("connection", &self.connection)?;
-        out.put("egress_mode", &self.egress_mode)?;
-        crate::models::codec::put_some(out, "extra_egress_fqdns", &self.extra_egress_fqdns)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         out.put("flavor", &self.flavor)?;
         out.put("github_config_url", &self.github_config_url)?;
         out.put("harbor_id", &self.harbor_id)?;

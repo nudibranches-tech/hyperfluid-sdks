@@ -8,6 +8,8 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum ArchiveOperationType {
     Import,
     Export,
+    Copy,
+    Move,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -19,6 +21,8 @@ impl ArchiveOperationType {
         match self {
             Self::Import => "import",
             Self::Export => "export",
+            Self::Copy => "copy",
+            Self::Move => "move",
             Self::Unknown(value) => value,
         }
     }
@@ -29,6 +33,8 @@ impl From<&str> for ArchiveOperationType {
         match value {
             "import" => Self::Import,
             "export" => Self::Export,
+            "copy" => Self::Copy,
+            "move" => Self::Move,
             other => Self::Unknown(other.to_owned()),
         }
     }

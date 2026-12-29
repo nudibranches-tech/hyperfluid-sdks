@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Where a Change stands (ADR-0060 D13.2). The UI words are Draft, In review, Applied, Closed.
+/// Where a Change stands. The UI words are Draft, In review, Applied, Closed.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ChangeStatus {

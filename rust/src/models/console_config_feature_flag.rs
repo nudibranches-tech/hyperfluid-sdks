@@ -42,9 +42,12 @@ pub enum ConsoleConfigFeatureFlag {
     VirtualDesktopsEnabled,
     TranscriptionModelsEnabled,
     ArgocdEnabled,
+    StreamConnectEnabled,
+    FlinkEnabled,
     ShowSignupPage,
     YggdrasilEnabled,
     LlmAsyncEnabled,
+    McpGatewayEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -90,9 +93,12 @@ impl ConsoleConfigFeatureFlag {
             Self::VirtualDesktopsEnabled => "virtual_desktops_enabled",
             Self::TranscriptionModelsEnabled => "transcription_models_enabled",
             Self::ArgocdEnabled => "argocd_enabled",
+            Self::StreamConnectEnabled => "stream_connect_enabled",
+            Self::FlinkEnabled => "flink_enabled",
             Self::ShowSignupPage => "show_signup_page",
             Self::YggdrasilEnabled => "yggdrasil_enabled",
             Self::LlmAsyncEnabled => "llm_async_enabled",
+            Self::McpGatewayEnabled => "mcp_gateway_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -137,9 +143,12 @@ impl From<&str> for ConsoleConfigFeatureFlag {
             "virtual_desktops_enabled" => Self::VirtualDesktopsEnabled,
             "transcription_models_enabled" => Self::TranscriptionModelsEnabled,
             "argocd_enabled" => Self::ArgocdEnabled,
+            "stream_connect_enabled" => Self::StreamConnectEnabled,
+            "flink_enabled" => Self::FlinkEnabled,
             "show_signup_page" => Self::ShowSignupPage,
             "yggdrasil_enabled" => Self::YggdrasilEnabled,
             "llm_async_enabled" => Self::LlmAsyncEnabled,
+            "mcp_gateway_enabled" => Self::McpGatewayEnabled,
             other => Self::Unknown(other.to_owned()),
         }
     }

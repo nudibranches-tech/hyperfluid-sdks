@@ -49,8 +49,61 @@ impl Account {
             .json(&self.cfg)
     }
 
-    /// Unlink one of the caller's identity providers. Linking goes through Keycloak's
-    /// `idp_link` action, which signs the user in at the provider.
+    /// List the apps signed in as the caller or approved by them: `hfctl` and AI agents.
+    ///
+    /// `GET /api/v1/users/me/connected-apps`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 503).
+    pub fn list_users_connected_apps(&self) -> crate::api::Call<Vec<crate::models::ConnectedApp>> {
+        crate::request::Request::new(http::Method::GET, "/api/v1/users/me/connected-apps")
+            .with_options(&self.options)
+            .json(&self.cfg)
+    }
+
+    /// Disconnect an app everywhere it is signed in as the caller. Browsers stay
+    /// signed in, and the app has to be approved again at its next sign-in.
+    ///
+    /// `DELETE /api/v1/users/me/connected-apps/{app_id}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 503).
+    pub fn disconnect_my_app(&self, app_id: &str) -> crate::api::Call<()> {
+        crate::request::Request::new(
+            http::Method::DELETE,
+            "/api/v1/users/me/connected-apps/{app_id}",
+        )
+        .with_path_param("app_id", app_id)
+        .with_options(&self.options)
+        .empty(&self.cfg)
+    }
+
+    /// Sign an app out of one of the caller's sessions, unless something else is
+    /// signed in through that session.
+    ///
+    /// `DELETE /api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 503).
+    pub fn delete_user_connected_app_session(
+        &self,
+        app_id: &str,
+        session_id: &str,
+    ) -> crate::api::Call<()> {
+        crate::request::Request::new(
+            http::Method::DELETE,
+            "/api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}",
+        )
+        .with_path_param("app_id", app_id)
+        .with_path_param("session_id", session_id)
+        .with_options(&self.options)
+        .empty(&self.cfg)
+    }
+
+    /// Unlink one of the caller's identity providers.
     ///
     /// `DELETE /api/v1/users/me/identity-providers/{alias}`.
     ///

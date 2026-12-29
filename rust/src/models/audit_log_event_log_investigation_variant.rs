@@ -1,7 +1,7 @@
 // this file is @generated
 use super::log_investigation_log::LogInvestigationLog;
 
-/// A log investigation run was started, ended, deleted or purged, or called the model (ADR-0080). Ids and counts only.
+/// A log investigation run was started, ended, deleted or purged, or called the model. Ids and counts only.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventLogInvestigationVariant {

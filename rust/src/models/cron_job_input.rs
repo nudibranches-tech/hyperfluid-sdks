@@ -5,9 +5,6 @@ use super::cron_concurrency_policy::CronConcurrencyPolicy;
 /// traffic. Setting it makes the app a CronJob: it must listen on no port, not
 /// be exposed to the internet, and have neither autoscaling, custom domains, a
 /// health check nor metrics.
-///
-/// Every field but `schedule` is optional and, when left out, takes the platform
-/// default at reconcile time (`Forbid`, 1 retry, no deadline, not suspended).
 #[derive(Clone, Debug, PartialEq)]
 pub struct CronJobInput {
     /// Seconds a run may last before it is stopped and counts as failed.

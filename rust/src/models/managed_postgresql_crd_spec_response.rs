@@ -1,5 +1,8 @@
 // this file is @generated
-use super::effective_volume_backend::EffectiveVolumeBackend;
+use super::{
+    effective_volume_backend::EffectiveVolumeBackend, workload_egress::WorkloadEgress,
+    workload_egress_status::WorkloadEgressStatus,
+};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -13,6 +16,10 @@ pub struct ManagedPostgresqlCrdSpecResponse {
     pub cpu_request: Option<String>,
 
     pub effective_volume_backend: Option<EffectiveVolumeBackend>,
+
+    pub egress: Option<WorkloadEgress>,
+
+    pub egress_status: Option<WorkloadEgressStatus>,
 
     pub enable_superuser_access: bool,
 
@@ -34,8 +41,8 @@ pub struct ManagedPostgresqlCrdSpecResponse {
 
     pub memory_request: Option<String>,
 
-    /// The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
-    /// `None`: the database takes the defaults (where it runs is in the
+    /// The placement group the owner chose, `spec.placementGroup`.
+    /// Absent: the database takes the defaults (where it runs is in the
     /// instance's `placement`).
     pub placement_group: Option<String>,
 
@@ -43,7 +50,7 @@ pub struct ManagedPostgresqlCrdSpecResponse {
     /// platform`), whether or not it has placed it on one yet.
     pub platform_placed: bool,
 
-    /// ADR-0062: `spec.portForward` is on, so principals holding
+    /// `spec.portForward` is on, so principals holding
     /// `managed_postgresql:port_forward` on this database may open
     /// `hfctl port-forward` tunnels to its PostgreSQL port. `false` when the
     /// owner never set it. Absent (an older console) reads as off.
@@ -88,6 +95,8 @@ impl ManagedPostgresqlCrdSpecResponse {
             cpu_limit: None,
             cpu_request: None,
             effective_volume_backend: None,
+            egress: None,
+            egress_status: None,
             enable_superuser_access,
             engine: engine.into(),
             expose_to_internet,
@@ -117,22 +126,24 @@ impl crate::models::codec::Decode for ManagedPostgresqlCrdSpecResponse {
         let field_2 = fields.optional("cpu_limit")?;
         let field_3 = fields.optional("cpu_request")?;
         let field_4 = fields.optional("effective_volume_backend")?;
-        let field_5 = fields.required("enable_superuser_access")?;
-        let field_6 = fields.required("engine")?;
-        let field_7 = fields.required("expose_to_internet")?;
-        let field_8 = fields.required("has_backup")?;
-        let field_9 = fields.required("has_backup_target")?;
-        let field_10 = fields.required("has_pooler")?;
-        let field_11 = fields.required("instances")?;
-        let field_12 = fields.optional("memory_limit")?;
-        let field_13 = fields.optional("memory_request")?;
-        let field_14 = fields.optional("placement_group")?;
-        let field_15 = fields.required("platform_placed")?;
-        let field_16 = fields.optional("port_forward")?;
-        let field_17 = fields.optional("port_forward_allowed")?;
-        let field_18 = fields.optional("storage_class")?;
-        let field_19 = fields.required("storage_size")?;
-        let field_20 = fields.required("version")?;
+        let field_5 = fields.optional("egress")?;
+        let field_6 = fields.optional("egress_status")?;
+        let field_7 = fields.required("enable_superuser_access")?;
+        let field_8 = fields.required("engine")?;
+        let field_9 = fields.required("expose_to_internet")?;
+        let field_10 = fields.required("has_backup")?;
+        let field_11 = fields.required("has_backup_target")?;
+        let field_12 = fields.required("has_pooler")?;
+        let field_13 = fields.required("instances")?;
+        let field_14 = fields.optional("memory_limit")?;
+        let field_15 = fields.optional("memory_request")?;
+        let field_16 = fields.optional("placement_group")?;
+        let field_17 = fields.required("platform_placed")?;
+        let field_18 = fields.optional("port_forward")?;
+        let field_19 = fields.optional("port_forward_allowed")?;
+        let field_20 = fields.optional("storage_class")?;
+        let field_21 = fields.required("storage_size")?;
+        let field_22 = fields.required("version")?;
         let rest = fields.rest()?;
         Ok(Self {
             backup_retention: field_0,
@@ -140,22 +151,24 @@ impl crate::models::codec::Decode for ManagedPostgresqlCrdSpecResponse {
             cpu_limit: field_2,
             cpu_request: field_3,
             effective_volume_backend: field_4,
-            enable_superuser_access: field_5,
-            engine: field_6,
-            expose_to_internet: field_7,
-            has_backup: field_8,
-            has_backup_target: field_9,
-            has_pooler: field_10,
-            instances: field_11,
-            memory_limit: field_12,
-            memory_request: field_13,
-            placement_group: field_14,
-            platform_placed: field_15,
-            port_forward: field_16,
-            port_forward_allowed: field_17,
-            storage_class: field_18,
-            storage_size: field_19,
-            version: field_20,
+            egress: field_5,
+            egress_status: field_6,
+            enable_superuser_access: field_7,
+            engine: field_8,
+            expose_to_internet: field_9,
+            has_backup: field_10,
+            has_backup_target: field_11,
+            has_pooler: field_12,
+            instances: field_13,
+            memory_limit: field_14,
+            memory_request: field_15,
+            placement_group: field_16,
+            platform_placed: field_17,
+            port_forward: field_18,
+            port_forward_allowed: field_19,
+            storage_class: field_20,
+            storage_size: field_21,
+            version: field_22,
             extra: rest,
         })
     }
@@ -175,6 +188,8 @@ impl crate::models::codec::Encode for ManagedPostgresqlCrdSpecResponse {
             "effective_volume_backend",
             &self.effective_volume_backend,
         )?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
+        crate::models::codec::put_some(out, "egress_status", &self.egress_status)?;
         out.put("enable_superuser_access", &self.enable_superuser_access)?;
         out.put("engine", &self.engine)?;
         out.put("expose_to_internet", &self.expose_to_internet)?;

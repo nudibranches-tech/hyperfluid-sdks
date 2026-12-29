@@ -11,7 +11,8 @@ use super::{
     image_source_status::ImageSourceStatus, init_container_response::InitContainerResponse,
     persistence_response::PersistenceResponse, resource_mode::ResourceMode,
     resource_tier::ResourceTier, rightsizing_suggestion_response::RightsizingSuggestionResponse,
-    secret_ref_spec_response::SecretRefSpecResponse,
+    secret_ref_spec_response::SecretRefSpecResponse, workload_egress::WorkloadEgress,
+    workload_egress_status::WorkloadEgressStatus,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -33,7 +34,7 @@ pub struct ContainerAppCrdSpecResponse {
     /// The free burst above the sold envelope, in millicores
     /// (`cpu_limit millis - entitlement_cpu_millis`), read directly off the live
     /// `cpu_limit`/entitlement — not re-derived from `CaasTierConfig` ratios, which
-    /// would be undefined for a `resource_tier: null` app. `None` when the spec
+    /// would be undefined for a `resource_tier: null` app. Absent when the spec
     /// renders no explicit CPU limit (nothing to compute a ceiling from) or failed
     /// to parse.
     pub bonus_cpu_millis: Option<i64>,
@@ -51,28 +52,26 @@ pub struct ContainerAppCrdSpecResponse {
 
     pub custom_domains: Vec<CustomDomainResponse>,
 
+    pub egress: Option<WorkloadEgress>,
+
+    pub egress_status: Option<WorkloadEgressStatus>,
+
     pub enabled: bool,
 
-    /// What this app's live CRD spec sells, in millicores — `resources.entitlement.cpu`
-    /// via `footprint_from_spec` (ADR-0012 `× replicas`), with the same pre-#3628
-    /// fallback to `resources.requests.cpu` `footprint_from_spec` applies. Populated
-    /// even when `resource_tier` is `None` (a legacy CRD or a custom entitlement that
-    /// doesn't match any tier on the table exactly) — self-sufficient for the detail
-    /// screen so it never has to invent a sold number from the catalog (#3631).
-    /// `None` only when the live spec itself failed to parse.
+    /// CPU this app is sold, in millicores, for all its replicas. Set even when `resource_tier` is
+    /// absent. Absent only when the live spec cannot be read.
     pub entitlement_cpu_millis: Option<i64>,
 
     pub env: Vec<EnvVarSpecResponse>,
 
-    /// Whether internet-facing routes are enabled for this app. Reflects the live CRD
-    /// value so the edit dialog can prefill the current state.
+    /// Whether internet-facing routes are enabled for this app.
     pub expose_to_internet: bool,
 
-    /// The external networks (ADR-0093) the app is attached to, as written in
+    /// The external networks the app is attached to, as written in
     /// `spec.network.externalNetworks`. Absent when none.
     pub external_networks: Option<Vec<ExternalNetworkAttachment>>,
 
-    /// What the operator observes of each attachment
+    /// What the platform observes of each attachment
     /// (`status.externalNetworks`): the range carved, the pods' addresses, the
     /// rules digest and the `Attached` condition. Absent until it reports.
     pub external_networks_status: Option<Vec<ExternalNetworkAttachmentStatus>>,
@@ -96,10 +95,8 @@ pub struct ContainerAppCrdSpecResponse {
 
     pub image_tag: String,
 
-    /// Init containers, run to completion (in order) before the main
-    /// container starts. Defaults to empty so a newer hfctl (or any other
-    /// generated client) talking to a server that predates this field does
-    /// not fail to deserialize the response.
+    /// Init containers, run to completion (in order) before the main container starts. Empty when
+    /// there is none.
     pub init_containers: Option<Vec<InitContainerResponse>>,
 
     pub memory_limit: Option<String>,
@@ -108,7 +105,7 @@ pub struct ContainerAppCrdSpecResponse {
     /// Equal to `memory_request_bytes` for every tier (RAM gets no burst
     /// headroom: it is incompressible, so headroom above the reservation
     /// would only make the pod evictable under pressure); reported separately
-    /// so a spec where the two do differ is shown as it is. `None` when the
+    /// so a spec where the two do differ is shown as it is. Absent when the
     /// spec declares no memory limit or the quantity failed to parse.
     pub memory_limit_bytes: Option<i64>,
 
@@ -119,7 +116,7 @@ pub struct ContainerAppCrdSpecResponse {
     /// Same rationale as `entitlement_cpu_millis`: the detail screen draws
     /// live working-set bytes against this figure, so it is handed over in
     /// the metric's own unit instead of as a `"256Mi"` string the frontend
-    /// would have to parse. `None` when the spec declares no memory request
+    /// would have to parse. Absent when the spec declares no memory request
     /// or the quantity failed to parse.
     pub memory_request_bytes: Option<i64>,
 
@@ -127,8 +124,8 @@ pub struct ContainerAppCrdSpecResponse {
 
     pub persistence: Vec<PersistenceResponse>,
 
-    /// The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
-    /// `None`: the app takes the defaults (where it runs is in the app's
+    /// The placement group the owner chose, `spec.placementGroup`.
+    /// Absent: the app takes the defaults (where it runs is in the app's
     /// `placement`).
     pub placement_group: Option<String>,
 
@@ -137,11 +134,9 @@ pub struct ContainerAppCrdSpecResponse {
     /// exists — a raw TCP/UDP app has no port to single out.
     pub port: Option<i32>,
 
-    /// Whether port forwarding (`spec.portForward`, ADR-0062) is on for this
-    /// app: principals holding `container_app:port_forward` on it can open
-    /// tunnels to its TCP ports. Tunnels open only while the platform's rules
-    /// allow them too (`port_forward_allowed`). Absent (an older console)
-    /// reads as off.
+    /// Whether port forwarding (`spec.portForward`) is on for this app: principals holding
+    /// `container_app:port_forward` on it can open tunnels to its TCP ports. Tunnels open only
+    /// while the platform's rules allow them too (`port_forward_allowed`). Absent reads as off.
     pub port_forward: Option<bool>,
 
     /// Whether the platform allows port forwarding for this app's
@@ -168,17 +163,6 @@ pub struct ContainerAppCrdSpecResponse {
     /// Opaque concurrency token for this object's **spec**, to be round-tripped
     /// verbatim as `resource_version` in PATCH requests; the server returns 409
     /// Conflict when someone else has edited the spec in the meantime.
-    ///
-    /// It carries `metadata.generation`, not `metadata.resourceVersion`, and
-    /// the difference is the whole point: the operator writes `.status` on
-    /// every reconcile, which bumps `resourceVersion` without touching the
-    /// spec. Keying the check on `resourceVersion` meant a busy app — a
-    /// crashlooping one reconciles every few seconds — invalidated the token
-    /// between the read and the user pressing Save, so the edit was rejected
-    /// as a conflict with a change that had never happened. `generation`
-    /// advances only when `.spec` does, which is exactly the thing two editors
-    /// can race on. The field name is kept for wire compatibility; treat the
-    /// value as opaque.
     pub resource_version: String,
 
     pub rightsizing: Option<RightsizingSuggestionResponse>,
@@ -193,7 +177,7 @@ pub struct ContainerAppCrdSpecResponse {
     /// check.
     pub tag_is_floating: bool,
 
-    /// Whether the app's volumes are backed up (ADR-0063 D2): its `volumeBackup` choice, or
+    /// Whether the app's volumes are backed up: its `volumeBackup` choice, or
     /// always for the source-control forge.
     pub volume_backup_enabled: Option<bool>,
 
@@ -239,6 +223,8 @@ impl ContainerAppCrdSpecResponse {
             cpu_request: None,
             cron_job: None,
             custom_domains,
+            egress: None,
+            egress_status: None,
             enabled,
             entitlement_cpu_millis: None,
             env,
@@ -295,42 +281,44 @@ impl crate::models::codec::Decode for ContainerAppCrdSpecResponse {
         let field_9 = fields.optional("cpu_request")?;
         let field_10 = fields.optional("cron_job")?;
         let field_11 = fields.required("custom_domains")?;
-        let field_12 = fields.required("enabled")?;
-        let field_13 = fields.optional("entitlement_cpu_millis")?;
-        let field_14 = fields.required("env")?;
-        let field_15 = fields.required("expose_to_internet")?;
-        let field_16 = fields.optional("external_networks")?;
-        let field_17 = fields.optional("external_networks_status")?;
-        let field_18 = fields.required("file_mounts")?;
-        let field_19 = fields.optional("health_check_path")?;
-        let field_20 = fields.optional("health_check_port")?;
-        let field_21 = fields.optional("image_digest")?;
-        let field_22 = fields.required("image_pull_secrets")?;
-        let field_23 = fields.required("image_repository")?;
-        let field_24 = fields.optional("image_source")?;
-        let field_25 = fields.optional("image_source_status")?;
-        let field_26 = fields.required("image_tag")?;
-        let field_27 = fields.optional("init_containers")?;
-        let field_28 = fields.optional("memory_limit")?;
-        let field_29 = fields.optional("memory_limit_bytes")?;
-        let field_30 = fields.optional("memory_request")?;
-        let field_31 = fields.optional("memory_request_bytes")?;
-        let field_32 = fields.optional("metrics")?;
-        let field_33 = fields.required("persistence")?;
-        let field_34 = fields.optional("placement_group")?;
-        let field_35 = fields.optional("port")?;
-        let field_36 = fields.optional("port_forward")?;
-        let field_37 = fields.optional("port_forward_allowed")?;
-        let field_38 = fields.required("ports")?;
-        let field_39 = fields.required("replicas")?;
-        let field_40 = fields.required("resource_mode")?;
-        let field_41 = fields.optional("resource_tier")?;
-        let field_42 = fields.required("resource_version")?;
-        let field_43 = fields.optional("rightsizing")?;
-        let field_44 = fields.required("secret_refs")?;
-        let field_45 = fields.required("tag_is_floating")?;
-        let field_46 = fields.optional("volume_backup_enabled")?;
-        let field_47 = fields.optional("volume_backup_target")?;
+        let field_12 = fields.optional("egress")?;
+        let field_13 = fields.optional("egress_status")?;
+        let field_14 = fields.required("enabled")?;
+        let field_15 = fields.optional("entitlement_cpu_millis")?;
+        let field_16 = fields.required("env")?;
+        let field_17 = fields.required("expose_to_internet")?;
+        let field_18 = fields.optional("external_networks")?;
+        let field_19 = fields.optional("external_networks_status")?;
+        let field_20 = fields.required("file_mounts")?;
+        let field_21 = fields.optional("health_check_path")?;
+        let field_22 = fields.optional("health_check_port")?;
+        let field_23 = fields.optional("image_digest")?;
+        let field_24 = fields.required("image_pull_secrets")?;
+        let field_25 = fields.required("image_repository")?;
+        let field_26 = fields.optional("image_source")?;
+        let field_27 = fields.optional("image_source_status")?;
+        let field_28 = fields.required("image_tag")?;
+        let field_29 = fields.optional("init_containers")?;
+        let field_30 = fields.optional("memory_limit")?;
+        let field_31 = fields.optional("memory_limit_bytes")?;
+        let field_32 = fields.optional("memory_request")?;
+        let field_33 = fields.optional("memory_request_bytes")?;
+        let field_34 = fields.optional("metrics")?;
+        let field_35 = fields.required("persistence")?;
+        let field_36 = fields.optional("placement_group")?;
+        let field_37 = fields.optional("port")?;
+        let field_38 = fields.optional("port_forward")?;
+        let field_39 = fields.optional("port_forward_allowed")?;
+        let field_40 = fields.required("ports")?;
+        let field_41 = fields.required("replicas")?;
+        let field_42 = fields.required("resource_mode")?;
+        let field_43 = fields.optional("resource_tier")?;
+        let field_44 = fields.required("resource_version")?;
+        let field_45 = fields.optional("rightsizing")?;
+        let field_46 = fields.required("secret_refs")?;
+        let field_47 = fields.required("tag_is_floating")?;
+        let field_48 = fields.optional("volume_backup_enabled")?;
+        let field_49 = fields.optional("volume_backup_target")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -345,42 +333,44 @@ impl crate::models::codec::Decode for ContainerAppCrdSpecResponse {
             cpu_request: field_9,
             cron_job: field_10,
             custom_domains: field_11,
-            enabled: field_12,
-            entitlement_cpu_millis: field_13,
-            env: field_14,
-            expose_to_internet: field_15,
-            external_networks: field_16,
-            external_networks_status: field_17,
-            file_mounts: field_18,
-            health_check_path: field_19,
-            health_check_port: field_20,
-            image_digest: field_21,
-            image_pull_secrets: field_22,
-            image_repository: field_23,
-            image_source: field_24,
-            image_source_status: field_25,
-            image_tag: field_26,
-            init_containers: field_27,
-            memory_limit: field_28,
-            memory_limit_bytes: field_29,
-            memory_request: field_30,
-            memory_request_bytes: field_31,
-            metrics: field_32,
-            persistence: field_33,
-            placement_group: field_34,
-            port: field_35,
-            port_forward: field_36,
-            port_forward_allowed: field_37,
-            ports: field_38,
-            replicas: field_39,
-            resource_mode: field_40,
-            resource_tier: field_41,
-            resource_version: field_42,
-            rightsizing: field_43,
-            secret_refs: field_44,
-            tag_is_floating: field_45,
-            volume_backup_enabled: field_46,
-            volume_backup_target: field_47,
+            egress: field_12,
+            egress_status: field_13,
+            enabled: field_14,
+            entitlement_cpu_millis: field_15,
+            env: field_16,
+            expose_to_internet: field_17,
+            external_networks: field_18,
+            external_networks_status: field_19,
+            file_mounts: field_20,
+            health_check_path: field_21,
+            health_check_port: field_22,
+            image_digest: field_23,
+            image_pull_secrets: field_24,
+            image_repository: field_25,
+            image_source: field_26,
+            image_source_status: field_27,
+            image_tag: field_28,
+            init_containers: field_29,
+            memory_limit: field_30,
+            memory_limit_bytes: field_31,
+            memory_request: field_32,
+            memory_request_bytes: field_33,
+            metrics: field_34,
+            persistence: field_35,
+            placement_group: field_36,
+            port: field_37,
+            port_forward: field_38,
+            port_forward_allowed: field_39,
+            ports: field_40,
+            replicas: field_41,
+            resource_mode: field_42,
+            resource_tier: field_43,
+            resource_version: field_44,
+            rightsizing: field_45,
+            secret_refs: field_46,
+            tag_is_floating: field_47,
+            volume_backup_enabled: field_48,
+            volume_backup_target: field_49,
             extra: rest,
         })
     }
@@ -403,6 +393,8 @@ impl crate::models::codec::Encode for ContainerAppCrdSpecResponse {
         crate::models::codec::put_some(out, "cpu_request", &self.cpu_request)?;
         crate::models::codec::put_some(out, "cron_job", &self.cron_job)?;
         out.put("custom_domains", &self.custom_domains)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
+        crate::models::codec::put_some(out, "egress_status", &self.egress_status)?;
         out.put("enabled", &self.enabled)?;
         crate::models::codec::put_some(
             out,

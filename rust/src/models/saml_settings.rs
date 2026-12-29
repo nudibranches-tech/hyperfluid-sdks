@@ -27,8 +27,8 @@ pub struct SamlSettings {
 
     pub single_sign_on_service_url: String,
 
-    /// Entity ID presented to the provider. Absent means the organization realm's
-    /// issuer URL (`<keycloak>/realms/<organization>`).
+    /// Entity ID presented to the provider. Absent means the issuer URL of the organization's
+    /// realm.
     pub sp_entity_id: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.

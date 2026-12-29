@@ -19,7 +19,7 @@ pub struct DevWorkstationAuditStatus {
     /// Is anything at all being recorded on this workstation?
     pub recording: bool,
 
-    /// Days a record is kept. `None` when nothing is being recorded.
+    /// Days a record is kept. Absent when nothing is being recorded.
     pub retention_days: Option<i32>,
 
     /// Command lines submitted in a terminal are recorded.

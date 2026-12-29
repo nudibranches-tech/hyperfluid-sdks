@@ -10,7 +10,7 @@ pub struct FileSummary {
 
     pub format: IntakeFormat,
 
-    /// Columns left out of `columns` (a sheet wider than [`COLUMNS_MAX`]).
+    /// Columns left out of `columns` (a sheet wider than 40).
     pub more_columns: Option<i32>,
 
     /// Data rows, header excluded.

@@ -1,8 +1,8 @@
 // this file is @generated
 use super::egress_flow_summary_dto::EgressFlowSummaryDto;
 
-/// Aggregated egress flows for a workstation pod. Best-effort: Hubble
-/// Relay's ring buffer, not a complete historical record — see the module doc.
+/// Aggregated egress flows for a workstation pod. Best-effort: recent flows only, not a complete
+/// historical record.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct DevWorkstationEgressFlowsResponse {

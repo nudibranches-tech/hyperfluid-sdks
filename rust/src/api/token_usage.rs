@@ -619,7 +619,9 @@ impl TokenUsage {
     /// they are the organization's own.
     ///
     /// The implicit local site is listed when the model runs in the cluster and a
-    /// local site name is configured.
+    /// local site name is configured. Each site says whether its engines keep the
+    /// organization's prompt cache apart from other organizations'
+    /// (`cache_isolated`, read from the gateway; `null` when it cannot tell).
     ///
     /// `GET /api/v1/organizations/{organization_id}/inference/sites`.
     ///

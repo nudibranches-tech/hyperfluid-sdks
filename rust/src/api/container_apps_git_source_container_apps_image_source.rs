@@ -109,7 +109,7 @@ impl ContainerAppsGitSourceContainerAppsImageSource {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422).
     pub fn detach(
         &self,
         organization_id: uuid::Uuid,

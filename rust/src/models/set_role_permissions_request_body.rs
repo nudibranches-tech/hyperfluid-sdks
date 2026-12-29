@@ -1,8 +1,6 @@
 // this file is @generated
 
-/// Replace a role's whole permission bundle in one request. The role editor
-/// stages adds/removes locally and saves the final set here, so a save is one
-/// round-trip + one projection refresh instead of one per toggle.
+/// Replace a role's whole permission bundle in one request.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SetRolePermissionsRequestBody {
     /// The complete set of permission ids the role should hold after the save.

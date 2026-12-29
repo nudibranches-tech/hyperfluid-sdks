@@ -36,11 +36,17 @@ impl PostgresqlCreatePostgresqlDataContainer {
         self
     }
 
+    /// Create a PostgreSQL data container, and wait for its catalog to be ready.
+    ///
+    /// Deprecated: `POST /api/v1/data-docks/{data_dock_id}/catalogs` declares the
+    /// same catalog without blocking.
+    ///
     /// `POST /api/v1/data-containers/postgresql`.
     ///
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
+    #[deprecated]
     pub fn create_postgresql_data_container(
         &self,
         create_postgresql_data_container_request_body: crate::models::CreatePostgresqlDataContainerRequestBody,

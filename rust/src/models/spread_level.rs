@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// How strict spread is on this platform (D12). One setting for the whole
+/// How strict spread is on this platform. One setting for the whole
 /// platform (chart `placement.spread`); the wire form is the variant name.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]

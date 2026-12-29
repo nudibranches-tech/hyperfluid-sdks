@@ -1,10 +1,7 @@
 // this file is @generated
 use super::{message_part::MessagePart, message_retry::MessageRetry, message_role::MessageRole};
 
-/// A chat message in the stable shape the React panel renders. The BFF
-/// normalizes opencode's `{ info, parts }` envelope into this so the frontend
-/// never has to know opencode's wire schema (and so an opencode upgrade can't
-/// silently reshape the chat). `content` stays for a quick text-only render;
+/// A chat message in the stable shape the React panel renders. `content` stays for a quick text-only render;
 /// `parts` carries the full ordered agentic stream.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -14,6 +11,9 @@ pub struct NormalizedMessage {
     /// uses this to decide which message hosts the live thinking indicator,
     /// so a follow-up send can't briefly animate the PREVIOUS turn's message.
     pub completed: bool,
+
+    /// ISO-8601 time the message was finished, once it is.
+    pub completed_at: Option<String>,
 
     /// Concatenated text of every `text` part, in order.
     pub content: String,
@@ -33,6 +33,9 @@ pub struct NormalizedMessage {
 
     /// Opencode message id (`msg_...`).
     pub id: String,
+
+    /// The user stopped the turn while this message was written.
+    pub interrupted: Option<bool>,
 
     /// Ordered agentic parts: prose, reasoning, tool calls, patches.
     pub parts: Vec<MessagePart>,
@@ -64,11 +67,13 @@ impl NormalizedMessage {
     ) -> Self {
         Self {
             completed,
+            completed_at: None,
             content: content.into(),
             cost: None,
             created_at: created_at.into(),
             error: None,
             id: id.into(),
+            interrupted: None,
             parts,
             retry: None,
             role: role.into(),
@@ -83,29 +88,33 @@ impl crate::models::codec::Decode for NormalizedMessage {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("completed")?;
-        let field_1 = fields.required("content")?;
-        let field_2 = fields.optional("cost")?;
-        let field_3 = fields.required("created_at")?;
-        let field_4 = fields.optional("error")?;
-        let field_5 = fields.required("id")?;
-        let field_6 = fields.required("parts")?;
-        let field_7 = fields.optional("retry")?;
-        let field_8 = fields.required("role")?;
-        let field_9 = fields.required("session_id")?;
-        let field_10 = fields.optional("tokens")?;
+        let field_1 = fields.optional("completed_at")?;
+        let field_2 = fields.required("content")?;
+        let field_3 = fields.optional("cost")?;
+        let field_4 = fields.required("created_at")?;
+        let field_5 = fields.optional("error")?;
+        let field_6 = fields.required("id")?;
+        let field_7 = fields.optional("interrupted")?;
+        let field_8 = fields.required("parts")?;
+        let field_9 = fields.optional("retry")?;
+        let field_10 = fields.required("role")?;
+        let field_11 = fields.required("session_id")?;
+        let field_12 = fields.optional("tokens")?;
         let rest = fields.rest()?;
         Ok(Self {
             completed: field_0,
-            content: field_1,
-            cost: field_2,
-            created_at: field_3,
-            error: field_4,
-            id: field_5,
-            parts: field_6,
-            retry: field_7,
-            role: field_8,
-            session_id: field_9,
-            tokens: field_10,
+            completed_at: field_1,
+            content: field_2,
+            cost: field_3,
+            created_at: field_4,
+            error: field_5,
+            id: field_6,
+            interrupted: field_7,
+            parts: field_8,
+            retry: field_9,
+            role: field_10,
+            session_id: field_11,
+            tokens: field_12,
             extra: rest,
         })
     }
@@ -117,11 +126,13 @@ impl crate::models::codec::Encode for NormalizedMessage {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("completed", &self.completed)?;
+        crate::models::codec::put_some(out, "completed_at", &self.completed_at)?;
         out.put("content", &self.content)?;
         crate::models::codec::put_some(out, "cost", &self.cost)?;
         out.put("created_at", &self.created_at)?;
         crate::models::codec::put_some(out, "error", &self.error)?;
         out.put("id", &self.id)?;
+        crate::models::codec::put_some(out, "interrupted", &self.interrupted)?;
         out.put("parts", &self.parts)?;
         crate::models::codec::put_some(out, "retry", &self.retry)?;
         out.put("role", &self.role)?;
