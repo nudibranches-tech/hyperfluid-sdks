@@ -1,5 +1,39 @@
 # Changelog
 
+## [0.24.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/csharp/v0.23.0...csharp/v0.24.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update the csharp SDK to Hyperfluid Console API 0.1.0 ([#95](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/95))
+* **api:** `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}`: api path removed without deprecation
+* **api:** `GET /api/dev/harbors/{harbor_id}/egress-allowlists`: api path removed without deprecation
+* **api:** `GET /api/dev/harbors/{harbor_id}/egress-allowlists/{name}`: api path removed without deprecation
+* **api:** `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages`: added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5, subschema #6, subschema #7` to the `items/parts/items/` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/dev/workstations/{id}/egress`: removed the required property `effective_fqdns` from the response with the `200` status
+* **api:** `GET /api/dev/workstations/{id}/egress`: removed the required property `network` from the response with the `200` status
+* **api:** `GET /api/dev/workstations/{id}/egress`: removed the required property `pending` from the response with the `200` status
+* **api:** `GET /api/v1/audit-logs`: added `subschema #2, subschema #3, subschema #4, subschema #5, subschema #6, subschema #7, subschema #8, subschema #9, subschema #12, subschema #13, subschema #14, subschema #15, subschema #16, subschema #17, subschema #18, subschema #19, subschema #20, subschema #21, subschema #22, subschema #23, s…
+* **api:** `GET /api/v1/data-containers/faker/{data_container_id}/schemas/{schema_id}/delete-preview`: added `subschema #2, subschema #3, subschema #4` to the `owner` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/data-containers/faker/{data_container_id}/tables/{table_id}/delete-preview`: added `subschema #2, subschema #3, subschema #4` to the `owner` response property `oneOf` list for the response status `200`
+* **api:** 90 more breaking changes
+
+### Features
+
+* **api:** `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}`: api path removed without deprecation ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** `GET /api/dev/harbors/{harbor_id}/egress-allowlists/{name}`: api path removed without deprecation ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** `GET /api/dev/harbors/{harbor_id}/egress-allowlists`: api path removed without deprecation ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages`: added `subschema [#1](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/1), subschema [#2](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/2), subschema [#3](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/3), subschema [#4](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/4), subschema [#5](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/5), subschema [#6](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/6), subschema [#7](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/7)` to the `items/parts/items/` response property `oneOf` list for the response status `200` ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** `GET /api/dev/workstations/{id}/egress`: removed the required property `effective_fqdns` from the response with the `200` status ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** `GET /api/dev/workstations/{id}/egress`: removed the required property `network` from the response with the `200` status ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** `GET /api/dev/workstations/{id}/egress`: removed the required property `pending` from the response with the `200` status ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#2](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/2), subschema [#3](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/3), subschema [#4](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/4), subschema [#5](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/5), subschema [#6](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/6), subschema [#7](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/7), subschema [#8](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/8), subschema [#9](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/9), subschema [#12](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/12), subschema [#13](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/13), subschema [#14](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/14), subschema [#15](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/15), subschema [#16](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/16), subschema [#17](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/17), subschema [#18](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/18), subschema [#19](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/19), subschema [#20](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/20), subschema [#21](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/21), subschema [#22](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/22), subschema [#23](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/23), s… ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** `GET /api/v1/data-containers/faker/{data_container_id}/schemas/{schema_id}/delete-preview`: added `subschema [#2](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/2), subschema [#3](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/3), subschema [#4](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/4)` to the `owner` response property `oneOf` list for the response status `200` ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** `GET /api/v1/data-containers/faker/{data_container_id}/tables/{table_id}/delete-preview`: added `subschema [#2](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/2), subschema [#3](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/3), subschema [#4](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/4)` to the `owner` response property `oneOf` list for the response status `200` ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** 90 more breaking changes ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** update the API definitions ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+* **api:** update the csharp SDK to Hyperfluid Console API 0.1.0 ([#95](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/95)) ([027eb39](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/027eb396f3d12ea8a9ac0d572f2ad94847d1f023))
+
 ## [0.23.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/csharp/v0.22.4...csharp/v0.23.0) (2026-12-22)
 
 
