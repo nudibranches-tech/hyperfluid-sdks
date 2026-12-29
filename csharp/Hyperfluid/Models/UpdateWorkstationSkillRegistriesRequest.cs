@@ -16,8 +16,7 @@ public sealed partial record UpdateWorkstationSkillRegistriesRequest
 {
     /// <summary>
     /// The complete new list — this is a replace, not a merge, so an empty list
-    /// detaches everything. Capped at
-    /// <c>MAX_SKILL_REGISTRIES_PER_WORKSTATION</c>.
+    /// detaches everything.
     /// </summary>
     [JsonPropertyName("skill_registries")]
     public required IReadOnlyList<SkillRegistryRefDto> SkillRegistries { get; init; }

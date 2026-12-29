@@ -5,14 +5,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What kind of workload a container belongs to, as the operator's inventory
-/// classifies it (label-first, then ownerRef-chain — see
-/// <c>hf_bin_operator::domain::workload_inventory::owner</c>, P2a). Serialized
-/// verbatim (no <c>rename_all</c>) so the wire string is the bare Rust variant
-/// name, matching <c>ServiceLinkKind</c>'s own convention — the overlapping
-/// variants (<c>ContainerApp</c>, <c>Pipeline</c>, <c>Airflow</c>, <c>Trino</c>, <c>Kafka</c>,
-/// <c>ManagedPostgreSQL</c>, <c>HfKeyValueCache</c>) must read identically in the
-/// environment-map and the workload-security views for the same resource.
+/// What kind of workload a container belongs to. A product has the same name here as in the
+/// environment map.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<WorkloadKind>))]

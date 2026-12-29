@@ -42,7 +42,7 @@ public sealed partial record IssuedInvitation
     public string? EmailError { get; init; }
 
     /// <summary>
-    /// When the invitation e-mail was last attempted, <c>None</c> before any attempt.
+    /// When the invitation e-mail was last attempted, absent before any attempt.
     /// </summary>
     [JsonPropertyName("email_last_attempt_at")]
     public DateTimeOffset? EmailLastAttemptAt { get; init; }
@@ -60,7 +60,7 @@ public sealed partial record IssuedInvitation
     public required Guid Id { get; init; }
 
     /// <summary>
-    /// <c>None</c> for invitations sent by the platform cockpit, whose admins are
+    /// Absent for invitations sent by the platform cockpit, whose admins are
     /// not console users.
     /// </summary>
     [JsonPropertyName("invited_by")]

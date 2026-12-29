@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Bifrost protocol path (ADR-0022 event contract <c>protocol</c> field).
+/// Bifrost protocol path.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<BifrostProtocol>))]

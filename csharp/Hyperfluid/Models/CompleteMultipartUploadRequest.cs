@@ -13,10 +13,10 @@ namespace Hyperfluid.Models;
 public sealed partial record CompleteMultipartUploadRequest
 {
     /// <summary>
-    /// Staging bucket (same Harbor) holding the parts.
+    /// Staging bucket (same Harbor) holding the parts; absent for transit.
     /// </summary>
     [JsonPropertyName("bucket")]
-    public required string Bucket { get; init; }
+    public string? Bucket { get; init; }
 
     /// <summary>The <c>key</c> property.</summary>
     [JsonPropertyName("key")]

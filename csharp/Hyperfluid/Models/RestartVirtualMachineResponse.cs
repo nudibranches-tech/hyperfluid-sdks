@@ -14,7 +14,7 @@ public sealed partial record RestartVirtualMachineResponse
 {
     /// <summary>
     /// The token written to <c>spec.restartRequest</c>. The restart is handled
-    /// once the operator stamps it on the virtual machine it runs.
+    /// once the platform stamps it on the virtual machine it runs.
     /// </summary>
     [JsonPropertyName("restart_request")]
     public required string RestartRequest { get; init; }

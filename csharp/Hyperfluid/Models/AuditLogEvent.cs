@@ -483,6 +483,45 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventVirtualMachineChangeVariant value) =>
         new VirtualMachineChange(value);
 
+    /// <summary>The <c>archive_transfer</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ArchiveTransfer(AuditLogEventArchiveTransferVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "archive_transfer";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ArchiveTransfer"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventArchiveTransferVariant value) =>
+        new ArchiveTransfer(value);
+
+    /// <summary>The <c>bucket_objects_copy</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record BucketObjectsCopy(AuditLogEventBucketObjectsCopyVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "bucket_objects_copy";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="BucketObjectsCopy"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventBucketObjectsCopyVariant value) =>
+        new BucketObjectsCopy(value);
+
+    /// <summary>The <c>bucket_objects_move</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record BucketObjectsMove(AuditLogEventBucketObjectsMoveVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "bucket_objects_move";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="BucketObjectsMove"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventBucketObjectsMoveVariant value) =>
+        new BucketObjectsMove(value);
+
     /// <summary>The <c>port_forward</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record PortForward(AuditLogEventPortForwardVariant Value) : AuditLogEvent
@@ -521,6 +560,19 @@ public abstract partial record AuditLogEvent
     /// <param name="value">The fields of the variant.</param>
     public static implicit operator AuditLogEvent(AuditLogEventServiceAccountCredentialsIssuedVariant value) =>
         new ServiceAccountCredentialsIssued(value);
+
+    /// <summary>The <c>kafka_data_plane</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record KafkaDataPlane(AuditLogEventKafkaDataPlaneVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "kafka_data_plane";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="KafkaDataPlane"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventKafkaDataPlaneVariant value) =>
+        new KafkaDataPlane(value);
 
     /// <summary>The <c>red_team_repository_registered</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -895,6 +947,83 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventSftpKeyRevokedVariant value) =>
         new SftpKeyRevoked(value);
 
+    /// <summary>The <c>managed_postgresql_identity_login_enrolled</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ManagedPostgresqlIdentityLoginEnrolled(
+        AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant Value
+    ) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "managed_postgresql_identity_login_enrolled";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ManagedPostgresqlIdentityLoginEnrolled"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant value) =>
+        new ManagedPostgresqlIdentityLoginEnrolled(value);
+
+    /// <summary>The <c>managed_postgresql_identity_login_unenrolled</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ManagedPostgresqlIdentityLoginUnenrolled(
+        AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant Value
+    ) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "managed_postgresql_identity_login_unenrolled";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ManagedPostgresqlIdentityLoginUnenrolled"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant value) =>
+        new ManagedPostgresqlIdentityLoginUnenrolled(value);
+
+    /// <summary>The <c>managed_postgresql_identity_role_password_cleared</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ManagedPostgresqlIdentityRolePasswordCleared(
+        AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant Value
+    ) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "managed_postgresql_identity_role_password_cleared";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ManagedPostgresqlIdentityRolePasswordCleared"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(
+        AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant value
+    ) => new ManagedPostgresqlIdentityRolePasswordCleared(value);
+
+    /// <summary>The <c>managed_postgresql_temporary_password_issued</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ManagedPostgresqlTemporaryPasswordIssued(
+        AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant Value
+    ) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "managed_postgresql_temporary_password_issued";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ManagedPostgresqlTemporaryPasswordIssued"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant value) =>
+        new ManagedPostgresqlTemporaryPasswordIssued(value);
+
+    /// <summary>The <c>managed_postgresql_temporary_password_revoked</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ManagedPostgresqlTemporaryPasswordRevoked(
+        AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant Value
+    ) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "managed_postgresql_temporary_password_revoked";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ManagedPostgresqlTemporaryPasswordRevoked"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(
+        AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant value
+    ) => new ManagedPostgresqlTemporaryPasswordRevoked(value);
+
     /// <summary>The <c>yggdrasil_process</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record YggdrasilProcess(AuditLogEventYggdrasilProcessVariant Value) : AuditLogEvent
@@ -933,6 +1062,33 @@ public abstract partial record AuditLogEvent
     /// <param name="value">The fields of the variant.</param>
     public static implicit operator AuditLogEvent(AuditLogEventVirtualDesktopTransportVariant value) =>
         new VirtualDesktopTransport(value);
+
+    /// <summary>The <c>virtual_desktop_channel_rules</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record VirtualDesktopChannelRules(AuditLogEventVirtualDesktopChannelRulesVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "virtual_desktop_channel_rules";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="VirtualDesktopChannelRules"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventVirtualDesktopChannelRulesVariant value) =>
+        new VirtualDesktopChannelRules(value);
+
+    /// <summary>The <c>virtual_desktop_channel</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record VirtualDesktopChannel(AuditLogEventVirtualDesktopChannelVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "virtual_desktop_channel";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="VirtualDesktopChannel"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventVirtualDesktopChannelVariant value) =>
+        new VirtualDesktopChannel(value);
 
     /// <summary>The <c>access_request_created</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -1368,6 +1524,32 @@ public abstract partial record AuditLogEvent
     /// <param name="value">The fields of the variant.</param>
     public static implicit operator AuditLogEvent(AuditLogEventMcpToolCallVariant value) => new McpToolCall(value);
 
+    /// <summary>The <c>mcp_gateway_call</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record McpGatewayCall(AuditLogEventMcpGatewayCallVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "mcp_gateway_call";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="McpGatewayCall"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventMcpGatewayCallVariant value) =>
+        new McpGatewayCall(value);
+
+    /// <summary>The <c>federation_peer_call</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record FederationPeerCall(AuditLogEventFederationPeerCallVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "federation_peer_call";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="FederationPeerCall"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventFederationPeerCallVariant value) =>
+        new FederationPeerCall(value);
+
     /// <summary>The <c>security_rule_changed</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record SecurityRuleChanged(AuditLogEventSecurityRuleChangedVariant Value) : AuditLogEvent
@@ -1380,6 +1562,151 @@ public abstract partial record AuditLogEvent
     /// <param name="value">The fields of the variant.</param>
     public static implicit operator AuditLogEvent(AuditLogEventSecurityRuleChangedVariant value) =>
         new SecurityRuleChanged(value);
+
+    /// <summary>The <c>cve_rule_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record CveRuleChanged(AuditLogEventCveRuleChangedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "cve_rule_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="CveRuleChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventCveRuleChangedVariant value) =>
+        new CveRuleChanged(value);
+
+    /// <summary>The <c>workload_vulnerabilities_exported</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record WorkloadVulnerabilitiesExported(AuditLogEventWorkloadVulnerabilitiesExportedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "workload_vulnerabilities_exported";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="WorkloadVulnerabilitiesExported"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventWorkloadVulnerabilitiesExportedVariant value) =>
+        new WorkloadVulnerabilitiesExported(value);
+
+    /// <summary>The <c>mcp_server_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record McpServerChanged(AuditLogEventMcpServerChangedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "mcp_server_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="McpServerChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventMcpServerChangedVariant value) =>
+        new McpServerChanged(value);
+
+    /// <summary>The <c>tags_rewrite</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record TagsRewrite(AuditLogEventTagsRewriteVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "tags_rewrite";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="TagsRewrite"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventTagsRewriteVariant value) => new TagsRewrite(value);
+
+    /// <summary>The <c>egress_list_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record EgressListChanged(AuditLogEventEgressListChangedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "egress_list_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="EgressListChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventEgressListChangedVariant value) =>
+        new EgressListChanged(value);
+
+    /// <summary>The <c>egress_item_reviewed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record EgressItemReviewed(AuditLogEventEgressItemReviewedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "egress_item_reviewed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="EgressItemReviewed"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventEgressItemReviewedVariant value) =>
+        new EgressItemReviewed(value);
+
+    /// <summary>The <c>egress_organization_list_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record EgressOrganizationListChanged(AuditLogEventEgressOrganizationListChangedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "egress_organization_list_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="EgressOrganizationListChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventEgressOrganizationListChangedVariant value) =>
+        new EgressOrganizationListChanged(value);
+
+    /// <summary>The <c>egress_environment_list_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record EgressEnvironmentListChanged(AuditLogEventEgressEnvironmentListChangedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "egress_environment_list_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="EgressEnvironmentListChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventEgressEnvironmentListChangedVariant value) =>
+        new EgressEnvironmentListChanged(value);
+
+    /// <summary>The <c>egress_offer_accepted</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record EgressOfferAccepted(AuditLogEventEgressOfferAcceptedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "egress_offer_accepted";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="EgressOfferAccepted"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventEgressOfferAcceptedVariant value) =>
+        new EgressOfferAccepted(value);
+
+    /// <summary>The <c>egress_entry_expiring</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record EgressEntryExpiring(AuditLogEventEgressEntryExpiringVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "egress_entry_expiring";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="EgressEntryExpiring"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventEgressEntryExpiringVariant value) =>
+        new EgressEntryExpiring(value);
+
+    /// <summary>The <c>egress_entry_expired</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record EgressEntryExpired(AuditLogEventEgressEntryExpiredVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "egress_entry_expired";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="EgressEntryExpired"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventEgressEntryExpiredVariant value) =>
+        new EgressEntryExpired(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
@@ -1514,6 +1841,15 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "virtual_machine_change" => new AuditLogEvent.VirtualMachineChange(
                 Json.Deserialize<AuditLogEventVirtualMachineChangeVariant>(root, options)
             ),
+            "archive_transfer" => new AuditLogEvent.ArchiveTransfer(
+                Json.Deserialize<AuditLogEventArchiveTransferVariant>(root, options)
+            ),
+            "bucket_objects_copy" => new AuditLogEvent.BucketObjectsCopy(
+                Json.Deserialize<AuditLogEventBucketObjectsCopyVariant>(root, options)
+            ),
+            "bucket_objects_move" => new AuditLogEvent.BucketObjectsMove(
+                Json.Deserialize<AuditLogEventBucketObjectsMoveVariant>(root, options)
+            ),
             "port_forward" => new AuditLogEvent.PortForward(
                 Json.Deserialize<AuditLogEventPortForwardVariant>(root, options)
             ),
@@ -1522,6 +1858,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             ),
             "service_account_credentials_issued" => new AuditLogEvent.ServiceAccountCredentialsIssued(
                 Json.Deserialize<AuditLogEventServiceAccountCredentialsIssuedVariant>(root, options)
+            ),
+            "kafka_data_plane" => new AuditLogEvent.KafkaDataPlane(
+                Json.Deserialize<AuditLogEventKafkaDataPlaneVariant>(root, options)
             ),
             "red_team_repository_registered" => new AuditLogEvent.RedTeamRepositoryRegistered(
                 Json.Deserialize<AuditLogEventRedTeamRepositoryRegisteredVariant>(root, options)
@@ -1607,6 +1946,25 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "sftp_key_revoked" => new AuditLogEvent.SftpKeyRevoked(
                 Json.Deserialize<AuditLogEventSftpKeyRevokedVariant>(root, options)
             ),
+            "managed_postgresql_identity_login_enrolled" => new AuditLogEvent.ManagedPostgresqlIdentityLoginEnrolled(
+                Json.Deserialize<AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant>(root, options)
+            ),
+            "managed_postgresql_identity_login_unenrolled" =>
+                new AuditLogEvent.ManagedPostgresqlIdentityLoginUnenrolled(
+                    Json.Deserialize<AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant>(root, options)
+                ),
+            "managed_postgresql_identity_role_password_cleared" =>
+                new AuditLogEvent.ManagedPostgresqlIdentityRolePasswordCleared(
+                    Json.Deserialize<AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant>(root, options)
+                ),
+            "managed_postgresql_temporary_password_issued" =>
+                new AuditLogEvent.ManagedPostgresqlTemporaryPasswordIssued(
+                    Json.Deserialize<AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant>(root, options)
+                ),
+            "managed_postgresql_temporary_password_revoked" =>
+                new AuditLogEvent.ManagedPostgresqlTemporaryPasswordRevoked(
+                    Json.Deserialize<AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant>(root, options)
+                ),
             "yggdrasil_process" => new AuditLogEvent.YggdrasilProcess(
                 Json.Deserialize<AuditLogEventYggdrasilProcessVariant>(root, options)
             ),
@@ -1615,6 +1973,12 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             ),
             "virtual_desktop_transport" => new AuditLogEvent.VirtualDesktopTransport(
                 Json.Deserialize<AuditLogEventVirtualDesktopTransportVariant>(root, options)
+            ),
+            "virtual_desktop_channel_rules" => new AuditLogEvent.VirtualDesktopChannelRules(
+                Json.Deserialize<AuditLogEventVirtualDesktopChannelRulesVariant>(root, options)
+            ),
+            "virtual_desktop_channel" => new AuditLogEvent.VirtualDesktopChannel(
+                Json.Deserialize<AuditLogEventVirtualDesktopChannelVariant>(root, options)
             ),
             "access_request_created" => new AuditLogEvent.AccessRequestCreated(
                 Json.Deserialize<AuditLogEventAccessRequestCreatedVariant>(root, options)
@@ -1715,8 +2079,47 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "mcp_tool_call" => new AuditLogEvent.McpToolCall(
                 Json.Deserialize<AuditLogEventMcpToolCallVariant>(root, options)
             ),
+            "mcp_gateway_call" => new AuditLogEvent.McpGatewayCall(
+                Json.Deserialize<AuditLogEventMcpGatewayCallVariant>(root, options)
+            ),
+            "federation_peer_call" => new AuditLogEvent.FederationPeerCall(
+                Json.Deserialize<AuditLogEventFederationPeerCallVariant>(root, options)
+            ),
             "security_rule_changed" => new AuditLogEvent.SecurityRuleChanged(
                 Json.Deserialize<AuditLogEventSecurityRuleChangedVariant>(root, options)
+            ),
+            "cve_rule_changed" => new AuditLogEvent.CveRuleChanged(
+                Json.Deserialize<AuditLogEventCveRuleChangedVariant>(root, options)
+            ),
+            "workload_vulnerabilities_exported" => new AuditLogEvent.WorkloadVulnerabilitiesExported(
+                Json.Deserialize<AuditLogEventWorkloadVulnerabilitiesExportedVariant>(root, options)
+            ),
+            "mcp_server_changed" => new AuditLogEvent.McpServerChanged(
+                Json.Deserialize<AuditLogEventMcpServerChangedVariant>(root, options)
+            ),
+            "tags_rewrite" => new AuditLogEvent.TagsRewrite(
+                Json.Deserialize<AuditLogEventTagsRewriteVariant>(root, options)
+            ),
+            "egress_list_changed" => new AuditLogEvent.EgressListChanged(
+                Json.Deserialize<AuditLogEventEgressListChangedVariant>(root, options)
+            ),
+            "egress_item_reviewed" => new AuditLogEvent.EgressItemReviewed(
+                Json.Deserialize<AuditLogEventEgressItemReviewedVariant>(root, options)
+            ),
+            "egress_organization_list_changed" => new AuditLogEvent.EgressOrganizationListChanged(
+                Json.Deserialize<AuditLogEventEgressOrganizationListChangedVariant>(root, options)
+            ),
+            "egress_environment_list_changed" => new AuditLogEvent.EgressEnvironmentListChanged(
+                Json.Deserialize<AuditLogEventEgressEnvironmentListChangedVariant>(root, options)
+            ),
+            "egress_offer_accepted" => new AuditLogEvent.EgressOfferAccepted(
+                Json.Deserialize<AuditLogEventEgressOfferAcceptedVariant>(root, options)
+            ),
+            "egress_entry_expiring" => new AuditLogEvent.EgressEntryExpiring(
+                Json.Deserialize<AuditLogEventEgressEntryExpiringVariant>(root, options)
+            ),
+            "egress_entry_expired" => new AuditLogEvent.EgressEntryExpired(
+                Json.Deserialize<AuditLogEventEgressEntryExpiredVariant>(root, options)
             ),
             var tag => new AuditLogEvent.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
@@ -1837,6 +2240,15 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             case AuditLogEvent.VirtualMachineChange variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
+            case AuditLogEvent.ArchiveTransfer variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.BucketObjectsCopy variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.BucketObjectsMove variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
             case AuditLogEvent.PortForward variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
@@ -1844,6 +2256,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.ServiceAccountCredentialsIssued variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.KafkaDataPlane variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.RedTeamRepositoryRegistered variant:
@@ -1930,6 +2345,21 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             case AuditLogEvent.SftpKeyRevoked variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
+            case AuditLogEvent.ManagedPostgresqlIdentityLoginEnrolled variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ManagedPostgresqlIdentityLoginUnenrolled variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ManagedPostgresqlIdentityRolePasswordCleared variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ManagedPostgresqlTemporaryPasswordIssued variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ManagedPostgresqlTemporaryPasswordRevoked variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
             case AuditLogEvent.YggdrasilProcess variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
@@ -1937,6 +2367,12 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.VirtualDesktopTransport variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.VirtualDesktopChannelRules variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.VirtualDesktopChannel variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.AccessRequestCreated variant:
@@ -2038,7 +2474,46 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             case AuditLogEvent.McpToolCall variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
+            case AuditLogEvent.McpGatewayCall variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.FederationPeerCall variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
             case AuditLogEvent.SecurityRuleChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.CveRuleChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.WorkloadVulnerabilitiesExported variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.McpServerChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.TagsRewrite variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.EgressListChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.EgressItemReviewed variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.EgressOrganizationListChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.EgressEnvironmentListChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.EgressOfferAccepted variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.EgressEntryExpiring variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.EgressEntryExpired variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

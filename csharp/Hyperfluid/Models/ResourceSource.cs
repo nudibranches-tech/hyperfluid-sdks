@@ -5,13 +5,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Whether a schema / table was declared via a Hyperfluid CRD
-/// (<c>TrinoSchema</c>, <c>TrinoTable</c>) or materialized ad-hoc through Trino DDL.
+/// Whether a schema or a table is declared on the platform (<c>Crd</c>) or was created directly in Trino
+/// (<c>Adhoc</c>).
 /// </summary>
-/// <remarks>
-/// Lives here (domain layer) rather than in the HTTP DTO layer because
-/// both domain models and HTTP responses carry this label.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ResourceSource>))]
 public readonly partial record struct ResourceSource(string Value) : IStringEnum<ResourceSource>

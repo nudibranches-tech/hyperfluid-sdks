@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Which period a budget covers: one 2h slot, or the calendar month (D1).
+/// Which period a budget covers: one 2h slot, or the calendar month.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<BudgetWindow>))]

@@ -12,6 +12,12 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>FakerSchemaOverview</c> object.</summary>
 public sealed partial record FakerSchemaOverview
 {
+    /// <summary>
+    /// Annotations of the schema when <c>source = Crd</c>. Empty otherwise.
+    /// </summary>
+    [JsonPropertyName("annotations")]
+    public IReadOnlyDictionary<string, string>? Annotations { get; init; }
+
     /// <summary>The <c>created_at</c> property.</summary>
     [JsonPropertyName("created_at")]
     public required DateTimeOffset CreatedAt { get; init; }
@@ -28,6 +34,10 @@ public sealed partial record FakerSchemaOverview
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
+    /// <summary>The <c>source</c> property.</summary>
+    [JsonPropertyName("source")]
+    public ResourceSource? Source { get; init; }
+
     /// <summary>The <c>updated_at</c> property.</summary>
     [JsonPropertyName("updated_at")]
     public required DateTimeOffset UpdatedAt { get; init; }
@@ -41,10 +51,12 @@ public sealed partial record FakerSchemaOverview
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(FakerSchemaOverview? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Annotations, other.Annotations)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(DataContainerId, other.DataContainerId)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(Source, other.Source)
         && global::Hyperfluid.Equality.Equal(UpdatedAt, other.UpdatedAt)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -52,10 +64,12 @@ public sealed partial record FakerSchemaOverview
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Annotations));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(DataContainerId));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(Source));
         hash.Add(global::Hyperfluid.Equality.Hash(UpdatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

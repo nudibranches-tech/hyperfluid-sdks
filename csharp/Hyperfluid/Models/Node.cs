@@ -23,7 +23,7 @@ public sealed partial record Node
     public required Guid CreatedBy { get; init; }
 
     /// <summary>
-    /// The harbor of the catalog the node belongs to (ADR-0060 D12).
+    /// The harbor of the catalog the node belongs to.
     /// </summary>
     [JsonPropertyName("harbor_id")]
     public required Guid HarborId { get; init; }

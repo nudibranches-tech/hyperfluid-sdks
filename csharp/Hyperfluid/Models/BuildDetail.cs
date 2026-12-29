@@ -32,7 +32,7 @@ public sealed partial record BuildDetail
     public required IReadOnlyList<TestedItem> Items { get; init; }
 
     /// <summary>
-    /// How many lines the kept log has; <c>None</c> when the console kept none.
+    /// How many lines the kept log has; absent when the console kept none.
     /// </summary>
     [JsonPropertyName("log_lines")]
     public int? LogLines { get; init; }

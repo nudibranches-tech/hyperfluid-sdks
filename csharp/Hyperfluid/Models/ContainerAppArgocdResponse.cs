@@ -21,7 +21,7 @@ public sealed partial record ContainerAppArgocdResponse
     public required ContainerAppArgocdState State { get; init; }
 
     /// <summary>
-    /// Read from the ContainerApp CR, with no call to Argo CD.
+    /// Name of the Argo CD application that tracks this app. Absent when none does.
     /// </summary>
     [JsonPropertyName("tracked_instance")]
     public string? TrackedInstance { get; init; }

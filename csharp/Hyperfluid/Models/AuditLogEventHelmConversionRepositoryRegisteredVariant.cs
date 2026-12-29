@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A repository was registered for Helm Conversion (ADR-0072), with the registrant's attestation. Ids, the default ref and the token-scope verdict only.
+/// A repository was registered for Helm Conversion, with the registrant's attestation. Ids, the default ref and the token-scope verdict only.
 /// </summary>
 public sealed partial record AuditLogEventHelmConversionRepositoryRegisteredVariant
 {

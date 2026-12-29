@@ -61,7 +61,7 @@ public sealed partial record ObjectStorageReplicatedLog
     public required long ObjectsCopied { get; init; }
 
     /// <summary>
-    /// Always [<c>OBJECT_REPLICATION_PRINCIPAL</c>].
+    /// Always <c>replication-manager</c>.
     /// </summary>
     [JsonPropertyName("principal")]
     public required string Principal { get; init; }

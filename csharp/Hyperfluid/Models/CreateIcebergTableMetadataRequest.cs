@@ -10,9 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Request to create an Iceberg table. The backend renders the DDL from
-/// <c>columns</c>, saves the metadata and materializes the TrinoTable CRD from the
-/// same input. <c>columns</c> is required: a request without it gets a 400.
+/// Request to create an Iceberg table. <c>columns</c> is required: a request without it gets a 400.
 /// </summary>
 public sealed partial record CreateIcebergTableMetadataRequest
 {
@@ -43,9 +41,18 @@ public sealed partial record CreateIcebergTableMetadataRequest
     [JsonPropertyName("primary_key")]
     public IReadOnlyList<string>? PrimaryKey { get; init; }
 
-    /// <summary>The <c>schema_id</c> property.</summary>
+    /// <summary>
+    /// The schema's <c>id</c> as listed. The nil id listed for a schema the console
+    /// never registered is accepted along with <c>schema_name</c>.
+    /// </summary>
     [JsonPropertyName("schema_id")]
     public required Guid SchemaId { get; init; }
+
+    /// <summary>
+    /// Required when <c>schema_id</c> is nil, ignored otherwise.
+    /// </summary>
+    [JsonPropertyName("schema_name")]
+    public string? SchemaName { get; init; }
 
     /// <summary>The <c>sort_order</c> property.</summary>
     [JsonPropertyName("sort_order")]
@@ -75,6 +82,7 @@ public sealed partial record CreateIcebergTableMetadataRequest
         && global::Hyperfluid.Equality.Equal(PartitionBy, other.PartitionBy)
         && global::Hyperfluid.Equality.Equal(PrimaryKey, other.PrimaryKey)
         && global::Hyperfluid.Equality.Equal(SchemaId, other.SchemaId)
+        && global::Hyperfluid.Equality.Equal(SchemaName, other.SchemaName)
         && global::Hyperfluid.Equality.Equal(SortOrder, other.SortOrder)
         && global::Hyperfluid.Equality.Equal(TableName, other.TableName)
         && global::Hyperfluid.Equality.Equal(TableProperties, other.TableProperties)
@@ -91,6 +99,7 @@ public sealed partial record CreateIcebergTableMetadataRequest
         hash.Add(global::Hyperfluid.Equality.Hash(PartitionBy));
         hash.Add(global::Hyperfluid.Equality.Hash(PrimaryKey));
         hash.Add(global::Hyperfluid.Equality.Hash(SchemaId));
+        hash.Add(global::Hyperfluid.Equality.Hash(SchemaName));
         hash.Add(global::Hyperfluid.Equality.Hash(SortOrder));
         hash.Add(global::Hyperfluid.Equality.Hash(TableName));
         hash.Add(global::Hyperfluid.Equality.Hash(TableProperties));

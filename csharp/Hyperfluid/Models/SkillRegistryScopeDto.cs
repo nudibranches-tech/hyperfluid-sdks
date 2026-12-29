@@ -5,9 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Where a registry comes from. Same two values as the CRD's
-/// <c>WorkstationSkillRegistryScope</c>, re-declared here because the CRD type is a
-/// <c>schemars</c> type and the API surface is a <c>utoipa</c> one.
+/// Where a registry comes from.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<SkillRegistryScopeDto>))]

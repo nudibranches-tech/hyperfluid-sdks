@@ -29,7 +29,7 @@ public sealed partial record VirtualMachineNetworkResponse
 
     /// <summary>
     /// In-cluster DNS name of the Service, stable across restarts. Absent until
-    /// the operator has reported it.
+    /// the platform has reported it.
     /// </summary>
     [JsonPropertyName("service_host")]
     public string? ServiceHost { get; init; }

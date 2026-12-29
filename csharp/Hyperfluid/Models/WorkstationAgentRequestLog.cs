@@ -12,12 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Audit payload for a request made of the agent inside a dev workstation.
 /// </summary>
-/// <remarks>
-/// The prompt is stored verbatim. Unlike terminal input there is no echo to
-/// correlate and no password prompt to protect against: this text was typed
-/// into a chat box and sent to a third-party model, so recording it discloses
-/// nothing to the organization that the model provider was not already given.
-/// </remarks>
 public sealed partial record WorkstationAgentRequestLog
 {
     /// <summary>
@@ -35,7 +29,7 @@ public sealed partial record WorkstationAgentRequestLog
     public required int AttachmentCount { get; init; }
 
     /// <summary>
-    /// What the user asked, truncated to [<c>MAX_RECORDED_PROMPT_CHARS</c>].
+    /// What the user asked, truncated to 8000 characters.
     /// </summary>
     [JsonPropertyName("content")]
     public required string Content { get; init; }
@@ -62,7 +56,7 @@ public sealed partial record WorkstationAgentRequestLog
     public required string ResourceId { get; init; }
 
     /// <summary>
-    /// opencode session the turn belongs to. <c>None</c> for a request that is not
+    /// opencode session the turn belongs to. Absent for a request that is not
     /// session-scoped.
     /// </summary>
     [JsonPropertyName("session_id")]

@@ -10,28 +10,22 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Explicit CPU + memory for a "custom" flavor (#4275) — the alternative to
-/// <c>resource_tier</c> for a customer whose workload sits between two catalog
-/// tiers. Mutually exclusive with <c>resource_tier</c> on the request body: a
-/// request setting both is rejected by [<c>resolve_resource_requirements</c>].
+/// Explicit CPU + memory for a "custom" flavor — the alternative to <c>resource_tier</c> for a
+/// customer whose workload sits between two catalog tiers. Mutually exclusive with <c>resource_tier</c>:
+/// a request setting both is refused.
 /// </summary>
 public sealed partial record CustomResourceInput
 {
     /// <summary>
-    /// Sold/billed CPU entitlement, in millicores. Bounded by
-    /// [<c>CUSTOM_CPU_MILLIS_MIN</c>]..=[<c>CUSTOM_CPU_MILLIS_MAX</c>] — the same span
-    /// the tier catalog itself covers. Request and limit are derived from
-    /// this value exactly like a tier's sold number (see
-    /// [<c>custom_resource_requirements</c>]).
+    /// Sold/billed CPU entitlement, in millicores. From 50 to 8000. The request and the limit are
+    /// derived from it, as for a tier.
     /// </summary>
     [JsonPropertyName("cpu_millis")]
     public required long CpuMillis { get; init; }
 
     /// <summary>
-    /// Memory, in MiB. Bounded by
-    /// [<c>CUSTOM_MEMORY_MIB_MIN</c>]..=[<c>CUSTOM_MEMORY_MIB_MAX</c>]. Request and
-    /// limit are both set to this value — memory never gets a burst ceiling,
-    /// the same rule every tier follows.
+    /// Memory, in MiB. From 64 to 8192. Request and limit are both set to this value — memory never
+    /// gets a burst ceiling, the same rule every tier follows.
     /// </summary>
     [JsonPropertyName("memory_mib")]
     public required long MemoryMib { get; init; }

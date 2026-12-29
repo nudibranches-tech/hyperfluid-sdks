@@ -27,6 +27,13 @@ public sealed partial record ExecuteRequest
     [JsonPropertyName("query_id")]
     public Guid? QueryId { get; init; }
 
+    /// <summary>
+    /// Refuse the statement with a 400 unless it only reads (<c>SELECT</c>, <c>WITH</c>,
+    /// <c>VALUES</c>, <c>TABLE</c>, <c>SHOW</c>, <c>DESCRIBE</c>, <c>EXPLAIN</c>). Nothing runs then.
+    /// </summary>
+    [JsonPropertyName("read_only")]
+    public bool? ReadOnly { get; init; }
+
     /// <summary>The <c>sql</c> property.</summary>
     [JsonPropertyName("sql")]
     public required string Sql { get; init; }
@@ -51,6 +58,7 @@ public sealed partial record ExecuteRequest
         && global::Hyperfluid.Equality.Equal(DataDockId, other.DataDockId)
         && global::Hyperfluid.Equality.Equal(Limit, other.Limit)
         && global::Hyperfluid.Equality.Equal(QueryId, other.QueryId)
+        && global::Hyperfluid.Equality.Equal(ReadOnly, other.ReadOnly)
         && global::Hyperfluid.Equality.Equal(Sql, other.Sql)
         && global::Hyperfluid.Equality.Equal(TimeoutSeconds, other.TimeoutSeconds)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -62,6 +70,7 @@ public sealed partial record ExecuteRequest
         hash.Add(global::Hyperfluid.Equality.Hash(DataDockId));
         hash.Add(global::Hyperfluid.Equality.Hash(Limit));
         hash.Add(global::Hyperfluid.Equality.Hash(QueryId));
+        hash.Add(global::Hyperfluid.Equality.Hash(ReadOnly));
         hash.Add(global::Hyperfluid.Equality.Hash(Sql));
         hash.Add(global::Hyperfluid.Equality.Hash(TimeoutSeconds));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

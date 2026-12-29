@@ -14,7 +14,7 @@ public class PipelinesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"data\":[{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"name\":\"sample\",\"org_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":true,\"suspended\":true,\"type\":\"sample\"}],\"limit\":9007199254740993,\"page\":-9007199254740993,\"total\":9007199254740993}"
+            "{\"data\":[{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"name\":\"sample\",\"org_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":true,\"suspended\":false,\"type\":\"sample\"}],\"limit\":9007199254740993,\"page\":-9007199254740993,\"total\":9007199254740993}"
         );
         await mock.Client.Pipelines.ListAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
         Assert.Equal(
@@ -61,7 +61,7 @@ public class PipelinesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"groups\":[{\"fields\":[{\"copyable\":false,\"label\":\"sample\",\"sensitive\":false,\"value\":\"sample\"}],\"title\":\"sample\"}],\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"schedule\":\"sample\",\"status\":false,\"suspended\":true,\"type\":\"sample\"}"
+            "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"groups\":[{\"fields\":[{\"copyable\":false,\"label\":\"sample\",\"sensitive\":true,\"value\":\"sample\"}],\"title\":\"sample\"}],\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"schedule\":\"sample\",\"status\":false,\"suspended\":true,\"type\":\"sample\"}"
         );
         await mock.Client.Pipelines.RetrieveAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -147,6 +147,24 @@ public class PipelinesTests
             new[]
             {
                 "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/config",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task UpdateEgress()
+    {
+        using var mock = new PerseidMock(204, null, "");
+        await mock.Client.Pipelines.UpdateEgressAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            PerseidMock.Decode<global::Hyperfluid.Models.SetPipelineEgressRequest>("{}")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/egress",
             },
             mock.Requests
         );
@@ -302,11 +320,11 @@ public class PipelinesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"org_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":true,\"suspended\":false,\"type\":\"sample\"}"
+            "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"org_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":false,\"suspended\":true,\"type\":\"sample\"}"
         );
         await mock.Client.Pipelines.CreateAsync(
             PerseidMock.Decode<global::Hyperfluid.Models.CreatePipelineRequestV2>(
-                "{\"type\":\"file_sorter\",\"classification\":{\"labels\":[{\"type\":\"static\",\"description\":\"sample\",\"id\":\"sample\"}],\"model_name\":\"sample\"},\"destination\":{},\"metadata_storage\":{\"data_container_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"schema_name\":\"sample\",\"table_name\":\"sample\"},\"pipeline\":{\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"organization_slug\":\"sample\"},\"routing\":{},\"source\":{\"type\":\"data_container\",\"data_container_id\":\"00000000-0000-0000-0000-000000000000\"}}"
+                "{\"type\":\"file_sorter\",\"classification\":{\"labels\":[{\"type\":\"static\",\"description\":\"sample\",\"id\":\"sample\"}],\"model_name\":\"sample\"},\"destination\":{},\"metadata_storage\":{\"data_container_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"schema_name\":\"sample\",\"table_name\":\"sample\"},\"pipeline\":{\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_slug\":\"sample\"},\"routing\":{},\"source\":{\"type\":\"data_container\",\"data_container_id\":\"00000000-0000-0000-0000-000000000000\"}}"
             )
         );
         Assert.Equal(new[] { "POST /api/v2/pipelines" }, mock.Requests);

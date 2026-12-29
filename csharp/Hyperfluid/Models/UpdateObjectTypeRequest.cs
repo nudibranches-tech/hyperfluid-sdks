@@ -10,15 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// <c>api_name</c> is deliberately absent — see [<c>ObjectType::api_name</c>].
+/// Update of an object type. <c>api_name</c> cannot change.
 /// </summary>
-/// <remarks>
-/// PATCH semantics are COALESCE-based: a field that is absent (or <c>null</c>) in
-/// the request body is left unchanged, and a nullable column can therefore
-/// NOT be cleared back to <c>NULL</c> via PATCH — grounding
-/// (<c>data_dock_id</c>/<c>backing_*</c>/<c>primary_key_column</c>) is effectively one-way
-/// for now (ungrounding would be delete+recreate).
-/// </remarks>
 public sealed partial record UpdateObjectTypeRequest
 {
     /// <summary>The <c>backing_catalog</c> property.</summary>

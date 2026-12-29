@@ -10,15 +10,10 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Audit payload for a cockpit mutation. <c>actor</c> is the platform admin's
-/// validated token subject (<c>sub</c>); the email, when the token carries one, is
-/// beside it in <c>actor_email</c>. Rows written before <c>actor_email</c> existed hold
-/// the email (or the subject) in <c>actor</c> and no <c>actor_email</c>, and so do the rows of the
-/// internal CVE policy routes until #5896; <c>action</c> is a stable machine key
-/// (<c>quota_profile_assigned</c>, <c>custom_limits_updated</c>, <c>feature_override_set</c>,
-/// <c>feature_override_cleared</c>); <c>details</c> carries the action-specific payload
-/// as string key/values (new plan slug, the limits written, the flag…) —
-/// stringly-typed so the event enum keeps its <c>Eq</c> derive.
+/// Audit payload for a cockpit mutation. <c>actor</c> is the platform admin's validated token subject
+/// (<c>sub</c>); the email, when the token carries one, is beside it in <c>actor_email</c>. <c>action</c> is a
+/// stable machine key (<c>quota_profile_assigned</c>, <c>custom_limits_updated</c>, <c>feature_override_set</c>,
+/// <c>feature_override_cleared</c>); <c>details</c> carries the values that go with it.
 /// </summary>
 public sealed partial record PlatformAdminActionLog
 {

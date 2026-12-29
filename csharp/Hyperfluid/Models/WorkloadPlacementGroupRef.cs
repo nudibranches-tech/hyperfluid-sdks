@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record WorkloadPlacementGroupRef
 {
     /// <summary>
-    /// The group's name, as the platform administrator wrote it. <c>None</c> for
+    /// The group's name, as the platform administrator wrote it. Absent for
     /// the shared pool (the console names it from its translations) and for a
     /// group that no longer exists.
     /// </summary>
@@ -29,7 +29,7 @@ public sealed partial record WorkloadPlacementGroupRef
     public required string Group { get; init; }
 
     /// <summary>
-    /// Whether this is the built-in shared pool (D7).
+    /// Whether this is the built-in shared pool.
     /// </summary>
     [JsonPropertyName("shared_pool")]
     public required bool SharedPool { get; init; }

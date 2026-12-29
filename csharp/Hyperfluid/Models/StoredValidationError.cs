@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The stored and served form of a [<c>ValidationError</c>] (the run row's
+/// The stored and served form of a <c>ValidationError</c> (the run row's
 /// <c>validation_errors</c>): the same two strings, readable back.
 /// </summary>
 public sealed partial record StoredValidationError

@@ -63,6 +63,30 @@ public abstract partial record MessagePart
     /// <param name="value">The fields of the variant.</param>
     public static implicit operator MessagePart(MessagePartToolVariant value) => new Tool(value);
 
+    /// <summary>The <c>subagent_report</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record SubagentReport(MessagePartSubagentReportVariant Value) : MessagePart
+    {
+        /// <inheritdoc/>
+        public override string Kind => "subagent_report";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SubagentReport"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator MessagePart(MessagePartSubagentReportVariant value) => new SubagentReport(value);
+
+    /// <summary>The <c>command_report</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record CommandReport(MessagePartCommandReportVariant Value) : MessagePart
+    {
+        /// <inheritdoc/>
+        public override string Kind => "command_report";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="CommandReport"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator MessagePart(MessagePartCommandReportVariant value) => new CommandReport(value);
+
     /// <summary>The <c>patch</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Patch(MessagePartPatchVariant Value) : MessagePart
@@ -118,6 +142,12 @@ internal sealed class MessagePartConverter : JsonConverter<MessagePart>
             "text" => new MessagePart.Text(Json.Deserialize<MessagePartTextVariant>(root, options)),
             "reasoning" => new MessagePart.Reasoning(Json.Deserialize<MessagePartReasoningVariant>(root, options)),
             "tool" => new MessagePart.Tool(Json.Deserialize<MessagePartToolVariant>(root, options)),
+            "subagent_report" => new MessagePart.SubagentReport(
+                Json.Deserialize<MessagePartSubagentReportVariant>(root, options)
+            ),
+            "command_report" => new MessagePart.CommandReport(
+                Json.Deserialize<MessagePartCommandReportVariant>(root, options)
+            ),
             "patch" => new MessagePart.Patch(Json.Deserialize<MessagePartPatchVariant>(root, options)),
             "file" => new MessagePart.File(Json.Deserialize<MessagePartFileVariant>(root, options)),
             var tag => new MessagePart.Unrecognized(tag ?? string.Empty, root.Clone()),
@@ -141,6 +171,12 @@ internal sealed class MessagePartConverter : JsonConverter<MessagePart>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case MessagePart.Tool variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case MessagePart.SubagentReport variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case MessagePart.CommandReport variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case MessagePart.Patch variant:

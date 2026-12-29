@@ -10,9 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A Trino query completed — the SQL + outcome trace root beyond OPA
-/// (ADR-0040 roadmap item 4), from the coordinator's built-in HTTP event
-/// listener.
+/// A Trino query completed: its SQL and its outcome.
 /// </summary>
 public sealed partial record AuditLogEventTrinoQueryCompletedVariant
 {

@@ -13,16 +13,6 @@ namespace Hyperfluid.Models;
 /// S3 destination for an inbound email pipeline.
 /// </summary>
 /// <remarks>
-/// <para>
-/// Two variants are accepted:
-/// </para>
-/// <para>
-/// * **<c>DataContainer</c>** (legacy) — a <c>DataContainerBucket</c> UUID from Postgres.
-/// </para>
-/// <para>
-/// * **<c>HarborBucket</c>** (ADR-0008) — an <c>HFBucket</c> CRD name under a Harbor UUID.
-///   The bucket must exist and be Ready. No legacy fallback.
-/// </para>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API
 /// after this SDK version, as raw JSON.
 /// </remarks>

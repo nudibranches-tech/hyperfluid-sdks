@@ -12,20 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// SharePoint source configuration.
 /// </summary>
-/// <remarks>
-/// <para>
-/// The connector authenticates as an Entra ID (Azure AD) **application**, not as
-/// a user: the client-credentials grant against the tenant's token endpoint,
-/// exchanged for a Microsoft Graph token. That is the only shape that survives
-/// an unattended nightly run, since it involves no refresh token to expire and
-/// no user whose password rotation stops the pipeline.
-/// </para>
-/// <para>
-/// The app registration needs the <c>Sites.Read.All</c> application permission with
-/// tenant admin consent — or, better scoped, <c>Sites.Selected</c> plus a per-site
-/// grant on just the libraries being ingested.
-/// </para>
-/// </remarks>
 public sealed partial record SharePointSourceConfig
 {
     /// <summary>
@@ -37,13 +23,6 @@ public sealed partial record SharePointSourceConfig
     /// <summary>
     /// The application's client secret, as a literal.
     /// </summary>
-    /// <remarks>
-    /// Optional, and mutually exclusive with <c>client_secret_secret</c>: exactly one
-    /// of the two is required. Present at all only so a caller with no secret
-    /// manager entry can still create a connector; the reference form is the one
-    /// the console sends, and the only one that keeps the credential out of the
-    /// pipeline document.
-    /// </remarks>
     [JsonPropertyName("client_secret")]
     public string? ClientSecret { get; init; }
 
@@ -69,11 +48,6 @@ public sealed partial record SharePointSourceConfig
     /// The site to read, as its browser URL:
     /// <c>https://contoso.sharepoint.com/sites/Documents</c>.
     /// </summary>
-    /// <remarks>
-    /// Taken as a URL rather than a Graph site id because the URL is what a user
-    /// can copy out of their address bar, and the id is what no one can find.
-    /// The connector resolves one to the other at run time.
-    /// </remarks>
     [JsonPropertyName("site_url")]
     public required string SiteUrl { get; init; }
 

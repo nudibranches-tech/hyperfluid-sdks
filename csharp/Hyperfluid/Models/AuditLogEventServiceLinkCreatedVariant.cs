@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// A principal opened a path between two services of an environment by
-/// creating a ServiceLink through the console (ADR-0061 D-Z). The decision
+/// creating a ServiceLink through the console. The decision
 /// log alone cannot tell a create from a delete, nor who the grant named.
 /// </summary>
 public sealed partial record AuditLogEventServiceLinkCreatedVariant

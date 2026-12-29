@@ -12,7 +12,7 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// A request the S3 gateway refused at its pre-policy gate. There is no
 /// principal to attribute it to (an unsigned request, a forged or expired
-/// credential); the org is the gateway's own, stamped by the operator, so the
+/// credential); the org is the gateway's own, stamped by the platform, so the
 /// event reads as "an access attempt against this org's gateway".
 /// </summary>
 public sealed partial record S3GatewayGateDeniedLog

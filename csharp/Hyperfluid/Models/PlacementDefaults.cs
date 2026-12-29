@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The defaults an organization has set (D5), per product and level.
+/// The defaults an organization has set, per product and level.
 /// </summary>
 public sealed partial record PlacementDefaults
 {

@@ -10,14 +10,12 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Live node counts for one partition, mirrored from the CRD status by the
-/// operator. Deliberately typed rather than passed through as raw JSON: this is
-/// the only per-partition readiness signal the console and <c>hfctl</c> have.
+/// Live node counts for one partition.
 /// </summary>
 public sealed partial record ComputeDockPartitionStatus
 {
     /// <summary>
-    /// Partition name, matching the dock's CRD spec.
+    /// Partition name, as in the compute dock's spec.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -25,12 +23,6 @@ public sealed partial record ComputeDockPartitionStatus
     /// <summary>
     /// Compute nodes currently <c>Ready</c>.
     /// </summary>
-    /// <remarks>
-    /// The alias is load-bearing: the operator serialises the CRD's
-    /// <c>PartitionStatus</c> into the jsonb column, and that type is camelCase. No
-    /// <c>serde(default)</c> on purpose — a shape this can no longer read must
-    /// surface as "no counts yet", never as a confident <c>0</c>.
-    /// </remarks>
     [JsonPropertyName("ready_nodes")]
     public required int ReadyNodes { get; init; }
 

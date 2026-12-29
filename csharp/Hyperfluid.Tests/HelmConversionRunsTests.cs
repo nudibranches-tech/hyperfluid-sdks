@@ -41,7 +41,7 @@ public class HelmConversionRunsTests
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.StartHelmConversionRunRequest>(
-                "{\"chart_path\":\"sample\",\"engine\":\"openCode\",\"repository_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}"
+                "{\"chart_path\":\"sample\",\"engine\":\"local\",\"repository_id\":\"00000000-0000-0000-0000-000000000000\"}"
             )
         );
         Assert.Equal(

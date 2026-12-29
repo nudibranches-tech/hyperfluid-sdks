@@ -51,8 +51,12 @@ public sealed partial record QuotaProfileResponse
     [JsonPropertyName("max_data_docks")]
     public required int MaxDataDocks { get; init; }
 
+    /// <summary>The <c>max_flink_deployments</c> property.</summary>
+    [JsonPropertyName("max_flink_deployments")]
+    public required int MaxFlinkDeployments { get; init; }
+
     /// <summary>
-    /// GPUs the org may hold at once, across every workload kind (#3708).
+    /// GPUs the org may hold at once, across every workload kind.
     /// </summary>
     [JsonPropertyName("max_gpus")]
     public required int MaxGpus { get; init; }
@@ -61,13 +65,24 @@ public sealed partial record QuotaProfileResponse
     [JsonPropertyName("max_harbors")]
     public required int MaxHarbors { get; init; }
 
+    /// <summary>The <c>max_kafka_clients</c> property.</summary>
+    [JsonPropertyName("max_kafka_clients")]
+    public required int MaxKafkaClients { get; init; }
+
+    /// <summary>The <c>max_kafka_gateway_ports</c> property.</summary>
+    [JsonPropertyName("max_kafka_gateway_ports")]
+    public required int MaxKafkaGatewayPorts { get; init; }
+
+    /// <summary>The <c>max_kafka_replications</c> property.</summary>
+    [JsonPropertyName("max_kafka_replications")]
+    public required int MaxKafkaReplications { get; init; }
+
     /// <summary>The <c>max_kafka_services</c> property.</summary>
     [JsonPropertyName("max_kafka_services")]
     public required int MaxKafkaServices { get; init; }
 
     /// <summary>
-    /// Inference requests per minute allowed through the LLM gateway
-    /// (ADR-0039). <c>-1</c> = unlimited, in which case the platform's
+    /// Inference requests per minute allowed through the LLM gateway. <c>-1</c> = unlimited, in which case the platform's
     /// <c>InferencePolicy</c> defaults apply instead.
     /// </summary>
     [JsonPropertyName("max_llm_rpm")]
@@ -78,7 +93,7 @@ public sealed partial record QuotaProfileResponse
     public required long MaxLlmTokensMonthly { get; init; }
 
     /// <summary>
-    /// Counted tokens per 2h slot (ADR-0084). <c>-1</c> = unlimited. Optional in the
+    /// Counted tokens per 2h slot. <c>-1</c> = unlimited. Optional in the
     /// schema so a client generated from this spec still reads a console that
     /// predates the field.
     /// </summary>
@@ -123,6 +138,10 @@ public sealed partial record QuotaProfileResponse
     [JsonPropertyName("max_storage_gb")]
     public required int MaxStorageGb { get; init; }
 
+    /// <summary>The <c>max_stream_connectors</c> property.</summary>
+    [JsonPropertyName("max_stream_connectors")]
+    public required int MaxStreamConnectors { get; init; }
+
     /// <summary>The <c>max_users</c> property.</summary>
     [JsonPropertyName("max_users")]
     public required int MaxUsers { get; init; }
@@ -164,8 +183,12 @@ public sealed partial record QuotaProfileResponse
         && global::Hyperfluid.Equality.Equal(MaxApiCallsDaily, other.MaxApiCallsDaily)
         && global::Hyperfluid.Equality.Equal(MaxApiKeys, other.MaxApiKeys)
         && global::Hyperfluid.Equality.Equal(MaxDataDocks, other.MaxDataDocks)
+        && global::Hyperfluid.Equality.Equal(MaxFlinkDeployments, other.MaxFlinkDeployments)
         && global::Hyperfluid.Equality.Equal(MaxGpus, other.MaxGpus)
         && global::Hyperfluid.Equality.Equal(MaxHarbors, other.MaxHarbors)
+        && global::Hyperfluid.Equality.Equal(MaxKafkaClients, other.MaxKafkaClients)
+        && global::Hyperfluid.Equality.Equal(MaxKafkaGatewayPorts, other.MaxKafkaGatewayPorts)
+        && global::Hyperfluid.Equality.Equal(MaxKafkaReplications, other.MaxKafkaReplications)
         && global::Hyperfluid.Equality.Equal(MaxKafkaServices, other.MaxKafkaServices)
         && global::Hyperfluid.Equality.Equal(MaxLlmRpm, other.MaxLlmRpm)
         && global::Hyperfluid.Equality.Equal(MaxLlmTokensMonthly, other.MaxLlmTokensMonthly)
@@ -179,6 +202,7 @@ public sealed partial record QuotaProfileResponse
         && global::Hyperfluid.Equality.Equal(MaxRedTeamRunsMonthly, other.MaxRedTeamRunsMonthly)
         && global::Hyperfluid.Equality.Equal(MaxServiceAccounts, other.MaxServiceAccounts)
         && global::Hyperfluid.Equality.Equal(MaxStorageGb, other.MaxStorageGb)
+        && global::Hyperfluid.Equality.Equal(MaxStreamConnectors, other.MaxStreamConnectors)
         && global::Hyperfluid.Equality.Equal(MaxUsers, other.MaxUsers)
         && global::Hyperfluid.Equality.Equal(MaxVcpu, other.MaxVcpu)
         && global::Hyperfluid.Equality.Equal(MaxVirtualMachines, other.MaxVirtualMachines)
@@ -199,8 +223,12 @@ public sealed partial record QuotaProfileResponse
         hash.Add(global::Hyperfluid.Equality.Hash(MaxApiCallsDaily));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxApiKeys));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxDataDocks));
+        hash.Add(global::Hyperfluid.Equality.Hash(MaxFlinkDeployments));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxGpus));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxHarbors));
+        hash.Add(global::Hyperfluid.Equality.Hash(MaxKafkaClients));
+        hash.Add(global::Hyperfluid.Equality.Hash(MaxKafkaGatewayPorts));
+        hash.Add(global::Hyperfluid.Equality.Hash(MaxKafkaReplications));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxKafkaServices));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmRpm));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmTokensMonthly));
@@ -214,6 +242,7 @@ public sealed partial record QuotaProfileResponse
         hash.Add(global::Hyperfluid.Equality.Hash(MaxRedTeamRunsMonthly));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxServiceAccounts));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxStorageGb));
+        hash.Add(global::Hyperfluid.Equality.Hash(MaxStreamConnectors));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxUsers));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxVcpu));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxVirtualMachines));

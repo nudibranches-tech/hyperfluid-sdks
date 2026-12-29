@@ -51,7 +51,7 @@ public sealed partial record OrgPosture
     public Guid? OrganizationId { get; init; }
 
     /// <summary>
-    /// <c>true</c> for the platform bucket, <c>false</c> for unattributed, <c>None</c> for a
+    /// <c>true</c> for the platform bucket, <c>false</c> for unattributed, absent for a
     /// real organization.
     /// </summary>
     [JsonPropertyName("platform")]

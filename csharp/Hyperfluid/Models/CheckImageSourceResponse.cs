@@ -13,8 +13,8 @@ namespace Hyperfluid.Models;
 public sealed partial record CheckImageSourceResponse
 {
     /// <summary>
-    /// The <c>hyperfluid.nudibranches.tech/check-requested-at</c> annotation
-    /// written on the ContainerApp.
+    /// Identifies the check request, compared with <c>lastObservedCheckRequestedAt</c> to know that it
+    /// was handled.
     /// </summary>
     [JsonPropertyName("requested_at")]
     public required string RequestedAt { get; init; }

@@ -42,7 +42,7 @@ public sealed partial record CatalogItem
     public required string Name { get; init; }
 
     /// <summary>
-    /// Optional one-click scan prompt the dashboard layouts send. <c>None</c> for
+    /// Optional one-click scan prompt the dashboard layouts send. Absent for
     /// the built-ins (they use their own baked-in prompt).
     /// </summary>
     [JsonPropertyName("scan_prompt")]

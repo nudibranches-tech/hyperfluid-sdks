@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One proposed [<c>PropertyDefinition</c>] on a [<c>ProposedObjectType</c>].
+/// One proposed <c>PropertyDefinition</c> on a <c>ProposedObjectType</c>.
 /// </summary>
 public sealed partial record ProposedProperty
 {
@@ -19,9 +19,8 @@ public sealed partial record ProposedProperty
     public required string ApiName { get; init; }
 
     /// <summary>
-    /// One of string|integer|double|boolean|date|timestamp (open-ended like
-    /// [<c>PropertyDefinition::data_type</c>] — not validated against a closed
-    /// set, since the vocabulary is free-form by design).
+    /// One of string|integer|double|boolean|date|timestamp. Other values are accepted: the list is
+    /// not closed.
     /// </summary>
     [JsonPropertyName("data_type")]
     public required string DataType { get; init; }

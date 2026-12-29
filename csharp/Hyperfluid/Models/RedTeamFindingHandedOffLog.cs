@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Audit payload for a Red Team finding handed to a coding agent in the
-/// caller's workstation (ADR-0066 S10). Ids only: never the finding's text,
+/// caller's workstation. Ids only: never the finding's text,
 /// never the prompt. The actor is the enclosing request's <c>oauth_id</c>.
 /// </summary>
 public sealed partial record RedTeamFindingHandedOffLog

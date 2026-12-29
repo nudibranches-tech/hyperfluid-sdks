@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// <c>POST /runs</c>. <c>budget</c> and <c>model</c> stay absent unless chosen: the operator
-/// resolves them at reconcile, and the CR never carries a default.
+/// <c>POST /runs</c>. <c>budget</c> and <c>model</c> take the platform default when absent.
 /// </summary>
 public sealed partial record StartRedTeamRunRequest
 {
@@ -24,6 +23,10 @@ public sealed partial record StartRedTeamRunRequest
     /// <summary>The <c>diff_base</c> property.</summary>
     [JsonPropertyName("diff_base")]
     public string? DiffBase { get; init; }
+
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
 
     /// <summary>
     /// The model the audit runs on. Absent: the environment's audit model,
@@ -63,6 +66,7 @@ public sealed partial record StartRedTeamRunRequest
         other is not null
         && global::Hyperfluid.Equality.Equal(Budget, other.Budget)
         && global::Hyperfluid.Equality.Equal(DiffBase, other.DiffBase)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Model, other.Model)
         && global::Hyperfluid.Equality.Equal(Profile, other.Profile)
         && global::Hyperfluid.Equality.Equal(Ref, other.Ref)
@@ -76,6 +80,7 @@ public sealed partial record StartRedTeamRunRequest
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Budget));
         hash.Add(global::Hyperfluid.Equality.Hash(DiffBase));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Model));
         hash.Add(global::Hyperfluid.Equality.Hash(Profile));
         hash.Add(global::Hyperfluid.Equality.Hash(Ref));

@@ -15,6 +15,13 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record UserInvite
 {
+    /// <summary>
+    /// Client of the pool the email's "back to application" link returns to.
+    /// Goes with <c>redirect_uri</c>: both or neither.
+    /// </summary>
+    [JsonPropertyName("client_id")]
+    public string? ClientId { get; init; }
+
     /// <summary>The <c>email</c> property.</summary>
     [JsonPropertyName("email")]
     public required string Email { get; init; }
@@ -27,6 +34,19 @@ public sealed partial record UserInvite
     [JsonPropertyName("last_name")]
     public string? LastName { get; init; }
 
+    /// <summary>
+    /// One of the redirect URIs registered on <c>client_id</c>, matched exactly.
+    /// </summary>
+    [JsonPropertyName("redirect_uri")]
+    public string? RedirectUri { get; init; }
+
+    /// <summary>
+    /// Email the invitation now. With <c>false</c> the account is only created and
+    /// the invitation can be sent later with <c>POST /users/{user_id}/invitation</c>.
+    /// </summary>
+    [JsonPropertyName("send_invitation")]
+    public bool? SendInvitation { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -36,18 +56,24 @@ public sealed partial record UserInvite
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(UserInvite? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(ClientId, other.ClientId)
         && global::Hyperfluid.Equality.Equal(Email, other.Email)
         && global::Hyperfluid.Equality.Equal(FirstName, other.FirstName)
         && global::Hyperfluid.Equality.Equal(LastName, other.LastName)
+        && global::Hyperfluid.Equality.Equal(RedirectUri, other.RedirectUri)
+        && global::Hyperfluid.Equality.Equal(SendInvitation, other.SendInvitation)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(ClientId));
         hash.Add(global::Hyperfluid.Equality.Hash(Email));
         hash.Add(global::Hyperfluid.Equality.Hash(FirstName));
         hash.Add(global::Hyperfluid.Equality.Hash(LastName));
+        hash.Add(global::Hyperfluid.Equality.Hash(RedirectUri));
+        hash.Add(global::Hyperfluid.Equality.Hash(SendInvitation));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

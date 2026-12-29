@@ -34,7 +34,7 @@ public sealed partial record CreateGrantRequestBody
     public string? Reason { get; init; }
 
     /// <summary>
-    /// Optional exact-resource anchor: the immutable DB id of the one resource
+    /// Optional exact-resource anchor: the immutable id of the one resource
     /// this grant targets. Set it (with <c>scope_path</c> = that resource's exact path,
     /// no wildcard) for a grant managed from the resource itself — it then
     /// survives a slug rename and is cascade-removed when the resource is deleted.

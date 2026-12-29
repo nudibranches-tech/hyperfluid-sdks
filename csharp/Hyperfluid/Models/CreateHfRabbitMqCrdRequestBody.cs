@@ -13,15 +13,18 @@ namespace Hyperfluid.Models;
 public sealed partial record CreateHfRabbitMqCrdRequestBody
 {
     /// <summary>
-    /// Optional description (DB-only).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
     /// <summary>
-    /// RabbitMQ container image. Omit to track the platform default, which is
-    /// resolved at reconcile time. Do NOT materialise it here, or the value is
-    /// persisted into the CRD spec and frozen (see CLAUDE.md).
+    /// RabbitMQ container image. Omit to use the platform's image, and to follow it when it
+    /// changes.
     /// </summary>
     [JsonPropertyName("image")]
     public string? Image { get; init; }
@@ -40,8 +43,8 @@ public sealed partial record CreateHfRabbitMqCrdRequestBody
     public IReadOnlyList<RabbitMqPlugin>? Plugins { get; init; }
 
     /// <summary>
-    /// Number of broker nodes: 1, 3 or 5. Omit to track the platform default,
-    /// which is resolved at reconcile time (never materialised here).
+    /// Number of broker nodes: 1, 3 or 5. Omit to use the platform default, and to follow it when
+    /// it changes.
     /// </summary>
     [JsonPropertyName("replicas")]
     public int? Replicas { get; init; }
@@ -58,7 +61,7 @@ public sealed partial record CreateHfRabbitMqCrdRequestBody
     public string? Storage { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only).
+    /// User-defined tags.
     /// </summary>
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }
@@ -73,6 +76,7 @@ public sealed partial record CreateHfRabbitMqCrdRequestBody
     public bool Equals(CreateHfRabbitMqCrdRequestBody? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Image, other.Image)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Plugins, other.Plugins)
@@ -87,6 +91,7 @@ public sealed partial record CreateHfRabbitMqCrdRequestBody
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Image));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Plugins));

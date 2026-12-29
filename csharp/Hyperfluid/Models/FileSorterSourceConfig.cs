@@ -13,21 +13,6 @@ namespace Hyperfluid.Models;
 /// FileSorter source configuration (S3 bucket for unsorted files).
 /// </summary>
 /// <remarks>
-/// <para>
-/// Two variants are accepted:
-/// </para>
-/// <para>
-/// * **<c>DataContainer</c>** (legacy) — a <c>DataContainerBucket</c> UUID from Postgres.
-///   The DataDock that owns the container is resolved automatically, and the
-///   shared-RGW path is attempted first with a fallback to the legacy per-DataDock
-///   Vault credentials.
-/// </para>
-/// <para>
-/// * **<c>HarborBucket</c>** (ADR-0008) — an <c>HFBucket</c> CRD name under a Harbor UUID.
-///   The bucket must exist and be Ready in the cluster. **No legacy fallback** —
-///   if the Harbor has no <c>HarborStorageBinding</c> pointing at a Ready <c>OrgStorage</c>,
-///   the request fails immediately with a clear error.
-/// </para>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API
 /// after this SDK version, as raw JSON.
 /// </remarks>

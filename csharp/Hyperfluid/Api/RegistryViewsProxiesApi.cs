@@ -19,7 +19,8 @@ public interface IRegistryViewsProxiesApi
     IRegistryViewsProxiesApiWithRawResponse WithRawResponse { get; }
 
     /// <summary>
-    /// List the harbor's registry proxies with their state. Member role.
+    /// List the harbor's registry proxies with their state. Requires <c>registry:read</c>
+    /// on the harbor.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -36,9 +37,11 @@ public interface IRegistryViewsProxiesApi
     );
 
     /// <summary>
-    /// Declare a registry proxy: writes the <c>RegistryProxy</c> CR, which the operator
-    /// reconciles. Editor role.
+    /// Declare a registry proxy. Requires <c>registry:manage</c> on the environment.
     /// </summary>
+    /// <remarks>
+    /// Returns as soon as the proxy is declared; it is set up in the background.
+    /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="createRegistryProxyRequestBody">The request body.</param>
@@ -58,9 +61,9 @@ public interface IRegistryViewsProxiesApi
     );
 
     /// <summary>
-    /// Remove a registry proxy: deletes the CR, the operator's children go with it.
-    /// What it cached is no longer reachable: its tags leave the admission index,
-    /// the traceability record stays until the registry is deleted. Editor role.
+    /// Remove a registry proxy. What it cached is no longer reachable; its
+    /// traceability record stays until the registry is deleted. Requires
+    /// <c>registry:manage</c> on the environment.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -79,8 +82,31 @@ public interface IRegistryViewsProxiesApi
     );
 
     /// <summary>
+    /// Edit a registry proxy: replaces the egress lists attached to it. Requires the editor role.
+    /// </summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="upstream">The <c>upstream</c> path parameter.</param>
+    /// <param name="patchRegistryProxyRequestBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<RegistryProxyResponse> UpdateAsync(
+        Guid organizationId,
+        Guid harborId,
+        string upstream,
+        PatchRegistryProxyRequestBody patchRegistryProxyRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// The images a proxy cached, most recently synced first, with their upstream
-    /// reference, digest, sync times and scan state. Member role.
+    /// reference, digest, sync times and scan state. Requires <c>registry:read</c> on the
+    /// harbor.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -138,6 +164,22 @@ public interface IRegistryViewsProxiesApiWithRawResponse
         Guid organizationId,
         Guid harborId,
         string upstream,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IRegistryViewsProxiesApi.UpdateAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="upstream">The <c>upstream</c> path parameter.</param>
+    /// <param name="patchRegistryProxyRequestBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<RegistryProxyResponse>> UpdateAsync(
+        Guid organizationId,
+        Guid harborId,
+        string upstream,
+        PatchRegistryProxyRequestBody patchRegistryProxyRequestBody,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -207,6 +249,29 @@ public sealed partial class RegistryViewsProxiesApi : IRegistryViewsProxiesApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     ) => WithRawResponse.DeleteAsync(organizationId, harborId, upstream, requestOptions, cancellationToken);
+
+    /// <inheritdoc/>
+    public async Task<RegistryProxyResponse> UpdateAsync(
+        Guid organizationId,
+        Guid harborId,
+        string upstream,
+        PatchRegistryProxyRequestBody patchRegistryProxyRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .UpdateAsync(
+                organizationId,
+                harborId,
+                upstream,
+                patchRegistryProxyRequestBody,
+                requestOptions,
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 
     /// <inheritdoc/>
     public async Task<RegistryProxyImagesResponse> ListImagesAsync(
@@ -362,6 +427,54 @@ public sealed class RegistryViewsProxiesApiWithRawResponse : IRegistryViewsProxi
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<RegistryProxyResponse>> UpdateAsync(
+        Guid organizationId,
+        Guid harborId,
+        string upstream,
+        PatchRegistryProxyRequestBody patchRegistryProxyRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(upstream);
+        ArgumentNullException.ThrowIfNull(patchRegistryProxyRequestBody);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Patch,
+            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/registry/proxies/{Uri.EscapeDataString(upstream)}",
+            "registry_views_proxies.update"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(patchRegistryProxyRequestBody, HyperfluidJsonContext.Default.PatchRegistryProxyRequestBody);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.RegistryProxyResponse,
+            requestOptions,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>

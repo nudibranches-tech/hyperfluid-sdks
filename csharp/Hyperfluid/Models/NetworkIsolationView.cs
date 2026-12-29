@@ -6,8 +6,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// East-west posture of a harbor, surfaced to the UI so the topology page can
-/// frame ServiceLinks as enforced (<c>strict</c>) or additive (<c>lenient</c>). Mirrors
-/// <c>HarborSpec::network_isolation</c> on the Harbor CRD.
+/// frame ServiceLinks as enforced (<c>strict</c>) or additive (<c>lenient</c>).
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<NetworkIsolationView>))]

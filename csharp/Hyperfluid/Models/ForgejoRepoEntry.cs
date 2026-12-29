@@ -19,9 +19,6 @@ public sealed partial record ForgejoRepoEntry
     /// <c>repository.url</c> — it routes to the forge over the cluster network with
     /// no external egress.
     /// </summary>
-    /// <remarks>
-    /// Shape: <c>http://ca-{forge_container_app}.{forge_namespace}.svc.cluster.local:3000/{full_name}.git</c>
-    /// </remarks>
     [JsonPropertyName("clone_url")]
     public required string CloneUrl { get; init; }
 

@@ -17,7 +17,7 @@ public sealed partial record CreateApiKeyResponse
     public required DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// The data tags bound to the key (ADR-0098).
+    /// The data tags bound to the key.
     /// </summary>
     [JsonPropertyName("data_tags")]
     public IReadOnlyList<string>? DataTags { get; init; }

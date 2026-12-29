@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// [<c>InboundEmailSourceConfig</c>] for an edit.
+/// <c>InboundEmailSourceConfig</c> for an edit.
 /// </summary>
 /// <remarks>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API

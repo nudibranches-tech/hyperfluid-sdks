@@ -51,9 +51,8 @@ public sealed partial record BifrostOverviewResponse
     public required long Start { get; init; }
 
     /// <summary>
-    /// <c>None</c> under the same empty-window rule as <c>total_rows</c>; also honestly
-    /// PARTIAL by construction — <c>bytes_scanned</c> is Trino-only (ADR-0022:
-    /// null on graphql/fts/vector paths), so a non-<c>None</c> value still
+    /// Absent under the same empty-window rule as <c>total_rows</c>; also honestly
+    /// PARTIAL by construction — <c>bytes_scanned</c> is Trino-only, so a non-absent value still
     /// undercounts non-Trino consumption.
     /// </summary>
     [JsonPropertyName("total_bytes")]
@@ -64,7 +63,7 @@ public sealed partial record BifrostOverviewResponse
     public required long TotalQueries { get; init; }
 
     /// <summary>
-    /// <c>None</c> when the window has zero matching events.
+    /// Absent when the window has zero matching events.
     /// </summary>
     [JsonPropertyName("total_rows")]
     public long? TotalRows { get; init; }

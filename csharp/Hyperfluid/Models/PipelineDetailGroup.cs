@@ -12,11 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One section of a pipeline's configuration — its connections, or one step.
 /// </summary>
-/// <remarks>
-/// Grouped rather than flat because the flat form had to carry the structure in
-/// every label ("Labelize · Api key"), repeating the step name down the panel
-/// and leaving the reader to spot where one step ended and the next began.
-/// </remarks>
 public sealed partial record PipelineDetailGroup
 {
     /// <summary>

@@ -40,8 +40,8 @@ public sealed partial record RequirementsTally
     public int? PassingOnStaging { get; init; }
 
     /// <summary>
-    /// Examples with a passing test in the release's Build (W1-C binds tests to Examples; absent
-    /// until then).
+    /// Examples with a passing test in the release's Build. Absent when the tests are not tied to
+    /// Examples.
     /// </summary>
     [JsonPropertyName("passing_tests")]
     public int? PassingTests { get; init; }

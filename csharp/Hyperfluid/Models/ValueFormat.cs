@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// How a numeric cell is displayed (issue #2959).
+/// How a numeric cell is displayed.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ValueFormat>))]

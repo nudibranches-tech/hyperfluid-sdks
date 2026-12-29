@@ -39,7 +39,7 @@ public interface IYggdrasilChangesInstructionsApi
     );
 
     /// <summary>
-    /// Tell the Builder what to change (UX revision 9.9 F1). Answered at once (202) with the
+    /// Tell the Builder what to change. Answered at once (202) with the
     /// instruction kept in <c>reading</c>; the AI then reads it against the Change's Spec in the
     /// background: code-only, it becomes a Plan revision with a Task for it, then a run (<c>building</c>);
     /// a change of behaviour comes back as Spec edits proposed in the Change (<c>proposed</c>), which the

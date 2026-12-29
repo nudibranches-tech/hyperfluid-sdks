@@ -23,8 +23,7 @@ public sealed partial record SftpAccountCreatedLog
     public required Guid AccountId { get; init; }
 
     /// <summary>
-    /// The caller's validated Keycloak subject, the same value as the entry's
-    /// <c>oauth_id</c>.
+    /// The caller's validated identity subject, the same value as the entry's <c>oauth_id</c>.
     /// </summary>
     [JsonPropertyName("actor")]
     public required Guid Actor { get; init; }

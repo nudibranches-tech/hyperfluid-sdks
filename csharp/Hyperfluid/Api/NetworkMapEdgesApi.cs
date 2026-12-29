@@ -22,9 +22,8 @@ public interface INetworkMapEdgesApi
     /// Cut an edge: revoke the access it represents.
     /// </summary>
     /// <remarks>
-    /// Writes the cut on the Hyperfluid object that declares the access (a
-    /// <c>ContainerApp</c>'s public ingress or internet egress, a <c>ServiceLink</c>); the
-    /// operator reconciles it. Needs the write permission on that resource.
+    /// The cut is written on the resource that declares the access (a container app's public ingress or
+    /// internet egress, a service link). Needs the write permission on that resource.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>

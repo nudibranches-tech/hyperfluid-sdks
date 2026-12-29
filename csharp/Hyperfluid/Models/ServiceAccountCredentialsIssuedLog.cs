@@ -10,12 +10,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Audit payload for a service account's credentials taken or renewed. The
-/// enclosing request's <c>oauth_id</c> is the caller's Keycloak subject.
+/// Audit payload for a service account's credentials taken or renewed. The caller is the enclosing
+/// request's <c>oauth_id</c>.
 /// </summary>
-/// <remarks>
-/// Never carries the secret: only who took which account's.
-/// </remarks>
 public sealed partial record ServiceAccountCredentialsIssuedLog
 {
     /// <summary>The <c>action</c> property.</summary>

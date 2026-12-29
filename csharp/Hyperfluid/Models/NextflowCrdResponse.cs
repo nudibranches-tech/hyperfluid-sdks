@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The live <c>Nextflow</c> CRD spec (source of truth in K8s) plus the
-/// operator-owned <c>status</c>.
+/// The live configuration of a Nextflow environment, with its runtime <c>status</c>.
 /// </summary>
 public sealed partial record NextflowCrdResponse
 {

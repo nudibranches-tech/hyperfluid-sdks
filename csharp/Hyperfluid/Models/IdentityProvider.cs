@@ -10,13 +10,13 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A brokered identity provider as returned to API callers. The client secret
-/// is deliberately absent — it is write-only and lives only in Keycloak.
+/// A brokered identity provider as returned to API callers. The client secret is write-only and
+/// never returned.
 /// </summary>
 public sealed partial record IdentityProvider
 {
     /// <summary>
-    /// Stable identifier and Keycloak alias (e.g. <c>github</c>).
+    /// Stable identifier of the provider (e.g. <c>github</c>).
     /// </summary>
     [JsonPropertyName("alias")]
     public required string Alias { get; init; }

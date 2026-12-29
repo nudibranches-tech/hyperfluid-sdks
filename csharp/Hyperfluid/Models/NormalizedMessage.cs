@@ -10,10 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A chat message in the stable shape the React panel renders. The BFF
-/// normalizes opencode's <c>{ info, parts }</c> envelope into this so the frontend
-/// never has to know opencode's wire schema (and so an opencode upgrade can't
-/// silently reshape the chat). <c>content</c> stays for a quick text-only render;
+/// A chat message in the stable shape the React panel renders. <c>content</c> stays for a quick text-only render;
 /// <c>parts</c> carries the full ordered agentic stream.
 /// </summary>
 public sealed partial record NormalizedMessage
@@ -26,6 +23,12 @@ public sealed partial record NormalizedMessage
     /// </summary>
     [JsonPropertyName("completed")]
     public required bool Completed { get; init; }
+
+    /// <summary>
+    /// ISO-8601 time the message was finished, once it is.
+    /// </summary>
+    [JsonPropertyName("completed_at")]
+    public string? CompletedAt { get; init; }
 
     /// <summary>
     /// Concatenated text of every <c>text</c> part, in order.
@@ -62,6 +65,12 @@ public sealed partial record NormalizedMessage
     public required string Id { get; init; }
 
     /// <summary>
+    /// The user stopped the turn while this message was written.
+    /// </summary>
+    [JsonPropertyName("interrupted")]
+    public bool? Interrupted { get; init; }
+
+    /// <summary>
     /// Ordered agentic parts: prose, reasoning, tool calls, patches.
     /// </summary>
     [JsonPropertyName("parts")]
@@ -95,11 +104,13 @@ public sealed partial record NormalizedMessage
     public bool Equals(NormalizedMessage? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Completed, other.Completed)
+        && global::Hyperfluid.Equality.Equal(CompletedAt, other.CompletedAt)
         && global::Hyperfluid.Equality.Equal(Content, other.Content)
         && global::Hyperfluid.Equality.Equal(Cost, other.Cost)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(Error, other.Error)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
+        && global::Hyperfluid.Equality.Equal(Interrupted, other.Interrupted)
         && global::Hyperfluid.Equality.Equal(Parts, other.Parts)
         && global::Hyperfluid.Equality.Equal(Retry, other.Retry)
         && global::Hyperfluid.Equality.Equal(Role, other.Role)
@@ -112,11 +123,13 @@ public sealed partial record NormalizedMessage
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Completed));
+        hash.Add(global::Hyperfluid.Equality.Hash(CompletedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Content));
         hash.Add(global::Hyperfluid.Equality.Hash(Cost));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Error));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
+        hash.Add(global::Hyperfluid.Equality.Hash(Interrupted));
         hash.Add(global::Hyperfluid.Equality.Hash(Parts));
         hash.Add(global::Hyperfluid.Equality.Hash(Retry));
         hash.Add(global::Hyperfluid.Equality.Hash(Role));

@@ -10,13 +10,12 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Records the OIDC client the operator provisioned for a container app.
+/// Records the OIDC client the platform provisioned for a container app.
 /// </summary>
 public sealed partial record ContainerAppAuthStatus
 {
     /// <summary>
-    /// <c>client_id</c> of the Keycloak client this app uses: <c>ca_&lt;harbor&gt;_&lt;app&gt;</c>, or a
-    /// recorded <c>ca-&lt;app&gt;</c>, kept while no older app of another harbor records it.
+    /// <c>client_id</c> of the OIDC client this app signs users in with.
     /// </summary>
     [JsonPropertyName("clientId")]
     public required string ClientId { get; init; }
@@ -30,8 +29,7 @@ public sealed partial record ContainerAppAuthStatus
 
     /// <summary>
     /// The <c>UserPool</c> the app signs in through; absent for the organization
-    /// realm. Its client is the app's owned <c>UserPoolClient</c>, not a Keycloak
-    /// client of the platform.
+    /// realm.
     /// </summary>
     [JsonPropertyName("userPool")]
     public string? UserPool { get; init; }

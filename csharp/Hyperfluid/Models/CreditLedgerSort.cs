@@ -9,12 +9,6 @@ namespace Hyperfluid.Models;
 /// A closed vocabulary: the repository maps each variant to a fixed <c>ORDER BY</c>
 /// fragment, so caller input never reaches the SQL.
 /// </summary>
-/// <remarks>
-/// Only the two orders a statement reads sensibly in. Each line carries the
-/// balance it left behind (<c>balance_after_micro_credits</c>, stored when the line
-/// was written), so the value stays right in any order, but a running balance
-/// only reads as one in time order.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<CreditLedgerSort>))]
 public readonly partial record struct CreditLedgerSort(string Value) : IStringEnum<CreditLedgerSort>

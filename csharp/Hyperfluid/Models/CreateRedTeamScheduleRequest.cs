@@ -16,8 +16,7 @@ namespace Hyperfluid.Models;
 public sealed partial record CreateRedTeamScheduleRequest
 {
     /// <summary>
-    /// Agent invocations per run. Absent: the profile's default, resolved
-    /// when each run is reconciled.
+    /// Agent invocations per run. Absent: the profile's default.
     /// </summary>
     [JsonPropertyName("budget")]
     public int? Budget { get; init; }
@@ -30,9 +29,8 @@ public sealed partial record CreateRedTeamScheduleRequest
     public required string Cron { get; init; }
 
     /// <summary>
-    /// The model each run requests, one the <c>red_team_allowed_models</c> rule
-    /// lists (checked now and at every fire). Absent: the platform default,
-    /// resolved when each run is reconciled.
+    /// The model each run requests, one the <c>red_team_allowed_models</c> rule lists (checked now and
+    /// at every fire). Absent: the platform default.
     /// </summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }

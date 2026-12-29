@@ -49,7 +49,7 @@ public sealed partial record IcebergHealthScan
     public required int TablesScanned { get; init; }
 
     /// <summary>
-    /// <c>None</c> until the sweep has finished listing the catalog.
+    /// Absent until the sweep has finished listing the catalog.
     /// </summary>
     [JsonPropertyName("tables_total")]
     public int? TablesTotal { get; init; }

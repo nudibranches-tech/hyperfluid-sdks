@@ -19,7 +19,7 @@ public sealed partial record PatchComputeDockCrdRequestBody
     public MaybeUnset<AutoSuspendInput?> AutoSuspend { get; init; }
 
     /// <summary>
-    /// Optional description (DB-only, not stored in CRD).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -27,7 +27,7 @@ public sealed partial record PatchComputeDockCrdRequestBody
     public MaybeUnset<string?> Description { get; init; }
 
     /// <summary>
-    /// Suspend (<c>false</c>) or resume (<c>true</c>) the cluster. <c>None</c> leaves it as-is.
+    /// Suspend (<c>false</c>) or resume (<c>true</c>) the cluster. Absent leaves it as-is.
     /// </summary>
     [JsonPropertyName("enabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -35,7 +35,7 @@ public sealed partial record PatchComputeDockCrdRequestBody
     public MaybeUnset<bool?> Enabled { get; init; }
 
     /// <summary>
-    /// Replace the shared <c>/home</c> size (K8s <c>Quantity</c>). <c>None</c> leaves it as-is.
+    /// Replace the shared <c>/home</c> size (K8s <c>Quantity</c>). Absent leaves it as-is.
     /// </summary>
     [JsonPropertyName("home_size")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -43,23 +43,17 @@ public sealed partial record PatchComputeDockCrdRequestBody
     public MaybeUnset<string?> HomeSize { get; init; }
 
     /// <summary>
-    /// Replace the partition set (full replace). <c>None</c> leaves it as-is; an
+    /// Replace the partition set (full replace). Absent leaves it as-is; an
     /// empty array is rejected — a dock must keep at least one partition.
     /// </summary>
-    /// <remarks>
-    /// Note: dropping a name does NOT delete its NodeSet — the compute nodes
-    /// keep running (and billing) until the operator prunes the now-
-    /// unreferenced NodeSet on its own schedule. The response's
-    /// <c>orphaned_partitions</c> lists every name this call dropped so the caller
-    /// never mistakes "removed from spec" for "torn down".
-    /// </remarks>
     [JsonPropertyName("partitions")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<PartitionInput>?>))]
     public MaybeUnset<IReadOnlyList<PartitionInput>?> Partitions { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only, not stored in CRD).
+    /// User-defined tags, under the platform tag
+    /// rule; a tag already stored on the dock is accepted as it is.
     /// </summary>
     [JsonPropertyName("tags")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -67,7 +61,7 @@ public sealed partial record PatchComputeDockCrdRequestBody
     public MaybeUnset<IReadOnlyList<string>?> Tags { get; init; }
 
     /// <summary>
-    /// Replace the Slinky image tag. <c>None</c> leaves it as-is.
+    /// Replace the Slurm image tag. Absent leaves it as-is.
     /// </summary>
     [JsonPropertyName("version")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

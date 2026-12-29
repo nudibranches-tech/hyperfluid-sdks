@@ -12,9 +12,11 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>AbortMultipartUploadRequest</c> object.</summary>
 public sealed partial record AbortMultipartUploadRequest
 {
-    /// <summary>The <c>bucket</c> property.</summary>
+    /// <summary>
+    /// Staging bucket (same Harbor) holding the parts; absent for transit.
+    /// </summary>
     [JsonPropertyName("bucket")]
-    public required string Bucket { get; init; }
+    public string? Bucket { get; init; }
 
     /// <summary>The <c>key</c> property.</summary>
     [JsonPropertyName("key")]

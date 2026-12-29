@@ -40,6 +40,14 @@ public sealed partial record PoolUser
     [JsonPropertyName("first_name")]
     public string? FirstName { get; init; }
 
+    /// <summary>
+    /// Whether the user has a password credential. Only set when a single
+    /// user is read; absent from list results, which would need one extra
+    /// call per user.
+    /// </summary>
+    [JsonPropertyName("has_password")]
+    public bool? HasPassword { get; init; }
+
     /// <summary>The <c>id</c> property.</summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }
@@ -63,6 +71,7 @@ public sealed partial record PoolUser
         && global::Hyperfluid.Equality.Equal(EmailVerified, other.EmailVerified)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(FirstName, other.FirstName)
+        && global::Hyperfluid.Equality.Equal(HasPassword, other.HasPassword)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(LastName, other.LastName)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -77,6 +86,7 @@ public sealed partial record PoolUser
         hash.Add(global::Hyperfluid.Equality.Hash(EmailVerified));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(FirstName));
+        hash.Add(global::Hyperfluid.Equality.Hash(HasPassword));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(LastName));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

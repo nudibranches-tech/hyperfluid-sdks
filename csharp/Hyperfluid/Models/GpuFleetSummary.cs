@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Fleet-wide GPU aggregates — always visible to any authenticated org member
-/// (shared physical infra, ADR-0023 §5).
+/// GPU totals of the whole platform, visible to every member of an organization.
 /// </summary>
 public sealed partial record GpuFleetSummary
 {

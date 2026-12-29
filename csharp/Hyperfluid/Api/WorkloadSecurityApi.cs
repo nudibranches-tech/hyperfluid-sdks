@@ -24,16 +24,15 @@ public interface IWorkloadSecurityApi
     /// <summary>The <c>settings</c> operations.</summary>
     IWorkloadSecuritySettingsApi Settings { get; }
 
+    /// <summary>The <c>vulnerabilities</c> operations.</summary>
+    IWorkloadSecurityVulnerabilitiesApi Vulnerabilities { get; }
+
     /// <summary>The <c>workloads</c> operations.</summary>
     IWorkloadSecurityWorkloadsApi Workloads { get; }
 
     /// <summary>
-    /// The harbor-aggregate form of the per-workload observed-flow read
-    /// (<c>reads::declared_network_and_observed</c>) — same Hubble/VictoriaMetrics
-    /// PromQL shape (<c>flows::observed_flows_for_namespaces</c>, reusing
-    /// <c>flows.rs</c>), summed across every namespace the harbor's workloads
-    /// currently run in (normally one — ADR-0031), and the same <c>available:
-    /// false</c> degradation when Hubble metrics are absent.
+    /// The network flows observed for all the environment's workloads together.
+    /// <c>available: false</c> when the flow metrics cannot be read.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -63,21 +62,13 @@ public interface IWorkloadSecurityApi
     );
 
     /// <summary>
-    /// <c>restart_count</c>/<c>last_termination_*</c> come from the latest inventory
-    /// snapshot; <c>restarts_1h</c>/<c>restarts_24h</c> are read from VictoriaMetrics
-    /// (<c>increase(kube_pod_container_status_restarts_total{...}[window])</c>),
-    /// namespace values gated through <c>PromIdent</c> (the same injection guard
-    /// every other PromQL builder in this crate uses — see <c>flows.rs</c>'s module
-    /// doc). <c>None</c> for both windows when VictoriaMetrics is unreachable or the
-    /// metric is absent — degrades, never 500s.
+    /// The restarts of the environment's workloads: their total, the last
+    /// termination, and the count over the last hour and the last 24 hours. A window
+    /// is null when its metrics cannot be read.
     /// </summary>
     /// <remarks>
-    /// <c>?window=1h</c> or <c>?window=24h</c> runs only that one PromQL query, leaving the
-    /// other window <c>None</c> in every row (one backend round trip instead of two).
-    /// Any other value (including unset) keeps the original both-windows
-    /// behaviour — <c>window</c> NEVER reaches the PromQL string itself (that stays a
-    /// hardcoded <c>"1h"</c>/<c>"24h"</c> literal either way), only selects which of the
-    /// two fixed queries to skip, so this cannot become an injection vector.
+    /// <c>?window=1h</c> or <c>?window=24h</c> computes only that window and leaves the other
+    /// null.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -146,6 +137,9 @@ public interface IWorkloadSecurityApiWithRawResponse
 
     /// <summary>The <c>settings</c> operations, returning the status and headers of the response with its body.</summary>
     IWorkloadSecuritySettingsApiWithRawResponse Settings { get; }
+
+    /// <summary>The <c>vulnerabilities</c> operations, returning the status and headers of the response with its body.</summary>
+    IWorkloadSecurityVulnerabilitiesApiWithRawResponse Vulnerabilities { get; }
 
     /// <summary>The <c>workloads</c> operations, returning the status and headers of the response with its body.</summary>
     IWorkloadSecurityWorkloadsApiWithRawResponse Workloads { get; }
@@ -231,6 +225,7 @@ public sealed partial class WorkloadSecurityApi : IWorkloadSecurityApi
         WithRawResponse = new(transport);
         CvePolicies = new(transport);
         Settings = new(transport);
+        Vulnerabilities = new(transport);
         Workloads = new(transport);
     }
 
@@ -248,6 +243,11 @@ public sealed partial class WorkloadSecurityApi : IWorkloadSecurityApi
     public WorkloadSecuritySettingsApi Settings { get; }
 
     IWorkloadSecuritySettingsApi IWorkloadSecurityApi.Settings => Settings;
+
+    /// <inheritdoc cref="IWorkloadSecurityApi.Vulnerabilities"/>
+    public WorkloadSecurityVulnerabilitiesApi Vulnerabilities { get; }
+
+    IWorkloadSecurityVulnerabilitiesApi IWorkloadSecurityApi.Vulnerabilities => Vulnerabilities;
 
     /// <inheritdoc cref="IWorkloadSecurityApi.Workloads"/>
     public WorkloadSecurityWorkloadsApi Workloads { get; }
@@ -349,6 +349,7 @@ public sealed class WorkloadSecurityApiWithRawResponse : IWorkloadSecurityApiWit
         _transport = transport;
         CvePolicies = new(transport);
         Settings = new(transport);
+        Vulnerabilities = new(transport);
         Workloads = new(transport);
     }
 
@@ -361,6 +362,12 @@ public sealed class WorkloadSecurityApiWithRawResponse : IWorkloadSecurityApiWit
     public WorkloadSecuritySettingsApiWithRawResponse Settings { get; }
 
     IWorkloadSecuritySettingsApiWithRawResponse IWorkloadSecurityApiWithRawResponse.Settings => Settings;
+
+    /// <inheritdoc cref="IWorkloadSecurityApiWithRawResponse.Vulnerabilities"/>
+    public WorkloadSecurityVulnerabilitiesApiWithRawResponse Vulnerabilities { get; }
+
+    IWorkloadSecurityVulnerabilitiesApiWithRawResponse IWorkloadSecurityApiWithRawResponse.Vulnerabilities =>
+        Vulnerabilities;
 
     /// <inheritdoc cref="IWorkloadSecurityApiWithRawResponse.Workloads"/>
     public WorkloadSecurityWorkloadsApiWithRawResponse Workloads { get; }

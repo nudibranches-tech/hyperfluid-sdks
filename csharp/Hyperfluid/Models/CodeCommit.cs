@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record CodeCommit
 {
     /// <summary>
-    /// Lines it added and removed; <c>None</c> when the forge does not count them.
+    /// Lines it added and removed; absent when the forge does not count them.
     /// </summary>
     [JsonPropertyName("additions")]
     public int? Additions { get; init; }

@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record VirtualDesktopTransportResponse
 {
     /// <summary>
-    /// The operator's <c>DesktopReady</c> is <c>True</c>: a Bluewarp session can reach
+    /// The platform's <c>DesktopReady</c> is <c>True</c>: a Bluewarp session can reach
     /// the desktop.
     /// </summary>
     [JsonPropertyName("bluewarp_ready")]

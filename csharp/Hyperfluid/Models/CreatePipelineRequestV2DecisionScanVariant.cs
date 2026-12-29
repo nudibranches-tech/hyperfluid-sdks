@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// DecisionScan: label an Iceberg table's columns with a decision model and
-/// raise its sensitivity level (#5186)
+/// raise its sensitivity level
 /// </summary>
 public sealed partial record CreatePipelineRequestV2DecisionScanVariant
 {
@@ -40,7 +40,7 @@ public sealed partial record CreatePipelineRequestV2DecisionScanVariant
     public required MetadataStorageConfig Source { get; init; }
 
     /// <summary>
-    /// Per-model gateway URL, as in [<c>DecideStepConfig::url</c>].
+    /// Per-model gateway URL, as in <c>url</c>.
     /// </summary>
     [JsonPropertyName("url")]
     public required string Url { get; init; }

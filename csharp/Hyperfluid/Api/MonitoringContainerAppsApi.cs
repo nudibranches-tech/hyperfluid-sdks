@@ -67,13 +67,8 @@ public interface IMonitoringContainerAppsApi
     /// tab shows beside every <c>spec.persistence</c> entry.
     /// </summary>
     /// <remarks>
-    /// Claims are addressed by their exact name (<c>&lt;app&gt;-&lt;volume&gt;</c>, the operator's
-    /// naming, shared through <c>hf_lib_domain_caas::persistence</c>) rather than by a
-    /// label join, so an app whose slug is a prefix of another's never picks up
-    /// the neighbour's volume. A volume without a recent sample — the kubelet only
-    /// reports a claim while a pod has it mounted, so a stopped app goes quiet —
-    /// comes back with <c>null</c> figures; a metrics-store failure is a 5xx, never a
-    /// row of nulls.
+    /// A volume without a recent sample comes back with <c>null</c> figures, as when the app is stopped.
+    /// When the figures cannot be read at all, the answer is a 5xx.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="appId">The <c>app_id</c> path parameter.</param>

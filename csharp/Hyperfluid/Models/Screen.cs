@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A page of the product with its states (<c>s&lt;n&gt;</c>, shown S-n). The fields after <c>actions</c> came with
-/// ADR-0060 D14: each is skipped when empty, so a v1 Screen keeps its hash and its approvals.
+/// A page of the product with its states (<c>s&lt;n&gt;</c>, shown S-n).
 /// </summary>
 public sealed partial record Screen
 {

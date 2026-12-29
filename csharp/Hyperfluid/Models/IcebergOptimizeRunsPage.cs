@@ -12,9 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One page of <c>GET /data-containers/{data_container_id}/optimize/history</c>.
 /// </summary>
-/// <remarks>
-/// Same pagination contract as <c>PipelinesPage</c> (<c>data</c>/<c>total</c>/<c>page</c>/<c>limit</c>).
-/// </remarks>
 public sealed partial record IcebergOptimizeRunsPage
 {
     /// <summary>

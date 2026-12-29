@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// An SFTP account was created (ADR-0067 D7). Best-effort emitter,
+/// An SFTP account was created. Best-effort emitter,
 /// recorded before the account is provisioned.
 /// </summary>
 public sealed partial record AuditLogEventSftpAccountCreatedVariant

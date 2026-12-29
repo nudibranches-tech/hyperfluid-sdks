@@ -44,10 +44,6 @@ public sealed partial record TrinoConnectorDescriptorResponse
     /// existing schema-driven form renderer consumes: <c>{properties, required}</c>
     /// with <c>title</c>, <c>description</c>, <c>default</c> and <c>format</c> per property.
     /// </summary>
-    /// <remarks>
-    /// <c>format: "password"</c> marks a value that must be entered masked and
-    /// never rendered back; <c>format: "textarea"</c> a multi-line one.
-    /// </remarks>
     [JsonPropertyName("params_schema")]
     public required JsonNode ParamsSchema { get; init; }
 
@@ -56,12 +52,6 @@ public sealed partial record TrinoConnectorDescriptorResponse
     /// instance instead of user-supplied credentials. True only for
     /// <c>postgresql</c> today (the DBaaS viewer-user path).
     /// </summary>
-    /// <remarks>
-    /// The console offers a managed/external choice from this, rather than
-    /// from a hardcoded <c>kind === "Postgresql"</c>: with the literal, the next
-    /// connector added by epic #3559 would open on a "Managed instance" tab
-    /// that renders nothing.
-    /// </remarks>
     [JsonPropertyName("supports_managed_credentials")]
     public required bool SupportsManagedCredentials { get; init; }
 

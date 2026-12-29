@@ -12,9 +12,8 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// A request the S3 gateway delegated to the platform's control backend (bucket creation and
 /// configuration) instead of evaluating policy and proxying it. The platform's control backend, not
-/// the gateway's policy, decides it, so there is no policy input; this records what was asked and what the control backend
-/// answered. <c>decision_id</c> is the gateway's request id, the <c>x-s0-request-id</c> the control
-/// backend logs.
+/// the gateway's policy, decides it, so there is no policy input; this records what was asked and
+/// what the control backend answered. <c>decision_id</c> is the gateway's request id.
 /// </summary>
 public sealed partial record S3GatewayDelegatedLog
 {

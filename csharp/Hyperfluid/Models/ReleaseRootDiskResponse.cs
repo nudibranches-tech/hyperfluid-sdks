@@ -14,7 +14,7 @@ public sealed partial record ReleaseRootDiskResponse
 {
     /// <summary>
     /// The volume that now holds the root disk. It becomes <c>Available</c> once
-    /// the operator has handed the disk over (seconds after the write).
+    /// the platform has handed the disk over (seconds after the write).
     /// </summary>
     [JsonPropertyName("volume_name")]
     public required string VolumeName { get; init; }

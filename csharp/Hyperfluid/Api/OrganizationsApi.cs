@@ -84,20 +84,12 @@ public interface IOrganizationsApi
     );
 
     /// <summary>
-    /// Set (or clear) the org's per-org logs retention (ADR-0020).
+    /// Set (or clear) the org's per-org logs retention.
     /// </summary>
     /// <remarks>
-    /// <para>
     /// This is a query-time visibility clamp: the console never surfaces logs older
-    /// than <c>logs_retention_days</c> to the org's members. Disk retention stays global
-    /// (30d) — VictoriaLogs OSS has no per-tenant disk retention. <c>null</c> clears the
+    /// than <c>logs_retention_days</c> to the org's members. <c>null</c> clears the
     /// clamp; a value must be within <c>1..=30</c>.
-    /// </para>
-    /// <para>
-    /// Gated by <c>Permission::OrganizationUpdate</c> ("Change organization settings") —
-    /// the same permission any org-settings mutation requires — plus the org
-    /// member guard, mirroring the org detail route's scope.
-    /// </para>
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="setOrganizationLogsRetentionRequestBody">The request body.</param>

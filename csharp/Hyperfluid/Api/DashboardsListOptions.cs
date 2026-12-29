@@ -12,7 +12,7 @@ namespace Hyperfluid;
 public sealed record DashboardsListOptions
 {
     /// <summary>
-    /// Only dashboards attached to this Container App (issue #4727).
+    /// Only dashboards attached to this Container App.
     /// </summary>
     public Guid? ContainerAppId { get; init; }
 }

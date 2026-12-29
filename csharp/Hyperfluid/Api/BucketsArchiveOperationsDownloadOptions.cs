@@ -12,7 +12,9 @@ namespace Hyperfluid;
 public sealed record BucketsArchiveOperationsDownloadOptions
 {
     /// <summary>
-    /// URL expiration in seconds (default 3600, max 86400).
+    /// URL expiration in seconds. An explicit staging bucket: default 3600,
+    /// max 86400. Transit: default 300, max 3600 and never past the export's
+    /// expiry.
     /// </summary>
     public long? ExpiresIn { get; init; }
 }

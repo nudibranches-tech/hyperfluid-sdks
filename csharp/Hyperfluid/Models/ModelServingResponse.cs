@@ -17,8 +17,8 @@ public sealed partial record ModelServingResponse
     public required ModelConfig Config { get; init; }
 
     /// <summary>
-    /// The decision surfaces this serving exposes, as published by the
-    /// operator (decision servings only; <c>None</c> otherwise).
+    /// The decision surfaces this serving exposes (decision servings
+    /// only; absent otherwise).
     /// </summary>
     [JsonPropertyName("decision_surfaces")]
     public IReadOnlyList<DecisionSurface>? DecisionSurfaces { get; init; }
@@ -30,7 +30,7 @@ public sealed partial record ModelServingResponse
     public required string DisplayName { get; init; }
 
     /// <summary>
-    /// <c>false</c> when the workload has been stopped (#3712) — still listed,
+    /// <c>false</c> when the workload has been stopped — still listed,
     /// still deletable, holding no GPU.
     /// </summary>
     [JsonPropertyName("enabled")]
@@ -43,9 +43,9 @@ public sealed partial record ModelServingResponse
     public string? Endpoint { get; init; }
 
     /// <summary>
-    /// The human sentence behind [<c>Self::phase</c>]. For an unschedulable pod
+    /// The human sentence behind <c>phase</c>. For an unschedulable pod
     /// this is the SCHEDULER's own message, carried verbatim so the console
-    /// can show it without kubectl (#3711).
+    /// can show it without kubectl.
     /// </summary>
     [JsonPropertyName("message")]
     public string? Message { get; init; }
@@ -61,7 +61,7 @@ public sealed partial record ModelServingResponse
     public required ModelType ModelType { get; init; }
 
     /// <summary>
-    /// CRD resource name
+    /// Name of the model serving.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -77,8 +77,8 @@ public sealed partial record ModelServingResponse
     public required int ReadyReplicas { get; init; }
 
     /// <summary>
-    /// Machine-readable reason behind [<c>Self::phase</c>] — <c>Unschedulable</c>,
-    /// <c>GpuBudgetExceeded</c>, <c>NotEntitled</c>… <c>None</c> while nothing is wrong.
+    /// Machine-readable reason behind <c>phase</c> — <c>Unschedulable</c>,
+    /// <c>GpuBudgetExceeded</c>, <c>NotEntitled</c>… absent while nothing is wrong.
     /// </summary>
     [JsonPropertyName("reason")]
     public string? Reason { get; init; }

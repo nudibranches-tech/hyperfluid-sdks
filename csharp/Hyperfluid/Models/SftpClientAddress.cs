@@ -5,10 +5,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// How the client address reaches the zone's SFTP front, as the operator
-/// published it (<c>OrgStorage.status.sftpClientAddress</c>). Source restrictions
-/// are checked under <c>preserved</c> and <c>proxy_protocol</c>; under <c>untrusted</c> s0
-/// refuses every login of a source-restricted account.
+/// How the client address reaches the zone's SFTP front, as the platform published it
+/// (<c>OrgStorage.status.sftpClientAddress</c>). Source restrictions work under <c>preserved</c> and
+/// <c>proxy_protocol</c>; under <c>untrusted</c>, every login of a source-restricted account is refused.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<SftpClientAddress>))]

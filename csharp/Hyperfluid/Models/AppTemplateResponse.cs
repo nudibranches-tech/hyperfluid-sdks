@@ -16,6 +16,12 @@ public sealed partial record AppTemplateResponse
     [JsonPropertyName("created_at")]
     public required DateTimeOffset CreatedAt { get; init; }
 
+    /// <summary>
+    /// Retired version: existing instances keep it, new ones are refused.
+    /// </summary>
+    [JsonPropertyName("deprecated")]
+    public bool? Deprecated { get; init; }
+
     /// <summary>The <c>description</c> property.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
@@ -80,6 +86,7 @@ public sealed partial record AppTemplateResponse
     public bool Equals(AppTemplateResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(Deprecated, other.Deprecated)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
         && global::Hyperfluid.Equality.Equal(Icon, other.Icon)
@@ -100,6 +107,7 @@ public sealed partial record AppTemplateResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Deprecated));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
         hash.Add(global::Hyperfluid.Equality.Hash(Icon));

@@ -10,10 +10,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A session of the caller's without a console id: still waiting for the
-/// operator to register it, or refused (an owner it does not resolve, a CR
-/// outside its environment's namespace…). It is addressed by its CR name under
-/// <c>/sessions/by-name/{name}</c>, for deletion and, once refused, retry only.
+/// A session of the caller's without a console id: still being registered, or refused. It is
+/// addressed by its name under <c>/sessions/by-name/{name}</c>, for deletion and, once refused, retry
+/// only.
 /// </summary>
 public sealed partial record CodeUnregisteredDto
 {
@@ -22,7 +21,7 @@ public sealed partial record CodeUnregisteredDto
     public required IReadOnlyList<CodeSessionConditionDto> Conditions { get; init; }
 
     /// <summary>
-    /// What the operator reported, when it wrote something.
+    /// What the platform reported, when it wrote something.
     /// </summary>
     [JsonPropertyName("message")]
     public string? Message { get; init; }
@@ -35,7 +34,7 @@ public sealed partial record CodeUnregisteredDto
     public required bool Recent { get; init; }
 
     /// <summary>
-    /// A retry was requested and the operator has not acted on it yet (for
+    /// A retry was requested and the platform has not acted on it yet (for
     /// at most two minutes).
     /// </summary>
     [JsonPropertyName("retry_pending")]

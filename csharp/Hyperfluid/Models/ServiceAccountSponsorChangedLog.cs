@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The sponsor of a service account changed (ADR-0077 cycle 2, B18).
+/// The sponsor of a service account changed.
 /// </summary>
 public sealed partial record ServiceAccountSponsorChangedLog
 {

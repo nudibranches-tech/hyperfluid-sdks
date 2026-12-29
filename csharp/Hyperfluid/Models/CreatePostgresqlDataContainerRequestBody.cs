@@ -17,10 +17,8 @@ public sealed partial record CreatePostgresqlDataContainerRequestBody
     public required Guid DataDockId { get; init; }
 
     /// <summary>
-    /// Managed PostgreSQL user whose credentials back the catalog. Must be a
-    /// read-only (<c>viewer</c>) user of a DBaaS cluster in the same organization
-    /// — the console derives the connection secret from the user's CRD
-    /// status, so arbitrary secrets can no longer be linked.
+    /// Managed PostgreSQL user whose credentials back the catalog. Must be a read-only (<c>viewer</c>)
+    /// user of a managed database of the same organization.
     /// </summary>
     [JsonPropertyName("managed_postgresql_user_id")]
     public required Guid ManagedPostgresqlUserId { get; init; }

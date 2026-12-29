@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What the Yggdrasil UI ships, parsed from its <c>tokens.css</c> ([<c>values::StyleDefaults::shipped</c>]).
+/// What the Yggdrasil UI ships, parsed from its <c>tokens.css</c> (<c>shipped</c>).
 /// </summary>
 public sealed partial record StyleDefaults
 {

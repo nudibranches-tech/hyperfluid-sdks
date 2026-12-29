@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Result of executing an [<c>ActionType</c>] — the DML ran (and was audited via
+/// Result of executing an <c>ActionType</c> — the DML ran (and was audited via
 /// query history); this reports the outcome, not the affected rows.
 /// </summary>
 public sealed partial record ActionResult

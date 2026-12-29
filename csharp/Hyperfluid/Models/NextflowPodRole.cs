@@ -5,11 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Role of a pod inside a Nextflow environment's task namespace (ADR-0050 §3),
-/// the value of the <c>hyperfluid.nudibranches.tech/nextflow-role</c> pod label the
-/// operator (head, cleanup) and the platform <c>k8s.pod</c> config (tasks) stamp.
-/// A closed enum mapped to a static label value, so narrowing a Nextflow run's
-/// logs to one role adds no user text to the LogsQL filter.
+/// Role of a pod in a Nextflow environment, to read the logs of one role only.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<NextflowPodRole>))]

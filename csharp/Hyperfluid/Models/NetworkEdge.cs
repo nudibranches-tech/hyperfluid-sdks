@@ -13,8 +13,8 @@ namespace Hyperfluid.Models;
 public sealed partial record NetworkEdge
 {
     /// <summary>
-    /// <c>flow_count</c> over the edge's life, in seconds (at least 60). Hubble flow
-    /// events, not connections: the weight of a line, never a rate "now".
+    /// <c>flow_count</c> over the edge's life, in seconds (at least 60). It counts flow events, not
+    /// connections: the weight of a line, never a rate "now".
     /// </summary>
     [JsonPropertyName("avg_flows_per_sec")]
     public double? AvgFlowsPerSec { get; init; }
@@ -39,7 +39,7 @@ public sealed partial record NetworkEdge
     public DeclaredBy? DeclaredBy { get; init; }
 
     /// <summary>
-    /// A [<c>NetworkNode::id</c>].
+    /// A <c>id</c>.
     /// </summary>
     [JsonPropertyName("destination")]
     public required string Destination { get; init; }
@@ -94,13 +94,13 @@ public sealed partial record NetworkEdge
 
     /// <summary>
     /// <c>class == platform</c> only: whether the platform component's role explains
-    /// this flow. <c>None</c> for the other classes.
+    /// this flow. Absent for the other classes.
     /// </summary>
     [JsonPropertyName("platform_expected")]
     public bool? PlatformExpected { get; init; }
 
     /// <summary>
-    /// The destination port; <c>None</c> for ICMP.
+    /// The destination port; absent for ICMP.
     /// </summary>
     [JsonPropertyName("port")]
     public int? Port { get; init; }
@@ -110,7 +110,7 @@ public sealed partial record NetworkEdge
     public required NetworkProtocol Protocol { get; init; }
 
     /// <summary>
-    /// A [<c>NetworkNode::id</c>].
+    /// A <c>id</c>.
     /// </summary>
     [JsonPropertyName("source")]
     public required string Source { get; init; }

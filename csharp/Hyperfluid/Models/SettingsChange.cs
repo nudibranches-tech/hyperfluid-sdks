@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record SettingsChange
 {
     /// <summary>
-    /// A key of [<c>rule</c>].
+    /// A key of <c>rule</c>.
     /// </summary>
     [JsonPropertyName("field")]
     public required string Field { get; init; }

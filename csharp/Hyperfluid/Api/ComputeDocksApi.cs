@@ -104,6 +104,7 @@ public interface IComputeDocksApi
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
@@ -111,6 +112,7 @@ public interface IComputeDocksApi
     Task<List<ComputeDockResponse>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        ComputeDocksListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -206,11 +208,13 @@ public interface IComputeDocksApiWithRawResponse
     /// <summary><see cref="IComputeDocksApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<List<ComputeDockResponse>>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        ComputeDocksListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -325,12 +329,13 @@ public sealed partial class ComputeDocksApi : IComputeDocksApi
     public async Task<List<ComputeDockResponse>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        ComputeDocksListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         var response = await WithRawResponse
-            .ListAsync(organizationId, harborId, requestOptions, cancellationToken)
+            .ListAsync(organizationId, harborId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -586,6 +591,7 @@ public sealed class ComputeDocksApiWithRawResponse : IComputeDocksApiWithRawResp
     public Task<ApiResponse<List<ComputeDockResponse>>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        ComputeDocksListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
@@ -614,6 +620,7 @@ public sealed class ComputeDocksApiWithRawResponse : IComputeDocksApiWithRawResp
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
+        request.AddQuery("slug", options?.Slug);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.JsonListComputeDockResponse,

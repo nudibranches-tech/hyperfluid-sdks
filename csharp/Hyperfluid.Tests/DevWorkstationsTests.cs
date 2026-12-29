@@ -76,11 +76,7 @@ public class DevWorkstationsTests
     [Fact]
     public async Task RetrieveDevWorkstationEgress()
     {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "{\"effective_fqdns\":[\"sample\"],\"network\":{\"allowlists\":[\"sample\"],\"egress_profile\":\"sample\",\"extra_fqdns\":[\"sample\"],\"llm_providers\":[\"sample\"]},\"pending\":false}"
-        );
+        using var mock = new PerseidMock(200, "application/json", "{}");
         await mock.Client.DevWorkstations.RetrieveDevWorkstationEgressAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
         );
@@ -90,11 +86,7 @@ public class DevWorkstationsTests
     [Fact]
     public async Task UpdateDevWorkstationNetwork()
     {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "{\"effective_fqdns\":[\"sample\"],\"network\":{\"allowlists\":[\"sample\"],\"egress_profile\":\"sample\",\"extra_fqdns\":[\"sample\"],\"llm_providers\":[\"sample\"]},\"pending\":false}"
-        );
+        using var mock = new PerseidMock(200, "application/json", "{}");
         await mock.Client.DevWorkstations.UpdateDevWorkstationNetworkAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.UpdateDevWorkstationNetworkRequest>("{}")

@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Who wrote a [<c>PlatformUplinkEventLog</c>].
+/// Who wrote a <c>PlatformUplinkEventLog</c>.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<PlatformUplinkActorKind>))]

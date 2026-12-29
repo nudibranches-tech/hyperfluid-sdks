@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// How a pipeline relates to the platform's off-peak windows (ADR-0084 D17).
+/// How a pipeline relates to the platform's off-peak windows.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<OffPeakMode>))]

@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One declared parameter of an [<c>ActionType</c>] — a named input mapped to a
+/// One declared parameter of an <c>ActionType</c> — a named input mapped to a
 /// backing column *through* a property of the target object type
 /// (<c>property_api_name</c>), never a raw column. At execution the property
 /// resolves to its <c>source_column</c> + <c>data_type</c>, and the caller-supplied

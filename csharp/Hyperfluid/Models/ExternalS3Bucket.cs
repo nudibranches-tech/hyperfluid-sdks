@@ -12,14 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// A bucket on an S3-compatible server outside this environment.
 /// </summary>
-/// <remarks>
-/// Shared by every bucket enum's <c>ExternalS3</c> variant and flattened into it, so
-/// the wire shape is one flat object whose prefix field keeps the name its enum
-/// already uses. The access key is never carried here: <c>credentials_secret</c>
-/// names a <c>json</c> secret of the pipeline's own organization holding
-/// <c>{"access_key_id": "...", "secret_access_key": "..."}</c>, which the operator
-/// resolves at reconcile time.
-/// </remarks>
 public sealed partial record ExternalS3Bucket
 {
     /// <summary>

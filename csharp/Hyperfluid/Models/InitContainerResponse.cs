@@ -23,7 +23,7 @@ public sealed partial record InitContainerResponse
     public required IReadOnlyList<string> Command { get; init; }
 
     /// <summary>
-    /// <c>None</c> when this init container follows the app's own image.
+    /// Absent when this init container follows the app's own image.
     /// </summary>
     [JsonPropertyName("image_repository")]
     public string? ImageRepository { get; init; }

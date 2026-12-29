@@ -41,6 +41,21 @@ public readonly partial record struct QuotaResourceType(string Value) : IStringE
     /// <summary><c>virtual_machine</c></summary>
     public static QuotaResourceType VirtualMachine { get; } = new("virtual_machine");
 
+    /// <summary><c>kafka_client</c></summary>
+    public static QuotaResourceType KafkaClient { get; } = new("kafka_client");
+
+    /// <summary><c>stream_connector</c></summary>
+    public static QuotaResourceType StreamConnector { get; } = new("stream_connector");
+
+    /// <summary><c>kafka_replication</c></summary>
+    public static QuotaResourceType KafkaReplication { get; } = new("kafka_replication");
+
+    /// <summary><c>flink_deployment</c></summary>
+    public static QuotaResourceType FlinkDeployment { get; } = new("flink_deployment");
+
+    /// <summary><c>kafka_gateway_port</c></summary>
+    public static QuotaResourceType KafkaGatewayPort { get; } = new("kafka_gateway_port");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -53,7 +68,12 @@ public readonly partial record struct QuotaResourceType(string Value) : IStringE
                 or "service_account"
                 or "kafka_service"
                 or "nextflow_environment"
-                or "virtual_machine";
+                or "virtual_machine"
+                or "kafka_client"
+                or "stream_connector"
+                or "kafka_replication"
+                or "flink_deployment"
+                or "kafka_gateway_port";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -87,6 +107,21 @@ public readonly partial record struct QuotaResourceType(string Value) : IStringE
 
         /// <summary><c>virtual_machine</c></summary>
         public const string VirtualMachine = "virtual_machine";
+
+        /// <summary><c>kafka_client</c></summary>
+        public const string KafkaClient = "kafka_client";
+
+        /// <summary><c>stream_connector</c></summary>
+        public const string StreamConnector = "stream_connector";
+
+        /// <summary><c>kafka_replication</c></summary>
+        public const string KafkaReplication = "kafka_replication";
+
+        /// <summary><c>flink_deployment</c></summary>
+        public const string FlinkDeployment = "flink_deployment";
+
+        /// <summary><c>kafka_gateway_port</c></summary>
+        public const string KafkaGatewayPort = "kafka_gateway_port";
     }
 
     static QuotaResourceType IStringEnum<QuotaResourceType>.FromValue(string value) => new(value);

@@ -14,13 +14,33 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record VirtualDesktopResponse
 {
-    /// <summary>The <c>clipboard</c> property.</summary>
+    /// <summary>
+    /// The desktop was created asking for the clipboard. It does not say what a
+    /// session gets: see <c>clipboard_opted_out</c>.
+    /// </summary>
     [JsonPropertyName("clipboard")]
     public required bool Clipboard { get; init; }
 
-    /// <summary>The <c>file_transfer</c> property.</summary>
+    /// <summary>
+    /// The clipboard is off on this desktop for good, whatever its
+    /// organization allows. <c>false</c>: the desktop follows its
+    /// organization's channel rule.
+    /// </summary>
+    [JsonPropertyName("clipboard_opted_out")]
+    public bool? ClipboardOptedOut { get; init; }
+
+    /// <summary>
+    /// The same for file transfer; see <c>file_transfer_opted_out</c>.
+    /// </summary>
     [JsonPropertyName("file_transfer")]
     public required bool FileTransfer { get; init; }
+
+    /// <summary>
+    /// File transfer and the shared folder are off on this desktop for good,
+    /// whatever its organization allows.
+    /// </summary>
+    [JsonPropertyName("file_transfer_opted_out")]
+    public bool? FileTransferOptedOut { get; init; }
 
     /// <summary>The <c>guest_username</c> property.</summary>
     [JsonPropertyName("guest_username")]
@@ -48,14 +68,14 @@ public sealed partial record VirtualDesktopResponse
     public required int OpenSessions { get; init; }
 
     /// <summary>
-    /// The VM's phase, as the operator last reported it.
+    /// The VM's phase, as the platform last reported it.
     /// </summary>
     [JsonPropertyName("phase")]
     public string? Phase { get; init; }
 
     /// <summary>
-    /// Whether a Bluewarp session can be opened now (ADR-0097): the
-    /// operator's readiness verdict, and a host that answers with its
+    /// Whether a Bluewarp session can be opened now: the
+    /// platform's readiness verdict, and a host that answers with its
     /// encoder and the owner's session running.
     /// </summary>
     [JsonPropertyName("ready")]
@@ -79,7 +99,9 @@ public sealed partial record VirtualDesktopResponse
     public bool Equals(VirtualDesktopResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Clipboard, other.Clipboard)
+        && global::Hyperfluid.Equality.Equal(ClipboardOptedOut, other.ClipboardOptedOut)
         && global::Hyperfluid.Equality.Equal(FileTransfer, other.FileTransfer)
+        && global::Hyperfluid.Equality.Equal(FileTransferOptedOut, other.FileTransferOptedOut)
         && global::Hyperfluid.Equality.Equal(GuestUsername, other.GuestUsername)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
@@ -96,7 +118,9 @@ public sealed partial record VirtualDesktopResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Clipboard));
+        hash.Add(global::Hyperfluid.Equality.Hash(ClipboardOptedOut));
         hash.Add(global::Hyperfluid.Equality.Hash(FileTransfer));
+        hash.Add(global::Hyperfluid.Equality.Hash(FileTransferOptedOut));
         hash.Add(global::Hyperfluid.Equality.Hash(GuestUsername));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));

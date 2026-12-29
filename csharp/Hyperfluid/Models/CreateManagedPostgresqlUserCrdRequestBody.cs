@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record CreateManagedPostgresqlUserCrdRequestBody
 {
     /// <summary>
-    /// Optional description (DB-only).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
@@ -23,16 +23,14 @@ public sealed partial record CreateManagedPostgresqlUserCrdRequestBody
     public PermissionLevel? PermissionLevel { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only).
+    /// User-defined tags.
     /// </summary>
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }
 
     /// <summary>
     /// Postgres role name. Lowercase letters, digits and underscores; must start
-    /// with a letter or underscore. The CRD <c>metadata.name</c> is derived by
-    /// replacing <c>_</c> with <c>-</c>, so the same identifier shows up in the UI, the
-    /// Postgres cluster, and Kubernetes.
+    /// with a letter or underscore.
     /// </summary>
     [JsonPropertyName("username")]
     public required string Username { get; init; }

@@ -29,7 +29,7 @@ public sealed partial record CreateActionTypeRequest
     public required Guid ObjectTypeId { get; init; }
 
     /// <summary>
-    /// One of [<c>ACTION_OPERATIONS</c>] (validated by the service).
+    /// <c>create</c>, <c>modify</c> or <c>delete</c>.
     /// </summary>
     [JsonPropertyName("operation")]
     public required string Operation { get; init; }

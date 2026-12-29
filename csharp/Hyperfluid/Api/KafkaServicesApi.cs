@@ -18,6 +18,9 @@ public interface IKafkaServicesApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IKafkaServicesApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>rebalance</c> operations.</summary>
+    IKafkaServicesRebalanceApi Rebalance { get; }
+
     /// <summary>Calls <c>GET /api/v1/kafka-services/{kafka_service_id}</c>.</summary>
     /// <param name="kafkaServiceId">The <c>kafka_service_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -37,6 +40,7 @@ public interface IKafkaServicesApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task DeleteKafkaHfServiceAsync(
         Guid kafkaServiceId,
@@ -51,7 +55,9 @@ public interface IKafkaServicesApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<KafkaHfServiceResponse> UpdateAsync(
         Guid kafkaServiceId,
         UpdateKafkaHfServiceRequest updateKafkaHfServiceRequest,
@@ -59,28 +65,45 @@ public interface IKafkaServicesApi
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>Calls <c>GET /api/v1/kafka-services/{kafka_service_id}/last-bundle</c>.</summary>
+    /// <summary>Calls <c>GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca</c>.</summary>
     /// <param name="kafkaServiceId">The <c>kafka_service_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>The response once its headers arrive, its body streaming in: dispose of it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<BinaryResponse> RetrieveLastBundleAsync(
+    Task<KafkaClusterCaResponse> RetrieveClusterCaAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>Calls <c>GET /api/v1/kafka-services/{kafka_service_id}/metadata</c>.</summary>
+    /// <summary>
+    /// The cluster's metadata as the console stored it. Superseded by the live broker routes
+    /// (<c>GET .../broker</c>, <c>.../topics</c>, <c>.../consumer-groups</c>): the console no longer calls it.
+    /// </summary>
     /// <param name="kafkaServiceId">The <c>kafka_service_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    [Obsolete("Deprecated by the API.")]
     Task<KafkaMetadata> RetrieveMetadataAsync(
+        Guid kafkaServiceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration</c>.</summary>
+    /// <param name="kafkaServiceId">The <c>kafka_service_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<KafkaNodePoolMigrationResponse> NodePoolMigrationAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -92,9 +115,11 @@ public interface IKafkaServicesApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="KafkaServicesListPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<KafkaHfServiceResponse>> ListAsync(
+    AsyncPager<KafkaServicesListPage, KafkaHfServiceResponse> ListAsync(
         Guid orgId,
         Guid harborId,
         KafkaServicesListOptions? options = null,
@@ -137,6 +162,7 @@ public interface IKafkaServicesApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task DeleteKafkaHfServiceByHarborAsync(
         Guid orgId,
@@ -150,6 +176,9 @@ public interface IKafkaServicesApi
 /// <summary>The <c>kafka_services</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IKafkaServicesApiWithRawResponse
 {
+    /// <summary>The <c>rebalance</c> operations, returning the status and headers of the response with its body.</summary>
+    IKafkaServicesRebalanceApiWithRawResponse Rebalance { get; }
+
     /// <summary><see cref="IKafkaServicesApi.RetrieveAsync"/>, with the status and headers of the response.</summary>
     /// <param name="kafkaServiceId">The <c>kafka_service_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -182,11 +211,11 @@ public interface IKafkaServicesApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IKafkaServicesApi.RetrieveLastBundleAsync"/>, with the status and headers of the response.</summary>
+    /// <summary><see cref="IKafkaServicesApi.RetrieveClusterCaAsync"/>, with the status and headers of the response.</summary>
     /// <param name="kafkaServiceId">The <c>kafka_service_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<BinaryResponse>> RetrieveLastBundleAsync(
+    Task<ApiResponse<KafkaClusterCaResponse>> RetrieveClusterCaAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -196,19 +225,30 @@ public interface IKafkaServicesApiWithRawResponse
     /// <param name="kafkaServiceId">The <c>kafka_service_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    [Obsolete("Deprecated by the API.")]
     Task<ApiResponse<KafkaMetadata>> RetrieveMetadataAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IKafkaServicesApi.ListAsync"/>, with the status and headers of the response.</summary>
+    /// <summary><see cref="IKafkaServicesApi.NodePoolMigrationAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="kafkaServiceId">The <c>kafka_service_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<KafkaNodePoolMigrationResponse>> NodePoolMigrationAsync(
+        Guid kafkaServiceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>The single request of a page of <see cref="IKafkaServicesApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="orgId">The <c>org_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<KafkaHfServiceResponse>>> ListAsync(
+    Task<ApiResponse<KafkaHfServicesPage>> ListAsync(
         Guid orgId,
         Guid harborId,
         KafkaServicesListOptions? options = null,
@@ -251,12 +291,18 @@ public sealed partial class KafkaServicesApi : IKafkaServicesApi
     internal KafkaServicesApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Rebalance = new(transport);
     }
 
     /// <inheritdoc cref="IKafkaServicesApi.WithRawResponse"/>
     public KafkaServicesApiWithRawResponse WithRawResponse { get; }
 
     IKafkaServicesApiWithRawResponse IKafkaServicesApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IKafkaServicesApi.Rebalance"/>
+    public KafkaServicesRebalanceApi Rebalance { get; }
+
+    IKafkaServicesRebalanceApi IKafkaServicesApi.Rebalance => Rebalance;
 
     /// <inheritdoc/>
     public async Task<KafkaHfServiceResponse> RetrieveAsync(
@@ -293,19 +339,20 @@ public sealed partial class KafkaServicesApi : IKafkaServicesApi
     }
 
     /// <inheritdoc/>
-    public async Task<BinaryResponse> RetrieveLastBundleAsync(
+    public async Task<KafkaClusterCaResponse> RetrieveClusterCaAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         var response = await WithRawResponse
-            .RetrieveLastBundleAsync(kafkaServiceId, requestOptions, cancellationToken)
+            .RetrieveClusterCaAsync(kafkaServiceId, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
 
     /// <inheritdoc/>
+    [Obsolete("Deprecated by the API.")]
     public async Task<KafkaMetadata> RetrieveMetadataAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
@@ -319,7 +366,20 @@ public sealed partial class KafkaServicesApi : IKafkaServicesApi
     }
 
     /// <inheritdoc/>
-    public async Task<List<KafkaHfServiceResponse>> ListAsync(
+    public async Task<KafkaNodePoolMigrationResponse> NodePoolMigrationAsync(
+        Guid kafkaServiceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .NodePoolMigrationAsync(kafkaServiceId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public AsyncPager<KafkaServicesListPage, KafkaHfServiceResponse> ListAsync(
         Guid orgId,
         Guid harborId,
         KafkaServicesListOptions? options = null,
@@ -327,10 +387,27 @@ public sealed partial class KafkaServicesApi : IKafkaServicesApi
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .ListAsync(orgId, harborId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Numbered<KafkaServicesListPage, KafkaHfServicesPage, KafkaHfServiceResponse>(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                WithRawResponse.ListAsync(
+                    orgId,
+                    harborId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Data,
+            null,
+            null,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
@@ -373,7 +450,13 @@ public sealed class KafkaServicesApiWithRawResponse : IKafkaServicesApiWithRawRe
     internal KafkaServicesApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Rebalance = new(transport);
     }
+
+    /// <inheritdoc cref="IKafkaServicesApiWithRawResponse.Rebalance"/>
+    public KafkaServicesRebalanceApiWithRawResponse Rebalance { get; }
+
+    IKafkaServicesRebalanceApiWithRawResponse IKafkaServicesApiWithRawResponse.Rebalance => Rebalance;
 
     /// <inheritdoc/>
     public Task<ApiResponse<KafkaHfServiceResponse>> RetrieveAsync(
@@ -431,6 +514,7 @@ public sealed class KafkaServicesApiWithRawResponse : IKafkaServicesApiWithRawRe
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
@@ -462,7 +546,9 @@ public sealed class KafkaServicesApiWithRawResponse : IKafkaServicesApiWithRawRe
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(updateKafkaHfServiceRequest, HyperfluidJsonContext.Default.UpdateKafkaHfServiceRequest);
         return _transport.SendJsonAsync(
@@ -474,7 +560,7 @@ public sealed class KafkaServicesApiWithRawResponse : IKafkaServicesApiWithRawRe
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<BinaryResponse>> RetrieveLastBundleAsync(
+    public Task<ApiResponse<KafkaClusterCaResponse>> RetrieveClusterCaAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -489,8 +575,8 @@ public sealed class KafkaServicesApiWithRawResponse : IKafkaServicesApiWithRawRe
         );
         var request = new ApiRequest(
             HttpMethod.Get,
-            $"/api/v1/kafka-services/{kafkaServiceIdSegment}/last-bundle",
-            "kafka_services.retrieve_last_bundle"
+            $"/api/v1/kafka-services/{kafkaServiceIdSegment}/cluster-ca",
+            "kafka_services.retrieve_cluster_ca"
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
@@ -498,10 +584,16 @@ public sealed class KafkaServicesApiWithRawResponse : IKafkaServicesApiWithRawRe
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
-        return _transport.SendBinaryAsync(request, requestOptions, cancellationToken);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.KafkaClusterCaResponse,
+            requestOptions,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
+    [Obsolete("Deprecated by the API.")]
     public Task<ApiResponse<KafkaMetadata>> RetrieveMetadataAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
@@ -535,7 +627,41 @@ public sealed class KafkaServicesApiWithRawResponse : IKafkaServicesApiWithRawRe
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<List<KafkaHfServiceResponse>>> ListAsync(
+    public Task<ApiResponse<KafkaNodePoolMigrationResponse>> NodePoolMigrationAsync(
+        Guid kafkaServiceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var kafkaServiceIdSegment = ApiRequest.EncodePathParam(
+            "kafka_service_id",
+            kafkaServiceId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            $"/api/v1/kafka-services/{kafkaServiceIdSegment}/node-pool-migration",
+            "kafka_services.node_pool_migration"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.KafkaNodePoolMigrationResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<KafkaHfServicesPage>> ListAsync(
         Guid orgId,
         Guid harborId,
         KafkaServicesListOptions? options = null,
@@ -567,11 +693,12 @@ public sealed class KafkaServicesApiWithRawResponse : IKafkaServicesApiWithRawRe
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
+        request.AddQuery("page", options?.Page);
         request.AddQuery("limit", options?.Limit);
-        request.AddQuery("offset", options?.Offset);
+        request.AddQuery("search", options?.Search);
         return _transport.SendJsonAsync(
             request,
-            HyperfluidJsonContext.Default.JsonListKafkaHfServiceResponse,
+            HyperfluidJsonContext.Default.KafkaHfServicesPage,
             requestOptions,
             cancellationToken
         );
@@ -663,8 +790,37 @@ public sealed class KafkaServicesApiWithRawResponse : IKafkaServicesApiWithRawRe
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
+}
+
+/// <summary>A page of <see cref="KafkaServicesApi.ListAsync"/>: its <see cref="KafkaHfServicesPage"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class KafkaServicesListPage : Page<KafkaServicesListPage, KafkaHfServicesPage, KafkaHfServiceResponse>
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public KafkaServicesListPage(
+        KafkaHfServicesPage body,
+        IReadOnlyList<KafkaHfServiceResponse> items,
+        Func<CancellationToken, Task<KafkaServicesListPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="KafkaHfServicesPage.Data"/>
+    public IReadOnlyList<KafkaHfServiceResponse> Data => Body.Data;
+
+    /// <inheritdoc cref="KafkaHfServicesPage.Limit"/>
+    public long Limit => Body.Limit;
+
+    /// <inheritdoc cref="KafkaHfServicesPage.Page"/>
+    public long Page => Body.Page;
+
+    /// <inheritdoc cref="KafkaHfServicesPage.Total"/>
+    public long Total => Body.Total;
 }

@@ -13,10 +13,11 @@ namespace Hyperfluid.Models;
 public sealed partial record PrepareArchiveImportRequest
 {
     /// <summary>
-    /// Staging bucket the archive object is uploaded to (same Harbor).
+    /// Staging bucket the archive object is uploaded to (same Harbor). Absent:
+    /// the environment's transit space.
     /// </summary>
     [JsonPropertyName("destination_bucket_name")]
-    public required string DestinationBucketName { get; init; }
+    public string? DestinationBucketName { get; init; }
 
     /// <summary>
     /// The name of the archive file.
@@ -25,7 +26,7 @@ public sealed partial record PrepareArchiveImportRequest
     public required string DestinationFileName { get; init; }
 
     /// <summary>
-    /// Optional path prefix within the staging bucket.
+    /// Optional path prefix within the staging bucket. Refused with transit.
     /// </summary>
     [JsonPropertyName("destination_file_path")]
     public string? DestinationFilePath { get; init; }

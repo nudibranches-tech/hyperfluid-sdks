@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Bifrost event outcome (ADR-0022 event contract <c>status</c> field).
+/// Bifrost event outcome.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<BifrostEventStatus>))]

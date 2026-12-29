@@ -41,7 +41,7 @@ public sealed partial record AuditLogPageListAuditLogItemDataItem
     public required DateTimeOffset OriginalTimestamp { get; init; }
 
     /// <summary>
-    /// Set only when <c>actor_kind</c> is <c>platform</c> — see <c>AuditEntry::platform_client_id</c>.
+    /// Set only when <c>actor_kind</c> is <c>platform</c>: the client id of the platform component.
     /// </summary>
     [JsonPropertyName("platform_client_id")]
     public string? PlatformClientId { get; init; }

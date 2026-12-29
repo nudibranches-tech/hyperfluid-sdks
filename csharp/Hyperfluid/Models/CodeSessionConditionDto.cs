@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A condition the operator reports on a session.
+/// A condition the platform reports on a session.
 /// </summary>
 public sealed partial record CodeSessionConditionDto
 {

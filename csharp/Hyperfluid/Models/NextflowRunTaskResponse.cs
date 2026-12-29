@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// One task pod of a <c>NextflowRun</c> - a pod <c>nf-k8s</c> created for one process
-/// invocation, labelled with the run (ADR-0050 §3).
+/// invocation, labelled with the run.
 /// </summary>
 public sealed partial record NextflowRunTaskResponse
 {
@@ -26,8 +26,8 @@ public sealed partial record NextflowRunTaskResponse
     public DateTimeOffset? FinishedAt { get; init; }
 
     /// <summary>
-    /// Termination message, same fallback as <c>reason</c> (for <c>Unschedulable</c>,
-    /// the scheduler's own message), capped at [<c>MAX_TASK_MESSAGE_BYTES</c>].
+    /// Termination message, same fallback as <c>reason</c> (for <c>Unschedulable</c>, the scheduler's own
+    /// message), at most 1024 bytes.
     /// </summary>
     [JsonPropertyName("message")]
     public string? Message { get; init; }

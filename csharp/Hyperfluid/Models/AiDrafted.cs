@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// An item the Builder drafted for a person's instruction (ADR-0060 D13.3): still <c>proposed</c> (it
+/// An item the Builder drafted for a person's instruction: still <c>proposed</c> (it
 /// waits for the person in the Change's proposal and is not in the branch yet), or <c>kept</c> (the
 /// person kept it as the Builder wrote it; the mark goes once anyone rewrites the item).
 /// </summary>

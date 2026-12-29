@@ -15,6 +15,10 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record RenewVirtualDesktopBluewarpSessionResponse
 {
+    /// <summary>The <c>channels</c> property.</summary>
+    [JsonPropertyName("channels")]
+    public required ChannelsSummary Channels { get; init; }
+
     /// <summary>The <c>expires_at</c> property.</summary>
     [JsonPropertyName("expires_at")]
     public required DateTimeOffset ExpiresAt { get; init; }
@@ -36,6 +40,7 @@ public sealed partial record RenewVirtualDesktopBluewarpSessionResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(RenewVirtualDesktopBluewarpSessionResponse? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Channels, other.Channels)
         && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
         && global::Hyperfluid.Equality.Equal(Grants, other.Grants)
         && global::Hyperfluid.Equality.Equal(Token, other.Token)
@@ -45,6 +50,7 @@ public sealed partial record RenewVirtualDesktopBluewarpSessionResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Channels));
         hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Grants));
         hash.Add(global::Hyperfluid.Equality.Hash(Token));

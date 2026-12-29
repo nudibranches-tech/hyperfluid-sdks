@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Apply a published Style to a product: <c>None</c> is the latest version.
+/// Apply a published Style to a product: absent is the latest version.
 /// </summary>
 public sealed partial record ApplyStyle
 {

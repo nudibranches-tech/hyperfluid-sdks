@@ -13,11 +13,6 @@ namespace Hyperfluid.Models;
 /// Source for a file mount entry in the GET response.
 /// </summary>
 /// <remarks>
-/// <para>
-/// Mirrors <c>FileMountSource</c> in the CRD model but uses a strongly-typed
-/// discriminated-union shape so the UI can branch on <c>type</c> without string
-/// matching on optional fields.
-/// </para>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API
 /// after this SDK version, as raw JSON.
 /// </remarks>

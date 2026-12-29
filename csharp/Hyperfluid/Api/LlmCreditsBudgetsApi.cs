@@ -35,10 +35,9 @@ public interface ILlmCreditsBudgetsApi
     /// Set a ceiling on one API key.
     /// </summary>
     /// <remarks>
-    /// Refused when it exceeds the organization's own ceiling for the same window:
-    /// a key that could out-spend its organization would make the platform's
-    /// ceiling a suggestion. A ceiling the platform set on the key is not the
-    /// organization's to change: a higher one goes through an access request.
+    /// Refused when it exceeds the organization's own ceiling for the same window. A ceiling
+    /// the platform set on the key is not changed here: a higher one goes through an access
+    /// request.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="setKeyBudgetBody">The request body.</param>
@@ -57,8 +56,7 @@ public interface ILlmCreditsBudgetsApi
     /// Remove a ceiling.
     /// </summary>
     /// <remarks>
-    /// Only the organization's own rows: a platform-set ceiling bounds our
-    /// exposure and is not the tenant's to delete.
+    /// Only a ceiling the organization set can be removed, not one the platform set.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="budgetId">The <c>budget_id</c> path parameter.</param>

@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// CRI log stream a line was emitted on. Maps to a STATIC exact <c>stream:="…"</c>
-/// LogsQL filter (the value comes from this closed enum, never user text).
+/// CRI log stream a line was emitted on.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<LogStream>))]

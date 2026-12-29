@@ -12,10 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// PATCH body for updating a container app's display metadata.
 /// </summary>
-/// <remarks>
-/// All fields are optional; omitting a field leaves the stored value unchanged.
-/// To explicitly clear <c>description</c>, pass <c>"description": null</c>.
-/// </remarks>
 public sealed partial record PatchContainerAppRequestBody
 {
     /// <summary>
@@ -36,8 +32,10 @@ public sealed partial record PatchContainerAppRequestBody
     public MaybeUnset<string?> Name { get; init; }
 
     /// <summary>
-    /// Replacement tag list: at most 20, none blank, each at most 64 characters.
-    /// Pass an empty array to clear all tags.
+    /// Replacement tag list, under the platform tag rule: at most 20, none
+    /// blank, each at most 64 bytes, none reserved for the platform. A tag
+    /// already stored on the app is accepted as it is. Pass an empty array to
+    /// clear all tags.
     /// </summary>
     [JsonPropertyName("tags")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

@@ -13,10 +13,8 @@ namespace Hyperfluid.Models;
 public sealed partial record HarborStorageBindingView
 {
     /// <summary>
-    /// Full set of <c>.status.conditions</c> from the HarborStorageBinding CRD,
-    /// surfaced to the UI so operators can see per-subsystem state
-    /// (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady,
-    /// OwnerIamCapsRevoked).
+    /// Conditions of the environment's storage, one per part of it (OrgStorageReady, TenantEnsured,
+    /// OwnerUserEnsured, StsRoleReady, OwnerIamCapsRevoked).
     /// </summary>
     [JsonPropertyName("conditions")]
     public IReadOnlyList<ConditionView>? Conditions { get; init; }
@@ -62,9 +60,8 @@ public sealed partial record HarborStorageBindingView
     public string? RgwUser { get; init; }
 
     /// <summary>
-    /// ARN of the per-Harbor STS IAM role registered in RGW. The console
-    /// uses this to call <c>AssumeRoleWithWebIdentity</c> on behalf of users;
-    /// surfacing it makes "is STS ready?" trivially diagnosable from the UI.
+    /// ARN of the environment's STS role, the one to pass to <c>AssumeRoleWithWebIdentity</c>. Absent
+    /// until the role is ready.
     /// </summary>
     [JsonPropertyName("sts_role_arn")]
     public string? StsRoleArn { get; init; }

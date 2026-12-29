@@ -23,11 +23,7 @@ public interface IGetSignupPageCopyApi
     /// resource bundles the SPA merges over its own.
     /// </summary>
     /// <remarks>
-    /// Unauthenticated by construction: this is what an anonymous visitor reads
-    /// before any account exists. It returns nothing but copy a platform admin
-    /// deliberately published, and an empty object on a deployment that never
-    /// customised it — in which case the pages render the wording shipped in the
-    /// bundle, which is also what happens if this call fails.
+    /// Unauthenticated. Returns an empty object when the copy was never customised.
     /// </remarks>
     /// <param name="locale">The <c>locale</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>

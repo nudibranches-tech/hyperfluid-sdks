@@ -10,9 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A bucket's lifecycle rules were replaced or removed, through the
-/// console or s0's delegated lifecycle operations: rules can delete data,
-/// so every change is on the record.
+/// A bucket's lifecycle rules were replaced or removed, through the console or the S3 endpoint.
+/// Rules can delete data, so every change is on the record.
 /// </summary>
 public sealed partial record AuditLogEventBucketLifecycleUpdatedVariant
 {

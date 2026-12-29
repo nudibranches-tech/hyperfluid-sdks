@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A workstation's attached registries, as read back from its CR.
+/// The skill registries attached to a workstation.
 /// </summary>
 public sealed partial record WorkstationSkillRegistriesResponse
 {

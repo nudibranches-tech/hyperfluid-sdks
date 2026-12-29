@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What a new product starts from (ADR-0060 D13.2, the v4 journey's New product).
+/// What a new product starts from.
 /// </summary>
 public sealed partial record NodeSeed
 {

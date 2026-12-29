@@ -43,7 +43,7 @@ public sealed partial record StorageLimitMatrix
 
     /// <summary>
     /// GiB of volumes whose backend is not resolved yet (a legacy class, or a
-    /// row the operator has not registered). They count in every level that
+    /// row the platform has not registered). They count in every level that
     /// names no backend.
     /// </summary>
     [JsonPropertyName("unplaced_gib")]

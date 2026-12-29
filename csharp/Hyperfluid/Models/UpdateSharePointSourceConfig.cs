@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// [<c>SharePointSourceConfig</c>], loosened for an update: the credential pair is
+/// <c>SharePointSourceConfig</c>, loosened for an update: the credential pair is
 /// optional (omit both to keep the existing one) instead of exactly one being
 /// required.
 /// </summary>

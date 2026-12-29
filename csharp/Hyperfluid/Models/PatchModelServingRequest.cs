@@ -13,14 +13,8 @@ namespace Hyperfluid.Models;
 public sealed partial record PatchModelServingRequest
 {
     /// <summary>
-    /// Start (<c>true</c>) or stop (<c>false</c>) the workload (#3712).
+    /// Start (<c>true</c>) or stop (<c>false</c>) the workload.
     /// </summary>
-    /// <remarks>
-    /// Stopping releases the GPUs and keeps the resource listed, inspectable
-    /// and deletable. Starting re-runs the FULL admission preflight — a
-    /// workload the platform stopped for going over budget cannot be started
-    /// back into that state by flipping a flag.
-    /// </remarks>
     [JsonPropertyName("enabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]

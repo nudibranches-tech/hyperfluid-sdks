@@ -28,6 +28,13 @@ public sealed record PipelinesListOptions
     public string? Search { get; init; }
 
     /// <summary>
+    /// Exact, case-sensitive match on the pipeline name. Pipelines of two
+    /// harbors may share a name: add <c>harbor_id</c> to name one of them. Absent
+    /// matches every name.
+    /// </summary>
+    public string? Name { get; init; }
+
+    /// <summary>
     /// Filter by suspend state. Absent behaves like <c>all</c>.
     /// </summary>
     public PipelineStatusFilter? Status { get; init; }

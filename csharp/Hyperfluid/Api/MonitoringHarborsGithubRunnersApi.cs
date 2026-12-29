@@ -22,19 +22,9 @@ public interface IMonitoringHarborsGithubRunnersApi
     /// Get aggregated egress flows for one CI Farm runner pool.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// The <c>dropped</c> rows are the product point: a runner runs behind a
-    /// default-deny egress policy, and a destination that is not allow-listed does
-    /// not fail fast — DNS resolves, the TCP connect blackholes, and the workflow
-    /// step burns its connect timeout (five minutes per attempt) before saying
-    /// anything useful. This endpoint is how that becomes visible, and a <c>fqdn</c>
-    /// row is directly actionable: adding it to the pool's <c>extra_egress_fqdns</c>
-    /// (<c>PATCH</c> on the pool) re-renders the CiliumNetworkPolicy.
-    /// </para>
-    /// <para>
-    /// A pool that has not run anything yet answers **200 with an empty list** —
-    /// there is simply nothing in the relay's window for it.
-    /// </para>
+    /// A <c>dropped</c> row is a destination the pool's egress policy refuses: the job waits for
+    /// its connection timeout instead of failing at once. Add the row's <c>fqdn</c> to the pool's
+    /// <c>extra_egress_fqdns</c> (<c>PATCH</c> on the pool) to allow it.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -60,16 +50,7 @@ public interface IMonitoringHarborsGithubRunnersApi
     /// Get logs for one CI Farm runner pool.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// Scoped to the pool, not to its namespace: the log filter matches the
-    /// <c>hyperfluid.io/github-runner</c> pod label, so a sibling pool sharing the
-    /// namespace contributes nothing.
-    /// </para>
-    /// <para>
-    /// Same provisioning rule as the metrics sibling — a pool whose runners have
-    /// not started yet answers **200 with an empty entry list** rather than 404, so
-    /// the logs tab renders its empty state while the pool provisions.
-    /// </para>
+    /// Only the runners of this pool are read, not those of the environment's other pools.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -97,12 +78,9 @@ public interface IMonitoringHarborsGithubRunnersApi
     /// Get metrics for one CI Farm runner pool.
     /// </summary>
     /// <remarks>
-    /// A pool that exists but is still provisioning answers **200 with every panel
-    /// present and each <c>series</c> empty**, not 404 and not 500: the panel grid is
-    /// rendered from the catalog, so an empty chart grid is the honest rendering
-    /// of "no data yet" and it is the same grid that fills in once ARC's listener
-    /// comes online. A pool that does not exist, or belongs to another harbor or
-    /// another organization, is a 404.
+    /// A pool that is still provisioning answers 200 with every panel present and each
+    /// <c>series</c> empty. A pool that does not exist, or belongs to another environment or
+    /// organization, is a 404.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>

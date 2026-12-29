@@ -10,14 +10,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Audit payload for one row of a port-forward session (ADR-0062). The actor
-/// is the enclosing request's <c>oauth_id</c> (the caller's Keycloak subject).
+/// Audit payload for one row of a port-forward session. The actor is the enclosing
+/// request's <c>oauth_id</c>.
 /// </summary>
-/// <remarks>
-/// The bytes relayed are never captured, only counted. <c>invocation_id</c> and
-/// <c>user_agent</c> come from the client and are untrusted: grouping and display
-/// only.
-/// </remarks>
 public sealed partial record PortForwardLog
 {
     /// <summary>The <c>bytes_from_guest</c> property.</summary>
@@ -29,7 +24,7 @@ public sealed partial record PortForwardLog
     public long? BytesToGuest { get; init; }
 
     /// <summary>
-    /// The service account's Keycloak client id, for a service account.
+    /// The service account's client id, for a service account.
     /// </summary>
     [JsonPropertyName("client_id")]
     public string? ClientId { get; init; }

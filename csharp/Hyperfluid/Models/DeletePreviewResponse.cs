@@ -13,8 +13,8 @@ namespace Hyperfluid.Models;
 public sealed partial record DeletePreviewResponse
 {
     /// <summary>
-    /// <c>true</c> when a matching Hyperfluid CRD was found. If <c>false</c>, the
-    /// delete will go straight to DDL and no cascade concerns apply.
+    /// <c>true</c> when the table or schema is declared on the platform. If <c>false</c>, the delete goes
+    /// straight to Trino and nothing else is removed with it.
     /// </summary>
     [JsonPropertyName("crd_present")]
     public required bool CrdPresent { get; init; }

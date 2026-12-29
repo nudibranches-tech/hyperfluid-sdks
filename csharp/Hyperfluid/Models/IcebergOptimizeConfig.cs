@@ -65,7 +65,7 @@ public sealed partial record IcebergOptimizeConfig
     public string? LastRunStatus { get; init; }
 
     /// <summary>
-    /// Wall-clock budget for a run. <c>None</c> means unbounded, which is also what
+    /// Wall-clock budget for a run. Absent means unbounded, which is also what
     /// every pre-existing config has.
     /// </summary>
     [JsonPropertyName("max_duration_minutes")]

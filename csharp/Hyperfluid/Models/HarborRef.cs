@@ -21,9 +21,8 @@ public sealed partial record HarborRef
     public required string Name { get; init; }
 
     /// <summary>
-    /// Namespace of the referenced Harbor CR, the organization control plane
-    /// <c>hf-{org}</c>. The console always sets it; the operator refuses to reconcile
-    /// a CR without it.
+    /// Namespace of the referenced Harbor, the organization's <c>hf-{org}</c> namespace. The console
+    /// always sets it, and it is required: a resource without it is refused.
     /// </summary>
     [JsonPropertyName("namespace")]
     public string? Namespace { get; init; }

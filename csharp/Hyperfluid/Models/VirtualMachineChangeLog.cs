@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A change of a VM's configuration made through the console (ADR-0079).
+/// A change of a VM's configuration made through the console.
 /// </summary>
 public sealed partial record VirtualMachineChangeLog
 {
@@ -29,7 +29,8 @@ public sealed partial record VirtualMachineChangeLog
     public JsonNode? After { get; init; }
 
     /// <summary>
-    /// The staged fields before the write (<c>{cpu, memory, disk}</c>, <c>{media, bootOrder, bootDisk}</c>).
+    /// The changed fields before the write (<c>{cpu, memory, disk}</c>, <c>{media, bootOrder, bootDisk}</c>,
+    /// <c>{clipboard, fileTransfer}</c> with <c>null</c> for a flag that was absent).
     /// </summary>
     [JsonPropertyName("before")]
     public JsonNode? Before { get; init; }

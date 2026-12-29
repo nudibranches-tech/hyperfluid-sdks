@@ -14,7 +14,7 @@ public class ForgejoRunnersTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"allowlists\":[\"sample\"],\"extra_egress_fqdns\":[\"sample\"],\"flavor\":{\"kind\":\"s\"},\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"replicas\":2147483647,\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"effective_egress_fqdns\":[\"sample\"],\"registered\":true,\"unresolved_allowlists\":[\"sample\"]}}]"
+            "[{\"flavor\":{\"kind\":\"s\"},\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"replicas\":-2147483648,\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"registered\":true}}]"
         );
         await mock.Client.ForgejoRunners.ListAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -35,7 +35,7 @@ public class ForgejoRunnersTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"allowlists\":[\"sample\"],\"extra_egress_fqdns\":[\"sample\"],\"flavor\":{\"kind\":\"s\"},\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"replicas\":2147483647,\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"effective_egress_fqdns\":[\"sample\"],\"registered\":true,\"unresolved_allowlists\":[\"sample\"]}}"
+            "{\"flavor\":{\"kind\":\"s\"},\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"replicas\":-2147483648,\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"registered\":true}}"
         );
         await mock.Client.ForgejoRunners.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -57,7 +57,7 @@ public class ForgejoRunnersTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"allowlists\":[\"sample\"],\"extra_egress_fqdns\":[\"sample\"],\"flavor\":{\"kind\":\"s\"},\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"replicas\":2147483647,\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"effective_egress_fqdns\":[\"sample\"],\"registered\":true,\"unresolved_allowlists\":[\"sample\"]}}"
+            "{\"flavor\":{\"kind\":\"s\"},\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"replicas\":-2147483648,\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"registered\":true}}"
         );
         await mock.Client.ForgejoRunners.RetrieveAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -97,7 +97,7 @@ public class ForgejoRunnersTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"allowlists\":[\"sample\"],\"extra_egress_fqdns\":[\"sample\"],\"flavor\":{\"kind\":\"s\"},\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"replicas\":2147483647,\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"effective_egress_fqdns\":[\"sample\"],\"registered\":true,\"unresolved_allowlists\":[\"sample\"]}}"
+            "{\"flavor\":{\"kind\":\"s\"},\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"replicas\":-2147483648,\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"registered\":true}}"
         );
         await mock.Client.ForgejoRunners.UpdateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

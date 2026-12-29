@@ -43,7 +43,7 @@ public sealed partial record ServiceLinkAuditLog
     /// <summary>
     /// The ports the link names, as the creator asked for them: port names
     /// (<c>ssh</c>) for a virtual machine target, <c>&lt;port&gt;/&lt;protocol&gt;</c> pairs
-    /// otherwise. Empty when the operator resolves the default.
+    /// otherwise. Empty when the platform resolves the default.
     /// </summary>
     [JsonPropertyName("ports")]
     public required IReadOnlyList<string> Ports { get; init; }

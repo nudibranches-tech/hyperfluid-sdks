@@ -10,15 +10,12 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A run's DB row plus the fields only the CR carries: the spec's
-/// pipeline-execution parameters (never mirrored to the DB) and the status
-/// fields the operator writes as the head progresses (read straight off the
-/// CR here for the freshest value, ahead of the internal API's next call).
+/// A run, with the parameters it was launched with and its latest state.
 /// </summary>
 public sealed partial record NextflowRunDetailResponse
 {
     /// <summary>
-    /// Delete intermediate work files on success (CR-only).
+    /// Delete intermediate work files on success.
     /// </summary>
     [JsonPropertyName("cleanup")]
     public bool? Cleanup { get; init; }
@@ -76,7 +73,7 @@ public sealed partial record NextflowRunDetailResponse
     public required Guid OrganizationId { get; init; }
 
     /// <summary>
-    /// Pipeline parameters as a JSON object (CR-only, not mirrored to the DB).
+    /// Pipeline parameters as a JSON object.
     /// </summary>
     [JsonPropertyName("params")]
     public string? Params { get; init; }
@@ -110,7 +107,7 @@ public sealed partial record NextflowRunDetailResponse
     public required string Status { get; init; }
 
     /// <summary>
-    /// Wall-clock ceiling of the head, in minutes (CR-only).
+    /// Longest time the run may take, in minutes.
     /// </summary>
     [JsonPropertyName("timeout_minutes")]
     public int? TimeoutMinutes { get; init; }

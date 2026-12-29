@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Private Git provider the head pulls pipelines from (ADR-0050 §7).
+/// Private Git provider the head pulls pipelines from.
 /// </summary>
 public sealed partial record NextflowScmRequest
 {
@@ -19,7 +19,7 @@ public sealed partial record NextflowScmRequest
     public required NextflowScmPlatform Platform { get; init; }
 
     /// <summary>
-    /// Base URL of a self-hosted server. <c>None</c> means the platform's public
+    /// Base URL of a self-hosted server. Absent means the platform's public
     /// service.
     /// </summary>
     [JsonPropertyName("server")]

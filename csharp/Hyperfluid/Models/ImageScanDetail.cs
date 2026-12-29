@@ -62,7 +62,7 @@ public sealed partial record ImageScanDetail
     public DateTimeOffset? ScannedAt { get; init; }
 
     /// <summary>
-    /// <c>trivy</c> | <c>grype</c> — the backend of the last scan (ADR-0055 §4).
+    /// <c>trivy</c> | <c>grype</c> — the backend of the last scan.
     /// </summary>
     [JsonPropertyName("scanner")]
     public string? Scanner { get; init; }

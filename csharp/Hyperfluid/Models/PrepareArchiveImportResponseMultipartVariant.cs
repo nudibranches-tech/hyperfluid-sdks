@@ -14,9 +14,12 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record PrepareArchiveImportResponseMultipartVariant
 {
-    /// <summary>The <c>bucket</c> property.</summary>
+    /// <summary>
+    /// The explicit staging bucket; absent for a transit upload, in which
+    /// case complete and abort omit it too.
+    /// </summary>
     [JsonPropertyName("bucket")]
-    public required string Bucket { get; init; }
+    public string? Bucket { get; init; }
 
     /// <summary>The <c>file_path</c> property.</summary>
     [JsonPropertyName("file_path")]
@@ -38,6 +41,12 @@ public sealed partial record PrepareArchiveImportResponseMultipartVariant
     [JsonPropertyName("upload_id")]
     public required string UploadId { get; init; }
 
+    /// <summary>
+    /// The transit upload reservation <c>archive-import</c> names.
+    /// </summary>
+    [JsonPropertyName("upload_operation_id")]
+    public Guid? UploadOperationId { get; init; }
+
     /// <summary>The <c>upload_type</c> property.</summary>
     [JsonPropertyName("upload_type")]
     public string UploadType { get; init; } = "multipart";
@@ -57,6 +66,7 @@ public sealed partial record PrepareArchiveImportResponseMultipartVariant
         && global::Hyperfluid.Equality.Equal(PartSize, other.PartSize)
         && global::Hyperfluid.Equality.Equal(PartUrls, other.PartUrls)
         && global::Hyperfluid.Equality.Equal(UploadId, other.UploadId)
+        && global::Hyperfluid.Equality.Equal(UploadOperationId, other.UploadOperationId)
         && global::Hyperfluid.Equality.Equal(UploadType, other.UploadType)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -70,6 +80,7 @@ public sealed partial record PrepareArchiveImportResponseMultipartVariant
         hash.Add(global::Hyperfluid.Equality.Hash(PartSize));
         hash.Add(global::Hyperfluid.Equality.Hash(PartUrls));
         hash.Add(global::Hyperfluid.Equality.Hash(UploadId));
+        hash.Add(global::Hyperfluid.Equality.Hash(UploadOperationId));
         hash.Add(global::Hyperfluid.Equality.Hash(UploadType));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

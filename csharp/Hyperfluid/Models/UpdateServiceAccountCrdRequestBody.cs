@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Editable Keycloak-client settings. <c>client_id</c> is not among them — the CRD
-/// marks it immutable, since changing it would re-point the account's grants.
+/// The client settings that can be edited. <c>client_id</c> cannot change.
 /// </summary>
 public sealed partial record UpdateServiceAccountCrdRequestBody
 {

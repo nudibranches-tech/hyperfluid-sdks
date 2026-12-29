@@ -35,6 +35,12 @@ public sealed partial record CreateSupportTicketRequest
     [JsonPropertyName("hyperfluid_version")]
     public string? HyperfluidVersion { get; init; }
 
+    /// <summary>
+    /// Locale of the reporter's browser, as a language tag (<c>fr-FR</c>).
+    /// </summary>
+    [JsonPropertyName("locale")]
+    public string? Locale { get; init; }
+
     /// <summary>The <c>priority</c> property.</summary>
     [JsonPropertyName("priority")]
     public TicketPriority? Priority { get; init; }
@@ -46,6 +52,12 @@ public sealed partial record CreateSupportTicketRequest
     /// <summary>The <c>resource_kind</c> property.</summary>
     [JsonPropertyName("resource_kind")]
     public string? ResourceKind { get; init; }
+
+    /// <summary>
+    /// Path of the console page the reporter came from.
+    /// </summary>
+    [JsonPropertyName("route")]
+    public string? Route { get; init; }
 
     /// <summary>The <c>subject</c> property.</summary>
     [JsonPropertyName("subject")]
@@ -64,9 +76,11 @@ public sealed partial record CreateSupportTicketRequest
         && global::Hyperfluid.Equality.Equal(Category, other.Category)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(HyperfluidVersion, other.HyperfluidVersion)
+        && global::Hyperfluid.Equality.Equal(Locale, other.Locale)
         && global::Hyperfluid.Equality.Equal(Priority, other.Priority)
         && global::Hyperfluid.Equality.Equal(ResourceId, other.ResourceId)
         && global::Hyperfluid.Equality.Equal(ResourceKind, other.ResourceKind)
+        && global::Hyperfluid.Equality.Equal(Route, other.Route)
         && global::Hyperfluid.Equality.Equal(Subject, other.Subject)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -78,9 +92,11 @@ public sealed partial record CreateSupportTicketRequest
         hash.Add(global::Hyperfluid.Equality.Hash(Category));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(HyperfluidVersion));
+        hash.Add(global::Hyperfluid.Equality.Hash(Locale));
         hash.Add(global::Hyperfluid.Equality.Hash(Priority));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceId));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceKind));
+        hash.Add(global::Hyperfluid.Equality.Hash(Route));
         hash.Add(global::Hyperfluid.Equality.Hash(Subject));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

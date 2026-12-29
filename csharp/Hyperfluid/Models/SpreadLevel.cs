@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// How strict spread is on this platform (D12). One setting for the whole
+/// How strict spread is on this platform. One setting for the whole
 /// platform (chart <c>placement.spread</c>); the wire form is the variant name.
 /// </summary>
 /// <param name="Value">The JSON value.</param>

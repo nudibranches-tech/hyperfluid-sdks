@@ -12,6 +12,14 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>HfKeyValueCacheCrdSpecResponse</c> object.</summary>
 public sealed partial record HfKeyValueCacheCrdSpecResponse
 {
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
+    /// <summary>The <c>egress_status</c> property.</summary>
+    [JsonPropertyName("egress_status")]
+    public WorkloadEgressStatus? EgressStatus { get; init; }
+
     /// <summary>The <c>image</c> property.</summary>
     [JsonPropertyName("image")]
     public required string Image { get; init; }
@@ -25,11 +33,9 @@ public sealed partial record HfKeyValueCacheCrdSpecResponse
     public string? MaxmemoryPolicy { get; init; }
 
     /// <summary>
-    /// Whether port forwarding (<c>spec.portForward</c>, ADR-0062) is on for this
-    /// cache: principals holding <c>hf_key_value_cache:port_forward</c> on it can
-    /// open a tunnel to its port. Tunnels open only while the platform's rules
-    /// allow them too (<c>port_forward_allowed</c>). Absent (an older console)
-    /// reads as off.
+    /// Whether port forwarding (<c>spec.portForward</c>) is on for this cache: principals holding
+    /// <c>hf_key_value_cache:port_forward</c> on it can open a tunnel to its port. Tunnels open only
+    /// while the platform's rules allow them too (<c>port_forward_allowed</c>). Absent reads as off.
     /// </summary>
     [JsonPropertyName("port_forward")]
     public bool? PortForward { get; init; }
@@ -58,6 +64,8 @@ public sealed partial record HfKeyValueCacheCrdSpecResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(HfKeyValueCacheCrdSpecResponse? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
+        && global::Hyperfluid.Equality.Equal(EgressStatus, other.EgressStatus)
         && global::Hyperfluid.Equality.Equal(Image, other.Image)
         && global::Hyperfluid.Equality.Equal(Maxmemory, other.Maxmemory)
         && global::Hyperfluid.Equality.Equal(MaxmemoryPolicy, other.MaxmemoryPolicy)
@@ -70,6 +78,8 @@ public sealed partial record HfKeyValueCacheCrdSpecResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
+        hash.Add(global::Hyperfluid.Equality.Hash(EgressStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(Image));
         hash.Add(global::Hyperfluid.Equality.Hash(Maxmemory));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxmemoryPolicy));

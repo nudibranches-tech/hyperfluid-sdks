@@ -42,8 +42,7 @@ public sealed partial record CodeSessionResponse
     public Guid? ForkedFrom { get; init; }
 
     /// <summary>
-    /// The console id. For an <c>unregistered</c> session, the CR's uid: no
-    /// per-session route takes it.
+    /// The console id. For an <c>unregistered</c> session, an id that no per-session route accepts.
     /// </summary>
     [JsonPropertyName("id")]
     public required Guid Id { get; init; }
@@ -61,7 +60,7 @@ public sealed partial record CodeSessionResponse
     public required DateTimeOffset LastActivityAt { get; init; }
 
     /// <summary>
-    /// The CR name (<c>cs-…</c>).
+    /// The session's name (<c>cs-…</c>).
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -135,7 +134,7 @@ public sealed partial record CodeSessionResponse
     public required long FailedPrompts { get; init; }
 
     /// <summary>
-    /// Status detail from the operator (why a session failed…).
+    /// Status detail from the platform (why a session failed…).
     /// </summary>
     [JsonPropertyName("message")]
     public string? Message { get; init; }
@@ -153,7 +152,7 @@ public sealed partial record CodeSessionResponse
     public required long QueuedPrompts { get; init; }
 
     /// <summary>
-    /// A retry was requested and the operator has not acted on it yet (for at
+    /// A retry was requested and the platform has not acted on it yet (for at
     /// most two minutes): the phase still shows the failure.
     /// </summary>
     [JsonPropertyName("retry_pending")]

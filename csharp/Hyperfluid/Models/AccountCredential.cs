@@ -17,7 +17,7 @@ public sealed partial record AccountCredential
     public DateTimeOffset? CreatedAt { get; init; }
 
     /// <summary>
-    /// Keycloak credential id, the argument of its <c>delete_credential</c> action.
+    /// Id of the credential, the argument of the <c>delete_credential</c> account action.
     /// </summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }

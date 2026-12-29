@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Audit payload for a change of one of the organization's own security rules. Values are
-/// written as text (<c>24</c>, <c>true</c>…) so the event enum keeps its <c>Eq</c> derive.
+/// written as text (<c>24</c>, <c>true</c>…).
 /// </summary>
 public sealed partial record SecurityRuleChangedLog
 {

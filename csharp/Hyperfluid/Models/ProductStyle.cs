@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record ProductStyle
 {
     /// <summary>
-    /// The version whose <c>theme.css</c> is on <c>main</c>, byte for byte (D5).
+    /// The version whose <c>theme.css</c> is on <c>main</c>, byte for byte.
     /// </summary>
     [JsonPropertyName("applied")]
     public int? Applied { get; init; }

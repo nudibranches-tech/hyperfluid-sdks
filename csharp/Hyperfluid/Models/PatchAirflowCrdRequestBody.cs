@@ -22,7 +22,7 @@ public sealed partial record PatchAirflowCrdRequestBody
     public MaybeUnset<IReadOnlyDictionary<string, string>?> Config { get; init; }
 
     /// <summary>
-    /// Optional description (DB-only, not stored in the CRD).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -71,7 +71,7 @@ public sealed partial record PatchAirflowCrdRequestBody
     public MaybeUnset<bool?> SleepMode { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only, not stored in the CRD).
+    /// User-defined tags.
     /// </summary>
     [JsonPropertyName("tags")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

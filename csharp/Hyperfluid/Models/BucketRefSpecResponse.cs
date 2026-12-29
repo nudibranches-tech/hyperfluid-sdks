@@ -11,14 +11,14 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// An env var whose value is one fact about an <c>HFBucket</c> of the harbor,
-/// resolved by the operator (<c>valueFrom.bucket</c>). Listed apart from
+/// resolved by the platform (<c>valueFrom.bucket</c>). Listed apart from
 /// <c>secret_refs</c> so the UI never renders it as a secret-manager entry with an
 /// empty name.
 /// </summary>
 public sealed partial record BucketRefSpecResponse
 {
     /// <summary>
-    /// <c>HFBucket</c> CR name in the harbor's org namespace.
+    /// Name of the bucket in the environment's organization.
     /// </summary>
     [JsonPropertyName("bucket_name")]
     public required string BucketName { get; init; }

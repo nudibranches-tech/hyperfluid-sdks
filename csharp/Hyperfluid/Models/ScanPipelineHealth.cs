@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The pipeline's own health, independent of any single scan's outcome — see
-/// [<c>crate::hf_console::domain::workload_security::risk::pipeline_health</c>].
+/// Health of the scan pipeline itself, whatever the outcome of any one scan.
 /// </summary>
 public sealed partial record ScanPipelineHealth
 {

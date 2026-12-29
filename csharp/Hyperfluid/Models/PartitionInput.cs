@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A compute partition (one Slinky NodeSet + Slurm partition).
+/// A compute partition: a set of nodes and its Slurm partition.
 /// </summary>
 public sealed partial record PartitionInput
 {

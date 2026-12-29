@@ -7,12 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// How much a table's layout is costing, worst finding first.
 /// </summary>
-/// <remarks>
-/// <c>Unknown</c> is not a middle ground and not a failure — it is the honest answer
-/// for a table whose metadata could not be read. It must never be collapsed
-/// into <c>Healthy</c>: "we could not measure this" and "this is fine" are different
-/// claims, and only one of them is safe to act on.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<TableHealthSeverity>))]
 public readonly partial record struct TableHealthSeverity(string Value) : IStringEnum<TableHealthSeverity>

@@ -93,6 +93,29 @@ public class VirtualMachineUsersTests
     }
 
     [Fact]
+    public async Task UpdateOrganizationVirtualMachineUser()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"has_password\":false,\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"slug\":\"sample\",\"tags\":[\"sample\"],\"updated_at\":\"2024-03-15T10:30:45.123+02:00\",\"username\":\"sample\",\"virtual_machine_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}"
+        );
+        await mock.Client.VirtualMachineUsers.UpdateOrganizationVirtualMachineUserAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            PerseidMock.Decode<global::Hyperfluid.Models.PatchVirtualMachineUserRequestBody>("{}")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task DeleteOrganizationVirtualMachineUserCrd()
     {
         using var mock = new PerseidMock(204, null, "");

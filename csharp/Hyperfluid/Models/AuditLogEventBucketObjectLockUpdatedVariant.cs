@@ -10,8 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A locked bucket's default retention was set, changed or cleared,
-/// through the console or s0's delegated <c>PutObjectLockConfiguration</c>.
+/// A locked bucket's default retention was set, changed or cleared, through the console or the
+/// S3 endpoint.
 /// </summary>
 public sealed partial record AuditLogEventBucketObjectLockUpdatedVariant
 {

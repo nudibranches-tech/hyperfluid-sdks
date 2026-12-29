@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A log investigation run was started, ended, deleted or purged, or called the model (ADR-0080). Ids and counts only.
+/// A log investigation run was started, ended, deleted or purged, or called the model. Ids and counts only.
 /// </summary>
 public sealed partial record AuditLogEventLogInvestigationVariant
 {

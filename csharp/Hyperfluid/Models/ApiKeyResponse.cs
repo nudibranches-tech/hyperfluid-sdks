@@ -17,15 +17,14 @@ public sealed partial record ApiKeyResponse
     public required DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// The Keycloak subject of the member who created the key. Only the
-    /// creator may ask for a higher limit on it (ADR-0077,
-    /// <c>API_KEY_NOT_OWNED</c>), so the console compares it with the reader's.
+    /// The identity subject of the member who created the key. Only the creator may ask for a
+    /// higher limit on it.
     /// </summary>
     [JsonPropertyName("created_by")]
     public required Guid CreatedBy { get; init; }
 
     /// <summary>
-    /// The data tags bound to the key at creation (ADR-0098). Fixed for the
+    /// The data tags bound to the key at creation. Fixed for the
     /// life of the key.
     /// </summary>
     [JsonPropertyName("data_tags")]
@@ -53,7 +52,7 @@ public sealed partial record ApiKeyResponse
     public DateTimeOffset? ExpiresAt { get; init; }
 
     /// <summary>
-    /// The environment the key is bound to (ADR-0084 D14). Absent: the key
+    /// The environment the key is bound to. Absent: the key
     /// counts under the <c>unassigned</c> environment.
     /// </summary>
     [JsonPropertyName("harbor_id")]
@@ -79,7 +78,7 @@ public sealed partial record ApiKeyResponse
     public bool? Managed { get; init; }
 
     /// <summary>
-    /// This organization's own ceilings for this key (ADR-0040), editable here.
+    /// This organization's own ceilings for this key, editable here.
     /// </summary>
     [JsonPropertyName("max_llm_rpm")]
     public int? MaxLlmRpm { get; init; }
@@ -106,7 +105,7 @@ public sealed partial record ApiKeyResponse
     public bool? OffPeakOnly { get; init; }
 
     /// <summary>
-    /// The creator's name on the organization listing; <c>None</c> there when no
+    /// The creator's name on the organization listing; absent there when no
     /// member of the organization holds that subject or has a name, and on
     /// every other response.
     /// </summary>

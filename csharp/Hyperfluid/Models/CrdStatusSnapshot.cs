@@ -10,21 +10,13 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Projection of a Hyperfluid CRD's <c>.status</c> subresource, suitable for
-/// surfacing in list endpoints so the UI can render a live status badge
-/// without having to call kube-apiserver itself.
+/// Live state of a table or a schema declared on the platform.
 /// </summary>
-/// <remarks>
-/// - For <c>TrinoSchema</c>: <c>phase</c> + <c>message</c> are populated; drift fields
-///   stay empty.
-/// - For <c>TrinoTable</c>: all four fields are meaningful — <c>missing_columns</c>
-///   and <c>extra_columns</c> come from the reconciler's drift detection.
-/// </remarks>
 public sealed partial record CrdStatusSnapshot
 {
     /// <summary>
-    /// Columns present in Trino but not declared in the CRD spec. The
-    /// reconciler never drops these automatically. Empty for schemas.
+    /// Columns present in Trino but not declared in the spec. They are never dropped automatically.
+    /// Empty for schemas.
     /// </summary>
     [JsonPropertyName("extraColumns")]
     public IReadOnlyList<string>? ExtraColumns { get; init; }
@@ -34,8 +26,7 @@ public sealed partial record CrdStatusSnapshot
     public string? Message { get; init; }
 
     /// <summary>
-    /// Columns declared in the CRD spec but absent from the actual Trino
-    /// table (subject to opt-in migration). Empty for schemas.
+    /// Columns declared in the spec but absent from the Trino table. Empty for schemas.
     /// </summary>
     [JsonPropertyName("missingColumns")]
     public IReadOnlyList<string>? MissingColumns { get; init; }

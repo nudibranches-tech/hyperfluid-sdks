@@ -12,8 +12,8 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// An IDE file operation on a dev workstation (read, write, upload,
 /// download, move, delete, search), recorded as metadata only because the
-/// organization is in workstation audit mode (ADR-0058 D0.4, D10.6). Same
-/// audience and same exclusion as [<c>Self::WorkstationAgentRequest</c>]: owner
+/// organization is in workstation audit mode. Same
+/// audience and same exclusion as <c>WorkstationAgentRequest</c>: owner
 /// transcript only, never a tenant <c>audit_log:read</c> listing.
 /// </summary>
 public sealed partial record AuditLogEventWorkstationFileAccessVariant

@@ -7,12 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// What audit mode does to the workstation preview proxy.
 /// </summary>
-/// <remarks>
-/// The preview forwards arbitrary HTTP and WebSocket traffic to any
-/// non-reserved port a user listens on, so a <c>ttyd</c> on :8080 is a terminal the
-/// console tap never sees. An audit mode that ignores that is theatre, so the
-/// posture is an explicit, recorded decision rather than an oversight.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<PreviewPosture>))]
 public readonly partial record struct PreviewPosture(string Value) : IStringEnum<PreviewPosture>

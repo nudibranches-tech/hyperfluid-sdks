@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record PatchManagedPostgresqlUserCrdRequestBody
 {
     /// <summary>
-    /// Optional description (DB-only).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -27,7 +27,7 @@ public sealed partial record PatchManagedPostgresqlUserCrdRequestBody
     public MaybeUnset<PermissionLevel?> PermissionLevel { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only).
+    /// User-defined tags.
     /// </summary>
     [JsonPropertyName("tags")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

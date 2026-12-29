@@ -25,10 +25,8 @@ public sealed partial record DevWorkstationResponse
     public required Guid Id { get; init; }
 
     /// <summary>
-    /// Inference provider from the live CR (<c>sapience</c> | <c>openrouter</c> |
-    /// <c>claude</c>). Populated on the detail GET only (the CR read is per-resource);
-    /// <c>null</c> in list responses. Drives provider-dependent UI such as the
-    /// Agents tab surface (opencode chat vs Claude Code terminals).
+    /// Inference provider of the workstation (<c>sapience</c> | <c>openrouter</c> | <c>claude</c>). Populated on
+    /// the detail GET only; <c>null</c> in list responses.
     /// </summary>
     [JsonPropertyName("inference_provider")]
     public string? InferenceProvider { get; init; }
@@ -84,8 +82,8 @@ public sealed partial record DevWorkstationResponse
     public required DevWorkstationStatusResponse Status { get; init; }
 
     /// <summary>
-    /// Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the
-    /// detail GET and the PATCH only; <c>null</c> in list responses.
+    /// Whether the workspace is backed up. Populated on the detail GET and the PATCH only; <c>null</c>
+    /// in list responses.
     /// </summary>
     [JsonPropertyName("volume_backup_enabled")]
     public bool? VolumeBackupEnabled { get; init; }

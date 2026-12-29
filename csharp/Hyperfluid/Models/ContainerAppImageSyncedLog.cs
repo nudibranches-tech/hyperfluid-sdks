@@ -35,7 +35,7 @@ public sealed partial record ContainerAppImageSyncedLog
     public required string Image { get; init; }
 
     /// <summary>
-    /// Image reference that ran before, <c>None</c> for the first sync.
+    /// Image reference that ran before, absent for the first sync.
     /// </summary>
     [JsonPropertyName("previous_image")]
     public string? PreviousImage { get; init; }

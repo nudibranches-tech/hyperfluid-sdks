@@ -43,7 +43,7 @@ public interface IVolumeBackendsApi
     /// level (an absent or unlimited organization level allows any budget);
     /// budgets may add up to more than the organization's limit. <c>-1</c> is
     /// unlimited. The budget bounds the harbor in the locked admission of every
-    /// create and, through the operator, as a per-class <c>ResourceQuota</c> in the
+    /// create and, through the platform, as a per-class <c>ResourceQuota</c> in the
     /// harbor namespace.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>

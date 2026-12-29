@@ -43,9 +43,8 @@ public interface IMonitoringDevWorkstationsApi
     /// Get historical resource metrics for a dev workstation.
     /// </summary>
     /// <remarks>
-    /// Distinct from the owner-only live <c>/api/dev/workstations/{id}/metrics</c>
-    /// endpoint: this serves the same PromQL-backed panel set as every other
-    /// monitoring resource, scoped to the workstation's single pod.
+    /// Returns the same panels as the other monitoring resources. The owner's live view is
+    /// <c>/api/dev/workstations/{id}/metrics</c>.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="workstationId">The <c>workstation_id</c> path parameter.</param>

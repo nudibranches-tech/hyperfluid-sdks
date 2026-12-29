@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Where a credential a detail row describes actually lives — the three forms
-/// <c>hf_lib_domain_pipeline::models::api_key::ApiKey</c> can take in the document.
+/// Where a credential is stored.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<CredentialLocation>))]

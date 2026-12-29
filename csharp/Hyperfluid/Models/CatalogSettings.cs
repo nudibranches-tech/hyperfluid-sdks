@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 /// The preset of a catalog, its AI model, its run limits, whether its Builder splits work across
 /// parallel agents, and the forge organization that holds its
 /// repositories.
-/// The catalog's harbor is the one whose forge and registry it uses (ADR-0060 D12): it is the
+/// The catalog's harbor is the one whose forge and registry it uses: it is the
 /// route's, never a setting.
 /// </summary>
 public sealed partial record CatalogSettings
@@ -31,7 +31,7 @@ public sealed partial record CatalogSettings
     /// <summary>
     /// Whether the Builder may split its work across parallel worker sub-agents. Absent until the
     /// catalog sets it, which is off: a model served one request at a time only queues them. Stored
-    /// as NULL when unset and resolved ([<c>CatalogSettings::parallel_workers</c>]) when a run starts.
+    /// as NULL when unset and resolved (<c>parallel_workers</c>) when a run starts.
     /// </summary>
     [JsonPropertyName("parallel_workers")]
     public bool? ParallelWorkers { get; init; }

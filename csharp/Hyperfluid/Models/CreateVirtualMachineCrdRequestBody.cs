@@ -19,7 +19,7 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
     public required string Cpu { get; init; }
 
     /// <summary>
-    /// Optional description (DB-only).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
@@ -33,6 +33,10 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
     /// </summary>
     [JsonPropertyName("disk")]
     public required string Disk { get; init; }
+
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
 
     /// <summary>
     /// Object key of an enabled image of that source, from the image catalog.
@@ -53,9 +57,8 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
     public required string Memory { get; init; }
 
     /// <summary>
-    /// VM name, used as the CRD metadata.name and, with a <c>vm-</c> prefix, as the
-    /// name of its in-environment Service. Must be a DNS label of at most 60
-    /// characters.
+    /// VM name, a DNS label of at most 60 characters. With a <c>vm-</c> prefix, it is
+    /// also the name the VM is reached by inside its environment.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -70,7 +73,7 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
     public IReadOnlyList<VirtualMachinePortDto>? NetworkPorts { get; init; }
 
     /// <summary>
-    /// The placement group to run in (ADR-0070), <c>shared-pool</c> included.
+    /// The placement group to run in, <c>shared-pool</c> included.
     /// Absent takes the defaults, resolved by the platform when the VM is
     /// created and never written into the VM. A group that does not exist or
     /// that the organization may not use is refused with 422
@@ -81,7 +84,7 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
     public string? PlacementGroup { get; init; }
 
     /// <summary>
-    /// Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
+    /// Turn port forwarding on for this VM. Absent writes nothing
     /// into the spec, which reads as off. <c>true</c> is refused with 403
     /// <c>PORT_FORWARD_DISABLED</c> while the platform keeps port forwarding off.
     /// </summary>
@@ -103,7 +106,7 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
     public bool? Running { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only).
+    /// User-defined tags.
     /// </summary>
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }
@@ -132,6 +135,7 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(Desktop, other.Desktop)
         && global::Hyperfluid.Equality.Equal(Disk, other.Disk)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(ImageKey, other.ImageKey)
         && global::Hyperfluid.Equality.Equal(ImageSourceRef, other.ImageSourceRef)
         && global::Hyperfluid.Equality.Equal(Memory, other.Memory)
@@ -154,6 +158,7 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(Desktop));
         hash.Add(global::Hyperfluid.Equality.Hash(Disk));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageKey));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageSourceRef));
         hash.Add(global::Hyperfluid.Equality.Hash(Memory));

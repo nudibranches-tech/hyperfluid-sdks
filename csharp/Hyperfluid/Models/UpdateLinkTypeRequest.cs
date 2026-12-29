@@ -10,15 +10,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The two endpoints (<c>source_object_type_id</c>/<c>target_object_type_id</c>) are
-/// absent — like <c>ObjectType::api_name</c>, they are the link's structural
-/// identity; retargeting a link is modelled as delete+recreate.
+/// Update of a link type. Its two endpoints (<c>source_object_type_id</c>, <c>target_object_type_id</c>)
+/// cannot change: delete the link type and create another.
 /// </summary>
-/// <remarks>
-/// PATCH semantics are COALESCE-based: an absent/<c>null</c> field is left
-/// unchanged, and the nullable join columns (<c>source_property</c>/
-/// <c>target_property</c>) cannot be cleared back to <c>NULL</c> via PATCH.
-/// </remarks>
 public sealed partial record UpdateLinkTypeRequest
 {
     /// <summary>The <c>cardinality</c> property.</summary>

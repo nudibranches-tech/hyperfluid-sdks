@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 /// A saved query's cron schedule and everything about its scheduled
 /// execution — grouped into one type so "does this query have a schedule"
 /// and "what's its run state" can't drift apart into independently optional
-/// columns that are only ever meaningful together. <c>None</c> on
+/// columns that are only ever meaningful together. Absent on
 /// <c>SavedQuery.schedule</c> means on-demand execution only; every field here is
 /// otherwise only ever read once that's <c>Some</c>.
 /// </summary>
@@ -35,26 +35,15 @@ public sealed partial record ScheduleState
     public required int ConsecutiveFailures { get; init; }
 
     /// <summary>
-    /// Cron expression in the platform's shared dialect — the same grammar
-    /// Pipelines accept (5 fields with ranges/steps/lists and <c>JAN</c>/<c>MON</c>
-    /// names, or a <c>@daily</c>/<c>@every 1h</c> shorthand), validated by
-    /// <c>hf_lib_domain_pipeline::models::validate_schedule</c>.
+    /// Cron expression: 5 fields with ranges, steps, lists and <c>JAN</c>/<c>MON</c> names, or a
+    /// <c>@daily</c>/<c>@every 1h</c> shorthand, the same grammar as Pipelines.
     /// </summary>
-    /// <remarks>
-    /// Always evaluated in **UTC**, like every other cron on the platform
-    /// (Pipeline CronJobs, Iceberg optimize, CNPG scheduled backups). There is
-    /// deliberately no per-query timezone: adding one is a product decision
-    /// that has to cover DST for all of them at once, not just this surface.
-    /// </remarks>
     [JsonPropertyName("cron")]
     public required string Cron { get; init; }
 
     /// <summary>
-    /// Why the last run failed. **Redacted to <c>None</c> for every reader except
-    /// the query's owner** (see <c>SavedQuery::redact_for</c>): engine errors
-    /// name catalogs, schemas, tables and columns, and any org member can read
-    /// any saved query today, so a raw passthrough would route Trino's error
-    /// text around the dock's OPA column policy.
+    /// Why the last run failed. Absent for every reader except the query's owner: engine errors
+    /// name catalogs, schemas, tables and columns.
     /// </summary>
     [JsonPropertyName("last_error")]
     public string? LastError { get; init; }
@@ -70,7 +59,7 @@ public sealed partial record ScheduleState
     /// <summary>
     /// When this schedule last completed successfully, distinct from
     /// <c>last_run_at</c> (which updates on every attempt, success or failure).
-    /// <c>None</c> if it has never succeeded. Measures staleness in wall-clock
+    /// Absent if it has never succeeded. Measures staleness in wall-clock
     /// time — <c>consecutive_failures</c> alone can't tell a 5-minute schedule
     /// apart from a daily one that's failed the same number of times.
     /// </summary>
@@ -80,30 +69,13 @@ public sealed partial record ScheduleState
     /// <summary>
     /// When the next run is due.
     /// </summary>
-    /// <remarks>
-    /// <c>None</c> means "due at the next poll" — the scheduler's claim predicate is
-    /// <c>(next_run_at IS NULL OR next_run_at &lt;= now())</c>, so a freshly created or
-    /// freshly re-scheduled query runs on the next tick rather than waiting for
-    /// something to compute an occurrence first. It stays <c>None</c> until the
-    /// first run: <c>scheduled_query_runner_job</c> is the only writer, advancing it
-    /// via <c>next_occurrence</c> after each attempt. A UI must therefore read
-    /// <c>None</c> as "imminent", never as "not scheduled".
-    /// </remarks>
     [JsonPropertyName("next_run_at")]
     public DateTimeOffset? NextRunAt { get; init; }
 
     /// <summary>
-    /// The service account this schedule runs as. Its token is what reaches
-    /// Trino, so this — not the query's <c>created_by</c> — is the identity OPA
-    /// authorizes the run against (see ADR-0041).
+    /// The service account this schedule runs as. The query runs with the rights of this account,
+    /// not with those of <c>created_by</c>.
     /// </summary>
-    /// <remarks>
-    /// <c>None</c> only ever describes a schedule that cannot currently run: a
-    /// pre-ADR-0041 row suspended by the migration and still awaiting an
-    /// assignment, or one whose account was removed. The DB mirrors exactly
-    /// that (<c>saved_queries_active_schedule_needs_service_account</c>), and
-    /// <c>claim_due</c> skips such rows, so an active schedule always has one.
-    /// </remarks>
     [JsonPropertyName("service_account_id")]
     public Guid? ServiceAccountId { get; init; }
 

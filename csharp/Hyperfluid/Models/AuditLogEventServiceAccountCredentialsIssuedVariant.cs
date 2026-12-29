@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// A service account's credentials left the console: downloaded, or a new
-/// secret was requested (ADR-0062 S1b). Joins a tunnel opened as that
+/// secret was requested. Joins a tunnel opened as that
 /// account to the principals who took its secret.
 /// </summary>
 public sealed partial record AuditLogEventServiceAccountCredentialsIssuedVariant

@@ -19,12 +19,8 @@ public sealed partial record CatalogIntrospectionFailure
     public required string CatalogName { get; init; }
 
     /// <summary>
-    /// Operator-facing explanation. Already enriched by the time it leaves the
-    /// console for the kinds that have an actionable remedy — see [<c>kind</c>].
+    /// Explanation of the failure, with the remedy when there is one. The code is in <c>kind</c>.
     /// </summary>
-    /// <remarks>
-    /// [<c>kind</c>]: CatalogIntrospectionFailure::kind
-    /// </remarks>
     [JsonPropertyName("error")]
     public required string Error { get; init; }
 

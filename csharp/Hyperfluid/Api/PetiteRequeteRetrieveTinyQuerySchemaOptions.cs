@@ -14,9 +14,5 @@ public sealed record PetiteRequeteRetrieveTinyQuerySchemaOptions
     /// <summary>
     /// Re-introspect the cluster instead of serving the cached schema.
     /// </summary>
-    /// <remarks>
-    /// This is what the schema browser's refresh button sends. Absent or
-    /// <c>false</c> is the normal path and answers from cache while it is warm.
-    /// </remarks>
     public bool? Refresh { get; init; }
 }

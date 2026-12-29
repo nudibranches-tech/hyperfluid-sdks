@@ -46,7 +46,7 @@ public sealed partial record VolumeBackendView
     public required bool IsDefault { get; init; }
 
     /// <summary>
-    /// The operator declared the backend <c>Ready</c>. A backend that is not is
+    /// The platform declared the backend <c>Ready</c>. A backend that is not is
     /// listed, but a create naming it is refused.
     /// </summary>
     [JsonPropertyName("ready")]

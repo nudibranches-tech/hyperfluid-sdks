@@ -10,15 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Audit payload for a preview session opened while the organization is in
-/// audit mode with <c>PreviewPosture::Record</c>.
+/// Audit payload for a preview session opened while the organization is in audit mode.
 /// </summary>
-/// <remarks>
-/// The preview forwards arbitrary HTTP and WebSocket traffic to a port the
-/// user chose, so its contents are outside every tap this feature installs.
-/// What is recordable, and what a reviewer needs, is that the channel was
-/// opened at all.
-/// </remarks>
 public sealed partial record WorkstationPreviewSessionLog
 {
     /// <summary>
@@ -28,7 +21,7 @@ public sealed partial record WorkstationPreviewSessionLog
     public required int Port { get; init; }
 
     /// <summary>
-    /// See [<c>WorkstationAgentRequestLog::resource_id</c>].
+    /// Id of the workstation.
     /// </summary>
     [JsonPropertyName("resource_id")]
     public required string ResourceId { get; init; }

@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Which moment of a port-forward session a [<c>PortForwardLog</c>] records.
+/// Which moment of a port-forward session a <c>PortForwardLog</c> records.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<PortForwardPhase>))]

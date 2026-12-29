@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The connection-level event kinds of the SFTP front (s0 ADR-014 D13).
+/// The kinds of connection event of the SFTP endpoint.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<SftpSessionEventKind>))]

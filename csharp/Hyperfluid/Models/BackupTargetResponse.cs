@@ -16,6 +16,13 @@ public sealed partial record BackupTargetResponse
     [JsonPropertyName("access_key_secret_name")]
     public string? AccessKeySecretName { get; init; }
 
+    /// <summary>
+    /// The bucket an <c>internal</c> target was created with (<c>source.bucket_name</c>).
+    /// <c>null</c> for any other source, or when <c>source_type</c> is.
+    /// </summary>
+    [JsonPropertyName("bucket_name")]
+    public string? BucketName { get; init; }
+
     /// <summary>The <c>conditions</c> property.</summary>
     [JsonPropertyName("conditions")]
     public JsonNode? Conditions { get; init; }
@@ -81,6 +88,10 @@ public sealed partial record BackupTargetResponse
     [JsonPropertyName("slug")]
     public required string Slug { get; init; }
 
+    /// <summary>The <c>source_type</c> property.</summary>
+    [JsonPropertyName("source_type")]
+    public BackupTargetSourceType? SourceType { get; init; }
+
     /// <summary>The <c>tags</c> property.</summary>
     [JsonPropertyName("tags")]
     public required IReadOnlyList<string> Tags { get; init; }
@@ -99,6 +110,7 @@ public sealed partial record BackupTargetResponse
     public bool Equals(BackupTargetResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(AccessKeySecretName, other.AccessKeySecretName)
+        && global::Hyperfluid.Equality.Equal(BucketName, other.BucketName)
         && global::Hyperfluid.Equality.Equal(Conditions, other.Conditions)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
@@ -114,6 +126,7 @@ public sealed partial record BackupTargetResponse
         && global::Hyperfluid.Equality.Equal(RetentionDays, other.RetentionDays)
         && global::Hyperfluid.Equality.Equal(SecretAccessKeySecretName, other.SecretAccessKeySecretName)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
+        && global::Hyperfluid.Equality.Equal(SourceType, other.SourceType)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(UpdatedAt, other.UpdatedAt)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -123,6 +136,7 @@ public sealed partial record BackupTargetResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(AccessKeySecretName));
+        hash.Add(global::Hyperfluid.Equality.Hash(BucketName));
         hash.Add(global::Hyperfluid.Equality.Hash(Conditions));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
@@ -138,6 +152,7 @@ public sealed partial record BackupTargetResponse
         hash.Add(global::Hyperfluid.Equality.Hash(RetentionDays));
         hash.Add(global::Hyperfluid.Equality.Hash(SecretAccessKeySecretName));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));
+        hash.Add(global::Hyperfluid.Equality.Hash(SourceType));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(UpdatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

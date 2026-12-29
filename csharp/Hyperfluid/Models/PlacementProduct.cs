@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A product whose workloads are placed. The wire form is the variant name
-/// (PascalCase, no <c>rename_all</c>), like <c>VolumeProduct</c>.
+/// A product whose workloads are placed.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<PlacementProduct>))]

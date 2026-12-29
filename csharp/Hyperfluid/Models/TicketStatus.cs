@@ -7,12 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Where a ticket stands, from the point of view of who owes the next move.
 /// </summary>
-/// <remarks>
-/// Not settable by a tenant and not settable by an admin except through the
-/// explicit transitions: the value is otherwise derived from who wrote last
-/// (see [<c>super::service</c>]). A hand-maintained status column stops describing
-/// anything within a month.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<TicketStatus>))]
 public readonly partial record struct TicketStatus(string Value) : IStringEnum<TicketStatus>

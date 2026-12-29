@@ -11,9 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Source for a file mount, as accepted by the public API. Discriminated by
-/// <c>type</c>. Maps to <c>FileMountSource</c> on the CRD side (which is flat with
-/// optional per-variant fields, since the CRD schema generator can't yet
-/// express tagged enums).
+/// <c>type</c>.
 /// </summary>
 /// <remarks>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API

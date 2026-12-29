@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The release sign-off (ADR-0060 D13.5, "Validation" on the canvas): an approval of layer
+/// The release sign-off: an approval of layer
 /// <c>release</c> on its <c>content_hash</c>, given while it runs on Staging. It may accept known failures.
 /// </summary>
 public sealed partial record SignOffView
@@ -22,8 +22,7 @@ public sealed partial record SignOffView
     public required IReadOnlyList<string> AcceptedFailing { get; init; }
 
     /// <summary>
-    /// The Examples no Staging check ran, accepted explicitly by the person who signed off
-    /// (decision D9 of the UX revision).
+    /// The Examples no Staging check ran, accepted explicitly by the person who signed off.
     /// </summary>
     [JsonPropertyName("accepted_unchecked")]
     public IReadOnlyList<string>? AcceptedUnchecked { get; init; }

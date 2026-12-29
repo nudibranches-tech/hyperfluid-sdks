@@ -13,8 +13,8 @@ namespace Hyperfluid.Models;
 public sealed partial record ManifestResult
 {
     /// <summary>
-    /// Why a document is refused: a lint rule (<c>HC001</c> to <c>HC011</c>), the create
-    /// handler's own code, or a guard's (<c>forbidden</c>, <c>feature_disabled</c>).
+    /// Why a document is refused: a lint rule (<c>HC001</c> to <c>HC011</c>), the code the resource's own
+    /// create route answers, or an access refusal (<c>forbidden</c>, <c>feature_disabled</c>).
     /// </summary>
     [JsonPropertyName("code")]
     public string? Code { get; init; }

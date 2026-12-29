@@ -48,11 +48,8 @@ public sealed partial record OrgStorageView
     public required int RgwInstances { get; init; }
 
     /// <summary>
-    /// External HTTPS endpoint of the per-org s0 gateway — the org's only
-    /// path to object storage (ADR-0048 Amendment 1: s0 is mandatory). <c>None</c>
-    /// until the operator's first reconcile publishes it. Replaces the RGW
-    /// endpoint this field used to carry (<c>hfctl storage get</c>'s data source;
-    /// decommission PR 5e).
+    /// External HTTPS S3 endpoint of the organization, the only path to its object storage. Absent
+    /// until provisioned.
     /// </summary>
     [JsonPropertyName("s3_gateway_endpoint")]
     public string? S3GatewayEndpoint { get; init; }

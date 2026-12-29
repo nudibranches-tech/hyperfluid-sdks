@@ -31,8 +31,8 @@ public sealed partial record DropReasonCount
     public required bool PolicyDenied { get; init; }
 
     /// <summary>
-    /// Cilium's own value; the UI translates the ones it knows and shows the
-    /// raw value otherwise.
+    /// The reason as the network layer names it. A client translates the ones it knows and shows
+    /// the raw value otherwise.
     /// </summary>
     [JsonPropertyName("reason")]
     public required string Reason { get; init; }

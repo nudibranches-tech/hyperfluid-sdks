@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// A Red Team schedule was disabled because its owner no longer holds
-/// <c>red_team:manage</c> on its environment (ADR-0066 D8, LIF-7).
+/// <c>red_team:manage</c> on its environment.
 /// </summary>
 public sealed partial record AuditLogEventRedTeamScheduleDisabledVariant
 {

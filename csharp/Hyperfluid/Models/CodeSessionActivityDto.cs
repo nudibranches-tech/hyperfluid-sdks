@@ -17,11 +17,14 @@ public readonly partial record struct CodeSessionActivityDto(string Value) : ISt
     /// <summary><c>waiting</c></summary>
     public static CodeSessionActivityDto Waiting { get; } = new("waiting");
 
+    /// <summary><c>background</c></summary>
+    public static CodeSessionActivityDto Background { get; } = new("background");
+
     /// <summary><c>idle</c></summary>
     public static CodeSessionActivityDto Idle { get; } = new("idle");
 
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "working" or "waiting" or "idle";
+    public bool IsKnown => Value is "working" or "waiting" or "background" or "idle";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -31,6 +34,9 @@ public readonly partial record struct CodeSessionActivityDto(string Value) : ISt
 
         /// <summary><c>waiting</c></summary>
         public const string Waiting = "waiting";
+
+        /// <summary><c>background</c></summary>
+        public const string Background = "background";
 
         /// <summary><c>idle</c></summary>
         public const string Idle = "idle";

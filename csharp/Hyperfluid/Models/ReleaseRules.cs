@@ -33,7 +33,7 @@ public sealed partial record ReleaseRules
     public required IReadOnlyList<NeededApproval> Needed { get; init; }
 
     /// <summary>
-    /// The organization's models could not be read (see [<c>RulesEvaluation::partial</c>]).
+    /// The organization's models could not be read (see <c>partial</c>).
     /// </summary>
     [JsonPropertyName("partial")]
     public required bool Partial { get; init; }

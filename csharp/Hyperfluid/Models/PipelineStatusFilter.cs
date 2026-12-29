@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Server-side status filter for <c>GET .../pipelines</c>, over the <c>suspended</c>
-/// column (persisted from the CRD — see the <c>pipelines.suspended</c> migration).
+/// Status filter for <c>GET .../pipelines</c>.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<PipelineStatusFilter>))]

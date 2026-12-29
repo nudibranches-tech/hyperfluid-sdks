@@ -24,7 +24,7 @@ public sealed record SecretsListTagsOptions
 
     /// <summary>
     /// <c>user</c>: the tags of the secrets people created; <c>platform</c>: of the
-    /// credentials the operator provisions. Omitted = both.
+    /// credentials provisioned for platform services. Omitted = both.
     /// </summary>
     public SecretOrigin? Origin { get; init; }
 }

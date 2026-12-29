@@ -5,17 +5,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Who converts (plan README, V6). <c>openCode</c> is the opencode v2 runner with
-/// an OpenRouter key behind the key proxy. <c>local</c> is reserved: the console
-/// and the operator both refuse it (<c>engine_not_available</c>).
+/// Who converts. <c>openCode</c> is the opencode v2 runner with an OpenRouter key behind the key proxy.
+/// <c>local</c> is reserved: the console and the platform both refuse it (<c>engine_not_available</c>).
 /// </summary>
-/// <remarks>
-/// <c>claudeCode</c> (the Claude Code CLI) is retired with the <c>ws-base/default</c>
-/// image (ADR-0074, #6032). It is read and never written: a request naming it
-/// is refused, and a CR an earlier release created still parses, so the
-/// controller keeps watching it and fails it at its next reconcile. It is in
-/// no schema, the CRD's and the API's alike.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<HelmConversionEngine>))]
 public readonly partial record struct HelmConversionEngine(string Value) : IStringEnum<HelmConversionEngine>

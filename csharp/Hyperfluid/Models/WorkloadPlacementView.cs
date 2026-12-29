@@ -23,9 +23,8 @@ public sealed partial record WorkloadPlacementView
     public WorkloadPlacementGroupRef? Pending { get; init; }
 
     /// <summary>
-    /// The organization may no longer aim at the current group (its grant
-    /// was revoked, D4). The workload keeps running and healing; a new
-    /// workload cannot be placed there.
+    /// The organization may no longer place workloads on the current group. The workload keeps
+    /// running and healing; a new workload cannot be placed there.
     /// </summary>
     [JsonPropertyName("revoked")]
     public required bool Revoked { get; init; }

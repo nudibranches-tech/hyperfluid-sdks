@@ -14,17 +14,6 @@ namespace Hyperfluid.Models;
 /// link to it instead of printing a dead string.
 /// </summary>
 /// <remarks>
-/// <para>
-/// Resolved on this side rather than by sniffing the rendered value: the console
-/// would otherwise have to re-derive from a display string (<c>s3://bucket/prefix</c>,
-/// <c>catalog.schema.table</c>) what is known exactly here, and would follow the
-/// wrong link the first time a rendering changed.
-/// </para>
-/// <para>
-/// Every variant carries what the console's route needs, already resolved — a
-/// table names its data container by id, because that is what the catalog page
-/// is addressed by, even though the executor spec only ever names its catalog.
-/// </para>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API
 /// after this SDK version, as raw JSON.
 /// </remarks>

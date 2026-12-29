@@ -19,7 +19,7 @@ public sealed partial record CodeRepositoryDto
     public string? BaseRef { get; init; }
 
     /// <summary>
-    /// The working branch; absent until the operator generated it.
+    /// The working branch; absent until the platform generated it.
     /// </summary>
     [JsonPropertyName("branch")]
     public string? Branch { get; init; }

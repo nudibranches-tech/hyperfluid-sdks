@@ -6,7 +6,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Draft dashboards are visible to their author and org editors only;
-/// published ones to everyone with read access (issue #2952).
+/// published ones to everyone with read access.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<DashboardStatus>))]

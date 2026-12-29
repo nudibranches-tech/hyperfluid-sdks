@@ -20,13 +20,6 @@ public sealed partial record AirflowConnectionResponse
     /// Name of the <c>HFBucket</c> a <c>Bucket</c> connection targets, and nothing else
     /// about it.
     /// </summary>
-    /// <remarks>
-    /// The endpoint, the access key id and the region of the scoped identity
-    /// behind it are deliberately absent: they are <c>PlatformS3Identity</c>
-    /// internals, and the frozen contract §7 keeps host- and login-shaped
-    /// fields out of the projection precisely so that a read of the console API
-    /// can never assemble half a credential.
-    /// </remarks>
     [JsonPropertyName("bucket_ref")]
     public string? BucketRef { get; init; }
 
@@ -35,18 +28,6 @@ public sealed partial record AirflowConnectionResponse
     /// <c>Trino</c> connection, where it is always set (it is required for the
     /// type).
     /// </summary>
-    /// <remarks>
-    /// Projected after reading §7's actual list — "environment UID, ownership
-    /// nonce, collision observation digest, secret references, secret
-    /// IDs/names, host, port, schema, login, password, URI, raw <c>extra</c>" — and
-    /// it is none of them. It is not the row's <c>schema</c> column either: that is
-    /// Airflow's default-schema field, which the reconciler writes as <c>None</c>
-    /// for this type. What it is is the second half of the target the USER
-    /// named, sitting beside <c>trino_ref</c> for the same reason §7 admits the
-    /// "target display name": a console that could not read it back could not
-    /// render the edit form for a connection it just created, and would have to
-    /// ask the user to retype the catalog to change the dock.
-    /// </remarks>
     [JsonPropertyName("catalog")]
     public string? Catalog { get; init; }
 
@@ -72,18 +53,8 @@ public sealed partial record AirflowConnectionResponse
 
     /// <summary>
     /// Whether Airflow's own <c>POST /connections/test</c> can say anything true
-    /// about this connection's type (D8).
+    /// about this connection's type.
     /// </summary>
-    /// <remarks>
-    /// <c>false</c> for a bucket connection, permanently and on every environment:
-    /// the AWS provider tests <c>sts:GetCallerIdentity</c> and discards the endpoint
-    /// override while doing it, so it would report <c>Failed</c> for a bucket a DAG
-    /// reads and writes perfectly well. The reconciler does not ask, which is
-    /// why <c>last_connection_test</c> above stays empty — and a console that read
-    /// that emptiness as "never tried" would offer an action that can only
-    /// disappoint. Sourced from <c>AirflowConnectionType</c>'s own predicate so the
-    /// rule has one home.
-    /// </remarks>
     [JsonPropertyName("connectivity_testable")]
     public required bool ConnectivityTestable { get; init; }
 
@@ -92,7 +63,7 @@ public sealed partial record AirflowConnectionResponse
     public string? CreatedAt { get; init; }
 
     /// <summary>
-    /// Kubernetes UID of this CR only. It is not the environment UID.
+    /// Unique id of this connection. It is not the environment's id.
     /// </summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
@@ -120,30 +91,12 @@ public sealed partial record AirflowConnectionResponse
     /// <summary>
     /// The level the user PINNED, absent when they said nothing.
     /// </summary>
-    /// <remarks>
-    /// Absent is not "viewer": the two are distinguishable on purpose (the
-    /// platform default is resolved on every reconcile and never written into
-    /// the spec), so the console can say "the platform's default" rather than
-    /// claiming a choice the user never made. What that default currently
-    /// resolves to is <c>resolved_permission_level</c> below.
-    /// </remarks>
     [JsonPropertyName("permission_level")]
     public string? PermissionLevel { get; init; }
 
     /// <summary>
-    /// Whether <c>permission_level</c> means anything for this connection's type
-    /// (D2).
+    /// Whether <c>permission_level</c> means anything for this connection's type.
     /// </summary>
-    /// <remarks>
-    /// <c>false</c> for a Trino connection, permanently: it carries the
-    /// environment's own service account, whose grants are the customer's to
-    /// assign, so the platform grants the connection no authority for a level
-    /// to scale — the API refuses a level on this type with a <c>400</c> and the
-    /// reconciler refuses the spec with <c>PermissionLevelNotApplicable</c>. When
-    /// this is <c>false</c>, <c>resolved_permission_level</c> below describes nothing the
-    /// platform granted and must not be rendered. Sourced from a total match on
-    /// the type, so a fourth type has to answer the question.
-    /// </remarks>
     [JsonPropertyName("permission_level_applies")]
     public required bool PermissionLevelApplies { get; init; }
 
@@ -155,20 +108,6 @@ public sealed partial record AirflowConnectionResponse
     /// The level actually in force: the pin above, or the platform's default
     /// when there is none.
     /// </summary>
-    /// <remarks>
-    /// <para>
-    /// Resolved through <c>PermissionLevel</c>'s own <c>Default</c>, which is the same
-    /// <c>unwrap_or_default()</c> both sources apply at reconcile time — a second
-    /// literal here would let the console display one level while the platform
-    /// granted another.
-    /// </para>
-    /// <para>
-    /// Only meaningful where the knob applies: read
-    /// <c>permission_level_applies</c> above first. For a type the platform grants
-    /// no authority to, this field describes nothing — it is kept non-optional
-    /// because it predates that type and every existing client requires it.
-    /// </para>
-    /// </remarks>
     [JsonPropertyName("resolved_permission_level")]
     public required string ResolvedPermissionLevel { get; init; }
 
@@ -178,7 +117,7 @@ public sealed partial record AirflowConnectionResponse
 
     /// <summary>
     /// <c>status.observedGeneration == metadata.generation</c>. Without it a spec
-    /// the operator has not looked at yet and one it has looked at and cannot
+    /// the platform has not looked at yet and one it has looked at and cannot
     /// satisfy render identically, and the console cannot tell the user which
     /// of the two it is looking at.
     /// </summary>
@@ -195,13 +134,6 @@ public sealed partial record AirflowConnectionResponse
     /// Name of the Trino <c>DataDock</c> a <c>Trino</c> connection targets, and nothing
     /// else about it.
     /// </summary>
-    /// <remarks>
-    /// The dock's address is what is missing here, deliberately: it is
-    /// resolved at reconcile time from the dock's own resource, and the frozen
-    /// contract §7 keeps <c>host</c>, <c>port</c> and <c>URI</c> out of this response. The
-    /// name is the whole of what the declaration says, and it is the same
-    /// value a <c>PATCH</c> sends back to retarget.
-    /// </remarks>
     [JsonPropertyName("trino_ref")]
     public string? TrinoRef { get; init; }
 

@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A member acknowledged a change of access made outside a request (ADR-0077
-/// cycle 2, B15). The note the member wrote is untrusted text and stays in the
+/// A member acknowledged a change of access made outside a request. The note the member wrote is untrusted text and stays in the
 /// change's record, never here.
 /// </summary>
 public sealed partial record DirectAccessChangeAcknowledgedLog

@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record CreditLedgerLine
 {
     /// <summary>
-    /// Who authorised it. <c>None</c> for machine-written spend lines, which are
+    /// Who authorised it. Absent for machine-written spend lines, which are
     /// attributed by principal instead.
     /// </summary>
     [JsonPropertyName("actor")]
@@ -26,7 +26,7 @@ public sealed partial record CreditLedgerLine
     public required long AmountMicroCredits { get; init; }
 
     /// <summary>
-    /// Seconds of audio a transcription debit paid for (ADR-0075). <c>None</c> on
+    /// Seconds of audio a transcription debit paid for. Absent on
     /// every other line.
     /// </summary>
     [JsonPropertyName("audio_seconds")]
@@ -46,7 +46,7 @@ public sealed partial record CreditLedgerLine
 
     /// <summary>
     /// Decisions a decision-model debit paid for (decision-models.md
-    /// section 7). <c>None</c> on every other line.
+    /// section 7). Absent on every other line.
     /// </summary>
     [JsonPropertyName("decisions")]
     public long? Decisions { get; init; }

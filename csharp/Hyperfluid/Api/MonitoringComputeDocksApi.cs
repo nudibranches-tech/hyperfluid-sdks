@@ -22,9 +22,7 @@ public interface IMonitoringComputeDocksApi
     /// Get historical logs for a Compute Dock (all its pods in the org namespace).
     /// </summary>
     /// <remarks>
-    /// Ownership check is copied verbatim from the metrics twin; scoping filters by
-    /// the harbor's workload namespace and the
-    /// <c>hyperfluid.nudibranches.tech/compute-dock</c> pod label.
+    /// Covers every pod of the compute dock.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="computeDockId">The <c>compute_dock_id</c> path parameter.</param>
@@ -48,9 +46,7 @@ public interface IMonitoringComputeDocksApi
     /// Get historical resource metrics for a Compute Dock.
     /// </summary>
     /// <remarks>
-    /// A dock spans many pods (login, REST API, slurmctld, worker <c>slurmd</c>), all
-    /// stamped with the <c>hyperfluid.nudibranches.tech/compute-dock</c> pod label; the
-    /// PromQL panels join series against that label in the org namespace.
+    /// Covers every pod of the compute dock: login, REST API, controller and workers.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="computeDockId">The <c>compute_dock_id</c> path parameter.</param>

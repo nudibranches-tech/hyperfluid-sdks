@@ -19,7 +19,7 @@ public sealed partial record LaunchNextflowRunRequestBody
     public bool? Cleanup { get; init; }
 
     /// <summary>
-    /// The run's name (also the <c>NextflowRun</c> CR name). When omitted, one is
+    /// The run's name. When omitted, one is
     /// generated from the pipeline's repository slug plus a short random
     /// suffix.
     /// </summary>

@@ -6,7 +6,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Whether the volume's holder owns the claim (<c>Claimed</c>) or is giving it up
-/// (<c>Releasing</c>). The operator's open enum folds an unknown state into
+/// (<c>Releasing</c>). The platform's open enum folds an unknown state into
 /// <c>Releasing</c>: held, nothing granted, nothing rendered.
 /// </summary>
 /// <param name="Value">The JSON value.</param>

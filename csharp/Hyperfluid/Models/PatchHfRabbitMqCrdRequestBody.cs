@@ -13,12 +13,18 @@ namespace Hyperfluid.Models;
 public sealed partial record PatchHfRabbitMqCrdRequestBody
 {
     /// <summary>
-    /// Optional description (DB-only, not in CRD).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
     public MaybeUnset<string?> Description { get; init; }
+
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<WorkloadEgress?>))]
+    public MaybeUnset<WorkloadEgress?> Egress { get; init; }
 
     /// <summary>
     /// RabbitMQ container image.
@@ -61,7 +67,7 @@ public sealed partial record PatchHfRabbitMqCrdRequestBody
     public MaybeUnset<string?> Storage { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only, not in CRD).
+    /// User-defined tags.
     /// </summary>
     [JsonPropertyName("tags")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -78,6 +84,7 @@ public sealed partial record PatchHfRabbitMqCrdRequestBody
     public bool Equals(PatchHfRabbitMqCrdRequestBody? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Image, other.Image)
         && global::Hyperfluid.Equality.Equal(Plugins, other.Plugins)
         && global::Hyperfluid.Equality.Equal(Replicas, other.Replicas)
@@ -91,6 +98,7 @@ public sealed partial record PatchHfRabbitMqCrdRequestBody
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Image));
         hash.Add(global::Hyperfluid.Equality.Hash(Plugins));
         hash.Add(global::Hyperfluid.Equality.Hash(Replicas));

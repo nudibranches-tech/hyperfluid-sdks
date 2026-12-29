@@ -33,7 +33,7 @@ public sealed partial record ContainerRow
     /// <summary>
     /// Platform machinery rather than the organization's own container.
     /// Always <c>false</c> in an organization-facing response (those rows are
-    /// filtered out, see [<c>Audience</c>]); the cockpit renders it as a badge.
+    /// filtered out, see <c>Audience</c>); the cockpit renders it as a badge.
     /// </summary>
     [JsonPropertyName("internal")]
     public required bool Internal { get; init; }

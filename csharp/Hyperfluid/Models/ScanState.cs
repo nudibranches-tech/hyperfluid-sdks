@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The lifecycle of a scanned digest as the UI should read it — derived, not
-/// stored (see [<c>crate::hf_console::domain::workload_security::risk::scan_state</c>]).
+/// Where the scan of an image stands.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ScanState>))]

@@ -7,14 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// What a ceiling is measured over.
 /// </summary>
-/// <remarks>
-/// Three of the four are rolling. A calendar window lets a caller spend its
-/// whole day in the last minute of one and again in the first minute of the
-/// next, which is exactly the burst a ceiling exists to prevent. <c>Monthly</c> is
-/// the calendar month anyway, because that is what an invoice is and a monthly
-/// ceiling that straddles two invoices explains nothing to the person reading
-/// them.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<SpendWindow>))]
 public readonly partial record struct SpendWindow(string Value) : IStringEnum<SpendWindow>

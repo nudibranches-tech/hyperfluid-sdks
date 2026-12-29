@@ -29,6 +29,13 @@ public sealed partial record DataDockSearchRequest
     public required IReadOnlyList<string> Columns { get; init; }
 
     /// <summary>
+    /// Optional conditions on columns of the table, at most 20. A result meets
+    /// all of them.
+    /// </summary>
+    [JsonPropertyName("filters")]
+    public IReadOnlyList<DataDockSearchFilter>? Filters { get; init; }
+
+    /// <summary>
     /// Final number of results (default 20, max 100).
     /// </summary>
     [JsonPropertyName("limit")]
@@ -39,17 +46,6 @@ public sealed partial record DataDockSearchRequest
     /// the tail of the ranking until the set fits, while <c>total</c> keeps reporting how
     /// many matched — so a caller can tell a bounded set from an exhausted one.
     /// </summary>
-    /// <remarks>
-    /// <para>
-    /// Why a byte budget as well as <c>limit</c>: rows have no fixed size, so a count
-    /// cannot express "fit in what I can read". A dozen hits are a few kilobytes on a
-    /// corpus of notes and 60 KB on a corpus of PDFs. The budget belongs to the
-    /// consumer — how much context it has — rather than to the data (#3234).
-    /// </para>
-    /// <para>
-    /// Omit it for the previous behaviour: unbounded, however large the documents are.
-    /// </para>
-    /// </remarks>
     [JsonPropertyName("max_bytes")]
     public long? MaxBytes { get; init; }
 
@@ -62,7 +58,7 @@ public sealed partial record DataDockSearchRequest
     /// <summary>
     /// Columns each returned record carries; defaults to <c>columns</c>. List what a
     /// reader needs beside the searched text, such as a document name or an id.
-    /// A row's <c>rls_labels</c> are never returned (#3788).
+    /// A row's <c>rls_labels</c> are never returned.
     /// </summary>
     [JsonPropertyName("return_columns")]
     public IReadOnlyList<string>? ReturnColumns { get; init; }
@@ -90,6 +86,7 @@ public sealed partial record DataDockSearchRequest
         other is not null
         && global::Hyperfluid.Equality.Equal(Catalog, other.Catalog)
         && global::Hyperfluid.Equality.Equal(Columns, other.Columns)
+        && global::Hyperfluid.Equality.Equal(Filters, other.Filters)
         && global::Hyperfluid.Equality.Equal(Limit, other.Limit)
         && global::Hyperfluid.Equality.Equal(MaxBytes, other.MaxBytes)
         && global::Hyperfluid.Equality.Equal(Query, other.Query)
@@ -104,6 +101,7 @@ public sealed partial record DataDockSearchRequest
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Catalog));
         hash.Add(global::Hyperfluid.Equality.Hash(Columns));
+        hash.Add(global::Hyperfluid.Equality.Hash(Filters));
         hash.Add(global::Hyperfluid.Equality.Hash(Limit));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(Query));

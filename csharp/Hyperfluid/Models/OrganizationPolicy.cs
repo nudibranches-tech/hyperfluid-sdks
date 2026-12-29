@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// An org-global authorization guardrail (the restrictive counterpart to a
-/// per-principal [<c>Grant</c>]). For any request matching <c>(action, resource)</c>,
+/// per-principal <c>Grant</c>). For any request matching <c>(action, resource)</c>,
 /// access is denied unless every requirement holds — evaluated for *all*
 /// principals, ANDed into the decision after the identity allow/deny pass.
 /// </summary>
@@ -53,9 +53,8 @@ public sealed partial record OrganizationPolicy
     public required string ResourceType { get; init; }
 
     /// <summary>
-    /// Two-tier key — see <c>Grant::resource_uuid</c>. <c>Some</c> = attached (the
-    /// bucket-policy analogue, immune to slug-reuse snap-back); <c>None</c> = the
-    /// org-global SCP pattern.
+    /// The resource the policy is attached to; absent for a policy that applies to the whole
+    /// organization.
     /// </summary>
     [JsonPropertyName("resource_uuid")]
     public Guid? ResourceUuid { get; init; }

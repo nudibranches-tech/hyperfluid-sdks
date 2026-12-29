@@ -35,13 +35,8 @@ public interface IServiceAccountsCrdApi
     );
 
     /// <summary>
-    /// Read the Keycloak-client settings of a service account.
+    /// Read the client settings of a service account.
     /// </summary>
-    /// <remarks>
-    /// These live on the <c>ServiceAccount</c> CRD, not in the console database: the
-    /// database row holds identity and credential location, the CRD holds the
-    /// desired client configuration the operator reconciles into Keycloak.
-    /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="clientId">The <c>client_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -90,19 +85,12 @@ public interface IServiceAccountsCrdApi
     );
 
     /// <summary>
-    /// Request a new Keycloak client secret for a service account.
+    /// Request a new client secret for a service account.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// Records the request on the CRD and returns immediately — the operator does
-    /// the rotation and republishes the credentials to the secret store. Poll the
-    /// client configuration endpoint and wait for <c>secret_rotation_pending</c> to clear
-    /// before downloading the new credentials.
-    /// </para>
-    /// <para>
-    /// The previous secret stops working as soon as the operator applies this, so
-    /// every consumer has to be handed the new one.
-    /// </para>
+    /// Returns immediately: poll the client configuration endpoint until
+    /// <c>secret_rotation_pending</c> clears, then download the new credentials. The
+    /// previous secret stops working as soon as the rotation is applied.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="clientId">The <c>client_id</c> path parameter.</param>

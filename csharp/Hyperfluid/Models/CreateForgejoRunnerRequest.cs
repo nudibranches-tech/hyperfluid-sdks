@@ -10,29 +10,13 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Request body for creating a <c>ForgejoRunner</c> CR.
+/// Request body for creating a Forgejo runner.
 /// </summary>
-/// <remarks>
-/// The forge coordinates (namespace, container-app label) are resolved
-/// automatically from <c>harbor_id</c> via <c>resolve_forge</c>; the caller never
-/// supplies them directly.
-/// </remarks>
 public sealed partial record CreateForgejoRunnerRequest
 {
-    /// <summary>
-    /// Names of this harbor's egress allow-lists (the same lists Dev
-    /// Workstations attach) whose FQDNs the runner may also reach.
-    /// </summary>
-    [JsonPropertyName("allowlists")]
-    public IReadOnlyList<string>? Allowlists { get; init; }
-
-    /// <summary>
-    /// Extra FQDNs the runner's <c>CiliumNetworkPolicy</c> allows egress to,
-    /// beyond the mandatory set (in-cluster forge + console token endpoint).
-    /// Hostnames only (HTTPS/443), validated like a workstation's extra FQDNs.
-    /// </summary>
-    [JsonPropertyName("extra_egress_fqdns")]
-    public IReadOnlyList<string>? ExtraEgressFqdns { get; init; }
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
 
     /// <summary>The <c>flavor</c> property.</summary>
     [JsonPropertyName("flavor")]
@@ -47,7 +31,7 @@ public sealed partial record CreateForgejoRunnerRequest
     public IReadOnlyList<string>? Labels { get; init; }
 
     /// <summary>
-    /// CR name — must be a valid DNS-1123 label:
+    /// Runner name, a valid DNS-1123 label:
     /// lowercase alphanumeric characters and hyphens only, 1–63 chars,
     /// cannot start or end with a hyphen.
     /// </summary>
@@ -61,9 +45,8 @@ public sealed partial record CreateForgejoRunnerRequest
     public int? Replicas { get; init; }
 
     /// <summary>
-    /// Runner container image. Defaults to the pinned Forgejo runner release
-    /// (<c>DEFAULT_RUNNER_IMAGE</c>). Override to pin a different tag or use a
-    /// custom image compatible with the Forgejo runner binary CLI.
+    /// Runner container image. Defaults to the pinned Forgejo runner release.
+    /// Override to pin a different tag or use a custom image compatible with the Forgejo runner binary CLI.
     /// </summary>
     [JsonPropertyName("runner_image")]
     public string? RunnerImage { get; init; }
@@ -77,8 +60,7 @@ public sealed partial record CreateForgejoRunnerRequest
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(CreateForgejoRunnerRequest? other) =>
         other is not null
-        && global::Hyperfluid.Equality.Equal(Allowlists, other.Allowlists)
-        && global::Hyperfluid.Equality.Equal(ExtraEgressFqdns, other.ExtraEgressFqdns)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Flavor, other.Flavor)
         && global::Hyperfluid.Equality.Equal(Labels, other.Labels)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
@@ -90,8 +72,7 @@ public sealed partial record CreateForgejoRunnerRequest
     public override int GetHashCode()
     {
         var hash = new HashCode();
-        hash.Add(global::Hyperfluid.Equality.Hash(Allowlists));
-        hash.Add(global::Hyperfluid.Equality.Hash(ExtraEgressFqdns));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Flavor));
         hash.Add(global::Hyperfluid.Equality.Hash(Labels));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));

@@ -45,6 +45,7 @@ public interface ICodeSessionsMessagesApi
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<CodeSendMessageResponse> CreateAsync(
         Guid organizationId,
         Guid harborId,
@@ -63,8 +64,11 @@ public interface ICodeSessionsMessagesApi
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The response once its headers arrive, its body streaming in: dispose of it.</returns>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ApiException">413: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<BinaryResponse> RetrievePartContentAsync(
         Guid organizationId,
         Guid harborId,
@@ -292,6 +296,7 @@ public sealed class CodeSessionsMessagesApiWithRawResponse : ICodeSessionsMessag
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(codeSendMessageRequest, HyperfluidJsonContext.Default.CodeSendMessageRequest);
         return _transport.SendJsonAsync(
@@ -344,8 +349,11 @@ public sealed class CodeSessionsMessagesApiWithRawResponse : ICodeSessionsMessag
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("413", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendBinaryAsync(request, requestOptions, cancellationToken);
     }

@@ -16,9 +16,15 @@ public sealed partial record CodeSendMessageRequest
     [JsonPropertyName("agent")]
     public string? Agent { get; init; }
 
-    /// <summary>The <c>attachments</c> property.</summary>
+    /// <summary>
+    /// Files of any type already uploaded to the session's sandbox (see
+    /// <c>code_upload_attachment</c>), at most 8, 25 MiB each and 50 MiB together.
+    /// A file the turn's model reads natively (an image to an image model) is
+    /// read back and sent to it; any other stays where it is, and the prompt
+    /// names its path.
+    /// </summary>
     [JsonPropertyName("attachments")]
-    public IReadOnlyList<MessageAttachment>? Attachments { get; init; }
+    public IReadOnlyList<AttachmentRef>? Attachments { get; init; }
 
     /// <summary>
     /// A <c>command</c>-kind slash command to run with <c>content</c> as arguments.

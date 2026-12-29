@@ -14,11 +14,6 @@ namespace Hyperfluid.Models;
 /// (<c>quota_profiles.storage_limits</c>) and, merged per key on top of it, in the
 /// org's <c>custom_limits.storage_limits</c>. GiB values, <c>-1</c> = unlimited.
 /// </summary>
-/// <remarks>
-/// Backend keys are backend ids (DNS-1123 labels). A key naming no backend of
-/// this cluster is inert: a plan is platform-wide. Product keys are the D5
-/// product names; only [<c>VolumeProduct::COUNTED</c>] products are accepted.
-/// </remarks>
 public sealed partial record StorageLimits
 {
     /// <summary>

@@ -14,7 +14,7 @@ public class SuperSearchHandlersTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"results\":[{\"record\":{\"key\":\"value\",\"count\":3,\"ratio\":0.5,\"flags\":[true,false],\"nested\":{\"ok\":true}},\"score\":-2.25,\"sources\":[\"sample\"]}],\"took_ms\":9007199254740993,\"total\":-9007199254740993}"
+            "{\"results\":[{\"record\":{\"key\":\"value\",\"count\":3,\"ratio\":0.5,\"flags\":[true,false],\"nested\":{\"ok\":true}},\"score\":-2.25,\"sources\":[\"sample\"]}],\"took_ms\":-9007199254740993,\"total\":9007199254740993}"
         );
         await mock.Client.SuperSearchHandlers.SearchDataDockAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

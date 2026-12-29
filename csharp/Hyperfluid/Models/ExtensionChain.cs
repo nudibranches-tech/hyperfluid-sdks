@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// How many times the slot was lengthened and for how long in all, inside the
-/// window the extension cap counts (D-C2-8).
+/// window the extension cap counts.
 /// </summary>
 public sealed partial record ExtensionChain
 {

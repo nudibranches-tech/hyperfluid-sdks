@@ -17,28 +17,28 @@ public sealed partial record CreateAppInstanceCrdRequestBody
     /// ContainerApp (a <c>ContainerApp</c> component declaring <c>network.host</c>) it
     /// names. Optional, at most 8.
     /// </summary>
-    /// <remarks>
-    /// An initial value: the operator adds them once, after which each app's
-    /// Network tab owns its list. Each must be covered by a verified domain
-    /// (Organization → Domains) and not be used by another app, exactly as on
-    /// the Network tab.
-    /// </remarks>
     [JsonPropertyName("custom_domains")]
     public IReadOnlyList<AppInstanceCustomDomain>? CustomDomains { get; init; }
 
     /// <summary>
     /// Concrete parameter values. Keys must match <c>AppTemplate.spec.parameters[*].name</c>.
-    /// Validation against the declared parameter schema happens in the operator.
+    /// Validation against the declared parameter schema happens in the platform.
     /// </summary>
     [JsonPropertyName("parameters")]
     public JsonNode? Parameters { get; init; }
 
     /// <summary>
-    /// DNS-1123 slug — also the CRD object name in the org namespace, and the
-    /// initial display name (override later via <c>PATCH .../app-instances/{slug}</c>).
+    /// DNS-1123 slug, also the initial display name (override later via
+    /// <c>PATCH .../app-instances/{slug}</c>).
     /// </summary>
     [JsonPropertyName("slug")]
     public required string Slug { get; init; }
+
+    /// <summary>
+    /// Tags on the installed app, under the platform tag rule. Absent stores none.
+    /// </summary>
+    [JsonPropertyName("tags")]
+    public IReadOnlyList<string>? Tags { get; init; }
 
     /// <summary>
     /// Name of the <c>AppTemplate</c> to instantiate.
@@ -64,6 +64,7 @@ public sealed partial record CreateAppInstanceCrdRequestBody
         && global::Hyperfluid.Equality.Equal(CustomDomains, other.CustomDomains)
         && global::Hyperfluid.Equality.Equal(Parameters, other.Parameters)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
+        && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(TemplateName, other.TemplateName)
         && global::Hyperfluid.Equality.Equal(TemplateVersion, other.TemplateVersion)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -75,6 +76,7 @@ public sealed partial record CreateAppInstanceCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(CustomDomains));
         hash.Add(global::Hyperfluid.Equality.Hash(Parameters));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));
+        hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(TemplateName));
         hash.Add(global::Hyperfluid.Equality.Hash(TemplateVersion));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

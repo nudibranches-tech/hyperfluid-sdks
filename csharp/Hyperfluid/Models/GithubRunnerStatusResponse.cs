@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Lifecycle status of the pool, derived from the CR <c>.status</c> subresource.
+/// Lifecycle status of the pool.
 /// </summary>
 public sealed partial record GithubRunnerStatusResponse
 {
@@ -19,6 +19,10 @@ public sealed partial record GithubRunnerStatusResponse
     /// </summary>
     [JsonPropertyName("current_runners")]
     public required int CurrentRunners { get; init; }
+
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgressStatus? Egress { get; init; }
 
     /// <summary>
     /// Runners in a failed state.
@@ -39,25 +43,17 @@ public sealed partial record GithubRunnerStatusResponse
     public required int PendingRunners { get; init; }
 
     /// <summary>
-    /// <c>"Pending"</c>, <c>"Provisioning"</c>, <c>"Running"</c>, <c>"Failed"</c>; <c>null</c> before
-    /// the operator acts on the CR.
+    /// <c>"Pending"</c>, <c>"Provisioning"</c>, <c>"Running"</c>, <c>"Failed"</c>; <c>null</c> until the platform has
+    /// reported it.
     /// </summary>
-    /// <remarks>
-    /// Also <c>"Terminating"</c> — not a CR phase, but derived from
-    /// <c>metadata.deletionTimestamp</c>: a deleted pool stays listable until the
-    /// operator's finalizer releases, and reporting the phase it had before the
-    /// delete would render it as a healthy pool.
-    /// </remarks>
     [JsonPropertyName("phase")]
     public string? Phase { get; init; }
 
     /// <summary>
-    /// The scale-set name this pool is registered under with GitHub — the
-    /// exact value a workflow must put in <c>runs-on:</c>. Either the pool's
-    /// <c>runs_on</c> or, when that is unset, the name the operator derives (it is
-    /// namespace-scoped, so two harbors of one org can both run a pool called
-    /// <c>ci</c>). Published by the operator, so it is <c>null</c> until it has
-    /// reconciled the CR.
+    /// The scale-set name this pool is registered under with GitHub — the exact value a workflow
+    /// must put in <c>runs-on:</c>. Either the pool's <c>runs_on</c> or, when that is unset, the name the
+    /// platform derives (it is namespace-scoped, so two harbors of one org can both run a pool
+    /// called <c>ci</c>). <c>null</c> until the platform has published it.
     /// </summary>
     [JsonPropertyName("runner_scale_set_name")]
     public string? RunnerScaleSetName { get; init; }
@@ -78,6 +74,7 @@ public sealed partial record GithubRunnerStatusResponse
     public bool Equals(GithubRunnerStatusResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(CurrentRunners, other.CurrentRunners)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(FailedRunners, other.FailedRunners)
         && global::Hyperfluid.Equality.Equal(Message, other.Message)
         && global::Hyperfluid.Equality.Equal(PendingRunners, other.PendingRunners)
@@ -91,6 +88,7 @@ public sealed partial record GithubRunnerStatusResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CurrentRunners));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(FailedRunners));
         hash.Add(global::Hyperfluid.Equality.Hash(Message));
         hash.Add(global::Hyperfluid.Equality.Hash(PendingRunners));

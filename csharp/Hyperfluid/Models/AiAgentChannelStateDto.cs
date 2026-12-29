@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// One channel's state: <c>configured</c> is the block present AND its interface
-/// listed; the rest is <c>status.channels.&lt;channel&gt;</c> as the operator stored it.
+/// listed; the rest is <c>status.channels.&lt;channel&gt;</c> as the platform stored it.
 /// </summary>
 public sealed partial record AiAgentChannelStateDto
 {
@@ -44,11 +44,8 @@ public sealed partial record AiAgentChannelStateDto
     public AiAgentChannelPhaseDto? Phase { get; init; }
 
     /// <summary>
-    /// The state below answers the agent's current spec: the operator has
-    /// reconciled it, and the channel gateway runs the configuration rendered for
-    /// it (or the operator decided this channel's state itself, e.g. refused it).
-    /// Until then <c>phase</c> may describe the configuration from before the last
-    /// write. Wait for this, then read <c>phase</c>.
+    /// Whether the state below answers the agent's current spec. Until then <c>phase</c> may describe
+    /// the configuration from before the last write. Wait for this, then read <c>phase</c>.
     /// </summary>
     [JsonPropertyName("settled")]
     public required bool Settled { get; init; }

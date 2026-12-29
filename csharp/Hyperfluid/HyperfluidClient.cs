@@ -33,6 +33,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>airflows</c> operations.</summary>
     IAirflowsApi Airflows { get; }
 
+    /// <summary>The <c>alert_rule_templates</c> operations.</summary>
+    IAlertRuleTemplatesApi AlertRuleTemplates { get; }
+
     /// <summary>The <c>alert_rules</c> operations.</summary>
     IAlertRulesApi AlertRules { get; }
 
@@ -144,9 +147,6 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>dev_workstations_audit</c> operations.</summary>
     IDevWorkstationsAuditApi DevWorkstationsAudit { get; }
 
-    /// <summary>The <c>dev_workstations_egress_allowlists</c> operations.</summary>
-    IDevWorkstationsEgressAllowlistsApi DevWorkstationsEgressAllowlists { get; }
-
     /// <summary>The <c>dev_workstations_egress_flows</c> operations.</summary>
     IDevWorkstationsEgressFlowsApi DevWorkstationsEgressFlows { get; }
 
@@ -183,6 +183,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>domain_verifications</c> operations.</summary>
     IDomainVerificationsApi DomainVerifications { get; }
 
+    /// <summary>The <c>egress</c> operations.</summary>
+    IEgressApi Egress { get; }
+
     /// <summary>The <c>faker_create_schema</c> operations.</summary>
     IFakerCreateSchemaApi FakerCreateSchema { get; }
 
@@ -218,6 +221,21 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>faker_update_table</c> operations.</summary>
     IFakerUpdateTableApi FakerUpdateTable { get; }
+
+    /// <summary>The <c>flink_artifacts</c> operations.</summary>
+    IFlinkArtifactsApi FlinkArtifacts { get; }
+
+    /// <summary>The <c>flink_deployments</c> operations.</summary>
+    IFlinkDeploymentsApi FlinkDeployments { get; }
+
+    /// <summary>The <c>flink_jobs</c> operations.</summary>
+    IFlinkJobsApi FlinkJobs { get; }
+
+    /// <summary>The <c>flink_savepoints</c> operations.</summary>
+    IFlinkSavepointsApi FlinkSavepoints { get; }
+
+    /// <summary>The <c>flink_sql</c> operations.</summary>
+    IFlinkSqlApi FlinkSql { get; }
 
     /// <summary>The <c>forgejo_runners</c> operations.</summary>
     IForgejoRunnersApi ForgejoRunners { get; }
@@ -297,6 +315,24 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>inventory</c> operations.</summary>
     IInventoryApi Inventory { get; }
 
+    /// <summary>The <c>kafka_accesses</c> operations.</summary>
+    IKafkaAccessesApi KafkaAccesses { get; }
+
+    /// <summary>The <c>kafka_clients</c> operations.</summary>
+    IKafkaClientsApi KafkaClients { get; }
+
+    /// <summary>The <c>kafka_consumer_groups</c> operations.</summary>
+    IKafkaConsumerGroupsApi KafkaConsumerGroups { get; }
+
+    /// <summary>The <c>kafka_messages</c> operations.</summary>
+    IKafkaMessagesApi KafkaMessages { get; }
+
+    /// <summary>The <c>kafka_replication</c> operations.</summary>
+    IKafkaReplicationApi KafkaReplication { get; }
+
+    /// <summary>The <c>kafka_schemas</c> operations.</summary>
+    IKafkaSchemasApi KafkaSchemas { get; }
+
     /// <summary>The <c>kafka_services</c> operations.</summary>
     IKafkaServicesApi KafkaServices { get; }
 
@@ -326,6 +362,9 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>managed_postgresql_backups</c> operations.</summary>
     IManagedPostgresqlBackupsApi ManagedPostgresqlBackups { get; }
+
+    /// <summary>The <c>managed_postgresql_identity_login</c> operations.</summary>
+    IManagedPostgresqlIdentityLoginApi ManagedPostgresqlIdentityLogin { get; }
 
     /// <summary>The <c>managed_postgresql_imports</c> operations.</summary>
     IManagedPostgresqlImportsApi ManagedPostgresqlImports { get; }
@@ -438,6 +477,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>shared_models</c> operations.</summary>
     ISharedModelsApi SharedModels { get; }
 
+    /// <summary>The <c>stream_connectors</c> operations.</summary>
+    IStreamConnectorsApi StreamConnectors { get; }
+
     /// <summary>The <c>super_catalog_exposure_handlers</c> operations.</summary>
     ISuperCatalogExposureHandlersApi SuperCatalogExposureHandlers { get; }
 
@@ -465,11 +507,17 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>table_classifications</c> operations.</summary>
     ITableClassificationsApi TableClassifications { get; }
 
+    /// <summary>The <c>tags</c> operations.</summary>
+    ITagsApi Tags { get; }
+
     /// <summary>The <c>terraform_registry</c> operations.</summary>
     ITerraformRegistryApi TerraformRegistry { get; }
 
     /// <summary>The <c>token_usage</c> operations.</summary>
     ITokenUsageApi TokenUsage { get; }
+
+    /// <summary>The <c>tool_servers</c> operations.</summary>
+    IToolServersApi ToolServers { get; }
 
     /// <summary>The <c>trino_connectors</c> operations.</summary>
     ITrinoConnectorsApi TrinoConnectors { get; }
@@ -550,6 +598,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         AiAgents = new(_transport);
         AirflowConnections = new(_transport);
         Airflows = new(_transport);
+        AlertRuleTemplates = new(_transport);
         AlertRules = new(_transport);
         AlertingMatrixBots = new(_transport);
         AlertingSettings = new(_transport);
@@ -587,7 +636,6 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         DevWorkstationsAgentChat = new(_transport);
         DevWorkstationsAi = new(_transport);
         DevWorkstationsAudit = new(_transport);
-        DevWorkstationsEgressAllowlists = new(_transport);
         DevWorkstationsEgressFlows = new(_transport);
         DevWorkstationsFiles = new(_transport);
         DevWorkstationsForgejo = new(_transport);
@@ -600,6 +648,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         DevWorkstationsScmCredential = new(_transport);
         DevWorkstationsSkillRegistries = new(_transport);
         DomainVerifications = new(_transport);
+        Egress = new(_transport);
         FakerCreateSchema = new(_transport);
         FakerCreateTable = new(_transport);
         FakerCreateTableStructured = new(_transport);
@@ -612,6 +661,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         FakerGetTable = new(_transport);
         FakerGetTables = new(_transport);
         FakerUpdateTable = new(_transport);
+        FlinkArtifacts = new(_transport);
+        FlinkDeployments = new(_transport);
+        FlinkJobs = new(_transport);
+        FlinkSavepoints = new(_transport);
+        FlinkSql = new(_transport);
         ForgejoRunners = new(_transport);
         GetDataContainer = new(_transport);
         GetInvitationAccess = new(_transport);
@@ -638,6 +692,12 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         IdentityProviders = new(_transport);
         ImageTrust = new(_transport);
         Inventory = new(_transport);
+        KafkaAccesses = new(_transport);
+        KafkaClients = new(_transport);
+        KafkaConsumerGroups = new(_transport);
+        KafkaMessages = new(_transport);
+        KafkaReplication = new(_transport);
+        KafkaSchemas = new(_transport);
         KafkaServices = new(_transport);
         KafkaTopics = new(_transport);
         ListIdentityProviders = new(_transport);
@@ -648,6 +708,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ManagedPostgreSqLs = new(_transport);
         ManagedPostgreSqlUsers = new(_transport);
         ManagedPostgresqlBackups = new(_transport);
+        ManagedPostgresqlIdentityLogin = new(_transport);
         ManagedPostgresqlImports = new(_transport);
         Manifests = new(_transport);
         ModelCatalog = new(_transport);
@@ -685,6 +746,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ServiceLinks = new(_transport);
         Sftp = new(_transport);
         SharedModels = new(_transport);
+        StreamConnectors = new(_transport);
         SuperCatalogExposureHandlers = new(_transport);
         SuperCatalogHandlers = new(_transport);
         SuperDataAccessHandlers = new(_transport);
@@ -694,8 +756,10 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         SuperSearchHandlers = new(_transport);
         Support = new(_transport);
         TableClassifications = new(_transport);
+        Tags = new(_transport);
         TerraformRegistry = new(_transport);
         TokenUsage = new(_transport);
+        ToolServers = new(_transport);
         TrinoConnectors = new(_transport);
         UnifiedCatalog = new(_transport);
         UpdateInvitationAccess = new(_transport);
@@ -731,6 +795,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         AiAgents = new(_transport);
         AirflowConnections = new(_transport);
         Airflows = new(_transport);
+        AlertRuleTemplates = new(_transport);
         AlertRules = new(_transport);
         AlertingMatrixBots = new(_transport);
         AlertingSettings = new(_transport);
@@ -768,7 +833,6 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         DevWorkstationsAgentChat = new(_transport);
         DevWorkstationsAi = new(_transport);
         DevWorkstationsAudit = new(_transport);
-        DevWorkstationsEgressAllowlists = new(_transport);
         DevWorkstationsEgressFlows = new(_transport);
         DevWorkstationsFiles = new(_transport);
         DevWorkstationsForgejo = new(_transport);
@@ -781,6 +845,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         DevWorkstationsScmCredential = new(_transport);
         DevWorkstationsSkillRegistries = new(_transport);
         DomainVerifications = new(_transport);
+        Egress = new(_transport);
         FakerCreateSchema = new(_transport);
         FakerCreateTable = new(_transport);
         FakerCreateTableStructured = new(_transport);
@@ -793,6 +858,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         FakerGetTable = new(_transport);
         FakerGetTables = new(_transport);
         FakerUpdateTable = new(_transport);
+        FlinkArtifacts = new(_transport);
+        FlinkDeployments = new(_transport);
+        FlinkJobs = new(_transport);
+        FlinkSavepoints = new(_transport);
+        FlinkSql = new(_transport);
         ForgejoRunners = new(_transport);
         GetDataContainer = new(_transport);
         GetInvitationAccess = new(_transport);
@@ -819,6 +889,12 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         IdentityProviders = new(_transport);
         ImageTrust = new(_transport);
         Inventory = new(_transport);
+        KafkaAccesses = new(_transport);
+        KafkaClients = new(_transport);
+        KafkaConsumerGroups = new(_transport);
+        KafkaMessages = new(_transport);
+        KafkaReplication = new(_transport);
+        KafkaSchemas = new(_transport);
         KafkaServices = new(_transport);
         KafkaTopics = new(_transport);
         ListIdentityProviders = new(_transport);
@@ -829,6 +905,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ManagedPostgreSqLs = new(_transport);
         ManagedPostgreSqlUsers = new(_transport);
         ManagedPostgresqlBackups = new(_transport);
+        ManagedPostgresqlIdentityLogin = new(_transport);
         ManagedPostgresqlImports = new(_transport);
         Manifests = new(_transport);
         ModelCatalog = new(_transport);
@@ -866,6 +943,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ServiceLinks = new(_transport);
         Sftp = new(_transport);
         SharedModels = new(_transport);
+        StreamConnectors = new(_transport);
         SuperCatalogExposureHandlers = new(_transport);
         SuperCatalogHandlers = new(_transport);
         SuperDataAccessHandlers = new(_transport);
@@ -875,8 +953,10 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         SuperSearchHandlers = new(_transport);
         Support = new(_transport);
         TableClassifications = new(_transport);
+        Tags = new(_transport);
         TerraformRegistry = new(_transport);
         TokenUsage = new(_transport);
+        ToolServers = new(_transport);
         TrinoConnectors = new(_transport);
         UnifiedCatalog = new(_transport);
         UpdateInvitationAccess = new(_transport);
@@ -939,6 +1019,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public AirflowsApi Airflows { get; }
 
     IAirflowsApi IHyperfluidClient.Airflows => Airflows;
+
+    /// <summary>The <c>alert_rule_templates</c> operations.</summary>
+    public AlertRuleTemplatesApi AlertRuleTemplates { get; }
+
+    IAlertRuleTemplatesApi IHyperfluidClient.AlertRuleTemplates => AlertRuleTemplates;
 
     /// <summary>The <c>alert_rules</c> operations.</summary>
     public AlertRulesApi AlertRules { get; }
@@ -1127,12 +1212,6 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     IDevWorkstationsAuditApi IHyperfluidClient.DevWorkstationsAudit => DevWorkstationsAudit;
 
-    /// <summary>The <c>dev_workstations_egress_allowlists</c> operations.</summary>
-    public DevWorkstationsEgressAllowlistsApi DevWorkstationsEgressAllowlists { get; }
-
-    IDevWorkstationsEgressAllowlistsApi IHyperfluidClient.DevWorkstationsEgressAllowlists =>
-        DevWorkstationsEgressAllowlists;
-
     /// <summary>The <c>dev_workstations_egress_flows</c> operations.</summary>
     public DevWorkstationsEgressFlowsApi DevWorkstationsEgressFlows { get; }
 
@@ -1194,6 +1273,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     IDomainVerificationsApi IHyperfluidClient.DomainVerifications => DomainVerifications;
 
+    /// <summary>The <c>egress</c> operations.</summary>
+    public EgressApi Egress { get; }
+
+    IEgressApi IHyperfluidClient.Egress => Egress;
+
     /// <summary>The <c>faker_create_schema</c> operations.</summary>
     public FakerCreateSchemaApi FakerCreateSchema { get; }
 
@@ -1253,6 +1337,31 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public FakerUpdateTableApi FakerUpdateTable { get; }
 
     IFakerUpdateTableApi IHyperfluidClient.FakerUpdateTable => FakerUpdateTable;
+
+    /// <summary>The <c>flink_artifacts</c> operations.</summary>
+    public FlinkArtifactsApi FlinkArtifacts { get; }
+
+    IFlinkArtifactsApi IHyperfluidClient.FlinkArtifacts => FlinkArtifacts;
+
+    /// <summary>The <c>flink_deployments</c> operations.</summary>
+    public FlinkDeploymentsApi FlinkDeployments { get; }
+
+    IFlinkDeploymentsApi IHyperfluidClient.FlinkDeployments => FlinkDeployments;
+
+    /// <summary>The <c>flink_jobs</c> operations.</summary>
+    public FlinkJobsApi FlinkJobs { get; }
+
+    IFlinkJobsApi IHyperfluidClient.FlinkJobs => FlinkJobs;
+
+    /// <summary>The <c>flink_savepoints</c> operations.</summary>
+    public FlinkSavepointsApi FlinkSavepoints { get; }
+
+    IFlinkSavepointsApi IHyperfluidClient.FlinkSavepoints => FlinkSavepoints;
+
+    /// <summary>The <c>flink_sql</c> operations.</summary>
+    public FlinkSqlApi FlinkSql { get; }
+
+    IFlinkSqlApi IHyperfluidClient.FlinkSql => FlinkSql;
 
     /// <summary>The <c>forgejo_runners</c> operations.</summary>
     public ForgejoRunnersApi ForgejoRunners { get; }
@@ -1386,6 +1495,36 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     IInventoryApi IHyperfluidClient.Inventory => Inventory;
 
+    /// <summary>The <c>kafka_accesses</c> operations.</summary>
+    public KafkaAccessesApi KafkaAccesses { get; }
+
+    IKafkaAccessesApi IHyperfluidClient.KafkaAccesses => KafkaAccesses;
+
+    /// <summary>The <c>kafka_clients</c> operations.</summary>
+    public KafkaClientsApi KafkaClients { get; }
+
+    IKafkaClientsApi IHyperfluidClient.KafkaClients => KafkaClients;
+
+    /// <summary>The <c>kafka_consumer_groups</c> operations.</summary>
+    public KafkaConsumerGroupsApi KafkaConsumerGroups { get; }
+
+    IKafkaConsumerGroupsApi IHyperfluidClient.KafkaConsumerGroups => KafkaConsumerGroups;
+
+    /// <summary>The <c>kafka_messages</c> operations.</summary>
+    public KafkaMessagesApi KafkaMessages { get; }
+
+    IKafkaMessagesApi IHyperfluidClient.KafkaMessages => KafkaMessages;
+
+    /// <summary>The <c>kafka_replication</c> operations.</summary>
+    public KafkaReplicationApi KafkaReplication { get; }
+
+    IKafkaReplicationApi IHyperfluidClient.KafkaReplication => KafkaReplication;
+
+    /// <summary>The <c>kafka_schemas</c> operations.</summary>
+    public KafkaSchemasApi KafkaSchemas { get; }
+
+    IKafkaSchemasApi IHyperfluidClient.KafkaSchemas => KafkaSchemas;
+
     /// <summary>The <c>kafka_services</c> operations.</summary>
     public KafkaServicesApi KafkaServices { get; }
 
@@ -1435,6 +1574,12 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public ManagedPostgresqlBackupsApi ManagedPostgresqlBackups { get; }
 
     IManagedPostgresqlBackupsApi IHyperfluidClient.ManagedPostgresqlBackups => ManagedPostgresqlBackups;
+
+    /// <summary>The <c>managed_postgresql_identity_login</c> operations.</summary>
+    public ManagedPostgresqlIdentityLoginApi ManagedPostgresqlIdentityLogin { get; }
+
+    IManagedPostgresqlIdentityLoginApi IHyperfluidClient.ManagedPostgresqlIdentityLogin =>
+        ManagedPostgresqlIdentityLogin;
 
     /// <summary>The <c>managed_postgresql_imports</c> operations.</summary>
     public ManagedPostgresqlImportsApi ManagedPostgresqlImports { get; }
@@ -1623,6 +1768,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     ISharedModelsApi IHyperfluidClient.SharedModels => SharedModels;
 
+    /// <summary>The <c>stream_connectors</c> operations.</summary>
+    public StreamConnectorsApi StreamConnectors { get; }
+
+    IStreamConnectorsApi IHyperfluidClient.StreamConnectors => StreamConnectors;
+
     /// <summary>The <c>super_catalog_exposure_handlers</c> operations.</summary>
     public SuperCatalogExposureHandlersApi SuperCatalogExposureHandlers { get; }
 
@@ -1668,6 +1818,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     ITableClassificationsApi IHyperfluidClient.TableClassifications => TableClassifications;
 
+    /// <summary>The <c>tags</c> operations.</summary>
+    public TagsApi Tags { get; }
+
+    ITagsApi IHyperfluidClient.Tags => Tags;
+
     /// <summary>The <c>terraform_registry</c> operations.</summary>
     public TerraformRegistryApi TerraformRegistry { get; }
 
@@ -1677,6 +1832,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public TokenUsageApi TokenUsage { get; }
 
     ITokenUsageApi IHyperfluidClient.TokenUsage => TokenUsage;
+
+    /// <summary>The <c>tool_servers</c> operations.</summary>
+    public ToolServersApi ToolServers { get; }
+
+    IToolServersApi IHyperfluidClient.ToolServers => ToolServers;
 
     /// <summary>The <c>trino_connectors</c> operations.</summary>
     public TrinoConnectorsApi TrinoConnectors { get; }

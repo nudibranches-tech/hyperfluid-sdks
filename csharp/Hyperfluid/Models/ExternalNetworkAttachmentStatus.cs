@@ -11,12 +11,13 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Observed state of one attachment (<c>status.externalNetworks[]</c>), written by
-/// the operator only.
+/// the platform only.
 /// </summary>
 public sealed partial record ExternalNetworkAttachmentStatus
 {
     /// <summary>
-    /// <c>Attached</c>, with the reasons of <c>conditions::reasons</c>.
+    /// <c>Attached</c>: whether the app is attached to the network. Its reason says why it is not, such
+    /// as <c>NetworkNotFound</c>, <c>EnvironmentNotAllowed</c>, <c>DestinationNotOffered</c> or <c>RangeExhausted</c>.
     /// </summary>
     [JsonPropertyName("conditions")]
     public IReadOnlyList<IReadOnlyDictionary<string, JsonNode>>? Conditions { get; init; }

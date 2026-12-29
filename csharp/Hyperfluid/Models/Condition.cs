@@ -15,13 +15,6 @@ namespace Hyperfluid.Models;
 /// context derived from the call's payload.
 /// </summary>
 /// <remarks>
-/// <para>
-/// The tagged representation lets new context sources be added without
-/// reshaping stored grants. Matching is membership-based: a key may carry
-/// multiple values (a user holding <c>region::occitanie</c> and <c>region::paris</c>, or
-/// a create request tagging several labels), and the condition holds when
-/// <c>value</c> is among them.
-/// </para>
 /// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API
 /// after this SDK version, as raw JSON.
 /// </remarks>

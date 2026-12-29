@@ -21,7 +21,7 @@ public sealed partial record BifrostEventsResponse
     public required IReadOnlyList<BifrostEventDto> Events { get; init; }
 
     /// <summary>
-    /// Opaque cursor for the next page; <c>None</c> when this was the last page.
+    /// Opaque cursor for the next page; absent when this was the last page.
     /// </summary>
     [JsonPropertyName("next_cursor")]
     public string? NextCursor { get; init; }

@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What was masked before the text left the platform, per secret kind
-/// (<c>SecretKind::as_str</c>).
+/// What was masked before the text left the platform, per kind of secret.
 /// </summary>
 public sealed partial record MaskedCount
 {

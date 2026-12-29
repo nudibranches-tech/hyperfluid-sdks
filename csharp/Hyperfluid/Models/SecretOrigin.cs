@@ -5,10 +5,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Who created a secret, as a list filter. Separates the credentials the
-/// operator provisions for platform services (DBaaS users, Ceph keys, KV cache,
-/// mail accounts) from the ones people add, which <c>secret_type</c> cannot: both
-/// are <c>plaintext</c>.
+/// Who created a secret, as a list filter. Separates the credentials the platform creates for its
+/// services from the ones people add.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<SecretOrigin>))]

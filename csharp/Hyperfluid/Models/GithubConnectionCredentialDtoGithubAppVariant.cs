@@ -24,14 +24,6 @@ public sealed partial record GithubConnectionCredentialDtoGithubAppVariant
     /// <summary>
     /// **Optional.** The installation this connection is pinned to.
     /// </summary>
-    /// <remarks>
-    /// Left out, Hyperfluid asks GitHub (<c>GET /app/installations</c>, signed
-    /// with the key below) and fills it in — which is the whole point: the
-    /// installation id is otherwise a number the user has to dig out of
-    /// the tail of a <c>…/settings/installations/&lt;id&gt;</c> URL. It is only
-    /// required when the App is installed on more than one account, and
-    /// the 400 in that case names every candidate with its id.
-    /// </remarks>
     [JsonPropertyName("installation_id")]
     public string? InstallationId { get; init; }
 

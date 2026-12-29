@@ -23,7 +23,7 @@ public sealed partial record AiAgentStatusResponse
     public string? Message { get; init; }
 
     /// <summary>
-    /// Operator-reported phase: Pending, Provisioning, AwaitingServiceAccount,
+    /// Platform-reported phase: Pending, Provisioning, AwaitingServiceAccount,
     /// AwaitingRuntime, Running, Failed, Terminating.
     /// </summary>
     [JsonPropertyName("phase")]

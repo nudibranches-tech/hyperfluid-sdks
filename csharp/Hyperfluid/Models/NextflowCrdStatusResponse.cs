@@ -10,12 +10,14 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Operator-owned runtime state read straight off the <c>Nextflow</c> CR status -
-/// the fields the console DB does not cache (granted buckets, unresolved
-/// allowlists) travel through here.
+/// Runtime state of a Nextflow environment: its granted buckets, its unresolved allowlists.
 /// </summary>
 public sealed partial record NextflowCrdStatusResponse
 {
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgressStatus? Egress { get; init; }
+
     /// <summary>The <c>granted_buckets</c> property.</summary>
     [JsonPropertyName("granted_buckets")]
     public required IReadOnlyList<string> GrantedBuckets { get; init; }
@@ -36,7 +38,7 @@ public sealed partial record NextflowCrdStatusResponse
 
     /// <summary>
     /// <c>status.observedGeneration == metadata.generation</c>. Without it a spec
-    /// the operator has not looked at yet and one it has looked at and cannot
+    /// the platform has not looked at yet and one it has looked at and cannot
     /// satisfy render identically - mirrors <c>AirflowCrdStatusResponse</c>.
     /// </summary>
     [JsonPropertyName("spec_observed")]
@@ -45,10 +47,6 @@ public sealed partial record NextflowCrdStatusResponse
     /// <summary>The <c>task_namespace</c> property.</summary>
     [JsonPropertyName("task_namespace")]
     public string? TaskNamespace { get; init; }
-
-    /// <summary>The <c>unresolved_allowlists</c> property.</summary>
-    [JsonPropertyName("unresolved_allowlists")]
-    public required IReadOnlyList<string> UnresolvedAllowlists { get; init; }
 
     /// <summary>The <c>work_volume_capacity</c> property.</summary>
     [JsonPropertyName("work_volume_capacity")]
@@ -63,13 +61,13 @@ public sealed partial record NextflowCrdStatusResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(NextflowCrdStatusResponse? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(GrantedBuckets, other.GrantedBuckets)
         && global::Hyperfluid.Equality.Equal(Message, other.Message)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
         && global::Hyperfluid.Equality.Equal(RuntimeImage, other.RuntimeImage)
         && global::Hyperfluid.Equality.Equal(SpecObserved, other.SpecObserved)
         && global::Hyperfluid.Equality.Equal(TaskNamespace, other.TaskNamespace)
-        && global::Hyperfluid.Equality.Equal(UnresolvedAllowlists, other.UnresolvedAllowlists)
         && global::Hyperfluid.Equality.Equal(WorkVolumeCapacity, other.WorkVolumeCapacity)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -77,13 +75,13 @@ public sealed partial record NextflowCrdStatusResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(GrantedBuckets));
         hash.Add(global::Hyperfluid.Equality.Hash(Message));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
         hash.Add(global::Hyperfluid.Equality.Hash(RuntimeImage));
         hash.Add(global::Hyperfluid.Equality.Hash(SpecObserved));
         hash.Add(global::Hyperfluid.Equality.Hash(TaskNamespace));
-        hash.Add(global::Hyperfluid.Equality.Hash(UnresolvedAllowlists));
         hash.Add(global::Hyperfluid.Equality.Hash(WorkVolumeCapacity));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

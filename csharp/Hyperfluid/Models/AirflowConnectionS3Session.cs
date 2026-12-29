@@ -12,11 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// A short-lived object-store credential for one bucket connection.
 /// </summary>
-/// <remarks>
-/// <c>endpoint</c> is the IN-CLUSTER gateway address: a session authenticates at the
-/// gateway that minted it and nowhere else, and the only caller of this route
-/// runs inside the cluster.
-/// </remarks>
 public sealed partial record AirflowConnectionS3Session
 {
     /// <summary>The <c>access_key_id</c> property.</summary>
@@ -32,8 +27,8 @@ public sealed partial record AirflowConnectionS3Session
     public DateTimeOffset? ExpiresAt { get; init; }
 
     /// <summary>
-    /// SigV4 signs over the region: ours is the RGW zonegroup <c>api_name</c>
-    /// (<c>default</c>), not <c>us-east-1</c>.
+    /// Region to sign the requests for: <c>default</c>, not <c>us-east-1</c>. Any other value fails the
+    /// signature check.
     /// </summary>
     [JsonPropertyName("region")]
     public required string Region { get; init; }

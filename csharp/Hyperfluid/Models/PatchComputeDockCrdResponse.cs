@@ -13,14 +13,10 @@ namespace Hyperfluid.Models;
 public sealed partial record PatchComputeDockCrdResponse
 {
     /// <summary>
-    /// Partition names this patch dropped from <c>spec.slurm.partitions</c> that
-    /// are STILL RUNNING nodes (and still billing): a <c>partitions</c> full
-    /// replace only stops the operator from referencing a name going
-    /// forward, it does not delete the NodeSet. The operator prunes the
-    /// orphaned NodeSet on its own reconcile schedule; a name here stops
-    /// appearing once that teardown lands (a subsequent <c>GET</c> also drops it
-    /// from the live <c>partitions</c> status). Always empty when this patch left
-    /// <c>partitions</c> untouched.
+    /// Partition names this patch dropped from <c>spec.slurm.partitions</c> that are STILL RUNNING nodes
+    /// (and still billing): a <c>partitions</c> full replace only stops the platform from referencing a
+    /// name going forward, it does not delete the NodeSet. A name stops appearing once its nodes
+    /// are gone. Always empty when this patch left <c>partitions</c> untouched.
     /// </summary>
     [JsonPropertyName("orphaned_partitions")]
     public required IReadOnlyList<string> OrphanedPartitions { get; init; }

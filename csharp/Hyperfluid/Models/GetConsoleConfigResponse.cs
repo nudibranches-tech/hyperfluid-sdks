@@ -18,16 +18,9 @@ public sealed partial record GetConsoleConfigResponse
 
     /// <summary>
     /// Base domain under which ContainerApp workloads are served
-    /// (e.g. <c>"apps.192.168.121.100.nip.io"</c> in dev). <c>None</c> when the platform
+    /// (e.g. <c>"apps.example.com"</c>). Absent when the platform
     /// has not configured a CaaS apps domain.
     /// </summary>
-    /// <remarks>
-    /// Platform information only: a client cannot derive a ContainerApp URL
-    /// from it, because the operator scopes the app's bare <c>network.host</c> label
-    /// with the org and harbor per a platform-wide host naming mode the client
-    /// never sees. The serving URL is <c>ContainerApp.status.endpoint</c>, or
-    /// <c>status.customDomains[]</c> for a bring-your-own domain.
-    /// </remarks>
     [JsonPropertyName("apps_base_domain")]
     public string? AppsBaseDomain { get; init; }
 
@@ -40,15 +33,14 @@ public sealed partial record GetConsoleConfigResponse
     public required string BifrostSqlEndpoint { get; init; }
 
     /// <summary>
-    /// Available Ceph zones for DataDock creation.
+    /// Storage zones a data dock can be created in.
     /// </summary>
     [JsonPropertyName("ceph_zones")]
     public required IReadOnlyList<CephZoneResponse> CephZones { get; init; }
 
     /// <summary>
-    /// Keycloak client id <c>hfctl</c> signs a user in with (ADR-0082), in the
-    /// organization's realm under <c>oidc_base_url</c>. Absent when the platform
-    /// does not accept user login from the CLI.
+    /// Client id <c>hfctl</c> signs a user in with, in the organization's realm under <c>oidc_base_url</c>.
+    /// Absent when the platform does not accept user login from the CLI.
     /// </summary>
     [JsonPropertyName("cli_public_client_id")]
     public string? CliPublicClientId { get; init; }
@@ -115,7 +107,7 @@ public sealed partial record GetConsoleConfigResponse
     public required string SapienceApiUrl { get; init; }
 
     /// <summary>
-    /// Public base URL of the port-forward relay (ADR-0062), e.g.
+    /// Public base URL of the port-forward relay, e.g.
     /// <c>"https://console.example.com"</c>: <c>hfctl port-forward</c> opens
     /// <c>&lt;tunnel_base_url&gt;/tunnel/v1/...</c> on it, as <c>wss://</c>. Absent when port
     /// forwarding is unavailable (the body is then unchanged); a client
@@ -125,7 +117,7 @@ public sealed partial record GetConsoleConfigResponse
     public string? TunnelBaseUrl { get; init; }
 
     /// <summary>
-    /// The volume backup engine runs (ADR-0063): the console shows the environment's Backups
+    /// The volume backup engine runs: the console shows the environment's Backups
     /// page. Absent means <c>false</c>.
     /// </summary>
     [JsonPropertyName("volume_backups_enabled")]

@@ -20,6 +20,9 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
     /// <summary><c>organization:delete</c></summary>
     public static PermissionKey OrganizationDelete { get; } = new("organization:delete");
 
+    /// <summary><c>organization:set_inference_rules</c></summary>
+    public static PermissionKey OrganizationSetInferenceRules { get; } = new("organization:set_inference_rules");
+
     /// <summary><c>harbor:create</c></summary>
     public static PermissionKey HarborCreate { get; } = new("harbor:create");
 
@@ -197,6 +200,111 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
     /// <summary><c>kafka_hf_service:delete</c></summary>
     public static PermissionKey KafkaHfServiceDelete { get; } = new("kafka_hf_service:delete");
 
+    /// <summary><c>kafka_hf_service:rebalance</c></summary>
+    public static PermissionKey KafkaHfServiceRebalance { get; } = new("kafka_hf_service:rebalance");
+
+    /// <summary><c>kafka_hf_topic:read_messages</c></summary>
+    public static PermissionKey KafkaHfTopicReadMessages { get; } = new("kafka_hf_topic:read_messages");
+
+    /// <summary><c>kafka_hf_topic:produce</c></summary>
+    public static PermissionKey KafkaHfTopicProduce { get; } = new("kafka_hf_topic:produce");
+
+    /// <summary><c>kafka_hf_consumer_group:read</c></summary>
+    public static PermissionKey KafkaHfConsumerGroupRead { get; } = new("kafka_hf_consumer_group:read");
+
+    /// <summary><c>kafka_hf_consumer_group:reset_offsets</c></summary>
+    public static PermissionKey KafkaHfConsumerGroupResetOffsets { get; } = new("kafka_hf_consumer_group:reset_offsets");
+
+    /// <summary><c>kafka_hf_consumer_group:delete</c></summary>
+    public static PermissionKey KafkaHfConsumerGroupDelete { get; } = new("kafka_hf_consumer_group:delete");
+
+    /// <summary><c>kafka_hf_client:read</c></summary>
+    public static PermissionKey KafkaHfClientRead { get; } = new("kafka_hf_client:read");
+
+    /// <summary><c>kafka_hf_client:create</c></summary>
+    public static PermissionKey KafkaHfClientCreate { get; } = new("kafka_hf_client:create");
+
+    /// <summary><c>kafka_hf_client:update</c></summary>
+    public static PermissionKey KafkaHfClientUpdate { get; } = new("kafka_hf_client:update");
+
+    /// <summary><c>kafka_hf_client:delete</c></summary>
+    public static PermissionKey KafkaHfClientDelete { get; } = new("kafka_hf_client:delete");
+
+    /// <summary><c>kafka_hf_client:rotate_secret</c></summary>
+    public static PermissionKey KafkaHfClientRotateSecret { get; } = new("kafka_hf_client:rotate_secret");
+
+    /// <summary><c>kafka_hf_access:read</c></summary>
+    public static PermissionKey KafkaHfAccessRead { get; } = new("kafka_hf_access:read");
+
+    /// <summary><c>kafka_hf_access:create</c></summary>
+    public static PermissionKey KafkaHfAccessCreate { get; } = new("kafka_hf_access:create");
+
+    /// <summary><c>kafka_hf_access:update</c></summary>
+    public static PermissionKey KafkaHfAccessUpdate { get; } = new("kafka_hf_access:update");
+
+    /// <summary><c>kafka_hf_access:delete</c></summary>
+    public static PermissionKey KafkaHfAccessDelete { get; } = new("kafka_hf_access:delete");
+
+    /// <summary><c>kafka_hf_schema:read</c></summary>
+    public static PermissionKey KafkaHfSchemaRead { get; } = new("kafka_hf_schema:read");
+
+    /// <summary><c>kafka_hf_schema:write</c></summary>
+    public static PermissionKey KafkaHfSchemaWrite { get; } = new("kafka_hf_schema:write");
+
+    /// <summary><c>kafka_hf_replication:read</c></summary>
+    public static PermissionKey KafkaHfReplicationRead { get; } = new("kafka_hf_replication:read");
+
+    /// <summary><c>kafka_hf_replication:create</c></summary>
+    public static PermissionKey KafkaHfReplicationCreate { get; } = new("kafka_hf_replication:create");
+
+    /// <summary><c>kafka_hf_replication:update</c></summary>
+    public static PermissionKey KafkaHfReplicationUpdate { get; } = new("kafka_hf_replication:update");
+
+    /// <summary><c>kafka_hf_replication:delete</c></summary>
+    public static PermissionKey KafkaHfReplicationDelete { get; } = new("kafka_hf_replication:delete");
+
+    /// <summary><c>stream_connector:read</c></summary>
+    public static PermissionKey StreamConnectorRead { get; } = new("stream_connector:read");
+
+    /// <summary><c>stream_connector:create</c></summary>
+    public static PermissionKey StreamConnectorCreate { get; } = new("stream_connector:create");
+
+    /// <summary><c>stream_connector:update</c></summary>
+    public static PermissionKey StreamConnectorUpdate { get; } = new("stream_connector:update");
+
+    /// <summary><c>stream_connector:delete</c></summary>
+    public static PermissionKey StreamConnectorDelete { get; } = new("stream_connector:delete");
+
+    /// <summary><c>flink_hf_deployment:read</c></summary>
+    public static PermissionKey FlinkHfDeploymentRead { get; } = new("flink_hf_deployment:read");
+
+    /// <summary><c>flink_hf_deployment:create</c></summary>
+    public static PermissionKey FlinkHfDeploymentCreate { get; } = new("flink_hf_deployment:create");
+
+    /// <summary><c>flink_hf_deployment:update</c></summary>
+    public static PermissionKey FlinkHfDeploymentUpdate { get; } = new("flink_hf_deployment:update");
+
+    /// <summary><c>flink_hf_deployment:delete</c></summary>
+    public static PermissionKey FlinkHfDeploymentDelete { get; } = new("flink_hf_deployment:delete");
+
+    /// <summary><c>stream_connector:operate</c></summary>
+    public static PermissionKey StreamConnectorOperate { get; } = new("stream_connector:operate");
+
+    /// <summary><c>flink_hf_deployment:operate</c></summary>
+    public static PermissionKey FlinkHfDeploymentOperate { get; } = new("flink_hf_deployment:operate");
+
+    /// <summary><c>flink_hf_deployment:execute_sql</c></summary>
+    public static PermissionKey FlinkHfDeploymentExecuteSql { get; } = new("flink_hf_deployment:execute_sql");
+
+    /// <summary><c>flink_artifact:read</c></summary>
+    public static PermissionKey FlinkArtifactRead { get; } = new("flink_artifact:read");
+
+    /// <summary><c>flink_artifact:create</c></summary>
+    public static PermissionKey FlinkArtifactCreate { get; } = new("flink_artifact:create");
+
+    /// <summary><c>flink_artifact:delete</c></summary>
+    public static PermissionKey FlinkArtifactDelete { get; } = new("flink_artifact:delete");
+
     /// <summary><c>managed_postgresql:create</c></summary>
     public static PermissionKey ManagedPostgresqlCreate { get; } = new("managed_postgresql:create");
 
@@ -211,6 +319,12 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
 
     /// <summary><c>managed_postgresql:port_forward</c></summary>
     public static PermissionKey ManagedPostgresqlPortForward { get; } = new("managed_postgresql:port_forward");
+
+    /// <summary><c>managed_postgresql:sql_read</c></summary>
+    public static PermissionKey ManagedPostgresqlSqlRead { get; } = new("managed_postgresql:sql_read");
+
+    /// <summary><c>managed_postgresql:sql_write</c></summary>
+    public static PermissionKey ManagedPostgresqlSqlWrite { get; } = new("managed_postgresql:sql_write");
 
     /// <summary><c>managed_postgresql_user:create</c></summary>
     public static PermissionKey ManagedPostgresqlUserCreate { get; } = new("managed_postgresql_user:create");
@@ -518,6 +632,15 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
     /// <summary><c>llm_async_job:set_retention</c></summary>
     public static PermissionKey LlmAsyncJobSetRetention { get; } = new("llm_async_job:set_retention");
 
+    /// <summary><c>mcp_server:read</c></summary>
+    public static PermissionKey McpServerRead { get; } = new("mcp_server:read");
+
+    /// <summary><c>mcp_server:manage</c></summary>
+    public static PermissionKey McpServerManage { get; } = new("mcp_server:manage");
+
+    /// <summary><c>mcp_server:invoke</c></summary>
+    public static PermissionKey McpServerInvoke { get; } = new("mcp_server:invoke");
+
     /// <summary><c>user:invite</c></summary>
     public static PermissionKey UserInvite { get; } = new("user:invite");
 
@@ -803,9 +926,21 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
     /// <summary><c>external_network:attach</c></summary>
     public static PermissionKey ExternalNetworkAttach { get; } = new("external_network:attach");
 
+    /// <summary><c>egress_policy:read</c></summary>
+    public static PermissionKey EgressPolicyRead { get; } = new("egress_policy:read");
+
+    /// <summary><c>egress_policy:manage</c></summary>
+    public static PermissionKey EgressPolicyManage { get; } = new("egress_policy:manage");
+
+    /// <summary><c>organization_egress:manage</c></summary>
+    public static PermissionKey OrganizationEgressManage { get; } = new("organization_egress:manage");
+
+    /// <summary><c>organization_egress:review</c></summary>
+    public static PermissionKey OrganizationEgressReview { get; } = new("organization_egress:review");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
-        Value is "organization:read" or "organization:update" or "organization:delete" or "harbor:create" or "harbor:read" or "harbor:delete" or "harbor:network_isolation_update" or "data_dock:create" or "data_dock:read" or "data_dock:update" or "data_dock:delete" or "data_container:create" or "data_container:read" or "data_container:update" or "data_container:delete" or "query:read" or "query:execute" or "query:cancel" or "query:create" or "query:update" or "query:delete" or "pipeline:create" or "pipeline:read" or "pipeline:update" or "pipeline:delete" or "pipeline:run" or "secret:create" or "secret:read" or "secret:access" or "secret:update" or "secret:delete" or "inference_service:create" or "inference_service:read" or "inference_service:update" or "inference_service:delete" or "inference_service:invoke" or "bucket:create" or "bucket:read" or "bucket:update" or "bucket:delete" or "bucket:protection_update" or "bucket:object_lock_update" or "bucket:credentials_read" or "bucket:read_objects" or "bucket:list_objects" or "bucket:write_objects" or "bucket:create_objects" or "bucket:delete_objects" or "bucket:delete_object_versions" or "bucket:write_object_tags" or "bucket:write_object_retention" or "bucket:write_object_legal_hold" or "org_storage:read" or "org_storage:update" or "backup_target:create" or "backup_target:read" or "backup_target:update" or "backup_target:delete" or "kafka_hf_service:create" or "kafka_hf_service:read" or "kafka_hf_service:update" or "kafka_hf_service:delete" or "managed_postgresql:create" or "managed_postgresql:read" or "managed_postgresql:update" or "managed_postgresql:delete" or "managed_postgresql:port_forward" or "managed_postgresql_user:create" or "managed_postgresql_user:read" or "managed_postgresql_user:update" or "managed_postgresql_user:delete" or "managed_postgresql_backup:create" or "managed_postgresql_backup:read" or "managed_postgresql_backup:delete" or "volume_backup:read" or "volume_backup:create" or "volume_backup:restore" or "volume_backup:manage_workspaces" or "managed_postgresql_import:create" or "managed_postgresql_import:read" or "managed_postgresql_import:delete" or "user_pool:create" or "user_pool:read" or "user_pool:update" or "user_pool:delete" or "user_pool:manage_users" or "virtual_machine:create" or "virtual_machine:read" or "virtual_machine:update" or "virtual_machine:delete" or "virtual_machine:console" or "virtual_machine:port_forward" or "virtual_machine:desktop" or "virtual_machine:desktop_break_glass" or "virtual_machine_user:create" or "virtual_machine_user:read" or "virtual_machine_user:update" or "virtual_machine_user:delete" or "volume:create" or "volume:read" or "volume:update" or "volume:attach" or "volume:delete" or "airflow:create" or "airflow:read" or "airflow:update" or "airflow:delete" or "airflow:operate" or "airflow:dags_write" or "airflow:connections_manage" or "airflow:environment_logs_read" or "airflow:run_logs_read" or "airflow:ui_access" or "airflow:dag_run" or "airflow:ui_operate" or "airflow:ui_admin" or "container_app:create" or "container_app:read" or "container_app:update" or "container_app:restart" or "container_app:delete" or "container_app:port_forward" or "compute_dock:create" or "compute_dock:read" or "compute_dock:update" or "compute_dock:delete" or "nextflow:create" or "nextflow:read" or "nextflow:update" or "nextflow:delete" or "nextflow:run" or "app_instance:create" or "app_instance:read" or "app_instance:update" or "app_instance:delete" or "domain_verification:create" or "domain_verification:read" or "domain_verification:update" or "domain_verification:delete" or "workstation_template:create" or "workstation_template:update" or "workstation_template:delete" or "dev_workstation:create" or "dev_workstation:read" or "dev_workstation:update" or "dev_workstation:delete" or "dev_workstation:audit_read" or "code_session:read" or "code_session:create" or "code_session:update" or "code_session:delete" or "code_profile:create" or "code_profile:update" or "code_profile:delete" or "agent_verdicts:read" or "agent_verdicts:lift" or "ai_agent:create" or "ai_agent:read" or "ai_agent:update" or "ai_agent:delete" or "api_key:create" or "api_key:create_organization_key" or "api_key:update_any" or "api_key:read" or "api_key:delete" or "api_key:set_data_tags" or "llm_async_job:read" or "llm_async_job:cancel" or "llm_async_job:set_retention" or "user:invite" or "user:read" or "user:update" or "user:remove" or "service_account:create" or "service_account:read" or "service_account:update" or "service_account:delete" or "service_account:issue_s3_key" or "service_account:manage_credentials" or "group:create" or "group:read" or "group:update" or "group:delete" or "role:create" or "role:read" or "role:update" or "role:delete" or "grant:read" or "grant:create" or "grant:delete" or "organization_policy:read" or "organization_policy:create" or "organization_policy:delete" or "user_attribute:read" or "user_attribute:assign" or "audit_log:read" or "vauban_rule:create" or "vauban_rule:read" or "vauban_rule:update" or "vauban_rule:delete" or "label:create" or "label:read" or "label:update" or "label:delete" or "monitoring:read" or "alerting:read" or "alerting:manage" or "support:read" or "support:read_all" or "support:write" or "request:read" or "request:write" or "request:audit" or "log_investigation:use" or "log_investigation:purge" or "docs:read" or "docs:manage" or "yggdrasil:read" or "yggdrasil:write" or "registry:pull" or "registry:push" or "registry:delete" or "registry:read" or "registry:manage" or "registry:admin" or "forgejo_runner:read" or "forgejo_runner:manage" or "hf_key_value_cache:read" or "hf_key_value_cache:manage" or "hf_key_value_cache:port_forward" or "hf_rabbitmq:read" or "hf_rabbitmq:manage" or "service_link:read" or "service_link:manage" or "dashboard:read" or "dashboard:write" or "ontology:create" or "ontology:read" or "ontology:update" or "ontology:delete" or "ontology:execute" or "workload_security:read" or "workload_security:scan" or "red_team:read" or "red_team:run" or "red_team:findings_read" or "red_team:triage" or "red_team:manage" or "helm_conversion:read" or "helm_conversion:run" or "helm_conversion:manage" or "sql_engine_table:describe" or "sql_engine_table:select" or "sql_engine_table:insert" or "sql_engine_table:update" or "sql_engine_table:delete" or "sql_engine_table:annotate" or "sql_engine_table:alter" or "sql_engine_table:create" or "sql_engine_table:drop" or "argocd:read" or "argocd:operate" or "argocd:delete" or "external_network:attach";
+        Value is "organization:read" or "organization:update" or "organization:delete" or "organization:set_inference_rules" or "harbor:create" or "harbor:read" or "harbor:delete" or "harbor:network_isolation_update" or "data_dock:create" or "data_dock:read" or "data_dock:update" or "data_dock:delete" or "data_container:create" or "data_container:read" or "data_container:update" or "data_container:delete" or "query:read" or "query:execute" or "query:cancel" or "query:create" or "query:update" or "query:delete" or "pipeline:create" or "pipeline:read" or "pipeline:update" or "pipeline:delete" or "pipeline:run" or "secret:create" or "secret:read" or "secret:access" or "secret:update" or "secret:delete" or "inference_service:create" or "inference_service:read" or "inference_service:update" or "inference_service:delete" or "inference_service:invoke" or "bucket:create" or "bucket:read" or "bucket:update" or "bucket:delete" or "bucket:protection_update" or "bucket:object_lock_update" or "bucket:credentials_read" or "bucket:read_objects" or "bucket:list_objects" or "bucket:write_objects" or "bucket:create_objects" or "bucket:delete_objects" or "bucket:delete_object_versions" or "bucket:write_object_tags" or "bucket:write_object_retention" or "bucket:write_object_legal_hold" or "org_storage:read" or "org_storage:update" or "backup_target:create" or "backup_target:read" or "backup_target:update" or "backup_target:delete" or "kafka_hf_service:create" or "kafka_hf_service:read" or "kafka_hf_service:update" or "kafka_hf_service:delete" or "kafka_hf_service:rebalance" or "kafka_hf_topic:read_messages" or "kafka_hf_topic:produce" or "kafka_hf_consumer_group:read" or "kafka_hf_consumer_group:reset_offsets" or "kafka_hf_consumer_group:delete" or "kafka_hf_client:read" or "kafka_hf_client:create" or "kafka_hf_client:update" or "kafka_hf_client:delete" or "kafka_hf_client:rotate_secret" or "kafka_hf_access:read" or "kafka_hf_access:create" or "kafka_hf_access:update" or "kafka_hf_access:delete" or "kafka_hf_schema:read" or "kafka_hf_schema:write" or "kafka_hf_replication:read" or "kafka_hf_replication:create" or "kafka_hf_replication:update" or "kafka_hf_replication:delete" or "stream_connector:read" or "stream_connector:create" or "stream_connector:update" or "stream_connector:delete" or "flink_hf_deployment:read" or "flink_hf_deployment:create" or "flink_hf_deployment:update" or "flink_hf_deployment:delete" or "stream_connector:operate" or "flink_hf_deployment:operate" or "flink_hf_deployment:execute_sql" or "flink_artifact:read" or "flink_artifact:create" or "flink_artifact:delete" or "managed_postgresql:create" or "managed_postgresql:read" or "managed_postgresql:update" or "managed_postgresql:delete" or "managed_postgresql:port_forward" or "managed_postgresql:sql_read" or "managed_postgresql:sql_write" or "managed_postgresql_user:create" or "managed_postgresql_user:read" or "managed_postgresql_user:update" or "managed_postgresql_user:delete" or "managed_postgresql_backup:create" or "managed_postgresql_backup:read" or "managed_postgresql_backup:delete" or "volume_backup:read" or "volume_backup:create" or "volume_backup:restore" or "volume_backup:manage_workspaces" or "managed_postgresql_import:create" or "managed_postgresql_import:read" or "managed_postgresql_import:delete" or "user_pool:create" or "user_pool:read" or "user_pool:update" or "user_pool:delete" or "user_pool:manage_users" or "virtual_machine:create" or "virtual_machine:read" or "virtual_machine:update" or "virtual_machine:delete" or "virtual_machine:console" or "virtual_machine:port_forward" or "virtual_machine:desktop" or "virtual_machine:desktop_break_glass" or "virtual_machine_user:create" or "virtual_machine_user:read" or "virtual_machine_user:update" or "virtual_machine_user:delete" or "volume:create" or "volume:read" or "volume:update" or "volume:attach" or "volume:delete" or "airflow:create" or "airflow:read" or "airflow:update" or "airflow:delete" or "airflow:operate" or "airflow:dags_write" or "airflow:connections_manage" or "airflow:environment_logs_read" or "airflow:run_logs_read" or "airflow:ui_access" or "airflow:dag_run" or "airflow:ui_operate" or "airflow:ui_admin" or "container_app:create" or "container_app:read" or "container_app:update" or "container_app:restart" or "container_app:delete" or "container_app:port_forward" or "compute_dock:create" or "compute_dock:read" or "compute_dock:update" or "compute_dock:delete" or "nextflow:create" or "nextflow:read" or "nextflow:update" or "nextflow:delete" or "nextflow:run" or "app_instance:create" or "app_instance:read" or "app_instance:update" or "app_instance:delete" or "domain_verification:create" or "domain_verification:read" or "domain_verification:update" or "domain_verification:delete" or "workstation_template:create" or "workstation_template:update" or "workstation_template:delete" or "dev_workstation:create" or "dev_workstation:read" or "dev_workstation:update" or "dev_workstation:delete" or "dev_workstation:audit_read" or "code_session:read" or "code_session:create" or "code_session:update" or "code_session:delete" or "code_profile:create" or "code_profile:update" or "code_profile:delete" or "agent_verdicts:read" or "agent_verdicts:lift" or "ai_agent:create" or "ai_agent:read" or "ai_agent:update" or "ai_agent:delete" or "api_key:create" or "api_key:create_organization_key" or "api_key:update_any" or "api_key:read" or "api_key:delete" or "api_key:set_data_tags" or "llm_async_job:read" or "llm_async_job:cancel" or "llm_async_job:set_retention" or "mcp_server:read" or "mcp_server:manage" or "mcp_server:invoke" or "user:invite" or "user:read" or "user:update" or "user:remove" or "service_account:create" or "service_account:read" or "service_account:update" or "service_account:delete" or "service_account:issue_s3_key" or "service_account:manage_credentials" or "group:create" or "group:read" or "group:update" or "group:delete" or "role:create" or "role:read" or "role:update" or "role:delete" or "grant:read" or "grant:create" or "grant:delete" or "organization_policy:read" or "organization_policy:create" or "organization_policy:delete" or "user_attribute:read" or "user_attribute:assign" or "audit_log:read" or "vauban_rule:create" or "vauban_rule:read" or "vauban_rule:update" or "vauban_rule:delete" or "label:create" or "label:read" or "label:update" or "label:delete" or "monitoring:read" or "alerting:read" or "alerting:manage" or "support:read" or "support:read_all" or "support:write" or "request:read" or "request:write" or "request:audit" or "log_investigation:use" or "log_investigation:purge" or "docs:read" or "docs:manage" or "yggdrasil:read" or "yggdrasil:write" or "registry:pull" or "registry:push" or "registry:delete" or "registry:read" or "registry:manage" or "registry:admin" or "forgejo_runner:read" or "forgejo_runner:manage" or "hf_key_value_cache:read" or "hf_key_value_cache:manage" or "hf_key_value_cache:port_forward" or "hf_rabbitmq:read" or "hf_rabbitmq:manage" or "service_link:read" or "service_link:manage" or "dashboard:read" or "dashboard:write" or "ontology:create" or "ontology:read" or "ontology:update" or "ontology:delete" or "ontology:execute" or "workload_security:read" or "workload_security:scan" or "red_team:read" or "red_team:run" or "red_team:findings_read" or "red_team:triage" or "red_team:manage" or "helm_conversion:read" or "helm_conversion:run" or "helm_conversion:manage" or "sql_engine_table:describe" or "sql_engine_table:select" or "sql_engine_table:insert" or "sql_engine_table:update" or "sql_engine_table:delete" or "sql_engine_table:annotate" or "sql_engine_table:alter" or "sql_engine_table:create" or "sql_engine_table:drop" or "argocd:read" or "argocd:operate" or "argocd:delete" or "external_network:attach" or "egress_policy:read" or "egress_policy:manage" or "organization_egress:manage" or "organization_egress:review";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -818,6 +953,9 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
 
         /// <summary><c>organization:delete</c></summary>
         public const string OrganizationDelete = "organization:delete";
+
+        /// <summary><c>organization:set_inference_rules</c></summary>
+        public const string OrganizationSetInferenceRules = "organization:set_inference_rules";
 
         /// <summary><c>harbor:create</c></summary>
         public const string HarborCreate = "harbor:create";
@@ -996,6 +1134,111 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
         /// <summary><c>kafka_hf_service:delete</c></summary>
         public const string KafkaHfServiceDelete = "kafka_hf_service:delete";
 
+        /// <summary><c>kafka_hf_service:rebalance</c></summary>
+        public const string KafkaHfServiceRebalance = "kafka_hf_service:rebalance";
+
+        /// <summary><c>kafka_hf_topic:read_messages</c></summary>
+        public const string KafkaHfTopicReadMessages = "kafka_hf_topic:read_messages";
+
+        /// <summary><c>kafka_hf_topic:produce</c></summary>
+        public const string KafkaHfTopicProduce = "kafka_hf_topic:produce";
+
+        /// <summary><c>kafka_hf_consumer_group:read</c></summary>
+        public const string KafkaHfConsumerGroupRead = "kafka_hf_consumer_group:read";
+
+        /// <summary><c>kafka_hf_consumer_group:reset_offsets</c></summary>
+        public const string KafkaHfConsumerGroupResetOffsets = "kafka_hf_consumer_group:reset_offsets";
+
+        /// <summary><c>kafka_hf_consumer_group:delete</c></summary>
+        public const string KafkaHfConsumerGroupDelete = "kafka_hf_consumer_group:delete";
+
+        /// <summary><c>kafka_hf_client:read</c></summary>
+        public const string KafkaHfClientRead = "kafka_hf_client:read";
+
+        /// <summary><c>kafka_hf_client:create</c></summary>
+        public const string KafkaHfClientCreate = "kafka_hf_client:create";
+
+        /// <summary><c>kafka_hf_client:update</c></summary>
+        public const string KafkaHfClientUpdate = "kafka_hf_client:update";
+
+        /// <summary><c>kafka_hf_client:delete</c></summary>
+        public const string KafkaHfClientDelete = "kafka_hf_client:delete";
+
+        /// <summary><c>kafka_hf_client:rotate_secret</c></summary>
+        public const string KafkaHfClientRotateSecret = "kafka_hf_client:rotate_secret";
+
+        /// <summary><c>kafka_hf_access:read</c></summary>
+        public const string KafkaHfAccessRead = "kafka_hf_access:read";
+
+        /// <summary><c>kafka_hf_access:create</c></summary>
+        public const string KafkaHfAccessCreate = "kafka_hf_access:create";
+
+        /// <summary><c>kafka_hf_access:update</c></summary>
+        public const string KafkaHfAccessUpdate = "kafka_hf_access:update";
+
+        /// <summary><c>kafka_hf_access:delete</c></summary>
+        public const string KafkaHfAccessDelete = "kafka_hf_access:delete";
+
+        /// <summary><c>kafka_hf_schema:read</c></summary>
+        public const string KafkaHfSchemaRead = "kafka_hf_schema:read";
+
+        /// <summary><c>kafka_hf_schema:write</c></summary>
+        public const string KafkaHfSchemaWrite = "kafka_hf_schema:write";
+
+        /// <summary><c>kafka_hf_replication:read</c></summary>
+        public const string KafkaHfReplicationRead = "kafka_hf_replication:read";
+
+        /// <summary><c>kafka_hf_replication:create</c></summary>
+        public const string KafkaHfReplicationCreate = "kafka_hf_replication:create";
+
+        /// <summary><c>kafka_hf_replication:update</c></summary>
+        public const string KafkaHfReplicationUpdate = "kafka_hf_replication:update";
+
+        /// <summary><c>kafka_hf_replication:delete</c></summary>
+        public const string KafkaHfReplicationDelete = "kafka_hf_replication:delete";
+
+        /// <summary><c>stream_connector:read</c></summary>
+        public const string StreamConnectorRead = "stream_connector:read";
+
+        /// <summary><c>stream_connector:create</c></summary>
+        public const string StreamConnectorCreate = "stream_connector:create";
+
+        /// <summary><c>stream_connector:update</c></summary>
+        public const string StreamConnectorUpdate = "stream_connector:update";
+
+        /// <summary><c>stream_connector:delete</c></summary>
+        public const string StreamConnectorDelete = "stream_connector:delete";
+
+        /// <summary><c>flink_hf_deployment:read</c></summary>
+        public const string FlinkHfDeploymentRead = "flink_hf_deployment:read";
+
+        /// <summary><c>flink_hf_deployment:create</c></summary>
+        public const string FlinkHfDeploymentCreate = "flink_hf_deployment:create";
+
+        /// <summary><c>flink_hf_deployment:update</c></summary>
+        public const string FlinkHfDeploymentUpdate = "flink_hf_deployment:update";
+
+        /// <summary><c>flink_hf_deployment:delete</c></summary>
+        public const string FlinkHfDeploymentDelete = "flink_hf_deployment:delete";
+
+        /// <summary><c>stream_connector:operate</c></summary>
+        public const string StreamConnectorOperate = "stream_connector:operate";
+
+        /// <summary><c>flink_hf_deployment:operate</c></summary>
+        public const string FlinkHfDeploymentOperate = "flink_hf_deployment:operate";
+
+        /// <summary><c>flink_hf_deployment:execute_sql</c></summary>
+        public const string FlinkHfDeploymentExecuteSql = "flink_hf_deployment:execute_sql";
+
+        /// <summary><c>flink_artifact:read</c></summary>
+        public const string FlinkArtifactRead = "flink_artifact:read";
+
+        /// <summary><c>flink_artifact:create</c></summary>
+        public const string FlinkArtifactCreate = "flink_artifact:create";
+
+        /// <summary><c>flink_artifact:delete</c></summary>
+        public const string FlinkArtifactDelete = "flink_artifact:delete";
+
         /// <summary><c>managed_postgresql:create</c></summary>
         public const string ManagedPostgresqlCreate = "managed_postgresql:create";
 
@@ -1010,6 +1253,12 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
 
         /// <summary><c>managed_postgresql:port_forward</c></summary>
         public const string ManagedPostgresqlPortForward = "managed_postgresql:port_forward";
+
+        /// <summary><c>managed_postgresql:sql_read</c></summary>
+        public const string ManagedPostgresqlSqlRead = "managed_postgresql:sql_read";
+
+        /// <summary><c>managed_postgresql:sql_write</c></summary>
+        public const string ManagedPostgresqlSqlWrite = "managed_postgresql:sql_write";
 
         /// <summary><c>managed_postgresql_user:create</c></summary>
         public const string ManagedPostgresqlUserCreate = "managed_postgresql_user:create";
@@ -1317,6 +1566,15 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
         /// <summary><c>llm_async_job:set_retention</c></summary>
         public const string LlmAsyncJobSetRetention = "llm_async_job:set_retention";
 
+        /// <summary><c>mcp_server:read</c></summary>
+        public const string McpServerRead = "mcp_server:read";
+
+        /// <summary><c>mcp_server:manage</c></summary>
+        public const string McpServerManage = "mcp_server:manage";
+
+        /// <summary><c>mcp_server:invoke</c></summary>
+        public const string McpServerInvoke = "mcp_server:invoke";
+
         /// <summary><c>user:invite</c></summary>
         public const string UserInvite = "user:invite";
 
@@ -1601,6 +1859,18 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
 
         /// <summary><c>external_network:attach</c></summary>
         public const string ExternalNetworkAttach = "external_network:attach";
+
+        /// <summary><c>egress_policy:read</c></summary>
+        public const string EgressPolicyRead = "egress_policy:read";
+
+        /// <summary><c>egress_policy:manage</c></summary>
+        public const string EgressPolicyManage = "egress_policy:manage";
+
+        /// <summary><c>organization_egress:manage</c></summary>
+        public const string OrganizationEgressManage = "organization_egress:manage";
+
+        /// <summary><c>organization_egress:review</c></summary>
+        public const string OrganizationEgressReview = "organization_egress:review";
     }
 
     static PermissionKey IStringEnum<PermissionKey>.FromValue(string value) => new(value);

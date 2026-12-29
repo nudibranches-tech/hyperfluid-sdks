@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Audit payload for a Helm Conversion repository registration (ADR-0072).
+/// Audit payload for a Helm Conversion repository registration.
 /// The actor is the enclosing request's <c>oauth_id</c>.
 /// </summary>
 public sealed partial record HelmConversionRepositoryRegisteredLog

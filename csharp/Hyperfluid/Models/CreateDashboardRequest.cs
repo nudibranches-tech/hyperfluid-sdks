@@ -14,7 +14,7 @@ public sealed partial record CreateDashboardRequest
 {
     /// <summary>
     /// Attach the dashboard to a Container App of the same organization and
-    /// Harbor (issue #4727).
+    /// Harbor.
     /// </summary>
     [JsonPropertyName("container_app_id")]
     public Guid? ContainerAppId { get; init; }

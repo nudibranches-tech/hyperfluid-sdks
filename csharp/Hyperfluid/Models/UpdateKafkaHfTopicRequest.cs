@@ -27,10 +27,8 @@ public sealed partial record UpdateKafkaHfTopicRequest
     public MaybeUnset<int?> Partitions { get; init; }
 
     /// <summary>
-    /// Distinguish "field absent" (<c>None</c> = keep current value) from "field
-    /// set to JSON <c>null</c>" (<c>Some(None)</c> = clear the override, reverting to
-    /// inheriting the service's replication factor) — mirrors
-    /// <c>UpdateKafkaHFServiceRequest</c>'s <c>cpu_request</c>/etc double-Option.
+    /// Replication factor of the topic. Omit it to keep the current value; <c>null</c> clears it,
+    /// and the topic follows the cluster's replication factor.
     /// </summary>
     [JsonPropertyName("replicas")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

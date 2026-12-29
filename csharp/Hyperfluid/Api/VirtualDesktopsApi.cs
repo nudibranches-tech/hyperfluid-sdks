@@ -18,6 +18,9 @@ public interface IVirtualDesktopsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IVirtualDesktopsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>channel_rules</c> operations.</summary>
+    IVirtualDesktopsChannelRulesApi ChannelRules { get; }
+
     /// <summary>
     /// The virtual desktops the caller owns in one environment, with whether each
     /// can be opened now.
@@ -40,12 +43,8 @@ public interface IVirtualDesktopsApi
     /// Opens a Bluewarp session on the caller's own desktop.
     /// </summary>
     /// <remarks>
-    /// Every check runs first, in ADR-0078's order with the Bluewarp steps
-    /// (build contract 1.9, ADR-0097). The session is written and its <c>Authorized</c> audit
-    /// row acknowledged, the relay ticket registered, and only then the
-    /// 60-second token signed. The token is bound to the key whose thumbprint the
-    /// body names and is verified by the desktop's host; there is no username and
-    /// no password. Never cached.
+    /// The token lasts 60 seconds. It is bound to the key whose thumbprint the body names and is
+    /// verified by the desktop's host; there is no username and no password. Never cached.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
@@ -71,11 +70,9 @@ public interface IVirtualDesktopsApi
     /// Renews the caller's running Bluewarp session.
     /// </summary>
     /// <remarks>
-    /// Re-runs the mint's checks (membership and permission by the route's
-    /// guards; feature, desktop, owner, transport, recording, quarantine here) and
-    /// signs a token with the same session, key, hard end and host, whose grants
-    /// can only narrow. A refusal answers its code and the host then ends the
-    /// session when its lease runs out. Never cached.
+    /// Runs the same checks as the creation of the session. The new token keeps the session,
+    /// its end and its host, and its rights can only narrow. A refusal answers its code, and
+    /// the session ends when its lease runs out.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
@@ -93,11 +90,46 @@ public interface IVirtualDesktopsApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// Turns channels off on an existing desktop, for good.
+    /// </summary>
+    /// <remarks>
+    /// <c>{"clipboard": false}</c>, <c>{"file_transfer": false}</c> (which also turns the
+    /// shared folder off) or both. A desktop can only turn a channel off: nothing
+    /// turns it back on, whatever the organization's channel rule says. The
+    /// desktop does not restart; its next session gets the change, and a running
+    /// session at its next renewal, within about two minutes. Turning off what is
+    /// already off changes nothing and answers the same. Audited
+    /// (<c>virtual_machine_change</c>, action <c>desktop_channels_opted_out</c>) before it is
+    /// made.
+    /// </remarks>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="optOutOfDesktopChannelsBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<VirtualMachineDesktopResponse> UpdateOrganizationVirtualMachineDesktopChannelsAsync(
+        Guid organizationId,
+        Guid instanceId,
+        OptOutOfDesktopChannelsBody optOutOfDesktopChannelsBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>virtual_desktops</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IVirtualDesktopsApiWithRawResponse
 {
+    /// <summary>The <c>channel_rules</c> operations, returning the status and headers of the response with its body.</summary>
+    IVirtualDesktopsChannelRulesApiWithRawResponse ChannelRules { get; }
+
     /// <summary><see cref="IVirtualDesktopsApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -137,6 +169,20 @@ public interface IVirtualDesktopsApiWithRawResponse
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary><see cref="IVirtualDesktopsApi.UpdateOrganizationVirtualMachineDesktopChannelsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="optOutOfDesktopChannelsBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<VirtualMachineDesktopResponse>> UpdateOrganizationVirtualMachineDesktopChannelsAsync(
+        Guid organizationId,
+        Guid instanceId,
+        OptOutOfDesktopChannelsBody optOutOfDesktopChannelsBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>virtual_desktops</c> operations. Get it from <see cref="HyperfluidClient.VirtualDesktops"/>.</summary>
@@ -145,12 +191,18 @@ public sealed partial class VirtualDesktopsApi : IVirtualDesktopsApi
     internal VirtualDesktopsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        ChannelRules = new(transport);
     }
 
     /// <inheritdoc cref="IVirtualDesktopsApi.WithRawResponse"/>
     public VirtualDesktopsApiWithRawResponse WithRawResponse { get; }
 
     IVirtualDesktopsApiWithRawResponse IVirtualDesktopsApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IVirtualDesktopsApi.ChannelRules"/>
+    public VirtualDesktopsChannelRulesApi ChannelRules { get; }
+
+    IVirtualDesktopsChannelRulesApi IVirtualDesktopsApi.ChannelRules => ChannelRules;
 
     /// <inheritdoc/>
     public async Task<ListMyVirtualDesktopsResponse> ListAsync(
@@ -207,6 +259,27 @@ public sealed partial class VirtualDesktopsApi : IVirtualDesktopsApi
             .ConfigureAwait(false);
         return response.Value;
     }
+
+    /// <inheritdoc/>
+    public async Task<VirtualMachineDesktopResponse> UpdateOrganizationVirtualMachineDesktopChannelsAsync(
+        Guid organizationId,
+        Guid instanceId,
+        OptOutOfDesktopChannelsBody optOutOfDesktopChannelsBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .UpdateOrganizationVirtualMachineDesktopChannelsAsync(
+                organizationId,
+                instanceId,
+                optOutOfDesktopChannelsBody,
+                requestOptions,
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 }
 
 /// <summary>The <c>virtual_desktops</c> operations, returning the status and headers of the response with its body.</summary>
@@ -217,7 +290,13 @@ public sealed class VirtualDesktopsApiWithRawResponse : IVirtualDesktopsApiWithR
     internal VirtualDesktopsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        ChannelRules = new(transport);
     }
+
+    /// <inheritdoc cref="IVirtualDesktopsApiWithRawResponse.ChannelRules"/>
+    public VirtualDesktopsChannelRulesApiWithRawResponse ChannelRules { get; }
+
+    IVirtualDesktopsChannelRulesApiWithRawResponse IVirtualDesktopsApiWithRawResponse.ChannelRules => ChannelRules;
 
     /// <inheritdoc/>
     public Task<ApiResponse<ListMyVirtualDesktopsResponse>> ListAsync(
@@ -361,6 +440,54 @@ public sealed class VirtualDesktopsApiWithRawResponse : IVirtualDesktopsApiWithR
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.RenewVirtualDesktopBluewarpSessionResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<VirtualMachineDesktopResponse>> UpdateOrganizationVirtualMachineDesktopChannelsAsync(
+        Guid organizationId,
+        Guid instanceId,
+        OptOutOfDesktopChannelsBody optOutOfDesktopChannelsBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(optOutOfDesktopChannelsBody);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var instanceIdSegment = ApiRequest.EncodePathParam(
+            "instance_id",
+            instanceId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Patch,
+            $"/api/v1/organizations/{organizationIdSegment}/virtual-machines/{instanceIdSegment}/desktop/channels",
+            "virtual_desktops.update_organization_virtual_machine_desktop_channels"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(optOutOfDesktopChannelsBody, HyperfluidJsonContext.Default.OptOutOfDesktopChannelsBody);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.VirtualMachineDesktopResponse,
             requestOptions,
             cancellationToken
         );

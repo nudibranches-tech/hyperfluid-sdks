@@ -17,8 +17,8 @@ public sealed partial record SyncImageSourceResponse
     public DowngradeOffer? DowngradeAvailable { get; init; }
 
     /// <summary>
-    /// The <c>hyperfluid.nudibranches.tech/sync-requested-at</c> annotation
-    /// written on the ContainerApp.
+    /// Identifies the sync request, compared with <c>lastObservedSyncRequestedAt</c> to know that it was
+    /// handled.
     /// </summary>
     [JsonPropertyName("requested_at")]
     public required string RequestedAt { get; init; }

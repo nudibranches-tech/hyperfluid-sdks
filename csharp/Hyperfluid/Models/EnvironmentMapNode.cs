@@ -24,8 +24,6 @@ public sealed partial record EnvironmentMapNode
 
     /// <summary>
     /// The resource's console id, so the UI can deep-link to its detail page.
-    /// <c>null</c> for a workstation the caller does not own: its name is public to
-    /// the environment (the link's own name carries it), the page is not.
     /// </summary>
     [JsonPropertyName("id")]
     public Guid? Id { get; init; }
@@ -35,7 +33,7 @@ public sealed partial record EnvironmentMapNode
     public required ServiceLinkKind Kind { get; init; }
 
     /// <summary>
-    /// The resource's slug (matches the operator's pod selector).
+    /// The resource's slug (matches the platform's pod selector).
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }

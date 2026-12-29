@@ -12,12 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Rolling outcome of a catalog's maintenance, over the summary window.
 /// </summary>
-/// <remarks>
-/// Everything here is derived from runs the console recorded, not from the
-/// metrics store: the runner is a batch pod that is gone by the time anyone
-/// looks, so its outcome numbers are reported to us and kept, rather than
-/// scraped.
-/// </remarks>
 public sealed partial record IcebergOptimizeSummary
 {
     /// <summary>

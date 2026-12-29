@@ -7,19 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Security rules the platform sets for an organization.
 /// </summary>
-/// <remarks>
-/// Unlike an [<c>OrgFeature</c>](crate::domain::feature_flags::models::OrgFeature)
-/// (a sellable entitlement under a Helm kill switch, with plan defaults), a
-/// security policy is posture: it tightens or relaxes how a product behaves,
-/// is set by platform admins only, and resolves as
-/// <c>org override ?? platform default ?? built-in default</c> for an
-/// [<c>Organization</c>](SecurityPolicyScope::Organization)-scoped rule, or
-/// <c>platform default ?? built-in default</c> for a
-/// [<c>Platform</c>](SecurityPolicyScope::Platform)-scoped one. A <c>Bool</c> rule is then
-/// folded with what it [<c>requires</c>](SecurityPolicy::requires) and with whether
-/// its path is [available](SecurityPolicy::is_available): it is effective only
-/// when all of them allow it.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<SecurityPolicy>))]
 public readonly partial record struct SecurityPolicy(string Value) : IStringEnum<SecurityPolicy>
@@ -64,6 +51,18 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
     /// <summary><c>virtual_desktops_file_transfer</c></summary>
     public static SecurityPolicy VirtualDesktopsFileTransfer { get; } = new("virtual_desktops_file_transfer");
+
+    /// <summary><c>virtual_desktops_audio</c></summary>
+    public static SecurityPolicy VirtualDesktopsAudio { get; } = new("virtual_desktops_audio");
+
+    /// <summary><c>virtual_desktops_microphone</c></summary>
+    public static SecurityPolicy VirtualDesktopsMicrophone { get; } = new("virtual_desktops_microphone");
+
+    /// <summary><c>virtual_desktops_display_resize</c></summary>
+    public static SecurityPolicy VirtualDesktopsDisplayResize { get; } = new("virtual_desktops_display_resize");
+
+    /// <summary><c>virtual_desktops_drive</c></summary>
+    public static SecurityPolicy VirtualDesktopsDrive { get; } = new("virtual_desktops_drive");
 
     /// <summary><c>virtual_desktops_recording_required</c></summary>
     public static SecurityPolicy VirtualDesktopsRecordingRequired { get; } = new("virtual_desktops_recording_required");
@@ -165,8 +164,12 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>hfctl_device_login</c></summary>
     public static SecurityPolicy HfctlDeviceLogin { get; } = new("hfctl_device_login");
 
-    /// <summary><c>airflow_custom_egress</c></summary>
-    public static SecurityPolicy AirflowCustomEgress { get; } = new("airflow_custom_egress");
+    /// <summary><c>managed_postgresql_identity_login</c></summary>
+    public static SecurityPolicy ManagedPostgresqlIdentityLogin { get; } = new("managed_postgresql_identity_login");
+
+    /// <summary><c>managed_postgresql_temporary_password_max_minutes</c></summary>
+    public static SecurityPolicy ManagedPostgresqlTemporaryPasswordMaxMinutes { get; } =
+        new("managed_postgresql_temporary_password_max_minutes");
 
     /// <summary><c>inference_overflow_federation</c></summary>
     public static SecurityPolicy InferenceOverflowFederation { get; } = new("inference_overflow_federation");
@@ -182,6 +185,15 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
     /// <summary><c>llm_async_retention_hours</c></summary>
     public static SecurityPolicy LlmAsyncRetentionHours { get; } = new("llm_async_retention_hours");
+
+    /// <summary><c>kafka_external_access</c></summary>
+    public static SecurityPolicy KafkaExternalAccess { get; } = new("kafka_external_access");
+
+    /// <summary><c>stream_connect_external_endpoints</c></summary>
+    public static SecurityPolicy StreamConnectExternalEndpoints { get; } = new("stream_connect_external_endpoints");
+
+    /// <summary><c>mcp_gateway_write_tools</c></summary>
+    public static SecurityPolicy McpGatewayWriteTools { get; } = new("mcp_gateway_write_tools");
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
@@ -199,6 +211,10 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "red_team_allowed_models"
                 or "virtual_desktops_clipboard"
                 or "virtual_desktops_file_transfer"
+                or "virtual_desktops_audio"
+                or "virtual_desktops_microphone"
+                or "virtual_desktops_display_resize"
+                or "virtual_desktops_drive"
                 or "virtual_desktops_recording_required"
                 or "red_team_max_profile"
                 or "red_team_branch_runs"
@@ -232,12 +248,16 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "user_pools_social_connections"
                 or "user_pools_organization_connections"
                 or "hfctl_device_login"
-                or "airflow_custom_egress"
+                or "managed_postgresql_identity_login"
+                or "managed_postgresql_temporary_password_max_minutes"
                 or "inference_overflow_federation"
                 or "inference_overflow_external"
                 or "inference_required_certifications"
                 or "inference_client_tags"
-                or "llm_async_retention_hours";
+                or "llm_async_retention_hours"
+                or "kafka_external_access"
+                or "stream_connect_external_endpoints"
+                or "mcp_gateway_write_tools";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -280,6 +300,18 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>virtual_desktops_file_transfer</c></summary>
         public const string VirtualDesktopsFileTransfer = "virtual_desktops_file_transfer";
+
+        /// <summary><c>virtual_desktops_audio</c></summary>
+        public const string VirtualDesktopsAudio = "virtual_desktops_audio";
+
+        /// <summary><c>virtual_desktops_microphone</c></summary>
+        public const string VirtualDesktopsMicrophone = "virtual_desktops_microphone";
+
+        /// <summary><c>virtual_desktops_display_resize</c></summary>
+        public const string VirtualDesktopsDisplayResize = "virtual_desktops_display_resize";
+
+        /// <summary><c>virtual_desktops_drive</c></summary>
+        public const string VirtualDesktopsDrive = "virtual_desktops_drive";
 
         /// <summary><c>virtual_desktops_recording_required</c></summary>
         public const string VirtualDesktopsRecordingRequired = "virtual_desktops_recording_required";
@@ -380,8 +412,12 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
         /// <summary><c>hfctl_device_login</c></summary>
         public const string HfctlDeviceLogin = "hfctl_device_login";
 
-        /// <summary><c>airflow_custom_egress</c></summary>
-        public const string AirflowCustomEgress = "airflow_custom_egress";
+        /// <summary><c>managed_postgresql_identity_login</c></summary>
+        public const string ManagedPostgresqlIdentityLogin = "managed_postgresql_identity_login";
+
+        /// <summary><c>managed_postgresql_temporary_password_max_minutes</c></summary>
+        public const string ManagedPostgresqlTemporaryPasswordMaxMinutes =
+            "managed_postgresql_temporary_password_max_minutes";
 
         /// <summary><c>inference_overflow_federation</c></summary>
         public const string InferenceOverflowFederation = "inference_overflow_federation";
@@ -397,6 +433,15 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>llm_async_retention_hours</c></summary>
         public const string LlmAsyncRetentionHours = "llm_async_retention_hours";
+
+        /// <summary><c>kafka_external_access</c></summary>
+        public const string KafkaExternalAccess = "kafka_external_access";
+
+        /// <summary><c>stream_connect_external_endpoints</c></summary>
+        public const string StreamConnectExternalEndpoints = "stream_connect_external_endpoints";
+
+        /// <summary><c>mcp_gateway_write_tools</c></summary>
+        public const string McpGatewayWriteTools = "mcp_gateway_write_tools";
     }
 
     static SecurityPolicy IStringEnum<SecurityPolicy>.FromValue(string value) => new(value);

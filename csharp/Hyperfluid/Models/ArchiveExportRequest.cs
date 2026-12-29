@@ -14,15 +14,20 @@ public sealed partial record ArchiveExportRequest
 {
     /// <summary>
     /// Staging bucket the exported archive is written to (same Harbor).
+    /// Absent: the environment's transit space.
     /// </summary>
     [JsonPropertyName("destination_bucket_name")]
-    public required string DestinationBucketName { get; init; }
+    public string? DestinationBucketName { get; init; }
 
-    /// <summary>The <c>destination_file_name</c> property.</summary>
+    /// <summary>
+    /// Defaults to <c>&lt;bucket_name&gt;.zip</c>.
+    /// </summary>
     [JsonPropertyName("destination_file_name")]
-    public required string DestinationFileName { get; init; }
+    public string? DestinationFileName { get; init; }
 
-    /// <summary>The <c>destination_file_path</c> property.</summary>
+    /// <summary>
+    /// Path within an explicit staging bucket. Refused with transit.
+    /// </summary>
     [JsonPropertyName("destination_file_path")]
     public string? DestinationFilePath { get; init; }
 
@@ -31,6 +36,10 @@ public sealed partial record ArchiveExportRequest
     /// </summary>
     [JsonPropertyName("prefix")]
     public string? Prefix { get; init; }
+
+    /// <summary>The <c>selection</c> property.</summary>
+    [JsonPropertyName("selection")]
+    public ArchiveSelection? Selection { get; init; }
 
     /// <summary>
     /// Whether to strip the prefix from paths inside the archive.
@@ -51,6 +60,7 @@ public sealed partial record ArchiveExportRequest
         && global::Hyperfluid.Equality.Equal(DestinationFileName, other.DestinationFileName)
         && global::Hyperfluid.Equality.Equal(DestinationFilePath, other.DestinationFilePath)
         && global::Hyperfluid.Equality.Equal(Prefix, other.Prefix)
+        && global::Hyperfluid.Equality.Equal(Selection, other.Selection)
         && global::Hyperfluid.Equality.Equal(StripPrefix, other.StripPrefix)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -62,6 +72,7 @@ public sealed partial record ArchiveExportRequest
         hash.Add(global::Hyperfluid.Equality.Hash(DestinationFileName));
         hash.Add(global::Hyperfluid.Equality.Hash(DestinationFilePath));
         hash.Add(global::Hyperfluid.Equality.Hash(Prefix));
+        hash.Add(global::Hyperfluid.Equality.Hash(Selection));
         hash.Add(global::Hyperfluid.Equality.Hash(StripPrefix));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

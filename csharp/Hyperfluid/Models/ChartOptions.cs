@@ -29,19 +29,19 @@ public sealed partial record ChartOptions
     public bool? Stacked { get; init; }
 
     /// <summary>
-    /// Target line drawn on cartesian charts (issue #2959).
+    /// Target line drawn on cartesian charts.
     /// </summary>
     [JsonPropertyName("target")]
     public double? Target { get; init; }
 
     /// <summary>
-    /// Markdown body for a <c>text</c> widget (issue #2959).
+    /// Markdown body for a <c>text</c> widget.
     /// </summary>
     [JsonPropertyName("text")]
     public string? Text { get; init; }
 
     /// <summary>
-    /// KPI thresholds for a <c>stat</c> widget, ascending by <c>at</c> (issue #2959).
+    /// KPI thresholds for a <c>stat</c> widget, ascending by <c>at</c>.
     /// </summary>
     [JsonPropertyName("thresholds")]
     public IReadOnlyList<KpiThreshold>? Thresholds { get; init; }

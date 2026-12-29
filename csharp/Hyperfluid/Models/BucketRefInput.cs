@@ -10,16 +10,15 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// An env var whose value is one fact about an <c>HFBucket</c> of the app's
-/// organization, resolved by the operator at reconcile time
-/// (<c>valueFrom: {type: Bucket}</c>). The bucket must exist in the organization and
-/// the caller must hold the bucket permissions the reference amounts to
-/// (<c>bucket:read</c>, plus object read/write for the credential fields).
+/// An env var whose value is one fact about a bucket of the app's organization, resolved when the
+/// app is deployed (<c>valueFrom: {type: Bucket}</c>). The bucket must exist in the organization and the
+/// caller must hold the bucket permissions the reference amounts to (<c>bucket:read</c>, plus object
+/// read/write for the credential fields).
 /// </summary>
 public sealed partial record BucketRefInput
 {
     /// <summary>
-    /// <c>HFBucket</c> CR name in the organization namespace.
+    /// Name of the bucket in the organization.
     /// </summary>
     [JsonPropertyName("bucket_name")]
     public required string BucketName { get; init; }

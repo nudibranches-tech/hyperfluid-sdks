@@ -12,13 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One point of the consumption-over-time series, for a single model.
 /// </summary>
-/// <remarks>
-/// <c>ts</c> is the bucket timestamp (unix secs): the bucket start for History, the
-/// step end for Realtime. The bucket width is in the <c>x-usage-step-seconds</c>
-/// response header. A bucket carries one point per model that
-/// saw traffic, so the chart can draw a series per model; a model with no usage
-/// in a bucket is simply absent from it.
-/// </remarks>
 public sealed partial record ModelUsageTimePoint
 {
     /// <summary>The <c>input_tokens</c> property.</summary>

@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record UpdateDashboardRequest
 {
     /// <summary>
-    /// Attach the dashboard to a Container App (issue #4727). Omit to leave
+    /// Attach the dashboard to a Container App. Omit to leave
     /// unchanged; like the refresh interval, it cannot be cleared through this
     /// request.
     /// </summary>
@@ -29,8 +29,7 @@ public sealed partial record UpdateDashboardRequest
     public string? Name { get; init; }
 
     /// <summary>
-    /// Set to <c>Some(None)</c> semantics via a sentinel is avoided — send the new
-    /// interval, or omit to leave unchanged (issue #2958).
+    /// The new refresh interval; omit it to leave it unchanged. It cannot be cleared.
     /// </summary>
     [JsonPropertyName("refresh_interval_seconds")]
     public int? RefreshIntervalSeconds { get; init; }
@@ -40,7 +39,7 @@ public sealed partial record UpdateDashboardRequest
     public DashboardStatus? Status { get; init; }
 
     /// <summary>
-    /// Full replacement of the variable list when present (issue #2948).
+    /// Full replacement of the variable list when present.
     /// </summary>
     [JsonPropertyName("variables")]
     public IReadOnlyList<DashboardVariable>? Variables { get; init; }

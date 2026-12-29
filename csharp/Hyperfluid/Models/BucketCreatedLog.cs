@@ -52,7 +52,7 @@ public sealed partial record BucketCreatedLog
     public int? ObjectLockRetentionYears { get; init; }
 
     /// <summary>
-    /// <c>console</c> (REST) or <c>s3</c> (s0's delegated <c>CreateBucket</c>).
+    /// <c>console</c> (the console and its API) or <c>s3</c> (the S3 endpoint).
     /// </summary>
     [JsonPropertyName("origin")]
     public required string Origin { get; init; }

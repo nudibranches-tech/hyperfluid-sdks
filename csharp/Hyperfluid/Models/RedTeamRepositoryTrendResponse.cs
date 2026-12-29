@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// A repository's history: its tracked runs that stored results, newest
-/// first. Ad hoc runs never count (D9).
+/// first. Ad hoc runs never count.
 /// </summary>
 public sealed partial record RedTeamRepositoryTrendResponse
 {

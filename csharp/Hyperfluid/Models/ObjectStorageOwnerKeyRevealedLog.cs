@@ -10,23 +10,14 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Audit payload for a console-mediated reveal of a Ceph RGW tenant-owner
-/// key. The actor is the enclosing request's <c>oauth_id</c>: the caller for an
-/// externally-authenticated read, or a fixed system actor for the internal
-/// router (see <c>handlers::secrets::read_secret_value</c>'s <c>SYSTEM_REVEAL_ACTOR</c>).
+/// Audit payload for the reveal of an object-storage owner key through the console. The actor is
+/// the enclosing request's <c>oauth_id</c>.
 /// </summary>
-/// <remarks>
-/// Never carries the secret's value, key id or any other secret material —
-/// only what identifies which entry was revealed and, when resolvable, which
-/// harbor it belongs to.
-/// </remarks>
 public sealed partial record ObjectStorageOwnerKeyRevealedLog
 {
     /// <summary>
-    /// Parsed from the secret's <c>harbor-id=&lt;uuid&gt;</c> tag
-    /// (<c>harbor_binding_reconciler.rs</c>'s <c>owner_secret_id_tag</c>). <c>None</c> when
-    /// the tag is absent or unparsable — the reveal is still recorded, just
-    /// without a harbor attribution, rather than silently skipped.
+    /// The environment the key belongs to. Absent when the key does not say: the reveal is still
+    /// recorded.
     /// </summary>
     [JsonPropertyName("harbor_id")]
     public Guid? HarborId { get; init; }

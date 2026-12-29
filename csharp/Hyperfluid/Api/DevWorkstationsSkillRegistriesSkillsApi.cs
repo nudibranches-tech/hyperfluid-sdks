@@ -20,7 +20,7 @@ public interface IDevWorkstationsSkillRegistriesSkillsApi
 
     /// <summary>
     /// Add a skill to a harbor registry. The body is markdown **without** front
-    /// matter — the operator composes it when rendering the file into the pod.
+    /// matter — the platform composes it when rendering the file into the pod.
     /// </summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="registryId">The <c>registry_id</c> path parameter.</param>
@@ -41,8 +41,7 @@ public interface IDevWorkstationsSkillRegistriesSkillsApi
     );
 
     /// <summary>
-    /// Delete a skill. The registry's revision is bumped and the CR re-applied, so
-    /// the skill stops reaching attached pods on the operator's next pass.
+    /// Delete a skill.
     /// </summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="registryId">The <c>registry_id</c> path parameter.</param>

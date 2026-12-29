@@ -21,6 +21,10 @@ public sealed partial record CreateRegistryProxyRequestBody
     [JsonPropertyName("credentials_secret")]
     public string? CredentialsSecret { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
     /// <summary>The <c>mirror</c> property.</summary>
     [JsonPropertyName("mirror")]
     public MirrorBody? Mirror { get; init; }
@@ -59,6 +63,7 @@ public sealed partial record CreateRegistryProxyRequestBody
     public bool Equals(CreateRegistryProxyRequestBody? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(CredentialsSecret, other.CredentialsSecret)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Mirror, other.Mirror)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(OutboundNoProxy, other.OutboundNoProxy)
@@ -71,6 +76,7 @@ public sealed partial record CreateRegistryProxyRequestBody
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CredentialsSecret));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Mirror));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(OutboundNoProxy));

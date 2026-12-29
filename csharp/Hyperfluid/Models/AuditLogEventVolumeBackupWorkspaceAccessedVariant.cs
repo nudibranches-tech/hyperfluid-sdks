@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// A principal reached the restore points of another user's workstation through
-/// <c>volume_backup:manage_workspaces</c> (ADR-0063 D11). Recorded on every such use.
+/// <c>volume_backup:manage_workspaces</c>. Recorded on every such use.
 /// </summary>
 public sealed partial record AuditLogEventVolumeBackupWorkspaceAccessedVariant
 {

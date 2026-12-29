@@ -20,11 +20,14 @@ public readonly partial record struct AiUsagePrincipalType(string Value) : IStri
     /// <summary><c>user</c></summary>
     public static AiUsagePrincipalType User { get; } = new("user");
 
+    /// <summary><c>peer</c></summary>
+    public static AiUsagePrincipalType Peer { get; } = new("peer");
+
     /// <summary><c>unknown</c></summary>
     public static AiUsagePrincipalType Unknown { get; } = new("unknown");
 
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "api_key" or "service_account" or "user" or "unknown";
+    public bool IsKnown => Value is "api_key" or "service_account" or "user" or "peer" or "unknown";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -37,6 +40,9 @@ public readonly partial record struct AiUsagePrincipalType(string Value) : IStri
 
         /// <summary><c>user</c></summary>
         public const string User = "user";
+
+        /// <summary><c>peer</c></summary>
+        public const string Peer = "peer";
 
         /// <summary><c>unknown</c></summary>
         public const string Unknown = "unknown";

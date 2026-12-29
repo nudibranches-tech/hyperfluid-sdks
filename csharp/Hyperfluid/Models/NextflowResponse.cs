@@ -13,9 +13,8 @@ namespace Hyperfluid.Models;
 public sealed partial record NextflowResponse
 {
     /// <summary>
-    /// Whether the environment may currently accept a new run: not in
-    /// <c>Error</c> phase, and (when known - the CR is only read on the
-    /// single-item paths, never per row on the list) not being deleted.
+    /// Whether the environment may accept a new run: it is not in <c>Error</c> phase, and not being
+    /// deleted. The list does not check the deletion.
     /// </summary>
     [JsonPropertyName("accepts_runs")]
     public required bool AcceptsRuns { get; init; }

@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The configuration the guest booted with (ADR-0079 §C8), as the operator
-/// mirrors it in the CR's <c>status.applied</c>.
+/// The configuration the virtual machine booted with.
 /// </summary>
 public sealed partial record VirtualMachineAppliedDto
 {

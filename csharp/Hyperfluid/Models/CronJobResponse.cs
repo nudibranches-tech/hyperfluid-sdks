@@ -20,7 +20,7 @@ public sealed partial record CronJobResponse
     public int? ActiveDeadlineSeconds { get; init; }
 
     /// <summary>
-    /// Runs going right now. Absent until the operator has read the CronJob.
+    /// Runs going right now. Absent until the platform has read the CronJob.
     /// </summary>
     [JsonPropertyName("active_jobs")]
     public int? ActiveJobs { get; init; }

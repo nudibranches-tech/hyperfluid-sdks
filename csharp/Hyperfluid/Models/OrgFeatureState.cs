@@ -16,7 +16,7 @@ public sealed partial record OrgFeatureState
     /// Whether this deployment ships the product at all: its own Helm switch
     /// and every switch of what it requires, transitively, are on. A product
     /// that is not <c>available</c> cannot be requested (<c>FEATURE_UNAVAILABLE</c>);
-    /// one that is <c>available</c> but not <c>enabled</c> can (ADR-0077).
+    /// one that is <c>available</c> but not <c>enabled</c> can.
     /// </summary>
     [JsonPropertyName("available")]
     public required bool Available { get; init; }
@@ -31,7 +31,7 @@ public sealed partial record OrgFeatureState
 
     /// <summary>
     /// Whether the organization may ask for the product through an access
-    /// request (ADR-0077): false for a product only a platform admin turns on
+    /// request: false for a product only a platform admin turns on
     /// from the cockpit, or one that needs such a product the org lacks. The
     /// console shows no request form and no locked entry for it.
     /// </summary>

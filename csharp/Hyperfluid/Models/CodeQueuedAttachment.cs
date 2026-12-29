@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// An attachment of a queued message: its type and name, never its bytes.
+/// An attachment of a queued message: its type and name.
 /// </summary>
 public sealed partial record CodeQueuedAttachment
 {

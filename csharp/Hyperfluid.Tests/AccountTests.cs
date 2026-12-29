@@ -20,6 +20,34 @@ public class AccountTests
     }
 
     [Fact]
+    public async Task ListUsersConnectedApps()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "[{\"id\":\"hfctl\",\"sessions\":[{\"current\":true,\"id\":\"sample\",\"last_access_at\":\"2023-12-31T23:59:59.999-05:30\",\"started_at\":\"2023-12-31T23:59:59.999-05:30\"}]}]"
+        );
+        await mock.Client.Account.ListUsersConnectedAppsAsync();
+        Assert.Equal(new[] { "GET /api/v1/users/me/connected-apps" }, mock.Requests);
+    }
+
+    [Fact]
+    public async Task DisconnectMyApp()
+    {
+        using var mock = new PerseidMock(204, null, "");
+        await mock.Client.Account.DisconnectMyAppAsync("app_id");
+        Assert.Equal(new[] { "DELETE /api/v1/users/me/connected-apps/app_id" }, mock.Requests);
+    }
+
+    [Fact]
+    public async Task DeleteUserConnectedAppSession()
+    {
+        using var mock = new PerseidMock(204, null, "");
+        await mock.Client.Account.DeleteUserConnectedAppSessionAsync("app_id", "session_id");
+        Assert.Equal(new[] { "DELETE /api/v1/users/me/connected-apps/app_id/sessions/session_id" }, mock.Requests);
+    }
+
+    [Fact]
     public async Task UnlinkMyIdentityProvider()
     {
         using var mock = new PerseidMock(204, null, "");

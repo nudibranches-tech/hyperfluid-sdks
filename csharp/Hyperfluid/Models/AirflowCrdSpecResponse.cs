@@ -10,14 +10,12 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The live <c>Airflow</c> CRD spec (source of truth in K8s), including fields the
-/// DB does not cache (<c>sleep_mode</c>, the raw <c>dag_source</c> reference, egress,
-/// config overrides, task quota) plus the operator-owned <c>status</c>.
+/// The live configuration of an Airflow environment, with its runtime <c>status</c>.
 /// </summary>
 public sealed partial record AirflowCrdSpecResponse
 {
     /// <summary>
-    /// <c>airflow.cfg</c> overrides (<c>section.key</c> → value); <c>None</c> = none set.
+    /// <c>airflow.cfg</c> overrides (<c>section.key</c> → value); absent = none set.
     /// </summary>
     [JsonPropertyName("config")]
     public IReadOnlyDictionary<string, string>? Config { get; init; }
@@ -31,9 +29,9 @@ public sealed partial record AirflowCrdSpecResponse
     public string? CpuRequest { get; init; }
 
     /// <summary>
-    /// User-supplied bucket reference from <c>dag_source</c>, if any. <c>None</c> means
-    /// either "not yet resolved" or "controller-provisioned" — the resolved
-    /// name is available on the instance's <c>dag_bucket</c> (DB-cached status).
+    /// User-supplied bucket reference from <c>dag_source</c>, if any. Absent when the platform created
+    /// the bucket itself, or has not resolved it yet: the resolved name is in the instance's
+    /// <c>dag_bucket</c>.
     /// </summary>
     [JsonPropertyName("dag_bucket_ref")]
     public string? DagBucketRef { get; init; }
@@ -43,9 +41,8 @@ public sealed partial record AirflowCrdSpecResponse
     public AirflowEgressRequest? Egress { get; init; }
 
     /// <summary>
-    /// The CR's <c>metadata.generation</c> this spec was read at. Send it back as
-    /// <c>egress_generation</c> on an egress <c>PATCH</c> to have it refused with a
-    /// <c>409</c> if the spec changed in between (C30).
+    /// Generation of the spec this response was read at. Send it back as <c>egress_generation</c> on an
+    /// egress <c>PATCH</c> to have it refused with a <c>409</c> if the spec changed in between.
     /// </summary>
     [JsonPropertyName("generation")]
     public long? Generation { get; init; }
@@ -75,7 +72,7 @@ public sealed partial record AirflowCrdSpecResponse
     public required AirflowCrdStatusResponse Status { get; init; }
 
     /// <summary>
-    /// <c>count/pods</c> ceiling of the task namespace; <c>None</c> = platform default.
+    /// <c>count/pods</c> ceiling of the task namespace; absent = platform default.
     /// </summary>
     [JsonPropertyName("task_quota_max_pods")]
     public int? TaskQuotaMaxPods { get; init; }

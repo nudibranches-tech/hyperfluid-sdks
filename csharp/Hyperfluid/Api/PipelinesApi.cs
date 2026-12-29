@@ -152,7 +152,9 @@ public interface IPipelinesApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task UpdateConfigAsync(
         Guid organizationId,
         Guid pipelineId,
@@ -162,8 +164,28 @@ public interface IPipelinesApi
     );
 
     /// <summary>
+    /// Replace the egress lists attached to a pipeline, of any type. Allowed while a run is in progress.
+    /// </summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
+    /// <param name="setPipelineEgressRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task UpdateEgressAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        SetPipelineEgressRequest setPipelineEgressRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Restrict a pipeline to the platform's off-peak windows, or lift the
-    /// restriction (ADR-0084 D17).
+    /// restriction.
     /// </summary>
     /// <remarks>
     /// A separate route rather than a field of the pipeline PATCH: that body is
@@ -187,20 +209,12 @@ public interface IPipelinesApi
     );
 
     /// <summary>
-    /// Re-resolves S3 credentials for every S3 connection in the pipeline CRD and
-    /// patches the CRD <c>spec.pipelineConfig.raw</c>. Intended to be called after an
-    /// org has migrated off a legacy DataDock to the shared per-Org RGW (#2228) so
-    /// scheduled pipeline runs pick up the new credentials without operator
-    /// recreating the pipeline.
+    /// Refresh the S3 credentials of every S3 connection of a pipeline. <c>409</c> while
+    /// the pipeline has a run in progress.
     /// </summary>
     /// <remarks>
-    /// Returns:
-    /// - <c>200</c> with the per-connection backing sources on success
-    /// - <c>404</c> if neither the DB row nor the CRD for the pipeline exists
-    /// - <c>409</c> if the pipeline currently has a run in <c>Running</c> status — swapping
-    ///    creds out from under a running task would corrupt the in-flight transfer
-    /// - <c>409</c> if the pipeline's CR runs outside its environment's namespace, where
-    ///    no refresh can reach it; deleting the pipeline and creating it again can
+    /// Call it when the storage credentials of the organization changed, so that the scheduled runs use
+    /// the new ones.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
@@ -313,17 +327,10 @@ public interface IPipelinesApi
     /// <c>pending</c>).
     /// </summary>
     /// <remarks>
-    /// <para>
     /// Insert-only: a <c>(pipeline_id, pipeline_checksum, key)</c> that already exists keeps
     /// the status it has and is NOT returned, so the reply is the rows actually created
     /// and a <c>200 []</c> means every key was already there. This route cannot promote an
     /// existing ref.
-    /// </para>
-    /// <para>
-    /// On the external router the batch must name exactly one pipeline and must not be
-    /// empty — that is the resource the request is authorized against — and a body that
-    /// breaks either rule answers 422 without reaching the authorization decision.
-    /// </para>
     /// </remarks>
     /// <param name="createRefRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -354,7 +361,7 @@ public interface IPipelinesApi
     );
 
     /// <summary>
-    /// Creates a pipeline CRD using the new V2 API with discriminated union
+    /// Create a pipeline. The configuration is a union discriminated by pipeline type.
     /// </summary>
     /// <param name="createPipelineRequestV2">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -364,7 +371,9 @@ public interface IPipelinesApi
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<PipelineResponseData> CreateAsync(
         CreatePipelineRequestV2 createPipelineRequestV2,
         RequestOptions? requestOptions = null,
@@ -477,6 +486,20 @@ public interface IPipelinesApiWithRawResponse
         Guid organizationId,
         Guid pipelineId,
         UpdatePipelineConfigRequest updatePipelineConfigRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IPipelinesApi.UpdateEgressAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
+    /// <param name="setPipelineEgressRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse> UpdateEgressAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        SetPipelineEgressRequest setPipelineEgressRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -764,6 +787,22 @@ public sealed partial class PipelinesApi : IPipelinesApi
         );
 
     /// <inheritdoc/>
+    public Task UpdateEgressAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        SetPipelineEgressRequest setPipelineEgressRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        WithRawResponse.UpdateEgressAsync(
+            organizationId,
+            pipelineId,
+            setPipelineEgressRequest,
+            requestOptions,
+            cancellationToken
+        );
+
+    /// <inheritdoc/>
     public Task UpdateOffPeakAsync(
         Guid organizationId,
         Guid pipelineId,
@@ -951,6 +990,7 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
         request.AddQuery("page", options?.Page);
         request.AddQuery("limit", options?.Limit);
         request.AddQuery("search", options?.Search);
+        request.AddQuery("name", options?.Name);
         request.AddQuery("status", options?.Status);
         request.AddQuery("harbor_id", options?.HarborId);
         request.AddQuery("sort", options?.Sort);
@@ -1233,8 +1273,51 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(updatePipelineConfigRequest, HyperfluidJsonContext.Default.UpdatePipelineConfigRequest);
+        return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse> UpdateEgressAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        SetPipelineEgressRequest setPipelineEgressRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(setPipelineEgressRequest);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var pipelineIdSegment = ApiRequest.EncodePathParam(
+            "pipeline_id",
+            pipelineId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Put,
+            $"/api/v1/organizations/{organizationIdSegment}/pipelines/{pipelineIdSegment}/egress",
+            "pipelines.update_egress"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(setPipelineEgressRequest, HyperfluidJsonContext.Default.SetPipelineEgressRequest);
         return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 
@@ -1595,6 +1678,8 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("422", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(createPipelineRequestV2, HyperfluidJsonContext.Default.CreatePipelineRequestV2);
         return _transport.SendJsonAsync(

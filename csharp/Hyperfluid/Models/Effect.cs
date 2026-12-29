@@ -5,8 +5,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Whether a grant confers or withdraws access. Deny is evaluated with strict
-/// precedence: any matching deny overrides every allow (see the Rego).
+/// Whether a grant confers or withdraws access. Deny takes precedence: any matching deny overrides
+/// every allow.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<Effect>))]

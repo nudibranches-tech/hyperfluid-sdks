@@ -23,14 +23,14 @@ public sealed partial record CreateAirflowCrdRequestBody
 
     /// <summary>
     /// Name of an existing bucket (in the Harbor namespace) to use for DAG
-    /// delivery. When omitted, the operator provisions a dedicated HFBucket
-    /// <c>{name}-airflow</c> (ADR-0021 §1).
+    /// delivery. When omitted, the platform provisions a dedicated HFBucket
+    /// <c>{name}-airflow</c>.
     /// </summary>
     [JsonPropertyName("dag_bucket_ref")]
     public string? DagBucketRef { get; init; }
 
     /// <summary>
-    /// Optional description (DB-only, not stored in the CRD).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
@@ -50,16 +50,14 @@ public sealed partial record CreateAirflowCrdRequestBody
     public AirflowNodeTier? NodeTier { get; init; }
 
     /// <summary>
-    /// Name of an existing <c>ManagedPostgreSQL</c> (in the Harbor namespace) to host
-    /// Airflow's metadata DB. When omitted, the operator provisions a dedicated
-    /// <c>ManagedPostgreSQL</c>.
+    /// Name of an existing managed PostgreSQL of the environment to host Airflow's
+    /// metadata database. When omitted, a dedicated one is provisioned.
     /// </summary>
     [JsonPropertyName("postgres_ref")]
     public string? PostgresRef { get; init; }
 
     /// <summary>
-    /// Override the platform Airflow runtime image. When omitted, the
-    /// operator-default image is used.
+    /// Override the platform Airflow runtime image. When omitted, the platform's image is used.
     /// </summary>
     [JsonPropertyName("runtime_image")]
     public string? RuntimeImage { get; init; }
@@ -71,7 +69,7 @@ public sealed partial record CreateAirflowCrdRequestBody
     public bool? SleepMode { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only, not stored in the CRD).
+    /// User-defined tags.
     /// </summary>
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }
@@ -84,8 +82,7 @@ public sealed partial record CreateAirflowCrdRequestBody
     public int? TaskQuotaMaxPods { get; init; }
 
     /// <summary>
-    /// Deferrable-operator (triggerer) support. Defaults to enabled
-    /// (ADR-0019 §2).
+    /// Deferrable-operator (triggerer) support. Defaults to enabled.
     /// </summary>
     [JsonPropertyName("triggerer_enabled")]
     public bool? TriggererEnabled { get; init; }

@@ -14,27 +14,7 @@ namespace Hyperfluid.Models;
 /// <c>Option&lt;Option&lt;T&gt;&gt;</c> (the <c>double_option</c> deserializer distinguishes
 /// omitted / <c>null</c> / a value) and, like every other <c>Option&lt;Struct&gt;</c> field
 /// in this crate, render in the generated OpenAPI as
-/// <c>{"$ref": ..., "nullable": true}</c>. That shorthand is technically
-/// spec-invalid - OpenAPI 3.0 (via the JSON Reference rules it inherits)
-/// says a sibling key next to <c>$ref</c> is IGNORED, so a strict reader treats
-/// these as non-nullable, always-required refs - but it is also the only
-/// shape this crate's two client generators can BOTH consume: hey-api (the
-/// frontend) would read a <c>oneOf: [$ref, {"type": "null"}]</c> correctly as
-/// <c>T | null</c>, but progenitor (<c>hf_lib_console_api_external</c>, which
-/// <c>hf_bin_cli</c>/<c>hfctl</c> depends on) hard-panics on it -
-/// <c>not yet implemented: invalid type: null</c> in
-/// <c>progenitor-impl-0.11.2/src/to_schema.rs:560</c> - the moment a <c>oneOf</c>
-/// contains a <c>{"type": "null"}</c> branch, regardless of source (utoipa's own
-/// native derivation reaches the exact same shape with no <c>#[schema(...)]</c>
-/// override at all). There is no existing crate precedent for a *working*
-/// clearable struct field either: the same shorthand already covers ~150
-/// other <c>Option&lt;Struct&gt;</c>/<c>Option&lt;Enum&gt;</c> fields crate-wide (e.g.
-/// <c>PatchAirflowCrdRequestBody::egress</c>, <c>PatchManagedPostgresqlCrdRequestBody::pitr</c>),
-/// none of which need an explicit clearing <c>null</c>, so nobody has hit this
-/// conflict before. Left as the shorthand deliberately - see the item-3
-/// section of this round's handback for the two ways to actually unblock
-/// <c>null</c>-clearing (upgrade/patch progenitor, or a boolean <c>clear_x</c> sibling
-/// field instead of overloading <c>null</c>).
+/// <c>{"$ref": ..., "nullable": true}</c>.
 /// </summary>
 public sealed partial record PatchNextflowCrdRequestBody
 {
@@ -57,7 +37,7 @@ public sealed partial record PatchNextflowCrdRequestBody
     public MaybeUnset<string?> Config { get; init; }
 
     /// <summary>
-    /// Optional description (DB-only, not stored in the CRD).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -99,8 +79,9 @@ public sealed partial record PatchNextflowCrdRequestBody
     public MaybeUnset<NextflowStorageRequest?> Storage { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only, not stored in the CRD). At most 20, each
-    /// at most 64 characters.
+    /// User-defined tags, under the platform
+    /// tag rule: at most 20, each 1 to 64 bytes; the tags already stored are
+    /// accepted as they are.
     /// </summary>
     [JsonPropertyName("tags")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

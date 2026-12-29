@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record ForeignAirflowConnectionsResponse
 {
     /// <summary>
-    /// When the operator last saw the inventory change (RFC 3339); absent
+    /// When the platform last saw the inventory change (RFC 3339); absent
     /// until it has published one.
     /// </summary>
     [JsonPropertyName("changed_at")]
@@ -24,7 +24,7 @@ public sealed partial record ForeignAirflowConnectionsResponse
     public required IReadOnlyList<ForeignAirflowConnectionResponse> Connections { get; init; }
 
     /// <summary>
-    /// The operator capped the inventory or stopped its listing early.
+    /// The platform capped the inventory or stopped its listing early.
     /// </summary>
     [JsonPropertyName("truncated")]
     public required bool Truncated { get; init; }

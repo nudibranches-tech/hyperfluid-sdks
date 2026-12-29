@@ -6,7 +6,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// The run profile a requester chooses (<c>quick</c>, <c>standard</c>, <c>deep</c>). Also
-/// <c>RedTeamRun.spec.profile</c> ([<c>super::crd</c>]), hence <c>JsonSchema</c>.
+/// <c>RedTeamRun.spec.profile</c> (<c>crd</c>), hence <c>JsonSchema</c>.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<RedTeamProfile>))]

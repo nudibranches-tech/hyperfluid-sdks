@@ -46,8 +46,7 @@ public sealed partial record TrinoQueryCompletedLog
     public required DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// The console DB data-dock id — resolved from the URL path by the
-    /// handler, NEVER trusted from the body (Trino has no notion of it).
+    /// Id of the data dock the query ran on.
     /// </summary>
     [JsonPropertyName("data_dock_id")]
     public required Guid DataDockId { get; init; }
@@ -57,9 +56,8 @@ public sealed partial record TrinoQueryCompletedLog
     public string? ErrorCode { get; init; }
 
     /// <summary>
-    /// The Trino event, hygiene-stripped (huge plan/operator-summary/GC-stats
-    /// fields removed, warnings collapsed to <c>{code, message}</c>) but otherwise
-    /// verbatim.
+    /// The event as Trino sent it, without its largest statistics, and with warnings reduced to
+    /// <c>{code, message}</c>.
     /// </summary>
     [JsonPropertyName("event")]
     public required IReadOnlyDictionary<string, JsonNode> Event { get; init; }
@@ -110,19 +108,15 @@ public sealed partial record TrinoQueryCompletedLog
     public long? QueuedTimeMs { get; init; }
 
     /// <summary>
-    /// Always present: <c>metadata.query</c> is mandatory (see
-    /// [<c>build_trino_query_completed_log</c>]), just possibly capped. The
-    /// <c>/* hf_trace:… */</c> comment Hyperfluid's own clients attach is peeled
-    /// off into [<c>Self::client_trace_tag</c>] first, so this is the statement as
-    /// the caller wrote it.
+    /// The SQL statement as the caller wrote it, possibly shortened. The <c>/* hf_trace:… */</c> comment
+    /// Hyperfluid's own clients attach is in <c>client_trace_tag</c> instead.
     /// </summary>
     [JsonPropertyName("sql")]
     public required string Sql { get; init; }
 
     /// <summary>
-    /// [<c>hf_lib_query_engine::sql_fingerprint::sql_fingerprint_hash</c>] of the
-    /// tag-stripped statement: literals and whitespace collapsed, then hashed,
-    /// so re-runs of one dashboard query share a value to group on.
+    /// Fingerprint of the statement: literals and whitespace are ignored, so re-runs of one
+    /// dashboard query share a value to group on.
     /// </summary>
     [JsonPropertyName("sql_fingerprint")]
     public required string SqlFingerprint { get; init; }

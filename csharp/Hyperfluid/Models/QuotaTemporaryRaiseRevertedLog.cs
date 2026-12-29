@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The job ended a time-limited quota raise (ADR-0077 cycle 2, D-C2-11).
+/// The job ended a time-limited quota raise.
 /// <c>outcome</c> is <c>reverted</c> when the limit went back to what it was, <c>settled</c>
 /// when it already was, <c>needs_review</c> when someone changed it in the meantime
 /// (nothing was written; a platform administrator decides).

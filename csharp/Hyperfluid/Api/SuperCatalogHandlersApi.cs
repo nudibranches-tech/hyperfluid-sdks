@@ -62,6 +62,24 @@ public interface ISuperCatalogHandlersApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>Calls <c>PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}</c>.</summary>
+    /// <param name="dataDockId">The <c>data_dock_id</c> path parameter.</param>
+    /// <param name="catalogName">The <c>catalog_name</c> path parameter.</param>
+    /// <param name="patchDataDockCatalogRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<DataDockCatalogInfo> UpdateDataDockCatalogAsync(
+        Guid dataDockId,
+        string catalogName,
+        PatchDataDockCatalogRequest patchDataDockCatalogRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>super_catalog_handlers</c> operations, returning the status and headers of the response with its body.</summary>
@@ -97,6 +115,20 @@ public interface ISuperCatalogHandlersApiWithRawResponse
     Task<ApiResponse> DeleteDataDockCatalogAsync(
         Guid dataDockId,
         string catalogName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="ISuperCatalogHandlersApi.UpdateDataDockCatalogAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="dataDockId">The <c>data_dock_id</c> path parameter.</param>
+    /// <param name="catalogName">The <c>catalog_name</c> path parameter.</param>
+    /// <param name="patchDataDockCatalogRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<DataDockCatalogInfo>> UpdateDataDockCatalogAsync(
+        Guid dataDockId,
+        string catalogName,
+        PatchDataDockCatalogRequest patchDataDockCatalogRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -149,6 +181,27 @@ public sealed partial class SuperCatalogHandlersApi : ISuperCatalogHandlersApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     ) => WithRawResponse.DeleteDataDockCatalogAsync(dataDockId, catalogName, requestOptions, cancellationToken);
+
+    /// <inheritdoc/>
+    public async Task<DataDockCatalogInfo> UpdateDataDockCatalogAsync(
+        Guid dataDockId,
+        string catalogName,
+        PatchDataDockCatalogRequest patchDataDockCatalogRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .UpdateDataDockCatalogAsync(
+                dataDockId,
+                catalogName,
+                patchDataDockCatalogRequest,
+                requestOptions,
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 }
 
 /// <summary>The <c>super_catalog_handlers</c> operations, returning the status and headers of the response with its body.</summary>
@@ -262,5 +315,45 @@ public sealed class SuperCatalogHandlersApiWithRawResponse : ISuperCatalogHandle
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<DataDockCatalogInfo>> UpdateDataDockCatalogAsync(
+        Guid dataDockId,
+        string catalogName,
+        PatchDataDockCatalogRequest patchDataDockCatalogRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(catalogName);
+        ArgumentNullException.ThrowIfNull(patchDataDockCatalogRequest);
+
+        var dataDockIdSegment = ApiRequest.EncodePathParam(
+            "data_dock_id",
+            dataDockId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Patch,
+            $"/api/v1/data-docks/{dataDockIdSegment}/catalogs/{Uri.EscapeDataString(catalogName)}",
+            "super_catalog_handlers.update_data_dock_catalog"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(patchDataDockCatalogRequest, HyperfluidJsonContext.Default.PatchDataDockCatalogRequest);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.DataDockCatalogInfo,
+            requestOptions,
+            cancellationToken
+        );
     }
 }

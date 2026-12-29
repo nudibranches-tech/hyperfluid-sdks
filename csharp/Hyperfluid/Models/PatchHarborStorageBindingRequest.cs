@@ -13,8 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record PatchHarborStorageBindingRequest
 {
     /// <summary>
-    /// New per-tenant storage quota in GB. Enforced by RGW on the tenant
-    /// owner. Omit to leave the quota unchanged.
+    /// New per-tenant storage quota in GB. Omit to leave the quota unchanged.
     /// </summary>
     [JsonPropertyName("quota_gb")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

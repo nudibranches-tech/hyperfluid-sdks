@@ -31,7 +31,7 @@ public sealed record SecretsCountOptions
 
     /// <summary>
     /// <c>user</c> counts the secrets people created; <c>platform</c> the credentials
-    /// the operator provisions. Omitted = both. Same filters, same semantics
+    /// provisioned for platform services. Omitted = both. Same filters, same semantics
     /// as <c>list_secrets</c>'s <c>total</c>.
     /// </summary>
     public SecretOrigin? Origin { get; init; }

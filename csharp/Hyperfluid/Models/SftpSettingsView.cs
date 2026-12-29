@@ -15,7 +15,7 @@ namespace Hyperfluid.Models;
 public sealed partial record SftpSettingsView
 {
     /// <summary>
-    /// Whether this platform has a public Gateway for SFTP (ADR-0067 D9).
+    /// Whether this platform has a public Gateway for SFTP.
     /// While false, endpoints are reachable from inside the platform only and
     /// a move to <c>tcp_route</c> is refused; a zone already on <c>tcp_route</c> keeps
     /// it, unpublished. It says the Gateway is configured, not that it works:

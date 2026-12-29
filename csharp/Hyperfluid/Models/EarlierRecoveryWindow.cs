@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// What an archive a database wrote before its current one can restore, kept
-/// until <c>expires_at</c> (ADR-0047 D8).
+/// until <c>expires_at</c>.
 /// </summary>
 public sealed partial record EarlierRecoveryWindow
 {

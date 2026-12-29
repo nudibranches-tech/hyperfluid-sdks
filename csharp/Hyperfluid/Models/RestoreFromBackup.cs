@@ -14,15 +14,6 @@ namespace Hyperfluid.Models;
 /// backup, or from a source database's continuous archive, instead of
 /// initializing it empty.
 /// </summary>
-/// <remarks>
-/// Exactly one source must be named, because the two answer different
-/// questions:
-/// - <c>backup_id</c> — restore that one backup, as it was taken.
-/// - <c>source_instance_id</c> — restore that database's continuous archive. This is
-///   the route a <c>target_time</c> needs: CNPG selects the base backup itself from
-///   the target, so naming one alongside would be naming a backup CNPG may not
-///   use.
-/// </remarks>
 public sealed partial record RestoreFromBackup
 {
     /// <summary>

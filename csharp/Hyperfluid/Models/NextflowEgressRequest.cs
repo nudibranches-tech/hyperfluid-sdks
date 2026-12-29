@@ -11,23 +11,16 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Egress an environment's head and tasks are granted **on top of** the fixed
-/// platform baseline (DNS, the API server, the object store, the platform
-/// pipeline-source list). The baseline is not editable and never appears here.
+/// platform baseline (DNS, the API server, the object store): the egress lists
+/// of the environment to attach. No host is named here.
 /// </summary>
 public sealed partial record NextflowEgressRequest
 {
     /// <summary>
-    /// Names of the harbor's egress allow-lists to attach.
+    /// Names of the environment's egress lists to attach.
     /// </summary>
     [JsonPropertyName("allowlists")]
     public IReadOnlyList<string>? Allowlists { get; init; }
-
-    /// <summary>
-    /// Public FQDNs the head and tasks may reach on 443 (<c>example.com</c>,
-    /// <c>*.example.org</c>). No IP literals, no bare wildcards.
-    /// </summary>
-    [JsonPropertyName("fqdns")]
-    public IReadOnlyList<string>? Fqdns { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
@@ -39,7 +32,6 @@ public sealed partial record NextflowEgressRequest
     public bool Equals(NextflowEgressRequest? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Allowlists, other.Allowlists)
-        && global::Hyperfluid.Equality.Equal(Fqdns, other.Fqdns)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -47,7 +39,6 @@ public sealed partial record NextflowEgressRequest
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Allowlists));
-        hash.Add(global::Hyperfluid.Equality.Hash(Fqdns));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

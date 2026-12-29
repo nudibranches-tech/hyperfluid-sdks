@@ -50,11 +50,7 @@ public interface IModelServingApi
     /// The three admission inputs, read once, for the console's deploy surface.
     /// </summary>
     /// <remarks>
-    /// Deliberately open with the entitlement OFF and the budget at 0 — an org
-    /// that may not deploy still gets a 200 here describing exactly that, so the
-    /// surface can explain itself instead of rendering a dead form. Nothing here
-    /// leaks another tenant's data: it is this org's own grant plus the fleet
-    /// aggregates the Resources tab already shows.
+    /// Answers 200 even when the organization may not deploy: the body says so.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>

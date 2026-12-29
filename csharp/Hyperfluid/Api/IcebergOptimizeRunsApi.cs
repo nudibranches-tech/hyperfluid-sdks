@@ -33,20 +33,11 @@ public interface IIcebergOptimizeRunsApi
     );
 
     /// <summary>
-    /// The logs of one maintenance run, read from the collected pod stream
-    /// (ADR-0020), newest first.
+    /// The logs of one maintenance run, read from the collected pod stream, newest first.
     /// </summary>
     /// <remarks>
-    /// <para>
-    /// A run is exactly one pod, whose name it recorded when it registered, so this
-    /// route resolves <c>run → pod</c> and hands off to <c>MonitoringService::resource_logs</c>
-    /// like every other <c>/logs</c> route. The <c>pod</c> query parameter is accepted (the
-    /// shared logs parameter set) but ignored — the run already pins one pod.
-    /// </para>
-    /// <para>
-    /// The query window defaults to the run's own span, so no <c>range</c> or
-    /// <c>start</c>/<c>end</c> is needed to read an old run; supplying both overrides it.
-    /// </para>
+    /// The query window defaults to the run's own span. The <c>pod</c> query parameter is accepted but
+    /// ignored: a run is exactly one pod.
     /// </remarks>
     /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
     /// <param name="runId">The <c>run_id</c> path parameter.</param>

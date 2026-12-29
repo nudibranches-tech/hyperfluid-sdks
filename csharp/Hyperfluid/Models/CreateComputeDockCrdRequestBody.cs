@@ -14,8 +14,7 @@ public sealed partial record CreateComputeDockCrdRequestBody
 {
     /// <summary>
     /// Whether to run <c>slurmdbd</c> accounting (<c>sacct</c> history). Off by default,
-    /// and only honoured on a cluster whose operator is configured with an
-    /// accounting database (ADR-0040).
+    /// and only honoured where the platform has an accounting database.
     /// </summary>
     [JsonPropertyName("accounting_enabled")]
     public bool? AccountingEnabled { get; init; }
@@ -25,13 +24,13 @@ public sealed partial record CreateComputeDockCrdRequestBody
     public AutoSuspendInput? AutoSuspend { get; init; }
 
     /// <summary>
-    /// Optional description (DB-only, not stored in the CRD).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
     /// <summary>
-    /// When false, the operator suspends the cluster. Defaults to true.
+    /// When false, the cluster is created suspended. Defaults to true.
     /// </summary>
     [JsonPropertyName("enabled")]
     public bool? Enabled { get; init; }
@@ -47,7 +46,7 @@ public sealed partial record CreateComputeDockCrdRequestBody
     public string? HomeSize { get; init; }
 
     /// <summary>
-    /// RWX StorageClass for <c>/home</c>. Falls back to the operator default.
+    /// RWX StorageClass for <c>/home</c>. Falls back to the platform default.
     /// Under the <c>Enforced</c> volume catalogue the class must belong to a
     /// backend granted to the environment (else 422); prefer <c>volume_backend</c>.
     /// Mutually exclusive with <c>volume_backend</c>.
@@ -76,7 +75,7 @@ public sealed partial record CreateComputeDockCrdRequestBody
 
     /// <summary>
     /// Let jobs run inside their own OCI image via Pyxis/enroot
-    /// (<c>srun --container-image=...</c>). Off by default (ADR-0041).
+    /// (<c>srun --container-image=...</c>). Off by default.
     /// </summary>
     [JsonPropertyName("oci_jobs")]
     public bool? OciJobs { get; init; }
@@ -100,26 +99,24 @@ public sealed partial record CreateComputeDockCrdRequestBody
     public int? RestApiReplicas { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only, not stored in the CRD).
+    /// User-defined tags, under the platform
+    /// tag rule.
     /// </summary>
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }
 
     /// <summary>
-    /// Slinky image tag shared by all Slurm components. When omitted the
-    /// operator uses its configured default.
+    /// Slurm image tag shared by all components. When omitted, the platform uses its default.
     /// </summary>
     [JsonPropertyName("version")]
     public string? Version { get; init; }
 
     /// <summary>
-    /// Volume backend (a <c>VolumeBackend</c> id, from
-    /// <c>GET /organizations/{id}/volume-backends?product=ComputeDockHome</c>) for
-    /// <c>/home</c>, which needs <c>ReadWriteMany</c>. Absent, the platform resolves
-    /// the default when the dock is reconciled and nothing is stored. Mutually
-    /// exclusive with <c>home_storage_class</c>; <c>403</c> when the backend is not
-    /// granted to the environment, <c>422</c> when it is not ready or is not
-    /// <c>ReadWriteMany</c>.
+    /// Volume backend (a <c>VolumeBackend</c> id, from <c>GET
+    /// /organizations/{id}/volume-backends?product=ComputeDockHome</c>) for <c>/home</c>, which needs
+    /// <c>ReadWriteMany</c>. Absent, the platform chooses the default. Mutually exclusive with
+    /// <c>home_storage_class</c>; <c>403</c> when the backend is not granted to the environment, <c>422</c> when
+    /// it is not ready or is not <c>ReadWriteMany</c>.
     /// </summary>
     [JsonPropertyName("volume_backend")]
     public string? VolumeBackend { get; init; }

@@ -16,7 +16,7 @@ namespace Hyperfluid.Models;
 public sealed partial record UpdatePipelineConfigRequestGDriveVariant
 {
     /// <summary>
-    /// HFBucket CRD name (must be Ready). The destination is resolved in the
+    /// Name of the destination bucket (must be Ready). The destination is resolved in the
     /// harbor that owns the bucket, which may differ from the pipeline's.
     /// Exactly one of <c>bucket_name</c> and <c>external_destination</c> is required.
     /// </summary>
@@ -35,7 +35,7 @@ public sealed partial record UpdatePipelineConfigRequestGDriveVariant
 
     /// <summary>
     /// New cron expression or <c>"one_off"</c>. Omit to leave the schedule
-    /// unchanged; see [<c>UpdateSharePointPipelineRequest::schedule</c>] for why a
+    /// unchanged; see <c>schedule</c> for why a
     /// one-off/recurring switch is refused.
     /// </summary>
     [JsonPropertyName("schedule")]

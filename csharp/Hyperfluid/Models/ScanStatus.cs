@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Lifecycle of an image scan row (DB <c>scan_status</c> ENUM). Mirrors the
-/// <c>registry_role</c> mapping pattern (<c>sqlx::Type</c> + <c>#[sqlx(type_name = ...)]</c>).
+/// Lifecycle of an image scan.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ScanStatus>))]

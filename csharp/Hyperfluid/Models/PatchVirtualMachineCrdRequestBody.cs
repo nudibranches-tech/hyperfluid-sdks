@@ -19,7 +19,7 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     public MaybeUnset<VirtualMachineBootDiskPatch?> BootDisk { get; init; }
 
     /// <summary>
-    /// The boot order, replacing the spec's (ADR-0079 D6): <c>rootDisk</c>,
+    /// The boot order, replacing the spec's: <c>rootDisk</c>,
     /// <c>bootDisk</c>, <c>installer</c> or <c>media:&lt;name&gt;</c>, at most 5, distinct. It
     /// sets the boot precedence: boot-layout devices it leaves out still boot
     /// after it, in the built-in order. Staged. <c>[]</c> returns to the built-in
@@ -31,16 +31,21 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     public MaybeUnset<IReadOnlyList<string>?> BootOrder { get; init; }
 
     /// <summary>
-    /// Optional description (DB-only, not stored in CRD).
+    /// Optional description.
     /// </summary>
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
     public MaybeUnset<string?> Description { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<WorkloadEgress?>))]
+    public MaybeUnset<WorkloadEgress?> Egress { get; init; }
+
     /// <summary>
-    /// The ISO images attached as CD-ROMs (at most 2), replacing the spec's
-    /// (ADR-0079 D6). Staged: applied at the next restart or start, each
+    /// The ISO images attached as CD-ROMs (at most 2), replacing the spec's. Staged: applied at the next restart or start, each
     /// imported as soon as it is staged. <c>[]</c> removes them all; absent leaves
     /// them untouched. Images come from the media catalogue
     /// (<c>GET …/virtual-machines/{instance_id}/media-catalog</c>).
@@ -68,8 +73,7 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     public MaybeUnset<PlacementEditDto?> Placement { get; init; }
 
     /// <summary>
-    /// Turn port forwarding on (<c>true</c>) or off (<c>false</c>) for this VM
-    /// (ADR-0062). Absent leaves it untouched. <c>true</c> is refused with 403
+    /// Turn port forwarding on (<c>true</c>) or off (<c>false</c>) for this VM. Absent leaves it untouched. <c>true</c> is refused with 403
     /// <c>PORT_FORWARD_DISABLED</c> while the platform keeps port forwarding off.
     /// </summary>
     [JsonPropertyName("port_forward")]
@@ -101,7 +105,7 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     public MaybeUnset<bool?> Running { get; init; }
 
     /// <summary>
-    /// User-defined tags (DB-only, not stored in CRD).
+    /// User-defined tags.
     /// </summary>
     [JsonPropertyName("tags")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -126,6 +130,7 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
         && global::Hyperfluid.Equality.Equal(BootDisk, other.BootDisk)
         && global::Hyperfluid.Equality.Equal(BootOrder, other.BootOrder)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Media, other.Media)
         && global::Hyperfluid.Equality.Equal(NetworkPorts, other.NetworkPorts)
         && global::Hyperfluid.Equality.Equal(Placement, other.Placement)
@@ -144,6 +149,7 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(BootDisk));
         hash.Add(global::Hyperfluid.Equality.Hash(BootOrder));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Media));
         hash.Add(global::Hyperfluid.Equality.Hash(NetworkPorts));
         hash.Add(global::Hyperfluid.Equality.Hash(Placement));

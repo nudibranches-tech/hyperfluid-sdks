@@ -13,9 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record IcebergTableResponseData
 {
     /// <summary>
-    /// Metadata annotations copied from the CRD when <c>source = Crd</c>. The UI
-    /// surfaces well-known keys (e.g. <c>hyperfluid.nudibranches.tech/source</c>,
-    /// <c>hyperfluid.nudibranches.tech/pipeline</c>) as coloured badges.
+    /// Annotations of the table when <c>source = Crd</c>.
     /// </summary>
     [JsonPropertyName("annotations")]
     public required IReadOnlyDictionary<string, string> Annotations { get; init; }

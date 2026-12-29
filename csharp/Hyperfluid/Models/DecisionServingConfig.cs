@@ -10,8 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Decision-specific serving options. Every field is an explicit override:
-/// absent means "the platform resolves it at reconcile".
+/// Decision-specific serving options. Every field is an explicit override: an absent one takes the
+/// platform default.
 /// </summary>
 public sealed partial record DecisionServingConfig
 {

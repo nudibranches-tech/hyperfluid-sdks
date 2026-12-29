@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Per-widget result of a dashboard health check (issue #2961).
+/// Per-widget result of a dashboard health check.
 /// </summary>
 public sealed partial record WidgetHealth
 {

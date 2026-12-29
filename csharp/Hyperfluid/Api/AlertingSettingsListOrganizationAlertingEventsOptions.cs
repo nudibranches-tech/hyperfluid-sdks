@@ -11,6 +11,14 @@ namespace Hyperfluid;
 /// <summary>Query and header parameters of <see cref="AlertingSettingsApi.ListOrganizationAlertingEventsAsync"/>.</summary>
 public sealed record AlertingSettingsListOrganizationAlertingEventsOptions
 {
-    /// <summary>The <c>limit</c> query parameter.</summary>
+    /// <summary>
+    /// Page size, 50 by default and at most 500.
+    /// </summary>
     public long? Limit { get; init; }
+
+    /// <summary>
+    /// Id of the last event of the previous page: returns the events older
+    /// than it. Omit for the newest ones.
+    /// </summary>
+    public Guid? Before { get; init; }
 }

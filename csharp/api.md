@@ -9,7 +9,7 @@ paginated operation). A paginated operation returns an `AsyncPager`: awaited, it
 the properties of the response body; enumerated, every item of every page. Models are in
 [`Hyperfluid.Models`](Hyperfluid/Models).
 
-[Accept invitation](#accept-invitation) · [Access requests](#access-requests) · [Access requests access](#access-requests-access) · [Access requests access direct changes](#access-requests-access-direct-changes) · [Access requests approval rules](#access-requests-approval-rules) · [Access requests requests](#access-requests-requests) · [Account](#account) · [Agent verdicts](#agent-verdicts) · [Ai agents](#ai-agents) · [Ai agents channel limits](#ai-agents-channel-limits) · [Ai agents channels](#ai-agents-channels) · [Ai agents channels matrix](#ai-agents-channels-matrix) · [Ai agents channels slack](#ai-agents-channels-slack) · [Ai agents sessions](#ai-agents-sessions) · [Ai agents widget](#ai-agents-widget) · [Airflow connections](#airflow-connections) · [Airflow connections connections](#airflow-connections-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting matrix bots](#alerting-matrix-bots) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Argo cd](#argo-cd) · [Argo cd applications](#argo-cd-applications) · [Argo cd applications revisions](#argo-cd-applications-revisions) · [Argo cd connection](#argo-cd-connection) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Buckets objects versions](#buckets-objects-versions) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Code](#code) · [Code profiles](#code-profiles) · [Code sessions](#code-sessions) · [Code sessions access asks](#code-sessions-access-asks) · [Code sessions by name](#code-sessions-by-name) · [Code sessions files](#code-sessions-files) · [Code sessions messages](#code-sessions-messages) · [Code sessions permissions](#code-sessions-permissions) · [Code sessions questions](#code-sessions-questions) · [Code sessions queue](#code-sessions-queue) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create invitation link](#create-invitation-link) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decisions](#decisions) · [Decline invitation](#decline-invitation) · [Deferred inference](#deferred-inference) · [Deferred inference async files](#deferred-inference-async-files) · [Deferred inference async jobs](#deferred-inference-async-jobs) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat files](#dev-workstations-agent-chat-files) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress allowlists](#dev-workstations-egress-allowlists) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations files file](#dev-workstations-files-file) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations scm credential](#dev-workstations-scm-credential) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation access](#get-invitation-access) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Get signup page settings](#get-signup-page-settings) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Helm conversion](#helm-conversion) · [Helm conversion repositories](#helm-conversion-repositories) · [Helm conversion runs](#helm-conversion-runs) · [Helm conversion settings](#helm-conversion-settings) · [Hf key value caches](#hf-key-value-caches) · [Hf rabbit mqs](#hf-rabbit-mqs) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Image trust](#image-trust) · [Inventory](#inventory) · [Kafka services](#kafka-services) · [Kafka topics](#kafka-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Llm token budgets](#llm-token-budgets) · [Llm token budgets budgets](#llm-token-budgets-budgets) · [Llm token budgets budgets limits](#llm-token-budgets-budgets-limits) · [Log investigations](#log-investigations) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sq ls managed postgresqls crd](#managed-postgre-sq-ls-managed-postgresqls-crd) · [Managed postgre sq ls managed postgresqls extensions](#managed-postgre-sq-ls-managed-postgresqls-extensions) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql imports](#managed-postgresql-imports) · [Manifests](#manifests) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring hf rabbitmqs](#monitoring-hf-rabbitmqs) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Network map](#network-map) · [Network map edges](#network-map-edges) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Placement groups](#placement-groups) · [Placement groups defaults](#placement-groups-defaults) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Red team](#red-team) · [Red team findings](#red-team-findings) · [Red team repositories](#red-team-repositories) · [Red team runs](#red-team-runs) · [Red team runs coverage](#red-team-runs-coverage) · [Red team runs findings](#red-team-runs-findings) · [Red team schedules](#red-team-schedules) · [Red team settings](#red-team-settings) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Registry views proxies](#registry-views-proxies) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security](#security) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Sftp](#sftp) · [Shared models](#shared-models) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [Update invitation access](#update-invitation-access) · [User attributes](#user-attributes) · [User pools](#user-pools) · [User pools clients](#user-pools-clients) · [User pools organizations](#user-pools-organizations) · [User pools organizations invitations](#user-pools-organizations-invitations) · [User pools organizations members](#user-pools-organizations-members) · [User pools users](#user-pools-users) · [Verify signup request](#verify-signup-request) · [Virtual desktops](#virtual-desktops) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Virtual machines disks](#virtual-machines-disks) · [Volume backends](#volume-backends) · [Volume backups](#volume-backups) · [Volumes](#volumes) · [Workload security](#workload-security) · [Workload security cve policies](#workload-security-cve-policies) · [Workload security cve policies rules](#workload-security-cve-policies-rules) · [Workload security settings](#workload-security-settings) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates) · [Yggdrasil](#yggdrasil) · [Yggdrasil approval rules](#yggdrasil-approval-rules) · [Yggdrasil assist](#yggdrasil-assist) · [Yggdrasil builds](#yggdrasil-builds) · [Yggdrasil changes](#yggdrasil-changes) · [Yggdrasil changes build](#yggdrasil-changes-build) · [Yggdrasil changes describe](#yggdrasil-changes-describe) · [Yggdrasil changes instructions](#yggdrasil-changes-instructions) · [Yggdrasil changes plan](#yggdrasil-changes-plan) · [Yggdrasil changes proposal](#yggdrasil-changes-proposal) · [Yggdrasil drafts](#yggdrasil-drafts) · [Yggdrasil nodes](#yggdrasil-nodes) · [Yggdrasil products](#yggdrasil-products) · [Yggdrasil products code](#yggdrasil-products-code) · [Yggdrasil products design](#yggdrasil-products-design) · [Yggdrasil products environments](#yggdrasil-products-environments) · [Yggdrasil products releases](#yggdrasil-products-releases) · [Yggdrasil products style](#yggdrasil-products-style) · [Yggdrasil releases](#yggdrasil-releases) · [Yggdrasil runs](#yggdrasil-runs) · [Yggdrasil settings](#yggdrasil-settings) · [Yggdrasil style](#yggdrasil-style) · [Yggdrasil style versions](#yggdrasil-style-versions)
+[Accept invitation](#accept-invitation) · [Access requests](#access-requests) · [Access requests access](#access-requests-access) · [Access requests access direct changes](#access-requests-access-direct-changes) · [Access requests approval rules](#access-requests-approval-rules) · [Access requests requests](#access-requests-requests) · [Account](#account) · [Agent verdicts](#agent-verdicts) · [Ai agents](#ai-agents) · [Ai agents channel limits](#ai-agents-channel-limits) · [Ai agents channels](#ai-agents-channels) · [Ai agents channels matrix](#ai-agents-channels-matrix) · [Ai agents channels slack](#ai-agents-channels-slack) · [Ai agents sessions](#ai-agents-sessions) · [Ai agents widget](#ai-agents-widget) · [Airflow connections](#airflow-connections) · [Airflow connections connections](#airflow-connections-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rule templates](#alert-rule-templates) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting matrix bots](#alerting-matrix-bots) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Argo cd](#argo-cd) · [Argo cd applications](#argo-cd-applications) · [Argo cd applications revisions](#argo-cd-applications-revisions) · [Argo cd connection](#argo-cd-connection) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Buckets objects versions](#buckets-objects-versions) · [Buckets tags](#buckets-tags) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Code](#code) · [Code profiles](#code-profiles) · [Code sessions](#code-sessions) · [Code sessions access asks](#code-sessions-access-asks) · [Code sessions background](#code-sessions-background) · [Code sessions by name](#code-sessions-by-name) · [Code sessions files](#code-sessions-files) · [Code sessions messages](#code-sessions-messages) · [Code sessions permissions](#code-sessions-permissions) · [Code sessions questions](#code-sessions-questions) · [Code sessions queue](#code-sessions-queue) · [Code sessions subagents](#code-sessions-subagents) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create invitation link](#create-invitation-link) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decisions](#decisions) · [Decline invitation](#decline-invitation) · [Deferred inference](#deferred-inference) · [Deferred inference async files](#deferred-inference-async-files) · [Deferred inference async jobs](#deferred-inference-async-jobs) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat files](#dev-workstations-agent-chat-files) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations files file](#dev-workstations-files-file) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations scm credential](#dev-workstations-scm-credential) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Egress](#egress) · [Egress lists](#egress-lists) · [Egress lists items](#egress-lists-items) · [Egress reviews](#egress-reviews) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Flink artifacts](#flink-artifacts) · [Flink deployments](#flink-deployments) · [Flink jobs](#flink-jobs) · [Flink savepoints](#flink-savepoints) · [Flink sql](#flink-sql) · [Flink sql sessions](#flink-sql-sessions) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation access](#get-invitation-access) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Get signup page settings](#get-signup-page-settings) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Helm conversion](#helm-conversion) · [Helm conversion repositories](#helm-conversion-repositories) · [Helm conversion runs](#helm-conversion-runs) · [Helm conversion settings](#helm-conversion-settings) · [Hf key value caches](#hf-key-value-caches) · [Hf rabbit mqs](#hf-rabbit-mqs) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Image trust](#image-trust) · [Inventory](#inventory) · [Kafka accesses](#kafka-accesses) · [Kafka clients](#kafka-clients) · [Kafka clients secret](#kafka-clients-secret) · [Kafka consumer groups](#kafka-consumer-groups) · [Kafka messages](#kafka-messages) · [Kafka replication](#kafka-replication) · [Kafka schemas](#kafka-schemas) · [Kafka schemas schemas](#kafka-schemas-schemas) · [Kafka schemas schemas subjects](#kafka-schemas-schemas-subjects) · [Kafka services](#kafka-services) · [Kafka services rebalance](#kafka-services-rebalance) · [Kafka topics](#kafka-topics) · [Kafka topics live topics](#kafka-topics-live-topics) · [Kafka topics topics](#kafka-topics-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Llm token budgets](#llm-token-budgets) · [Llm token budgets budgets](#llm-token-budgets-budgets) · [Llm token budgets budgets limits](#llm-token-budgets-budgets-limits) · [Log investigations](#log-investigations) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sq ls managed postgresqls crd](#managed-postgre-sq-ls-managed-postgresqls-crd) · [Managed postgre sq ls managed postgresqls extensions](#managed-postgre-sq-ls-managed-postgresqls-extensions) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql identity login](#managed-postgresql-identity-login) · [Managed postgresql imports](#managed-postgresql-imports) · [Manifests](#manifests) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring hf rabbitmqs](#monitoring-hf-rabbitmqs) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Network map](#network-map) · [Network map edges](#network-map-edges) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Placement groups](#placement-groups) · [Placement groups defaults](#placement-groups-defaults) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Red team](#red-team) · [Red team findings](#red-team-findings) · [Red team repositories](#red-team-repositories) · [Red team runs](#red-team-runs) · [Red team runs coverage](#red-team-runs-coverage) · [Red team runs findings](#red-team-runs-findings) · [Red team schedules](#red-team-schedules) · [Red team settings](#red-team-settings) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Registry views proxies](#registry-views-proxies) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security](#security) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Security policies inference rules](#security-policies-inference-rules) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Sftp](#sftp) · [Shared models](#shared-models) · [Stream connectors](#stream-connectors) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Tags](#tags) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Tool servers](#tool-servers) · [Tool servers servers](#tool-servers-servers) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [Update invitation access](#update-invitation-access) · [User attributes](#user-attributes) · [User pools](#user-pools) · [User pools clients](#user-pools-clients) · [User pools organizations](#user-pools-organizations) · [User pools organizations invitations](#user-pools-organizations-invitations) · [User pools organizations members](#user-pools-organizations-members) · [User pools users](#user-pools-users) · [Verify signup request](#verify-signup-request) · [Virtual desktops](#virtual-desktops) · [Virtual desktops channel rules](#virtual-desktops-channel-rules) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Virtual machines disks](#virtual-machines-disks) · [Volume backends](#volume-backends) · [Volume backups](#volume-backups) · [Volumes](#volumes) · [Workload security](#workload-security) · [Workload security cve policies](#workload-security-cve-policies) · [Workload security cve policies rules](#workload-security-cve-policies-rules) · [Workload security settings](#workload-security-settings) · [Workload security vulnerabilities](#workload-security-vulnerabilities) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates) · [Yggdrasil](#yggdrasil) · [Yggdrasil approval rules](#yggdrasil-approval-rules) · [Yggdrasil assist](#yggdrasil-assist) · [Yggdrasil builds](#yggdrasil-builds) · [Yggdrasil changes](#yggdrasil-changes) · [Yggdrasil changes build](#yggdrasil-changes-build) · [Yggdrasil changes describe](#yggdrasil-changes-describe) · [Yggdrasil changes instructions](#yggdrasil-changes-instructions) · [Yggdrasil changes plan](#yggdrasil-changes-plan) · [Yggdrasil changes proposal](#yggdrasil-changes-proposal) · [Yggdrasil drafts](#yggdrasil-drafts) · [Yggdrasil nodes](#yggdrasil-nodes) · [Yggdrasil products](#yggdrasil-products) · [Yggdrasil products code](#yggdrasil-products-code) · [Yggdrasil products design](#yggdrasil-products-design) · [Yggdrasil products environments](#yggdrasil-products-environments) · [Yggdrasil products releases](#yggdrasil-products-releases) · [Yggdrasil products style](#yggdrasil-products-style) · [Yggdrasil releases](#yggdrasil-releases) · [Yggdrasil runs](#yggdrasil-runs) · [Yggdrasil settings](#yggdrasil-settings) · [Yggdrasil style](#yggdrasil-style) · [Yggdrasil style versions](#yggdrasil-style-versions)
 
 ## Accept invitation
 
@@ -87,6 +87,9 @@ the properties of the response body; enumerated, every item of every page. Model
 | Method | Request | Returns |
 | --- | --- | --- |
 | `Task<AccountOverview> client.Account.RetrieveAsync()` | `GET /api/v1/users/me/account` | [`AccountOverview`](Hyperfluid/Models/AccountOverview.cs) |
+| `Task<List<ConnectedApp>> client.Account.ListUsersConnectedAppsAsync()` | `GET /api/v1/users/me/connected-apps` | [`ConnectedApp`](Hyperfluid/Models/ConnectedApp.cs) list |
+| `Task client.Account.DisconnectMyAppAsync(string appId)` | `DELETE /api/v1/users/me/connected-apps/{app_id}` | nothing |
+| `Task client.Account.DeleteUserConnectedAppSessionAsync(string appId, string sessionId)` | `DELETE /api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}` | nothing |
 | `Task client.Account.UnlinkMyIdentityProviderAsync(string alias)` | `DELETE /api/v1/users/me/identity-providers/{alias}` | nothing |
 | `Task client.Account.UpdateUsersProfileAsync(UpdateAccountProfile updateAccountProfile)` | `PUT /api/v1/users/me/profile` | nothing |
 | `Task<List<AccountSession>> client.Account.ListUsersSessionsAsync()` | `GET /api/v1/users/me/sessions` | [`AccountSession`](Hyperfluid/Models/AccountSession.cs) list |
@@ -213,7 +216,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<RefreshAirflowDagsResponse> client.Airflows.RefreshDagsAsync(Guid organizationId, Guid instanceId)` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh` | [`RefreshAirflowDagsResponse`](Hyperfluid/Models/RefreshAirflowDagsResponse.cs) |
 | `Task<EventStream> client.Airflows.ListLogsAsync(Guid organizationId, Guid instanceId, AirflowsListLogsOptions? options)` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs` | event stream |
 | `Task client.Airflows.RestartAsync(Guid organizationId, Guid instanceId)` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart` | nothing |
-| `Task<List<AirflowResponse>> client.Airflows.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](Hyperfluid/Models/AirflowResponse.cs) list |
+| `Task<List<AirflowResponse>> client.Airflows.ListAsync(Guid organizationId, Guid harborId, AirflowsListOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](Hyperfluid/Models/AirflowResponse.cs) list |
 | `Task<AirflowResponse> client.Airflows.CreateCrdAsync(Guid organizationId, Guid harborId, CreateAirflowCrdRequestBody createAirflowCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows/crd` | [`AirflowResponse`](Hyperfluid/Models/AirflowResponse.cs) |
 
 ### Airflows pods
@@ -224,6 +227,15 @@ the properties of the response body; enumerated, every item of every page. Model
 | --- | --- | --- |
 | `Task<List<AirflowPodResponse>> client.Airflows.Pods.ListAsync(Guid organizationId, Guid instanceId)` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods` | [`AirflowPodResponse`](Hyperfluid/Models/AirflowPodResponse.cs) list |
 | `Task<EventStream> client.Airflows.Pods.ListLogsAsync(Guid organizationId, Guid instanceId, string podName, AirflowsPodsListLogsOptions? options)` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs` | event stream |
+
+## Alert rule templates
+
+[`client.AlertRuleTemplates`](Hyperfluid/Api/AlertRuleTemplatesApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<AlertRuleTemplatesResponse> client.AlertRuleTemplates.ListAsync(Guid organizationId, AlertRuleTemplatesListOptions? options)` | `GET /api/v1/organizations/{organization_id}/alert-rule-templates` | [`AlertRuleTemplatesResponse`](Hyperfluid/Models/AlertRuleTemplatesResponse.cs) |
+| `Task<AlertRuleDto> client.AlertRuleTemplates.InstantiateAsync(Guid organizationId, string templateId, InstantiateAlertRuleTemplateBody instantiateAlertRuleTemplateBody)` | `POST /api/v1/organizations/{organization_id}/alert-rule-templates/{template_id}/instantiate` | [`AlertRuleDto`](Hyperfluid/Models/AlertRuleDto.cs) |
 
 ## Alert rules
 
@@ -313,7 +325,7 @@ the properties of the response body; enumerated, every item of every page. Model
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `Task<List<AppInstanceResponse>> client.AppInstances.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances` | [`AppInstanceResponse`](Hyperfluid/Models/AppInstanceResponse.cs) list |
+| `Task<List<AppInstanceResponse>> client.AppInstances.ListAsync(Guid organizationId, Guid harborId, AppInstancesListOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances` | [`AppInstanceResponse`](Hyperfluid/Models/AppInstanceResponse.cs) list |
 | `Task<AppInstanceResponse> client.AppInstances.CreateCrdAsync(Guid organizationId, Guid harborId, CreateAppInstanceCrdRequestBody createAppInstanceCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/crd` | [`AppInstanceResponse`](Hyperfluid/Models/AppInstanceResponse.cs) |
 | `Task<AppInstanceResponse> client.AppInstances.RetrieveAsync(Guid organizationId, Guid harborId, string slug)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}` | [`AppInstanceResponse`](Hyperfluid/Models/AppInstanceResponse.cs) |
 | `Task<AppInstanceResponse> client.AppInstances.UpdateAsync(Guid organizationId, Guid harborId, string slug, PatchAppInstanceRequestBody patchAppInstanceRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}` | [`AppInstanceResponse`](Hyperfluid/Models/AppInstanceResponse.cs) |
@@ -475,7 +487,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task client.BackupTargets.DeleteCrdAsync(Guid organizationId, Guid backupTargetId)` | `DELETE /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd` | nothing |
 | `Task client.BackupTargets.UpdateCrdAsync(Guid organizationId, Guid backupTargetId, PatchBackupTargetCrdRequestBody patchBackupTargetCrdRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd` | nothing |
 | `Task<BackupTargetVolumePointsResponse> client.BackupTargets.ListVolumePointsAsync(Guid organizationId, Guid backupTargetId)` | `GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points` | [`BackupTargetVolumePointsResponse`](Hyperfluid/Models/BackupTargetVolumePointsResponse.cs) |
-| `Task<List<BackupTargetResponse>> client.BackupTargets.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets` | [`BackupTargetResponse`](Hyperfluid/Models/BackupTargetResponse.cs) list |
+| `Task<List<BackupTargetResponse>> client.BackupTargets.ListAsync(Guid organizationId, Guid harborId, BackupTargetsListOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets` | [`BackupTargetResponse`](Hyperfluid/Models/BackupTargetResponse.cs) list |
 | `Task<BackupTargetResponse> client.BackupTargets.CreateCrdAsync(Guid organizationId, Guid harborId, CreateBackupTargetCrdRequestBody createBackupTargetCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets/crd` | [`BackupTargetResponse`](Hyperfluid/Models/BackupTargetResponse.cs) |
 
 ## Bifrost
@@ -496,20 +508,23 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<List<HfBucketView>> client.Buckets.ListAsync(Guid harborId, BucketsListOptions? options)` | `GET /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](Hyperfluid/Models/HfBucketView.cs) list |
 | `Task<HfBucketView> client.Buckets.CreateAsync(Guid harborId, CreateHfBucketRequest createHfBucketRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](Hyperfluid/Models/HfBucketView.cs) |
 | `Task<HfBucketDetail> client.Buckets.RetrieveAsync(Guid harborId, string bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketDetail`](Hyperfluid/Models/HfBucketDetail.cs) |
-| `Task client.Buckets.DeleteAsync(Guid harborId, string bucketName)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | nothing |
+| `Task client.Buckets.DeleteAsync(Guid harborId, string bucketName, BucketsDeleteOptions? options)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | nothing |
 | `Task<HfBucketView> client.Buckets.UpdateAsync(Guid harborId, string bucketName, PatchHfBucketRequest patchHfBucketRequest)` | `PATCH /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketView`](Hyperfluid/Models/HfBucketView.cs) |
 | `Task<BucketArchiveOperation> client.Buckets.ArchiveExportAsync(Guid harborId, string bucketName, ArchiveExportRequest archiveExportRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-export` | [`BucketArchiveOperation`](Hyperfluid/Models/BucketArchiveOperation.cs) |
 | `Task<BucketArchiveOperation> client.Buckets.ArchiveImportAsync(Guid harborId, string bucketName, ArchiveImportRequest archiveImportRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import` | [`BucketArchiveOperation`](Hyperfluid/Models/BucketArchiveOperation.cs) |
 | `Task client.Buckets.ArchiveImportAbortMultipartAsync(Guid harborId, string bucketName, AbortMultipartUploadRequest abortMultipartUploadRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/abort-multipart` | nothing |
 | `Task client.Buckets.ArchiveImportCompleteMultipartAsync(Guid harborId, string bucketName, CompleteMultipartUploadRequest completeMultipartUploadRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/complete-multipart` | nothing |
+| `Task<ArchivePartUrls> client.Buckets.ArchiveImportPartUrlsAsync(Guid harborId, string bucketName, SignArchivePartUrlsRequest signArchivePartUrlsRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/part-urls` | [`ArchivePartUrls`](Hyperfluid/Models/ArchivePartUrls.cs) |
 | `Task<PrepareArchiveImportResponse> client.Buckets.ArchiveImportPrepareAsync(Guid harborId, string bucketName, PrepareArchiveImportRequest prepareArchiveImportRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare` | [`PrepareArchiveImportResponse`](Hyperfluid/Models/PrepareArchiveImportResponse.cs) |
+| `Task client.Buckets.DeleteArchiveImportUploadAsync(Guid harborId, string bucketName, Guid uploadOperationId)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/uploads/{upload_operation_id}` | nothing |
+| `Task<ArchiveTransitInfo> client.Buckets.ArchiveTransitAsync(Guid harborId, string bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit` | [`ArchiveTransitInfo`](Hyperfluid/Models/ArchiveTransitInfo.cs) |
 | `Task<BucketCredentials> client.Buckets.ListCredentialsAsync(Guid harborId, string bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials` | [`BucketCredentials`](Hyperfluid/Models/BucketCredentials.cs) |
 | `Task<BucketLifecycleResponse> client.Buckets.RetrieveLifecycleAsync(Guid harborId, string bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](Hyperfluid/Models/BucketLifecycleResponse.cs) |
 | `Task<BucketLifecycleResponse> client.Buckets.UpdateLifecycleAsync(Guid harborId, string bucketName, SetBucketLifecycleRequest setBucketLifecycleRequest)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](Hyperfluid/Models/BucketLifecycleResponse.cs) |
 | `Task<BucketLifecycleResponse> client.Buckets.DeleteLifecycleAsync(Guid harborId, string bucketName)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](Hyperfluid/Models/BucketLifecycleResponse.cs) |
 | `Task<BucketObjectLockResponse> client.Buckets.RetrieveObjectLockAsync(Guid harborId, string bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock` | [`BucketObjectLockResponse`](Hyperfluid/Models/BucketObjectLockResponse.cs) |
 | `Task<BucketObjectLockResponse> client.Buckets.UpdateObjectLockAsync(Guid harborId, string bucketName, SetBucketObjectLockRequest setBucketObjectLockRequest)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock` | [`BucketObjectLockResponse`](Hyperfluid/Models/BucketObjectLockResponse.cs) |
-| `Task client.Buckets.DeleteTagsAsync(Guid harborId, string bucketName)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | nothing |
+| `Task<BucketArchiveOperation> client.Buckets.CreateObjectTransferAsync(Guid harborId, string bucketName, TransferObjectsRequest transferObjectsRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers` | [`BucketArchiveOperation`](Hyperfluid/Models/BucketArchiveOperation.cs) |
 | `Task<BucketVersioningResponse> client.Buckets.RetrieveVersioningAsync(Guid harborId, string bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning` | [`BucketVersioningResponse`](Hyperfluid/Models/BucketVersioningResponse.cs) |
 | `Task<BucketVersioningResponse> client.Buckets.UpdateVersioningAsync(Guid harborId, string bucketName, SetBucketVersioningRequest setBucketVersioningRequest)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning` | [`BucketVersioningResponse`](Hyperfluid/Models/BucketVersioningResponse.cs) |
 
@@ -531,6 +546,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | --- | --- | --- |
 | `Task<BucketObjectListing> client.Buckets.Objects.ListAsync(Guid harborId, string bucketName, BucketsObjectsListOptions? options)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | [`BucketObjectListing`](Hyperfluid/Models/BucketObjectListing.cs) |
 | `Task client.Buckets.Objects.DeleteAsync(Guid harborId, string bucketName, BucketsObjectsDeleteOptions options)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | nothing |
+| `Task<BucketObjectDetails> client.Buckets.Objects.ListDetailsAsync(Guid harborId, string bucketName, BucketsObjectsListDetailsOptions options)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details` | [`BucketObjectDetails`](Hyperfluid/Models/BucketObjectDetails.cs) |
 | `Task<BinaryResponse> client.Buckets.Objects.DownloadAsync(Guid harborId, string bucketName, BucketsObjectsDownloadOptions options)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download` | streamed bytes |
 | `Task<DeletePrefixResult> client.Buckets.Objects.DeletePrefixAsync(Guid harborId, string bucketName, BucketsObjectsDeletePrefixOptions options)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/prefix` | [`DeletePrefixResult`](Hyperfluid/Models/DeletePrefixResult.cs) |
 | `Task client.Buckets.Objects.UploadAsync(Guid harborId, string bucketName, Upload body, BucketsObjectsUploadOptions options)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload` | nothing |
@@ -544,6 +560,15 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<BucketObjectVersionListing> client.Buckets.Objects.Versions.ListAsync(Guid harborId, string bucketName, BucketsObjectsVersionsListOptions? options)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions` | [`BucketObjectVersionListing`](Hyperfluid/Models/BucketObjectVersionListing.cs) |
 | `Task client.Buckets.Objects.Versions.DeleteAsync(Guid harborId, string bucketName, BucketsObjectsVersionsDeleteOptions options)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions` | nothing |
 | `Task client.Buckets.Objects.Versions.RestoreAsync(Guid harborId, string bucketName, BucketsObjectsVersionsRestoreOptions options)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions/restore` | nothing |
+
+### Buckets tags
+
+[`client.Buckets.Tags`](Hyperfluid/Api/BucketsTagsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<BucketTagsView> client.Buckets.Tags.UpdateAsync(Guid harborId, string bucketName, SetBucketTagsRequest setBucketTagsRequest)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | [`BucketTagsView`](Hyperfluid/Models/BucketTagsView.cs) |
+| `Task client.Buckets.Tags.DeleteAsync(Guid harborId, string bucketName)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | nothing |
 
 ## Changelogs
 
@@ -611,6 +636,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<CodeSessionResponse> client.Code.Sessions.UpdateAsync(Guid organizationId, Guid harborId, Guid sessionId, UpdateCodeSessionRequest updateCodeSessionRequest)` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}` | [`CodeSessionResponse`](Hyperfluid/Models/CodeSessionResponse.cs) |
 | `Task<CodeAbortResponse> client.Code.Sessions.AbortAsync(Guid organizationId, Guid harborId, Guid sessionId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/abort` | [`CodeAbortResponse`](Hyperfluid/Models/CodeAbortResponse.cs) |
 | `Task<List<AgentMode>> client.Code.Sessions.ListAgentsAsync(Guid organizationId, Guid harborId, Guid sessionId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/agents` | [`AgentMode`](Hyperfluid/Models/AgentMode.cs) list |
+| `Task<AttachmentRef> client.Code.Sessions.CreateAttachmentAsync(Guid organizationId, Guid harborId, Guid sessionId, Upload body, CodeSessionsCreateAttachmentOptions options)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments` | [`AttachmentRef`](Hyperfluid/Models/AttachmentRef.cs) |
 | `Task<CodeChanges> client.Code.Sessions.ListChangesAsync(Guid organizationId, Guid harborId, Guid sessionId, CodeSessionsListChangesOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/changes` | [`CodeChanges`](Hyperfluid/Models/CodeChanges.cs) |
 | `Task<List<CodeSlashCommand>> client.Code.Sessions.ListCommandsAsync(Guid organizationId, Guid harborId, Guid sessionId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/commands` | [`CodeSlashCommand`](Hyperfluid/Models/CodeSlashCommand.cs) list |
 | `Task client.Code.Sessions.CompactAsync(Guid organizationId, Guid harborId, Guid sessionId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/compact` | nothing |
@@ -622,6 +648,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<CodePullRequestResponse> client.Code.Sessions.PullRequestAsync(Guid organizationId, Guid harborId, Guid sessionId, CodePullRequestRequest codePullRequestRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/pull-request` | [`CodePullRequestResponse`](Hyperfluid/Models/CodePullRequestResponse.cs) |
 | `Task<CodeSessionResources> client.Code.Sessions.ListResourcesAsync(Guid organizationId, Guid harborId, Guid sessionId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources` | [`CodeSessionResources`](Hyperfluid/Models/CodeSessionResources.cs) |
 | `Task<CodeSessionResponse> client.Code.Sessions.RetryAsync(Guid organizationId, Guid harborId, Guid sessionId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry` | [`CodeSessionResponse`](Hyperfluid/Models/CodeSessionResponse.cs) |
+| `Task<CodeCommandOutput> client.Code.Sessions.RetrieveShellOutputAsync(Guid organizationId, Guid harborId, Guid sessionId, string commandId, CodeSessionsRetrieveShellOutputOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output` | [`CodeCommandOutput`](Hyperfluid/Models/CodeCommandOutput.cs) |
 
 #### Code sessions access asks
 
@@ -634,6 +661,15 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task client.Code.Sessions.AccessAsks.AcknowledgeAsync(Guid organizationId, Guid harborId, Guid sessionId, AcknowledgeCodeAccessAsksRequest acknowledgeCodeAccessAsksRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/acknowledge` | nothing |
 | `Task<CodeAccessAsk> client.Code.Sessions.AccessAsks.ApproveAsync(Guid organizationId, Guid harborId, Guid sessionId, Guid askId, ApproveCodeAccessAskRequest approveCodeAccessAskRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/approve` | [`CodeAccessAsk`](Hyperfluid/Models/CodeAccessAsk.cs) |
 | `Task<CodeAccessAsk> client.Code.Sessions.AccessAsks.DenyAsync(Guid organizationId, Guid harborId, Guid sessionId, Guid askId, DenyCodeAccessAskRequest denyCodeAccessAskRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/deny` | [`CodeAccessAsk`](Hyperfluid/Models/CodeAccessAsk.cs) |
+
+#### Code sessions background
+
+[`client.Code.Sessions.Background`](Hyperfluid/Api/CodeSessionsBackgroundApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task client.Code.Sessions.Background.CreateAsync(Guid organizationId, Guid harborId, Guid sessionId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/background` | nothing |
+| `Task client.Code.Sessions.Background.AbortAsync(Guid organizationId, Guid harborId, Guid sessionId, string commandId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/background/{command_id}/abort` | nothing |
 
 #### Code sessions by name
 
@@ -694,6 +730,15 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task client.Code.Sessions.Queue.NextAsync(Guid organizationId, Guid harborId, Guid sessionId, Guid queueId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/next` | nothing |
 | `Task client.Code.Sessions.Queue.SteerAsync(Guid organizationId, Guid harborId, Guid sessionId, Guid queueId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/steer` | nothing |
 
+#### Code sessions subagents
+
+[`client.Code.Sessions.Subagents`](Hyperfluid/Api/CodeSessionsSubagentsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task client.Code.Sessions.Subagents.AbortAsync(Guid organizationId, Guid harborId, Guid sessionId, string subagentId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/subagents/{subagent_id}/abort` | nothing |
+| `Task<List<CodeMessage>> client.Code.Sessions.Subagents.ListMessagesAsync(Guid organizationId, Guid harborId, Guid sessionId, string subagentId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/subagents/{subagent_id}/messages` | [`CodeMessage`](Hyperfluid/Models/CodeMessage.cs) list |
+
 ## Compute docks
 
 [`client.ComputeDocks`](Hyperfluid/Api/ComputeDocksApi.cs)
@@ -705,7 +750,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<ComputeDockCrdSpecResponse> client.ComputeDocks.RetrieveCrdAsync(Guid organizationId, Guid instanceId)` | `GET /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | [`ComputeDockCrdSpecResponse`](Hyperfluid/Models/ComputeDockCrdSpecResponse.cs) |
 | `Task client.ComputeDocks.DeleteCrdAsync(Guid organizationId, Guid instanceId)` | `DELETE /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | nothing |
 | `Task<PatchComputeDockCrdResponse> client.ComputeDocks.UpdateCrdAsync(Guid organizationId, Guid instanceId, PatchComputeDockCrdRequestBody patchComputeDockCrdRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | [`PatchComputeDockCrdResponse`](Hyperfluid/Models/PatchComputeDockCrdResponse.cs) |
-| `Task<List<ComputeDockResponse>> client.ComputeDocks.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks` | [`ComputeDockResponse`](Hyperfluid/Models/ComputeDockResponse.cs) list |
+| `Task<List<ComputeDockResponse>> client.ComputeDocks.ListAsync(Guid organizationId, Guid harborId, ComputeDocksListOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks` | [`ComputeDockResponse`](Hyperfluid/Models/ComputeDockResponse.cs) list |
 | `Task<ComputeDockResponse> client.ComputeDocks.CreateCrdAsync(Guid organizationId, Guid harborId, CreateComputeDockCrdRequestBody createComputeDockCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks/crd` | [`ComputeDockResponse`](Hyperfluid/Models/ComputeDockResponse.cs) |
 
 ## Console config
@@ -728,7 +773,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<ContainerAppResponse> client.ContainerApps.UpdateAsync(Guid organizationId, Guid appId, PatchContainerAppRequestBody patchContainerAppRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}` | [`ContainerAppResponse`](Hyperfluid/Models/ContainerAppResponse.cs) |
 | `Task<EventStream> client.ContainerApps.ListLogsAsync(Guid organizationId, Guid appId)` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs` | event stream |
 | `Task<CustomDomainAvailabilityResponse> client.ContainerApps.CheckCustomDomainAvailabilityAsync(Guid organizationId, ContainerAppsCheckCustomDomainAvailabilityOptions options)` | `GET /api/v1/organizations/{organization_id}/custom-domains/availability` | [`CustomDomainAvailabilityResponse`](Hyperfluid/Models/CustomDomainAvailabilityResponse.cs) |
-| `Task<List<ContainerAppResponse>> client.ContainerApps.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](Hyperfluid/Models/ContainerAppResponse.cs) list |
+| `Task<List<ContainerAppResponse>> client.ContainerApps.ListAsync(Guid organizationId, Guid harborId, ContainerAppsListOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](Hyperfluid/Models/ContainerAppResponse.cs) list |
 | `Task<ContainerAppPlatformUrlResponse> client.ContainerApps.RetrievePlatformUrlAsync(Guid organizationId, Guid harborId, ContainerAppsRetrievePlatformUrlOptions options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformUrlResponse`](Hyperfluid/Models/ContainerAppPlatformUrlResponse.cs) |
 | `Task<TestImagePullResponse> client.ContainerApps.TestImagePullAsync(Guid organizationId, Guid harborId, TestImagePullRequestBody testImagePullRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](Hyperfluid/Models/TestImagePullResponse.cs) |
 | `Task<ListExternalNetworksResponse> client.ContainerApps.ListOrgHarborExternalNetworksAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks` | [`ListExternalNetworksResponse`](Hyperfluid/Models/ListExternalNetworksResponse.cs) |
@@ -1055,18 +1100,6 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<DevWorkstationAuditStatus> client.DevWorkstationsAudit.RetrieveDevWorkstationAuditAsync(Guid id)` | `GET /api/dev/workstations/{id}/audit` | [`DevWorkstationAuditStatus`](Hyperfluid/Models/DevWorkstationAuditStatus.cs) |
 | `Task<List<DevWorkstationTranscriptEntry>> client.DevWorkstationsAudit.ListDevWorkstationAuditTranscriptAsync(Guid id, DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions? options)` | `GET /api/dev/workstations/{id}/audit/transcript` | [`DevWorkstationTranscriptEntry`](Hyperfluid/Models/DevWorkstationTranscriptEntry.cs) list |
 
-## Dev workstations egress allowlists
-
-[`client.DevWorkstationsEgressAllowlists`](Hyperfluid/Api/DevWorkstationsEgressAllowlistsApi.cs)
-
-| Method | Request | Returns |
-| --- | --- | --- |
-| `Task<List<EgressAllowlistResponse>> client.DevWorkstationsEgressAllowlists.ListDevHarborEgressAllowlistsAsync(Guid harborId)` | `GET /api/dev/harbors/{harbor_id}/egress-allowlists` | [`EgressAllowlistResponse`](Hyperfluid/Models/EgressAllowlistResponse.cs) list |
-| `Task<EgressAllowlistResponse> client.DevWorkstationsEgressAllowlists.CreateDevHarborEgressAllowlistAsync(Guid harborId, CreateOrUpdateEgressAllowlistRequest createOrUpdateEgressAllowlistRequest)` | `POST /api/dev/harbors/{harbor_id}/egress-allowlists` | [`EgressAllowlistResponse`](Hyperfluid/Models/EgressAllowlistResponse.cs) |
-| `Task<EgressAllowlistResponse> client.DevWorkstationsEgressAllowlists.RetrieveDevHarborEgressAllowlistAsync(Guid harborId, string name)` | `GET /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | [`EgressAllowlistResponse`](Hyperfluid/Models/EgressAllowlistResponse.cs) |
-| `Task<EgressAllowlistResponse> client.DevWorkstationsEgressAllowlists.UpdateDevHarborEgressAllowlistAsync(Guid harborId, string name, CreateOrUpdateEgressAllowlistRequest createOrUpdateEgressAllowlistRequest)` | `PUT /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | [`EgressAllowlistResponse`](Hyperfluid/Models/EgressAllowlistResponse.cs) |
-| `Task client.DevWorkstationsEgressAllowlists.DeleteDevHarborEgressAllowlistAsync(Guid harborId, string name)` | `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | nothing |
-
 ## Dev workstations egress flows
 
 [`client.DevWorkstationsEgressFlows`](Hyperfluid/Api/DevWorkstationsEgressFlowsApi.cs)
@@ -1214,6 +1247,55 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<DomainVerificationResponse> client.DomainVerifications.RotateTokenOrganizationDomainAsync(Guid organizationId, Guid id)` | `POST /api/v1/organizations/{organization_id}/domains/{id}/rotate-token` | [`DomainVerificationResponse`](Hyperfluid/Models/DomainVerificationResponse.cs) |
 | `Task<DomainVerificationResponse> client.DomainVerifications.VerifyNowOrganizationDomainAsync(Guid organizationId, Guid id)` | `POST /api/v1/organizations/{organization_id}/domains/{id}/verify-now` | [`DomainVerificationResponse`](Hyperfluid/Models/DomainVerificationResponse.cs) |
 
+## Egress
+
+[`client.Egress`](Hyperfluid/Api/EgressApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<OrganizationEgressResponse> client.Egress.GetOrganizationEgressAsync(Guid organizationId)` | `GET /api/v1/organizations/{organization_id}/egress` | [`OrganizationEgressResponse`](Hyperfluid/Models/OrganizationEgressResponse.cs) |
+| `Task<OrganizationEgressResponse> client.Egress.SetOrganizationEgressAsync(Guid organizationId, SetOrganizationEgressRequest setOrganizationEgressRequest)` | `PUT /api/v1/organizations/{organization_id}/egress` | [`OrganizationEgressResponse`](Hyperfluid/Models/OrganizationEgressResponse.cs) |
+| `Task<ExplainEgressResponse> client.Egress.RetrieveExplainAsync(Guid organizationId, EgressRetrieveExplainOptions? options)` | `GET /api/v1/organizations/{organization_id}/egress/explain` | [`ExplainEgressResponse`](Hyperfluid/Models/ExplainEgressResponse.cs) |
+| `Task<EgressModeResponse> client.Egress.RetrieveModeAsync(Guid organizationId)` | `GET /api/v1/organizations/{organization_id}/egress/mode` | [`EgressModeResponse`](Hyperfluid/Models/EgressModeResponse.cs) |
+| `Task<OrganizationEgressResponse> client.Egress.AcceptOfferAsync(Guid organizationId, string platformRule, AcceptEgressOfferRequest acceptEgressOfferRequest)` | `POST /api/v1/organizations/{organization_id}/egress/offers/{platform_rule}/accept` | [`OrganizationEgressResponse`](Hyperfluid/Models/OrganizationEgressResponse.cs) |
+| `Task<HarborEgressResponse> client.Egress.GetHarborEgressAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress` | [`HarborEgressResponse`](Hyperfluid/Models/HarborEgressResponse.cs) |
+| `Task<HarborEgressResponse> client.Egress.SetHarborEgressAsync(Guid organizationId, Guid harborId, SetHarborEgressRequest setHarborEgressRequest)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress` | [`HarborEgressResponse`](Hyperfluid/Models/HarborEgressResponse.cs) |
+| `Task<List<DroppedDestinationDto>> client.Egress.ListDroppedAsync(Guid organizationId, Guid harborId, EgressListDroppedOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/dropped` | [`DroppedDestinationDto`](Hyperfluid/Models/DroppedDestinationDto.cs) list |
+| `Task<List<EgressManagerDto>> client.Egress.ListManagersAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/managers` | [`EgressManagerDto`](Hyperfluid/Models/EgressManagerDto.cs) list |
+
+### Egress lists
+
+[`client.Egress.Lists`](Hyperfluid/Api/EgressListsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<List<EgressListDto>> client.Egress.Lists.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists` | [`EgressListDto`](Hyperfluid/Models/EgressListDto.cs) list |
+| `Task<EgressListDto> client.Egress.Lists.CreateAsync(Guid organizationId, Guid harborId, CreateEgressListRequest createEgressListRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists` | [`EgressListDto`](Hyperfluid/Models/EgressListDto.cs) |
+| `Task<EgressListDto> client.Egress.Lists.RetrieveAsync(Guid organizationId, Guid harborId, string listName)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | [`EgressListDto`](Hyperfluid/Models/EgressListDto.cs) |
+| `Task<EgressListDto> client.Egress.Lists.UpdateAsync(Guid organizationId, Guid harborId, string listName, UpdateEgressListRequest updateEgressListRequest)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | [`EgressListDto`](Hyperfluid/Models/EgressListDto.cs) |
+| `Task client.Egress.Lists.DeleteAsync(Guid organizationId, Guid harborId, string listName)` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | nothing |
+| `Task<EgressListImpactResponse> client.Egress.Lists.RetrieveImpactAsync(Guid organizationId, Guid harborId, string listName)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/impact` | [`EgressListImpactResponse`](Hyperfluid/Models/EgressListImpactResponse.cs) |
+
+#### Egress lists items
+
+[`client.Egress.Lists.Items`](Hyperfluid/Api/EgressListsItemsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<EgressItemDto> client.Egress.Lists.Items.CreateAsync(Guid organizationId, Guid harborId, string listName, AddEgressItemRequest addEgressItemRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/items` | [`EgressItemDto`](Hyperfluid/Models/EgressItemDto.cs) |
+| `Task client.Egress.Lists.Items.DeleteAsync(Guid organizationId, Guid harborId, string listName, string itemKey)` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/items/{item_key}` | nothing |
+
+### Egress reviews
+
+[`client.Egress.Reviews`](Hyperfluid/Api/EgressReviewsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<List<EgressReviewItemDto>> client.Egress.Reviews.ListAsync(Guid organizationId, EgressReviewsListOptions? options)` | `GET /api/v1/organizations/{organization_id}/egress/reviews` | [`EgressReviewItemDto`](Hyperfluid/Models/EgressReviewItemDto.cs) list |
+| `Task<EgressItemDto> client.Egress.Reviews.AcceptAsync(Guid organizationId, Guid harborId, string listName, string itemKey, AcceptEgressItemRequest acceptEgressItemRequest)` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/accept` | [`EgressItemDto`](Hyperfluid/Models/EgressItemDto.cs) |
+| `Task<EgressItemDto> client.Egress.Reviews.EscalateAsync(Guid organizationId, Guid harborId, string listName, string itemKey, EscalateEgressItemRequest escalateEgressItemRequest)` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/escalate` | [`EgressItemDto`](Hyperfluid/Models/EgressItemDto.cs) |
+| `Task<EgressItemDto> client.Egress.Reviews.RefuseAsync(Guid organizationId, Guid harborId, string listName, string itemKey, RefuseEgressItemRequest refuseEgressItemRequest)` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/refuse` | [`EgressItemDto`](Hyperfluid/Models/EgressItemDto.cs) |
+
 ## Faker create schema
 
 [`client.FakerCreateSchema`](Hyperfluid/Api/FakerCreateSchemaApi.cs)
@@ -1309,6 +1391,70 @@ the properties of the response body; enumerated, every item of every page. Model
 | Method | Request | Returns |
 | --- | --- | --- |
 | `Task<FakerTableOverview> client.FakerUpdateTable.UpdateDataContainerFakerTableAsync(Guid dataContainerId, Guid tableId, UpdateFakerTableRequest updateFakerTableRequest)` | `PUT /api/v1/data-containers/faker/{data_container_id}/tables/{table_id}` | [`FakerTableOverview`](Hyperfluid/Models/FakerTableOverview.cs) |
+
+## Flink artifacts
+
+[`client.FlinkArtifacts`](Hyperfluid/Api/FlinkArtifactsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task client.FlinkArtifacts.DeleteAsync(Guid artifactId)` | `DELETE /api/v1/flink-artifacts/{artifact_id}` | nothing |
+| `AsyncPager<FlinkArtifactsListPage, FlinkArtifactResponse> client.FlinkArtifacts.ListAsync(Guid orgId, Guid harborId, FlinkArtifactsListOptions? options)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-artifacts` | pages of [`FlinkArtifactsPage`](Hyperfluid/Models/FlinkArtifactsPage.cs), every [`FlinkArtifactResponse`](Hyperfluid/Models/FlinkArtifactResponse.cs) |
+| `Task<FlinkArtifactResponse> client.FlinkArtifacts.UploadAsync(Guid orgId, Guid harborId, FlinkArtifactsUploadBody body)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-artifacts` | [`FlinkArtifactResponse`](Hyperfluid/Models/FlinkArtifactResponse.cs) |
+
+## Flink deployments
+
+[`client.FlinkDeployments`](Hyperfluid/Api/FlinkDeploymentsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<FlinkHfDeploymentResponse> client.FlinkDeployments.RetrieveAsync(Guid deploymentId)` | `GET /api/v1/flink-deployments/{deployment_id}` | [`FlinkHfDeploymentResponse`](Hyperfluid/Models/FlinkHfDeploymentResponse.cs) |
+| `Task client.FlinkDeployments.DeleteAsync(Guid deploymentId)` | `DELETE /api/v1/flink-deployments/{deployment_id}` | nothing |
+| `Task<FlinkHfDeploymentResponse> client.FlinkDeployments.UpdateAsync(Guid deploymentId, UpdateFlinkHfDeploymentRequest updateFlinkHfDeploymentRequest)` | `PATCH /api/v1/flink-deployments/{deployment_id}` | [`FlinkHfDeploymentResponse`](Hyperfluid/Models/FlinkHfDeploymentResponse.cs) |
+| `Task<FlinkHfDeploymentResponse> client.FlinkDeployments.CreateActionAsync(Guid deploymentId, FlinkDeploymentActionRequest flinkDeploymentActionRequest)` | `POST /api/v1/flink-deployments/{deployment_id}/actions` | [`FlinkHfDeploymentResponse`](Hyperfluid/Models/FlinkHfDeploymentResponse.cs) |
+| `AsyncPager<FlinkDeploymentsListPage, FlinkHfDeploymentResponse> client.FlinkDeployments.ListAsync(Guid orgId, Guid harborId, FlinkDeploymentsListOptions? options)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-deployments` | pages of [`FlinkHfDeploymentsPage`](Hyperfluid/Models/FlinkHfDeploymentsPage.cs), every [`FlinkHfDeploymentResponse`](Hyperfluid/Models/FlinkHfDeploymentResponse.cs) |
+| `Task<FlinkHfDeploymentResponse> client.FlinkDeployments.CreateAsync(Guid orgId, Guid harborId, CreateFlinkHfDeploymentRequest createFlinkHfDeploymentRequest)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-deployments` | [`FlinkHfDeploymentResponse`](Hyperfluid/Models/FlinkHfDeploymentResponse.cs) |
+
+## Flink jobs
+
+[`client.FlinkJobs`](Hyperfluid/Api/FlinkJobsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<FlinkJobResponse> client.FlinkJobs.RetrieveFlinkDeploymentJobAsync(Guid deploymentId)` | `GET /api/v1/flink-deployments/{deployment_id}/job` | [`FlinkJobResponse`](Hyperfluid/Models/FlinkJobResponse.cs) |
+| `Task<FlinkCheckpointsResponse> client.FlinkJobs.ListFlinkDeploymentJobCheckpointsAsync(Guid deploymentId)` | `GET /api/v1/flink-deployments/{deployment_id}/job/checkpoints` | [`FlinkCheckpointsResponse`](Hyperfluid/Models/FlinkCheckpointsResponse.cs) |
+| `Task<FlinkJobGraph> client.FlinkJobs.RetrieveFlinkDeploymentJobGraphAsync(Guid deploymentId)` | `GET /api/v1/flink-deployments/{deployment_id}/job/graph` | [`FlinkJobGraph`](Hyperfluid/Models/FlinkJobGraph.cs) |
+
+## Flink savepoints
+
+[`client.FlinkSavepoints`](Hyperfluid/Api/FlinkSavepointsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<FlinkHfDeploymentResponse> client.FlinkSavepoints.RestoreFlinkDeploymentAsync(Guid deploymentId, RestoreFlinkHfDeploymentRequest restoreFlinkHfDeploymentRequest)` | `POST /api/v1/flink-deployments/{deployment_id}/restore` | [`FlinkHfDeploymentResponse`](Hyperfluid/Models/FlinkHfDeploymentResponse.cs) |
+| `AsyncPager<FlinkSavepointsListFlinkDeploymentSavepointsPage, FlinkHfSavepointResponse> client.FlinkSavepoints.ListFlinkDeploymentSavepointsAsync(Guid deploymentId, FlinkSavepointsListFlinkDeploymentSavepointsOptions? options)` | `GET /api/v1/flink-deployments/{deployment_id}/savepoints` | pages of [`FlinkHfSavepointsPage`](Hyperfluid/Models/FlinkHfSavepointsPage.cs), every [`FlinkHfSavepointResponse`](Hyperfluid/Models/FlinkHfSavepointResponse.cs) |
+| `Task<FlinkHfSavepointResponse> client.FlinkSavepoints.CreateFlinkDeploymentSavepointAsync(Guid deploymentId, TriggerFlinkHfSavepointRequest triggerFlinkHfSavepointRequest)` | `POST /api/v1/flink-deployments/{deployment_id}/savepoints` | [`FlinkHfSavepointResponse`](Hyperfluid/Models/FlinkHfSavepointResponse.cs) |
+| `Task client.FlinkSavepoints.DeleteAsync(Guid savepointId)` | `DELETE /api/v1/flink-savepoints/{savepoint_id}` | nothing |
+
+## Flink sql
+
+[`client.FlinkSql`](Hyperfluid/Api/FlinkSqlApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<FlinkSqlCatalogsResponse> client.FlinkSql.ListFlinkDeploymentSqlCatalogsAsync(Guid deploymentId)` | `GET /api/v1/flink-deployments/{deployment_id}/sql/catalogs` | [`FlinkSqlCatalogsResponse`](Hyperfluid/Models/FlinkSqlCatalogsResponse.cs) |
+| `Task<FlinkHfDeploymentResponse> client.FlinkSql.SqlDeployFlinkDeploymentAsync(Guid deploymentId, DeployFlinkSqlJobRequest deployFlinkSqlJobRequest)` | `POST /api/v1/flink-deployments/{deployment_id}/sql/deploy` | [`FlinkHfDeploymentResponse`](Hyperfluid/Models/FlinkHfDeploymentResponse.cs) |
+
+### Flink sql sessions
+
+[`client.FlinkSql.Sessions`](Hyperfluid/Api/FlinkSqlSessionsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<OpenFlinkSqlSessionResponse> client.FlinkSql.Sessions.CreateAsync(Guid deploymentId)` | `POST /api/v1/flink-deployments/{deployment_id}/sql/sessions` | [`OpenFlinkSqlSessionResponse`](Hyperfluid/Models/OpenFlinkSqlSessionResponse.cs) |
+| `Task client.FlinkSql.Sessions.CloseAsync(Guid deploymentId, Guid sessionId)` | `DELETE /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}` | nothing |
+| `Task<FlinkSqlResultsResponse> client.FlinkSql.Sessions.ListOperationResultsAsync(Guid deploymentId, Guid sessionId, Guid operationId, FlinkSqlSessionsListOperationResultsOptions? options)` | `GET /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}/operations/{operation_id}/results` | [`FlinkSqlResultsResponse`](Hyperfluid/Models/FlinkSqlResultsResponse.cs) |
+| `Task<ExecuteFlinkSqlStatementResponse> client.FlinkSql.Sessions.CreateStatementAsync(Guid deploymentId, Guid sessionId, ExecuteFlinkSqlStatementRequest executeFlinkSqlStatementRequest)` | `POST /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}/statements` | [`ExecuteFlinkSqlStatementResponse`](Hyperfluid/Models/ExecuteFlinkSqlStatementResponse.cs) |
 
 ## Forgejo runners
 
@@ -1460,7 +1606,7 @@ the properties of the response body; enumerated, every item of every page. Model
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `Task<List<HfKeyValueCacheResponse>> client.HfKeyValueCaches.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](Hyperfluid/Models/HfKeyValueCacheResponse.cs) list |
+| `Task<List<HfKeyValueCacheResponse>> client.HfKeyValueCaches.ListAsync(Guid organizationId, Guid harborId, HfKeyValueCachesListOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](Hyperfluid/Models/HfKeyValueCacheResponse.cs) list |
 | `Task<HfKeyValueCacheResponse> client.HfKeyValueCaches.CreateCrdAsync(Guid organizationId, Guid harborId, CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](Hyperfluid/Models/HfKeyValueCacheResponse.cs) |
 | `Task<HfKeyValueCacheResponse> client.HfKeyValueCaches.RetrieveAsync(Guid organizationId, Guid cacheId)` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}` | [`HfKeyValueCacheResponse`](Hyperfluid/Models/HfKeyValueCacheResponse.cs) |
 | `Task<HfKeyValueCacheCrdSpecResponse> client.HfKeyValueCaches.RetrieveCrdAsync(Guid organizationId, Guid cacheId)` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | [`HfKeyValueCacheCrdSpecResponse`](Hyperfluid/Models/HfKeyValueCacheCrdSpecResponse.cs) |
@@ -1473,7 +1619,7 @@ the properties of the response body; enumerated, every item of every page. Model
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `Task<List<HfRabbitMqResponse>> client.HfRabbitMqs.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs` | [`HfRabbitMqResponse`](Hyperfluid/Models/HfRabbitMqResponse.cs) list |
+| `Task<List<HfRabbitMqResponse>> client.HfRabbitMqs.ListAsync(Guid organizationId, Guid harborId, HfRabbitMqsListOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs` | [`HfRabbitMqResponse`](Hyperfluid/Models/HfRabbitMqResponse.cs) list |
 | `Task<HfRabbitMqResponse> client.HfRabbitMqs.CreateCrdAsync(Guid organizationId, Guid harborId, CreateHfRabbitMqCrdRequestBody createHfRabbitMqCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs/crd` | [`HfRabbitMqResponse`](Hyperfluid/Models/HfRabbitMqResponse.cs) |
 | `Task<HfRabbitMqResponse> client.HfRabbitMqs.RetrieveAsync(Guid organizationId, Guid rabbitmqId)` | `GET /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}` | [`HfRabbitMqResponse`](Hyperfluid/Models/HfRabbitMqResponse.cs) |
 | `Task<HfRabbitMqCrdSpecResponse> client.HfRabbitMqs.RetrieveCrdAsync(Guid organizationId, Guid rabbitmqId)` | `GET /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/crd` | [`HfRabbitMqCrdSpecResponse`](Hyperfluid/Models/HfRabbitMqCrdSpecResponse.cs) |
@@ -1487,7 +1633,7 @@ the properties of the response body; enumerated, every item of every page. Model
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `Task<DataContainerOverview> client.IcebergCreateIcebergDataContainer.CreateIcebergDataContainerAsync(CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody)` | `POST /api/v1/data-containers/iceberg` | [`DataContainerOverview`](Hyperfluid/Models/DataContainerOverview.cs) |
+| `Task<DataContainerOverview> client.IcebergCreateIcebergDataContainer.CreateIcebergDataContainerAsync(CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody)` (deprecated) | `POST /api/v1/data-containers/iceberg` | [`DataContainerOverview`](Hyperfluid/Models/DataContainerOverview.cs) |
 
 ## Iceberg create schema
 
@@ -1623,6 +1769,100 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<OrgHomeResponse> client.Inventory.RetrieveOrganizationOverviewAsync(Guid organizationId, InventoryRetrieveOrganizationOverviewOptions? options)` | `GET /api/v1/organizations/{organization_id}/overview` | [`OrgHomeResponse`](Hyperfluid/Models/OrgHomeResponse.cs) |
 | `Task<OrgResourcesResponse> client.Inventory.ListOrganizationResourcesAsync(Guid organizationId, InventoryListOrganizationResourcesOptions? options)` | `GET /api/v1/organizations/{organization_id}/resources` | [`OrgResourcesResponse`](Hyperfluid/Models/OrgResourcesResponse.cs) |
 
+## Kafka accesses
+
+[`client.KafkaAccesses`](Hyperfluid/Api/KafkaAccessesApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<KafkaHfAccessResponse> client.KafkaAccesses.RetrieveAsync(Guid accessId)` | `GET /api/v1/kafka-accesses/{access_id}` | [`KafkaHfAccessResponse`](Hyperfluid/Models/KafkaHfAccessResponse.cs) |
+| `Task client.KafkaAccesses.DeleteAsync(Guid accessId)` | `DELETE /api/v1/kafka-accesses/{access_id}` | nothing |
+| `Task<KafkaHfAccessResponse> client.KafkaAccesses.UpdateAsync(Guid accessId, UpdateKafkaHfAccessRequest updateKafkaHfAccessRequest)` | `PATCH /api/v1/kafka-accesses/{access_id}` | [`KafkaHfAccessResponse`](Hyperfluid/Models/KafkaHfAccessResponse.cs) |
+| `AsyncPager<KafkaAccessesListKafkaServiceAccessesPage, KafkaHfAccessResponse> client.KafkaAccesses.ListKafkaServiceAccessesAsync(Guid kafkaServiceId, KafkaAccessesListKafkaServiceAccessesOptions? options)` | `GET /api/v1/kafka-services/{kafka_service_id}/accesses` | pages of [`KafkaHfAccessesPage`](Hyperfluid/Models/KafkaHfAccessesPage.cs), every [`KafkaHfAccessResponse`](Hyperfluid/Models/KafkaHfAccessResponse.cs) |
+| `Task<KafkaHfAccessResponse> client.KafkaAccesses.CreateKafkaServiceAccessAsync(Guid kafkaServiceId, CreateKafkaHfAccessRequest createKafkaHfAccessRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/accesses` | [`KafkaHfAccessResponse`](Hyperfluid/Models/KafkaHfAccessResponse.cs) |
+
+## Kafka clients
+
+[`client.KafkaClients`](Hyperfluid/Api/KafkaClientsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<KafkaHfClientResponse> client.KafkaClients.RetrieveAsync(Guid clientId)` | `GET /api/v1/kafka-clients/{client_id}` | [`KafkaHfClientResponse`](Hyperfluid/Models/KafkaHfClientResponse.cs) |
+| `Task client.KafkaClients.DeleteAsync(Guid clientId)` | `DELETE /api/v1/kafka-clients/{client_id}` | nothing |
+| `Task<KafkaHfClientResponse> client.KafkaClients.UpdateAsync(Guid clientId, UpdateKafkaHfClientRequest updateKafkaHfClientRequest)` | `PATCH /api/v1/kafka-clients/{client_id}` | [`KafkaHfClientResponse`](Hyperfluid/Models/KafkaHfClientResponse.cs) |
+| `Task<KafkaClientConnectionInfo> client.KafkaClients.RetrieveConnectionInfoAsync(Guid clientId)` | `GET /api/v1/kafka-clients/{client_id}/connection-info` | [`KafkaClientConnectionInfo`](Hyperfluid/Models/KafkaClientConnectionInfo.cs) |
+| `AsyncPager<KafkaClientsListKafkaServiceClientsPage, KafkaHfClientResponse> client.KafkaClients.ListKafkaServiceClientsAsync(Guid kafkaServiceId, KafkaClientsListKafkaServiceClientsOptions? options)` | `GET /api/v1/kafka-services/{kafka_service_id}/clients` | pages of [`KafkaHfClientsPage`](Hyperfluid/Models/KafkaHfClientsPage.cs), every [`KafkaHfClientResponse`](Hyperfluid/Models/KafkaHfClientResponse.cs) |
+| `Task<KafkaHfClientResponse> client.KafkaClients.CreateKafkaServiceClientAsync(Guid kafkaServiceId, CreateKafkaHfClientRequest createKafkaHfClientRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/clients` | [`KafkaHfClientResponse`](Hyperfluid/Models/KafkaHfClientResponse.cs) |
+
+### Kafka clients secret
+
+[`client.KafkaClients.Secret`](Hyperfluid/Api/KafkaClientsSecretApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<KafkaHfClientSecretResponse> client.KafkaClients.Secret.RevealAsync(Guid clientId)` | `POST /api/v1/kafka-clients/{client_id}/secret/reveal` | [`KafkaHfClientSecretResponse`](Hyperfluid/Models/KafkaHfClientSecretResponse.cs) |
+| `Task client.KafkaClients.Secret.RotateAsync(Guid clientId)` | `POST /api/v1/kafka-clients/{client_id}/secret/rotate` | nothing |
+
+## Kafka consumer groups
+
+[`client.KafkaConsumerGroups`](Hyperfluid/Api/KafkaConsumerGroupsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `AsyncPager<KafkaConsumerGroupsListKafkaServiceConsumerGroupsPage, KafkaConsumerGroupSummary> client.KafkaConsumerGroups.ListKafkaServiceConsumerGroupsAsync(Guid kafkaServiceId, KafkaConsumerGroupsListKafkaServiceConsumerGroupsOptions? options)` | `GET /api/v1/kafka-services/{kafka_service_id}/consumer-groups` | pages of [`KafkaConsumerGroupsPage`](Hyperfluid/Models/KafkaConsumerGroupsPage.cs), every [`KafkaConsumerGroupSummary`](Hyperfluid/Models/KafkaConsumerGroupSummary.cs) |
+| `Task<KafkaConsumerGroupDetail> client.KafkaConsumerGroups.RetrieveKafkaServiceConsumerGroupAsync(Guid kafkaServiceId, string groupId)` | `GET /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}` | [`KafkaConsumerGroupDetail`](Hyperfluid/Models/KafkaConsumerGroupDetail.cs) |
+| `Task client.KafkaConsumerGroups.DeleteKafkaServiceConsumerGroupAsync(Guid kafkaServiceId, string groupId)` | `DELETE /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}` | nothing |
+| `Task<ResetKafkaConsumerGroupOffsetsResponse> client.KafkaConsumerGroups.OffsetsResetKafkaServiceConsumerGroupAsync(Guid kafkaServiceId, string groupId, ResetKafkaConsumerGroupOffsetsRequest resetKafkaConsumerGroupOffsetsRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}/offsets/reset` | [`ResetKafkaConsumerGroupOffsetsResponse`](Hyperfluid/Models/ResetKafkaConsumerGroupOffsetsResponse.cs) |
+
+## Kafka messages
+
+[`client.KafkaMessages`](Hyperfluid/Api/KafkaMessagesApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `AsyncPager<KafkaMessagesListKafkaServiceLiveTopicMessagesPage, KafkaMessage> client.KafkaMessages.ListKafkaServiceLiveTopicMessagesAsync(Guid kafkaServiceId, string topicName, KafkaMessagesListKafkaServiceLiveTopicMessagesOptions options)` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/messages` | pages of [`KafkaMessagesPage`](Hyperfluid/Models/KafkaMessagesPage.cs), every [`KafkaMessage`](Hyperfluid/Models/KafkaMessage.cs) |
+| `Task<ProduceKafkaMessageResponse> client.KafkaMessages.CreateKafkaServiceLiveTopicMessageAsync(Guid kafkaServiceId, string topicName, ProduceKafkaMessageRequest produceKafkaMessageRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/messages` | [`ProduceKafkaMessageResponse`](Hyperfluid/Models/ProduceKafkaMessageResponse.cs) |
+
+## Kafka replication
+
+[`client.KafkaReplication`](Hyperfluid/Api/KafkaReplicationApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<KafkaHfReplicationResponse> client.KafkaReplication.RetrieveAsync(Guid replicationId)` | `GET /api/v1/kafka-replications/{replication_id}` | [`KafkaHfReplicationResponse`](Hyperfluid/Models/KafkaHfReplicationResponse.cs) |
+| `Task client.KafkaReplication.DeleteAsync(Guid replicationId)` | `DELETE /api/v1/kafka-replications/{replication_id}` | nothing |
+| `Task<KafkaHfReplicationResponse> client.KafkaReplication.UpdateAsync(Guid replicationId, UpdateKafkaHfReplicationRequest updateKafkaHfReplicationRequest)` | `PATCH /api/v1/kafka-replications/{replication_id}` | [`KafkaHfReplicationResponse`](Hyperfluid/Models/KafkaHfReplicationResponse.cs) |
+| `AsyncPager<KafkaReplicationListPage, KafkaHfReplicationResponse> client.KafkaReplication.ListAsync(Guid orgId, Guid harborId, KafkaReplicationListOptions? options)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-replications` | pages of [`KafkaHfReplicationsPage`](Hyperfluid/Models/KafkaHfReplicationsPage.cs), every [`KafkaHfReplicationResponse`](Hyperfluid/Models/KafkaHfReplicationResponse.cs) |
+| `Task<KafkaHfReplicationResponse> client.KafkaReplication.CreateAsync(Guid orgId, Guid harborId, CreateKafkaHfReplicationRequest createKafkaHfReplicationRequest)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-replications` | [`KafkaHfReplicationResponse`](Hyperfluid/Models/KafkaHfReplicationResponse.cs) |
+
+## Kafka schemas
+
+[`client.KafkaSchemas`](Hyperfluid/Api/KafkaSchemasApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<KafkaTopicSchemasResponse> client.KafkaSchemas.ListKafkaServiceLiveTopicSchemasAsync(Guid kafkaServiceId, string topicName)` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/schemas` | [`KafkaTopicSchemasResponse`](Hyperfluid/Models/KafkaTopicSchemasResponse.cs) |
+
+### Kafka schemas schemas
+
+[`client.KafkaSchemas.Schemas`](Hyperfluid/Api/KafkaSchemasSchemasApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Kafka schemas schemas subjects
+
+[`client.KafkaSchemas.Schemas.Subjects`](Hyperfluid/Api/KafkaSchemasSchemasSubjectsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<KafkaSchemaSubjectsResponse> client.KafkaSchemas.Schemas.Subjects.ListAsync(Guid kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects` | [`KafkaSchemaSubjectsResponse`](Hyperfluid/Models/KafkaSchemaSubjectsResponse.cs) |
+| `Task<KafkaSchemaCompatibilityResponse> client.KafkaSchemas.Schemas.Subjects.UpdateCompatibilityAsync(Guid kafkaServiceId, string subject, SetKafkaSchemaCompatibilityRequest setKafkaSchemaCompatibilityRequest)` | `PUT /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/compatibility` | [`KafkaSchemaCompatibilityResponse`](Hyperfluid/Models/KafkaSchemaCompatibilityResponse.cs) |
+| `Task<KafkaSchemaCompatibilityCheckResponse> client.KafkaSchemas.Schemas.Subjects.CheckKafkaCompatibilityAsync(Guid kafkaServiceId, string subject, CheckKafkaSchemaCompatibilityRequest checkKafkaSchemaCompatibilityRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/compatibility-check` | [`KafkaSchemaCompatibilityCheckResponse`](Hyperfluid/Models/KafkaSchemaCompatibilityCheckResponse.cs) |
+| `Task<KafkaSchemaVersionsResponse> client.KafkaSchemas.Schemas.Subjects.ListVersionsAsync(Guid kafkaServiceId, string subject)` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions` | [`KafkaSchemaVersionsResponse`](Hyperfluid/Models/KafkaSchemaVersionsResponse.cs) |
+| `Task<RegisterKafkaSchemaResponse> client.KafkaSchemas.Schemas.Subjects.CreateVersionAsync(Guid kafkaServiceId, string subject, RegisterKafkaSchemaRequest registerKafkaSchemaRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions` | [`RegisterKafkaSchemaResponse`](Hyperfluid/Models/RegisterKafkaSchemaResponse.cs) |
+| `Task<KafkaSchemaResponse> client.KafkaSchemas.Schemas.Subjects.RetrieveVersionAsync(Guid kafkaServiceId, string subject, string version)` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions/{version}` | [`KafkaSchemaResponse`](Hyperfluid/Models/KafkaSchemaResponse.cs) |
+
 ## Kafka services
 
 [`client.KafkaServices`](Hyperfluid/Api/KafkaServicesApi.cs)
@@ -1632,11 +1872,22 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<KafkaHfServiceResponse> client.KafkaServices.RetrieveAsync(Guid kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}` | [`KafkaHfServiceResponse`](Hyperfluid/Models/KafkaHfServiceResponse.cs) |
 | `Task client.KafkaServices.DeleteKafkaHfServiceAsync(Guid kafkaServiceId)` | `DELETE /api/v1/kafka-services/{kafka_service_id}` | nothing |
 | `Task<KafkaHfServiceResponse> client.KafkaServices.UpdateAsync(Guid kafkaServiceId, UpdateKafkaHfServiceRequest updateKafkaHfServiceRequest)` | `PATCH /api/v1/kafka-services/{kafka_service_id}` | [`KafkaHfServiceResponse`](Hyperfluid/Models/KafkaHfServiceResponse.cs) |
-| `Task<BinaryResponse> client.KafkaServices.RetrieveLastBundleAsync(Guid kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/last-bundle` | streamed bytes |
-| `Task<KafkaMetadata> client.KafkaServices.RetrieveMetadataAsync(Guid kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/metadata` | [`KafkaMetadata`](Hyperfluid/Models/KafkaMetadata.cs) |
-| `Task<List<KafkaHfServiceResponse>> client.KafkaServices.ListAsync(Guid orgId, Guid harborId, KafkaServicesListOptions? options)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServiceResponse`](Hyperfluid/Models/KafkaHfServiceResponse.cs) list |
+| `Task<KafkaClusterCaResponse> client.KafkaServices.RetrieveClusterCaAsync(Guid kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca` | [`KafkaClusterCaResponse`](Hyperfluid/Models/KafkaClusterCaResponse.cs) |
+| `Task<KafkaMetadata> client.KafkaServices.RetrieveMetadataAsync(Guid kafkaServiceId)` (deprecated) | `GET /api/v1/kafka-services/{kafka_service_id}/metadata` | [`KafkaMetadata`](Hyperfluid/Models/KafkaMetadata.cs) |
+| `Task<KafkaNodePoolMigrationResponse> client.KafkaServices.NodePoolMigrationAsync(Guid kafkaServiceId)` | `POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration` | [`KafkaNodePoolMigrationResponse`](Hyperfluid/Models/KafkaNodePoolMigrationResponse.cs) |
+| `AsyncPager<KafkaServicesListPage, KafkaHfServiceResponse> client.KafkaServices.ListAsync(Guid orgId, Guid harborId, KafkaServicesListOptions? options)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | pages of [`KafkaHfServicesPage`](Hyperfluid/Models/KafkaHfServicesPage.cs), every [`KafkaHfServiceResponse`](Hyperfluid/Models/KafkaHfServiceResponse.cs) |
 | `Task<KafkaHfServiceResponse> client.KafkaServices.CreateAsync(Guid orgId, Guid harborId, CreateKafkaHfServiceRequest createKafkaHfServiceRequest)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServiceResponse`](Hyperfluid/Models/KafkaHfServiceResponse.cs) |
 | `Task client.KafkaServices.DeleteKafkaHfServiceByHarborAsync(Guid orgId, Guid harborId, Guid kafkaServiceId)` | `DELETE /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services/{kafka_service_id}` | nothing |
+
+### Kafka services rebalance
+
+[`client.KafkaServices.Rebalance`](Hyperfluid/Api/KafkaServicesRebalanceApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<KafkaRebalanceResponse> client.KafkaServices.Rebalance.RetrieveAsync(Guid kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/rebalance` | [`KafkaRebalanceResponse`](Hyperfluid/Models/KafkaRebalanceResponse.cs) |
+| `Task<KafkaRebalanceResponse> client.KafkaServices.Rebalance.CreateAsync(Guid kafkaServiceId)` | `POST /api/v1/kafka-services/{kafka_service_id}/rebalance` | [`KafkaRebalanceResponse`](Hyperfluid/Models/KafkaRebalanceResponse.cs) |
+| `Task<KafkaRebalanceResponse> client.KafkaServices.Rebalance.ApproveAsync(Guid kafkaServiceId, ApproveKafkaRebalanceRequest approveKafkaRebalanceRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/rebalance/approve` | [`KafkaRebalanceResponse`](Hyperfluid/Models/KafkaRebalanceResponse.cs) |
 
 ## Kafka topics
 
@@ -1644,11 +1895,29 @@ the properties of the response body; enumerated, every item of every page. Model
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `Task<List<KafkaHfTopicResponse>> client.KafkaTopics.ListKafkaServiceTopicsAsync(Guid kafkaServiceId, KafkaTopicsListKafkaServiceTopicsOptions? options)` | `GET /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](Hyperfluid/Models/KafkaHfTopicResponse.cs) list |
-| `Task<KafkaHfTopicResponse> client.KafkaTopics.CreateKafkaServiceTopicAsync(Guid kafkaServiceId, CreateKafkaHfTopicRequest createKafkaHfTopicRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](Hyperfluid/Models/KafkaHfTopicResponse.cs) |
-| `Task<KafkaHfTopicResponse> client.KafkaTopics.RetrieveKafkaServiceTopicAsync(Guid kafkaServiceId, Guid topicId)` | `GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](Hyperfluid/Models/KafkaHfTopicResponse.cs) |
-| `Task client.KafkaTopics.DeleteKafkaServiceTopicAsync(Guid kafkaServiceId, Guid topicId)` | `DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | nothing |
-| `Task<KafkaHfTopicResponse> client.KafkaTopics.UpdateKafkaServiceTopicAsync(Guid kafkaServiceId, Guid topicId, UpdateKafkaHfTopicRequest updateKafkaHfTopicRequest)` | `PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](Hyperfluid/Models/KafkaHfTopicResponse.cs) |
+| `Task<KafkaBrokerOverview> client.KafkaTopics.RetrieveKafkaServiceBrokerAsync(Guid kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/broker` | [`KafkaBrokerOverview`](Hyperfluid/Models/KafkaBrokerOverview.cs) |
+
+### Kafka topics live topics
+
+[`client.KafkaTopics.LiveTopics`](Hyperfluid/Api/KafkaTopicsLiveTopicsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `AsyncPager<KafkaTopicsLiveTopicsListPage, KafkaLiveTopic> client.KafkaTopics.LiveTopics.ListAsync(Guid kafkaServiceId, KafkaTopicsLiveTopicsListOptions? options)` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics` | pages of [`KafkaLiveTopicsPage`](Hyperfluid/Models/KafkaLiveTopicsPage.cs), every [`KafkaLiveTopic`](Hyperfluid/Models/KafkaLiveTopic.cs) |
+| `Task<KafkaHfTopicResponse> client.KafkaTopics.LiveTopics.AdoptAsync(Guid kafkaServiceId, string topicName)` | `POST /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/adopt` | [`KafkaHfTopicResponse`](Hyperfluid/Models/KafkaHfTopicResponse.cs) |
+| `Task<KafkaTopicConfigsResponse> client.KafkaTopics.LiveTopics.ListConfigsAsync(Guid kafkaServiceId, string topicName)` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/configs` | [`KafkaTopicConfigsResponse`](Hyperfluid/Models/KafkaTopicConfigsResponse.cs) |
+
+### Kafka topics topics
+
+[`client.KafkaTopics.Topics`](Hyperfluid/Api/KafkaTopicsTopicsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<List<KafkaHfTopicResponse>> client.KafkaTopics.Topics.ListAsync(Guid kafkaServiceId, KafkaTopicsTopicsListOptions? options)` | `GET /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](Hyperfluid/Models/KafkaHfTopicResponse.cs) list |
+| `Task<KafkaHfTopicResponse> client.KafkaTopics.Topics.CreateAsync(Guid kafkaServiceId, CreateKafkaHfTopicRequest createKafkaHfTopicRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](Hyperfluid/Models/KafkaHfTopicResponse.cs) |
+| `Task<KafkaHfTopicResponse> client.KafkaTopics.Topics.RetrieveAsync(Guid kafkaServiceId, Guid topicId)` | `GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](Hyperfluid/Models/KafkaHfTopicResponse.cs) |
+| `Task client.KafkaTopics.Topics.DeleteAsync(Guid kafkaServiceId, Guid topicId)` | `DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | nothing |
+| `Task<KafkaHfTopicResponse> client.KafkaTopics.Topics.UpdateAsync(Guid kafkaServiceId, Guid topicId, UpdateKafkaHfTopicRequest updateKafkaHfTopicRequest)` | `PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](Hyperfluid/Models/KafkaHfTopicResponse.cs) |
 
 ## List identity providers
 
@@ -1750,7 +2019,7 @@ the properties of the response body; enumerated, every item of every page. Model
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `Task<List<ManagedPostgresqlResponse>> client.ManagedPostgreSqLs.Harbors.ManagedPostgresqls.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](Hyperfluid/Models/ManagedPostgresqlResponse.cs) list |
+| `Task<List<ManagedPostgresqlResponse>> client.ManagedPostgreSqLs.Harbors.ManagedPostgresqls.ListAsync(Guid organizationId, Guid harborId, ManagedPostgreSqLsHarborsManagedPostgresqlsListOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](Hyperfluid/Models/ManagedPostgresqlResponse.cs) list |
 | `Task<ManagedPostgresqlResponse> client.ManagedPostgreSqLs.Harbors.ManagedPostgresqls.CreateCrdAsync(Guid organizationId, Guid harborId, CreateManagedPostgresqlCrdRequestBody createManagedPostgresqlCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](Hyperfluid/Models/ManagedPostgresqlResponse.cs) |
 
 ### Managed postgre sq ls managed postgresqls
@@ -1807,6 +2076,18 @@ the properties of the response body; enumerated, every item of every page. Model
 | `AsyncPager<ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage, ManagedPostgresqlBackupResponse> client.ManagedPostgresqlBackups.ListOrganizationManagedPostgresqlBackupsAsync(Guid organizationId, Guid managedPostgresqlId, ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions? options)` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups` | pages of [`ManagedPostgresqlBackupsPage`](Hyperfluid/Models/ManagedPostgresqlBackupsPage.cs), every [`ManagedPostgresqlBackupResponse`](Hyperfluid/Models/ManagedPostgresqlBackupResponse.cs) |
 | `Task<ManagedPostgresqlBackupResponse> client.ManagedPostgresqlBackups.CreateCrdAsync(Guid organizationId, Guid managedPostgresqlId, CreateManagedPostgresqlBackupCrdRequestBody createManagedPostgresqlBackupCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd` | [`ManagedPostgresqlBackupResponse`](Hyperfluid/Models/ManagedPostgresqlBackupResponse.cs) |
 
+## Managed postgresql identity login
+
+[`client.ManagedPostgresqlIdentityLogin`](Hyperfluid/Api/ManagedPostgresqlIdentityLoginApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<IdentityLoginInfo> client.ManagedPostgresqlIdentityLogin.RetrieveOrganizationManagedPostgresqlIdentityLoginAsync(Guid organizationId, Guid instanceId)` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login` | [`IdentityLoginInfo`](Hyperfluid/Models/IdentityLoginInfo.cs) |
+| `Task<IdentityLoginInfo> client.ManagedPostgresqlIdentityLogin.UpdateOrganizationManagedPostgresqlIdentityLoginEnrollmentAsync(Guid organizationId, Guid instanceId, EnrollIdentityLoginRequest enrollIdentityLoginRequest)` | `PUT /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/enrollment` | [`IdentityLoginInfo`](Hyperfluid/Models/IdentityLoginInfo.cs) |
+| `Task client.ManagedPostgresqlIdentityLogin.DeleteOrganizationManagedPostgresqlIdentityLoginEnrollmentAsync(Guid organizationId, Guid instanceId)` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/enrollment` | nothing |
+| `Task<IdentityLoginInfo> client.ManagedPostgresqlIdentityLogin.UpdateOrganizationManagedPostgresqlIdentityLoginPasswordAsync(Guid organizationId, Guid instanceId, IssueTemporaryPasswordRequest issueTemporaryPasswordRequest)` | `PUT /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/password` | [`IdentityLoginInfo`](Hyperfluid/Models/IdentityLoginInfo.cs) |
+| `Task client.ManagedPostgresqlIdentityLogin.RevokeManagedPostgresqlTemporaryPasswordAsync(Guid organizationId, Guid instanceId, ManagedPostgresqlIdentityLoginRevokeManagedPostgresqlTemporaryPasswordOptions? options)` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/password` | nothing |
+
 ## Managed postgresql imports
 
 [`client.ManagedPostgresqlImports`](Hyperfluid/Api/ManagedPostgresqlImportsApi.cs)
@@ -1859,6 +2140,9 @@ the properties of the response body; enumerated, every item of every page. Model
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `Task<ResourceLogsResponse> client.Monitoring.ListFlinkDeploymentLogsAsync(Guid deploymentId, MonitoringListFlinkDeploymentLogsOptions? options)` | `GET /api/v1/flink-deployments/{deployment_id}/logs` | [`ResourceLogsResponse`](Hyperfluid/Models/ResourceLogsResponse.cs) |
+| `Task<ResourceMetricsResponse> client.Monitoring.ListFlinkDeploymentMetricsAsync(Guid deploymentId, MonitoringListFlinkDeploymentMetricsOptions? options)` | `GET /api/v1/flink-deployments/{deployment_id}/metrics` | [`ResourceMetricsResponse`](Hyperfluid/Models/ResourceMetricsResponse.cs) |
+| `Task<ResourceMetricsResponse> client.Monitoring.ListKafkaReplicationMetricsAsync(Guid replicationId, MonitoringListKafkaReplicationMetricsOptions? options)` | `GET /api/v1/kafka-replications/{replication_id}/metrics` | [`ResourceMetricsResponse`](Hyperfluid/Models/ResourceMetricsResponse.cs) |
 | `Task<ResourceMetricsResponse> client.Monitoring.ListAiAgentMetricsAsync(Guid organizationId, Guid agentId, MonitoringListAiAgentMetricsOptions? options)` | `GET /api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics` | [`ResourceMetricsResponse`](Hyperfluid/Models/ResourceMetricsResponse.cs) |
 | `Task<ResourceLogsResponse> client.Monitoring.ListAirflowLogsAsync(Guid organizationId, Guid instanceId, MonitoringListAirflowLogsOptions? options)` | `GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs` | [`ResourceLogsResponse`](Hyperfluid/Models/ResourceLogsResponse.cs) |
 | `Task<ResourceLogsResponse> client.Monitoring.ListLogsAsync(Guid organizationId, MonitoringListLogsOptions? options)` | `GET /api/v1/organizations/{organization_id}/monitoring/logs` | [`ResourceLogsResponse`](Hyperfluid/Models/ResourceLogsResponse.cs) |
@@ -2013,7 +2297,7 @@ the properties of the response body; enumerated, every item of every page. Model
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `Task<List<NextflowResponse>> client.Nextflow.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows` | [`NextflowResponse`](Hyperfluid/Models/NextflowResponse.cs) list |
+| `Task<List<NextflowResponse>> client.Nextflow.ListAsync(Guid organizationId, Guid harborId, NextflowListOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows` | [`NextflowResponse`](Hyperfluid/Models/NextflowResponse.cs) list |
 | `Task<NextflowResponse> client.Nextflow.CreateCrdAsync(Guid organizationId, Guid harborId, CreateNextflowCrdRequestBody createNextflowCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/crd` | [`NextflowResponse`](Hyperfluid/Models/NextflowResponse.cs) |
 | `Task<NextflowDefaultsResponse> client.Nextflow.ListDefaultsAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/defaults` | [`NextflowDefaultsResponse`](Hyperfluid/Models/NextflowDefaultsResponse.cs) |
 | `Task<NextflowResponse> client.Nextflow.RetrieveAsync(Guid organizationId, Guid nextflowId)` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}` | [`NextflowResponse`](Hyperfluid/Models/NextflowResponse.cs) |
@@ -2226,6 +2510,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task client.Pipelines.UpdateAsync(Guid organizationId, Guid pipelineId, UpdatePipelineRequest updatePipelineRequest)` | `PATCH /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | nothing |
 | `Task<PipelineEditableConfig> client.Pipelines.RetrieveConfigAsync(Guid organizationId, Guid pipelineId)` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config` | [`PipelineEditableConfig`](Hyperfluid/Models/PipelineEditableConfig.cs) |
 | `Task client.Pipelines.UpdateConfigAsync(Guid organizationId, Guid pipelineId, UpdatePipelineConfigRequest updatePipelineConfigRequest)` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config` | nothing |
+| `Task client.Pipelines.UpdateEgressAsync(Guid organizationId, Guid pipelineId, SetPipelineEgressRequest setPipelineEgressRequest)` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress` | nothing |
 | `Task client.Pipelines.UpdateOffPeakAsync(Guid organizationId, Guid pipelineId, SetPipelineOffPeakRequest setPipelineOffPeakRequest)` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak` | nothing |
 | `Task<RefreshCredentialsSummary> client.Pipelines.RefreshCredentialsAsync(Guid organizationId, Guid pipelineId)` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials` | [`RefreshCredentialsSummary`](Hyperfluid/Models/RefreshCredentialsSummary.cs) |
 | `Task<string> client.Pipelines.CountPipelineRefsAsync(Guid organizationId, Guid pipelineId, PipelinesCountPipelineRefsOptions? options)` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refs` | text |
@@ -2280,7 +2565,7 @@ the properties of the response body; enumerated, every item of every page. Model
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `Task<DataContainerOverview> client.PostgresqlCreatePostgresqlDataContainer.CreatePostgresqlDataContainerAsync(CreatePostgresqlDataContainerRequestBody createPostgresqlDataContainerRequestBody)` | `POST /api/v1/data-containers/postgresql` | [`DataContainerOverview`](Hyperfluid/Models/DataContainerOverview.cs) |
+| `Task<DataContainerOverview> client.PostgresqlCreatePostgresqlDataContainer.CreatePostgresqlDataContainerAsync(CreatePostgresqlDataContainerRequestBody createPostgresqlDataContainerRequestBody)` (deprecated) | `POST /api/v1/data-containers/postgresql` | [`DataContainerOverview`](Hyperfluid/Models/DataContainerOverview.cs) |
 
 ## Postgresql get postgresql data container
 
@@ -2463,6 +2748,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<RegistryProxiesResponse> client.RegistryViews.Proxies.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies` | [`RegistryProxiesResponse`](Hyperfluid/Models/RegistryProxiesResponse.cs) |
 | `Task<RegistryProxyResponse> client.RegistryViews.Proxies.CreateAsync(Guid organizationId, Guid harborId, CreateRegistryProxyRequestBody createRegistryProxyRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies` | [`RegistryProxyResponse`](Hyperfluid/Models/RegistryProxyResponse.cs) |
 | `Task client.RegistryViews.Proxies.DeleteAsync(Guid organizationId, Guid harborId, string upstream)` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}` | nothing |
+| `Task<RegistryProxyResponse> client.RegistryViews.Proxies.UpdateAsync(Guid organizationId, Guid harborId, string upstream, PatchRegistryProxyRequestBody patchRegistryProxyRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}` | [`RegistryProxyResponse`](Hyperfluid/Models/RegistryProxyResponse.cs) |
 | `Task<RegistryProxyImagesResponse> client.RegistryViews.Proxies.ListImagesAsync(Guid organizationId, Guid harborId, string upstream)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}/images` | [`RegistryProxyImagesResponse`](Hyperfluid/Models/RegistryProxyImagesResponse.cs) |
 
 ## Resend invitation
@@ -2570,6 +2856,15 @@ the properties of the response body; enumerated, every item of every page. Model
 | --- | --- | --- |
 | `Task<OrgSecurityPoliciesResponse> client.SecurityPolicies.ListAsync(Guid organizationId)` | `GET /api/v1/orgs/{organization_id}/security-policies` | [`OrgSecurityPoliciesResponse`](Hyperfluid/Models/OrgSecurityPoliciesResponse.cs) |
 
+### Security policies inference rules
+
+[`client.SecurityPolicies.InferenceRules`](Hyperfluid/Api/SecurityPoliciesInferenceRulesApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<InferenceRulesView> client.SecurityPolicies.InferenceRules.RetrieveAsync(Guid organizationId)` | `GET /api/v1/orgs/{organization_id}/security-policies/inference-rules` | [`InferenceRulesView`](Hyperfluid/Models/InferenceRulesView.cs) |
+| `Task<InferenceRulesView> client.SecurityPolicies.InferenceRules.UpdateAsync(Guid organizationId, SetInferenceRulesBody setInferenceRulesBody)` | `PUT /api/v1/orgs/{organization_id}/security-policies/inference-rules` | [`InferenceRulesView`](Hyperfluid/Models/InferenceRulesView.cs) |
+
 ## Service accounts
 
 [`client.ServiceAccounts`](Hyperfluid/Api/ServiceAccountsApi.cs)
@@ -2641,6 +2936,20 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<List<SharedModelResponse>> client.SharedModels.ListAsync()` | `GET /api/v1/shared-models` | [`SharedModelResponse`](Hyperfluid/Models/SharedModelResponse.cs) list |
 | `Task<SharedModelResponse> client.SharedModels.RetrieveAsync(string name)` | `GET /api/v1/shared-models/{name}` | [`SharedModelResponse`](Hyperfluid/Models/SharedModelResponse.cs) |
 
+## Stream connectors
+
+[`client.StreamConnectors`](Hyperfluid/Api/StreamConnectorsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `AsyncPager<StreamConnectorsListPage, StreamConnectorResponse> client.StreamConnectors.ListAsync(Guid orgId, Guid harborId, StreamConnectorsListOptions? options)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/stream-connectors` | pages of [`StreamConnectorsPage`](Hyperfluid/Models/StreamConnectorsPage.cs), every [`StreamConnectorResponse`](Hyperfluid/Models/StreamConnectorResponse.cs) |
+| `Task<StreamConnectorResponse> client.StreamConnectors.CreateAsync(Guid orgId, Guid harborId, CreateStreamConnectorRequest createStreamConnectorRequest)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/stream-connectors` | [`StreamConnectorResponse`](Hyperfluid/Models/StreamConnectorResponse.cs) |
+| `Task<List<StreamConnectorKindResponse>> client.StreamConnectors.ListCatalogAsync(Guid orgId)` | `GET /api/v1/organizations/{org_id}/stream-connectors/catalog` | [`StreamConnectorKindResponse`](Hyperfluid/Models/StreamConnectorKindResponse.cs) list |
+| `Task<StreamConnectorResponse> client.StreamConnectors.RetrieveAsync(Guid connectorId)` | `GET /api/v1/stream-connectors/{connector_id}` | [`StreamConnectorResponse`](Hyperfluid/Models/StreamConnectorResponse.cs) |
+| `Task client.StreamConnectors.DeleteAsync(Guid connectorId)` | `DELETE /api/v1/stream-connectors/{connector_id}` | nothing |
+| `Task<StreamConnectorResponse> client.StreamConnectors.UpdateAsync(Guid connectorId, UpdateStreamConnectorRequest updateStreamConnectorRequest)` | `PATCH /api/v1/stream-connectors/{connector_id}` | [`StreamConnectorResponse`](Hyperfluid/Models/StreamConnectorResponse.cs) |
+| `Task<StreamConnectorResponse> client.StreamConnectors.CreateActionAsync(Guid connectorId, StreamConnectorActionRequest streamConnectorActionRequest)` | `POST /api/v1/stream-connectors/{connector_id}/actions` | [`StreamConnectorResponse`](Hyperfluid/Models/StreamConnectorResponse.cs) |
+
 ## Super catalog exposure handlers
 
 [`client.SuperCatalogExposureHandlers`](Hyperfluid/Api/SuperCatalogExposureHandlersApi.cs)
@@ -2659,6 +2968,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<List<DataDockCatalogInfo>> client.SuperCatalogHandlers.ListDataDockCatalogsAsync(Guid dataDockId)` | `GET /api/v1/data-docks/{data_dock_id}/catalogs` | [`DataDockCatalogInfo`](Hyperfluid/Models/DataDockCatalogInfo.cs) list |
 | `Task<CreateDataDockCatalogResponse> client.SuperCatalogHandlers.CreateDataDockCatalogAsync(Guid dataDockId, CreateDataDockCatalogRequest createDataDockCatalogRequest)` | `POST /api/v1/data-docks/{data_dock_id}/catalogs` | [`CreateDataDockCatalogResponse`](Hyperfluid/Models/CreateDataDockCatalogResponse.cs) |
 | `Task client.SuperCatalogHandlers.DeleteDataDockCatalogAsync(Guid dataDockId, string catalogName)` | `DELETE /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | nothing |
+| `Task<DataDockCatalogInfo> client.SuperCatalogHandlers.UpdateDataDockCatalogAsync(Guid dataDockId, string catalogName, PatchDataDockCatalogRequest patchDataDockCatalogRequest)` | `PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | [`DataDockCatalogInfo`](Hyperfluid/Models/DataDockCatalogInfo.cs) |
 
 ## Super data access handlers
 
@@ -2743,6 +3053,16 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task client.TableClassifications.DeleteAsync(Guid organizationId, Guid classificationId)` | `DELETE /api/v1/orgs/{organization_id}/table-classifications/{classification_id}` | nothing |
 | `Task<TableClassificationResponse> client.TableClassifications.UpdateAsync(Guid organizationId, Guid classificationId, UpdateTableClassificationBody updateTableClassificationBody)` | `PATCH /api/v1/orgs/{organization_id}/table-classifications/{classification_id}` | [`TableClassificationResponse`](Hyperfluid/Models/TableClassificationResponse.cs) |
 
+## Tags
+
+[`client.Tags`](Hyperfluid/Api/TagsApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<OrgTagsResponse> client.Tags.ListAsync(Guid organizationId, TagsListOptions? options)` | `GET /api/v1/organizations/{organization_id}/tags` | [`OrgTagsResponse`](Hyperfluid/Models/OrgTagsResponse.cs) |
+| `AsyncPager<TagsListResourcesPage, TaggedResource> client.Tags.ListResourcesAsync(Guid organizationId, TagsListResourcesOptions? options)` | `GET /api/v1/organizations/{organization_id}/tags/resources` | pages of [`TaggedResourcesResponse`](Hyperfluid/Models/TaggedResourcesResponse.cs), every [`TaggedResource`](Hyperfluid/Models/TaggedResource.cs) |
+| `Task<TagRewriteResponse> client.Tags.RewriteAsync(Guid organizationId, TagRewriteRequest tagRewriteRequest)` | `POST /api/v1/organizations/{organization_id}/tags/rewrite` | [`TagRewriteResponse`](Hyperfluid/Models/TagRewriteResponse.cs) |
+
 ## Terraform registry
 
 [`client.TerraformRegistry`](Hyperfluid/Api/TerraformRegistryApi.cs)
@@ -2774,6 +3094,31 @@ the properties of the response body; enumerated, every item of every page. Model
 | --- | --- | --- |
 | `Task<List<ModelUsageTimePoint>> client.TokenUsage.Timeseries.ListByModelAsync(Guid organizationId, TokenUsageTimeseriesListByModelOptions? options)` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model` | [`ModelUsageTimePoint`](Hyperfluid/Models/ModelUsageTimePoint.cs) list |
 | `Task<List<PrincipalUsageTimePoint>> client.TokenUsage.Timeseries.ListByPrincipalAsync(Guid organizationId, TokenUsageTimeseriesListByPrincipalOptions? options)` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal` | [`PrincipalUsageTimePoint`](Hyperfluid/Models/PrincipalUsageTimePoint.cs) list |
+
+## Tool servers
+
+[`client.ToolServers`](Hyperfluid/Api/ToolServersApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<McpUsageView> client.ToolServers.RetrieveOrganizationMcpGatewayUsageAsync(Guid organizationId, ToolServersRetrieveOrganizationMcpGatewayUsageOptions? options)` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/usage` | [`McpUsageView`](Hyperfluid/Models/McpUsageView.cs) |
+
+### Tool servers servers
+
+[`client.ToolServers.Servers`](Hyperfluid/Api/ToolServersServersApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<McpServersView> client.ToolServers.Servers.ListAsync(Guid organizationId)` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers` | [`McpServersView`](Hyperfluid/Models/McpServersView.cs) |
+| `Task<McpServerDetail> client.ToolServers.Servers.EnableMcpAsync(Guid organizationId, EnableMcpServerBody enableMcpServerBody)` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers` | [`McpServerDetail`](Hyperfluid/Models/McpServerDetail.cs) |
+| `Task<McpServerDetail> client.ToolServers.Servers.RetrieveAsync(Guid organizationId, string name)` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | [`McpServerDetail`](Hyperfluid/Models/McpServerDetail.cs) |
+| `Task<McpServerDetail> client.ToolServers.Servers.UpdateAsync(Guid organizationId, string name, UpdateMcpServerBody updateMcpServerBody)` | `PUT /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | [`McpServerDetail`](Hyperfluid/Models/McpServerDetail.cs) |
+| `Task client.ToolServers.Servers.DeleteAsync(Guid organizationId, string name)` | `DELETE /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | nothing |
+| `AsyncPager<ToolServersServersListCallsPage, McpServerCall> client.ToolServers.Servers.ListCallsAsync(Guid organizationId, string name, ToolServersServersListCallsOptions? options)` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/calls` | pages of [`McpServerCallsView`](Hyperfluid/Models/McpServerCallsView.cs), every [`McpServerCall`](Hyperfluid/Models/McpServerCall.cs) |
+| `Task<McpServerDetail> client.ToolServers.Servers.UpdateCredentialAsync(Guid organizationId, string name, SetMcpCredentialBody setMcpCredentialBody)` | `PUT /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/credential` | [`McpServerDetail`](Hyperfluid/Models/McpServerDetail.cs) |
+| `Task<McpServerDetail> client.ToolServers.Servers.DeleteCredentialAsync(Guid organizationId, string name)` | `DELETE /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/credential` | [`McpServerDetail`](Hyperfluid/Models/McpServerDetail.cs) |
+| `Task<McpServerDetail> client.ToolServers.Servers.ResumeAsync(Guid organizationId, string name)` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/resume` | [`McpServerDetail`](Hyperfluid/Models/McpServerDetail.cs) |
+| `Task<McpServerDetail> client.ToolServers.Servers.SuspendAsync(Guid organizationId, string name)` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/suspend` | [`McpServerDetail`](Hyperfluid/Models/McpServerDetail.cs) |
 
 ## Trino connectors
 
@@ -2904,6 +3249,16 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<ListMyVirtualDesktopsResponse> client.VirtualDesktops.ListAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops` | [`ListMyVirtualDesktopsResponse`](Hyperfluid/Models/ListMyVirtualDesktopsResponse.cs) |
 | `Task<OpenVirtualDesktopBluewarpSessionResponse> client.VirtualDesktops.CreateOrganizationVirtualMachineBluewarpSessionAsync(Guid organizationId, Guid instanceId, OpenVirtualDesktopBluewarpSessionBody openVirtualDesktopBluewarpSessionBody)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions` | [`OpenVirtualDesktopBluewarpSessionResponse`](Hyperfluid/Models/OpenVirtualDesktopBluewarpSessionResponse.cs) |
 | `Task<RenewVirtualDesktopBluewarpSessionResponse> client.VirtualDesktops.RenewOrganizationVirtualMachineBluewarpSessionAsync(Guid organizationId, Guid instanceId, Guid sessionId)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions/{session_id}/renew` | [`RenewVirtualDesktopBluewarpSessionResponse`](Hyperfluid/Models/RenewVirtualDesktopBluewarpSessionResponse.cs) |
+| `Task<VirtualMachineDesktopResponse> client.VirtualDesktops.UpdateOrganizationVirtualMachineDesktopChannelsAsync(Guid organizationId, Guid instanceId, OptOutOfDesktopChannelsBody optOutOfDesktopChannelsBody)` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop/channels` | [`VirtualMachineDesktopResponse`](Hyperfluid/Models/VirtualMachineDesktopResponse.cs) |
+
+### Virtual desktops channel rules
+
+[`client.VirtualDesktops.ChannelRules`](Hyperfluid/Api/VirtualDesktopsChannelRulesApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<VirtualDesktopChannelRulesResponse> client.VirtualDesktops.ChannelRules.ListAsync(Guid organizationId)` | `GET /api/v1/orgs/{organization_id}/virtual-desktops/channel-rules` | [`VirtualDesktopChannelRulesResponse`](Hyperfluid/Models/VirtualDesktopChannelRulesResponse.cs) |
+| `Task<VirtualDesktopChannelRulesResponse> client.VirtualDesktops.ChannelRules.UpdateAsync(Guid organizationId, PutVirtualDesktopChannelRulesBody putVirtualDesktopChannelRulesBody)` | `PUT /api/v1/orgs/{organization_id}/virtual-desktops/channel-rules` | [`VirtualDesktopChannelRulesResponse`](Hyperfluid/Models/VirtualDesktopChannelRulesResponse.cs) |
 
 ## Virtual machine users
 
@@ -2915,6 +3270,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<VirtualMachineUserResponse> client.VirtualMachineUsers.CreateCrdAsync(Guid organizationId, Guid vmId, CreateVirtualMachineUserCrdRequestBody createVirtualMachineUserCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/crd` | [`VirtualMachineUserResponse`](Hyperfluid/Models/VirtualMachineUserResponse.cs) |
 | `Task<TagOptions> client.VirtualMachineUsers.ListOrganizationVirtualMachineUsersTagsAsync(Guid organizationId, Guid vmId)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags` | [`TagOptions`](Hyperfluid/Models/TagOptions.cs) |
 | `Task<VirtualMachineUserResponse> client.VirtualMachineUsers.RetrieveOrganizationVirtualMachineUserAsync(Guid organizationId, Guid vmId, Guid userId)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](Hyperfluid/Models/VirtualMachineUserResponse.cs) |
+| `Task<VirtualMachineUserResponse> client.VirtualMachineUsers.UpdateOrganizationVirtualMachineUserAsync(Guid organizationId, Guid vmId, Guid userId, PatchVirtualMachineUserRequestBody patchVirtualMachineUserRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](Hyperfluid/Models/VirtualMachineUserResponse.cs) |
 | `Task client.VirtualMachineUsers.DeleteOrganizationVirtualMachineUserCrdAsync(Guid organizationId, Guid vmId, Guid userId)` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd` | nothing |
 
 ## Virtual machines
@@ -3025,6 +3381,16 @@ the properties of the response body; enumerated, every item of every page. Model
 | --- | --- | --- |
 | `Task<OrgWorkloadScanSettingsResponse> client.WorkloadSecurity.Settings.ListAsync(Guid organizationId)` | `GET /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](Hyperfluid/Models/OrgWorkloadScanSettingsResponse.cs) |
 | `Task<OrgWorkloadScanSettingsResponse> client.WorkloadSecurity.Settings.UpdateAsync(Guid organizationId, SetOrgSettingsBody setOrgSettingsBody)` | `PUT /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](Hyperfluid/Models/OrgWorkloadScanSettingsResponse.cs) |
+
+### Workload security vulnerabilities
+
+[`client.WorkloadSecurity.Vulnerabilities`](Hyperfluid/Api/WorkloadSecurityVulnerabilitiesApi.cs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `Task<VulnerabilityExport> client.WorkloadSecurity.Vulnerabilities.ExportHarborVulnerabilitiesAsync(Guid organizationId, Guid harborId, WorkloadSecurityVulnerabilitiesExportHarborVulnerabilitiesOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](Hyperfluid/Models/VulnerabilityExport.cs) |
+| `Task<VulnerabilityExport> client.WorkloadSecurity.Vulnerabilities.ExportSelectedVulnerabilitiesAsync(Guid organizationId, Guid harborId, VulnerabilityExportRequest vulnerabilityExportRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](Hyperfluid/Models/VulnerabilityExport.cs) |
+| `Task<VulnerabilityExport> client.WorkloadSecurity.Vulnerabilities.ExportOrgVulnerabilitiesAsync(Guid organizationId, WorkloadSecurityVulnerabilitiesExportOrgVulnerabilitiesOptions? options)` | `GET /api/v1/organizations/{organization_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](Hyperfluid/Models/VulnerabilityExport.cs) |
 
 ### Workload security workloads
 

@@ -10,8 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Aggregated egress flows for a workstation pod. Best-effort: Hubble
-/// Relay's ring buffer, not a complete historical record — see the module doc.
+/// Aggregated egress flows for a workstation pod. Best-effort: recent flows only, not a complete
+/// historical record.
 /// </summary>
 public sealed partial record DevWorkstationEgressFlowsResponse
 {

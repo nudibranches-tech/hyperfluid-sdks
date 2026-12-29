@@ -17,7 +17,7 @@ public sealed partial record LocalCheck
     public required string AgentId { get; init; }
 
     /// <summary>
-    /// Always <c>null</c> in v1 (<c>method: "source"</c>); serialized as <c>null</c>.
+    /// Always <c>null</c> in v1 (<c>method: "source"</c>).
     /// </summary>
     [JsonPropertyName("artifact")]
     public string? Artifact { get; init; }

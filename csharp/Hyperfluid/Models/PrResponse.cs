@@ -21,7 +21,7 @@ public sealed partial record PrResponse
     /// <summary>
     /// PR number, parsed from the URL (<c>…/pull/{number}</c>, <c>…/pulls/{number}</c>, or
     /// <c>…/-/merge_requests/{number}</c>, which on GitLab is the per-project <c>iid</c>).
-    /// <c>None</c> when the forge answered with a URL in an unexpected shape.
+    /// Absent when the forge answered with a URL in an unexpected shape.
     /// </summary>
     [JsonPropertyName("number")]
     public long? Number { get; init; }

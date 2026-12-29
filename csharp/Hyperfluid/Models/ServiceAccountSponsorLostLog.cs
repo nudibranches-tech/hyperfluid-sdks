@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// The sponsor of a service account is gone (no user, no longer a member) or no
-/// longer holds <c>service_account:update</c> on it (ADR-0077 cycle 2, B20). One
+/// longer holds <c>service_account:update</c> on it. One
 /// record per account, when the sponsor watch first notices.
 /// </summary>
 public sealed partial record ServiceAccountSponsorLostLog

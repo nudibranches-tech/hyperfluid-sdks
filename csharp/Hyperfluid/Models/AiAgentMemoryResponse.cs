@@ -12,33 +12,11 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// Whether this agent has its conversation memory, as the POD reports it.
 /// </summary>
-/// <remarks>
-/// Deliberately not read from <c>AiAgent.status.sessions</c>, which the operator
-/// publishes: that says what the platform provisioned and mounted, this says
-/// whether the pod can use it, and the two have been measured disagreeing in both
-/// directions — a Ready database and role no pod could reach, and unreadable
-/// credentials on pods that were connected and remembering fine. The console asks
-/// the pod, because the pod is the only one that knows.
-/// <c>Default</c> is "no memory reported", which is what an agent pod from before this
-/// block existed means — see <c>RuntimeStats::sessions</c>.
-/// </remarks>
 public sealed partial record AiAgentMemoryResponse
 {
     /// <summary>
     /// Whether a conversation database was configured for this agent at all.
     /// </summary>
-    /// <remarks>
-    /// <para>
-    /// Separate from <c>connected</c> so the console can tell "this harbour has no
-    /// conversation database, as configured" from "it has one and this agent cannot
-    /// reach it". With one flag, an agent that was never given a database would read
-    /// as broken forever.
-    /// </para>
-    /// <para>
-    /// <c>serde(default)</c> so a console talking to an agent from before this field
-    /// existed — mid-rollout — reads false instead of failing the whole response.
-    /// </para>
-    /// </remarks>
     [JsonPropertyName("configured")]
     public bool? Configured { get; init; }
 

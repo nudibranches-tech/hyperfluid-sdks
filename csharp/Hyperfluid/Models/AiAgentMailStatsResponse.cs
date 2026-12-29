@@ -58,10 +58,6 @@ public sealed partial record AiAgentMailStatsResponse
     /// failing. A gauge, not a counter: it returns to zero when they go out or are
     /// given up on (at which point <c>errors</c> counts one).
     /// </summary>
-    /// <remarks>
-    /// <c>serde(default)</c> so a console talking to an agent from before this field
-    /// existed — mid-rollout — reads zero instead of failing the whole response.
-    /// </remarks>
     [JsonPropertyName("undelivered")]
     public long? Undelivered { get; init; }
 

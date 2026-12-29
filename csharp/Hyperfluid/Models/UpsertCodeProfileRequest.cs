@@ -24,6 +24,10 @@ public sealed partial record UpsertCodeProfileRequest
     [JsonPropertyName("docker")]
     public bool? Docker { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
     /// <summary>The <c>idle_timeout_minutes</c> property.</summary>
     [JsonPropertyName("idle_timeout_minutes")]
     public int? IdleTimeoutMinutes { get; init; }
@@ -34,10 +38,6 @@ public sealed partial record UpsertCodeProfileRequest
     /// </summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
-
-    /// <summary>The <c>network</c> property.</summary>
-    [JsonPropertyName("network")]
-    public required CodeNetworkDto Network { get; init; }
 
     /// <summary>The <c>openrouter_key</c> property.</summary>
     [JsonPropertyName("openrouter_key")]
@@ -86,9 +86,9 @@ public sealed partial record UpsertCodeProfileRequest
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
         && global::Hyperfluid.Equality.Equal(Docker, other.Docker)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(IdleTimeoutMinutes, other.IdleTimeoutMinutes)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
-        && global::Hyperfluid.Equality.Equal(Network, other.Network)
         && global::Hyperfluid.Equality.Equal(OpenrouterKey, other.OpenrouterKey)
         && global::Hyperfluid.Equality.Equal(Secrets, other.Secrets)
         && global::Hyperfluid.Equality.Equal(ServiceAccount, other.ServiceAccount)
@@ -106,9 +106,9 @@ public sealed partial record UpsertCodeProfileRequest
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
         hash.Add(global::Hyperfluid.Equality.Hash(Docker));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(IdleTimeoutMinutes));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
-        hash.Add(global::Hyperfluid.Equality.Hash(Network));
         hash.Add(global::Hyperfluid.Equality.Hash(OpenrouterKey));
         hash.Add(global::Hyperfluid.Equality.Hash(Secrets));
         hash.Add(global::Hyperfluid.Equality.Hash(ServiceAccount));

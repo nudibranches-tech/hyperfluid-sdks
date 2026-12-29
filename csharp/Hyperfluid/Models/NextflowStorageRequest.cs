@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The environment's shared work volume (ADR-0050 §2). Omitted fields resolve
+/// The environment's shared work volume. Omitted fields resolve
 /// to the platform defaults.
 /// </summary>
 public sealed partial record NextflowStorageRequest
@@ -30,13 +30,11 @@ public sealed partial record NextflowStorageRequest
     public string? StorageClassName { get; init; }
 
     /// <summary>
-    /// Volume backend (a <c>VolumeBackend</c> id, from
-    /// <c>GET /organizations/{id}/volume-backends?product=NextflowWork</c>) for the
-    /// work volume, which needs <c>ReadWriteMany</c>. Omitted, the platform
-    /// resolves the default at reconcile time and nothing is stored. Mutually
-    /// exclusive with <c>storage_class_name</c>; <c>403</c> when the backend is not
-    /// granted to the environment, <c>422</c> when it is not ready or is not
-    /// <c>ReadWriteMany</c>. Never returned: reads show the effective backend.
+    /// Volume backend (a <c>VolumeBackend</c> id, from <c>GET
+    /// /organizations/{id}/volume-backends?product=NextflowWork</c>) for the work volume, which needs
+    /// <c>ReadWriteMany</c>. Omitted, the platform chooses the default. Mutually exclusive with
+    /// <c>storage_class_name</c>; <c>403</c> when the backend is not granted to the environment, <c>422</c> when
+    /// it is not ready or is not <c>ReadWriteMany</c>. Never returned: reads show the effective backend.
     /// </summary>
     [JsonPropertyName("volume_backend")]
     public string? VolumeBackend { get; init; }

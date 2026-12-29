@@ -24,20 +24,6 @@ public sealed partial record TagResponse
     /// <summary>
     /// When the image was **built** — the <c>created</c> field of its config blob.
     /// </summary>
-    /// <remarks>
-    /// <para>
-    /// Deliberately not called a push time: distribution's v2 API exposes no push
-    /// timestamp at all (the tag list returns bare strings and a manifest read
-    /// carries no <c>Last-Modified</c>), so this builder-stamped instant is the only
-    /// time available without persisting registry notification events. For a
-    /// CI-built image it tracks the push closely; a retagged or reproducibly
-    /// built image can report something much older.
-    /// </para>
-    /// <para>
-    /// <c>None</c> when the config blob could not be read (best-effort), when the
-    /// builder omitted <c>created</c>, or when it stamped a zero/epoch sentinel.
-    /// </para>
-    /// </remarks>
     [JsonPropertyName("image_created_at")]
     public DateTimeOffset? ImageCreatedAt { get; init; }
 

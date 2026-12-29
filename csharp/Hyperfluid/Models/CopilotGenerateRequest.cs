@@ -24,13 +24,13 @@ public sealed partial record CopilotGenerateRequest
 
     /// <summary>
     /// Titles of widgets already on the dashboard, so the copilot avoids
-    /// duplicates and builds complementary ones (issue #2955).
+    /// duplicates and builds complementary ones.
     /// </summary>
     [JsonPropertyName("existing_widget_titles")]
     public IReadOnlyList<string>? ExistingWidgetTitles { get; init; }
 
     /// <summary>
-    /// Prior conversation turns for context (issue #2955). Bounded server-side.
+    /// Prior conversation turns for context. Bounded server-side.
     /// </summary>
     [JsonPropertyName("history")]
     public IReadOnlyList<CopilotTurn>? History { get; init; }

@@ -17,9 +17,8 @@ public sealed partial record VirtualMachineResponse
     public VirtualMachineAppliedDto? Applied { get; init; }
 
     /// <summary>
-    /// The volume the virtual machine asks to boot from instead of its root
-    /// disk (<c>spec.bootDisk</c>, ADR-0079 D6), applied at the next restart. Set
-    /// by the single-VM read only; absent means the root disk.
+    /// The volume the virtual machine asks to boot from instead of its root disk (<c>spec.bootDisk</c>),
+    /// applied at the next restart. Set by the single-VM read only; absent means the root disk.
     /// </summary>
     [JsonPropertyName("boot_disk")]
     public string? BootDisk { get; init; }
@@ -34,8 +33,8 @@ public sealed partial record VirtualMachineResponse
 
     /// <summary>
     /// Observed guest capabilities: which consoles are attached, whether the
-    /// guest agent is connected, and the guest OS when it reports one. <c>None</c>
-    /// until the operator has seen a <c>VirtualMachineInstance</c>.
+    /// guest agent is connected, and the guest OS when it reports one. Absent
+    /// until the platform has seen a <c>VirtualMachineInstance</c>.
     /// </summary>
     [JsonPropertyName("capabilities")]
     public JsonNode? Capabilities { get; init; }
@@ -65,11 +64,19 @@ public sealed partial record VirtualMachineResponse
     public required string Disk { get; init; }
 
     /// <summary>
-    /// The volumes attached as extra disks, in the order the operator reports
+    /// The volumes attached as extra disks, in the order the platform reports
     /// them. Always present: a VM with no data disk has an empty list.
     /// </summary>
     [JsonPropertyName("disks")]
     public required IReadOnlyList<VirtualMachineDiskDto> Disks { get; init; }
+
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
+    /// <summary>The <c>egress_status</c> property.</summary>
+    [JsonPropertyName("egress_status")]
+    public WorkloadEgressStatus? EgressStatus { get; init; }
 
     /// <summary>The <c>harbor_id</c> property.</summary>
     [JsonPropertyName("harbor_id")]
@@ -142,10 +149,9 @@ public sealed partial record VirtualMachineResponse
     public WorkloadPlacementView? Placement { get; init; }
 
     /// <summary>
-    /// Whether the owner turned port forwarding on for this VM
-    /// (<c>spec.portForward</c>, ADR-0062), as the operator last reported it.
-    /// Tunnels open only while the platform's rules allow them too. Absent
-    /// (an older console) reads as off.
+    /// Whether the owner turned port forwarding on for this VM (<c>spec.portForward</c>), as the
+    /// platform last reported it. Tunnels open only while the platform's rules allow them too.
+    /// Absent reads as off.
     /// </summary>
     [JsonPropertyName("port_forward")]
     public bool? PortForward { get; init; }
@@ -162,9 +168,8 @@ public sealed partial record VirtualMachineResponse
     public bool? PortForwardAllowed { get; init; }
 
     /// <summary>
-    /// Whether the root disk was handed over to a volume
-    /// (<c>spec.rootDisk.released</c>, ADR-0079 D7). Set by the single-VM read
-    /// only; absent means the virtual machine still owns its root disk.
+    /// Whether the root disk was handed over to a volume (<c>spec.rootDisk.released</c>). Set by the
+    /// single-VM read only; absent means the virtual machine still owns its root disk.
     /// </summary>
     [JsonPropertyName("root_disk_released")]
     public bool? RootDiskReleased { get; init; }
@@ -226,6 +231,8 @@ public sealed partial record VirtualMachineResponse
         && global::Hyperfluid.Equality.Equal(Desktop, other.Desktop)
         && global::Hyperfluid.Equality.Equal(Disk, other.Disk)
         && global::Hyperfluid.Equality.Equal(Disks, other.Disks)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
+        && global::Hyperfluid.Equality.Equal(EgressStatus, other.EgressStatus)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(ImageKey, other.ImageKey)
@@ -269,6 +276,8 @@ public sealed partial record VirtualMachineResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Desktop));
         hash.Add(global::Hyperfluid.Equality.Hash(Disk));
         hash.Add(global::Hyperfluid.Equality.Hash(Disks));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
+        hash.Add(global::Hyperfluid.Equality.Hash(EgressStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageKey));

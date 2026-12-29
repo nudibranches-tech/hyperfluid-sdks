@@ -5,20 +5,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The service kinds an environment may be granted egress to — exactly the
-/// kinds the ServiceLink controller's <c>pod_selector_labels</c> can resolve into a
-/// pod selector + port (<c>Pipeline</c> is deliberately absent: nothing connects
-/// *to* a pipeline). Serialised PascalCase like <c>ServiceLinkKind</c> so the
-/// operator maps 1:1.
+/// The service kinds an environment may be granted egress to.
 /// </summary>
-/// <remarks>
-/// <c>Trino</c> is the door a managed Trino connection needs. It is not the
-/// governed-SQL path from DAG code — that one goes through Bifrost and is part
-/// of the task-egress baseline, which is why this kind used to be absent —
-/// but a connection that hands <c>TrinoHook</c> a coordinator address needs the
-/// coordinator reachable, and a connection implies its own link so the path
-/// opens with the connection and closes when it is withdrawn.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<AirflowLinkKind>))]
 public readonly partial record struct AirflowLinkKind(string Value) : IStringEnum<AirflowLinkKind>

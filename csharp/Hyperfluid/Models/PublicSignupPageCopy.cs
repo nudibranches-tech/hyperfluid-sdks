@@ -15,10 +15,6 @@ namespace Hyperfluid.Models;
 /// like the shipped locale files, so the SPA merges them in without mapping
 /// anything itself.
 /// </summary>
-/// <remarks>
-/// Only overridden keys appear. An empty <c>bundles</c> is the normal answer on a
-/// deployment that never customised the copy.
-/// </remarks>
 public sealed partial record PublicSignupPageCopy
 {
     /// <summary>

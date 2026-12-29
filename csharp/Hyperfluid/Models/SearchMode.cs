@@ -7,22 +7,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// How to interpret the free-text <c>search</c> term (logs explorer).
 /// </summary>
-/// <remarks>
-/// <para>
-/// - <c>Text</c> (default): a case-insensitive SUBSTRING match. The term is
-///   RE2-escaped so every metacharacter is literal — <c>health</c> matches
-///   <c>GET /healthz</c>, <c>a.b</c> matches only a literal <c>a.b</c>.
-/// - <c>Regex</c>: the term is a user-authored RE2 pattern, validated to compile
-///   before it is embedded. Still forced case-insensitive (a power user can
-///   override with an inline <c>(?-i)</c>).
-/// </para>
-/// <para>
-/// Both modes render to the same <c>~"(?i)…"</c> LogsQL regex filter on <c>_msg</c>; the
-/// only difference is whether the term is escaped (Text) or passed through
-/// (Regex). The term is always wrapped in a length-capped, quote/backslash
-/// escaped LogsQL string — never raw query syntax.
-/// </para>
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<SearchMode>))]
 public readonly partial record struct SearchMode(string Value) : IStringEnum<SearchMode>

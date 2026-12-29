@@ -19,7 +19,7 @@ public sealed partial record InvitationAccessSummary
     public required int GroupCount { get; init; }
 
     /// <summary>
-    /// Every group, by name: at most <c>MAX_GROUPS</c>. Empty on the public preview.
+    /// Every group, by name: at most 20. Empty on the public preview.
     /// </summary>
     [JsonPropertyName("group_names")]
     public IReadOnlyList<string>? GroupNames { get; init; }

@@ -12,12 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One point of the consumption-over-time series, for a single principal.
 /// </summary>
-/// <remarks>
-/// Bucket geometry matches [<c>ModelUsageTimePoint</c>]. The principal fields carry
-/// the same identity and name-resolution semantics as [<c>PrincipalUsage</c>]:
-/// <c>name</c> is <c>None</c> for the unknown sentinel or a since-deleted principal, and
-/// <c>key_prefix</c> is populated for API keys only.
-/// </remarks>
 public sealed partial record PrincipalUsageTimePoint
 {
     /// <summary>The <c>input_tokens</c> property.</summary>

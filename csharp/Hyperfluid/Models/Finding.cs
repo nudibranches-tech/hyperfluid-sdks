@@ -13,16 +13,10 @@ namespace Hyperfluid.Models;
 /// One compacted finding — the shape both <c>compact_findings</c> callers (the
 /// console's <c>WorkloadVulnerability</c> DTO, and any future consumer) mirror.
 /// </summary>
-/// <remarks>
-/// The scoring fields (ADR-0055 §1) are optional on the wire: rows written
-/// before they existed, and scanners that do not report them, read back as
-/// <c>None</c>/empty rather than failing to deserialize.
-/// </remarks>
 public sealed partial record Finding
 {
     /// <summary>
-    /// Highest relevant CVSS base score (v4 or v3), see
-    /// [<c>crate::workload_security::scan_report</c>] for the source order.
+    /// Highest relevant CVSS base score (v4 or v3).
     /// </summary>
     [JsonPropertyName("cvss_score")]
     public double? CvssScore { get; init; }

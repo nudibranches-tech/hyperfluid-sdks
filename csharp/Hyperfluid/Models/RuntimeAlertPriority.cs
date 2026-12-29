@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Falco's <c>priority</c> field, ordered most to least severe — the same order
-/// syslog/RFC 5424 uses, which is what Falco itself follows.
+/// Priority of a runtime alert, from the most to the least severe.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<RuntimeAlertPriority>))]

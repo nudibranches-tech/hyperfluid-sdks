@@ -13,6 +13,13 @@ namespace Hyperfluid.Models;
 public sealed partial record AiUsageBreakdownRow
 {
     /// <summary>
+    /// Prompt tokens served from cache. <c>null</c> when nothing
+    /// reported in the window, and on the hourly source.
+    /// </summary>
+    [JsonPropertyName("cached_input_tokens")]
+    public long? CachedInputTokens { get; init; }
+
+    /// <summary>
     /// 4xx answers, guardrail blocks included. <c>null</c> on the hourly source.
     /// </summary>
     [JsonPropertyName("client_error_count")]
@@ -95,6 +102,7 @@ public sealed partial record AiUsageBreakdownRow
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(AiUsageBreakdownRow? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(CachedInputTokens, other.CachedInputTokens)
         && global::Hyperfluid.Equality.Equal(ClientErrorCount, other.ClientErrorCount)
         && global::Hyperfluid.Equality.Equal(Decisions, other.Decisions)
         && global::Hyperfluid.Equality.Equal(ErrorCount, other.ErrorCount)
@@ -117,6 +125,7 @@ public sealed partial record AiUsageBreakdownRow
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(CachedInputTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(ClientErrorCount));
         hash.Add(global::Hyperfluid.Equality.Hash(Decisions));
         hash.Add(global::Hyperfluid.Equality.Hash(ErrorCount));

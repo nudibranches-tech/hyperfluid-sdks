@@ -10,9 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// A persisted image scan — one row per <c>(registry_id, digest)</c>. The <c>report</c>
-/// is the full Trivy JSON; the read-views and the API surface only the summary
-/// projection ([<c>ScanSummary</c>]).
+/// A persisted image scan — one row per <c>(registry_id, digest)</c>.
 /// </summary>
 public sealed partial record ImageScan
 {
@@ -41,7 +39,7 @@ public sealed partial record ImageScan
     public required Guid RegistryId { get; init; }
 
     /// <summary>
-    /// Full Trivy JSON report; <c>None</c> until published / on failure.
+    /// Full JSON report of the last scan that succeeded; absent until one does.
     /// </summary>
     [JsonPropertyName("report")]
     public JsonNode? Report { get; init; }
@@ -60,7 +58,7 @@ public sealed partial record ImageScan
 
     /// <summary>
     /// Most severe non-empty bucket as the canonical UPPERCASE token
-    /// (<c>CRITICAL</c>/<c>HIGH</c>/…); <c>None</c> when clean or not yet scanned.
+    /// (<c>CRITICAL</c>/<c>HIGH</c>/…); absent when clean or not yet scanned.
     /// </summary>
     [JsonPropertyName("severity_max")]
     public string? SeverityMax { get; init; }

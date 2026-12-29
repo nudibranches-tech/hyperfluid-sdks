@@ -51,12 +51,6 @@ public sealed partial record DataDock
     /// JWT <c>sub</c> of the dock's maintenance service account — the identity
     /// Iceberg table maintenance authenticates as, and nothing else does.
     /// </summary>
-    /// <remarks>
-    /// The <c>sub</c> rather than the client id because that is what Trino makes the
-    /// principal, so it is what OPA matches on <c>input.context.identity.user</c>
-    /// and what a resource-group selector on <c>user</c> can name. <c>None</c> until the
-    /// operator has reconciled the dock since the identity was introduced.
-    /// </remarks>
     [JsonPropertyName("maintenance_identity_subject")]
     public string? MaintenanceIdentitySubject { get; init; }
 
@@ -69,13 +63,13 @@ public sealed partial record DataDock
     public string? OpaUri { get; init; }
 
     /// <summary>
-    /// JWT <c>sub</c> of the dock's <c>&lt;dock&gt;-trino-oauth-sa</c>, written by the operator.
+    /// JWT <c>sub</c> of the dock's <c>&lt;dock&gt;-trino-oauth-sa</c>, written by the platform.
     /// </summary>
     [JsonPropertyName("operator_identity_subject")]
     public string? OperatorIdentitySubject { get; init; }
 
     /// <summary>
-    /// This is i16 to match the sqlx type for port but this should never be negative (constraints are already in place in the db)
+    /// Port of the data dock.
     /// </summary>
     [JsonPropertyName("port")]
     public required int Port { get; init; }

@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record UserPoolPolicy
 {
     /// <summary>
-    /// <c>OrgFeature::UserPoolsEnabled</c>, deployment kill switch included.
+    /// Whether user pools are available to the organization.
     /// </summary>
     [JsonPropertyName("enabled")]
     public required bool Enabled { get; init; }

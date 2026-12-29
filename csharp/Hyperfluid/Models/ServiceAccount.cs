@@ -21,13 +21,13 @@ public sealed partial record ServiceAccount
     public string? Description { get; init; }
 
     /// <summary>
-    /// Mirrored from the CRD. <c>false</c> means the account cannot obtain new tokens.
+    /// <c>false</c> means the account cannot obtain new tokens.
     /// </summary>
     [JsonPropertyName("enabled")]
     public required bool Enabled { get; init; }
 
     /// <summary>
-    /// The client_id of the Keycloak client.
+    /// The client id the service account signs in with.
     /// </summary>
     [JsonPropertyName("iam_sa_client_id")]
     public required string IamSaClientId { get; init; }
@@ -39,19 +39,14 @@ public sealed partial record ServiceAccount
     public required string IamSaCredentialsPath { get; init; }
 
     /// <summary>
-    /// This is the storage ID of the Keycloak client NOT the client_id.
+    /// Internal id of the service account's client. It is NOT the client id.
     /// </summary>
     [JsonPropertyName("iam_sa_id")]
     public required Guid IamSaId { get; init; }
 
     /// <summary>
-    /// Keycloak's id for the client's service-account user — equal to the
-    /// <c>sub</c> claim on tokens the client mints via <c>client_credentials</c>.
-    /// <c>None</c> for a public client (which has no service-account user) or a
-    /// row not yet reconciled by the operator or authenticated since this
-    /// column was added. Read-time actor enrichment resolves an audited
-    /// <c>oauth_id</c> against this column so a service account's name shows up
-    /// in the audit trail without querying Keycloak.
+    /// Identity subject of the service account: the <c>sub</c> claim of its tokens. Absent for a public
+    /// client, and until the platform has recorded it.
     /// </summary>
     [JsonPropertyName("iam_sa_subject")]
     public Guid? IamSaSubject { get; init; }
@@ -65,7 +60,7 @@ public sealed partial record ServiceAccount
     public Guid? ManagedByResourceId { get; init; }
 
     /// <summary>
-    /// [<c>ResourceType</c>] key of the owning resource
+    /// <c>ResourceType</c> key of the owning resource
     /// (<c>backup_target</c> | <c>registry</c> | <c>airflow</c> | <c>data_dock</c>), <c>null</c> when
     /// customer-owned.
     /// </summary>
@@ -81,9 +76,7 @@ public sealed partial record ServiceAccount
     public required Guid OrganizationId { get; init; }
 
     /// <summary>
-    /// Mirrored from the <c>ServiceAccount</c> CRD by the operator. Kept on the row
-    /// so the list screen can show and filter the client type without reading
-    /// custom resources.
+    /// Whether the service account's client is public (it has no secret).
     /// </summary>
     [JsonPropertyName("public_client")]
     public required bool PublicClient { get; init; }

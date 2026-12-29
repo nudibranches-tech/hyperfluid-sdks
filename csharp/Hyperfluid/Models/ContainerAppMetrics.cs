@@ -15,17 +15,15 @@ namespace Hyperfluid.Models;
 public sealed partial record ContainerAppMetrics
 {
     /// <summary>
-    /// HTTP path of the metrics endpoint. Absent means <c>/metrics</c>; the default
-    /// is resolved by the operator at reconcile time and never written into the
-    /// spec, so it can change without leaving existing apps frozen on the old
-    /// value. Must start with <c>/</c> and contain no whitespace.
+    /// HTTP path of the metrics endpoint. Absent means <c>/metrics</c>. Must start with <c>/</c> and contain
+    /// no whitespace.
     /// </summary>
     [JsonPropertyName("path")]
     public string? Path { get; init; }
 
     /// <summary>
     /// Name of the <c>network.ports</c> entry serving the metrics endpoint
-    /// (e.g. <c>metrics</c>). Must be a declared port; the operator resolves it to
+    /// (e.g. <c>metrics</c>). Must be a declared port; the platform resolves it to
     /// the container port number.
     /// </summary>
     [JsonPropertyName("port")]

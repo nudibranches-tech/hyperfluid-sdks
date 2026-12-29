@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// [<c>ImapTransportConfig</c>] for an edit: leaving both <c>password</c> and
+/// <c>ImapTransportConfig</c> for an edit: leaving both <c>password</c> and
 /// <c>password_secret</c> unset keeps the mailbox password the connector has.
 /// </summary>
 public sealed partial record UpdateImapTransportConfig

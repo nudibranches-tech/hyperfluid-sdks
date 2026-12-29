@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Head pod sizing. <c>None</c> fields resolve to the platform default.
+/// Head pod sizing. Absent fields resolve to the platform default.
 /// </summary>
 public sealed partial record NextflowHeadRequest
 {

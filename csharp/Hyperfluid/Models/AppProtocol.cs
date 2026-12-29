@@ -8,11 +8,6 @@ namespace Hyperfluid.Models;
 /// L7 protocol of a <c>ContainerApp</c> port, mapping to <c>ServicePort.appProtocol</c>
 /// using the values gateways recognise.
 /// </summary>
-/// <remarks>
-/// Only HTTP for now: the platform ingress terminates HTTP(S) and there is no
-/// listener for anything else. <c>TCPRoute</c>/<c>UDPRoute</c> exposure arrives with the
-/// Cilium 1.20 upgrade (#3769), which is when this enum grows.
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<AppProtocol>))]
 public readonly partial record struct AppProtocol(string Value) : IStringEnum<AppProtocol>

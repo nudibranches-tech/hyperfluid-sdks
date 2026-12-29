@@ -5,8 +5,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Whether the catalogue drives placement (ADR-0056 D8). One switch, from the
-/// Helm value <c>volumeStorage.catalogue</c>, read by the operator, the console
+/// Whether the catalogue drives placement. One switch, from the
+/// Helm value <c>volumeStorage.catalogue</c>, read by the platform, the console
 /// and the cockpit.
 /// </summary>
 /// <param name="Value">The JSON value.</param>

@@ -26,7 +26,7 @@ public sealed partial record DraftSpec
     public IReadOnlyList<Journey>? Journeys { get; init; }
 
     /// <summary>
-    /// Who uses the product (<c>project.md</c>'s Roles, ADR-0060 D14).
+    /// Who uses the product (the Roles of <c>project.md</c>).
     /// </summary>
     [JsonPropertyName("roles")]
     public IReadOnlyList<SpecRole>? Roles { get; init; }
@@ -40,7 +40,7 @@ public sealed partial record DraftSpec
     /// <summary>
     /// The versions the draft is sliced into ("Choose a first version"): version 1 first. Not
     /// written to the repository: a product is created from one version, the others are kept
-    /// beside it ([<c>super::versions::NextVersion</c>]).
+    /// beside it (<c>NextVersion</c>).
     /// </summary>
     [JsonPropertyName("versions")]
     public IReadOnlyList<DraftVersion>? Versions { get; init; }

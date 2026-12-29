@@ -34,7 +34,7 @@ public sealed partial record RegisterRedTeamRepositoryRequest
     public Guid? ScmSecretId { get; init; }
 
     /// <summary>
-    /// The branch whose runs build the environment's findings (D9).
+    /// The branch whose runs build the environment's findings.
     /// </summary>
     [JsonPropertyName("tracked_ref")]
     public required string TrackedRef { get; init; }

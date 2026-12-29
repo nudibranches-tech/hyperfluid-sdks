@@ -29,7 +29,7 @@ public class SuperCatalogHandlersTests
         await mock.Client.SuperCatalogHandlers.CreateDataDockCatalogAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.CreateDataDockCatalogRequest>(
-                "{\"kind\":\"Faker\",\"name\":\"sample\"}"
+                "{\"kind\":\"Tpcds\",\"name\":\"sample\"}"
             )
         );
         Assert.Equal(new[] { "POST /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs" }, mock.Requests);
@@ -45,6 +45,21 @@ public class SuperCatalogHandlersTests
         );
         Assert.Equal(
             new[] { "DELETE /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs/catalog_name" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task UpdateDataDockCatalog()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"kind\":\"sample\",\"name\":\"sample\"}");
+        await mock.Client.SuperCatalogHandlers.UpdateDataDockCatalogAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "catalog_name",
+            PerseidMock.Decode<global::Hyperfluid.Models.PatchDataDockCatalogRequest>("{}")
+        );
+        Assert.Equal(
+            new[] { "PATCH /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs/catalog_name" },
             mock.Requests
         );
     }

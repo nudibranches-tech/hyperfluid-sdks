@@ -21,7 +21,7 @@ public sealed partial record PatchHfBucketRequest
     public MaybeUnset<bool?> FreezeWrites { get; init; }
 
     /// <summary>
-    /// New per-bucket quota in GB. <c>Some(0)</c> clears the quota (admins only).
+    /// New per-bucket quota in GB. <c>0</c> clears the quota (admins only).
     /// </summary>
     [JsonPropertyName("quota_gb")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -29,7 +29,7 @@ public sealed partial record PatchHfBucketRequest
     public MaybeUnset<int?> QuotaGb { get; init; }
 
     /// <summary>
-    /// Raise or lower the data classification (ADR-0048 D3, decision 13).
+    /// Raise or lower the data classification.
     /// Raising to <c>High</c> is refused when the bucket's zone resolves to a
     /// backend whose perimeter is <c>Outside</c> the customer's certified
     /// perimeter.

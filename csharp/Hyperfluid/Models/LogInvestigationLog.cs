@@ -43,7 +43,7 @@ public sealed partial record LogInvestigationLog
     public string? OwnerId { get; init; }
 
     /// <summary>
-    /// <c>None</c> for a purge, which names no single run.
+    /// Absent for a purge, which names no single run.
     /// </summary>
     [JsonPropertyName("run_id")]
     public Guid? RunId { get; init; }

@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Request body for creating a <c>GithubRunner</c> pool CR.
+/// Request body for creating a pool of GitHub runners.
 /// </summary>
 public sealed partial record CreateGithubRunnerRequest
 {
@@ -21,18 +21,9 @@ public sealed partial record CreateGithubRunnerRequest
     [JsonPropertyName("connection")]
     public required string Connection { get; init; }
 
-    /// <summary>The <c>egress_mode</c> property.</summary>
-    [JsonPropertyName("egress_mode")]
-    public GithubRunnerEgressModeDto? EgressMode { get; init; }
-
-    /// <summary>
-    /// Extra destinations the pool's network policy allows egress to, beyond
-    /// the built-in GitHub Actions preset. <c>host</c> opens 443/TCP; <c>host:port</c>
-    /// opens that port instead (<c>deb.debian.org:80</c>,
-    /// <c>registry.corp.example:5000</c>).
-    /// </summary>
-    [JsonPropertyName("extra_egress_fqdns")]
-    public IReadOnlyList<string>? ExtraEgressFqdns { get; init; }
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
 
     /// <summary>The <c>flavor</c> property.</summary>
     [JsonPropertyName("flavor")]
@@ -53,7 +44,7 @@ public sealed partial record CreateGithubRunnerRequest
     /// <summary>
     /// Pool name — must be a valid DNS-1123 label, at most 45 characters
     /// (GitHub's runner scale-set name limit). The value workflows put in
-    /// <c>runs-on:</c> is the registered scale-set name the operator derives from
+    /// <c>runs-on:</c> is the registered scale-set name the platform derives from
     /// it and reports back as <c>status.runner_scale_set_name</c>.
     /// </summary>
     [JsonPropertyName("name")]
@@ -77,13 +68,6 @@ public sealed partial record CreateGithubRunnerRequest
     /// put in <c>runs-on:</c>**, and the only thing GitHub schedules a job on for a
     /// runner scale set.
     /// </summary>
-    /// <remarks>
-    /// Absent (or empty) keeps the name Hyperfluid derives, <c>&lt;name&gt;-&lt;digest&gt;</c>,
-    /// which is unique across the GitHub org by construction. Setting it
-    /// trades that for a name you choose (<c>ubuntu-latest</c>,
-    /// <c>hyperfluid-linux-l</c>, …); the request is rejected with a 409 if another
-    /// pool on the same GitHub target and runner group already claims it.
-    /// </remarks>
     [JsonPropertyName("runs_on")]
     public string? RunsOn { get; init; }
 
@@ -101,8 +85,7 @@ public sealed partial record CreateGithubRunnerRequest
     public bool Equals(CreateGithubRunnerRequest? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Connection, other.Connection)
-        && global::Hyperfluid.Equality.Equal(EgressMode, other.EgressMode)
-        && global::Hyperfluid.Equality.Equal(ExtraEgressFqdns, other.ExtraEgressFqdns)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Flavor, other.Flavor)
         && global::Hyperfluid.Equality.Equal(MaxRunners, other.MaxRunners)
         && global::Hyperfluid.Equality.Equal(MinRunners, other.MinRunners)
@@ -118,8 +101,7 @@ public sealed partial record CreateGithubRunnerRequest
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Connection));
-        hash.Add(global::Hyperfluid.Equality.Hash(EgressMode));
-        hash.Add(global::Hyperfluid.Equality.Hash(ExtraEgressFqdns));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Flavor));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxRunners));
         hash.Add(global::Hyperfluid.Equality.Hash(MinRunners));

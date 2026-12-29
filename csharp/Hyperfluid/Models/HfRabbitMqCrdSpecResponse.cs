@@ -12,10 +12,17 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>HfRabbitMqCrdSpecResponse</c> object.</summary>
 public sealed partial record HfRabbitMqCrdSpecResponse
 {
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
+    /// <summary>The <c>egress_status</c> property.</summary>
+    [JsonPropertyName("egress_status")]
+    public WorkloadEgressStatus? EgressStatus { get; init; }
+
     /// <summary>
-    /// The image the broker runs: the operator's resolved image once it has
-    /// reconciled, otherwise the pinned <c>spec.image</c>. Absent only before the
-    /// first reconcile of a broker that pins none.
+    /// The image the broker runs: the platform's image, or the pinned <c>spec.image</c> until the broker
+    /// has started. Absent before that when no image is pinned.
     /// </summary>
     [JsonPropertyName("image")]
     public string? Image { get; init; }
@@ -25,7 +32,7 @@ public sealed partial record HfRabbitMqCrdSpecResponse
     public required IReadOnlyList<RabbitMqPlugin> Plugins { get; init; }
 
     /// <summary>
-    /// Nodes that are ready, from the CR status.
+    /// Nodes that are ready.
     /// </summary>
     [JsonPropertyName("ready_replicas")]
     public int? ReadyReplicas { get; init; }
@@ -55,6 +62,8 @@ public sealed partial record HfRabbitMqCrdSpecResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(HfRabbitMqCrdSpecResponse? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
+        && global::Hyperfluid.Equality.Equal(EgressStatus, other.EgressStatus)
         && global::Hyperfluid.Equality.Equal(Image, other.Image)
         && global::Hyperfluid.Equality.Equal(Plugins, other.Plugins)
         && global::Hyperfluid.Equality.Equal(ReadyReplicas, other.ReadyReplicas)
@@ -67,6 +76,8 @@ public sealed partial record HfRabbitMqCrdSpecResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
+        hash.Add(global::Hyperfluid.Equality.Hash(EgressStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(Image));
         hash.Add(global::Hyperfluid.Equality.Hash(Plugins));
         hash.Add(global::Hyperfluid.Equality.Hash(ReadyReplicas));

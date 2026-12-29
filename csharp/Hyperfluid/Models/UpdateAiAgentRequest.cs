@@ -18,7 +18,7 @@ public sealed partial record UpdateAiAgentRequest
     /// <summary>
     /// Let the chat channels (Matrix, Slack, Discord) drive this agent although its
     /// tools include general <c>hfctl</c> (or every tool), i.e. the organization's
-    /// service account (ADR-0058 §3). <c>false</c> removes the override; a channel that
+    /// service account. <c>false</c> removes the override; a channel that
     /// needs it is then refused.
     /// </summary>
     [JsonPropertyName("allow_platform_tools")]
@@ -69,6 +69,12 @@ public sealed partial record UpdateAiAgentRequest
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
     public MaybeUnset<bool?> DetachServiceAccount { get; init; }
+
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<WorkloadEgress?>))]
+    public MaybeUnset<WorkloadEgress?> Egress { get; init; }
 
     /// <summary>The <c>inference</c> property.</summary>
     [JsonPropertyName("inference")]
@@ -157,6 +163,7 @@ public sealed partial record UpdateAiAgentRequest
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(DesiredState, other.DesiredState)
         && global::Hyperfluid.Equality.Equal(DetachServiceAccount, other.DetachServiceAccount)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Inference, other.Inference)
         && global::Hyperfluid.Equality.Equal(Interfaces, other.Interfaces)
         && global::Hyperfluid.Equality.Equal(Mail, other.Mail)
@@ -181,6 +188,7 @@ public sealed partial record UpdateAiAgentRequest
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(DesiredState));
         hash.Add(global::Hyperfluid.Equality.Hash(DetachServiceAccount));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Inference));
         hash.Add(global::Hyperfluid.Equality.Hash(Interfaces));
         hash.Add(global::Hyperfluid.Equality.Hash(Mail));

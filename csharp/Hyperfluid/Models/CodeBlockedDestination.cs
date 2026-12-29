@@ -19,8 +19,7 @@ public sealed partial record CodeBlockedDestination
     public required long Count { get; init; }
 
     /// <summary>
-    /// A host name when DNS revealed it, else an address or a Cilium
-    /// identity.
+    /// A host name when DNS revealed it, else an address or a network identity.
     /// </summary>
     [JsonPropertyName("destination")]
     public required string Destination { get; init; }

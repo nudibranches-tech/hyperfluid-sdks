@@ -38,6 +38,9 @@ public readonly partial record struct RedTeamScheduleRefusal(string Value) : ISt
     /// <summary><c>internal_error</c></summary>
     public static RedTeamScheduleRefusal InternalError { get; } = new("internal_error");
 
+    /// <summary><c>organization_suspended</c></summary>
+    public static RedTeamScheduleRefusal OrganizationSuspended { get; } = new("organization_suspended");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -49,7 +52,8 @@ public readonly partial record struct RedTeamScheduleRefusal(string Value) : ISt
                 or "run_in_flight"
                 or "invalid_request"
                 or "repository_missing"
-                or "internal_error";
+                or "internal_error"
+                or "organization_suspended";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -80,6 +84,9 @@ public readonly partial record struct RedTeamScheduleRefusal(string Value) : ISt
 
         /// <summary><c>internal_error</c></summary>
         public const string InternalError = "internal_error";
+
+        /// <summary><c>organization_suspended</c></summary>
+        public const string OrganizationSuspended = "organization_suspended";
     }
 
     static RedTeamScheduleRefusal IStringEnum<RedTeamScheduleRefusal>.FromValue(string value) => new(value);

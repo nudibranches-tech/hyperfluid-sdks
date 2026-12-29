@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Why a run failed: the operator's reason, or the console's own.
+/// Why a run failed: the platform's reason, or the console's own.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<RedTeamRunFailure>))]

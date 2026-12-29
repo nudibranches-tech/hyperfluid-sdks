@@ -21,6 +21,7 @@ public interface IAppInstancesApi
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
@@ -28,6 +29,7 @@ public interface IAppInstancesApi
     Task<List<AppInstanceResponse>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        AppInstancesListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -113,11 +115,13 @@ public interface IAppInstancesApiWithRawResponse
     /// <summary><see cref="IAppInstancesApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<List<AppInstanceResponse>>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        AppInstancesListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -198,12 +202,13 @@ public sealed partial class AppInstancesApi : IAppInstancesApi
     public async Task<List<AppInstanceResponse>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        AppInstancesListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         var response = await WithRawResponse
-            .ListAsync(organizationId, harborId, requestOptions, cancellationToken)
+            .ListAsync(organizationId, harborId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -284,6 +289,7 @@ public sealed class AppInstancesApiWithRawResponse : IAppInstancesApiWithRawResp
     public Task<ApiResponse<List<AppInstanceResponse>>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        AppInstancesListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
@@ -312,6 +318,7 @@ public sealed class AppInstancesApiWithRawResponse : IAppInstancesApiWithRawResp
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
+        request.AddQuery("slug", options?.Slug);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.JsonListAppInstanceResponse,

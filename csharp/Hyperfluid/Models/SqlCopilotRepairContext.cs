@@ -10,20 +10,20 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Carries a previously-generated SQL statement back to the model along with
-/// why it didn't validate, so the copilot can fix it instead of starting
-/// over. Constructed by the handler (not the frontend) when a first
-/// generation fails <c>TinyQueryService::validate_sql</c> — there is no
-/// user-facing "fix it" trigger yet, unlike the dashboards copilot's repair
-/// mode, but the shape mirrors it so one is a small addition later.
+/// A SQL statement that failed and why, for the copilot to explain and fix
+/// instead of starting over.
 /// </summary>
 public sealed partial record SqlCopilotRepairContext
 {
-    /// <summary>The <c>error</c> property.</summary>
+    /// <summary>
+    /// The engine's error. Only its beginning is given to the model.
+    /// </summary>
     [JsonPropertyName("error")]
     public required string Error { get; init; }
 
-    /// <summary>The <c>sql</c> property.</summary>
+    /// <summary>
+    /// The statement that failed, at most 6000 characters.
+    /// </summary>
     [JsonPropertyName("sql")]
     public required string Sql { get; init; }
 

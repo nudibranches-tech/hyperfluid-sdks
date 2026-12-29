@@ -211,18 +211,10 @@ public interface IAccessRequestsRequestsApi
     /// Approves a request.
     /// </summary>
     /// <remarks>
-    /// <para>
     /// The caller must hold everything the request would grant (<c>NOT_ELIGIBLE_APPROVER</c>
     /// otherwise) and cannot be the requester (<c>SELF_APPROVAL</c>). Each approver counts
     /// once (<c>ALREADY_APPROVED</c>). Once the number of approvers the rule asks for is
     /// reached, the request is applied within seconds.
-    /// </para>
-    /// <para>
-    /// A decision needs a recent login (<c>STEP_UP_REQUIRED</c> when the token's
-    /// <c>auth_time</c> is older than the window the impact states) and, for a request
-    /// for access, the <c>impact_hash</c> of the impact the caller read (<c>IMPACT_CHANGED</c>
-    /// when it is stale).
-    /// </para>
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="requestId">The <c>request_id</c> path parameter.</param>

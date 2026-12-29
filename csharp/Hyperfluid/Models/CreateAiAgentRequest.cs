@@ -40,6 +40,10 @@ public sealed partial record CreateAiAgentRequest
     [JsonPropertyName("desired_state")]
     public AiAgentDesiredStateDto? DesiredState { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
     /// <summary>
     /// Harbor (environment) the agent belongs to. Must be in the path org.
     /// </summary>
@@ -64,20 +68,14 @@ public sealed partial record CreateAiAgentRequest
     /// The user's own instructions for a CAPABILITY, layered on top of the catalogue
     /// preamble in <c>system_prompt</c> — which, for a capability, is the console's rather
     /// than the user's. Kept separate so the runtime composes the two in a fixed order
-    /// and user text cannot contradict the tool subset the capability was given (#3477).
+    /// and user text cannot contradict the tool subset the capability was given.
     /// </summary>
     [JsonPropertyName("mission")]
     public string? Mission { get; init; }
 
     /// <summary>
-    /// Agent name (unique within the organization; slugified for the CR name).
+    /// Agent name, unique within the organization.
     /// </summary>
-    /// <remarks>
-    /// Optional for a CAPABILITY: a request naming <c>subagent_of</c> and a <c>speciality</c>
-    /// the platform offers is named <c>"&lt;agent name&gt; &lt;capability name&gt;"</c>, so what a
-    /// capability is called does not depend on which client created it. Required for
-    /// anything else.
-    /// </remarks>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
@@ -103,7 +101,7 @@ public sealed partial record CreateAiAgentRequest
     public string? Speciality { get; init; }
 
     /// <summary>
-    /// The routing agent this one answers for, by CR name. Omit for a standalone
+    /// The routing agent this one answers for, by its slug. Omit for a standalone
     /// agent. A subagent must declare a speciality and cannot have a mailbox.
     /// </summary>
     [JsonPropertyName("subagent_of")]
@@ -112,13 +110,6 @@ public sealed partial record CreateAiAgentRequest
     /// <summary>
     /// System prompt injected at the start of every agent run.
     /// </summary>
-    /// <remarks>
-    /// Optional when <c>speciality</c> names a capability the platform offers: it is then
-    /// filled from that capability's catalogue preamble. A preamble is deliberately
-    /// not a client's to send — it is measured against the runtime, and a second copy
-    /// in a client is a second copy to keep in step. <c>routing</c> still requires one:
-    /// a router's prompt IS the user's own mission.
-    /// </remarks>
     [JsonPropertyName("system_prompt")]
     public string? SystemPrompt { get; init; }
 
@@ -126,11 +117,6 @@ public sealed partial record CreateAiAgentRequest
     /// Tools the agent may use: <c>ask_sender</c>, <c>hfctl</c> (all commands) or
     /// <c>hfctl:&lt;command&gt;</c>. An empty array means every tool and command.
     /// </summary>
-    /// <remarks>
-    /// Omitting the field — which is not the same as sending <c>[]</c> — takes the subset
-    /// the <c>speciality</c> comes with: the capability's own from the catalogue, or
-    /// <c>ask_sender</c> + <c>ask_subagent</c> for <c>routing</c>.
-    /// </remarks>
     [JsonPropertyName("tools")]
     public IReadOnlyList<string>? Tools { get; init; }
 
@@ -149,6 +135,7 @@ public sealed partial record CreateAiAgentRequest
         && global::Hyperfluid.Equality.Equal(Decisions, other.Decisions)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(DesiredState, other.DesiredState)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Inference, other.Inference)
         && global::Hyperfluid.Equality.Equal(Interfaces, other.Interfaces)
@@ -173,6 +160,7 @@ public sealed partial record CreateAiAgentRequest
         hash.Add(global::Hyperfluid.Equality.Hash(Decisions));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(DesiredState));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Inference));
         hash.Add(global::Hyperfluid.Equality.Hash(Interfaces));

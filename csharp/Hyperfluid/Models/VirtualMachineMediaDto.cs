@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// An ISO attached to a virtual machine as a CD-ROM (ADR-0079 D6).
+/// An ISO attached to a virtual machine as a CD-ROM.
 /// </summary>
 public sealed partial record VirtualMachineMediaDto
 {

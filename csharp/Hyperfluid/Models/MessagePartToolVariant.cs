@@ -24,13 +24,33 @@ public sealed partial record MessagePartToolVariant
     public string? CallId { get; init; }
 
     /// <summary>
-    /// opencode part id (<c>prt_...</c>); see <c>Text::id</c>.
+    /// The background command a shell call started, or was moved to while
+    /// the agent waited for it. Such a call runs until the command ends.
+    /// </summary>
+    [JsonPropertyName("command_id")]
+    public string? CommandId { get; init; }
+
+    /// <summary>
+    /// How long it took, in milliseconds; absent while it runs and on
+    /// engines that do not say.
+    /// </summary>
+    [JsonPropertyName("duration_ms")]
+    public long? DurationMs { get; init; }
+
+    /// <summary>
+    /// The exit code of a shell command, once it ended.
+    /// </summary>
+    [JsonPropertyName("exit_code")]
+    public long? ExitCode { get; init; }
+
+    /// <summary>
+    /// Id of the part (<c>prt_...</c>).
     /// </summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
     /// <summary>
-    /// Tool input args, verbatim (e.g. <c>{ "filePath": "src/main.rs" }</c>).
+    /// Tool input args, verbatim (e.g. <c>{ "filePath": "src/main.ts" }</c>).
     /// </summary>
     [JsonPropertyName("input")]
     public required IReadOnlyDictionary<string, JsonNode> Input { get; init; }
@@ -46,10 +66,32 @@ public sealed partial record MessagePartToolVariant
     public required string Output { get; init; }
 
     /// <summary>
-    /// pending | running | completed | error
+    /// The command the agent waits for, on a shell call that runs in the
+    /// foreground: what it has printed so far is read by that id.
+    /// </summary>
+    [JsonPropertyName("shell_id")]
+    public string? ShellId { get; init; }
+
+    /// <summary>
+    /// When a sub-agent or a background command was launched (RFC 3339);
+    /// absent on other calls.
+    /// </summary>
+    [JsonPropertyName("started_at")]
+    public string? StartedAt { get; init; }
+
+    /// <summary>
+    /// pending | running | completed | error, or <c>cancelled</c> for a
+    /// sub-agent or a background command stopped before it ended.
     /// </summary>
     [JsonPropertyName("status")]
     public required string Status { get; init; }
+
+    /// <summary>
+    /// The agent session a sub-agent works in: its own conversation is
+    /// read by that id. Such a call runs until the sub-agent reports back.
+    /// </summary>
+    [JsonPropertyName("subagent_id")]
+    public string? SubagentId { get; init; }
 
     /// <summary>
     /// One line saying what the call does (the command, the file, the
@@ -89,11 +131,17 @@ public sealed partial record MessagePartToolVariant
     public bool Equals(MessagePartToolVariant? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(CallId, other.CallId)
+        && global::Hyperfluid.Equality.Equal(CommandId, other.CommandId)
+        && global::Hyperfluid.Equality.Equal(DurationMs, other.DurationMs)
+        && global::Hyperfluid.Equality.Equal(ExitCode, other.ExitCode)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Input, other.Input)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(Output, other.Output)
+        && global::Hyperfluid.Equality.Equal(ShellId, other.ShellId)
+        && global::Hyperfluid.Equality.Equal(StartedAt, other.StartedAt)
         && global::Hyperfluid.Equality.Equal(Status, other.Status)
+        && global::Hyperfluid.Equality.Equal(SubagentId, other.SubagentId)
         && global::Hyperfluid.Equality.Equal(Summary, other.Summary)
         && global::Hyperfluid.Equality.Equal(Title, other.Title)
         && global::Hyperfluid.Equality.Equal(Tool, other.Tool)
@@ -105,11 +153,17 @@ public sealed partial record MessagePartToolVariant
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CallId));
+        hash.Add(global::Hyperfluid.Equality.Hash(CommandId));
+        hash.Add(global::Hyperfluid.Equality.Hash(DurationMs));
+        hash.Add(global::Hyperfluid.Equality.Hash(ExitCode));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Input));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(Output));
+        hash.Add(global::Hyperfluid.Equality.Hash(ShellId));
+        hash.Add(global::Hyperfluid.Equality.Hash(StartedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Status));
+        hash.Add(global::Hyperfluid.Equality.Hash(SubagentId));
         hash.Add(global::Hyperfluid.Equality.Hash(Summary));
         hash.Add(global::Hyperfluid.Equality.Hash(Title));
         hash.Add(global::Hyperfluid.Equality.Hash(Tool));

@@ -5,8 +5,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What an account's login may do in its home. Stored as text, and mapped to
-/// bucket grants by the extension (<c>hf_console_sftp::domain::access_grants</c>).
+/// What an account's login may do in its home.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<SftpAccess>))]

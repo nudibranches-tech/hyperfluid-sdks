@@ -58,7 +58,7 @@ public sealed partial record IcebergOptimizeRun
     public string? LogOutput { get; init; }
 
     /// <summary>
-    /// Run-level outcome totals — see [<c>OptimizeRunMetrics</c>].
+    /// Run-level outcome totals — see <c>OptimizeRunMetrics</c>.
     /// </summary>
     [JsonPropertyName("metrics")]
     public JsonNode? Metrics { get; init; }
@@ -73,7 +73,7 @@ public sealed partial record IcebergOptimizeRun
 
     /// <summary>
     /// Pod that executed the run, as it reported itself. Scopes the log query;
-    /// <c>None</c> means the run never got far enough to register.
+    /// absent means the run never got far enough to register.
     /// </summary>
     [JsonPropertyName("pod_name")]
     public string? PodName { get; init; }
@@ -87,7 +87,7 @@ public sealed partial record IcebergOptimizeRun
     public required string Status { get; init; }
 
     /// <summary>
-    /// Per-table results — see [<c>OptimizeTableResult</c>]. Always <c>null</c> in the
+    /// Per-table results — see <c>OptimizeTableResult</c>. Always <c>null</c> in the
     /// history list; read the run itself for it.
     /// </summary>
     [JsonPropertyName("table_results")]

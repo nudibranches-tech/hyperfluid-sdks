@@ -46,7 +46,7 @@ public sealed partial record ObjectStorageUsageCollectedLog
     public required DateTimeOffset FinishedAt { get; init; }
 
     /// <summary>
-    /// Always [<c>OBJECT_STORAGE_USAGE_COLLECTOR_PRINCIPAL</c>].
+    /// Always <c>object-storage-usage-collector</c>.
     /// </summary>
     [JsonPropertyName("principal")]
     public required string Principal { get; init; }

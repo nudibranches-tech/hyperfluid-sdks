@@ -10,8 +10,7 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// No ownership markers at all — legacy CRD or created by a tool we
-/// don't recognize.
+/// Nothing says who created it.
 /// </summary>
 public sealed partial record CrdOwnerUnknownVariant
 {

@@ -16,8 +16,16 @@ public sealed partial record RegistryProxyResponse
     [JsonPropertyName("credentials_secret")]
     public string? CredentialsSecret { get; init; }
 
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
+    /// <summary>The <c>egress_status</c> property.</summary>
+    [JsonPropertyName("egress_status")]
+    public WorkloadEgressStatus? EgressStatus { get; init; }
+
     /// <summary>
-    /// Why the proxy is not ready, or the last reconcile message.
+    /// Why the proxy is not ready, or its last status message.
     /// </summary>
     [JsonPropertyName("message")]
     public string? Message { get; init; }
@@ -37,7 +45,7 @@ public sealed partial record RegistryProxyResponse
     public string? OutboundProxyUrl { get; init; }
 
     /// <summary>
-    /// The reference prefix clients pull through, once reconciled:
+    /// The reference prefix clients pull through, once the proxy is ready:
     /// <c>&lt;org&gt;.rg.&lt;base&gt;/&lt;harbor&gt;/proxy-&lt;name&gt;/</c>.
     /// </summary>
     [JsonPropertyName("pull_prefix")]
@@ -48,7 +56,7 @@ public sealed partial record RegistryProxyResponse
     public required bool Ready { get; init; }
 
     /// <summary>
-    /// Host the upstream's images are named with (<c>docker.io</c>), once reconciled.
+    /// Host the upstream's images are named with (<c>docker.io</c>), once the proxy is ready.
     /// </summary>
     [JsonPropertyName("reference_host")]
     public string? ReferenceHost { get; init; }
@@ -67,6 +75,8 @@ public sealed partial record RegistryProxyResponse
     public bool Equals(RegistryProxyResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(CredentialsSecret, other.CredentialsSecret)
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
+        && global::Hyperfluid.Equality.Equal(EgressStatus, other.EgressStatus)
         && global::Hyperfluid.Equality.Equal(Message, other.Message)
         && global::Hyperfluid.Equality.Equal(Mirror, other.Mirror)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
@@ -82,6 +92,8 @@ public sealed partial record RegistryProxyResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CredentialsSecret));
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
+        hash.Add(global::Hyperfluid.Equality.Hash(EgressStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(Message));
         hash.Add(global::Hyperfluid.Equality.Hash(Mirror));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));

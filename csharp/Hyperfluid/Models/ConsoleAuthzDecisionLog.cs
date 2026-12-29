@@ -10,17 +10,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Structured projection of a **control-plane** (console) authorization decision,
-/// distilled from the raw OPA decision log for <c>console/authz/decision</c>. This is
-/// the <c>event</c> payload stored for the <c>console_authz_decision</c> audit-log type and
-/// rendered by the audit-log UI.
+/// One access decision of the console, as the audit log stores and shows it
+/// (<c>console_authz_decision</c>).
 /// </summary>
-/// <remarks>
-/// <c>organization_id</c> is the trusted scoping key (set by the PEP from the
-/// authenticated request, never the client). Per-org isolation on read relies on
-/// it: the read path filters <c>WHERE organization_id = $1</c> after an <c>is_viewer</c>
-/// check, so a correctly-attributed org here is what prevents cross-org leakage.
-/// </remarks>
 public sealed partial record ConsoleAuthzDecisionLog
 {
     /// <summary>
@@ -76,8 +68,7 @@ public sealed partial record ConsoleAuthzDecisionLog
     public string? SpanId { get; init; }
 
     /// <summary>
-    /// The principal's OPA subject (a user's OIDC <c>sub</c>, or a service account's
-    /// <c>client_id</c>).
+    /// The principal's subject: a user's OIDC <c>sub</c>, or a service account's <c>client_id</c>.
     /// </summary>
     [JsonPropertyName("subject")]
     public required string Subject { get; init; }

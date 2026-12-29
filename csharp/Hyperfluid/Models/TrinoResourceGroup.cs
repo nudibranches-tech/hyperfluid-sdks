@@ -12,11 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One resource group.
 /// </summary>
-/// <remarks>
-/// <c>hard_concurrency_limit</c> and <c>max_queued</c> are required by Trino itself, so
-/// they are required here rather than defaulted — a default would be a number
-/// the platform invented and then froze into the user's configuration.
-/// </remarks>
 public sealed partial record TrinoResourceGroup
 {
     /// <summary>

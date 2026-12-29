@@ -5,28 +5,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Governs what happens with the CPU rightsizing recommendation (#3635)
+/// Governs what happens with the CPU rightsizing recommendation
 /// computed for this app every 6h from its measured p95 CPU usage.
 /// </summary>
-/// <remarks>
-/// <para>
-/// This is a display/action policy read by the console — the operator never
-/// reads it, and it changes nothing about what gets rendered into the
-/// Deployment. <c>workload.resources</c> (request/limit/entitlement) remains the
-/// only spec the scheduler and the operator act on.
-/// </para>
-/// <para>
-/// - <c>Manual</c> — the recommendation is measured (see
-///   <c>container_app_rightsizing_recommendations</c>) but never surfaced.
-/// - <c>Advisory</c> (default) — the console shows a banner with the measured
-///   value and, for an under-sized app, a one-click path to the next tier;
-///   the customer decides whether to apply it.
-/// - <c>Managed</c> — reserved for #3637 (the platform applies the
-///   recommendation automatically). Not implemented yet: the console
-///   currently treats <c>Managed</c> the same as <c>Manual</c> (no surface) rather
-///   than pretending to manage something no job acts on.
-/// </para>
-/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ResourceMode>))]
 public readonly partial record struct ResourceMode(string Value) : IStringEnum<ResourceMode>

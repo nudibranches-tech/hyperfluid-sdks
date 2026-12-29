@@ -12,19 +12,6 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// OIDC authentication for a container app.
 /// </summary>
-/// <remarks>
-/// <para>
-/// When present and <c>enabled</c>, the operator provisions an OIDC client in the
-/// harbor's organization realm and injects its configuration into the pod as
-/// environment variables (<c>OIDC_ISSUER_URL</c>, <c>OIDC_CLIENT_ID</c>, <c>OIDC_SCOPES</c>,
-/// and — for <c>Confidential</c> clients — <c>OIDC_CLIENT_SECRET</c>). The container is
-/// responsible for performing the OIDC flow itself against that config.
-/// </para>
-/// <para>
-/// The provisioned client is deleted when the app is removed or when <c>enabled</c>
-/// flips to false.
-/// </para>
-/// </remarks>
 public sealed partial record AuthSpec
 {
     /// <summary>
@@ -40,7 +27,7 @@ public sealed partial record AuthSpec
     public OidcClientKind? ClientKind { get; init; }
 
     /// <summary>
-    /// Whether the operator provisions an OIDC client for this app.
+    /// Whether the platform provisions an OIDC client for this app.
     /// </summary>
     [JsonPropertyName("enabled")]
     public bool? Enabled { get; init; }

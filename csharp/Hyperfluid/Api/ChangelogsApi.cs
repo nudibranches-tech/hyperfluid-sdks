@@ -22,9 +22,7 @@ public interface IChangelogsApi
     /// Published release notes, newest first.
     /// </summary>
     /// <remarks>
-    /// Platform-wide, so there is no organization in the path and no membership to
-    /// check: every authenticated user of the deployment sees the same list.
-    /// Drafts never appear — the repository selects on <c>published</c> server-side.
+    /// Every authenticated user sees the same list. Drafts are not listed.
     /// </remarks>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -38,9 +36,7 @@ public interface IChangelogsApi
     /// Marks release notes as read for the calling user.
     /// </summary>
     /// <remarks>
-    /// Idempotent. Ids that are not published entries (drafts, deleted rows,
-    /// invented ids) are ignored rather than rejected, so a stale console cannot
-    /// make the call fail.
+    /// Idempotent. Ids that are not published entries are ignored.
     /// </remarks>
     /// <param name="acknowledgeChangelogsRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>

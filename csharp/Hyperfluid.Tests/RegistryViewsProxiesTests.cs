@@ -14,7 +14,7 @@ public class RegistryViewsProxiesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"proxies\":[{\"name\":\"sample\",\"ready\":true,\"remote_url\":\"sample\"}]}"
+            "{\"proxies\":[{\"name\":\"sample\",\"ready\":false,\"remote_url\":\"sample\"}]}"
         );
         await mock.Client.RegistryViews.Proxies.ListAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -66,6 +66,29 @@ public class RegistryViewsProxiesTests
             new[]
             {
                 "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task Update()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"name\":\"sample\",\"ready\":false,\"remote_url\":\"sample\"}"
+        );
+        await mock.Client.RegistryViews.Proxies.UpdateAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "upstream",
+            PerseidMock.Decode<global::Hyperfluid.Models.PatchRegistryProxyRequestBody>("{}")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream",
             },
             mock.Requests
         );

@@ -54,7 +54,7 @@ public sealed partial record AirflowPodResponse
 
     /// <summary>
     /// Why a non-ready pod is unhealthy — <c>"&lt;reason&gt;: &lt;message&gt;"</c> (e.g.
-    /// <c>CrashLoopBackOff: back-off 5m0s restarting failed container…</c>). <c>None</c>
+    /// <c>CrashLoopBackOff: back-off 5m0s restarting failed container…</c>). Absent
     /// when ready.
     /// </summary>
     [JsonPropertyName("status_detail")]

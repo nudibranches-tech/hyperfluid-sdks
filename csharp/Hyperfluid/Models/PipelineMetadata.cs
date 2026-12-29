@@ -14,6 +14,10 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record PipelineMetadata
 {
+    /// <summary>The <c>egress</c> property.</summary>
+    [JsonPropertyName("egress")]
+    public WorkloadEgress? Egress { get; init; }
+
     /// <summary>
     /// Whether the pipeline is enabled. A disabled pipeline is created
     /// suspended and runs nothing until it is resumed.
@@ -31,12 +35,6 @@ public sealed partial record PipelineMetadata
     /// <summary>
     /// Wall-clock budget for one run, in minutes (1..=1440).
     /// </summary>
-    /// <remarks>
-    /// Omit it — the default — to let the run's budget follow its own cadence:
-    /// three times the schedule's interval, clamped into 15 minutes ..= 6 hours.
-    /// Set it for the run that genuinely needs longer than its cadence suggests,
-    /// such as a bulk ingest on a tight polling schedule.
-    /// </remarks>
     [JsonPropertyName("max_duration_minutes")]
     public int? MaxDurationMinutes { get; init; }
 
@@ -53,20 +51,15 @@ public sealed partial record PipelineMetadata
     public required Guid OrganizationId { get; init; }
 
     /// <summary>
-    /// Organization slug (used for Keycloak realm)
+    /// Organization slug.
     /// </summary>
     [JsonPropertyName("organization_slug")]
     public required string OrganizationSlug { get; init; }
 
     /// <summary>
-    /// Cron expression (5-field) or "one_off" for a one-time run.
+    /// Cron expression (5-field), "one_off" for a one-time run, or "manual" for
+    /// a pipeline that only runs when a run is asked for.
     /// </summary>
-    /// <remarks>
-    /// Omit it to get the pipeline type's own default cadence — every ten
-    /// minutes for most, every six hours for the context enricher — which is
-    /// the value each of them used to apply. Send <c>"one_off"</c> explicitly to ask
-    /// for a single run.
-    /// </remarks>
     [JsonPropertyName("schedule")]
     public string? Schedule { get; init; }
 
@@ -86,6 +79,7 @@ public sealed partial record PipelineMetadata
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(PipelineMetadata? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(MaxDurationMinutes, other.MaxDurationMinutes)
@@ -100,6 +94,7 @@ public sealed partial record PipelineMetadata
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxDurationMinutes));

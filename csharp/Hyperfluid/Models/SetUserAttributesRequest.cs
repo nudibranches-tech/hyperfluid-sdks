@@ -18,12 +18,6 @@ public sealed partial record SetUserAttributesRequest
     /// List of attributes in <c>namespace::value</c> format.
     /// Example: <c>["region::occitanie", "department::sales"]</c>
     /// </summary>
-    /// <remarks>
-    /// Repeats are collapsed, so the limit applies to distinct attributes. The
-    /// namespaces <c>role</c>, <c>email</c>, <c>email_domain</c> and <c>client_id</c> are reserved —
-    /// the authorization bundles derive keys of those names from the principal's
-    /// own identity and roles, so an attribute using one is refused.
-    /// </remarks>
     [JsonPropertyName("attributes")]
     public required IReadOnlyList<string> Attributes { get; init; }
 

@@ -11,15 +11,8 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Audit payload for one IDE file operation on a dev workstation, recorded
-/// while the organization is in audit mode (ADR-0058 U-1).
+/// while the organization is in audit mode.
 /// </summary>
-/// <remarks>
-/// METADATA ONLY, like [<c>WorkstationTerminalCommandLog</c>]: there is no field
-/// for file content, a search query or a match line, so no defect in a capture
-/// site can put a secret into the record. A search is identified by the
-/// sha256 of its query, which lets a reviewer match two searches without
-/// reading either.
-/// </remarks>
 public sealed partial record WorkstationFileAccessLog
 {
     /// <summary>
@@ -60,7 +53,7 @@ public sealed partial record WorkstationFileAccessLog
     public required string Repo { get; init; }
 
     /// <summary>
-    /// See [<c>WorkstationAgentRequestLog::resource_id</c>].
+    /// Id of the workstation.
     /// </summary>
     [JsonPropertyName("resource_id")]
     public required string ResourceId { get; init; }
