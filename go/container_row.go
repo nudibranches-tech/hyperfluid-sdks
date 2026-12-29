@@ -18,7 +18,7 @@ type ContainerRow struct {
 
 	// Platform machinery rather than the organization's own container.
 	// Always `false` in an organization-facing response (those rows are
-	// filtered out, see [`Audience`]); the cockpit renders it as a badge.
+	// filtered out, see `Audience`); the cockpit renders it as a badge.
 	Internal bool `json:"internal"`
 
 	LastTerminationExitCode *int32 `json:"last_termination_exit_code,omitempty"`

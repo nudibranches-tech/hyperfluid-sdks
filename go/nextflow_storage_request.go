@@ -6,7 +6,7 @@ import "encoding/json"
 
 // NextflowStorageRequest is the NextflowStorageRequest object of the Hyperfluid API.
 //
-// The environment's shared work volume (ADR-0050 §2). Omitted fields resolve
+// The environment's shared work volume. Omitted fields resolve
 // to the platform defaults.
 type NextflowStorageRequest struct {
 	// Requested size of the work volume, as a Kubernetes quantity (`500Gi`).
@@ -17,13 +17,11 @@ type NextflowStorageRequest struct {
 	// change it away from an already-set value is refused with a 400.
 	StorageClassName *string `json:"storage_class_name,omitempty"`
 
-	// Volume backend (a `VolumeBackend` id, from
-	// `GET /organizations/{id}/volume-backends?product=NextflowWork`) for the
-	// work volume, which needs `ReadWriteMany`. Omitted, the platform
-	// resolves the default at reconcile time and nothing is stored. Mutually
-	// exclusive with `storage_class_name`; `403` when the backend is not
-	// granted to the environment, `422` when it is not ready or is not
-	// `ReadWriteMany`. Never returned: reads show the effective backend.
+	// Volume backend (a `VolumeBackend` id, from `GET
+	// /organizations/{id}/volume-backends?product=NextflowWork`) for the work volume, which needs
+	// `ReadWriteMany`. Omitted, the platform chooses the default. Mutually exclusive with
+	// `storage_class_name`; `403` when the backend is not granted to the environment, `422` when
+	// it is not ready or is not `ReadWriteMany`. Never returned: reads show the effective backend.
 	VolumeBackend *string `json:"volume_backend,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

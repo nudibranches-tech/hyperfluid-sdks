@@ -13,7 +13,7 @@ import (
 type RedTeamIdentityResponse struct {
 	// The latest complete, unscoped tracked run of the repository did not
 	// report this finding. Absence is never "fixed": only a member closes a
-	// finding (D9).
+	// finding.
 	AbsentFromLastCompleteRun bool `json:"absent_from_last_complete_run"`
 
 	// RFC 3339 timestamp.

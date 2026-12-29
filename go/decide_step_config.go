@@ -19,7 +19,7 @@ type DecideStepConfig struct {
 	RouteBy *string `json:"route_by,omitempty"`
 
 	// Per-model gateway URL `<gw>/v1/organizations/<org>/(models|shared-models)/<model>`.
-	// The operator mints the pipeline's gateway key for it.
+	// The platform mints the pipeline's gateway key for it.
 	URL string `json:"url"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

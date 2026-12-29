@@ -10,7 +10,7 @@ import (
 // EarlierRecoveryWindow is the EarlierRecoveryWindow object of the Hyperfluid API.
 //
 // What an archive a database wrote before its current one can restore, kept
-// until `expires_at` (ADR-0047 D8).
+// until `expires_at`.
 type EarlierRecoveryWindow struct {
 	// RFC 3339 timestamp.
 	End time.Time `json:"end"`

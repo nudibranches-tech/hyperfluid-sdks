@@ -6,12 +6,20 @@ import "encoding/json"
 
 // ModelSiteView is the ModelSiteView object of the Hyperfluid API.
 //
-// Wire shape of [`ModelSite`] with the share as a percentage, so the console
+// Wire shape of `ModelSite` with the share as a percentage, so the console
 // does not format a fraction.
 type ModelSiteView struct {
 	BackendsReady int32 `json:"backends_ready"`
 
 	BackendsTotal int32 `json:"backends_total"`
+
+	// Whether every backend of the site for this model partitions its prompt
+	// cache per organization, as a probe verified: `true` when
+	// all are verified, `false` when one is not, `null` when the console
+	// cannot tell (the gateway did not answer, or lists no backend of the
+	// site for the model). Read from the gateway's cache isolation state.
+	// Carries no endpoint and no backend name.
+	CacheIsolated *bool `json:"cache_isolated,omitempty"`
 
 	Certifications RequiredSlice[string] `json:"certifications"`
 
@@ -45,7 +53,7 @@ func (v *ModelSiteView) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "backends_ready", "backends_total", "certifications", "country", "display_name", "home", "lendable_percent", "reachable", "region", "site")
+	v.ExtraFields = extraFields(fields, "backends_ready", "backends_total", "cache_isolated", "certifications", "country", "display_name", "home", "lendable_percent", "reachable", "region", "site")
 	return nil
 }
 

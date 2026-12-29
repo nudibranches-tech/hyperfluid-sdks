@@ -6,21 +6,20 @@ import "encoding/json"
 
 // CodeUnregisteredDto is the CodeUnregisteredDto object of the Hyperfluid API.
 //
-// A session of the caller's without a console id: still waiting for the
-// operator to register it, or refused (an owner it does not resolve, a CR
-// outside its environment's namespace…). It is addressed by its CR name under
-// `/sessions/by-name/{name}`, for deletion and, once refused, retry only.
+// A session of the caller's without a console id: still being registered, or refused. It is
+// addressed by its name under `/sessions/by-name/{name}`, for deletion and, once refused, retry
+// only.
 type CodeUnregisteredDto struct {
 	Conditions RequiredSlice[CodeSessionConditionDto] `json:"conditions"`
 
-	// What the operator reported, when it wrote something.
+	// What the platform reported, when it wrote something.
 	Message *string `json:"message,omitempty"`
 
 	// Its last activity is under two minutes old (the server's clock): a
 	// pending one is worth polling for.
 	Recent bool `json:"recent"`
 
-	// A retry was requested and the operator has not acted on it yet (for
+	// A retry was requested and the platform has not acted on it yet (for
 	// at most two minutes).
 	RetryPending bool `json:"retry_pending"`
 

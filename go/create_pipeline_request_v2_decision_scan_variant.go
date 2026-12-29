@@ -7,7 +7,7 @@ import "encoding/json"
 // CreatePipelineRequestV2DecisionScanVariant is the CreatePipelineRequestV2DecisionScanVariant object of the Hyperfluid API.
 //
 // DecisionScan: label an Iceberg table's columns with a decision model and
-// raise its sensitivity level (#5186)
+// raise its sensitivity level
 type CreatePipelineRequestV2DecisionScanVariant struct {
 	Pipeline PipelineMetadata `json:"pipeline"`
 
@@ -21,7 +21,7 @@ type CreatePipelineRequestV2DecisionScanVariant struct {
 
 	Source MetadataStorageConfig `json:"source"`
 
-	// Per-model gateway URL, as in [`DecideStepConfig::url`].
+	// Per-model gateway URL, as in `url`.
 	URL string `json:"url"`
 
 	// Encodes as "decision_scan" when left empty.

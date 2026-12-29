@@ -9,19 +9,30 @@ import (
 	"github.com/google/uuid"
 )
 
+// ManagedPostgreSqLsHarborsManagedPostgresqlsListOptions carries the optional query and header parameters of
+// [ManagedPostgreSqLsHarborsManagedPostgresqls.List]. Leave a field nil to omit it.
+type ManagedPostgreSqLsHarborsManagedPostgresqlsListOptions struct {
+	// Keep only the resource with this exact slug (case-sensitive). Absent:
+	// no slug filter.
+	Slug *string
+}
+
 // ManagedPostgreSqLsHarborsManagedPostgresqls groups the managed postgre sq ls harbors managed postgresqls operations of the Hyperfluid API.
 type ManagedPostgreSqLsHarborsManagedPostgresqls struct {
 	client *Client
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls.
-func (a *ManagedPostgreSqLsHarborsManagedPostgresqls) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) ([]ManagedPostgresqlResponse, error) {
+func (a *ManagedPostgreSqLsHarborsManagedPostgresqls) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *ManagedPostgreSqLsHarborsManagedPostgresqlsListOptions, opts ...RequestOption) ([]ManagedPostgresqlResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Slug != nil {
+		req.SetQueryParam("slug", *options.Slug)
 	}
 	var out []ManagedPostgresqlResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

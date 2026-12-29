@@ -10,7 +10,7 @@ import "encoding/json"
 type InvitationAccessSummary struct {
 	GroupCount int32 `json:"group_count"`
 
-	// Every group, by name: at most `MAX_GROUPS`. Empty on the public preview.
+	// Every group, by name: at most 20. Empty on the public preview.
 	GroupNames []string `json:"group_names,omitzero"`
 
 	Mode AccessMode `json:"mode"`

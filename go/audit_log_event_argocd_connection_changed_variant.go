@@ -6,7 +6,7 @@ import "encoding/json"
 
 // AuditLogEventArgocdConnectionChangedVariant is the AuditLogEventArgocdConnectionChangedVariant object of the Hyperfluid API.
 //
-// The organization's Argo CD connection was created, changed or removed (ADR-0081).
+// The organization's Argo CD connection was created, changed or removed.
 type AuditLogEventArgocdConnectionChangedVariant struct {
 	Data ArgocdConnectionChangedLog `json:"data"`
 

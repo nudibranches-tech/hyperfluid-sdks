@@ -18,7 +18,7 @@ type Node struct {
 
 	CreatedBy uuid.UUID `json:"created_by"`
 
-	// The harbor of the catalog the node belongs to (ADR-0060 D12).
+	// The harbor of the catalog the node belongs to.
 	HarborID uuid.UUID `json:"harbor_id"`
 
 	ID uuid.UUID `json:"id"`

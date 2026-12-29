@@ -9,11 +9,22 @@ import "encoding/json"
 // A user created by invitation: they get an email to verify their address
 // and set a password.
 type UserInvite struct {
+	// Client of the pool the email's "back to application" link returns to.
+	// Goes with `redirect_uri`: both or neither.
+	ClientID *string `json:"client_id,omitempty"`
+
 	Email string `json:"email"`
 
 	FirstName *string `json:"first_name,omitempty"`
 
 	LastName *string `json:"last_name,omitempty"`
+
+	// One of the redirect URIs registered on `client_id`, matched exactly.
+	RedirectURI *string `json:"redirect_uri,omitempty"`
+
+	// Email the invitation now. With `false` the account is only created and
+	// the invitation can be sent later with `POST /users/{user_id}/invitation`.
+	SendInvitation *bool `json:"send_invitation,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -30,7 +41,7 @@ func (v *UserInvite) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "email", "first_name", "last_name")
+	v.ExtraFields = extraFields(fields, "client_id", "email", "first_name", "last_name", "redirect_uri", "send_invitation")
 	return nil
 }
 

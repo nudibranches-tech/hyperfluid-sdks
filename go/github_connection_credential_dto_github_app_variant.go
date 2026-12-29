@@ -13,13 +13,6 @@ type GithubConnectionCredentialDtoGithubAppVariant struct {
 	AppID string `json:"app_id"`
 
 	// Optional. The installation this connection is pinned to.
-	//
-	// Left out, Hyperfluid asks GitHub (`GET /app/installations`, signed
-	// with the key below) and fills it in — which is the whole point: the
-	// installation id is otherwise a number the user has to dig out of
-	// the tail of a `…/settings/installations/<id>` URL. It is only
-	// required when the App is installed on more than one account, and
-	// the 400 in that case names every candidate with its id.
 	InstallationID *string `json:"installation_id,omitempty"`
 
 	// Encodes as "github_app" when left empty.

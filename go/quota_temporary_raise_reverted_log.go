@@ -10,7 +10,7 @@ import (
 
 // QuotaTemporaryRaiseRevertedLog is the QuotaTemporaryRaiseRevertedLog object of the Hyperfluid API.
 //
-// The job ended a time-limited quota raise (ADR-0077 cycle 2, D-C2-11).
+// The job ended a time-limited quota raise.
 // `outcome` is `reverted` when the limit went back to what it was, `settled`
 // when it already was, `needs_review` when someone changed it in the meantime
 // (nothing was written; a platform administrator decides).

@@ -14,8 +14,8 @@ type SignalThresholdsDto struct {
 
 	CriticalPct int32 `json:"critical_pct"`
 
-	// `pvc_disk` | `bucket_quota` | `storage_limit`. `cfs_throttling` never appears here — its
-	// threshold is fixed platform-wide (see `AlertSignal::is_overridable`).
+	// `pvc_disk` | `bucket_quota` | `storage_limit`. `cfs_throttling` never appears here: its
+	// threshold is the same for the whole platform.
 	Signal string `json:"signal"`
 
 	WarningIsOverride bool `json:"warning_is_override"`

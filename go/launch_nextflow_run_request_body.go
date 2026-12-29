@@ -9,7 +9,7 @@ type LaunchNextflowRunRequestBody struct {
 	// Delete intermediate work files when the run succeeds.
 	Cleanup *bool `json:"cleanup,omitempty"`
 
-	// The run's name (also the `NextflowRun` CR name). When omitted, one is
+	// The run's name. When omitted, one is
 	// generated from the pipeline's repository slug plus a short random
 	// suffix.
 	Name *string `json:"name,omitempty"`

@@ -8,11 +8,6 @@ import "encoding/json"
 //
 // A request a user made of the agent inside a dev workstation, recorded
 // because the organization is in workstation audit mode.
-//
-// Content, not a decision. Not part of the tenant audit trail: it is
-// served only by the workstation transcript endpoint, behind
-// `Permission::DevWorkstationAuditRead`, and is filtered out of
-// `GET /api/v1/audit-logs` the way platform-admin actions are.
 type AuditLogEventWorkstationAgentRequestVariant struct {
 	Data WorkstationAgentRequestLog `json:"data"`
 

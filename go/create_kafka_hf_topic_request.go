@@ -12,7 +12,7 @@ type CreateKafkaHfTopicRequest struct {
 
 	Partitions *int32 `json:"partitions,omitempty"`
 
-	// `None` = inherit the owning KafkaHFService's `replication_factor`.
+	// Absent = inherit the owning KafkaHFService's `replication_factor`.
 	Replicas *int32 `json:"replicas,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

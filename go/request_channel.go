@@ -5,7 +5,7 @@ package hyperfluid
 // RequestChannel is one of [AllRequestChannelValues], or a value this SDK version
 // does not know.
 //
-// How a request reached the API (ADR-0077 cycle 2, B10).
+// How a request reached the API.
 type RequestChannel string
 
 // Known values of RequestChannel.

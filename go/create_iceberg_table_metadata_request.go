@@ -10,9 +10,7 @@ import (
 
 // CreateIcebergTableMetadataRequest is the CreateIcebergTableMetadataRequest object of the Hyperfluid API.
 //
-// Request to create an Iceberg table. The backend renders the DDL from
-// `columns`, saves the metadata and materializes the TrinoTable CRD from the
-// same input. `columns` is required: a request without it gets a 400.
+// Request to create an Iceberg table. `columns` is required: a request without it gets a 400.
 type CreateIcebergTableMetadataRequest struct {
 	Columns []IcebergColumnDefinition `json:"columns,omitzero"`
 
@@ -29,7 +27,12 @@ type CreateIcebergTableMetadataRequest struct {
 
 	PrimaryKey []string `json:"primary_key,omitzero"`
 
+	// The schema's `id` as listed. The nil id listed for a schema the console
+	// never registered is accepted along with `schema_name`.
 	SchemaID uuid.UUID `json:"schema_id"`
+
+	// Required when `schema_id` is nil, ignored otherwise.
+	SchemaName *string `json:"schema_name,omitempty"`
 
 	SortOrder []string `json:"sort_order,omitzero"`
 
@@ -52,7 +55,7 @@ func (v *CreateIcebergTableMetadataRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "columns", "ddl_statement", "description", "medallion_tier", "partition_by", "primary_key", "schema_id", "sort_order", "table_name", "table_properties")
+	v.ExtraFields = extraFields(fields, "columns", "ddl_statement", "description", "medallion_tier", "partition_by", "primary_key", "schema_id", "schema_name", "sort_order", "table_name", "table_properties")
 	return nil
 }
 

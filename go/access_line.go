@@ -22,11 +22,11 @@ type AccessLine struct {
 	// RFC 3339 timestamp.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
-	// When the access ends; `None` lasts until revoked.
+	// When the access ends; absent lasts until revoked.
 	// RFC 3339 timestamp.
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 
-	// The grant row; `None` for an organization role, which is not a grant.
+	// The grant row; absent for an organization role, which is not a grant.
 	GrantID *uuid.UUID `json:"grant_id,omitempty"`
 
 	Group *GroupRef `json:"group,omitempty"`
@@ -43,7 +43,7 @@ type AccessLine struct {
 
 	Role *RoleRef `json:"role,omitempty"`
 
-	// `None` is organization-wide.
+	// Absent is organization-wide.
 	ScopePath *string `json:"scope_path,omitempty"`
 
 	Through AccessThrough `json:"through"`

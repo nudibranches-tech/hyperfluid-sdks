@@ -53,7 +53,7 @@ func (a *VolumeBackends) RetrieveOrganizationHarborStorageBudget(ctx context.Con
 // level (an absent or unlimited organization level allows any budget);
 // budgets may add up to more than the organization's limit. `-1` is
 // unlimited. The budget bounds the harbor in the locked admission of every
-// create and, through the operator, as a per-class `ResourceQuota` in the
+// create and, through the platform, as a per-class `ResourceQuota` in the
 // harbor namespace.
 func (a *VolumeBackends) UpdateOrganizationHarborStorageBudget(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, harborStorageBudget HarborStorageBudget, opts ...RequestOption) (*HarborBudgetResponse, error) {
 	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/storage-budget", opts)

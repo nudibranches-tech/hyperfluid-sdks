@@ -10,8 +10,7 @@ import (
 
 // NetworkEdgeAuditLog is the NetworkEdgeAuditLog object of the Hyperfluid API.
 //
-// Audit payload for an edge of the network map that was cut or restored
-// (#5723), by an organization member from the console or a platform
+// Audit payload for an edge of the network map that was cut or restored, by an organization member from the console or a platform
 // administrator from the cockpit.
 type NetworkEdgeAuditLog struct {
 	// The principal: `user:<uuid>`, `service_account:<uuid>` or
@@ -37,7 +36,7 @@ type NetworkEdgeAuditLog struct {
 	// `organization` or `platform`: whose lock the cut is.
 	Owner string `json:"owner"`
 
-	// The destination port, `None` for a protocol without one.
+	// The destination port, absent for a protocol without one.
 	Port *int32 `json:"port,omitempty"`
 
 	Protocol string `json:"protocol"`

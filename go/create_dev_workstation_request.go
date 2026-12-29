@@ -15,17 +15,7 @@ type CreateDevWorkstationRequest struct {
 	// primary: one SCM credential covers the whole workstation.
 	AdditionalRepositories []WorkstationRepositoryInput `json:"additional_repositories,omitzero"`
 
-	// Names of `EgressAllowlist` CRs (created via the harbor-scoped
-	// egress-allowlists API) this workstation may reach on top of
-	// `extra_fqdns`. Each must already exist in the harbor's workstation
-	// namespace.
-	Allowlists []string `json:"allowlists,omitzero"`
-
-	// Egress allow-list profile: `default` | `restricted` | `extended`.
-	EgressProfile *string `json:"egress_profile,omitempty"`
-
-	// Extra FQDNs this workstation may reach, on top of the profile.
-	ExtraFqdns []string `json:"extra_fqdns,omitzero"`
+	Egress *WorkloadEgress `json:"egress,omitempty"`
 
 	HarborID uuid.UUID `json:"harbor_id"`
 
@@ -39,21 +29,10 @@ type CreateDevWorkstationRequest struct {
 	// agent, Anthropic API). Omitted/empty falls back to `sapience`.
 	InferenceProvider *string `json:"inference_provider,omitempty"`
 
-	// Managed external LLM providers the agent may reach (openrouter,
-	// anthropic, openai, gemini). Defaults to [openrouter] when omitted.
-	LlmProviders []string `json:"llm_providers,omitzero"`
-
 	Name string `json:"name"`
 
-	// OCI container runtime (Docker engine sidecar + Block-mode PVC store per
-	// ADR-0019, amended; requires the Kata runtime class). When enabled, the
-	// operator provisions a privileged dockerd sidecar whose privilege is
-	// confined to the workstation microVM.
-	//
-	// Omitted takes the platform default, which is ON wherever workstations run
-	// under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation
-	// out. A template that declares it needs the runtime turns containers on
-	// regardless, since its image and setup script assume an engine.
+	// Run a Docker engine in the workstation. Omitted takes the platform default;
+	// `false` opts this workstation out.
 	OciEnabled *bool `json:"oci_enabled,omitempty"`
 
 	// Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to
@@ -83,7 +62,7 @@ type CreateDevWorkstationRequest struct {
 	RepoURL string `json:"repo_url"`
 
 	// A restore point (`GET /volume-backups`) of a workspace to start the new workstation's
-	// `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation
+	// `/workspace` volume from. The restore is started before the workstation
 	// and holds the volume until it is done. The caller must own the point, or hold
 	// `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409`
 	// when the point is not complete.
@@ -92,29 +71,23 @@ type CreateDevWorkstationRequest struct {
 	// Id of a Passe Partout secret of type `scm_credential` holding the git token.
 	// Required for `github` and `gitlab`, where it also carries the instance URL
 	// that identifies a self-managed GitLab; omit for an in-cluster `forgejo`
-	// workstation — the operator mints a token from the owner's OIDC identity
-	// (ADR-0016 phase 2).
+	// workstation — the platform mints a token from the owner's OIDC identity.
 	ScmSecretID *uuid.UUID `json:"scm_secret_id,omitempty"`
 
 	// Id of a Hyperfluid Service-Account to authenticate hfctl with inside the
-	// workstation pod. When set, the operator resolves the SA credentials and
+	// workstation pod. When set, the platform resolves the SA credentials and
 	// mounts them at /run/secrets/hfctl/sa.json. Optional.
 	ServiceAccountID *uuid.UUID `json:"service_account_id,omitempty"`
 
-	// Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped
+	// Skill registries to attach, by name + scope. Harbor-scoped
 	// entries must already exist in this harbor; platform ones are the stock
 	// registries the chart installs.
-	//
-	// Empty is the wire default. Attach-by-default (the wizard pre-checking the
-	// platform essentials registry and any `auto_attach` harbor registry) is
-	// console policy applied by the caller, never a default filled in here.
-	// Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
 	SkillRegistries []SkillRegistryRefDto `json:"skill_registries,omitzero"`
 
-	// CRD name of a [`WorkstationTemplate`] to resolve as the workstation's
-	// environment (ADR-0015). When set, the template is resolved at create time
-	// and the resulting base image + setup script are embedded in the CR spec.
-	// When absent, the workstation uses the platform default base, no extra setup.
+	// Name of a workstation template to build the environment from. The template
+	// is read at creation: its base image and setup script are copied into the
+	// workstation. When absent, the workstation uses the platform default base, no
+	// extra setup.
 	TemplateRef *string `json:"template_ref,omitempty"`
 
 	// Template version to pin. When set alongside `template_ref`, the resolve
@@ -139,7 +112,7 @@ func (v *CreateDevWorkstationRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "additional_repositories", "allowlists", "egress_profile", "extra_fqdns", "harbor_id", "inference_model", "inference_provider", "llm_providers", "name", "oci_enabled", "oci_store_size", "opencode_anthropic", "openrouter_key_secret_id", "repo_provider", "repo_ref", "repo_url", "restore_workspace_from", "scm_secret_id", "service_account_id", "skill_registries", "template_ref", "template_version", "volume_backup")
+	v.ExtraFields = extraFields(fields, "additional_repositories", "egress", "harbor_id", "inference_model", "inference_provider", "name", "oci_enabled", "oci_store_size", "opencode_anthropic", "openrouter_key_secret_id", "repo_provider", "repo_ref", "repo_url", "restore_workspace_from", "scm_secret_id", "service_account_id", "skill_registries", "template_ref", "template_version", "volume_backup")
 	return nil
 }
 

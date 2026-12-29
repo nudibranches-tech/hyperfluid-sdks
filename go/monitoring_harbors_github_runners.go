@@ -13,8 +13,7 @@ import (
 // MonitoringHarborsGithubRunnersListEgressFlowsOptions carries the optional query and header parameters of
 // [MonitoringHarborsGithubRunners.ListEgressFlows]. Leave a field nil to omit it.
 type MonitoringHarborsGithubRunnersListEgressFlowsOptions struct {
-	// Lookback window in seconds. Default 900 (15 min), clamped to
-	// [`MAX_SINCE_SECS`].
+	// Lookback window in seconds. Default 900 (15 min), at most 3600.
 	SinceSecs *int64
 
 	// `all` (default) | `forwarded` | `dropped`. Any other value is a 400.
@@ -26,9 +25,7 @@ type MonitoringHarborsGithubRunnersListEgressFlowsOptions struct {
 type MonitoringHarborsGithubRunnersListLogsOptions struct {
 	Range *MetricsRange
 
-	// Optional free-text search term, matched against the log message.
-	// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-	// raw query syntax. Interpreted according to `search_mode`.
+	// Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
 	Search *string
 
 	// How to interpret `search`: `text` (default, case-insensitive substring)
@@ -45,13 +42,10 @@ type MonitoringHarborsGithubRunnersListLogsOptions struct {
 	// an exact `:=` filter.
 	Container *string
 
-	// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-	// `stream:="…"` LogsQL filter.
+	// Optional CRI stream filter (`stdout` | `stderr`).
 	Stream *LogStream
 
-	// Optional severity filter. Maps to a static case-insensitive
-	// prefix-token LogsQL clause over the unstructured message text
-	// (heuristic — see ADR-0020; false positives accepted).
+	// Optional severity filter.
 	Level *LogLevel
 
 	// Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -71,7 +65,7 @@ type MonitoringHarborsGithubRunnersListLogsOptions struct {
 	// Which parts of the answer to compute: `all` (default), `entries` (one
 	// query; `sources` and `histogram` are empty and `skipped`) or `facets`
 	// (the two facet queries; `entries` is empty and `skipped`). The answer's
-	// `parts` field says what each part holds (ADR-0064 §4.1).
+	// `parts` field says what each part holds.
 	Include *LogsInclude
 }
 
@@ -98,16 +92,9 @@ type MonitoringHarborsGithubRunners struct {
 //
 // Get aggregated egress flows for one CI Farm runner pool.
 //
-// The `dropped` rows are the product point: a runner runs behind a
-// default-deny egress policy, and a destination that is not allow-listed does
-// not fail fast — DNS resolves, the TCP connect blackholes, and the workflow
-// step burns its connect timeout (five minutes per attempt) before saying
-// anything useful. This endpoint is how that becomes visible, and a `fqdn`
-// row is directly actionable: adding it to the pool's `extra_egress_fqdns`
-// (`PATCH` on the pool) re-renders the CiliumNetworkPolicy.
-//
-// A pool that has not run anything yet answers 200 with an empty list —
-// there is simply nothing in the relay's window for it.
+// A `dropped` row is a destination the pool's egress policy refuses: the job waits for
+// its connection timeout instead of failing at once. Add the row's `fqdn` to the pool's
+// `extra_egress_fqdns` (`PATCH` on the pool) to allow it.
 func (a *MonitoringHarborsGithubRunners) ListEgressFlows(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, name string, options *MonitoringHarborsGithubRunnersListEgressFlowsOptions, opts ...RequestOption) (*GithubRunnerPoolEgressFlowsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/egress-flows", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -137,13 +124,7 @@ func (a *MonitoringHarborsGithubRunners) ListEgressFlows(ctx context.Context, or
 //
 // Get logs for one CI Farm runner pool.
 //
-// Scoped to the pool, not to its namespace: the log filter matches the
-// `hyperfluid.io/github-runner` pod label, so a sibling pool sharing the
-// namespace contributes nothing.
-//
-// Same provisioning rule as the metrics sibling — a pool whose runners have
-// not started yet answers 200 with an empty entry list rather than 404, so
-// the logs tab renders its empty state while the pool provisions.
+// Only the runners of this pool are read, not those of the environment's other pools.
 func (a *MonitoringHarborsGithubRunners) ListLogs(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, name string, options *MonitoringHarborsGithubRunnersListLogsOptions, opts ...RequestOption) (*ResourceLogsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/logs", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -202,12 +183,9 @@ func (a *MonitoringHarborsGithubRunners) ListLogs(ctx context.Context, organizat
 //
 // Get metrics for one CI Farm runner pool.
 //
-// A pool that exists but is still provisioning answers 200 with every panel
-// present and each `series` empty, not 404 and not 500: the panel grid is
-// rendered from the catalog, so an empty chart grid is the honest rendering
-// of "no data yet" and it is the same grid that fills in once ARC's listener
-// comes online. A pool that does not exist, or belongs to another harbor or
-// another organization, is a 404.
+// A pool that is still provisioning answers 200 with every panel present and each
+// `series` empty. A pool that does not exist, or belongs to another environment or
+// organization, is a 404.
 func (a *MonitoringHarborsGithubRunners) ListMetrics(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, name string, options *MonitoringHarborsGithubRunnersListMetricsOptions, opts ...RequestOption) (*ResourceMetricsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/metrics", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

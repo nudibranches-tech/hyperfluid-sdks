@@ -10,7 +10,7 @@ import "encoding/json"
 type MessagePartPatchVariant struct {
 	Files RequiredSlice[string] `json:"files"`
 
-	// opencode part id (`prt_...`); see `Text::id`.
+	// Id of the part (`prt_...`).
 	ID *string `json:"id,omitempty"`
 
 	// Encodes as "patch" when left empty.

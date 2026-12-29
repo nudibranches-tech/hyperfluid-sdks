@@ -14,7 +14,7 @@ type Bifrost struct {
 
 // ListFeatures sends GET /api/v1/bifrost/features.
 //
-// Handler to get the current Bifrost feature configuration
+// The current Bifrost feature configuration
 func (a *Bifrost) ListFeatures(ctx context.Context, opts ...RequestOption) (*BifrostFeatureStatusResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/bifrost/features", opts)
 	req.SetSecurity([][]string{})
@@ -30,7 +30,7 @@ func (a *Bifrost) ListFeatures(ctx context.Context, opts ...RequestOption) (*Bif
 
 // RetrieveInfo sends GET /api/v1/bifrost/info.
 //
-// Handler to get Bifrost connection endpoints (REST / pgwire / GraphQL).
+// The Bifrost connection endpoints (REST / pgwire / GraphQL).
 func (a *Bifrost) RetrieveInfo(ctx context.Context, opts ...RequestOption) (*BifrostInfoResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/bifrost/info", opts)
 	req.SetSecurity([][]string{})

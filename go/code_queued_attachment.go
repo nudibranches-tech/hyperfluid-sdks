@@ -6,7 +6,7 @@ import "encoding/json"
 
 // CodeQueuedAttachment is the CodeQueuedAttachment object of the Hyperfluid API.
 //
-// An attachment of a queued message: its type and name, never its bytes.
+// An attachment of a queued message: its type and name.
 type CodeQueuedAttachment struct {
 	Filename *string `json:"filename,omitempty"`
 

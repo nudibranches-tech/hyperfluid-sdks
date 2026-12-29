@@ -5,7 +5,7 @@ package hyperfluid
 // DiskApplyMode is one of [AllDiskApplyModeValues], or a value this SDK version
 // does not know.
 //
-// When a disk change reaches the guest (ADR-0079 D5).
+// When a disk change reaches the guest.
 type DiskApplyMode string
 
 // Known values of DiskApplyMode.

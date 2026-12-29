@@ -6,7 +6,7 @@ import "encoding/json"
 
 // ObjectTypeWithProperties is the ObjectTypeWithProperties object of the Hyperfluid API.
 //
-// [`ObjectType`] plus its [`PropertyDefinition`]s — what `get_object_type`
+// `ObjectType` plus its `PropertyDefinition`s — what `get_object_type`
 // returns, so a single call gets the whole shape of the type.
 type ObjectTypeWithProperties struct {
 	ObjectType ObjectType `json:"object_type"`

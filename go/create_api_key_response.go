@@ -14,7 +14,7 @@ type CreateAPIKeyResponse struct {
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
-	// The data tags bound to the key (ADR-0098).
+	// The data tags bound to the key.
 	DataTags []string `json:"data_tags,omitzero"`
 
 	// RFC 3339 timestamp.

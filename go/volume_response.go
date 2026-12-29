@@ -16,7 +16,7 @@ type VolumeResponse struct {
 	// Usable capacity of the claim in bytes, once the claim is bound.
 	CapacityBytes *int64 `json:"capacity_bytes,omitempty"`
 
-	// The conditions the operator last reported.
+	// The conditions the platform last reported.
 	Conditions json.RawMessage `json:"conditions"`
 
 	// RFC 3339 timestamp.
@@ -27,7 +27,7 @@ type VolumeResponse struct {
 	EffectiveVolumeBackend *EffectiveVolumeBackend `json:"effective_volume_backend,omitempty"`
 
 	// Whether the volume's storage class can grow a bound claim. Absent
-	// until the operator has found out.
+	// until the platform has found out.
 	Expandable *bool `json:"expandable,omitempty"`
 
 	HarborID uuid.UUID `json:"harbor_id"`

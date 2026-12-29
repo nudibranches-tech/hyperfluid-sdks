@@ -13,19 +13,19 @@ import (
 //
 // One row in the unified audit log; a query and an event share the same columns.
 type AuditLogPageAuditEntryDataItem struct {
-	// The OPA operation for an event (`GetObject`, …); `None` for a query row.
+	// The authorized operation for an event (`GetObject`, …); absent for a query row.
 	Action *string `json:"action,omitempty"`
 
 	ActorKind AuditActorKind `json:"actor_kind"`
 
-	// Overall verdict; `None` when no boolean decision contributed one (filter-only).
+	// Overall verdict; absent when no boolean decision contributed one (filter-only).
 	Allow *bool `json:"allow,omitempty"`
 
 	// `context.source` — the client that submitted the query (`trino-cli`, `bifrost`, …).
 	ClientSource *string `json:"client_source,omitempty"`
 
 	// The submitting Hyperfluid client's own id for the statement (tinyQuery
-	// history id, Bifrost access-event `query_id`); `None` for other clients.
+	// history id, Bifrost access-event `query_id`); absent for other clients.
 	ClientTraceTag *string `json:"client_trace_tag,omitempty"`
 
 	// `catalog.schema.table.column`, from `metadata.tables[].columns[]`.
@@ -38,7 +38,7 @@ type AuditLogPageAuditEntryDataItem struct {
 
 	DataDockID *string `json:"data_dock_id,omitempty"`
 
-	// Number of OPA decisions compacted into a query row; `None` for events.
+	// Number of access decisions compacted into a query row; absent for events.
 	DecisionCount *int64 `json:"decision_count,omitempty"`
 
 	ErrorCode *string `json:"error_code,omitempty"`
@@ -77,8 +77,8 @@ type AuditLogPageAuditEntryDataItem struct {
 
 	PeakMemoryBytes *int64 `json:"peak_memory_bytes,omitempty"`
 
-	// Set only when `actor_kind` is `platform` — the provisioned client's
-	// Keycloak `client_id` (`<dock>-bifrost-sa`, `<org>-storage-sa`, …).
+	// Set only when `actor_kind` is `platform`: the client id of the platform component
+	// (`<dock>-bifrost-sa`, `<org>-storage-sa`, …).
 	PlatformClientID *string `json:"platform_client_id,omitempty"`
 
 	// `FINISHED` / `FAILED` (Trino's own `QueryState`, passed through verbatim).
@@ -102,8 +102,8 @@ type AuditLogPageAuditEntryDataItem struct {
 	Source *string `json:"source,omitempty"`
 
 	// The rest of this block is populated only once the Trino query-completion
-	// listener's event has landed for this query (ADR-0040 roadmap item 4) —
-	// `None`/empty on a query row until then, and always `None`/empty on an
+	// listener's event has landed for this query —
+	// absent/empty on a query row until then, and always absent/empty on an
 	// event row (the `access_events` branch of the union projects NULLs).
 	SQL *string `json:"sql,omitempty"`
 

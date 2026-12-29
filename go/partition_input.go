@@ -6,7 +6,7 @@ import "encoding/json"
 
 // PartitionInput is the PartitionInput object of the Hyperfluid API.
 //
-// A compute partition (one Slinky NodeSet + Slurm partition).
+// A compute partition: a set of nodes and its Slurm partition.
 type PartitionInput struct {
 	// CPU per compute node (e.g. `"2"`).
 	CPU *string `json:"cpu,omitempty"`

@@ -2,13 +2,23 @@
 
 package hyperfluid
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	"github.com/google/uuid"
+)
 
 // PrepareArchiveImportResponseSimpleVariant is the PrepareArchiveImportResponseSimpleVariant object of the Hyperfluid API.
 //
 // Simple single PUT upload for files below the multipart threshold.
 type PrepareArchiveImportResponseSimpleVariant struct {
+	// The explicit staging bucket; absent for a transit upload.
+	Bucket *string `json:"bucket,omitempty"`
+
 	FilePath string `json:"file_path"`
+
+	// The transit upload reservation `archive-import` names.
+	UploadOperationID *uuid.UUID `json:"upload_operation_id,omitempty"`
 
 	// Encodes as "simple" when left empty.
 	UploadType string `json:"upload_type"`
@@ -30,7 +40,7 @@ func (v *PrepareArchiveImportResponseSimpleVariant) UnmarshalJSON(data []byte) e
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "file_path", "upload_type", "upload_url")
+	v.ExtraFields = extraFields(fields, "bucket", "file_path", "upload_operation_id", "upload_type", "upload_url")
 	return nil
 }
 

@@ -13,7 +13,7 @@ import (
 // What `POST …/style/apply` answers: the Change that carries the Style (201), or the open one
 // of the same version (200, `created: false`).
 type StyleApplied struct {
-	// The Build queued for the Change's head; `None` for an open Change that already had one.
+	// The Build queued for the Change's head; absent for an open Change that already had one.
 	BuildID *uuid.UUID `json:"build_id,omitempty"`
 
 	Change ChangeRef `json:"change"`

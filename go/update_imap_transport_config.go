@@ -6,7 +6,7 @@ import "encoding/json"
 
 // UpdateImapTransportConfig is the UpdateImapTransportConfig object of the Hyperfluid API.
 //
-// [`ImapTransportConfig`] for an edit: leaving both `password` and
+// `ImapTransportConfig` for an edit: leaving both `password` and
 // `password_secret` unset keeps the mailbox password the connector has.
 type UpdateImapTransportConfig struct {
 	CaCert *string `json:"ca_cert,omitempty"`

@@ -7,7 +7,7 @@ import "encoding/json"
 // RestartVirtualMachineResponse is the RestartVirtualMachineResponse object of the Hyperfluid API.
 type RestartVirtualMachineResponse struct {
 	// The token written to `spec.restartRequest`. The restart is handled
-	// once the operator stamps it on the virtual machine it runs.
+	// once the platform stamps it on the virtual machine it runs.
 	RestartRequest string `json:"restart_request"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

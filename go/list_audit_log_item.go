@@ -27,7 +27,7 @@ type ListAuditLogItem struct {
 	// RFC 3339 timestamp.
 	OriginalTimestamp time.Time `json:"original_timestamp"`
 
-	// Set only when `actor_kind` is `platform` — see `AuditEntry::platform_client_id`.
+	// Set only when `actor_kind` is `platform`: the client id of the platform component.
 	PlatformClientID *string `json:"platform_client_id,omitempty"`
 
 	// Set only when `actor_kind` is `service_account`.

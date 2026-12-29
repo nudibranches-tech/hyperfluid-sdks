@@ -16,9 +16,7 @@ type Changelogs struct {
 //
 // Published release notes, newest first.
 //
-// Platform-wide, so there is no organization in the path and no membership to
-// check: every authenticated user of the deployment sees the same list.
-// Drafts never appear — the repository selects on `published` server-side.
+// Every authenticated user sees the same list. Drafts are not listed.
 func (a *Changelogs) List(ctx context.Context, opts ...RequestOption) (*ListChangelogsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/changelogs", opts)
 	req.errors = errorSchemas{
@@ -35,9 +33,7 @@ func (a *Changelogs) List(ctx context.Context, opts ...RequestOption) (*ListChan
 //
 // Marks release notes as read for the calling user.
 //
-// Idempotent. Ids that are not published entries (drafts, deleted rows,
-// invented ids) are ignored rather than rejected, so a stale console cannot
-// make the call fail.
+// Idempotent. Ids that are not published entries are ignored.
 func (a *Changelogs) CreateAcknowledgement(ctx context.Context, acknowledgeChangelogsRequest AcknowledgeChangelogsRequest, opts ...RequestOption) error {
 	req := newRequest(http.MethodPost, "/api/v1/changelogs/acknowledgements", opts)
 	req.errors = errorSchemas{

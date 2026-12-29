@@ -5,8 +5,7 @@ package hyperfluid
 // AiAgentMailboxPhaseDto is one of [AllAiAgentMailboxPhaseDtoValues], or a value this SDK version
 // does not know.
 //
-// Managed-mode mailbox phase (PRD-006 FR7), mirroring the owned
-// `MailAccount`'s status.
+// Phase of the agent's mailbox, in managed mode.
 type AiAgentMailboxPhaseDto string
 
 // Known values of AiAgentMailboxPhaseDto.

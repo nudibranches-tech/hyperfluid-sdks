@@ -10,12 +10,6 @@ import (
 // ConditionView is the ConditionView object of the Hyperfluid API.
 //
 // Generic Kubernetes-style condition surfaced to the console UI.
-//
-// Mirrors the shape used on `OrgStorageStatus.conditions` and
-// `HarborStorageBindingStatus.conditions`. The CRD-side enums for
-// `type_` are flattened to plain strings (the variant names) so the
-// frontend can render unknown future condition types without a code
-// update.
 type ConditionView struct {
 	// RFC 3339 timestamp.
 	LastTransitionTime *time.Time `json:"last_transition_time,omitempty"`

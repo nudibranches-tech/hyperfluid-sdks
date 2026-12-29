@@ -21,7 +21,7 @@ type CreateDecisionScanPipelineRequest struct {
 
 	Source MetadataStorageConfig `json:"source"`
 
-	// Per-model gateway URL, as in [`DecideStepConfig::url`].
+	// Per-model gateway URL, as in `url`.
 	URL string `json:"url"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

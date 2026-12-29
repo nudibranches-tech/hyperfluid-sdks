@@ -20,7 +20,7 @@ type UpdateProductRequest struct {
 	ProductionHarborID *Nullable[uuid.UUID] `json:"production_harbor_id,omitempty"`
 
 	// Preview's harbor: only the catalog's own, the one every environment is in. Any other is
-	// refused with 409 `harbor_not_in_catalog` (ADR-0060 D12).
+	// refused with 409 `harbor_not_in_catalog`.
 	StagingHarborID *Nullable[uuid.UUID] `json:"staging_harbor_id,omitempty"`
 
 	StewardGroupID *Nullable[uuid.UUID] `json:"steward_group_id,omitempty"`

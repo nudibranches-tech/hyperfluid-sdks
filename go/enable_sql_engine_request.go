@@ -7,11 +7,6 @@ import "encoding/json"
 // EnableSQLEngineRequest is the EnableSqlEngineRequest object of the Hyperfluid API.
 //
 // Request body for `POST /api/v1/harbors/{harbor_id}/sql-engine/enable`.
-//
-// Creates a TrinoInternal DataDock CRD and (optionally) a demo Iceberg
-// catalog + backing HFBucket in one declarative shot. Returns immediately;
-// the operator reconciles all three CRDs in dependency order without any
-// synchronous wait from the console.
 type EnableSQLEngineRequest struct {
 	// Name of the HFBucket to create/reuse for the Iceberg warehouse
 	// (only used when `seed_demo_catalog = true`). Defaults to the
@@ -23,17 +18,8 @@ type EnableSQLEngineRequest struct {
 	// `seed_demo_catalog = true`). Defaults to `"demo_iceberg"`.
 	CatalogName *string `json:"catalog_name,omitempty"`
 
-	// Whether the operator publishes an internet-facing Ingress in front of
-	// the new cluster's Trino coordinator.
-	//
-	// Absent (the default) leaves `spec.config.expose_to_internet` out of the
-	// DataDock CR entirely, so the operator resolves the platform default —
-	// exposed — at reconcile time and the resolved value is never frozen into
-	// the spec (CLAUDE.md). `false` creates the cluster private: Trino is
-	// reachable in-cluster only (Bifrost, Petite Requête, pipelines), with no
-	// public route ever published, which is why this belongs on the create
-	// call rather than a follow-up `PUT .../internet-exposure` that would race
-	// the first reconcile. Flippable afterwards from that same endpoint.
+	// Whether the new cluster's Trino endpoint is reachable from the internet.
+	// Absent takes the platform default (exposed); `false` creates it private.
 	ExposeToInternet *bool `json:"expose_to_internet,omitempty"`
 
 	// Display name for the Trino cluster.
@@ -44,16 +30,13 @@ type EnableSQLEngineRequest struct {
 	// exists is treated as success). Defaults to false.
 	SeedDemoCatalog *bool `json:"seed_demo_catalog,omitempty"`
 
-	// K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock
-	// CRD name and as the `data_dock_ref` in the TrinoCatalog.
+	// K8s-safe slug (lowercase alphanumeric + hyphens).
 	Slug string `json:"slug"`
 
-	// Volume backend (a `VolumeBackend` id, from
-	// `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's
-	// Trino volume sits on. Absent, the platform resolves the default when
-	// the cluster is reconciled and nothing is stored in the DataDock spec.
-	// `403` when the backend is not granted to the environment, `422` when
-	// it is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
+	// Volume backend (a `VolumeBackend` id, from `GET
+	// /organizations/{id}/volume-backends?product=Trino`) the cluster's Trino volume sits on.
+	// Absent, the platform chooses the default. `403` when the backend is not granted to the
+	// environment, `422` when it is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
 	VolumeBackend *string `json:"volume_backend,omitempty"`
 
 	// Number of Trino worker replicas. Clamped to ≥1. Defaults to 2.

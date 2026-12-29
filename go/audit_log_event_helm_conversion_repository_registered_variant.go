@@ -6,7 +6,7 @@ import "encoding/json"
 
 // AuditLogEventHelmConversionRepositoryRegisteredVariant is the AuditLogEventHelmConversionRepositoryRegisteredVariant object of the Hyperfluid API.
 //
-// A repository was registered for Helm Conversion (ADR-0072), with the registrant's attestation. Ids, the default ref and the token-scope verdict only.
+// A repository was registered for Helm Conversion, with the registrant's attestation. Ids, the default ref and the token-scope verdict only.
 type AuditLogEventHelmConversionRepositoryRegisteredVariant struct {
 	Data HelmConversionRepositoryRegisteredLog `json:"data"`
 

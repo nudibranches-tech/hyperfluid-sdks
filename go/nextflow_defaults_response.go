@@ -6,10 +6,7 @@ import "encoding/json"
 
 // NextflowDefaultsResponse is the NextflowDefaultsResponse object of the Hyperfluid API.
 //
-// Platform defaults an absent environment/run field resolves to at reconcile
-// (ADR-0050 §5) - read straight off `hf_lib_domain_nextflow`'s constants, so
-// this is the single source of truth the frontend's placeholders follow
-// instead of a hand-copied TypeScript duplicate that can drift.
+// The platform defaults that apply to a field an environment or a run leaves absent.
 type NextflowDefaultsResponse struct {
 	// Default head CPU (request and limit).
 	HeadCPU string `json:"head_cpu"`

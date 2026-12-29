@@ -6,10 +6,7 @@ import "encoding/json"
 
 // NormalizedMessage is the NormalizedMessage object of the Hyperfluid API.
 //
-// A chat message in the stable shape the React panel renders. The BFF
-// normalizes opencode's `{ info, parts }` envelope into this so the frontend
-// never has to know opencode's wire schema (and so an opencode upgrade can't
-// silently reshape the chat). `content` stays for a quick text-only render;
+// A chat message in the stable shape the React panel renders. `content` stays for a quick text-only render;
 // `parts` carries the full ordered agentic stream.
 type NormalizedMessage struct {
 	// Whether opencode marked the message finished (`info.time.completed`).
@@ -17,6 +14,9 @@ type NormalizedMessage struct {
 	// uses this to decide which message hosts the live thinking indicator,
 	// so a follow-up send can't briefly animate the PREVIOUS turn's message.
 	Completed bool `json:"completed"`
+
+	// ISO-8601 time the message was finished, once it is.
+	CompletedAt *string `json:"completed_at,omitempty"`
 
 	// Concatenated text of every `text` part, in order.
 	Content string `json:"content"`
@@ -36,6 +36,9 @@ type NormalizedMessage struct {
 
 	// Opencode message id (`msg_...`).
 	ID string `json:"id"`
+
+	// The user stopped the turn while this message was written.
+	Interrupted *bool `json:"interrupted,omitempty"`
 
 	// Ordered agentic parts: prose, reasoning, tool calls, patches.
 	Parts RequiredSlice[MessagePart] `json:"parts"`
@@ -64,7 +67,7 @@ func (v *NormalizedMessage) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "completed", "content", "cost", "created_at", "error", "id", "parts", "retry", "role", "session_id", "tokens")
+	v.ExtraFields = extraFields(fields, "completed", "completed_at", "content", "cost", "created_at", "error", "id", "interrupted", "parts", "retry", "role", "session_id", "tokens")
 	return nil
 }
 

@@ -27,7 +27,7 @@ type LogInvestigationLog struct {
 	// `oauth_id` names them; the run's owner for a run-scoped action.
 	OwnerID *string `json:"owner_id,omitempty"`
 
-	// `None` for a purge, which names no single run.
+	// Absent for a purge, which names no single run.
 	RunID *uuid.UUID `json:"run_id,omitempty"`
 
 	// `container_app`, `managed_postgresql`, `organization`.

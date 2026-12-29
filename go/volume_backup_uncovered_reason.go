@@ -6,7 +6,7 @@ package hyperfluid
 // does not know.
 //
 // Why a volume is not backed up, in the tenant's terms: every reason the platform has to fix
-// is `PausedByPlatform`, so no operator detail (classes, repositories) leaks.
+// is `PausedByPlatform`.
 type VolumeBackupUncoveredReason string
 
 // Known values of VolumeBackupUncoveredReason.

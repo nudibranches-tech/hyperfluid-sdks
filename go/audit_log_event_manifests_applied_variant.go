@@ -6,8 +6,8 @@ import "encoding/json"
 
 // AuditLogEventManifestsAppliedVariant is the AuditLogEventManifestsAppliedVariant object of the Hyperfluid API.
 //
-// A caller applied (or dry-ran) a set of manifests to an environment
-// (`manifests/apply`, ADR-0072). Counts only: never a document.
+// A caller applied (or dry-ran) a set of manifests to an environment. Counts only: never a
+// document.
 type AuditLogEventManifestsAppliedVariant struct {
 	Data ManifestsAppliedLog `json:"data"`
 

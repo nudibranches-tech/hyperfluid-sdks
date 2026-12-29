@@ -24,9 +24,8 @@ type Ref struct {
 
 	Key string `json:"key"`
 
-	// ARN-style metadata accumulated per step for this ref. Append-only.
-	// Format `hf:pipelines:{kind}[:{qualifier}]::{value}` — see
-	// `crate::models::labels` for builders. Used by retriable steps to skip
+	// ARN-style metadata accumulated per step for this ref. Append-only. Format
+	// `hf:pipelines:{kind}[:{qualifier}]::{value}`. Used by retriable steps to skip
 	// already-completed work and by routing steps to record produced paths.
 	Labels []string `json:"labels,omitzero"`
 

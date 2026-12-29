@@ -14,7 +14,7 @@ type RedTeamFindingsExport struct {
 	// Always `hyperfluid.red_team.findings`.
 	Format string `json:"format"`
 
-	// The method (ADR-0066 Licence): the skill, its licence and commit.
+	// The method: the skill, its licence and commit.
 	Method string `json:"method"`
 
 	Run RedTeamExportedRun `json:"run"`

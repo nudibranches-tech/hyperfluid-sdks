@@ -8,14 +8,12 @@ import "encoding/json"
 //
 // Where a `ContainerApp` serves its Prometheus metrics.
 type ContainerAppMetrics struct {
-	// HTTP path of the metrics endpoint. Absent means `/metrics`; the default
-	// is resolved by the operator at reconcile time and never written into the
-	// spec, so it can change without leaving existing apps frozen on the old
-	// value. Must start with `/` and contain no whitespace.
+	// HTTP path of the metrics endpoint. Absent means `/metrics`. Must start with `/` and contain
+	// no whitespace.
 	Path *string `json:"path,omitempty"`
 
 	// Name of the `network.ports` entry serving the metrics endpoint
-	// (e.g. `metrics`). Must be a declared port; the operator resolves it to
+	// (e.g. `metrics`). Must be a declared port; the platform resolves it to
 	// the container port number.
 	Port string `json:"port"`
 

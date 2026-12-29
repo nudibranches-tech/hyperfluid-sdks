@@ -6,10 +6,10 @@ import "encoding/json"
 
 // ConfigAppliedView is the ConfigAppliedView object of the Hyperfluid API.
 type ConfigAppliedView struct {
-	// The operator's message, in its own words.
+	// The platform's message, in its own words.
 	Message *string `json:"message,omitempty"`
 
-	// The operator's reason code (`CapabilityMissing`, `VersioningNotOpen`,
+	// The platform's reason code (`CapabilityMissing`, `VersioningNotOpen`,
 	// `InvalidConfig`, `UnknownStorageClass`, `ObjectLockNotOpen`,
 	// `ObjectLockNotEnabledAtCreation`, `<Kind>NotApplied`, `QuotaNotApplied`,
 	// `BackendNotReady`...). Absent when nothing names one.

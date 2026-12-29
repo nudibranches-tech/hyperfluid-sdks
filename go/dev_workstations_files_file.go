@@ -148,10 +148,8 @@ func (a *DevWorkstationsFilesFile) Move(ctx context.Context, id uuid.UUID, moveW
 
 // Upload one file into a clone, streamed.
 //
-// Two execs, as a write is (a kube exec fed stdin drops its stdout when stdin
-// closes): the body streams into a temp file whose sha256 is computed on the
-// way, then a stdin-less exec verifies it, applies the same confinement and
-// conflict rules as a create or a save, and moves it into place.
+// The upload is checked against its SHA-256, then moved into place under the same path
+// and conflict rules as a create or a save.
 func (a *DevWorkstationsFilesFile) Upload(ctx context.Context, id uuid.UUID, path string, body io.Reader, options *DevWorkstationsFilesFileUploadOptions, opts ...RequestOption) (*WriteFileResponse, error) {
 	req := newRequest(http.MethodPost, "/api/dev/workstations/{id}/agent/file/upload", opts)
 	req.SetStyledPathParam("id", id, "simple", false)

@@ -10,11 +10,6 @@ import (
 // IcebergOptimizeSummary is the IcebergOptimizeSummary object of the Hyperfluid API.
 //
 // Rolling outcome of a catalog's maintenance, over the summary window.
-//
-// Everything here is derived from runs the console recorded, not from the
-// metrics store: the runner is a batch pod that is gone by the time anyone
-// looks, so its outcome numbers are reported to us and kept, rather than
-// scraped.
 type IcebergOptimizeSummary struct {
 	// Median-free on purpose: the average is what a capacity conversation
 	// uses, and a single run's outlier is visible in the history right below.

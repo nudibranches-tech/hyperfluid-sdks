@@ -10,19 +10,19 @@ import (
 import "github.com/google/uuid"
 
 func TestSupportTickets_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"00000000-0000-0000-0000-000000000000","priority":"high","reference":"sample","status":"pending_support","subject":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}]`)
+	client, requests := mock(200, "application/json", `[{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","priority":"normal","reference":"sample","status":"pending_customer","subject":"sample","updated_at":"2024-03-15T10:30:45.123+02:00"}]`)
 	call(t, client.Support().Tickets().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/support/tickets")
 }
 
 func TestSupportTickets_Create(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"00000000-0000-0000-0000-000000000000","priority":"high","reference":"sample","status":"pending_support","subject":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}`)
+	client, requests := mock(200, "application/json", `{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","priority":"normal","reference":"sample","status":"pending_customer","subject":"sample","updated_at":"2024-03-15T10:30:45.123+02:00"}`)
 	call(t, client.Support().Tickets().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateSupportTicketRequest](t, `{"body_markdown":"sample","subject":"sample"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/support/tickets")
 }
 
 func TestSupportTickets_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"00000000-0000-0000-0000-000000000000","priority":"high","reference":"sample","status":"pending_support","subject":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}`)
+	client, requests := mock(200, "application/json", `{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","priority":"normal","reference":"sample","status":"pending_customer","subject":"sample","updated_at":"2024-03-15T10:30:45.123+02:00"}`)
 	call(t, client.Support().Tickets().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/support/tickets/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
@@ -34,7 +34,7 @@ func TestSupportTickets_ListEvents(t *testing.T) {
 }
 
 func TestSupportTickets_Status(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"00000000-0000-0000-0000-000000000000","priority":"high","reference":"sample","status":"pending_support","subject":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}`)
+	client, requests := mock(200, "application/json", `{"category":"billing","created_at":"2024-03-15T10:30:45.123+02:00","created_by_display":"sample","id":"00000000-0000-0000-0000-000000000000","last_activity_at":"2024-03-15T10:30:45.123+02:00","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","priority":"normal","reference":"sample","status":"pending_customer","subject":"sample","updated_at":"2024-03-15T10:30:45.123+02:00"}`)
 	call(t, client.Support().Tickets().Status, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateTicketStatusRequest](t, `{"status":"open"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/support/tickets/3fa85f64-5717-4562-b3fc-2c963f66afa6/status")
 }

@@ -8,8 +8,8 @@ import "encoding/json"
 type SyncImageSourceResponse struct {
 	DowngradeAvailable *DowngradeOffer `json:"downgrade_available,omitempty"`
 
-	// The `hyperfluid.nudibranches.tech/sync-requested-at` annotation
-	// written on the ContainerApp.
+	// Identifies the sync request, compared with `lastObservedSyncRequestedAt` to know that it was
+	// handled.
 	RequestedAt string `json:"requested_at"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

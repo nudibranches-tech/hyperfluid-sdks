@@ -5,7 +5,7 @@ package hyperfluid
 // BifrostEventStatus is one of [AllBifrostEventStatusValues], or a value this SDK version
 // does not know.
 //
-// Bifrost event outcome (ADR-0022 event contract `status` field).
+// Bifrost event outcome.
 type BifrostEventStatus string
 
 // Known values of BifrostEventStatus.

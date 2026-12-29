@@ -10,8 +10,7 @@ import (
 
 // EnvironmentClassifiedLog is the EnvironmentClassifiedLog object of the Hyperfluid API.
 //
-// An environment was labelled, or its discoverability changed (ADR-0077
-// cycle 2, B22). The label is organizational metadata, never a guess.
+// An environment was labelled, or its discoverability changed. The label is organizational metadata, never a guess.
 type EnvironmentClassifiedLog struct {
 	// `user:<id>` or `service_account:<id>` of whoever made the change.
 	ChangedBy string `json:"changed_by"`

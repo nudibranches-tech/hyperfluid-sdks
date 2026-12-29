@@ -6,20 +6,9 @@ import "encoding/json"
 
 // CreateForgejoRunnerRequest is the CreateForgejoRunnerRequest object of the Hyperfluid API.
 //
-// Request body for creating a `ForgejoRunner` CR.
-//
-// The forge coordinates (namespace, container-app label) are resolved
-// automatically from `harbor_id` via `resolve_forge`; the caller never
-// supplies them directly.
+// Request body for creating a Forgejo runner.
 type CreateForgejoRunnerRequest struct {
-	// Names of this harbor's egress allow-lists (the same lists Dev
-	// Workstations attach) whose FQDNs the runner may also reach.
-	Allowlists []string `json:"allowlists,omitzero"`
-
-	// Extra FQDNs the runner's `CiliumNetworkPolicy` allows egress to,
-	// beyond the mandatory set (in-cluster forge + console token endpoint).
-	// Hostnames only (HTTPS/443), validated like a workstation's extra FQDNs.
-	ExtraEgressFqdns []string `json:"extra_egress_fqdns,omitzero"`
+	Egress *WorkloadEgress `json:"egress,omitempty"`
 
 	Flavor *RunnerFlavorDto `json:"flavor,omitempty"`
 
@@ -28,7 +17,7 @@ type CreateForgejoRunnerRequest struct {
 	// tags the runner accepts.
 	Labels []string `json:"labels,omitzero"`
 
-	// CR name — must be a valid DNS-1123 label:
+	// Runner name, a valid DNS-1123 label:
 	// lowercase alphanumeric characters and hyphens only, 1–63 chars,
 	// cannot start or end with a hyphen.
 	Name string `json:"name"`
@@ -36,9 +25,8 @@ type CreateForgejoRunnerRequest struct {
 	// Number of runner pod replicas. Defaults to 1.
 	Replicas *int32 `json:"replicas,omitempty"`
 
-	// Runner container image. Defaults to the pinned Forgejo runner release
-	// (`DEFAULT_RUNNER_IMAGE`). Override to pin a different tag or use a
-	// custom image compatible with the Forgejo runner binary CLI.
+	// Runner container image. Defaults to the pinned Forgejo runner release.
+	// Override to pin a different tag or use a custom image compatible with the Forgejo runner binary CLI.
 	RunnerImage *string `json:"runner_image,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -56,7 +44,7 @@ func (v *CreateForgejoRunnerRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "allowlists", "extra_egress_fqdns", "flavor", "labels", "name", "replicas", "runner_image")
+	v.ExtraFields = extraFields(fields, "egress", "flavor", "labels", "name", "replicas", "runner_image")
 	return nil
 }
 

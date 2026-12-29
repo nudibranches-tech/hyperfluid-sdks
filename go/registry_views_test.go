@@ -26,7 +26,7 @@ func TestRegistryViews_RegistryOrganizationHarbor(t *testing.T) {
 }
 
 func TestRegistryViews_RetrieveOrganizationHarborRegistryUsage(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"approximate_size_bytes":-9007199254740993,"byte_usage_pending":true,"projects":[{"approximate_size_bytes":9007199254740993,"project":"sample","repository_count":9007199254740993,"tag_count":-9007199254740993}],"repository_count":-9007199254740993,"tag_count":9007199254740993}`)
+	client, requests := mock(200, "application/json", `{"approximate_size_bytes":-9007199254740993,"byte_usage_pending":true,"projects":[{"approximate_size_bytes":-9007199254740993,"project":"sample","repository_count":9007199254740993,"tag_count":9007199254740993}],"repository_count":-9007199254740993,"tag_count":-9007199254740993}`)
 	call(t, client.RegistryViews().RetrieveOrganizationHarborRegistryUsage, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/usage")
 }

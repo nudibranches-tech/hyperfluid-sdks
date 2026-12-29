@@ -6,12 +6,13 @@ import "encoding/json"
 
 // CreateHfRabbitMqCrdRequestBody is the CreateHfRabbitMqCrdRequestBody object of the Hyperfluid API.
 type CreateHfRabbitMqCrdRequestBody struct {
-	// Optional description (DB-only).
+	// Optional description.
 	Description *string `json:"description,omitempty"`
 
-	// RabbitMQ container image. Omit to track the platform default, which is
-	// resolved at reconcile time. Do NOT materialise it here, or the value is
-	// persisted into the CRD spec and frozen (see CLAUDE.md).
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
+	// RabbitMQ container image. Omit to use the platform's image, and to follow it when it
+	// changes.
 	Image *string `json:"image,omitempty"`
 
 	// Must be a valid RFC 1035 label: lowercase, starts with a letter, ends
@@ -21,8 +22,8 @@ type CreateHfRabbitMqCrdRequestBody struct {
 	// Optional plugins to enable, from the fixed allowlist.
 	Plugins []RabbitMqPlugin `json:"plugins,omitzero"`
 
-	// Number of broker nodes: 1, 3 or 5. Omit to track the platform default,
-	// which is resolved at reconcile time (never materialised here).
+	// Number of broker nodes: 1, 3 or 5. Omit to use the platform default, and to follow it when
+	// it changes.
 	Replicas *int32 `json:"replicas,omitempty"`
 
 	Resources *ResourceRequirementsSpec `json:"resources,omitempty"`
@@ -31,7 +32,7 @@ type CreateHfRabbitMqCrdRequestBody struct {
 	// to track the platform default.
 	Storage *string `json:"storage,omitempty"`
 
-	// User-defined tags (DB-only).
+	// User-defined tags.
 	Tags []string `json:"tags,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -49,7 +50,7 @@ func (v *CreateHfRabbitMqCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "image", "name", "plugins", "replicas", "resources", "storage", "tags")
+	v.ExtraFields = extraFields(fields, "description", "egress", "image", "name", "plugins", "replicas", "resources", "storage", "tags")
 	return nil
 }
 

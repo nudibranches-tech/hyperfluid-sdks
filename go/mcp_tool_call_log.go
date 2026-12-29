@@ -12,7 +12,7 @@ import (
 //
 // An agent called a tool on the organization's MCP server.
 type McpToolCallLog struct {
-	// The signed-in user's Keycloak subject.
+	// The signed-in user's identity subject.
 	Actor uuid.UUID `json:"actor"`
 
 	// The tool's arguments, redacted.

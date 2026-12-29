@@ -12,8 +12,7 @@ import (
 // DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions carries the optional query and header parameters of
 // [DevWorkstationsEgressFlows.ListDevWorkstationEgressFlows]. Leave a field nil to omit it.
 type DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions struct {
-	// Lookback window in seconds. Default 900 (15 min), clamped to
-	// [`MAX_SINCE_SECS`].
+	// Lookback window in seconds. Default 900 (15 min), at most 3600.
 	SinceSecs *int64
 
 	// `all` (default) | `forwarded` | `dropped`. Any other value is a 400.

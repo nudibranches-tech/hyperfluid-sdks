@@ -6,14 +6,17 @@ import "encoding/json"
 
 // HfRabbitMqCrdSpecResponse is the HfRabbitMqCrdSpecResponse object of the Hyperfluid API.
 type HfRabbitMqCrdSpecResponse struct {
-	// The image the broker runs: the operator's resolved image once it has
-	// reconciled, otherwise the pinned `spec.image`. Absent only before the
-	// first reconcile of a broker that pins none.
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
+	EgressStatus *WorkloadEgressStatus `json:"egress_status,omitempty"`
+
+	// The image the broker runs: the platform's image, or the pinned `spec.image` until the broker
+	// has started. Absent before that when no image is pinned.
 	Image *string `json:"image,omitempty"`
 
 	Plugins RequiredSlice[RabbitMqPlugin] `json:"plugins"`
 
-	// Nodes that are ready, from the CR status.
+	// Nodes that are ready.
 	ReadyReplicas *int32 `json:"ready_replicas,omitempty"`
 
 	// Pinned node count; absent when the broker tracks the platform default.
@@ -39,7 +42,7 @@ func (v *HfRabbitMqCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "image", "plugins", "ready_replicas", "replicas", "resources", "storage")
+	v.ExtraFields = extraFields(fields, "egress", "egress_status", "image", "plugins", "ready_replicas", "replicas", "resources", "storage")
 	return nil
 }
 

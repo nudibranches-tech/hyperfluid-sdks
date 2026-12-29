@@ -6,7 +6,7 @@ import "encoding/json"
 
 // RunnerResourcesDto is the RunnerResourcesDto object of the Hyperfluid API.
 //
-// What a flavor resolves to on the pod, as the operator renders it —
+// What a flavor resolves to on the pod, as the platform renders it —
 // request = limit on each container, and the data-root PVC size.
 type RunnerResourcesDto struct {
 	DindCPU string `json:"dind_cpu"`

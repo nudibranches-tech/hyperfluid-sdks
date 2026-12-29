@@ -6,7 +6,7 @@ import "encoding/json"
 
 // StyleDefaults is the StyleDefaults object of the Hyperfluid API.
 //
-// What the Yggdrasil UI ships, parsed from its `tokens.css` ([`values::StyleDefaults::shipped`]).
+// What the Yggdrasil UI ships, parsed from its `tokens.css` (`shipped`).
 type StyleDefaults struct {
 	Colors RequiredMap[string] `json:"colors"`
 

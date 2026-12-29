@@ -6,7 +6,7 @@ import "encoding/json"
 
 // NodeSeed is the NodeSeed object of the Hyperfluid API.
 //
-// What a new product starts from (ADR-0060 D13.2, the v4 journey's New product).
+// What a new product starts from.
 type NodeSeed struct {
 	// The later versions the person chose not to build yet ("Choose a first version"): kept with
 	// the product, out of its Spec, until they ask for them. `spec.versions` holds the version

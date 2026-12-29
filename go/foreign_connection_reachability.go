@@ -6,25 +6,23 @@ package hyperfluid
 // does not know.
 //
 // Whether the environment's task pods have a network path to a foreign row's
-// host and port, read from what the operator renders (C26). Advisory only
-// (D11): never a control.
+// host and port, read from the egress the task pods resolve to.
+// Advisory only: never a control.
 type ForeignConnectionReachability string
 
 // Known values of ForeignConnectionReachability.
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	ForeignConnectionReachabilityOpen           ForeignConnectionReachability = "open"
-	ForeignConnectionReachabilityNoPath         ForeignConnectionReachability = "no_path"
-	ForeignConnectionReachabilityDisabledByRule ForeignConnectionReachability = "disabled_by_rule"
-	ForeignConnectionReachabilityUnknown        ForeignConnectionReachability = "unknown"
+	ForeignConnectionReachabilityOpen    ForeignConnectionReachability = "open"
+	ForeignConnectionReachabilityNoPath  ForeignConnectionReachability = "no_path"
+	ForeignConnectionReachabilityUnknown ForeignConnectionReachability = "unknown"
 )
 
 // AllForeignConnectionReachabilityValues lists every ForeignConnectionReachability value known to this SDK version.
 var AllForeignConnectionReachabilityValues = []ForeignConnectionReachability{
 	ForeignConnectionReachabilityOpen,
 	ForeignConnectionReachabilityNoPath,
-	ForeignConnectionReachabilityDisabledByRule,
 	ForeignConnectionReachabilityUnknown,
 }
 

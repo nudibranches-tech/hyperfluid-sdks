@@ -12,9 +12,9 @@ import (
 type CreateIcebergDataContainerRequestBody struct {
 	DataDockID uuid.UUID `json:"data_dock_id"`
 
-	// Becomes the `metadata.name` of the `TrinoCatalog` CR and the Trino
-	// catalog name: lowercase letters, digits and `-`, starting and ending
-	// with a letter or digit (e.g. `open-data-catalog`).
+	// Name of the container and of its Trino catalog: lowercase letters, digits
+	// and `-`, starting and ending with a letter or digit (e.g.
+	// `open-data-catalog`).
 	Name string `json:"name"`
 
 	S3Bucket string `json:"s3_bucket"`

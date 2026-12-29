@@ -5,7 +5,7 @@ package hyperfluid
 // DecisionSurface is one of [AllDecisionSurfaceValues], or a value this SDK version
 // does not know.
 //
-// A decision API a serving exposes (`docs/architecture/decision-models.md` §3).
+// A decision API a serving exposes.
 type DecisionSurface string
 
 // Known values of DecisionSurface.

@@ -6,13 +6,7 @@ import "encoding/json"
 
 // AuditLogEventRuntimeSecurityAlertVariant is the AuditLogEventRuntimeSecurityAlertVariant object of the Hyperfluid API.
 //
-// A runtime-security detection fired on a node. Emitted by Falco and
-// ingested through the internal runtime-security router.
-//
-// Attribution is best-effort: the enclosing request's `organization_id`
-// is `None` for platform namespaces and for anything the namespace-label
-// resolver could not place. Those are surfaced as "unattributed", never
-// silently dropped — see `runtime_security::attribution`.
+// A runtime-security detection fired on a node.
 type AuditLogEventRuntimeSecurityAlertVariant struct {
 	Data RuntimeSecurityAlertLog `json:"data"`
 

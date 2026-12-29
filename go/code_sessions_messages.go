@@ -42,6 +42,7 @@ func (a *CodeSessionsMessages) Create(ctx context.Context, organizationID uuid.U
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(codeSendMessageRequest)
 	var out CodeSendMessageResponse
@@ -63,8 +64,11 @@ func (a *CodeSessionsMessages) RetrievePartContent(ctx context.Context, organiza
 	req.SetPathParam("mid", mid)
 	req.SetPathParam("pid", pid)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"413": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
 	}
 	return a.client.executeBinary(ctx, req)
 }

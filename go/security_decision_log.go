@@ -11,8 +11,6 @@ import (
 // SecurityDecisionLog is the SecurityDecisionLog object of the Hyperfluid API.
 //
 // A security decision log entry for the audit log system.
-//
-// This is the data payload stored in the `event` JSONB column of the `audit_logs` table.
 type SecurityDecisionLog struct {
 	// Client IP address.
 	ClientIP *string `json:"client_ip,omitempty"`

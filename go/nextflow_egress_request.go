@@ -7,15 +7,11 @@ import "encoding/json"
 // NextflowEgressRequest is the NextflowEgressRequest object of the Hyperfluid API.
 //
 // Egress an environment's head and tasks are granted on top of the fixed
-// platform baseline (DNS, the API server, the object store, the platform
-// pipeline-source list). The baseline is not editable and never appears here.
+// platform baseline (DNS, the API server, the object store): the egress lists
+// of the environment to attach. No host is named here.
 type NextflowEgressRequest struct {
-	// Names of the harbor's egress allow-lists to attach.
+	// Names of the environment's egress lists to attach.
 	Allowlists []string `json:"allowlists,omitzero"`
-
-	// Public FQDNs the head and tasks may reach on 443 (`example.com`,
-	// `*.example.org`). No IP literals, no bare wildcards.
-	Fqdns []string `json:"fqdns,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -32,7 +28,7 @@ func (v *NextflowEgressRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "allowlists", "fqdns")
+	v.ExtraFields = extraFields(fields, "allowlists")
 	return nil
 }
 

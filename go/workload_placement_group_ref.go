@@ -8,7 +8,7 @@ import "encoding/json"
 //
 // One end of a placement: a group, named for the tenant.
 type WorkloadPlacementGroupRef struct {
-	// The group's name, as the platform administrator wrote it. `None` for
+	// The group's name, as the platform administrator wrote it. Absent for
 	// the shared pool (the console names it from its translations) and for a
 	// group that no longer exists.
 	DisplayName *string `json:"display_name,omitempty"`
@@ -16,7 +16,7 @@ type WorkloadPlacementGroupRef struct {
 	// The group id; `shared-pool` for the shared pool.
 	Group string `json:"group"`
 
-	// Whether this is the built-in shared pool (D7).
+	// Whether this is the built-in shared pool.
 	SharedPool bool `json:"shared_pool"`
 
 	Source PlacementSource `json:"source"`

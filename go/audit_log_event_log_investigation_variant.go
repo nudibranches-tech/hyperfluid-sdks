@@ -6,7 +6,7 @@ import "encoding/json"
 
 // AuditLogEventLogInvestigationVariant is the AuditLogEventLogInvestigationVariant object of the Hyperfluid API.
 //
-// A log investigation run was started, ended, deleted or purged, or called the model (ADR-0080). Ids and counts only.
+// A log investigation run was started, ended, deleted or purged, or called the model. Ids and counts only.
 type AuditLogEventLogInvestigationVariant struct {
 	Data LogInvestigationLog `json:"data"`
 

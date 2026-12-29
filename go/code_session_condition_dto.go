@@ -6,7 +6,7 @@ import "encoding/json"
 
 // CodeSessionConditionDto is the CodeSessionConditionDto object of the Hyperfluid API.
 //
-// A condition the operator reports on a session.
+// A condition the platform reports on a session.
 type CodeSessionConditionDto struct {
 	Message *string `json:"message,omitempty"`
 

@@ -5,7 +5,7 @@ package hyperfluid
 // EventAgent is one of [AllEventAgentValues], or a value this SDK version
 // does not know.
 //
-// The AI that took a step for a person (UX revision 9.9 F4). The step stays the person's (D13.6):
+// The AI that took a step for a person. The step stays the person's:
 // this names which AI took it, so the activity reads "Builder · for Gaspard · pushed 3 files"
 // rather than the person's own click.
 type EventAgent string

@@ -12,6 +12,8 @@ type CreateRegistryProxyRequestBody struct {
 	// `https://`. Absent: anonymous pulls.
 	CredentialsSecret *string `json:"credentials_secret,omitempty"`
 
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
 	Mirror *MirrorBody `json:"mirror,omitempty"`
 
 	// Slug of the upstream within this registry (`dockerhub`, `ghcr`): the
@@ -42,7 +44,7 @@ func (v *CreateRegistryProxyRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "credentials_secret", "mirror", "name", "outbound_no_proxy", "outbound_proxy_url", "remote_url")
+	v.ExtraFields = extraFields(fields, "credentials_secret", "egress", "mirror", "name", "outbound_no_proxy", "outbound_proxy_url", "remote_url")
 	return nil
 }
 

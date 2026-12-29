@@ -11,10 +11,6 @@ import (
 // SetKeyBudgetBody is the SetKeyBudgetBody object of the Hyperfluid API.
 //
 // Set one ceiling on one API key.
-//
-// Organization-wide ceilings are deliberately NOT settable here: they bound
-// the platform's exposure and are the cockpit's to set. An org admin
-// allocates inside what was sold.
 type SetKeyBudgetBody struct {
 	APIKeyID uuid.UUID `json:"api_key_id"`
 

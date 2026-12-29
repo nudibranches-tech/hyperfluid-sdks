@@ -6,7 +6,7 @@ import "encoding/json"
 
 // ManagedMailConfigResponse is the ManagedMailConfigResponse object of the Hyperfluid API.
 //
-// Managed agent-mail availability (ADR-0027 / PRD-006). Contract with the
+// Managed agent-mail availability. Contract with the
 // console wizard — keep this exact shape: `enabled` is always present,
 // `domain` is the platform mail domain (e.g. `"agents.acme-cloud.eu"`) and
 // `null` when managed mail is disabled.

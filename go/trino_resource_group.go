@@ -7,10 +7,6 @@ import "encoding/json"
 // TrinoResourceGroup is the TrinoResourceGroup object of the Hyperfluid API.
 //
 // One resource group.
-//
-// `hard_concurrency_limit` and `max_queued` are required by Trino itself, so
-// they are required here rather than defaulted — a default would be a number
-// the platform invented and then froze into the user's configuration.
 type TrinoResourceGroup struct {
 	// Queries this group may run at once.
 	HardConcurrencyLimit int32 `json:"hardConcurrencyLimit"`

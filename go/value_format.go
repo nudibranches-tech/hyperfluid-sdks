@@ -5,7 +5,7 @@ package hyperfluid
 // ValueFormat is one of [AllValueFormatValues], or a value this SDK version
 // does not know.
 //
-// How a numeric cell is displayed (issue #2959).
+// How a numeric cell is displayed.
 type ValueFormat string
 
 // Known values of ValueFormat.

@@ -6,8 +6,7 @@ import "encoding/json"
 
 // ImageSourceStatus is the ImageSourceStatus object of the Hyperfluid API.
 //
-// Current state of a Git image source. History lives in the console
-// database, never here.
+// Current state of a Git image source.
 type ImageSourceStatus struct {
 	Available *AvailableImage `json:"available,omitempty"`
 
@@ -29,12 +28,10 @@ type ImageSourceStatus struct {
 	// Last check attempt (RFC 3339), successful or not.
 	LastAttemptAt *string `json:"lastAttemptAt,omitempty"`
 
-	// `hyperfluid.nudibranches.tech/check-requested-at` annotation the
-	// operator last acted on.
+	// The last check request the platform handled.
 	LastObservedCheckRequestedAt *string `json:"lastObservedCheckRequestedAt,omitempty"`
 
-	// `hyperfluid.nudibranches.tech/sync-requested-at` annotation the
-	// operator last acted on.
+	// The last sync request the platform handled.
 	LastObservedSyncRequestedAt *string `json:"lastObservedSyncRequestedAt,omitempty"`
 
 	// Last successful check (RFC 3339), changed or not.

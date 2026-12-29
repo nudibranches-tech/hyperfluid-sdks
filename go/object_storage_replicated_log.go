@@ -37,7 +37,7 @@ type ObjectStorageReplicatedLog struct {
 
 	ObjectsCopied int64 `json:"objects_copied"`
 
-	// Always [`OBJECT_REPLICATION_PRINCIPAL`].
+	// Always `replication-manager`.
 	Principal string `json:"principal"`
 
 	// The run's Job name.

@@ -12,8 +12,7 @@ import (
 // DevWorkstationsDeleteDevWorkstationOptions carries the optional query and header parameters of
 // [DevWorkstations.DeleteDevWorkstation]. Leave a field nil to omit it.
 type DevWorkstationsDeleteDevWorkstationOptions struct {
-	// Delete the workstation without taking the final restore point of its workspace
-	// (ADR-0063 D9). The workspace is lost with the workstation. Audited. Defaults to `false`.
+	// Delete the workstation without taking the final restore point of its workspace. The workspace is lost with the workstation. Audited. Defaults to `false`.
 	SkipFinalBackup *bool
 }
 
@@ -144,7 +143,7 @@ func (a *DevWorkstations) UpdateDevWorkstationNetwork(ctx context.Context, id uu
 
 // ListDevWorkstationSkillRegistries sends GET /api/dev/workstations/{id}/skill-registries.
 //
-// The skill registries this workstation attaches, read straight off its CR.
+// The skill registries this workstation attaches.
 func (a *DevWorkstations) ListDevWorkstationSkillRegistries(ctx context.Context, id uuid.UUID, opts ...RequestOption) (*WorkstationSkillRegistriesResponse, error) {
 	req := newRequest(http.MethodGet, "/api/dev/workstations/{id}/skill-registries", opts)
 	req.SetStyledPathParam("id", id, "simple", false)
@@ -164,12 +163,7 @@ func (a *DevWorkstations) ListDevWorkstationSkillRegistries(ctx context.Context,
 // Replace the workstation's attached skill registries.
 //
 // A replace, not a merge: the request carries the complete list, so an empty
-// one detaches everything. The operator watches the registry CRs and fans a
-// change out onto the workstations referencing them, so this patch is all the
-// console has to do — no pod restart, no ConfigMap written from here.
-//
-// Follows [`update_dev_workstation_network`]: owner-scoped, validate, patch the
-// CR, read the result back so the response reflects what the cluster now holds.
+// one detaches everything.
 func (a *DevWorkstations) UpdateDevWorkstationSkillRegistries(ctx context.Context, id uuid.UUID, updateWorkstationSkillRegistriesRequest UpdateWorkstationSkillRegistriesRequest, opts ...RequestOption) (*WorkstationSkillRegistriesResponse, error) {
 	req := newRequest(http.MethodPatch, "/api/dev/workstations/{id}/skill-registries", opts)
 	req.SetStyledPathParam("id", id, "simple", false)

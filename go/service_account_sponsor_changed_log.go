@@ -10,7 +10,7 @@ import (
 
 // ServiceAccountSponsorChangedLog is the ServiceAccountSponsorChangedLog object of the Hyperfluid API.
 //
-// The sponsor of a service account changed (ADR-0077 cycle 2, B18).
+// The sponsor of a service account changed.
 type ServiceAccountSponsorChangedLog struct {
 	// `user:<id>` or `service_account:<id>` of whoever made the change.
 	ChangedBy string `json:"changed_by"`

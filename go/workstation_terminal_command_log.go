@@ -11,17 +11,6 @@ import (
 // WorkstationTerminalCommandLog is the WorkstationTerminalCommandLog object of the Hyperfluid API.
 //
 // Audit payload for one command line submitted in a workstation terminal.
-//
-// METADATA ONLY, and that is a deliberate contract rather than a limitation
-// to be lifted quietly. There is no field for the command text, so no defect
-// in the capture path can put a password into an audit record. See
-// `domain::workstation_audit::terminal_capture` for why the previous,
-// content-carrying design was withdrawn, and ADR-0045 D2 for the shell-hook
-// mechanism that is the supported route to content.
-//
-// What a reviewer gets: who was at a terminal, when, in which session, and at
-// what volume. What they do not get: what was run. Do not describe this event
-// as a command history.
 type WorkstationTerminalCommandLog struct {
 	// Agent CLI the terminal was launched with (`claude`), when it is an
 	// agent terminal rather than a shell.
@@ -32,20 +21,16 @@ type WorkstationTerminalCommandLog struct {
 	// describe what the shell actually ran.
 	Approximate bool `json:"approximate"`
 
-	// The terminal WebSocket this line arrived on. See [`Self::sequence`].
+	// The terminal WebSocket this line arrived on. See `sequence`.
 	ConnectionID uuid.UUID `json:"connection_id"`
 
-	// See [`WorkstationAgentRequestLog::resource_id`].
+	// Id of the workstation.
 	ResourceID string `json:"resource_id"`
 
 	// Position of this line within one WebSocket connection, from 1.
-	//
-	// Scoped to `connection_id`, not to the tmux session: a tmux session
-	// outlives its sockets, so a sequence restarting at 1 is a reconnect and
-	// not a gap. Without the pair, a reviewer cannot tell those apart.
 	Sequence int64 `json:"sequence"`
 
-	// tmux session the line was typed into; `None` for a plain login shell.
+	// tmux session the line was typed into; absent for a plain login shell.
 	TmuxSession *string `json:"tmux_session,omitempty"`
 
 	// Characters submitted on the line.

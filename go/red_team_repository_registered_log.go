@@ -10,7 +10,7 @@ import (
 
 // RedTeamRepositoryRegisteredLog is the RedTeamRepositoryRegisteredLog object of the Hyperfluid API.
 //
-// Audit payload for a Red Team repository registration (ADR-0066). The actor
+// Audit payload for a Red Team repository registration. The actor
 // is the enclosing request's `oauth_id`; ids and the tracked ref only.
 type RedTeamRepositoryRegisteredLog struct {
 	// The registrant attested the organization is authorised to audit it.

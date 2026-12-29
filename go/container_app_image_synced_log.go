@@ -23,7 +23,7 @@ type ContainerAppImageSyncedLog struct {
 
 	Image string `json:"image"`
 
-	// Image reference that ran before, `None` for the first sync.
+	// Image reference that ran before, absent for the first sync.
 	PreviousImage *string `json:"previous_image,omitempty"`
 
 	// `<provider>:<repository>`.

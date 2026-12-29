@@ -16,8 +16,7 @@ type SftpAccountCreatedLog struct {
 
 	AccountID uuid.UUID `json:"account_id"`
 
-	// The caller's validated Keycloak subject, the same value as the entry's
-	// `oauth_id`.
+	// The caller's validated identity subject, the same value as the entry's `oauth_id`.
 	Actor uuid.UUID `json:"actor"`
 
 	// `null`: no source restriction; `[]`: no source allowed.

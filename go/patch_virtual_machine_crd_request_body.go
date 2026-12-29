@@ -8,18 +8,19 @@ import "encoding/json"
 type PatchVirtualMachineCrdRequestBody struct {
 	BootDisk *Nullable[VirtualMachineBootDiskPatch] `json:"boot_disk,omitempty"`
 
-	// The boot order, replacing the spec's (ADR-0079 D6): `rootDisk`,
+	// The boot order, replacing the spec's: `rootDisk`,
 	// `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It
 	// sets the boot precedence: boot-layout devices it leaves out still boot
 	// after it, in the built-in order. Staged. `[]` returns to the built-in
 	// order; absent leaves it untouched.
 	BootOrder *Nullable[[]string] `json:"boot_order,omitempty"`
 
-	// Optional description (DB-only, not stored in CRD).
+	// Optional description.
 	Description *Nullable[string] `json:"description,omitempty"`
 
-	// The ISO images attached as CD-ROMs (at most 2), replacing the spec's
-	// (ADR-0079 D6). Staged: applied at the next restart or start, each
+	Egress *Nullable[WorkloadEgress] `json:"egress,omitempty"`
+
+	// The ISO images attached as CD-ROMs (at most 2), replacing the spec's. Staged: applied at the next restart or start, each
 	// imported as soon as it is staged. `[]` removes them all; absent leaves
 	// them untouched. Images come from the media catalogue
 	// (`GET …/virtual-machines/{instance_id}/media-catalog`).
@@ -33,8 +34,7 @@ type PatchVirtualMachineCrdRequestBody struct {
 
 	Placement *Nullable[PlacementEditDto] `json:"placement,omitempty"`
 
-	// Turn port forwarding on (`true`) or off (`false`) for this VM
-	// (ADR-0062). Absent leaves it untouched. `true` is refused with 403
+	// Turn port forwarding on (`true`) or off (`false`) for this VM. Absent leaves it untouched. `true` is refused with 403
 	// `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
 	PortForward *Nullable[bool] `json:"port_forward,omitempty"`
 
@@ -47,7 +47,7 @@ type PatchVirtualMachineCrdRequestBody struct {
 	// Set to `true` to start the VM, `false` to stop it.
 	Running *Nullable[bool] `json:"running,omitempty"`
 
-	// User-defined tags (DB-only, not stored in CRD).
+	// User-defined tags.
 	Tags *Nullable[[]string] `json:"tags,omitempty"`
 
 	VolumeBackup *Nullable[VolumeBackupInput] `json:"volume_backup,omitempty"`
@@ -67,7 +67,7 @@ func (v *PatchVirtualMachineCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "boot_disk", "boot_order", "description", "media", "network_ports", "placement", "port_forward", "remove_install_media", "resources", "running", "tags", "volume_backup")
+	v.ExtraFields = extraFields(fields, "boot_disk", "boot_order", "description", "egress", "media", "network_ports", "placement", "port_forward", "remove_install_media", "resources", "running", "tags", "volume_backup")
 	return nil
 }
 

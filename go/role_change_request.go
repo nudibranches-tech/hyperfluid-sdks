@@ -10,7 +10,7 @@ import (
 
 // RoleChangeRequest is the RoleChangeRequest object of the Hyperfluid API.
 //
-// Permissions added to a custom role (ADR-0077 cycle 2, D-C2-15). Additions
+// Permissions added to a custom role. Additions
 // only: a role is live, so the keys reach every holder at the moment of apply.
 type RoleChangeRequest struct {
 	// Catalog keys to add, 1 to 50, each once.

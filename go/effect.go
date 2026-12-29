@@ -5,8 +5,8 @@ package hyperfluid
 // Effect is one of [AllEffectValues], or a value this SDK version
 // does not know.
 //
-// Whether a grant confers or withdraws access. Deny is evaluated with strict
-// precedence: any matching deny overrides every allow (see the Rego).
+// Whether a grant confers or withdraws access. Deny takes precedence: any matching deny overrides
+// every allow.
 type Effect string
 
 // Known values of Effect.

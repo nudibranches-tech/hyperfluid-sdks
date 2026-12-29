@@ -9,8 +9,8 @@ import (
 
 // EdgeCut is the EdgeCut object of the Hyperfluid API.
 //
-// A cut declaration (#5723): the object the cut was written to, who owns the
-// cut, and why. The cut is what the operator reconciles into a closed path.
+// A cut declaration: the object the cut was written to, who owns the
+// cut, and why.
 type EdgeCut struct {
 	// RFC 3339 timestamp.
 	CutAt time.Time `json:"cut_at"`

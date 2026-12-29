@@ -10,18 +10,12 @@ import (
 
 // WorkstationPreviewSessionLog is the WorkstationPreviewSessionLog object of the Hyperfluid API.
 //
-// Audit payload for a preview session opened while the organization is in
-// audit mode with `PreviewPosture::Record`.
-//
-// The preview forwards arbitrary HTTP and WebSocket traffic to a port the
-// user chose, so its contents are outside every tap this feature installs.
-// What is recordable, and what a reviewer needs, is that the channel was
-// opened at all.
+// Audit payload for a preview session opened while the organization is in audit mode.
 type WorkstationPreviewSessionLog struct {
 	// Port the preview was authorized for.
 	Port int32 `json:"port"`
 
-	// See [`WorkstationAgentRequestLog::resource_id`].
+	// Id of the workstation.
 	ResourceID string `json:"resource_id"`
 
 	// Lifetime of the capability minted, in seconds. The preview cookie is

@@ -350,11 +350,6 @@ func (a *AccessRequestsRequests) Retrieve(ctx context.Context, organizationID uu
 // otherwise) and cannot be the requester (`SELF_APPROVAL`). Each approver counts
 // once (`ALREADY_APPROVED`). Once the number of approvers the rule asks for is
 // reached, the request is applied within seconds.
-//
-// A decision needs a recent login (`STEP_UP_REQUIRED` when the token's
-// `auth_time` is older than the window the impact states) and, for a request
-// for access, the `impact_hash` of the impact the caller read (`IMPACT_CHANGED`
-// when it is stale).
 func (a *AccessRequestsRequests) Approve(ctx context.Context, organizationID uuid.UUID, requestID uuid.UUID, decideAccessRequestBody DecideAccessRequestBody, opts ...RequestOption) (*AccessRequestResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/requests/{request_id}/approve", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

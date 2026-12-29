@@ -17,13 +17,13 @@ type PlannedWrite struct {
 
 	Effect PlannedEffect `json:"effect"`
 
-	// When the access would end if approved now; `None` has no end.
+	// When the access would end if approved now; absent has no end.
 	// RFC 3339 timestamp.
 	EndsAt *time.Time `json:"ends_at,omitempty"`
 
 	Principal PrincipalRef `json:"principal"`
 
-	// `None` is organization-wide.
+	// Absent is organization-wide.
 	ScopePath *string `json:"scope_path,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

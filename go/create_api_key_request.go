@@ -10,7 +10,7 @@ import (
 
 // CreateAPIKeyRequest is the CreateApiKeyRequest object of the Hyperfluid API.
 type CreateAPIKeyRequest struct {
-	// Data tags bound to the key (ADR-0098), for example `sante`: every call
+	// Data tags bound to the key, for example `sante`: every call
 	// made with the key is served only by sites that meet what the tag
 	// requires. Each matches `^[a-z0-9][a-z0-9-]{0,31}$`, at most 8. Needs
 	// the `api_key:set_data_tags` permission (403 without it). Whether a tag
@@ -24,15 +24,14 @@ type CreateAPIKeyRequest struct {
 
 	ExpiresInDays *int32 `json:"expires_in_days,omitempty"`
 
-	// The environment (harbor) the key is bound to, for the LLM token budgets
-	// (ADR-0084 D14). It must belong to the organization, is fixed at creation,
+	// The environment (harbor) the key is bound to, for the LLM token budgets. It must belong to the organization, is fixed at creation,
 	// and is REQUIRED once the organization has an environment-scoped token
 	// budget: an unbound key would otherwise be a way out of it. Absent on an
 	// organization with no such budget: the key counts under the
 	// `unassigned` environment.
 	HarborID *uuid.UUID `json:"harbor_id,omitempty"`
 
-	// Optional per-key inference rate ceilings (ADR-0040) — how much of the
+	// Optional per-key inference rate ceilings — how much of the
 	// organization's own rate this key may use. Absent = no key-level ceiling;
 	// the org's ceiling and the platform policy still apply.
 	MaxLlmRpm *int32 `json:"max_llm_rpm,omitempty"`
@@ -58,7 +57,7 @@ type CreateAPIKeyRequest struct {
 	Scopes []string `json:"scopes,omitzero"`
 
 	// Tokens an organization key may count per 2h slot, stored as the
-	// organization's own `api_key` budget (ADR-0084). Positive, not above the
+	// organization's own `api_key` budget. Positive, not above the
 	// contract, its environment's budget nor the organization budget. Refused
 	// on a personal key, which draws on its owner's user limit.
 	SlotTokens *int64 `json:"slot_tokens,omitempty"`

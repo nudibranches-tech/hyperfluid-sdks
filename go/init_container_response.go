@@ -12,7 +12,7 @@ type InitContainerResponse struct {
 
 	Command RequiredSlice[string] `json:"command"`
 
-	// `None` when this init container follows the app's own image.
+	// Absent when this init container follows the app's own image.
 	ImageRepository *string `json:"image_repository,omitempty"`
 
 	ImageTag *string `json:"image_tag,omitempty"`

@@ -9,11 +9,11 @@ type PoolConnectionSpec struct {
 	// `HyperfluidOrganization` only: groups allowed in. Empty = every member.
 	AllowedGroups []string `json:"allowedGroups,omitzero"`
 
-	// Not used by `HyperfluidOrganization`, whose client the operator manages.
+	// Not used by `HyperfluidOrganization`, whose client the platform manages.
 	ClientID *string `json:"clientId,omitempty"`
 
 	// Secret Manager secret of the organization holding the client secret,
-	// resolved by the operator like a container app's env secret reference.
+	// resolved by the platform like a container app's env secret reference.
 	ClientSecretName *string `json:"clientSecretName,omitempty"`
 
 	// Label of the sign-in button. Absent = the preset's name.

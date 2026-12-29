@@ -12,11 +12,6 @@ import (
 // SupportTicketMessageResponse is the SupportTicketMessageResponse object of the Hyperfluid API.
 //
 // One message in a thread.
-//
-// There is no `internal_note` field, and that is deliberate: the tenant read
-// filters internal notes out in SQL, so a flag here could only ever be
-// `false` — and publishing it would invite a future caller to trust it
-// instead of the query.
 type SupportTicketMessageResponse struct {
 	AuthorDisplay string `json:"author_display"`
 

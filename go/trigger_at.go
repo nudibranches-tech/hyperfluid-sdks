@@ -5,7 +5,7 @@ package hyperfluid
 // TriggerAt is one of [AllTriggerAtValues], or a value this SDK version
 // does not know.
 //
-// When a manual run of a pipeline starts (ADR-0084 D17).
+// When a manual run of a pipeline starts.
 type TriggerAt string
 
 // Known values of TriggerAt.

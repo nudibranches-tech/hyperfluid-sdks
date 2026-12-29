@@ -11,6 +11,9 @@ import (
 
 // FakerTableOverview is the FakerTableOverview object of the Hyperfluid API.
 type FakerTableOverview struct {
+	// Annotations of the table when `source = Crd`. Empty otherwise.
+	Annotations map[string]string `json:"annotations,omitzero"`
+
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
@@ -23,6 +26,8 @@ type FakerTableOverview struct {
 	Name string `json:"name"`
 
 	RawSQL *string `json:"raw_sql,omitempty"`
+
+	Source *ResourceSource `json:"source,omitempty"`
 
 	// RFC 3339 timestamp.
 	UpdatedAt time.Time `json:"updated_at"`
@@ -42,7 +47,7 @@ func (v *FakerTableOverview) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "data_container_id", "fields", "id", "name", "raw_sql", "updated_at")
+	v.ExtraFields = extraFields(fields, "annotations", "created_at", "data_container_id", "fields", "id", "name", "raw_sql", "source", "updated_at")
 	return nil
 }
 

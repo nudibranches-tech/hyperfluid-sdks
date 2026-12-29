@@ -67,6 +67,10 @@ type LlmAsyncJobView struct {
 	// The batch's `metadata`: at most 16 string pairs.
 	Metadata map[string]json.RawMessage `json:"metadata,omitzero"`
 
+	// The metadata is sealed (a job that requires `hds`): only the gateway can open it, so
+	// `metadata` is absent and the console shows it as protected.
+	MetadataSealed *bool `json:"metadata_sealed,omitempty"`
+
 	OrganizationID uuid.UUID `json:"organization_id"`
 
 	OutputFileID *uuid.UUID `json:"output_file_id,omitempty"`
@@ -120,7 +124,7 @@ func (v *LlmAsyncJobView) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "api_key_id", "api_key_name", "cancel_requested_at", "cancelled_items", "completed_items", "completion_window_secs", "created_at", "data_tags", "endpoint", "error_code", "error_file_id", "expired_items", "expires_at", "failed_items", "finalizing_at", "finished_at", "id", "in_progress_at", "input_file_id", "input_tokens", "kind", "metadata", "organization_id", "output_file_id", "output_tokens", "public_id", "purge_after", "purged_at", "required_certifications", "run_window", "site", "state", "terminal_state", "total_items", "validated_at", "validation_errors")
+	v.ExtraFields = extraFields(fields, "api_key_id", "api_key_name", "cancel_requested_at", "cancelled_items", "completed_items", "completion_window_secs", "created_at", "data_tags", "endpoint", "error_code", "error_file_id", "expired_items", "expires_at", "failed_items", "finalizing_at", "finished_at", "id", "in_progress_at", "input_file_id", "input_tokens", "kind", "metadata", "metadata_sealed", "organization_id", "output_file_id", "output_tokens", "public_id", "purge_after", "purged_at", "required_certifications", "run_window", "site", "state", "terminal_state", "total_items", "validated_at", "validation_errors")
 	return nil
 }
 

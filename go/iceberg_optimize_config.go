@@ -39,7 +39,7 @@ type IcebergOptimizeConfig struct {
 
 	LastRunStatus *string `json:"last_run_status,omitempty"`
 
-	// Wall-clock budget for a run. `None` means unbounded, which is also what
+	// Wall-clock budget for a run. Absent means unbounded, which is also what
 	// every pre-existing config has.
 	MaxDurationMinutes *int32 `json:"max_duration_minutes,omitempty"`
 

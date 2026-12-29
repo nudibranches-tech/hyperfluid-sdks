@@ -11,13 +11,7 @@ import (
 // WorkstationFileAccessLog is the WorkstationFileAccessLog object of the Hyperfluid API.
 //
 // Audit payload for one IDE file operation on a dev workstation, recorded
-// while the organization is in audit mode (ADR-0058 U-1).
-//
-// METADATA ONLY, like [`WorkstationTerminalCommandLog`]: there is no field
-// for file content, a search query or a match line, so no defect in a capture
-// site can put a secret into the record. A search is identified by the
-// sha256 of its query, which lets a reviewer match two searches without
-// reading either.
+// while the organization is in audit mode.
 type WorkstationFileAccessLog struct {
 	// Bytes that moved: the file read, the body written or uploaded, the
 	// archive downloaded, the preview text a search returned. 0 when none
@@ -39,7 +33,7 @@ type WorkstationFileAccessLog struct {
 	// The clone dir the path is relative to.
 	Repo string `json:"repo"`
 
-	// See [`WorkstationAgentRequestLog::resource_id`].
+	// Id of the workstation.
 	ResourceID string `json:"resource_id"`
 
 	// sha256 of those bytes, when they are known.

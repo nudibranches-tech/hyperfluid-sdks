@@ -75,7 +75,26 @@ func (a *BucketsObjects) Delete(ctx context.Context, harborID uuid.UUID, bucketN
 	return a.client.execute(ctx, req, nil)
 }
 
+// ListDetails sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details.
+func (a *BucketsObjects) ListDetails(ctx context.Context, harborID uuid.UUID, bucketName string, key string, opts ...RequestOption) (*BucketObjectDetails, error) {
+	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	req.SetQueryParam("key", key)
+	var out BucketObjectDetails
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // Download sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download.
+//
+// Streams an object. A `Range` header (`bytes=0-1023`) reads only these bytes.
 //
 // It returns once the headers arrive: read the body as it streams in, or whole with Bytes,
 // and close it.
@@ -86,6 +105,7 @@ func (a *BucketsObjects) Download(ctx context.Context, harborID uuid.UUID, bucke
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"416": errorSchema[APIErrorBody],
 	}
 	req.SetQueryParam("key", key)
 	if options != nil && options.VersionID != nil {

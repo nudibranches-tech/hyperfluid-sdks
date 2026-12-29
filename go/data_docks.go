@@ -24,6 +24,7 @@ func (a *DataDocks) CreateCrd(ctx context.Context, createDataDockRequestBody Cre
 	req := newRequest(http.MethodPost, "/api/v1/data-docks/crd", opts)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}

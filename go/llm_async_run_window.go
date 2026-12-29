@@ -5,7 +5,7 @@ package hyperfluid
 // LlmAsyncRunWindow is one of [AllLlmAsyncRunWindowValues], or a value this SDK version
 // does not know.
 //
-// When a job's items may run: any time, or only inside the off-peak windows (ADR-0084).
+// When a job's items may run: any time, or only inside the off-peak windows.
 type LlmAsyncRunWindow string
 
 // Known values of LlmAsyncRunWindow.

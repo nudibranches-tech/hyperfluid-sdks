@@ -5,8 +5,7 @@ package hyperfluid
 // ScanState is one of [AllScanStateValues], or a value this SDK version
 // does not know.
 //
-// The lifecycle of a scanned digest as the UI should read it — derived, not
-// stored (see [`crate::hf_console::domain::workload_security::risk::scan_state`]).
+// Where the scan of an image stands.
 type ScanState string
 
 // Known values of ScanState.

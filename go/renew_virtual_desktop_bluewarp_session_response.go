@@ -12,6 +12,8 @@ import (
 // The answer of a renewal: a `use: renew` token with the same `sid`, `cnf`,
 // `send` and `hid`. `Debug` never prints the token.
 type RenewVirtualDesktopBluewarpSessionResponse struct {
+	Channels ChannelsSummary `json:"channels"`
+
 	// RFC 3339 timestamp.
 	ExpiresAt time.Time `json:"expires_at"`
 
@@ -30,11 +32,11 @@ func (v *RenewVirtualDesktopBluewarpSessionResponse) UnmarshalJSON(data []byte) 
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "RenewVirtualDesktopBluewarpSessionResponse", "expires_at", "grants", "token")
+	fields, err := objectFields(data, "RenewVirtualDesktopBluewarpSessionResponse", "channels", "expires_at", "grants", "token")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "expires_at", "grants", "token")
+	v.ExtraFields = extraFields(fields, "channels", "expires_at", "grants", "token")
 	return nil
 }
 

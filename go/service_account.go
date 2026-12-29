@@ -16,32 +16,27 @@ type ServiceAccount struct {
 
 	Description *string `json:"description,omitempty"`
 
-	// Mirrored from the CRD. `false` means the account cannot obtain new tokens.
+	// `false` means the account cannot obtain new tokens.
 	Enabled bool `json:"enabled"`
 
-	// The client_id of the Keycloak client.
+	// The client id the service account signs in with.
 	IamSaClientID string `json:"iam_sa_client_id"`
 
 	// The secret path in the secret store for the service account credentials.
 	IamSaCredentialsPath string `json:"iam_sa_credentials_path"`
 
-	// This is the storage ID of the Keycloak client NOT the client_id.
+	// Internal id of the service account's client. It is NOT the client id.
 	IamSaID uuid.UUID `json:"iam_sa_id"`
 
-	// Keycloak's id for the client's service-account user — equal to the
-	// `sub` claim on tokens the client mints via `client_credentials`.
-	// `None` for a public client (which has no service-account user) or a
-	// row not yet reconciled by the operator or authenticated since this
-	// column was added. Read-time actor enrichment resolves an audited
-	// `oauth_id` against this column so a service account's name shows up
-	// in the audit trail without querying Keycloak.
+	// Identity subject of the service account: the `sub` claim of its tokens. Absent for a public
+	// client, and until the platform has recorded it.
 	IamSaSubject *uuid.UUID `json:"iam_sa_subject,omitempty"`
 
 	ID uuid.UUID `json:"id"`
 
 	ManagedByResourceID *uuid.UUID `json:"managed_by_resource_id,omitempty"`
 
-	// [`ResourceType`] key of the owning resource
+	// `ResourceType` key of the owning resource
 	// (`backup_target` | `registry` | `airflow` | `data_dock`), `null` when
 	// customer-owned.
 	ManagedByResourceType *string `json:"managed_by_resource_type,omitempty"`
@@ -50,9 +45,7 @@ type ServiceAccount struct {
 
 	OrganizationID uuid.UUID `json:"organization_id"`
 
-	// Mirrored from the `ServiceAccount` CRD by the operator. Kept on the row
-	// so the list screen can show and filter the client type without reading
-	// custom resources.
+	// Whether the service account's client is public (it has no secret).
 	PublicClient bool `json:"public_client"`
 
 	// RFC 3339 timestamp.

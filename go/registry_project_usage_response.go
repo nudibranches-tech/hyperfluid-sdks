@@ -8,11 +8,8 @@ import "encoding/json"
 //
 // Per-project usage rollup within the registry (counts + best-effort size).
 type RegistryProjectUsageResponse struct {
-	// Best-effort sum of manifest sizes (`config + layers`) across this
-	// project's tags, in bytes. Approximate — see
-	// [`byte_usage_pending`].
-	//
-	// [`byte_usage_pending`]: RegistryUsageResponse::byte_usage_pending
+	// Best-effort sum of manifest sizes (`config + layers`) across this project's tags, in bytes.
+	// Approximate while the usage's `byte_usage_pending` is `true`.
 	ApproximateSizeBytes int64 `json:"approximate_size_bytes"`
 
 	// The `<project-name>` segment.

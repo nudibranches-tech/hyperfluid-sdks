@@ -6,7 +6,7 @@ import "encoding/json"
 
 // AuditLogEventPlatformUplinkEventVariant is the AuditLogEventPlatformUplinkEventVariant object of the Hyperfluid API.
 //
-// A platform-level record of the platform uplink (ADR-0071): an admin
+// A platform-level record of the platform uplink: an admin
 // changed an uplink, or the uplink acted. Carries no organization.
 type AuditLogEventPlatformUplinkEventVariant struct {
 	Data PlatformUplinkEventLog `json:"data"`

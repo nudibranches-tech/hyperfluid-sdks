@@ -12,6 +12,8 @@ import (
 //
 // Pipeline metadata configuration (common to all pipeline types)
 type PipelineMetadata struct {
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
 	// Whether the pipeline is enabled. A disabled pipeline is created
 	// suspended and runs nothing until it is resumed.
 	Enabled *bool `json:"enabled,omitempty"`
@@ -21,11 +23,6 @@ type PipelineMetadata struct {
 	HarborID uuid.UUID `json:"harbor_id"`
 
 	// Wall-clock budget for one run, in minutes (1..=1440).
-	//
-	// Omit it — the default — to let the run's budget follow its own cadence:
-	// three times the schedule's interval, clamped into 15 minutes ..= 6 hours.
-	// Set it for the run that genuinely needs longer than its cadence suggests,
-	// such as a bulk ingest on a tight polling schedule.
 	MaxDurationMinutes *int32 `json:"max_duration_minutes,omitempty"`
 
 	// Pipeline name
@@ -34,15 +31,11 @@ type PipelineMetadata struct {
 	// Organization ID
 	OrganizationID uuid.UUID `json:"organization_id"`
 
-	// Organization slug (used for Keycloak realm)
+	// Organization slug.
 	OrganizationSlug string `json:"organization_slug"`
 
-	// Cron expression (5-field) or "one_off" for a one-time run.
-	//
-	// Omit it to get the pipeline type's own default cadence — every ten
-	// minutes for most, every six hours for the context enricher — which is
-	// the value each of them used to apply. Send `"one_off"` explicitly to ask
-	// for a single run.
+	// Cron expression (5-field), "one_off" for a one-time run, or "manual" for
+	// a pipeline that only runs when a run is asked for.
 	Schedule *string `json:"schedule,omitempty"`
 
 	// When true, spawn an immediate Job in addition to the CronJob on creation.
@@ -64,7 +57,7 @@ func (v *PipelineMetadata) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "enabled", "harbor_id", "max_duration_minutes", "name", "organization_id", "organization_slug", "schedule", "trigger_immediate_run")
+	v.ExtraFields = extraFields(fields, "egress", "enabled", "harbor_id", "max_duration_minutes", "name", "organization_id", "organization_slug", "schedule", "trigger_immediate_run")
 	return nil
 }
 

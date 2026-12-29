@@ -46,9 +46,12 @@ const (
 	ConsoleConfigFeatureFlagVirtualDesktopsEnabled     ConsoleConfigFeatureFlag = "virtual_desktops_enabled"
 	ConsoleConfigFeatureFlagTranscriptionModelsEnabled ConsoleConfigFeatureFlag = "transcription_models_enabled"
 	ConsoleConfigFeatureFlagArgocdEnabled              ConsoleConfigFeatureFlag = "argocd_enabled"
+	ConsoleConfigFeatureFlagStreamConnectEnabled       ConsoleConfigFeatureFlag = "stream_connect_enabled"
+	ConsoleConfigFeatureFlagFlinkEnabled               ConsoleConfigFeatureFlag = "flink_enabled"
 	ConsoleConfigFeatureFlagShowSignupPage             ConsoleConfigFeatureFlag = "show_signup_page"
 	ConsoleConfigFeatureFlagYggdrasilEnabled           ConsoleConfigFeatureFlag = "yggdrasil_enabled"
 	ConsoleConfigFeatureFlagLlmAsyncEnabled            ConsoleConfigFeatureFlag = "llm_async_enabled"
+	ConsoleConfigFeatureFlagMcpGatewayEnabled          ConsoleConfigFeatureFlag = "mcp_gateway_enabled"
 )
 
 // AllConsoleConfigFeatureFlagValues lists every ConsoleConfigFeatureFlag value known to this SDK version.
@@ -89,9 +92,12 @@ var AllConsoleConfigFeatureFlagValues = []ConsoleConfigFeatureFlag{
 	ConsoleConfigFeatureFlagVirtualDesktopsEnabled,
 	ConsoleConfigFeatureFlagTranscriptionModelsEnabled,
 	ConsoleConfigFeatureFlagArgocdEnabled,
+	ConsoleConfigFeatureFlagStreamConnectEnabled,
+	ConsoleConfigFeatureFlagFlinkEnabled,
 	ConsoleConfigFeatureFlagShowSignupPage,
 	ConsoleConfigFeatureFlagYggdrasilEnabled,
 	ConsoleConfigFeatureFlagLlmAsyncEnabled,
+	ConsoleConfigFeatureFlagMcpGatewayEnabled,
 }
 
 // String returns the wire representation of the value.

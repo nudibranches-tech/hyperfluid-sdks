@@ -9,15 +9,6 @@ import "encoding/json"
 // The Hyperfluid resource a detail field's value refers to, so the console can
 // link to it instead of printing a dead string.
 //
-// Resolved on this side rather than by sniffing the rendered value: the console
-// would otherwise have to re-derive from a display string (`s3://bucket/prefix`,
-// `catalog.schema.table`) what is known exactly here, and would follow the
-// wrong link the first time a rendering changed.
-//
-// Every variant carries what the console's route needs, already resolved — a
-// table names its data container by id, because that is what the catalog page
-// is addressed by, even though the executor spec only ever names its catalog.
-//
 // When [PipelineFieldReference.IsKnown] reports true, exactly one variant pointer is
 // set, matching Kind. A variant added to the API after this SDK
 // version was released still decodes without error, but with every variant

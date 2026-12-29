@@ -6,8 +6,7 @@ import "encoding/json"
 
 // NextflowCrdResponse is the NextflowCrdResponse object of the Hyperfluid API.
 //
-// The live `Nextflow` CRD spec (source of truth in K8s) plus the
-// operator-owned `status`.
+// The live configuration of a Nextflow environment, with its runtime `status`.
 type NextflowCrdResponse struct {
 	Buckets RequiredSlice[string] `json:"buckets"`
 

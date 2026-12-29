@@ -12,9 +12,21 @@ import (
 //
 // One of the caller's desktops.
 type VirtualDesktopResponse struct {
+	// The desktop was created asking for the clipboard. It does not say what a
+	// session gets: see `clipboard_opted_out`.
 	Clipboard bool `json:"clipboard"`
 
+	// The clipboard is off on this desktop for good, whatever its
+	// organization allows. `false`: the desktop follows its
+	// organization's channel rule.
+	ClipboardOptedOut *bool `json:"clipboard_opted_out,omitempty"`
+
+	// The same for file transfer; see `file_transfer_opted_out`.
 	FileTransfer bool `json:"file_transfer"`
+
+	// File transfer and the shared folder are off on this desktop for good,
+	// whatever its organization allows.
+	FileTransferOptedOut *bool `json:"file_transfer_opted_out,omitempty"`
 
 	GuestUsername string `json:"guest_username"`
 
@@ -29,11 +41,11 @@ type VirtualDesktopResponse struct {
 	// Sessions open now.
 	OpenSessions int32 `json:"open_sessions"`
 
-	// The VM's phase, as the operator last reported it.
+	// The VM's phase, as the platform last reported it.
 	Phase *string `json:"phase,omitempty"`
 
-	// Whether a Bluewarp session can be opened now (ADR-0097): the
-	// operator's readiness verdict, and a host that answers with its
+	// Whether a Bluewarp session can be opened now: the
+	// platform's readiness verdict, and a host that answers with its
 	// encoder and the owner's session running.
 	Ready bool `json:"ready"`
 
@@ -56,7 +68,7 @@ func (v *VirtualDesktopResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "clipboard", "file_transfer", "guest_username", "harbor_id", "name", "not_ready_reason", "open_sessions", "phase", "ready", "transport", "virtual_machine_id")
+	v.ExtraFields = extraFields(fields, "clipboard", "clipboard_opted_out", "file_transfer", "file_transfer_opted_out", "guest_username", "harbor_id", "name", "not_ready_reason", "open_sessions", "phase", "ready", "transport", "virtual_machine_id")
 	return nil
 }
 

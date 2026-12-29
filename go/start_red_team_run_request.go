@@ -10,13 +10,14 @@ import (
 
 // StartRedTeamRunRequest is the StartRedTeamRunRequest object of the Hyperfluid API.
 //
-// `POST /runs`. `budget` and `model` stay absent unless chosen: the operator
-// resolves them at reconcile, and the CR never carries a default.
+// `POST /runs`. `budget` and `model` take the platform default when absent.
 type StartRedTeamRunRequest struct {
 	// Agent invocations. Absent: the profile's default.
 	Budget *int32 `json:"budget,omitempty"`
 
 	DiffBase *string `json:"diff_base,omitempty"`
+
+	Egress *WorkloadEgress `json:"egress,omitempty"`
 
 	// The model the audit runs on. Absent: the environment's audit model,
 	// else the platform default. A model the `red_team_allowed_models` rule
@@ -48,7 +49,7 @@ func (v *StartRedTeamRunRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "budget", "diff_base", "model", "profile", "ref", "repository_id", "scope_paths")
+	v.ExtraFields = extraFields(fields, "budget", "diff_base", "egress", "model", "profile", "ref", "repository_id", "scope_paths")
 	return nil
 }
 

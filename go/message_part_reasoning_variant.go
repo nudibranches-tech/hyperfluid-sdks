@@ -8,7 +8,11 @@ import "encoding/json"
 //
 // Model reasoning / thinking trace.
 type MessagePartReasoningVariant struct {
-	// opencode part id (`prt_...`); see `Text::id`.
+	// How long it took, in milliseconds; absent while it runs and on
+	// engines that do not say.
+	DurationMs *int64 `json:"duration_ms,omitempty"`
+
+	// Id of the part (`prt_...`).
 	ID *string `json:"id,omitempty"`
 
 	// Encodes as "reasoning" when left empty.
@@ -31,7 +35,7 @@ func (v *MessagePartReasoningVariant) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "id", "kind", "text")
+	v.ExtraFields = extraFields(fields, "duration_ms", "id", "kind", "text")
 	return nil
 }
 

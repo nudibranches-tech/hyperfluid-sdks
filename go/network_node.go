@@ -10,8 +10,8 @@ import (
 
 // NetworkNode is the NetworkNode object of the Hyperfluid API.
 type NetworkNode struct {
-	// External peers: the IP, the CIDR Cilium matched it to, and the DNS name
-	// it was seen resolving to.
+	// External peers: the IP, the CIDR the network policy matched it to, and the DNS name it was
+	// seen resolving to.
 	Address *string `json:"address,omitempty"`
 
 	// A peer of another organization, or one the caller may not see, drawn
@@ -50,12 +50,12 @@ type NetworkNode struct {
 	Label string `json:"label"`
 
 	// Platform nodes only: the distinct raw pod identities folded into this
-	// node; `None` when there is one. Counts pods seen in the window, not live
+	// node; absent when there is one. Counts pods seen in the window, not live
 	// replicas, and only rows stored under a pod name (before the write-time
 	// normalisation): a row stored under its workload counts no pod.
 	Replicas *int32 `json:"replicas,omitempty"`
 
-	// The console id of the resource, for its detail page. `None` for a kind
+	// The console id of the resource, for its detail page. Absent for a kind
 	// the console has no detail page for.
 	ResourceID *uuid.UUID `json:"resource_id,omitempty"`
 

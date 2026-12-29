@@ -24,11 +24,17 @@ type CreateSupportTicketRequest struct {
 
 	HyperfluidVersion *string `json:"hyperfluid_version,omitempty"`
 
+	// Locale of the reporter's browser, as a language tag (`fr-FR`).
+	Locale *string `json:"locale,omitempty"`
+
 	Priority *TicketPriority `json:"priority,omitempty"`
 
 	ResourceID *string `json:"resource_id,omitempty"`
 
 	ResourceKind *string `json:"resource_kind,omitempty"`
+
+	// Path of the console page the reporter came from.
+	Route *string `json:"route,omitempty"`
 
 	Subject string `json:"subject"`
 
@@ -47,7 +53,7 @@ func (v *CreateSupportTicketRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "body_markdown", "category", "harbor_id", "hyperfluid_version", "priority", "resource_id", "resource_kind", "subject")
+	v.ExtraFields = extraFields(fields, "body_markdown", "category", "harbor_id", "hyperfluid_version", "locale", "priority", "resource_id", "resource_kind", "route", "subject")
 	return nil
 }
 

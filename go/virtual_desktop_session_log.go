@@ -10,14 +10,14 @@ import (
 
 // VirtualDesktopSessionLog is the VirtualDesktopSessionLog object of the Hyperfluid API.
 //
-// Audit payload for one step of a virtual desktop session (ADR-0078). The
+// Audit payload for one step of a virtual desktop session. The
 // actor is the enclosing request's `oauth_id`, or the console job's identity
 // for the steps it observes.
-//
-// It never carries the guest password, a token or what the session shows.
 type VirtualDesktopSessionLog struct {
 	// The reason the caller gave. `break_glass` only.
 	BreakGlassReason *string `json:"break_glass_reason,omitempty"`
+
+	ChannelLimits *VirtualDesktopChannelLimits `json:"channel_limits,omitempty"`
 
 	// The client kind of a Bluewarp session (`web`). Absent on RDP.
 	Client *string `json:"client,omitempty"`
@@ -32,6 +32,10 @@ type VirtualDesktopSessionLog struct {
 
 	// The file-transfer channel was allowed for this session.
 	FileTransfer bool `json:"file_transfer"`
+
+	// The session's grants: `view`, `control` and the channel grants (`clipboard_to_host`,
+	// `file_from_host`, `audio_out`, `drive_to_host`…). Absent on older entries and on RDP.
+	Grants []string `json:"grants,omitzero"`
 
 	// The guest account the session logs in as.
 	GuestUsername string `json:"guest_username"`
@@ -80,7 +84,7 @@ func (v *VirtualDesktopSessionLog) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "break_glass_reason", "client", "clipboard", "duration_seconds", "end_reason", "file_transfer", "guest_username", "host_reason", "phase", "recording", "resource_id", "revoke_check", "session_id", "transport", "virtual_machine_id")
+	v.ExtraFields = extraFields(fields, "break_glass_reason", "channel_limits", "client", "clipboard", "duration_seconds", "end_reason", "file_transfer", "grants", "guest_username", "host_reason", "phase", "recording", "resource_id", "revoke_check", "session_id", "transport", "virtual_machine_id")
 	return nil
 }
 

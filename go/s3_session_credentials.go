@@ -18,8 +18,8 @@ type S3SessionCredentials struct {
 
 	InternalEndpoint string `json:"internal_endpoint"`
 
-	// SigV4 signs over the region: ours is the RGW zonegroup `api_name`
-	// (`default`), not `us-east-1`. Wrong value fails every signature check.
+	// Region to sign the requests for: `default`, not `us-east-1`. Wrong value fails every
+	// signature check.
 	Region string `json:"region"`
 
 	SecretAccessKey string `json:"secret_access_key"`

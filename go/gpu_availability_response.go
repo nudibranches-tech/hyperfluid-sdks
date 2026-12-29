@@ -7,7 +7,7 @@ import "encoding/json"
 // GpuAvailabilityResponse is the GpuAvailabilityResponse object of the Hyperfluid API.
 //
 // What the deploy surface needs to decide whether to offer the form at all,
-// and how big a GPU count it may offer (#3710).
+// and how big a GPU count it may offer.
 type GpuAvailabilityResponse struct {
 	// Effective `max_gpus` for the org; `-1` = unlimited.
 	Budget int64 `json:"budget"`

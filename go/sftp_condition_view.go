@@ -9,10 +9,8 @@ import (
 
 // SftpConditionView is the SftpConditionView object of the Hyperfluid API.
 //
-// One of the SFTP conditions the operator sets (`SftpReady`, `SftpExposed`).
-// The console turns `reason` into its own words. The operator's message is
-// left out: it names the platform's Helm keys, Gateway and port range, which
-// are the platform operator's business, not the organization's (ADR-0067 D9).
+// One of the SFTP conditions the platform sets (`SftpReady`, `SftpExposed`).
+// The console turns `reason` into its own words.
 type SftpConditionView struct {
 	// RFC 3339 timestamp.
 	LastTransitionTime *time.Time `json:"last_transition_time,omitempty"`

@@ -6,25 +6,23 @@ import "encoding/json"
 
 // DataDockCatalogInfo is the DataDockCatalogInfo object of the Hyperfluid API.
 //
-// CRD status summary for a single `TrinoCatalog`, as returned by
-// `GET /api/v1/data-docks/{data_dock_id}/catalogs`.
-//
-// Carries the connector `kind` and the current operator reconcile `phase`
-// that the Trino metadata endpoint (`/catalog`) does not expose, letting the
-// SQL Engine Catalogs UI show type + status badges.
+// Status of one catalog, as returned by `GET /api/v1/data-docks/{data_dock_id}/catalogs`.
 type DataDockCatalogInfo struct {
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
+	EgressStatus *WorkloadEgressStatus `json:"egress_status,omitempty"`
+
 	// Connector kind as a lowercase string (e.g. `"iceberg"`, `"tpch"`).
-	// Derived from `spec.type` via [`TrinoCatalogType`]'s `Display` impl.
+	// Derived from `spec.type` via `TrinoCatalogType`'s `Display` impl.
 	Kind string `json:"kind"`
 
 	// Human-readable operator message (`status.message`), or `null`.
 	Message *string `json:"message,omitempty"`
 
-	// Catalog name (`spec.name` on the `TrinoCatalog` CR).
+	// Catalog name.
 	Name string `json:"name"`
 
-	// Current reconcile phase (`status.phase`), or `null` if the operator
-	// has not yet written a status (CR just applied, no reconcile yet).
+	// Current phase of the catalog, or `null` when the platform has not reported one yet.
 	Phase *string `json:"phase,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -42,7 +40,7 @@ func (v *DataDockCatalogInfo) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "kind", "message", "name", "phase")
+	v.ExtraFields = extraFields(fields, "egress", "egress_status", "kind", "message", "name", "phase")
 	return nil
 }
 

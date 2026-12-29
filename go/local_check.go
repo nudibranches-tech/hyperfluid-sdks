@@ -8,7 +8,7 @@ import "encoding/json"
 type LocalCheck struct {
 	AgentID string `json:"agent_id"`
 
-	// Always `null` in v1 (`method: "source"`); serialized as `null`.
+	// Always `null` in v1 (`method: "source"`).
 	Artifact *string `json:"artifact,omitempty"`
 
 	Invariant string `json:"invariant"`

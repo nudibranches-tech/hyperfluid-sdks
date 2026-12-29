@@ -6,12 +6,12 @@ import "encoding/json"
 
 // CreateHfKeyValueCacheCrdRequestBody is the CreateHfKeyValueCacheCrdRequestBody object of the Hyperfluid API.
 type CreateHfKeyValueCacheCrdRequestBody struct {
-	// Optional description (DB-only).
+	// Optional description.
 	Description *string `json:"description,omitempty"`
 
-	// Valkey container image. Omit to track the platform default, which is
-	// resolved at reconcile time — do NOT materialise it here, or the value is
-	// persisted into the CRD spec and frozen (see CLAUDE.md).
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
+	// Valkey container image. Omit to use the platform's image, and to follow it when it changes.
 	Image *string `json:"image,omitempty"`
 
 	// Valkey maxmemory setting (e.g. "256mb").
@@ -24,7 +24,7 @@ type CreateHfKeyValueCacheCrdRequestBody struct {
 	// with a letter or digit, only letters/digits/hyphens in between.
 	Name string `json:"name"`
 
-	// Port forwarding (ADR-0062): `true` lets principals holding
+	// Port forwarding: `true` lets principals holding
 	// `hf_key_value_cache:port_forward` on this cache open tunnels to its
 	// port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to
 	// keep it off (it is never defaulted). `true` is refused with 403
@@ -34,7 +34,7 @@ type CreateHfKeyValueCacheCrdRequestBody struct {
 
 	Resources *ResourceRequirementsSpec `json:"resources,omitempty"`
 
-	// User-defined tags (DB-only).
+	// User-defined tags.
 	Tags []string `json:"tags,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -52,7 +52,7 @@ func (v *CreateHfKeyValueCacheCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "image", "maxmemory", "maxmemory_policy", "name", "port_forward", "resources", "tags")
+	v.ExtraFields = extraFields(fields, "description", "egress", "image", "maxmemory", "maxmemory_policy", "name", "port_forward", "resources", "tags")
 	return nil
 }
 

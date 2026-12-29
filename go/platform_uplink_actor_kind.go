@@ -5,7 +5,7 @@ package hyperfluid
 // PlatformUplinkActorKind is one of [AllPlatformUplinkActorKindValues], or a value this SDK version
 // does not know.
 //
-// Who wrote a [`PlatformUplinkEventLog`].
+// Who wrote a `PlatformUplinkEventLog`.
 type PlatformUplinkActorKind string
 
 // Known values of PlatformUplinkActorKind.

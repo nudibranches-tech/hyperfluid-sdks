@@ -7,9 +7,6 @@ import "encoding/json"
 // SavedQueriesPage is the SavedQueriesPage object of the Hyperfluid API.
 //
 // One page of `GET /api/v1/tiny-query/queries`.
-//
-// Shape mirrors `PipelinesPage` (`data`/`total`/`page`/`limit`) — same
-// pagination contract, different resource.
 type SavedQueriesPage struct {
 	Data RequiredSlice[SavedQuery] `json:"data"`
 

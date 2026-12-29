@@ -30,7 +30,7 @@ type OrgPosture struct {
 
 	OrganizationID *uuid.UUID `json:"organization_id,omitempty"`
 
-	// `true` for the platform bucket, `false` for unattributed, `None` for a
+	// `true` for the platform bucket, `false` for unattributed, absent for a
 	// real organization.
 	Platform *bool `json:"platform,omitempty"`
 

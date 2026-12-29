@@ -8,29 +8,12 @@ import "encoding/json"
 //
 // Egress an environment's task pods are granted on top of the fixed
 // platform baseline (Execution API, object store, Bifrost, DNS). The baseline
-// is not editable and never appears here.
+// is not editable and never appears here. No host is named: what task pods
+// reach outside the cluster is the items of the attached egress lists.
 type AirflowEgressRequest struct {
-	// Names of the harbor's egress allow-lists to attach — the same named
-	// lists dev workstations and CI runners attach, managed on the harbor's
-	// allow-lists screen. At most `MAX_ALLOWLISTS_PER_WORKLOAD`.
+	// Names of the environment's egress lists to attach — the same lists
+	// every other workload of the environment attaches.
 	Allowlists []string `json:"allowlists,omitzero"`
-
-	// Public FQDNs task pods may reach on 443 (`example.com`,
-	// `*.example.org`). No IP literals, no bare wildcards; at most
-	// `MAX_ALLOWLIST_FQDNS` entries.
-	Fqdns []string `json:"fqdns,omitzero"`
-
-	// Public hosts task pods may reach on explicit TCP ports (1 to 5 per
-	// host, at most `MAX_EGRESS_HOSTS` hosts). Each entry is refused with
-	// `400 egress host refused: “ when its host is not public, names a
-	// cluster service or a wildcard-IP DNS service, or a port is one of the
-	// abuse ports 25, 23, 135-139, 445, 3389 (the message names the port and
-	// why).
-	//
-	// On a `PATCH`, absent keeps the environment's current entries (a
-	// client that predates the field never clears them) and `[]` clears them.
-	// On a create, absent means none.
-	Hosts []AirflowEgressHostRequest `json:"hosts,omitzero"`
 
 	// Same-Harbor services task pods may reach (by kind + name).
 	InCluster []AirflowInClusterLinkRequest `json:"in_cluster,omitzero"`
@@ -50,7 +33,7 @@ func (v *AirflowEgressRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "allowlists", "fqdns", "hosts", "in_cluster")
+	v.ExtraFields = extraFields(fields, "allowlists", "in_cluster")
 	return nil
 }
 

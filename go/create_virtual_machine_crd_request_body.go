@@ -9,13 +9,15 @@ type CreateVirtualMachineCrdRequestBody struct {
 	// Number of vCPUs, e.g. "2".
 	CPU string `json:"cpu"`
 
-	// Optional description (DB-only).
+	// Optional description.
 	Description *string `json:"description,omitempty"`
 
 	Desktop *CreateVirtualMachineDesktopBody `json:"desktop,omitempty"`
 
 	// Root disk size, e.g. "40Gi".
 	Disk string `json:"disk"`
+
+	Egress *WorkloadEgress `json:"egress,omitempty"`
 
 	// Object key of an enabled image of that source, from the image catalog.
 	ImageKey string `json:"image_key"`
@@ -26,9 +28,8 @@ type CreateVirtualMachineCrdRequestBody struct {
 	// Guest memory, e.g. "4Gi".
 	Memory string `json:"memory"`
 
-	// VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the
-	// name of its in-environment Service. Must be a DNS label of at most 60
-	// characters.
+	// VM name, a DNS label of at most 60 characters. With a `vm-` prefix, it is
+	// also the name the VM is reached by inside its environment.
 	Name string `json:"name"`
 
 	// The ports the guest serves. Only declared ports are reachable from the
@@ -37,7 +38,7 @@ type CreateVirtualMachineCrdRequestBody struct {
 	// environment until ports are declared.
 	NetworkPorts []VirtualMachinePortDto `json:"network_ports,omitzero"`
 
-	// The placement group to run in (ADR-0070), `shared-pool` included.
+	// The placement group to run in, `shared-pool` included.
 	// Absent takes the defaults, resolved by the platform when the VM is
 	// created and never written into the VM. A group that does not exist or
 	// that the organization may not use is refused with 422
@@ -45,7 +46,7 @@ type CreateVirtualMachineCrdRequestBody struct {
 	// storage not serving the group with 422 `STORAGE_NOT_SERVING`.
 	PlacementGroup *string `json:"placement_group,omitempty"`
 
-	// Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
+	// Turn port forwarding on for this VM. Absent writes nothing
 	// into the spec, which reads as off. `true` is refused with 403
 	// `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
 	PortForward *bool `json:"port_forward,omitempty"`
@@ -58,7 +59,7 @@ type CreateVirtualMachineCrdRequestBody struct {
 	// Whether the VM should be running after creation.
 	Running *bool `json:"running,omitempty"`
 
-	// User-defined tags (DB-only).
+	// User-defined tags.
 	Tags []string `json:"tags,omitzero"`
 
 	// Name of a secret-manager entry holding cloud-init user-data. Consumed
@@ -82,7 +83,7 @@ func (v *CreateVirtualMachineCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "cpu", "description", "desktop", "disk", "image_key", "image_source_ref", "memory", "name", "network_ports", "placement_group", "port_forward", "root_disk_volume_backend", "running", "tags", "user_data_secret_name", "volume_backup")
+	v.ExtraFields = extraFields(fields, "cpu", "description", "desktop", "disk", "egress", "image_key", "image_source_ref", "memory", "name", "network_ports", "placement_group", "port_forward", "root_disk_volume_backend", "running", "tags", "user_data_secret_name", "volume_backup")
 	return nil
 }
 

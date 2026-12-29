@@ -24,7 +24,7 @@ type WorkstationTemplateResponse struct {
 	// Language facet badge.
 	Language *string `json:"language,omitempty"`
 
-	// Kubernetes CRD name — the stable identifier for subsequent API calls.
+	// Name of the template, its stable identifier for subsequent API calls.
 	Name string `json:"name"`
 
 	OrganizationID *uuid.UUID `json:"organizationId,omitempty"`
@@ -33,7 +33,7 @@ type WorkstationTemplateResponse struct {
 
 	Scope WorkstationTemplateScopeDto `json:"scope"`
 
-	// The resolved setup script that the operator runs at provisioning.
+	// The resolved setup script that the platform runs at provisioning.
 	// `null` when neither tooling nor an explicit script is declared.
 	SetupScript *string `json:"setupScript,omitempty"`
 

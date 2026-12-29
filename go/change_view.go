@@ -31,7 +31,7 @@ type ChangeView struct {
 
 	Change Change `json:"change"`
 
-	// The Change's code fingerprint (ADR-0060 D13.4), part of what a rule approval binds to; `None`
+	// The Change's code fingerprint, part of what a rule approval binds to; absent
 	// once the Change is applied or closed.
 	CodeFingerprint *string `json:"code_fingerprint,omitempty"`
 

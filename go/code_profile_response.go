@@ -15,6 +15,8 @@ type CodeProfileResponse struct {
 
 	Docker *bool `json:"docker,omitempty"`
 
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
 	IdleTimeoutMinutes *int32 `json:"idle_timeout_minutes,omitempty"`
 
 	// The platform feature that keeps this profile in sync itself. It is
@@ -23,8 +25,6 @@ type CodeProfileResponse struct {
 	ManagedBy *string `json:"managed_by,omitempty"`
 
 	Name string `json:"name"`
-
-	Network CodeNetworkDto `json:"network"`
 
 	OpenrouterKey *CodeSecretRefDto `json:"openrouter_key,omitempty"`
 
@@ -58,11 +58,11 @@ func (v *CodeProfileResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "CodeProfileResponse", "can_edit", "display_name", "name", "network", "secrets", "sharing", "variables")
+	fields, err := objectFields(data, "CodeProfileResponse", "can_edit", "display_name", "name", "secrets", "sharing", "variables")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "can_edit", "description", "display_name", "docker", "idle_timeout_minutes", "managed_by", "name", "network", "openrouter_key", "owner", "secrets", "service_account", "setup_script", "sharing", "size", "skill_registries", "variables")
+	v.ExtraFields = extraFields(fields, "can_edit", "description", "display_name", "docker", "egress", "idle_timeout_minutes", "managed_by", "name", "openrouter_key", "owner", "secrets", "service_account", "setup_script", "sharing", "size", "skill_registries", "variables")
 	return nil
 }
 

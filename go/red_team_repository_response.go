@@ -11,7 +11,7 @@ import (
 
 // RedTeamRepositoryResponse is the RedTeamRepositoryResponse object of the Hyperfluid API.
 type RedTeamRepositoryResponse struct {
-	// The run in flight on this repository, if any (one at a time, D7).
+	// The run in flight on this repository, if any (one at a time).
 	ActiveRunID *uuid.UUID `json:"active_run_id,omitempty"`
 
 	// RFC 3339 timestamp.

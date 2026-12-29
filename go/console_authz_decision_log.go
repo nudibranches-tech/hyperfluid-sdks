@@ -10,15 +10,8 @@ import (
 
 // ConsoleAuthzDecisionLog is the ConsoleAuthzDecisionLog object of the Hyperfluid API.
 //
-// Structured projection of a control-plane (console) authorization decision,
-// distilled from the raw OPA decision log for `console/authz/decision`. This is
-// the `event` payload stored for the `console_authz_decision` audit-log type and
-// rendered by the audit-log UI.
-//
-// `organization_id` is the trusted scoping key (set by the PEP from the
-// authenticated request, never the client). Per-org isolation on read relies on
-// it: the read path filters `WHERE organization_id = $1` after an `is_viewer`
-// check, so a correctly-attributed org here is what prevents cross-org leakage.
+// One access decision of the console, as the audit log stores and shows it
+// (`console_authz_decision`).
 type ConsoleAuthzDecisionLog struct {
 	// The requested action key, e.g. `secret:create`.
 	Action string `json:"action"`
@@ -46,8 +39,7 @@ type ConsoleAuthzDecisionLog struct {
 
 	SpanID *string `json:"span_id,omitempty"`
 
-	// The principal's OPA subject (a user's OIDC `sub`, or a service account's
-	// `client_id`).
+	// The principal's subject: a user's OIDC `sub`, or a service account's `client_id`.
 	Subject string `json:"subject"`
 
 	TraceID *string `json:"trace_id,omitempty"`

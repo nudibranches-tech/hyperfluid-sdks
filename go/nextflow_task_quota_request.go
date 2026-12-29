@@ -6,7 +6,7 @@ import "encoding/json"
 
 // NextflowTaskQuotaRequest is the NextflowTaskQuotaRequest object of the Hyperfluid API.
 //
-// Ceiling on the task namespace. `None` fields resolve to the platform
+// Ceiling on the task namespace. Absent fields resolve to the platform
 // defaults.
 type NextflowTaskQuotaRequest struct {
 	CPU *string `json:"cpu,omitempty"`

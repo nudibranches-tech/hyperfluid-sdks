@@ -27,7 +27,7 @@ type MatrixBotBody struct {
 	// Plaintext secret holding the recovery key the account showed at setup.
 	RecoveryKeySecretID uuid.UUID `json:"recovery_key_secret_id"`
 
-	// The bot's MXID, e.g. `@bot-alerts:agent.dinum.tchap.gouv.fr`.
+	// The bot's MXID, e.g. `@bot-alerts:agent.example.tchap.gouv.fr`.
 	UserID string `json:"user_id"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

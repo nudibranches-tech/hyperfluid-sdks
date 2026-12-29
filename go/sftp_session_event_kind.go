@@ -5,7 +5,7 @@ package hyperfluid
 // SftpSessionEventKind is one of [AllSftpSessionEventKindValues], or a value this SDK version
 // does not know.
 //
-// The connection-level event kinds of the SFTP front (s0 ADR-014 D13).
+// The kinds of connection event of the SFTP endpoint.
 type SftpSessionEventKind string
 
 // Known values of SftpSessionEventKind.

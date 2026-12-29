@@ -15,6 +15,7 @@ const (
 	AiUsagePrincipalTypeAPIKey         AiUsagePrincipalType = "api_key"
 	AiUsagePrincipalTypeServiceAccount AiUsagePrincipalType = "service_account"
 	AiUsagePrincipalTypeUser           AiUsagePrincipalType = "user"
+	AiUsagePrincipalTypePeer           AiUsagePrincipalType = "peer"
 	AiUsagePrincipalTypeUnknown        AiUsagePrincipalType = "unknown"
 )
 
@@ -23,6 +24,7 @@ var AllAiUsagePrincipalTypeValues = []AiUsagePrincipalType{
 	AiUsagePrincipalTypeAPIKey,
 	AiUsagePrincipalTypeServiceAccount,
 	AiUsagePrincipalTypeUser,
+	AiUsagePrincipalTypePeer,
 	AiUsagePrincipalTypeUnknown,
 }
 

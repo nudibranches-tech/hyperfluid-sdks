@@ -6,8 +6,8 @@ import "encoding/json"
 
 // ManifestResult is the ManifestResult object of the Hyperfluid API.
 type ManifestResult struct {
-	// Why a document is refused: a lint rule (`HC001` to `HC011`), the create
-	// handler's own code, or a guard's (`forbidden`, `feature_disabled`).
+	// Why a document is refused: a lint rule (`HC001` to `HC011`), the code the resource's own
+	// create route answers, or an access refusal (`forbidden`, `feature_disabled`).
 	Code *string `json:"code,omitempty"`
 
 	// The document's position among the non-empty documents, from 0.

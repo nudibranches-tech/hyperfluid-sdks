@@ -14,6 +14,24 @@ func TestAccount_Retrieve(t *testing.T) {
 	expect(t, requests, "GET /api/v1/users/me/account")
 }
 
+func TestAccount_ListUsersConnectedApps(t *testing.T) {
+	client, requests := mock(200, "application/json", `[{"id":"hfctl","sessions":[{"current":true,"id":"sample","last_access_at":"2023-12-31T23:59:59.999-05:30","started_at":"2023-12-31T23:59:59.999-05:30"}]}]`)
+	call(t, client.Account().ListUsersConnectedApps)
+	expect(t, requests, "GET /api/v1/users/me/connected-apps")
+}
+
+func TestAccount_DisconnectMyApp(t *testing.T) {
+	client, requests := mock(204, "", ``)
+	call(t, client.Account().DisconnectMyApp, "app_id")
+	expect(t, requests, "DELETE /api/v1/users/me/connected-apps/app_id")
+}
+
+func TestAccount_DeleteUserConnectedAppSession(t *testing.T) {
+	client, requests := mock(204, "", ``)
+	call(t, client.Account().DeleteUserConnectedAppSession, "app_id", "session_id")
+	expect(t, requests, "DELETE /api/v1/users/me/connected-apps/app_id/sessions/session_id")
+}
+
 func TestAccount_UnlinkMyIdentityProvider(t *testing.T) {
 	client, requests := mock(204, "", ``)
 	call(t, client.Account().UnlinkMyIdentityProvider, "alias")

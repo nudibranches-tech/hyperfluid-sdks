@@ -6,8 +6,7 @@ import "encoding/json"
 
 // PatchHarborStorageBindingRequest is the PatchHarborStorageBindingRequest object of the Hyperfluid API.
 type PatchHarborStorageBindingRequest struct {
-	// New per-tenant storage quota in GB. Enforced by RGW on the tenant
-	// owner. Omit to leave the quota unchanged.
+	// New per-tenant storage quota in GB. Omit to leave the quota unchanged.
 	QuotaGb *Nullable[int32] `json:"quota_gb,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

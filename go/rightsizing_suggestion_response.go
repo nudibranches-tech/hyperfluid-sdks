@@ -9,10 +9,9 @@ import (
 
 // RightsizingSuggestionResponse is the RightsizingSuggestionResponse object of the Hyperfluid API.
 //
-// The CPU rightsizing suggestion for one app (#3635 measures it, #3636
-// surfaces it). `None` on `ContainerAppCrdSpecResponse` when this app has
-// never been measured, has fewer than 48h of history, or
-// `resource_mode != Advisory` — see [`classify_rightsizing`].
+// The CPU rightsizing suggestion for one app. Absent when
+// this app has never been measured, has fewer than 48h of history, or when its `resource_mode` is
+// not `Advisory`.
 type RightsizingSuggestionResponse struct {
 	Direction *RightsizingDirection `json:"direction,omitempty"`
 
@@ -22,27 +21,23 @@ type RightsizingSuggestionResponse struct {
 	// changed) live `entitlement_cpu_millis` above.
 	EntitlementCPUMillisAtMeasurement int32 `json:"entitlement_cpu_millis_at_measurement"`
 
-	// When the #3635 job last measured this app.
+	// When this app was last measured.
 	// RFC 3339 timestamp.
 	MeasuredAt time.Time `json:"measured_at"`
 
-	// p95 CPU usage over the trailing 7 days, millicores. `None` when the
+	// p95 CPU usage over the trailing 7 days, millicores. Absent when the
 	// job ran but the query returned no series.
 	P95CPUMillis *float64 `json:"p95_cpu_millis,omitempty"`
 
 	// RFC 3339 timestamp.
 	RecommendedAt *time.Time `json:"recommended_at,omitempty"`
 
-	// The #3635 policy's last recommended `reserved_vcpu_millis`. `None`
-	// until 48h of history has cleared the guard for this app.
+	// The last recommended CPU reservation, in millicores. Absent until there are 48h of history
+	// for this app.
 	RecommendedReservedCPUMillis *int32 `json:"recommended_reserved_cpu_millis,omitempty"`
 
-	// The guaranteed reservation the measurement was classified against —
-	// `ResourceTier::cpu_request_millis` for the tier matching
-	// `entitlement_cpu_millis_at_measurement`, under this deployment's
-	// `CaasTierConfig`. What the under-sized banner's "guaranteed only …"
-	// figure is. `None` when `direction` is `None` (nothing was classified,
-	// so there is nothing this number would explain).
+	// The guaranteed CPU reservation the measurement was compared with, in millicores. Absent when
+	// `direction` is absent.
 	ReservationCPUMillisAtMeasurement *int32 `json:"reservation_cpu_millis_at_measurement,omitempty"`
 
 	SuggestedTier *ResourceTier `json:"suggested_tier,omitempty"`

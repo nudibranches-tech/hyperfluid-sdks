@@ -111,16 +111,11 @@ func (a *Organizations) DeleteCrd(ctx context.Context, organizationID uuid.UUID,
 
 // UpdateLogsRetention sends PATCH /api/v1/organizations/{organization_id}/logs-retention.
 //
-// Set (or clear) the org's per-org logs retention (ADR-0020).
+// Set (or clear) the org's per-org logs retention.
 //
 // This is a query-time visibility clamp: the console never surfaces logs older
-// than `logs_retention_days` to the org's members. Disk retention stays global
-// (30d) — VictoriaLogs OSS has no per-tenant disk retention. `null` clears the
+// than `logs_retention_days` to the org's members. `null` clears the
 // clamp; a value must be within `1..=30`.
-//
-// Gated by `Permission::OrganizationUpdate` ("Change organization settings") —
-// the same permission any org-settings mutation requires — plus the org
-// member guard, mirroring the org detail route's scope.
 func (a *Organizations) UpdateLogsRetention(ctx context.Context, organizationID uuid.UUID, setOrganizationLogsRetentionRequestBody SetOrganizationLogsRetentionRequestBody, opts ...RequestOption) (*Org, error) {
 	req := newRequest(http.MethodPatch, "/api/v1/organizations/{organization_id}/logs-retention", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

@@ -11,9 +11,8 @@ type HarborRef struct {
 	// Name of the harbor.
 	Name string `json:"name"`
 
-	// Namespace of the referenced Harbor CR, the organization control plane
-	// `hf-{org}`. The console always sets it; the operator refuses to reconcile
-	// a CR without it.
+	// Namespace of the referenced Harbor, the organization's `hf-{org}` namespace. The console
+	// always sets it, and it is required: a resource without it is refused.
 	Namespace *string `json:"namespace,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

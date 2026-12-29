@@ -24,6 +24,8 @@ type CreateAiAgentRequest struct {
 
 	DesiredState *AiAgentDesiredStateDto `json:"desired_state,omitempty"`
 
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
 	// Harbor (environment) the agent belongs to. Must be in the path org.
 	HarborID uuid.UUID `json:"harbor_id"`
 
@@ -37,15 +39,10 @@ type CreateAiAgentRequest struct {
 	// The user's own instructions for a CAPABILITY, layered on top of the catalogue
 	// preamble in `system_prompt` — which, for a capability, is the console's rather
 	// than the user's. Kept separate so the runtime composes the two in a fixed order
-	// and user text cannot contradict the tool subset the capability was given (#3477).
+	// and user text cannot contradict the tool subset the capability was given.
 	Mission *string `json:"mission,omitempty"`
 
-	// Agent name (unique within the organization; slugified for the CR name).
-	//
-	// Optional for a CAPABILITY: a request naming `subagent_of` and a `speciality`
-	// the platform offers is named `"<agent name> <capability name>"`, so what a
-	// capability is called does not depend on which client created it. Required for
-	// anything else.
+	// Agent name, unique within the organization.
 	Name *string `json:"name,omitempty"`
 
 	// Intent-extraction question set.
@@ -60,25 +57,15 @@ type CreateAiAgentRequest struct {
 	// your own. Omit for an unspecialized agent.
 	Speciality *string `json:"speciality,omitempty"`
 
-	// The routing agent this one answers for, by CR name. Omit for a standalone
+	// The routing agent this one answers for, by its slug. Omit for a standalone
 	// agent. A subagent must declare a speciality and cannot have a mailbox.
 	SubagentOf *string `json:"subagent_of,omitempty"`
 
 	// System prompt injected at the start of every agent run.
-	//
-	// Optional when `speciality` names a capability the platform offers: it is then
-	// filled from that capability's catalogue preamble. A preamble is deliberately
-	// not a client's to send — it is measured against the runtime, and a second copy
-	// in a client is a second copy to keep in step. `routing` still requires one:
-	// a router's prompt IS the user's own mission.
 	SystemPrompt *string `json:"system_prompt,omitempty"`
 
 	// Tools the agent may use: `ask_sender`, `hfctl` (all commands) or
 	// `hfctl:<command>`. An empty array means every tool and command.
-	//
-	// Omitting the field — which is not the same as sending `[]` — takes the subset
-	// the `speciality` comes with: the capability's own from the catalogue, or
-	// `ask_sender` + `ask_subagent` for `routing`.
 	Tools []string `json:"tools,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -96,7 +83,7 @@ func (v *CreateAiAgentRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "budgets", "context", "data_sources", "decisions", "description", "desired_state", "harbor_id", "inference", "interfaces", "mail", "mission", "name", "question_set", "service_account_id", "speciality", "subagent_of", "system_prompt", "tools")
+	v.ExtraFields = extraFields(fields, "budgets", "context", "data_sources", "decisions", "description", "desired_state", "egress", "harbor_id", "inference", "interfaces", "mail", "mission", "name", "question_set", "service_account_id", "speciality", "subagent_of", "system_prompt", "tools")
 	return nil
 }
 

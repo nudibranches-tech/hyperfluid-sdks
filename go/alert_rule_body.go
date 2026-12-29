@@ -10,7 +10,7 @@ import (
 
 // AlertRuleBody is the AlertRuleBody object of the Hyperfluid API.
 //
-// Write payload; maps 1:1 to [`AlertRuleInput`].
+// Write payload; maps 1:1 to `AlertRuleInput`.
 type AlertRuleBody struct {
 	// Notification channels of the organization this rule delivers to.
 	// Omitted: unchanged on update, none on create. `[]`: the rule follows
@@ -27,8 +27,8 @@ type AlertRuleBody struct {
 	// at five minutes unless a customer has a reason to tighten or loosen it.
 	ForSeconds *int32 `json:"for_seconds,omitempty"`
 
-	// `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see
-	// `GET /alertable-panels`.
+	// Id of the panel in the catalog, e.g. `trino_queued_queries`. The list comes from `GET
+	// /alertable-panels`.
 	PanelID string `json:"panel_id"`
 
 	ResourceKind ResourceKind `json:"resource_kind"`

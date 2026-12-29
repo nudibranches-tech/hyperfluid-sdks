@@ -14,7 +14,7 @@ type DevWorkstationStatusResponse struct {
 
 	PodNamespace *string `json:"pod_namespace,omitempty"`
 
-	// `WorkstationTemplate` name the workstation was created from. `None` =
+	// `WorkstationTemplate` name the workstation was created from. Absent =
 	// platform default base.
 	TemplateRef *string `json:"template_ref,omitempty"`
 

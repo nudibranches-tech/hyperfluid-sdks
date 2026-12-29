@@ -7,10 +7,6 @@ import "encoding/json"
 // PipelineDetailGroup is the PipelineDetailGroup object of the Hyperfluid API.
 //
 // One section of a pipeline's configuration — its connections, or one step.
-//
-// Grouped rather than flat because the flat form had to carry the structure in
-// every label ("Labelize · Api key"), repeating the step name down the panel
-// and leaving the reader to spot where one step ended and the next began.
 type PipelineDetailGroup struct {
 	// What the step does, where the spec says so.
 	Description *string `json:"description,omitempty"`

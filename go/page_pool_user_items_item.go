@@ -20,6 +20,11 @@ type PagePoolUserItemsItem struct {
 
 	FirstName *string `json:"first_name,omitempty"`
 
+	// Whether the user has a password credential. Only set when a single
+	// user is read; absent from list results, which would need one extra
+	// call per user.
+	HasPassword *bool `json:"has_password,omitempty"`
+
 	ID string `json:"id"`
 
 	LastName *string `json:"last_name,omitempty"`
@@ -39,7 +44,7 @@ func (v *PagePoolUserItemsItem) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "connections", "created_at", "email", "email_verified", "enabled", "first_name", "id", "last_name")
+	v.ExtraFields = extraFields(fields, "connections", "created_at", "email", "email_verified", "enabled", "first_name", "has_password", "id", "last_name")
 	return nil
 }
 

@@ -7,9 +7,6 @@ import "encoding/json"
 // PatchContainerAppRequestBody is the PatchContainerAppRequestBody object of the Hyperfluid API.
 //
 // PATCH body for updating a container app's display metadata.
-//
-// All fields are optional; omitting a field leaves the stored value unchanged.
-// To explicitly clear `description`, pass `"description": null`.
 type PatchContainerAppRequestBody struct {
 	// Optional free-text description, at most 1000 characters. Pass `null` (or a
 	// blank value) to clear an existing description.
@@ -18,8 +15,10 @@ type PatchContainerAppRequestBody struct {
 	// Human-readable display name. Must not be empty when provided; at most 255 characters.
 	Name *Nullable[string] `json:"name,omitempty"`
 
-	// Replacement tag list: at most 20, none blank, each at most 64 characters.
-	// Pass an empty array to clear all tags.
+	// Replacement tag list, under the platform tag rule: at most 20, none
+	// blank, each at most 64 bytes, none reserved for the platform. A tag
+	// already stored on the app is accepted as it is. Pass an empty array to
+	// clear all tags.
 	Tags *Nullable[[]string] `json:"tags,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

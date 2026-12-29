@@ -7,9 +7,6 @@ import "encoding/json"
 // PipelinesPage is the PipelinesPage object of the Hyperfluid API.
 //
 // One page of `GET /organizations/{organization_id}/pipelines`.
-//
-// Shape mirrors `ManagedPostgresqlBackupsPage` (`data`/`total`/`page`/`limit`) —
-// same pagination contract, different resource.
 type PipelinesPage struct {
 	Data RequiredSlice[PipelineResponseData] `json:"data"`
 

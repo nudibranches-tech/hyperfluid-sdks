@@ -10,18 +10,14 @@ import (
 
 // PortForwardLog is the PortForwardLog object of the Hyperfluid API.
 //
-// Audit payload for one row of a port-forward session (ADR-0062). The actor
-// is the enclosing request's `oauth_id` (the caller's Keycloak subject).
-//
-// The bytes relayed are never captured, only counted. `invocation_id` and
-// `user_agent` come from the client and are untrusted: grouping and display
-// only.
+// Audit payload for one row of a port-forward session. The actor is the enclosing
+// request's `oauth_id`.
 type PortForwardLog struct {
 	BytesFromGuest *int64 `json:"bytes_from_guest,omitempty"`
 
 	BytesToGuest *int64 `json:"bytes_to_guest,omitempty"`
 
-	// The service account's Keycloak client id, for a service account.
+	// The service account's client id, for a service account.
 	ClientID *string `json:"client_id,omitempty"`
 
 	ContainerPort int32 `json:"container_port"`

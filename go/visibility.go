@@ -5,7 +5,7 @@ package hyperfluid
 // Visibility is one of [AllVisibilityValues], or a value this SDK version
 // does not know.
 //
-// Who may use an Interface (ADR-0060 D5, invariant I2).
+// Who may use an Interface.
 type Visibility string
 
 // Known values of Visibility.

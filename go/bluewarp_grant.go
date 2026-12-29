@@ -5,8 +5,9 @@ package hyperfluid
 // BluewarpGrant is one of [AllBluewarpGrantValues], or a value this SDK version
 // does not know.
 //
-// A capability of a Bluewarp session. Increment 1 signs `view` and
-// `control`; the four channel grants are reserved and refused by the signer.
+// A capability of a Bluewarp session (Bluewarp's grant names). `view`, `control` and the
+// clipboard, file, `audio_out`, `audio_in`, `display_resize` and drive grants can be given; `usb`
+// is listed and cannot be given yet.
 type BluewarpGrant string
 
 // Known values of BluewarpGrant.
@@ -19,6 +20,12 @@ const (
 	BluewarpGrantClipboardFromHost BluewarpGrant = "clipboard_from_host"
 	BluewarpGrantFileToHost        BluewarpGrant = "file_to_host"
 	BluewarpGrantFileFromHost      BluewarpGrant = "file_from_host"
+	BluewarpGrantAudioOut          BluewarpGrant = "audio_out"
+	BluewarpGrantAudioIn           BluewarpGrant = "audio_in"
+	BluewarpGrantDisplayResize     BluewarpGrant = "display_resize"
+	BluewarpGrantDriveToHost       BluewarpGrant = "drive_to_host"
+	BluewarpGrantDriveFromHost     BluewarpGrant = "drive_from_host"
+	BluewarpGrantUsb               BluewarpGrant = "usb"
 )
 
 // AllBluewarpGrantValues lists every BluewarpGrant value known to this SDK version.
@@ -29,6 +36,12 @@ var AllBluewarpGrantValues = []BluewarpGrant{
 	BluewarpGrantClipboardFromHost,
 	BluewarpGrantFileToHost,
 	BluewarpGrantFileFromHost,
+	BluewarpGrantAudioOut,
+	BluewarpGrantAudioIn,
+	BluewarpGrantDisplayResize,
+	BluewarpGrantDriveToHost,
+	BluewarpGrantDriveFromHost,
+	BluewarpGrantUsb,
 }
 
 // String returns the wire representation of the value.

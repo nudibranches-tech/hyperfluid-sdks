@@ -6,7 +6,7 @@ import "encoding/json"
 
 // ForeignAirflowConnectionResponse is the ForeignAirflowConnectionResponse object of the Hyperfluid API.
 //
-// One foreign row: exactly what the operator publishes (D8), plus the verdict.
+// One foreign row: exactly what the platform publishes, plus the verdict.
 type ForeignAirflowConnectionResponse struct {
 	ConnID string `json:"conn_id"`
 

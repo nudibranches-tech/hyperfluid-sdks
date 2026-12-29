@@ -12,7 +12,7 @@ import (
 // HelmConversionRunResponse is the HelmConversionRunResponse object of the Hyperfluid API.
 //
 // A run, as the console reports it. Ids, enums, timestamps, counts and what
-// the operator reported; the ledger and the validation errors are the two
+// the platform reported; the ledger and the validation errors are the two
 // pieces of text that came from the pod.
 type HelmConversionRunResponse struct {
 	Branch string `json:"branch"`
@@ -21,7 +21,8 @@ type HelmConversionRunResponse struct {
 
 	ChartPath string `json:"chart_path"`
 
-	// The bundle was converted against another CRD copy than this console's.
+	// The bundle was converted against another version of the platform's resource definitions than
+	// this console's.
 	CrdSkew *bool `json:"crd_skew,omitempty"`
 
 	// RFC 3339 timestamp.
@@ -50,14 +51,14 @@ type HelmConversionRunResponse struct {
 	// The model the environment chose, if it did.
 	Model *string `json:"model,omitempty"`
 
-	// The concrete model the operator resolved.
+	// The concrete model the platform resolved.
 	ModelResolved *string `json:"model_resolved,omitempty"`
 
 	OrganizationID uuid.UUID `json:"organization_id"`
 
 	OutputDir string `json:"output_dir"`
 
-	// The operator's last reported phase.
+	// The platform's last reported phase.
 	Phase *string `json:"phase,omitempty"`
 
 	Ref string `json:"ref"`

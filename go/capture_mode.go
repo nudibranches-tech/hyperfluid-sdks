@@ -5,8 +5,7 @@ package hyperfluid
 // CaptureMode is one of [AllCaptureModeValues], or a value this SDK version
 // does not know.
 //
-// What a capture renders: the Screens of the Spec, or the pages a crawl from `/` finds
-// (Describe what's built, UX revision 9.8).
+// What a capture renders: the Screens of the Spec, or the pages a crawl from `/` finds.
 type CaptureMode string
 
 // Known values of CaptureMode.

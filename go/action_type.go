@@ -12,13 +12,9 @@ import (
 // ActionType is the ActionType object of the Hyperfluid API.
 //
 // A governed, parameterized write-back to an object type's backing Iceberg
-// table — the Kinetic layer's unit. Declares WHAT a write may do (target,
-// operation, parameter shape); executing it builds ONE constrained DML
-// statement run through the caller's JWT (Vauban/OPA + Trino authorize the
-// actual write, and it is recorded in query history). Never arbitrary DML.
+// table — the Kinetic layer's unit. Never arbitrary DML.
 type ActionType struct {
-	// Stable machine name, unique per org. Immutable after creation (same
-	// rationale as [`ObjectType::api_name`]).
+	// Stable machine name, unique per org. Immutable after creation.
 	APIName string `json:"api_name"`
 
 	// RFC 3339 timestamp.
@@ -34,7 +30,7 @@ type ActionType struct {
 
 	ObjectTypeID uuid.UUID `json:"object_type_id"`
 
-	// One of [`ACTION_OPERATIONS`].
+	// `create`, `modify` or `delete`.
 	Operation string `json:"operation"`
 
 	OrganizationID uuid.UUID `json:"organization_id"`

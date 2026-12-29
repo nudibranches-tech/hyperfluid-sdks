@@ -25,7 +25,7 @@ type VirtualMachineDiskDto struct {
 
 	State VirtualMachineDiskState `json:"state"`
 
-	// The volume's console id, once the operator has registered it.
+	// The volume's console id, once the platform has registered it.
 	VolumeID *uuid.UUID `json:"volume_id,omitempty"`
 
 	// Name of the volume, unique within the environment.

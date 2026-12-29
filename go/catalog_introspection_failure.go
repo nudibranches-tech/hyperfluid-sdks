@@ -10,10 +10,7 @@ import "encoding/json"
 type CatalogIntrospectionFailure struct {
 	CatalogName string `json:"catalog_name"`
 
-	// Operator-facing explanation. Already enriched by the time it leaves the
-	// console for the kinds that have an actionable remedy — see [`kind`].
-	//
-	// [`kind`]: CatalogIntrospectionFailure::kind
+	// Explanation of the failure, with the remedy when there is one. The code is in `kind`.
 	Error string `json:"error"`
 
 	Kind CatalogFailureKind `json:"kind"`

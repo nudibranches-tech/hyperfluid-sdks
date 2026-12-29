@@ -14,6 +14,7 @@ const (
 	ArchiveOperationStatusProcessing ArchiveOperationStatus = "processing"
 	ArchiveOperationStatusCompleted  ArchiveOperationStatus = "completed"
 	ArchiveOperationStatusFailed     ArchiveOperationStatus = "failed"
+	ArchiveOperationStatusExpired    ArchiveOperationStatus = "expired"
 )
 
 // AllArchiveOperationStatusValues lists every ArchiveOperationStatus value known to this SDK version.
@@ -22,6 +23,7 @@ var AllArchiveOperationStatusValues = []ArchiveOperationStatus{
 	ArchiveOperationStatusProcessing,
 	ArchiveOperationStatusCompleted,
 	ArchiveOperationStatusFailed,
+	ArchiveOperationStatusExpired,
 }
 
 // String returns the wire representation of the value.

@@ -6,13 +6,14 @@ import "encoding/json"
 
 // PrepareArchiveImportRequest is the PrepareArchiveImportRequest object of the Hyperfluid API.
 type PrepareArchiveImportRequest struct {
-	// Staging bucket the archive object is uploaded to (same Harbor).
-	DestinationBucketName string `json:"destination_bucket_name"`
+	// Staging bucket the archive object is uploaded to (same Harbor). Absent:
+	// the environment's transit space.
+	DestinationBucketName *string `json:"destination_bucket_name,omitempty"`
 
 	// The name of the archive file.
 	DestinationFileName string `json:"destination_file_name"`
 
-	// Optional path prefix within the staging bucket.
+	// Optional path prefix within the staging bucket. Refused with transit.
 	DestinationFilePath *string `json:"destination_file_path,omitempty"`
 
 	// The size of the file in bytes — determines the upload strategy.
@@ -29,7 +30,7 @@ func (v *PrepareArchiveImportRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "PrepareArchiveImportRequest", "destination_bucket_name", "destination_file_name", "file_size")
+	fields, err := objectFields(data, "PrepareArchiveImportRequest", "destination_file_name", "file_size")
 	if err != nil {
 		return err
 	}

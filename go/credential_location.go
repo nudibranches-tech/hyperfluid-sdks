@@ -5,8 +5,7 @@ package hyperfluid
 // CredentialLocation is one of [AllCredentialLocationValues], or a value this SDK version
 // does not know.
 //
-// Where a credential a detail row describes actually lives — the three forms
-// `hf_lib_domain_pipeline::models::api_key::ApiKey` can take in the document.
+// Where a credential is stored.
 type CredentialLocation string
 
 // Known values of CredentialLocation.

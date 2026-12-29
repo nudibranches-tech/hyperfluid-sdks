@@ -6,13 +6,6 @@ package hyperfluid
 // does not know.
 //
 // The per-org sellable feature entitlements.
-//
-// Every variant maps 1:1 onto a [`ConsoleConfigFeatureFlag`] variant — the
-// deployment-wide Helm flag stays the kill switch and the org entitlement
-// decides within it (`effective = global AND org`). Deployment-posture flags
-// (`ShowMarketing`, `ShowDemoBanner`) deliberately have no
-// counterpart here: they are unauthenticated-bootstrap state, not
-// entitlements.
 type OrgFeature string
 
 // Known values of OrgFeature.
@@ -55,6 +48,9 @@ const (
 	OrgFeatureYggdrasilEnabled           OrgFeature = "yggdrasil_enabled"
 	OrgFeatureUserPoolsEnabled           OrgFeature = "user_pools_enabled"
 	OrgFeatureLlmAsyncEnabled            OrgFeature = "llm_async_enabled"
+	OrgFeatureMcpGatewayEnabled          OrgFeature = "mcp_gateway_enabled"
+	OrgFeatureStreamConnectEnabled       OrgFeature = "stream_connect_enabled"
+	OrgFeatureFlinkEnabled               OrgFeature = "flink_enabled"
 )
 
 // AllOrgFeatureValues lists every OrgFeature value known to this SDK version.
@@ -95,6 +91,9 @@ var AllOrgFeatureValues = []OrgFeature{
 	OrgFeatureYggdrasilEnabled,
 	OrgFeatureUserPoolsEnabled,
 	OrgFeatureLlmAsyncEnabled,
+	OrgFeatureMcpGatewayEnabled,
+	OrgFeatureStreamConnectEnabled,
+	OrgFeatureFlinkEnabled,
 }
 
 // String returns the wire representation of the value.

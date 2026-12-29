@@ -5,8 +5,8 @@ package hyperfluid
 // PlatformUplinkAction is one of [AllPlatformUplinkActionValues], or a value this SDK version
 // does not know.
 //
-// What a [`PlatformUplinkEventLog`] records. Closed: each writer accepts
-// one subset ([`Self::subset`]) and refuses the others.
+// What a `PlatformUplinkEventLog` records. Closed: each writer accepts
+// one subset (`subset`) and refuses the others.
 type PlatformUplinkAction string
 
 // Known values of PlatformUplinkAction.

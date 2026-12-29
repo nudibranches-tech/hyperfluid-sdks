@@ -5,7 +5,7 @@ package hyperfluid
 // Layer is one of [AllLayerValues], or a value this SDK version
 // does not know.
 //
-// What an approval covers (ADR-0060 D7): the Spec layers bind to the hash of the items a Change
+// What an approval covers: the Spec layers bind to the hash of the items a Change
 // touches in a node, `code` to the commit, `plan` to the Plan's hash.
 type Layer string
 

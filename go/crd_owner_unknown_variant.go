@@ -6,8 +6,7 @@ import "encoding/json"
 
 // CrdOwnerUnknownVariant is the CrdOwnerUnknownVariant object of the Hyperfluid API.
 //
-// No ownership markers at all — legacy CRD or created by a tool we
-// don't recognize.
+// Nothing says who created it.
 type CrdOwnerUnknownVariant struct {
 	// Encodes as "unknown" when left empty.
 	Kind string `json:"kind"`

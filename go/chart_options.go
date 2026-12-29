@@ -14,13 +14,13 @@ type ChartOptions struct {
 	// Stack the y series instead of grouping them.
 	Stacked *bool `json:"stacked,omitempty"`
 
-	// Target line drawn on cartesian charts (issue #2959).
+	// Target line drawn on cartesian charts.
 	Target *float64 `json:"target,omitempty"`
 
-	// Markdown body for a `text` widget (issue #2959).
+	// Markdown body for a `text` widget.
 	Text *string `json:"text,omitempty"`
 
-	// KPI thresholds for a `stat` widget, ascending by `at` (issue #2959).
+	// KPI thresholds for a `stat` widget, ascending by `at`.
 	Thresholds []KpiThreshold `json:"thresholds,omitzero"`
 
 	// Unit suffix rendered next to values (e.g. "€", "ms", "%").

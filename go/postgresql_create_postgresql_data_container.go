@@ -13,6 +13,13 @@ type PostgresqlCreatePostgresqlDataContainer struct {
 }
 
 // CreatePostgresqlDataContainer sends POST /api/v1/data-containers/postgresql.
+//
+// Create a PostgreSQL data container, and wait for its catalog to be ready.
+//
+// Deprecated: `POST /api/v1/data-docks/{data_dock_id}/catalogs` declares the
+// same catalog without blocking.
+//
+// Deprecated: this operation is deprecated in the Hyperfluid API.
 func (a *PostgresqlCreatePostgresqlDataContainer) CreatePostgresqlDataContainer(ctx context.Context, createPostgresqlDataContainerRequestBody CreatePostgresqlDataContainerRequestBody, opts ...RequestOption) (*DataContainerOverview, error) {
 	req := newRequest(http.MethodPost, "/api/v1/data-containers/postgresql", opts)
 	req.errors = errorSchemas{

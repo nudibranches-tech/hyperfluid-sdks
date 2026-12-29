@@ -20,8 +20,7 @@ type BuildTest struct {
 
 	Name string `json:"name"`
 
-	// What the report printed about it (the traceback and assertion of a failure), cut to
-	// [`TEST_OUTPUT_MAX`].
+	// What the report printed about it (the traceback and assertion of a failure), cut to 8 KiB.
 	Output *string `json:"output,omitempty"`
 
 	State BuildTestState `json:"state"`

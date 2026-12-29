@@ -5,8 +5,7 @@ package hyperfluid
 // InferenceProvider is one of [AllInferenceProviderValues], or a value this SDK version
 // does not know.
 //
-// The inference providers a model can come from, as the dev workstation and every other
-// surface that picks a model (a Yggdrasil catalog, ADR-0060 D11) name them on the wire.
+// The inference providers a model can come from.
 type InferenceProvider string
 
 // Known values of InferenceProvider.

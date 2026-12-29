@@ -10,26 +10,26 @@ import (
 import "github.com/google/uuid"
 
 func TestCodeProfiles_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"can_edit":false,"display_name":"sample","name":"sample","network":{},"secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}]`)
+	client, requests := mock(200, "application/json", `[{"can_edit":false,"display_name":"sample","name":"sample","secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}]`)
 	call(t, client.Code().Profiles().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/profiles")
 }
 
 func TestCodeProfiles_Create(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"can_edit":false,"display_name":"sample","name":"sample","network":{},"secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}`)
-	call(t, client.Code().Profiles().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpsertCodeProfileRequest](t, `{"display_name":"sample","network":{},"sharing":"personal"}`))
+	client, requests := mock(200, "application/json", `{"can_edit":false,"display_name":"sample","name":"sample","secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}`)
+	call(t, client.Code().Profiles().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpsertCodeProfileRequest](t, `{"display_name":"sample","sharing":"personal"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/profiles")
 }
 
 func TestCodeProfiles_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"can_edit":false,"display_name":"sample","name":"sample","network":{},"secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}`)
+	client, requests := mock(200, "application/json", `{"can_edit":false,"display_name":"sample","name":"sample","secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}`)
 	call(t, client.Code().Profiles().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "name")
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/profiles/name")
 }
 
 func TestCodeProfiles_Update(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"can_edit":false,"display_name":"sample","name":"sample","network":{},"secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}`)
-	call(t, client.Code().Profiles().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "name", decode[hyperfluid.UpsertCodeProfileRequest](t, `{"display_name":"sample","network":{},"sharing":"personal"}`))
+	client, requests := mock(200, "application/json", `{"can_edit":false,"display_name":"sample","name":"sample","secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}`)
+	call(t, client.Code().Profiles().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "name", decode[hyperfluid.UpsertCodeProfileRequest](t, `{"display_name":"sample","sharing":"personal"}`))
 	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/profiles/name")
 }
 

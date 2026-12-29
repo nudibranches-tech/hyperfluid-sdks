@@ -16,7 +16,7 @@ type AuditLogPageAuditEntry struct {
 
 	HasMore bool `json:"has_more"`
 
-	// Pass back as `cursor` for the next page; `None` on the last page.
+	// Pass back as `cursor` for the next page; absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
 
 	// Earliest instant the read covered: the caller's `from`, or the default window's start.

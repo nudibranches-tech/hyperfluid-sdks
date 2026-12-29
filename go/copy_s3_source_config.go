@@ -8,14 +8,6 @@ import "encoding/json"
 //
 // S3 source configuration for S3-to-S3 copy.
 //
-// Two variants are accepted:
-//
-//   - `DataContainer` (legacy) — a `DataContainerBucket` UUID from Postgres.
-//     Behaves identically to `FileSorterSourceConfig::DataContainer`.
-//
-//   - `HarborBucket` (ADR-0008) — an `HFBucket` CRD name under a Harbor UUID.
-//     The bucket must exist and be Ready. No legacy fallback.
-//
 // When [CopyS3SourceConfig.IsKnown] reports true, exactly one variant pointer is
 // set, matching Type. A variant added to the API after this SDK
 // version was released still decodes without error, but with every variant

@@ -12,13 +12,13 @@ import (
 //
 // Who holds an FQDN. Identity is filled in only for holders in the caller's own org.
 type CustomDomainHolder struct {
-	// Slug of the holding app. `None` for holders in another organization.
+	// Slug of the holding app. Absent for holders in another organization.
 	AppSlug *string `json:"app_slug,omitempty"`
 
-	// Console id of the holding app. `None` for holders in another organization.
+	// Console id of the holding app. Absent for holders in another organization.
 	ContainerAppID *uuid.UUID `json:"container_app_id,omitempty"`
 
-	// Harbor the holding app lives in, needed to link to it. `None` for holders in
+	// Harbor the holding app lives in, needed to link to it. Absent for holders in
 	// another organization.
 	HarborSlug *string `json:"harbor_slug,omitempty"`
 

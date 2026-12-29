@@ -10,8 +10,7 @@ import (
 
 // DirectAccessChangeAcknowledgedLog is the DirectAccessChangeAcknowledgedLog object of the Hyperfluid API.
 //
-// A member acknowledged a change of access made outside a request (ADR-0077
-// cycle 2, B15). The note the member wrote is untrusted text and stays in the
+// A member acknowledged a change of access made outside a request. The note the member wrote is untrusted text and stays in the
 // change's record, never here.
 type DirectAccessChangeAcknowledgedLog struct {
 	// `users.id` of the member who acknowledged.

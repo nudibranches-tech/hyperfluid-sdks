@@ -6,12 +6,9 @@ import "encoding/json"
 
 // UpdateDataDockInternetExposureRequestBody is the UpdateDataDockInternetExposureRequestBody object of the Hyperfluid API.
 type UpdateDataDockInternetExposureRequestBody struct {
-	// `false` prunes the public Trino Ingress: the URL the console and
-	// `hfctl data-docks connect` hand out is cleared on the operator's next
-	// reconcile, and native clients (JDBC, DBeaver, the Trino CLI) can no
-	// longer reach the coordinator from outside the cluster — Bifrost and every
-	// in-cluster consumer are unaffected, they use the Service address. `true`
-	// restores it.
+	// `false` removes the public Trino endpoint: native clients (JDBC, DBeaver,
+	// the Trino CLI) can no longer connect from outside the platform. Bifrost and
+	// the platform's own consumers are unaffected. `true` restores it.
 	ExposeToInternet bool `json:"expose_to_internet"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

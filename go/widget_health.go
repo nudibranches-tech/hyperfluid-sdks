@@ -10,7 +10,7 @@ import (
 
 // WidgetHealth is the WidgetHealth object of the Hyperfluid API.
 //
-// Per-widget result of a dashboard health check (issue #2961).
+// Per-widget result of a dashboard health check.
 type WidgetHealth struct {
 	// The Trino validation error when `ok` is false.
 	Error *string `json:"error,omitempty"`

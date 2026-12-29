@@ -12,7 +12,7 @@ import (
 // Dashboard is the Dashboard object of the Hyperfluid API.
 type Dashboard struct {
 	// The Container App this dashboard belongs to, when it charts its custom
-	// metrics (issue #4727).
+	// metrics.
 	ContainerAppID *uuid.UUID `json:"container_app_id,omitempty"`
 
 	// RFC 3339 timestamp.
@@ -30,7 +30,7 @@ type Dashboard struct {
 
 	OrganizationID uuid.UUID `json:"organization_id"`
 
-	// Auto-refresh cadence in seconds; `None` = manual only (issue #2958).
+	// Auto-refresh cadence in seconds; absent = manual only.
 	RefreshIntervalSeconds *int32 `json:"refresh_interval_seconds,omitempty"`
 
 	SpecVersion int32 `json:"spec_version"`
@@ -40,7 +40,7 @@ type Dashboard struct {
 	// RFC 3339 timestamp.
 	UpdatedAt time.Time `json:"updated_at"`
 
-	// Dashboard-level filters (issue #2948).
+	// Dashboard-level filters.
 	Variables []DashboardVariable `json:"variables,omitzero"`
 
 	Widgets RequiredSlice[DashboardWidget] `json:"widgets"`

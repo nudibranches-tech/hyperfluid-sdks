@@ -16,7 +16,7 @@ type AiAgentInferenceDto struct {
 	// API key. Required when `provider` is `openrouter`.
 	APIKeySecretID *uuid.UUID `json:"api_key_secret_id,omitempty"`
 
-	// TEST-ONLY (#3021): OpenAI-compatible base URL for the `custom` provider.
+	// TEST-ONLY: OpenAI-compatible base URL for the `custom` provider.
 	EndpointURL *string `json:"endpoint_url,omitempty"`
 
 	// Model selection. For `sapience`: `sapience:shared/<name>` or

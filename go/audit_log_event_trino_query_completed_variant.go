@@ -6,9 +6,7 @@ import "encoding/json"
 
 // AuditLogEventTrinoQueryCompletedVariant is the AuditLogEventTrinoQueryCompletedVariant object of the Hyperfluid API.
 //
-// A Trino query completed — the SQL + outcome trace root beyond OPA
-// (ADR-0040 roadmap item 4), from the coordinator's built-in HTTP event
-// listener.
+// A Trino query completed: its SQL and its outcome.
 type AuditLogEventTrinoQueryCompletedVariant struct {
 	Data TrinoQueryCompletedLog `json:"data"`
 

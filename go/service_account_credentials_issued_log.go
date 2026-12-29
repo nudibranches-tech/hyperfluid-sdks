@@ -10,10 +10,8 @@ import (
 
 // ServiceAccountCredentialsIssuedLog is the ServiceAccountCredentialsIssuedLog object of the Hyperfluid API.
 //
-// Audit payload for a service account's credentials taken or renewed. The
-// enclosing request's `oauth_id` is the caller's Keycloak subject.
-//
-// Never carries the secret: only who took which account's.
+// Audit payload for a service account's credentials taken or renewed. The caller is the enclosing
+// request's `oauth_id`.
 type ServiceAccountCredentialsIssuedLog struct {
 	Action ServiceAccountCredentialsAction `json:"action"`
 

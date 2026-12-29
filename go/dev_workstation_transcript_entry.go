@@ -15,7 +15,7 @@ import (
 // renders an agent request and a terminal command differently without the
 // server flattening them into strings first.
 type DevWorkstationTranscriptEntry struct {
-	// Keycloak subject of the person who did this.
+	// Identity subject of the person who did this.
 	Actor uuid.UUID `json:"actor"`
 
 	Event RequiredMap[json.RawMessage] `json:"event"`

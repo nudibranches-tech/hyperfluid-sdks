@@ -5,7 +5,7 @@ package hyperfluid
 // SpreadLevel is one of [AllSpreadLevelValues], or a value this SDK version
 // does not know.
 //
-// How strict spread is on this platform (D12). One setting for the whole
+// How strict spread is on this platform. One setting for the whole
 // platform (chart `placement.spread`); the wire form is the variant name.
 type SpreadLevel string
 

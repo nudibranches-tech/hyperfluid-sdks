@@ -6,7 +6,7 @@ import "encoding/json"
 
 // WorkstationSkillRegistriesResponse is the WorkstationSkillRegistriesResponse object of the Hyperfluid API.
 //
-// A workstation's attached registries, as read back from its CR.
+// The skill registries attached to a workstation.
 type WorkstationSkillRegistriesResponse struct {
 	SkillRegistries RequiredSlice[SkillRegistryRefDto] `json:"skill_registries"`
 

@@ -6,24 +6,22 @@ import "encoding/json"
 
 // CodeSessionNetwork is the CodeSessionNetwork object of the Hyperfluid API.
 //
-// The sandbox's network: what its profile opens and what was refused.
+// The sandbox's network: the egress lists its profile attaches, what the
+// platform resolved for them, and what was refused.
 type CodeSessionNetwork struct {
-	Access CodeNetworkAccessDto `json:"access"`
-
-	// Internet hosts the policy allows, as the operator applied it.
-	Allowed RequiredSlice[string] `json:"allowed"`
-
 	AlwaysAllowed RequiredSlice[CodeAlwaysAllowedDto] `json:"always_allowed"`
 
 	// Refused destinations over the last `window_secs`, most recent first.
 	Blocked RequiredSlice[CodeBlockedDestination] `json:"blocked"`
 
-	// `false` when flow visibility (Cilium Hubble) is off or did not
-	// answer: `blocked` is then empty without meaning nothing was refused.
+	// `false` when flow visibility is off or did not answer: `blocked` is then empty without
+	// meaning nothing was refused.
 	BlockedAvailable bool `json:"blocked_available"`
 
-	// The curated package registries are reachable.
-	PackageManagers bool `json:"package_managers"`
+	Egress *WorkloadEgressStatus `json:"egress,omitempty"`
+
+	// The egress lists of the environment the session's profile attaches.
+	Lists RequiredSlice[string] `json:"lists"`
 
 	WindowSecs int64 `json:"window_secs"`
 
@@ -38,11 +36,11 @@ func (v *CodeSessionNetwork) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "CodeSessionNetwork", "access", "allowed", "always_allowed", "blocked", "blocked_available", "package_managers", "window_secs")
+	fields, err := objectFields(data, "CodeSessionNetwork", "always_allowed", "blocked", "blocked_available", "lists", "window_secs")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "access", "allowed", "always_allowed", "blocked", "blocked_available", "package_managers", "window_secs")
+	v.ExtraFields = extraFields(fields, "always_allowed", "blocked", "blocked_available", "egress", "lists", "window_secs")
 	return nil
 }
 

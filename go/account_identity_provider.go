@@ -6,7 +6,8 @@ import "encoding/json"
 
 // AccountIdentityProvider is the AccountIdentityProvider object of the Hyperfluid API.
 type AccountIdentityProvider struct {
-	// Alias in the organization's realm, the argument of Keycloak's `idp_link` action.
+	// Alias of the provider in the organization's realm, the argument of the `idp_link` account
+	// action.
 	Alias string `json:"alias"`
 
 	DisplayName string `json:"display_name"`

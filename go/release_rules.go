@@ -22,7 +22,7 @@ type ReleaseRules struct {
 	// carries.
 	Needed RequiredSlice[NeededApproval] `json:"needed"`
 
-	// The organization's models could not be read (see [`RulesEvaluation::partial`]).
+	// The organization's models could not be read (see `partial`).
 	Partial bool `json:"partial"`
 
 	// The rules evaluated, at their versions.

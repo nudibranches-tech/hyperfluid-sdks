@@ -53,6 +53,7 @@ func (a *ContainerAppsGitSourceContainerAppsImageSource) Detach(ctx context.Cont
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(detachImageSourceRequest)
 	return a.client.execute(ctx, req, nil)

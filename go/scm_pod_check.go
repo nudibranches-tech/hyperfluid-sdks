@@ -13,7 +13,7 @@ type ScmPodCheck struct {
 
 	State ScmPodState `json:"state"`
 
-	// Whether the token in the pod is the stored one. `None` for a minted
+	// Whether the token in the pod is the stored one. Absent for a minted
 	// token, or when the pod could not say.
 	TokenCurrent *bool `json:"token_current,omitempty"`
 

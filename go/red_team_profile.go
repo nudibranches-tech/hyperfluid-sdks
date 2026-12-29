@@ -6,7 +6,7 @@ package hyperfluid
 // does not know.
 //
 // The run profile a requester chooses (`quick`, `standard`, `deep`). Also
-// `RedTeamRun.spec.profile` ([`super::crd`]), hence `JsonSchema`.
+// `RedTeamRun.spec.profile` (`crd`), hence `JsonSchema`.
 type RedTeamProfile string
 
 // Known values of RedTeamProfile.

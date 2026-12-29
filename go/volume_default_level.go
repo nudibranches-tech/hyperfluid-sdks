@@ -5,7 +5,7 @@ package hyperfluid
 // VolumeDefaultLevel is one of [AllVolumeDefaultLevelValues], or a value this SDK version
 // does not know.
 //
-// The catalogue level a default comes from (ADR-0056 D5 levels 2-4). Levels
+// The catalogue level a default comes from. Levels
 // 5-6 (Helm fallback, cluster default) are reported as no default: the
 // platform chooses.
 type VolumeDefaultLevel string

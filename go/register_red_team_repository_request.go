@@ -23,7 +23,7 @@ type RegisterRedTeamRepositoryRequest struct {
 	// allows an anonymous clone; always required on the in-cluster forge.
 	ScmSecretID *uuid.UUID `json:"scm_secret_id,omitempty"`
 
-	// The branch whose runs build the environment's findings (D9).
+	// The branch whose runs build the environment's findings.
 	TrackedRef string `json:"tracked_ref"`
 
 	// The clone URL: `https://…` with no userinfo, query or fragment

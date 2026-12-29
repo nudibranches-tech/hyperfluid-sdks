@@ -14,14 +14,6 @@ import (
 // Optional restore descriptor: bootstrap the new database from an existing
 // backup, or from a source database's continuous archive, instead of
 // initializing it empty.
-//
-// Exactly one source must be named, because the two answer different
-// questions:
-//   - `backup_id` — restore that one backup, as it was taken.
-//   - `source_instance_id` — restore that database's continuous archive. This is
-//     the route a `target_time` needs: CNPG selects the base backup itself from
-//     the target, so naming one alongside would be naming a backup CNPG may not
-//     use.
 type RestoreFromBackup struct {
 	// ID of the `ManagedPostgreSQLBackup` to restore. Must be `Completed` and
 	// live in the same harbor as the new database. Mutually exclusive with

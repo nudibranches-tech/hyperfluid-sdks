@@ -6,7 +6,7 @@ import "encoding/json"
 
 // StoredValidationError is the StoredValidationError object of the Hyperfluid API.
 //
-// The stored and served form of a [`ValidationError`] (the run row's
+// The stored and served form of a `ValidationError` (the run row's
 // `validation_errors`): the same two strings, readable back.
 type StoredValidationError struct {
 	Pointer string `json:"pointer"`

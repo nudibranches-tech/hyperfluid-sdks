@@ -18,6 +18,11 @@ const (
 	CustomLimitFieldMaxAPIKeys              CustomLimitField = "max_api_keys"
 	CustomLimitFieldMaxServiceAccounts      CustomLimitField = "max_service_accounts"
 	CustomLimitFieldMaxKafkaServices        CustomLimitField = "max_kafka_services"
+	CustomLimitFieldMaxKafkaClients         CustomLimitField = "max_kafka_clients"
+	CustomLimitFieldMaxStreamConnectors     CustomLimitField = "max_stream_connectors"
+	CustomLimitFieldMaxKafkaReplications    CustomLimitField = "max_kafka_replications"
+	CustomLimitFieldMaxFlinkDeployments     CustomLimitField = "max_flink_deployments"
+	CustomLimitFieldMaxKafkaGatewayPorts    CustomLimitField = "max_kafka_gateway_ports"
 	CustomLimitFieldMaxNextflowEnvironments CustomLimitField = "max_nextflow_environments"
 	CustomLimitFieldMaxStorageGb            CustomLimitField = "max_storage_gb"
 	CustomLimitFieldMaxVcpu                 CustomLimitField = "max_vcpu"
@@ -42,6 +47,11 @@ var AllCustomLimitFieldValues = []CustomLimitField{
 	CustomLimitFieldMaxAPIKeys,
 	CustomLimitFieldMaxServiceAccounts,
 	CustomLimitFieldMaxKafkaServices,
+	CustomLimitFieldMaxKafkaClients,
+	CustomLimitFieldMaxStreamConnectors,
+	CustomLimitFieldMaxKafkaReplications,
+	CustomLimitFieldMaxFlinkDeployments,
+	CustomLimitFieldMaxKafkaGatewayPorts,
 	CustomLimitFieldMaxNextflowEnvironments,
 	CustomLimitFieldMaxStorageGb,
 	CustomLimitFieldMaxVcpu,

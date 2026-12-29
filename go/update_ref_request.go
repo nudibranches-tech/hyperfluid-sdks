@@ -25,7 +25,7 @@ type UpdateRefRequest struct {
 	// Lock-ownership guard: when set, the update only applies if the ref is
 	// still locked by this run. Protects against a run whose refs were
 	// reclaimed (dangling-lock janitor) clobbering the state written by the
-	// run that re-claimed them. When `None` the update is unconditional
+	// run that re-claimed them. When absent the update is unconditional
 	// (console/manual actions).
 	LockedBy *uuid.UUID `json:"locked_by,omitempty"`
 

@@ -7,9 +7,6 @@ import "encoding/json"
 // GitImageSource is the GitImageSource object of the Hyperfluid API.
 //
 // A repository file (`hyperfluid.toml`) that declares the app's image.
-//
-// Every optional field is a platform default when absent, resolved at
-// reconcile and never written into the spec.
 type GitImageSource struct {
 	// API base URL of a self-hosted provider (GitHub Enterprise, self-managed
 	// GitLab, external Forgejo). Absent means the provider's public host, or

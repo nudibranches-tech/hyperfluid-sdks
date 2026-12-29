@@ -5,8 +5,7 @@ package hyperfluid
 // ComputeEngineInput is one of [AllComputeEngineInputValues], or a value this SDK version
 // does not know.
 //
-// Compute engine backing the dock. v1 ships `Slurm` only; the enum is the
-// extension point for a future engine, mirroring the CRD's `ComputeEngine`.
+// Compute engine backing the dock.
 type ComputeEngineInput string
 
 // Known values of ComputeEngineInput.

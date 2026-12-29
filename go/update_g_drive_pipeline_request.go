@@ -7,12 +7,12 @@ import "encoding/json"
 // UpdateGDrivePipelineRequest is the UpdateGDrivePipelineRequest object of the Hyperfluid API.
 //
 // Update a GDrive connector's settings. Same contract as
-// [`UpdateSharePointPipelineRequest`] - see it for what is and is not
+// `UpdateSharePointPipelineRequest` - see it for what is and is not
 // editable and why; the two connectors share one pipeline shape
-// ([`Self`]'s sibling `create_gdrive_pipeline_crd`/`create_sharepoint_pipeline_crd`
+// (`Self`'s sibling `create_gdrive_pipeline_crd`/`create_sharepoint_pipeline_crd`
 // are deliberately identical, differing only in `source`).
 type UpdateGDrivePipelineRequest struct {
-	// HFBucket CRD name (must be Ready). The destination is resolved in the
+	// Name of the destination bucket (must be Ready). The destination is resolved in the
 	// harbor that owns the bucket, which may differ from the pipeline's.
 	// Exactly one of `bucket_name` and `external_destination` is required.
 	BucketName *string `json:"bucket_name,omitempty"`
@@ -23,7 +23,7 @@ type UpdateGDrivePipelineRequest struct {
 	ExternalDestination *ExternalS3Bucket `json:"external_destination,omitempty"`
 
 	// New cron expression or `"one_off"`. Omit to leave the schedule
-	// unchanged; see [`UpdateSharePointPipelineRequest::schedule`] for why a
+	// unchanged; see `schedule` for why a
 	// one-off/recurring switch is refused.
 	Schedule *string `json:"schedule,omitempty"`
 

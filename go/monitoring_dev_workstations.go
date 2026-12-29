@@ -15,9 +15,7 @@ import (
 type MonitoringDevWorkstationsListLogsOptions struct {
 	Range *MetricsRange
 
-	// Optional free-text search term, matched against the log message.
-	// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-	// raw query syntax. Interpreted according to `search_mode`.
+	// Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
 	Search *string
 
 	// How to interpret `search`: `text` (default, case-insensitive substring)
@@ -34,13 +32,10 @@ type MonitoringDevWorkstationsListLogsOptions struct {
 	// an exact `:=` filter.
 	Container *string
 
-	// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-	// `stream:="…"` LogsQL filter.
+	// Optional CRI stream filter (`stdout` | `stderr`).
 	Stream *LogStream
 
-	// Optional severity filter. Maps to a static case-insensitive
-	// prefix-token LogsQL clause over the unstructured message text
-	// (heuristic — see ADR-0020; false positives accepted).
+	// Optional severity filter.
 	Level *LogLevel
 
 	// Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -60,7 +55,7 @@ type MonitoringDevWorkstationsListLogsOptions struct {
 	// Which parts of the answer to compute: `all` (default), `entries` (one
 	// query; `sources` and `histogram` are empty and `skipped`) or `facets`
 	// (the two facet queries; `entries` is empty and `skipped`). The answer's
-	// `parts` field says what each part holds (ADR-0064 §4.1).
+	// `parts` field says what each part holds.
 	Include *LogsInclude
 }
 
@@ -141,9 +136,8 @@ func (a *MonitoringDevWorkstations) ListLogs(ctx context.Context, organizationID
 //
 // Get historical resource metrics for a dev workstation.
 //
-// Distinct from the owner-only live `/api/dev/workstations/{id}/metrics`
-// endpoint: this serves the same PromQL-backed panel set as every other
-// monitoring resource, scoped to the workstation's single pod.
+// Returns the same panels as the other monitoring resources. The owner's live view is
+// `/api/dev/workstations/{id}/metrics`.
 func (a *MonitoringDevWorkstations) ListMetrics(ctx context.Context, organizationID uuid.UUID, workstationID uuid.UUID, options *MonitoringDevWorkstationsListMetricsOptions, opts ...RequestOption) (*ResourceMetricsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/metrics", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

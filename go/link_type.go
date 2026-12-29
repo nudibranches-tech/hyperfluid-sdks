@@ -17,7 +17,7 @@ import (
 type LinkType struct {
 	APIName string `json:"api_name"`
 
-	// One of [`LINK_CARDINALITIES`].
+	// `one_to_one`, `one_to_many` or `many_to_many`.
 	Cardinality string `json:"cardinality"`
 
 	// RFC 3339 timestamp.

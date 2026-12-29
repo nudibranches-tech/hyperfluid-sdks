@@ -10,6 +10,10 @@ import (
 
 // AiUsageBreakdownRow is the AiUsageBreakdownRow object of the Hyperfluid API.
 type AiUsageBreakdownRow struct {
+	// Prompt tokens served from cache. `null` when nothing
+	// reported in the window, and on the hourly source.
+	CachedInputTokens *int64 `json:"cached_input_tokens,omitempty"`
+
 	// 4xx answers, guardrail blocks included. `null` on the hourly source.
 	ClientErrorCount *int64 `json:"client_error_count,omitempty"`
 
@@ -62,7 +66,7 @@ func (v *AiUsageBreakdownRow) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "client_error_count", "decisions", "error_count", "input_tokens", "key", "kind", "label", "latency_p95_ms", "organization_id", "organization_name", "output_tokens", "principal_id", "principal_type", "request_count", "server_error_count", "sublabel")
+	v.ExtraFields = extraFields(fields, "cached_input_tokens", "client_error_count", "decisions", "error_count", "input_tokens", "key", "kind", "label", "latency_p95_ms", "organization_id", "organization_name", "output_tokens", "principal_id", "principal_type", "request_count", "server_error_count", "sublabel")
 	return nil
 }
 

@@ -11,7 +11,7 @@ import "github.com/google/uuid"
 
 func TestHfRabbitMqs_List(t *testing.T) {
 	client, requests := mock(200, "application/json", `[{"created_at":"2024-03-15T10:30:45.123+02:00","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","plugins":["mqtt"],"slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}]`)
-	call(t, client.HfRabbitMqs().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	call(t, client.HfRabbitMqs().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/hf-rabbitmqs")
 }
 

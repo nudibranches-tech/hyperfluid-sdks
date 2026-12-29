@@ -8,14 +8,6 @@ package hyperfluid
 // Which monitoring target family a rule watches. One variant per
 // `MonitoringTarget`, because that is what decides how `resource_ref` is
 // resolved into a live target at evaluation time.
-//
-// ## `resource_ref` spellings
-// Every kind but one stores a single identifier: a resource UUID, or — for
-// [`ResourceKind::Model`] — the ISVC name (its namespace is derived from the
-// org itself). [`ResourceKind::GithubRunnerPool`] is the exception and stores
-// `"{harbor_id}/{pool_name}"`, because a CI Farm pool has no row and no id of
-// its own: it is keyed by the harbor that owns it plus its `metadata.name`,
-// and the pool name alone is not unique across an org's harbors.
 type ResourceKind string
 
 // Known values of ResourceKind.
@@ -32,6 +24,9 @@ const (
 	ResourceKindDevWorkstation   ResourceKind = "dev_workstation"
 	ResourceKindGithubRunnerPool ResourceKind = "github_runner_pool"
 	ResourceKindScheduledQuery   ResourceKind = "scheduled_query"
+	ResourceKindStreamConnector  ResourceKind = "stream_connector"
+	ResourceKindFlinkDeployment  ResourceKind = "flink_deployment"
+	ResourceKindKafkaReplication ResourceKind = "kafka_replication"
 )
 
 // AllResourceKindValues lists every ResourceKind value known to this SDK version.
@@ -46,6 +41,9 @@ var AllResourceKindValues = []ResourceKind{
 	ResourceKindDevWorkstation,
 	ResourceKindGithubRunnerPool,
 	ResourceKindScheduledQuery,
+	ResourceKindStreamConnector,
+	ResourceKindFlinkDeployment,
+	ResourceKindKafkaReplication,
 }
 
 // String returns the wire representation of the value.

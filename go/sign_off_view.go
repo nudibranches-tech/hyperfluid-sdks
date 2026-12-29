@@ -11,14 +11,13 @@ import (
 
 // SignOffView is the SignOffView object of the Hyperfluid API.
 //
-// The release sign-off (ADR-0060 D13.5, "Validation" on the canvas): an approval of layer
+// The release sign-off: an approval of layer
 // `release` on its `content_hash`, given while it runs on Staging. It may accept known failures.
 type SignOffView struct {
 	// The failing Examples the sign-off accepts ("1 failing: E-12, fix in C-215").
 	AcceptedFailing RequiredSlice[string] `json:"accepted_failing"`
 
-	// The Examples no Staging check ran, accepted explicitly by the person who signed off
-	// (decision D9 of the UX revision).
+	// The Examples no Staging check ran, accepted explicitly by the person who signed off.
 	AcceptedUnchecked []string `json:"accepted_unchecked,omitzero"`
 
 	// RFC 3339 timestamp.

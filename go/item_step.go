@@ -12,7 +12,7 @@ import (
 // ItemStep is the ItemStep object of the Hyperfluid API.
 //
 // One step of an item's history: the Spec version that added, rewrote or removed it, the Change
-// that made that version, who applied it and when (UX revision P1-2).
+// that made that version, who applied it and when.
 type ItemStep struct {
 	// RFC 3339 timestamp.
 	At time.Time `json:"at"`

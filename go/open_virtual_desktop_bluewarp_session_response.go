@@ -16,6 +16,8 @@ import (
 // by the host. Sent with `Cache-Control: no-store`; its `Debug` never prints
 // the token, the ticket or the relay URL (which carries the ticket).
 type OpenVirtualDesktopBluewarpSessionResponse struct {
+	Channels ChannelsSummary `json:"channels"`
+
 	// RFC 3339 timestamp.
 	ExpiresAt time.Time `json:"expires_at"`
 
@@ -59,11 +61,11 @@ func (v *OpenVirtualDesktopBluewarpSessionResponse) UnmarshalJSON(data []byte) e
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "OpenVirtualDesktopBluewarpSessionResponse", "expires_at", "grants", "host_certificate_hashes", "host_identity_sha256", "lease_seconds", "output", "relay_url", "session_expires_at", "session_id", "ticket", "token")
+	fields, err := objectFields(data, "OpenVirtualDesktopBluewarpSessionResponse", "channels", "expires_at", "grants", "host_certificate_hashes", "host_identity_sha256", "lease_seconds", "output", "relay_url", "session_expires_at", "session_id", "ticket", "token")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "expires_at", "grants", "host_certificate_hashes", "host_identity_sha256", "lease_seconds", "output", "relay_url", "session_expires_at", "session_id", "ticket", "token")
+	v.ExtraFields = extraFields(fields, "channels", "expires_at", "grants", "host_certificate_hashes", "host_identity_sha256", "lease_seconds", "output", "relay_url", "session_expires_at", "session_id", "ticket", "token")
 	return nil
 }
 

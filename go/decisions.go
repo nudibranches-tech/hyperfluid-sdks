@@ -44,7 +44,7 @@ func (a *Decisions) DecideModelServing(ctx context.Context, organizationID uuid.
 //
 // Ask a platform shared decision model (e.g. `decide-s`) one or more closed
 // questions about a state. Metered and, when priced, debited per decision
-// to the calling organization by the gateway (§7).
+// to the calling organization by the gateway.
 func (a *Decisions) DecideSharedModel(ctx context.Context, organizationID uuid.UUID, name string, systemOneRequest SystemOneRequest, opts ...RequestOption) (*SystemOneResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/shared-models/{name}/decisions", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

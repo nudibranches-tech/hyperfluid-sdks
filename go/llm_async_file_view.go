@@ -29,7 +29,12 @@ type LlmAsyncFileView struct {
 	// RFC 3339 timestamp.
 	ExpiresAt time.Time `json:"expires_at"`
 
+	// Empty when `filename_sealed`.
 	Filename string `json:"filename"`
+
+	// The name is sealed (a file that requires `hds`): only the gateway can open it, so `filename`
+	// is empty and the console shows it as protected.
+	FilenameSealed *bool `json:"filename_sealed,omitempty"`
 
 	ID uuid.UUID `json:"id"`
 
@@ -70,7 +75,7 @@ func (v *LlmAsyncFileView) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "api_key_id", "api_key_name", "bytes", "created_at", "deleted_at", "expires_at", "filename", "id", "job_id", "line_count", "organization_id", "public_id", "purged_at", "purpose", "site", "state", "uploaded_at")
+	v.ExtraFields = extraFields(fields, "api_key_id", "api_key_name", "bytes", "created_at", "deleted_at", "expires_at", "filename", "filename_sealed", "id", "job_id", "line_count", "organization_id", "public_id", "purged_at", "purpose", "site", "state", "uploaded_at")
 	return nil
 }
 

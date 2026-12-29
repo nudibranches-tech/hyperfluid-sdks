@@ -15,14 +15,6 @@ type DevWorkstationsScmListDevScmRepositoriesOptions struct {
 	// Case-insensitive substring filter. A repository matches on its
 	// `full_name`, and on GitLab also on its display name, which the path is
 	// only a slug of (`Billing Service` lives at `acme/billing-service`).
-	//
-	// The forge sees it: GitLab searches its whole project list server-side,
-	// and GitHub — whose listing is affiliation-scoped and has no server-side
-	// search that keeps that scope — is walked page by page until the matches
-	// are found. Without that, a needle applied only to the first 100 rows
-	// answered "no matches" for any repository outside the 100 most recently
-	// active ones, and the picker is a closed list with no way to type the path
-	// in by hand.
 	Q *string
 }
 
@@ -32,14 +24,6 @@ type DevWorkstationsScmListScmRepositoriesOptions struct {
 	// Case-insensitive substring filter. A repository matches on its
 	// `full_name`, and on GitLab also on its display name, which the path is
 	// only a slug of (`Billing Service` lives at `acme/billing-service`).
-	//
-	// The forge sees it: GitLab searches its whole project list server-side,
-	// and GitHub — whose listing is affiliation-scoped and has no server-side
-	// search that keeps that scope — is walked page by page until the matches
-	// are found. Without that, a needle applied only to the first 100 rows
-	// answered "no matches" for any repository outside the 100 most recently
-	// active ones, and the picker is a closed list with no way to type the path
-	// in by hand.
 	Q *string
 }
 
@@ -57,7 +41,9 @@ func (a *DevWorkstationsScm) ListDevScmBranches(ctx context.Context, secretID uu
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"502": errorSchema[APIErrorBody],
 	}
 	req.SetQueryParam("repo", repo)
 	var out []ScmBranch
@@ -76,7 +62,9 @@ func (a *DevWorkstationsScm) ListDevScmRepositories(ctx context.Context, secretI
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"502": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Q != nil {
 		req.SetQueryParam("q", *options.Q)
@@ -97,7 +85,9 @@ func (a *DevWorkstationsScm) ListScmBranches(ctx context.Context, secretID uuid.
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"502": errorSchema[APIErrorBody],
 	}
 	req.SetQueryParam("repo", repo)
 	var out []ScmBranch
@@ -116,7 +106,9 @@ func (a *DevWorkstationsScm) ListScmRepositories(ctx context.Context, secretID u
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"502": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Q != nil {
 		req.SetQueryParam("q", *options.Q)

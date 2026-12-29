@@ -12,15 +12,16 @@ type RedTeamScheduleRefusal string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	RedTeamScheduleRefusalOwnerLostPermission RedTeamScheduleRefusal = "owner_lost_permission"
-	RedTeamScheduleRefusalFeatureDisabled     RedTeamScheduleRefusal = "feature_disabled"
-	RedTeamScheduleRefusalRuleRefused         RedTeamScheduleRefusal = "rule_refused"
-	RedTeamScheduleRefusalQuotaExceeded       RedTeamScheduleRefusal = "quota_exceeded"
-	RedTeamScheduleRefusalConcurrencyLimit    RedTeamScheduleRefusal = "concurrency_limit"
-	RedTeamScheduleRefusalRunInFlight         RedTeamScheduleRefusal = "run_in_flight"
-	RedTeamScheduleRefusalInvalidRequest      RedTeamScheduleRefusal = "invalid_request"
-	RedTeamScheduleRefusalRepositoryMissing   RedTeamScheduleRefusal = "repository_missing"
-	RedTeamScheduleRefusalInternalError       RedTeamScheduleRefusal = "internal_error"
+	RedTeamScheduleRefusalOwnerLostPermission   RedTeamScheduleRefusal = "owner_lost_permission"
+	RedTeamScheduleRefusalFeatureDisabled       RedTeamScheduleRefusal = "feature_disabled"
+	RedTeamScheduleRefusalRuleRefused           RedTeamScheduleRefusal = "rule_refused"
+	RedTeamScheduleRefusalQuotaExceeded         RedTeamScheduleRefusal = "quota_exceeded"
+	RedTeamScheduleRefusalConcurrencyLimit      RedTeamScheduleRefusal = "concurrency_limit"
+	RedTeamScheduleRefusalRunInFlight           RedTeamScheduleRefusal = "run_in_flight"
+	RedTeamScheduleRefusalInvalidRequest        RedTeamScheduleRefusal = "invalid_request"
+	RedTeamScheduleRefusalRepositoryMissing     RedTeamScheduleRefusal = "repository_missing"
+	RedTeamScheduleRefusalInternalError         RedTeamScheduleRefusal = "internal_error"
+	RedTeamScheduleRefusalOrganizationSuspended RedTeamScheduleRefusal = "organization_suspended"
 )
 
 // AllRedTeamScheduleRefusalValues lists every RedTeamScheduleRefusal value known to this SDK version.
@@ -34,6 +35,7 @@ var AllRedTeamScheduleRefusalValues = []RedTeamScheduleRefusal{
 	RedTeamScheduleRefusalInvalidRequest,
 	RedTeamScheduleRefusalRepositoryMissing,
 	RedTeamScheduleRefusalInternalError,
+	RedTeamScheduleRefusalOrganizationSuspended,
 }
 
 // String returns the wire representation of the value.

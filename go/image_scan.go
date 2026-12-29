@@ -11,9 +11,7 @@ import (
 
 // ImageScan is the ImageScan object of the Hyperfluid API.
 //
-// A persisted image scan — one row per `(registry_id, digest)`. The `report`
-// is the full Trivy JSON; the read-views and the API surface only the summary
-// projection ([`ScanSummary`]).
+// A persisted image scan — one row per `(registry_id, digest)`.
 type ImageScan struct {
 	Counts VulnerabilityCounts `json:"counts"`
 
@@ -28,7 +26,7 @@ type ImageScan struct {
 
 	RegistryID uuid.UUID `json:"registry_id"`
 
-	// Full Trivy JSON report; `None` until published / on failure.
+	// Full JSON report of the last scan that succeeded; absent until one does.
 	Report json.RawMessage `json:"report,omitempty"`
 
 	Repository string `json:"repository"`
@@ -39,7 +37,7 @@ type ImageScan struct {
 	ScannerVersion *string `json:"scanner_version,omitempty"`
 
 	// Most severe non-empty bucket as the canonical UPPERCASE token
-	// (`CRITICAL`/`HIGH`/…); `None` when clean or not yet scanned.
+	// (`CRITICAL`/`HIGH`/…); absent when clean or not yet scanned.
 	SeverityMax *string `json:"severity_max,omitempty"`
 
 	Status ScanStatus `json:"status"`

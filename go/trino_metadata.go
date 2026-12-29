@@ -9,13 +9,6 @@ type TrinoMetadata struct {
 	Catalogs RequiredSlice[TrinoCatalog] `json:"catalogs"`
 
 	// The catalogs that could not be introspected, and why.
-	//
-	// Introspection is one query per catalog and one catalog is one external
-	// system, so a single unreachable connector used to fail the entire call
-	// and leave the schema browser with nothing (#4331). Failures land here
-	// instead: every catalog that answered is still returned, and the ones
-	// that did not are *named* rather than silently absent — a catalog missing
-	// from `catalogs` with nothing in this list genuinely has no content.
 	FailedCatalogs []CatalogIntrospectionFailure `json:"failed_catalogs,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

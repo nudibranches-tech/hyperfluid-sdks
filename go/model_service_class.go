@@ -6,7 +6,7 @@ import "encoding/json"
 
 // ModelServiceClass is the ModelServiceClass object of the Hyperfluid API.
 //
-// The service class the organization gets on one model (D8).
+// The service class the organization gets on one model.
 type ModelServiceClass struct {
 	// The model's policy has a `priority` block, so classes are in force on
 	// it. False: the gateway applies no class and serves in arrival order.

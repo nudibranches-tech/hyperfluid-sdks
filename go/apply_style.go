@@ -6,7 +6,7 @@ import "encoding/json"
 
 // ApplyStyle is the ApplyStyle object of the Hyperfluid API.
 //
-// Apply a published Style to a product: `None` is the latest version.
+// Apply a published Style to a product: absent is the latest version.
 type ApplyStyle struct {
 	Version *int32 `json:"version,omitempty"`
 

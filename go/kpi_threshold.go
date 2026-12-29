@@ -6,7 +6,7 @@ import "encoding/json"
 
 // KpiThreshold is the KpiThreshold object of the Hyperfluid API.
 //
-// A colored KPI threshold (issue #2959): when the stat value crosses `at`,
+// A colored KPI threshold: when the stat value crosses `at`,
 // render it in `color`.
 type KpiThreshold struct {
 	At float64 `json:"at"`

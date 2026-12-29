@@ -5,7 +5,7 @@ package hyperfluid
 // RedTeamRunFailure is one of [AllRedTeamRunFailureValues], or a value this SDK version
 // does not know.
 //
-// Why a run failed: the operator's reason, or the console's own.
+// Why a run failed: the platform's reason, or the console's own.
 type RedTeamRunFailure string
 
 // Known values of RedTeamRunFailure.

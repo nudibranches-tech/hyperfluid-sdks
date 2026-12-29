@@ -9,15 +9,12 @@ type ContainerAppPodInfo struct {
 	// Name of the container `status_reason`/`status_message` describe, when
 	// it names an init container specifically (e.g. `Init:0/1` surfaces as
 	// "blocked on init container `bootstrap-oidc`" rather than a bare
-	// phase). `None` when the app has no init containers, every init
+	// phase). Absent when the app has no init containers, every init
 	// container has already completed, or the pod is ready.
 	BlockingContainer *string `json:"blocking_container,omitempty"`
 
 	// Every container this pod actually has, app container first then init
-	// containers in declared order (`pod_container_names`). The log-picker
-	// UI builds its options from here, not from the CRD's current spec, so
-	// an older or newer pod mid-rollout only ever offers containers it
-	// really has.
+	// containers in declared order (`pod_container_names`).
 	Containers RequiredSlice[string] `json:"containers"`
 
 	// The main container's image reference as Kubernetes resolved it. May
@@ -41,18 +38,17 @@ type ContainerAppPodInfo struct {
 
 	StartedAt *string `json:"started_at,omitempty"`
 
-	// True = still starting up (no readiness verdict yet, e.g.
-	// ContainerCreating / PodInitializing); False = container running but
-	// probe actively failing / unready; None when `ready == true`.
+	// True = still starting up (no readiness verdict yet, e.g. ContainerCreating /
+	// PodInitializing); False = container running but probe actively failing / unready; absent
+	// when `ready == true`.
 	Starting *bool `json:"starting,omitempty"`
 
-	// Longer human-readable explanation (waiting.message / prior-termination
-	// detail / Ready-condition message). None when `ready == true`.
+	// Longer human-readable explanation (waiting.message / prior-termination detail /
+	// Ready-condition message). Absent when `ready == true`.
 	StatusMessage *string `json:"status_message,omitempty"`
 
-	// Short, machine-ish reason a non-ready instance is unhealthy, e.g.
-	// "ContainerCreating", "CrashLoopBackOff", "ImagePullBackOff",
-	// "ContainersNotReady". None when `ready == true`.
+	// Short, machine-ish reason a non-ready instance is unhealthy, e.g. "ContainerCreating",
+	// "CrashLoopBackOff", "ImagePullBackOff", "ContainersNotReady". Absent when `ready == true`.
 	StatusReason *string `json:"status_reason,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

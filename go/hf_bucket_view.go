@@ -6,12 +6,11 @@ import "encoding/json"
 
 // HfBucketView is the HFBucketView object of the Hyperfluid API.
 type HfBucketView struct {
-	// RFC 3339 timestamp of when the HFBucket CR was created in the cluster.
+	// RFC 3339 timestamp of when the bucket was created.
 	CreatedAt *string `json:"created_at,omitempty"`
 
-	// True once the bucket is being deleted (the HFBucket has a
-	// `deletionTimestamp`) and the operator's finalizer has not let it go
-	// yet: whatever `ready` says, the bucket is on its way out.
+	// True once the bucket is being deleted and is not gone yet: whatever `ready` says, the bucket
+	// is on its way out.
 	Deleting *bool `json:"deleting,omitempty"`
 
 	HarborName string `json:"harbor_name"`
@@ -20,30 +19,42 @@ type HfBucketView struct {
 
 	Namespace string `json:"namespace"`
 
-	// True when the bucket's grant on its backend is gone (ADR-0048 D4, the
-	// HFBucket's `GrantRevoked` condition): the bucket is kept and readable,
+	// Object count from the same reading. Absent likewise.
+	ObjectCount *int64 `json:"object_count,omitempty"`
+
+	// The quota applied to the bucket, in GB: its own, otherwise its storage
+	// zone's default, capped by the organization's grant on that zone. Absent
+	// when there is none, or when the zone's default could not be read.
+	QuotaGb *int32 `json:"quota_gb,omitempty"`
+
+	// True when the bucket's grant on its backend is gone: the bucket is kept and readable,
 	// but writes are refused and nothing new is created on it.
 	ReadOnly *bool `json:"read_only,omitempty"`
 
-	// Why the bucket is read-only: the `GrantRevoked` condition's message,
-	// in the operator's words (it names CRD fields). Secondary detail: a
-	// tenant-facing UI words `read_only_reason_code` instead.
+	// Why the bucket is read-only, in the platform's words. For a message shown to users, use
+	// `read_only_reason_code` instead.
 	ReadOnlyReason *string `json:"read_only_reason,omitempty"`
 
 	// The `GrantRevoked` condition's reason, a stable code for why the
 	// bucket is read-only: `NoGrant`, `HarborNotGranted`, `DuplicateGrant`,
 	// `BackendNotFound`, `PlatformBackend`, `SharedIsolationNotAccepted`
-	// (the operator's `GrantRefusal` reasons), or `GrantRevoked` when it
+	// (the platform's `GrantRefusal` reasons), or `GrantRevoked` when it
 	// gave none.
 	ReadOnlyReasonCode *string `json:"read_only_reason_code,omitempty"`
 
-	// True when the operator has marked the bucket as Ready in `.status`.
+	// True when the platform has marked the bucket as Ready in `.status`.
 	Ready bool `json:"ready"`
 
 	// The `Ready` condition's reason (`BucketProvisioned`, `NotGranted`,
 	// `Conflict`, `BackendNotReady`, ...), so a caller can tell a refused
 	// bucket from one still provisioning.
 	ReadyReason *string `json:"ready_reason,omitempty"`
+
+	// Bytes the bucket holds on its backend, unfinished multipart uploads
+	// and noncurrent versions included, as the platform's usage sweep last
+	// read it (every 15 minutes). Absent until the bucket has a reading less
+	// than an hour old.
+	SizeBytes *int64 `json:"size_bytes,omitempty"`
 
 	Source *ResourceOrigin `json:"source,omitempty"`
 
@@ -56,11 +67,11 @@ type HfBucketView struct {
 
 	// The zone's display name, from the backend catalogue — present even
 	// while the zone is not granted (and so absent from the zone list).
-	// `None` when no backend serves the zone any more.
+	// Absent when no backend serves the zone any more.
 	ZoneName *string `json:"zone_name,omitempty"`
 
 	// The zone backend's free-form tier label (`spec.tier`), from the same
-	// catalogue; `None` when it has none or no backend serves the zone.
+	// catalogue; absent when it has none or no backend serves the zone.
 	ZoneTier *string `json:"zone_tier,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -78,7 +89,7 @@ func (v *HfBucketView) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "deleting", "harbor_name", "name", "namespace", "read_only", "read_only_reason", "read_only_reason_code", "ready", "ready_reason", "source", "status_message", "tags", "zone_id", "zone_name", "zone_tier")
+	v.ExtraFields = extraFields(fields, "created_at", "deleting", "harbor_name", "name", "namespace", "object_count", "quota_gb", "read_only", "read_only_reason", "read_only_reason_code", "ready", "ready_reason", "size_bytes", "source", "status_message", "tags", "zone_id", "zone_name", "zone_tier")
 	return nil
 }
 

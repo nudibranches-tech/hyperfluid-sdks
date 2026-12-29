@@ -20,7 +20,7 @@ var defaultSecurity = [][]string{{"bearer"}}
 // reached through an accessor method:
 //
 //	client := hyperfluid.New("", nil) // reads HYPERFLUID_API_KEY
-//	result, err := client.Account().ListUsersSessions(ctx)
+//	result, err := client.Account().ListUsersConnectedApps(ctx)
 //
 // Homepage: https://hyperfluid.cloud
 // Source: https://github.com/nudibranches-tech/hyperfluid-sdks
@@ -84,6 +84,11 @@ func (c *Client) AirflowConnections() *AirflowConnections {
 // Airflows returns the airflows API.
 func (c *Client) Airflows() *Airflows {
 	return &Airflows{client: c}
+}
+
+// AlertRuleTemplates returns the alert rule templates API.
+func (c *Client) AlertRuleTemplates() *AlertRuleTemplates {
+	return &AlertRuleTemplates{client: c}
 }
 
 // AlertRules returns the alert rules API.
@@ -271,11 +276,6 @@ func (c *Client) DevWorkstationsAudit() *DevWorkstationsAudit {
 	return &DevWorkstationsAudit{client: c}
 }
 
-// DevWorkstationsEgressAllowlists returns the dev workstations egress allowlists API.
-func (c *Client) DevWorkstationsEgressAllowlists() *DevWorkstationsEgressAllowlists {
-	return &DevWorkstationsEgressAllowlists{client: c}
-}
-
 // DevWorkstationsEgressFlows returns the dev workstations egress flows API.
 func (c *Client) DevWorkstationsEgressFlows() *DevWorkstationsEgressFlows {
 	return &DevWorkstationsEgressFlows{client: c}
@@ -336,6 +336,11 @@ func (c *Client) DomainVerifications() *DomainVerifications {
 	return &DomainVerifications{client: c}
 }
 
+// Egress returns the egress API.
+func (c *Client) Egress() *Egress {
+	return &Egress{client: c}
+}
+
 // FakerCreateSchema returns the faker create schema API.
 func (c *Client) FakerCreateSchema() *FakerCreateSchema {
 	return &FakerCreateSchema{client: c}
@@ -394,6 +399,31 @@ func (c *Client) FakerGetTables() *FakerGetTables {
 // FakerUpdateTable returns the faker update table API.
 func (c *Client) FakerUpdateTable() *FakerUpdateTable {
 	return &FakerUpdateTable{client: c}
+}
+
+// FlinkArtifacts returns the flink artifacts API.
+func (c *Client) FlinkArtifacts() *FlinkArtifacts {
+	return &FlinkArtifacts{client: c}
+}
+
+// FlinkDeployments returns the flink deployments API.
+func (c *Client) FlinkDeployments() *FlinkDeployments {
+	return &FlinkDeployments{client: c}
+}
+
+// FlinkJobs returns the flink jobs API.
+func (c *Client) FlinkJobs() *FlinkJobs {
+	return &FlinkJobs{client: c}
+}
+
+// FlinkSavepoints returns the flink savepoints API.
+func (c *Client) FlinkSavepoints() *FlinkSavepoints {
+	return &FlinkSavepoints{client: c}
+}
+
+// FlinkSQL returns the flink sql API.
+func (c *Client) FlinkSQL() *FlinkSQL {
+	return &FlinkSQL{client: c}
 }
 
 // ForgejoRunners returns the forgejo runners API.
@@ -526,6 +556,36 @@ func (c *Client) Inventory() *Inventory {
 	return &Inventory{client: c}
 }
 
+// KafkaAccesses returns the kafka accesses API.
+func (c *Client) KafkaAccesses() *KafkaAccesses {
+	return &KafkaAccesses{client: c}
+}
+
+// KafkaClients returns the kafka clients API.
+func (c *Client) KafkaClients() *KafkaClients {
+	return &KafkaClients{client: c}
+}
+
+// KafkaConsumerGroups returns the kafka consumer groups API.
+func (c *Client) KafkaConsumerGroups() *KafkaConsumerGroups {
+	return &KafkaConsumerGroups{client: c}
+}
+
+// KafkaMessages returns the kafka messages API.
+func (c *Client) KafkaMessages() *KafkaMessages {
+	return &KafkaMessages{client: c}
+}
+
+// KafkaReplication returns the kafka replication API.
+func (c *Client) KafkaReplication() *KafkaReplication {
+	return &KafkaReplication{client: c}
+}
+
+// KafkaSchemas returns the kafka schemas API.
+func (c *Client) KafkaSchemas() *KafkaSchemas {
+	return &KafkaSchemas{client: c}
+}
+
 // KafkaServices returns the kafka services API.
 func (c *Client) KafkaServices() *KafkaServices {
 	return &KafkaServices{client: c}
@@ -574,6 +634,11 @@ func (c *Client) ManagedPostgreSQLUsers() *ManagedPostgreSQLUsers {
 // ManagedPostgresqlBackups returns the managed postgresql backups API.
 func (c *Client) ManagedPostgresqlBackups() *ManagedPostgresqlBackups {
 	return &ManagedPostgresqlBackups{client: c}
+}
+
+// ManagedPostgresqlIdentityLogin returns the managed postgresql identity login API.
+func (c *Client) ManagedPostgresqlIdentityLogin() *ManagedPostgresqlIdentityLogin {
+	return &ManagedPostgresqlIdentityLogin{client: c}
 }
 
 // ManagedPostgresqlImports returns the managed postgresql imports API.
@@ -761,6 +826,11 @@ func (c *Client) SharedModels() *SharedModels {
 	return &SharedModels{client: c}
 }
 
+// StreamConnectors returns the stream connectors API.
+func (c *Client) StreamConnectors() *StreamConnectors {
+	return &StreamConnectors{client: c}
+}
+
 // SuperCatalogExposureHandlers returns the super catalog exposure handlers API.
 func (c *Client) SuperCatalogExposureHandlers() *SuperCatalogExposureHandlers {
 	return &SuperCatalogExposureHandlers{client: c}
@@ -806,6 +876,11 @@ func (c *Client) TableClassifications() *TableClassifications {
 	return &TableClassifications{client: c}
 }
 
+// Tags returns the tags API.
+func (c *Client) Tags() *Tags {
+	return &Tags{client: c}
+}
+
 // TerraformRegistry returns the terraform registry API.
 func (c *Client) TerraformRegistry() *TerraformRegistry {
 	return &TerraformRegistry{client: c}
@@ -814,6 +889,11 @@ func (c *Client) TerraformRegistry() *TerraformRegistry {
 // TokenUsage returns the token usage API.
 func (c *Client) TokenUsage() *TokenUsage {
 	return &TokenUsage{client: c}
+}
+
+// ToolServers returns the tool servers API.
+func (c *Client) ToolServers() *ToolServers {
+	return &ToolServers{client: c}
 }
 
 // TrinoConnectors returns the trino connectors API.

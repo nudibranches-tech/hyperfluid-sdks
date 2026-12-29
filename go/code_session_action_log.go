@@ -11,7 +11,7 @@ import (
 // CodeSessionActionLog is the CodeSessionActionLog object of the Hyperfluid API.
 //
 // Audit payload for a write on a Code session by someone other than its
-// owner (ADR-0074).
+// owner.
 type CodeSessionActionLog struct {
 	// `delete`, `fork`.
 	Action string `json:"action"`

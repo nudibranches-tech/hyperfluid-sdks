@@ -12,8 +12,11 @@ import (
 //
 // A data dock the agent may read.
 type AiAgentDataSourceDto struct {
+	// A data dock of the agent's own environment.
 	DataDockID uuid.UUID `json:"data_dock_id"`
 
+	// The data dock's slug. Read from the data dock: the value sent in a request
+	// is ignored.
 	Slug string `json:"slug"`
 
 	// Fully-qualified tables (`catalog.schema.table`) the agent may read in

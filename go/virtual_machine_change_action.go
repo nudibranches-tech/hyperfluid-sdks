@@ -5,7 +5,7 @@ package hyperfluid
 // VirtualMachineChangeAction is one of [AllVirtualMachineChangeActionValues], or a value this SDK version
 // does not know.
 //
-// What a principal did to a virtual machine's configuration (ADR-0079).
+// What a principal did to a virtual machine's configuration.
 type VirtualMachineChangeAction string
 
 // Known values of VirtualMachineChangeAction.
@@ -17,6 +17,7 @@ const (
 	VirtualMachineChangeActionRestartRequested        VirtualMachineChangeAction = "restart_requested"
 	VirtualMachineChangeActionPendingChangesDiscarded VirtualMachineChangeAction = "pending_changes_discarded"
 	VirtualMachineChangeActionRootDiskReleased        VirtualMachineChangeAction = "root_disk_released"
+	VirtualMachineChangeActionDesktopChannelsOptedOut VirtualMachineChangeAction = "desktop_channels_opted_out"
 )
 
 // AllVirtualMachineChangeActionValues lists every VirtualMachineChangeAction value known to this SDK version.
@@ -26,6 +27,7 @@ var AllVirtualMachineChangeActionValues = []VirtualMachineChangeAction{
 	VirtualMachineChangeActionRestartRequested,
 	VirtualMachineChangeActionPendingChangesDiscarded,
 	VirtualMachineChangeActionRootDiskReleased,
+	VirtualMachineChangeActionDesktopChannelsOptedOut,
 }
 
 // String returns the wire representation of the value.

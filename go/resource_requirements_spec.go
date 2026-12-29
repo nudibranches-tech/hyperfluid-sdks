@@ -7,11 +7,6 @@ import "encoding/json"
 // ResourceRequirementsSpec is the ResourceRequirementsSpec object of the Hyperfluid API.
 //
 // Resource requests and limits for the container.
-//
-// `limits.cpu` is intentionally omitted from most defaults: an unset CPU limit
-// avoids CPU throttling (the kernel CFS scheduler throttles containers that
-// hit their quota even when the node has spare capacity). Set it only when you
-// need hard isolation guarantees.
 type ResourceRequirementsSpec struct {
 	Limits *ResourceSpec `json:"limits,omitempty"`
 

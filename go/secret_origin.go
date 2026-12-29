@@ -5,10 +5,8 @@ package hyperfluid
 // SecretOrigin is one of [AllSecretOriginValues], or a value this SDK version
 // does not know.
 //
-// Who created a secret, as a list filter. Separates the credentials the
-// operator provisions for platform services (DBaaS users, Ceph keys, KV cache,
-// mail accounts) from the ones people add, which `secret_type` cannot: both
-// are `plaintext`.
+// Who created a secret, as a list filter. Separates the credentials the platform creates for its
+// services from the ones people add.
 type SecretOrigin string
 
 // Known values of SecretOrigin.

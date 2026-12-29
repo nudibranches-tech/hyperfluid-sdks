@@ -6,8 +6,10 @@ import "encoding/json"
 
 // PatchHfRabbitMqCrdRequestBody is the PatchHfRabbitMqCrdRequestBody object of the Hyperfluid API.
 type PatchHfRabbitMqCrdRequestBody struct {
-	// Optional description (DB-only, not in CRD).
+	// Optional description.
 	Description *Nullable[string] `json:"description,omitempty"`
+
+	Egress *Nullable[WorkloadEgress] `json:"egress,omitempty"`
 
 	// RabbitMQ container image.
 	Image *Nullable[string] `json:"image,omitempty"`
@@ -25,7 +27,7 @@ type PatchHfRabbitMqCrdRequestBody struct {
 	// rejected with a 400.
 	Storage *Nullable[string] `json:"storage,omitempty"`
 
-	// User-defined tags (DB-only, not in CRD).
+	// User-defined tags.
 	Tags *Nullable[[]string] `json:"tags,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -43,7 +45,7 @@ func (v *PatchHfRabbitMqCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "image", "plugins", "replicas", "resources", "storage", "tags")
+	v.ExtraFields = extraFields(fields, "description", "egress", "image", "plugins", "replicas", "resources", "storage", "tags")
 	return nil
 }
 

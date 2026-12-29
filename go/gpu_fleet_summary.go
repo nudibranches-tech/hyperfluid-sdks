@@ -6,8 +6,7 @@ import "encoding/json"
 
 // GpuFleetSummary is the GpuFleetSummary object of the Hyperfluid API.
 //
-// Fleet-wide GPU aggregates — always visible to any authenticated org member
-// (shared physical infra, ADR-0023 §5).
+// GPU totals of the whole platform, visible to every member of an organization.
 type GpuFleetSummary struct {
 	// GPUs currently claimed by scheduled workloads (Σ per-node `allocated`).
 	Allocated int32 `json:"allocated"`

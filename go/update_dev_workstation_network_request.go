@@ -6,21 +6,11 @@ import "encoding/json"
 
 // UpdateDevWorkstationNetworkRequest is the UpdateDevWorkstationNetworkRequest object of the Hyperfluid API.
 //
-// Partial update of a workstation's egress network settings. Every field is
-// optional; only present fields are applied to the CR `spec.network`.
+// Update of a workstation's egress settings: the egress lists of its
+// environment attached to it. `egress` absent leaves them
+// unchanged; present replaces them (an empty list detaches every list).
 type UpdateDevWorkstationNetworkRequest struct {
-	// Replaces the workstation's referenced `EgressAllowlist` names when
-	// present. Each must exist in the workstation's harbor namespace.
-	Allowlists *Nullable[[]string] `json:"allowlists,omitempty"`
-
-	// Egress allow-list profile: `default` | `restricted` | `extended`.
-	EgressProfile *Nullable[string] `json:"egress_profile,omitempty"`
-
-	// Replaces the workstation's extra FQDNs when present.
-	ExtraFqdns *Nullable[[]string] `json:"extra_fqdns,omitempty"`
-
-	// Replaces the workstation's selected managed LLM providers when present.
-	LlmProviders *Nullable[[]string] `json:"llm_providers,omitempty"`
+	Egress *Nullable[WorkloadEgress] `json:"egress,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -37,7 +27,7 @@ func (v *UpdateDevWorkstationNetworkRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "allowlists", "egress_profile", "extra_fqdns", "llm_providers")
+	v.ExtraFields = extraFields(fields, "egress")
 	return nil
 }
 

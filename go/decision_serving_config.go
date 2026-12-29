@@ -6,8 +6,8 @@ import "encoding/json"
 
 // DecisionServingConfig is the DecisionServingConfig object of the Hyperfluid API.
 //
-// Decision-specific serving options. Every field is an explicit override:
-// absent means "the platform resolves it at reconcile".
+// Decision-specific serving options. Every field is an explicit override: an absent one takes the
+// platform default.
 type DecisionServingConfig struct {
 	Runner *DecisionRunner `json:"runner,omitempty"`
 

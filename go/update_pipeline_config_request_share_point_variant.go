@@ -9,7 +9,7 @@ import "encoding/json"
 // SharePoint: update the site, library, folder, Entra ID credential or
 // destination of an existing connector.
 type UpdatePipelineConfigRequestSharePointVariant struct {
-	// HFBucket CRD name (must be Ready). The destination is resolved in the
+	// Name of the destination bucket (must be Ready). The destination is resolved in the
 	// harbor that owns the bucket, which may differ from the pipeline's.
 	// Exactly one of `bucket_name` and `external_destination` is required.
 	BucketName *string `json:"bucket_name,omitempty"`
@@ -23,7 +23,7 @@ type UpdatePipelineConfigRequestSharePointVariant struct {
 	// unchanged. Must keep the pipeline's existing run cadence *kind* - a
 	// one-off connector cannot become recurring through this endpoint, and
 	// vice versa, because that also means swapping the underlying
-	// Kubernetes `Job` for a `CronJob` (or back), which the operator does
+	// Kubernetes `Job` for a `CronJob` (or back), which the platform does
 	// not do to a live pipeline. Delete and recreate the connector to change
 	// that.
 	Schedule *string `json:"schedule,omitempty"`

@@ -26,7 +26,7 @@ type SecretsListOptions struct {
 	SecretType *SecretType
 
 	// `user` keeps the secrets people created; `platform` keeps the
-	// credentials the operator provisions for platform services (DBaaS, Ceph,
+	// credentials provisioned for platform services (databases, object storage,
 	// KV cache, mail). Omitted = both.
 	Origin *SecretOrigin
 
@@ -63,7 +63,7 @@ type SecretsCountOptions struct {
 	SecretType *SecretType
 
 	// `user` counts the secrets people created; `platform` the credentials
-	// the operator provisions. Omitted = both. Same filters, same semantics
+	// provisioned for platform services. Omitted = both. Same filters, same semantics
 	// as `list_secrets`'s `total`.
 	Origin *SecretOrigin
 
@@ -85,7 +85,7 @@ type SecretsListTagsOptions struct {
 	SecretType *SecretType
 
 	// `user`: the tags of the secrets people created; `platform`: of the
-	// credentials the operator provisions. Omitted = both.
+	// credentials provisioned for platform services. Omitted = both.
 	Origin *SecretOrigin
 }
 

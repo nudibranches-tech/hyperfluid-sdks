@@ -40,7 +40,7 @@ type InstructionEntry struct {
 	// proposed what the Spec lacked for that run's Tasks.
 	FromRun *uuid.UUID `json:"from_run,omitempty"`
 
-	// The kept instruction (W4-E1); absent for one given before instructions were kept, or for a
+	// The kept instruction; absent for one given before instructions were kept, or for a
 	// run started without one.
 	ID *uuid.UUID `json:"id,omitempty"`
 

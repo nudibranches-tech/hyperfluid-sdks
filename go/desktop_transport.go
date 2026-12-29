@@ -5,8 +5,7 @@ package hyperfluid
 // DesktopTransport is one of [AllDesktopTransportValues], or a value this SDK version
 // does not know.
 //
-// How a desktop is reached, or was: a new start is always Bluewarp
-// (ADR-0097).
+// How a desktop is reached, or was: a new start is always Bluewarp.
 type DesktopTransport string
 
 // Known values of DesktopTransport.

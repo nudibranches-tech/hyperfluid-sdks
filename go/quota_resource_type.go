@@ -20,6 +20,11 @@ const (
 	QuotaResourceTypeKafkaService        QuotaResourceType = "kafka_service"
 	QuotaResourceTypeNextflowEnvironment QuotaResourceType = "nextflow_environment"
 	QuotaResourceTypeVirtualMachine      QuotaResourceType = "virtual_machine"
+	QuotaResourceTypeKafkaClient         QuotaResourceType = "kafka_client"
+	QuotaResourceTypeStreamConnector     QuotaResourceType = "stream_connector"
+	QuotaResourceTypeKafkaReplication    QuotaResourceType = "kafka_replication"
+	QuotaResourceTypeFlinkDeployment     QuotaResourceType = "flink_deployment"
+	QuotaResourceTypeKafkaGatewayPort    QuotaResourceType = "kafka_gateway_port"
 )
 
 // AllQuotaResourceTypeValues lists every QuotaResourceType value known to this SDK version.
@@ -34,6 +39,11 @@ var AllQuotaResourceTypeValues = []QuotaResourceType{
 	QuotaResourceTypeKafkaService,
 	QuotaResourceTypeNextflowEnvironment,
 	QuotaResourceTypeVirtualMachine,
+	QuotaResourceTypeKafkaClient,
+	QuotaResourceTypeStreamConnector,
+	QuotaResourceTypeKafkaReplication,
+	QuotaResourceTypeFlinkDeployment,
+	QuotaResourceTypeKafkaGatewayPort,
 }
 
 // String returns the wire representation of the value.

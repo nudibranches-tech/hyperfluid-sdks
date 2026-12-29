@@ -11,7 +11,7 @@ type AiAgentStatusResponse struct {
 	// Human-readable detail for the current phase.
 	Message *string `json:"message,omitempty"`
 
-	// Operator-reported phase: Pending, Provisioning, AwaitingServiceAccount,
+	// Platform-reported phase: Pending, Provisioning, AwaitingServiceAccount,
 	// AwaitingRuntime, Running, Failed, Terminating.
 	Phase string `json:"phase"`
 

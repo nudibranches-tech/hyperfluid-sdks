@@ -16,7 +16,7 @@ type CreateServiceLinkRequestBody struct {
 	// with, never every declared port and never one declared later.
 	TargetPortNames []string `json:"target_port_names,omitzero"`
 
-	// Specific target ports to open. Empty ⇒ the operator resolves the default
+	// Specific target ports to open. Empty ⇒ the platform resolves the default
 	// (a ContainerApp's primary port, or a fixed-port kind's known port).
 	TargetPorts []ServiceLinkPort `json:"target_ports,omitzero"`
 

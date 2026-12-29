@@ -5,8 +5,7 @@ package hyperfluid
 // PlacementProduct is one of [AllPlacementProductValues], or a value this SDK version
 // does not know.
 //
-// A product whose workloads are placed. The wire form is the variant name
-// (PascalCase, no `rename_all`), like `VolumeProduct`.
+// A product whose workloads are placed.
 type PlacementProduct string
 
 // Known values of PlacementProduct.

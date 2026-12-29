@@ -24,13 +24,15 @@ type PipelineResponseData struct {
 
 	OrgID uuid.UUID `json:"org_id"`
 
+	// Cron expression, `one_off` or `manual`: a manual pipeline has no
+	// schedule to suspend.
+	Schedule *string `json:"schedule,omitempty"`
+
 	// `true` while the pipeline is scheduling runs — the inverse of
-	// [`Self::suspended`], kept as the field older clients read.
+	// `suspended`, kept as the field older clients read.
 	Status bool `json:"status"`
 
 	// Whether the underlying CronJob is suspended (no new scheduled runs).
-	// Read from the pipeline CRD, so it reflects what the cluster will do
-	// rather than what the console last asked for.
 	Suspended bool `json:"suspended"`
 
 	Type string `json:"type"`
@@ -50,7 +52,7 @@ func (v *PipelineResponseData) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "harbor_id", "id", "name", "org_id", "status", "suspended", "type")
+	v.ExtraFields = extraFields(fields, "created_at", "harbor_id", "id", "name", "org_id", "schedule", "status", "suspended", "type")
 	return nil
 }
 

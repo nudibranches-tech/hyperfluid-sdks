@@ -52,13 +52,12 @@ type S3GatewayDecisionLog struct {
 
 	Reason string `json:"reason"`
 
-	// The Object Lock state the request asked for (`mode`, `retain_until`,
-	// `retain_days`, `legal_hold`), as s0 put it in the input: present on a
-	// retention or legal-hold request and on a write carrying the inline
-	// lock headers, so the record names the hold or the period.
+	// The Object Lock state the request asked for (`mode`, `retain_until`, `retain_days`,
+	// `legal_hold`): present on a retention or legal-hold request and on a write carrying the
+	// inline lock headers.
 	RequestedRetention map[string]json.RawMessage `json:"requested_retention,omitzero"`
 
-	// `gateway.session.session_id`: joins the decision to its [`SftpSessionEventLog`] rows.
+	// `gateway.session.session_id`: joins the decision to its `SftpSessionEventLog` rows.
 	SessionID *string `json:"session_id,omitempty"`
 
 	// `gateway.session.sftp_op`: the SFTP request (`OPEN`, `RENAME`…).

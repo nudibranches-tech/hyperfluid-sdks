@@ -20,7 +20,9 @@ type BucketsArchiveOperationsListOptions struct {
 // BucketsArchiveOperationsDownloadOptions carries the optional query and header parameters of
 // [BucketsArchiveOperations.Download]. Leave a field nil to omit it.
 type BucketsArchiveOperationsDownloadOptions struct {
-	// URL expiration in seconds (default 3600, max 86400).
+	// URL expiration in seconds. An explicit staging bucket: default 3600,
+	// max 86400. Transit: default 300, max 3600 and never past the export's
+	// expiry.
 	ExpiresIn *int64
 }
 

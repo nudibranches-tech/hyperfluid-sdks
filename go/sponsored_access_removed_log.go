@@ -11,7 +11,7 @@ import (
 // SponsoredAccessRemovedLog is the SponsoredAccessRemovedLog object of the Hyperfluid API.
 //
 // A request-born grant of a service account was removed because its sponsor
-// does not hold the access it gives (ADR-0077 cycle 2, B18).
+// does not hold the access it gives.
 type SponsoredAccessRemovedLog struct {
 	GrantIDs RequiredSlice[uuid.UUID] `json:"grant_ids"`
 

@@ -10,6 +10,91 @@ import (
 	"github.com/google/uuid"
 )
 
+// MonitoringListFlinkDeploymentLogsOptions carries the optional query and header parameters of
+// [Monitoring.ListFlinkDeploymentLogs]. Leave a field nil to omit it.
+type MonitoringListFlinkDeploymentLogsOptions struct {
+	Range *MetricsRange
+
+	// Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
+	Search *string
+
+	// How to interpret `search`: `text` (default, case-insensitive substring)
+	// or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
+	SearchMode *SearchMode
+
+	// Optional exact `kubernetes.pod_name` source filter (one entry from the
+	// `sources` facet). Validated as a plausible k8s name and embedded as an
+	// exact `:=` filter.
+	Pod *string
+
+	// Optional exact `kubernetes.container_name` source filter (one entry from
+	// the `sources` facet). Validated as a plausible k8s name and embedded as
+	// an exact `:=` filter.
+	Container *string
+
+	// Optional CRI stream filter (`stdout` | `stderr`).
+	Stream *LogStream
+
+	// Optional severity filter.
+	Level *LogLevel
+
+	// Optional custom window start (unix epoch SECONDS, 1970 to the year
+	// 3000). When BOTH `start` and `end` are provided they define the query
+	// window and `range` is ignored; otherwise `range` applies. The effective
+	// (possibly org-retention-clamped) window is echoed back in the response
+	// `start`/`end` fields.
+	Start *int64
+
+	// Optional custom window end (unix epoch SECONDS). See `start`. The window
+	// is fitted: read up to now, to its newest 30 days, at least a minute.
+	End *int64
+
+	// Maximum number of entries to return (clamped to 1..=1000, default 500).
+	Limit *int32
+
+	// Which parts of the answer to compute: `all` (default), `entries` (one
+	// query; `sources` and `histogram` are empty and `skipped`) or `facets`
+	// (the two facet queries; `entries` is empty and `skipped`). The answer's
+	// `parts` field says what each part holds.
+	Include *LogsInclude
+
+	// Only the pods of this component: `jobmanager` or `taskmanager`. Omitted: every pod
+	// of the deployment.
+	Component *FlinkComponent
+
+	// The number of newest lines to return (clamped to 1..=1000). Takes the place of the
+	// shared `limit` when both are given and is the smaller of the two.
+	Tail *int32
+}
+
+// MonitoringListFlinkDeploymentMetricsOptions carries the optional query and header parameters of
+// [Monitoring.ListFlinkDeploymentMetrics]. Leave a field nil to omit it.
+type MonitoringListFlinkDeploymentMetricsOptions struct {
+	// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+	Range *MetricsRange
+
+	// Start of an explicit window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of an explicit window, RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 30 days, at least one step) and echoed.
+	To *time.Time
+}
+
+// MonitoringListKafkaReplicationMetricsOptions carries the optional query and header parameters of
+// [Monitoring.ListKafkaReplicationMetrics]. Leave a field nil to omit it.
+type MonitoringListKafkaReplicationMetricsOptions struct {
+	// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+	Range *MetricsRange
+
+	// Start of an explicit window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of an explicit window, RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 30 days, at least one step) and echoed.
+	To *time.Time
+}
+
 // MonitoringListAiAgentMetricsOptions carries the optional query and header parameters of
 // [Monitoring.ListAiAgentMetrics]. Leave a field nil to omit it.
 type MonitoringListAiAgentMetricsOptions struct {
@@ -29,9 +114,7 @@ type MonitoringListAiAgentMetricsOptions struct {
 type MonitoringListAirflowLogsOptions struct {
 	Range *MetricsRange
 
-	// Optional free-text search term, matched against the log message.
-	// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-	// raw query syntax. Interpreted according to `search_mode`.
+	// Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
 	Search *string
 
 	// How to interpret `search`: `text` (default, case-insensitive substring)
@@ -48,13 +131,10 @@ type MonitoringListAirflowLogsOptions struct {
 	// an exact `:=` filter.
 	Container *string
 
-	// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-	// `stream:="…"` LogsQL filter.
+	// Optional CRI stream filter (`stdout` | `stderr`).
 	Stream *LogStream
 
-	// Optional severity filter. Maps to a static case-insensitive
-	// prefix-token LogsQL clause over the unstructured message text
-	// (heuristic — see ADR-0020; false positives accepted).
+	// Optional severity filter.
 	Level *LogLevel
 
 	// Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -74,7 +154,7 @@ type MonitoringListAirflowLogsOptions struct {
 	// Which parts of the answer to compute: `all` (default), `entries` (one
 	// query; `sources` and `histogram` are empty and `skipped`) or `facets`
 	// (the two facet queries; `entries` is empty and `skipped`). The answer's
-	// `parts` field says what each part holds (ADR-0064 §4.1).
+	// `parts` field says what each part holds.
 	Include *LogsInclude
 }
 
@@ -83,9 +163,7 @@ type MonitoringListAirflowLogsOptions struct {
 type MonitoringListLogsOptions struct {
 	Range *MetricsRange
 
-	// Optional free-text search term, matched against the log message.
-	// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-	// raw query syntax. Interpreted according to `search_mode`.
+	// Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
 	Search *string
 
 	// How to interpret `search`: `text` (default, case-insensitive substring)
@@ -102,13 +180,10 @@ type MonitoringListLogsOptions struct {
 	// an exact `:=` filter.
 	Container *string
 
-	// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-	// `stream:="…"` LogsQL filter.
+	// Optional CRI stream filter (`stdout` | `stderr`).
 	Stream *LogStream
 
-	// Optional severity filter. Maps to a static case-insensitive
-	// prefix-token LogsQL clause over the unstructured message text
-	// (heuristic — see ADR-0020; false positives accepted).
+	// Optional severity filter.
 	Level *LogLevel
 
 	// Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -128,7 +203,7 @@ type MonitoringListLogsOptions struct {
 	// Which parts of the answer to compute: `all` (default), `entries` (one
 	// query; `sources` and `histogram` are empty and `skipped`) or `facets`
 	// (the two facet queries; `entries` is empty and `skipped`). The answer's
-	// `parts` field says what each part holds (ADR-0064 §4.1).
+	// `parts` field says what each part holds.
 	Include *LogsInclude
 }
 
@@ -137,9 +212,7 @@ type MonitoringListLogsOptions struct {
 type MonitoringListNextflowRunLogsOptions struct {
 	Range *MetricsRange
 
-	// Optional free-text search term, matched against the log message.
-	// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-	// raw query syntax. Interpreted according to `search_mode`.
+	// Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
 	Search *string
 
 	// How to interpret `search`: `text` (default, case-insensitive substring)
@@ -156,13 +229,10 @@ type MonitoringListNextflowRunLogsOptions struct {
 	// an exact `:=` filter.
 	Container *string
 
-	// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-	// `stream:="…"` LogsQL filter.
+	// Optional CRI stream filter (`stdout` | `stderr`).
 	Stream *LogStream
 
-	// Optional severity filter. Maps to a static case-insensitive
-	// prefix-token LogsQL clause over the unstructured message text
-	// (heuristic — see ADR-0020; false positives accepted).
+	// Optional severity filter.
 	Level *LogLevel
 
 	// Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -182,7 +252,7 @@ type MonitoringListNextflowRunLogsOptions struct {
 	// Which parts of the answer to compute: `all` (default), `entries` (one
 	// query; `sources` and `histogram` are empty and `skipped`) or `facets`
 	// (the two facet queries; `entries` is empty and `skipped`). The answer's
-	// `parts` field says what each part holds (ADR-0064 §4.1).
+	// `parts` field says what each part holds.
 	Include *LogsInclude
 
 	// Only the pods of this role: `head` (the `nextflow run` console output),
@@ -278,18 +348,126 @@ func (a *Monitoring) ModelServings() *MonitoringModelServings {
 	return &MonitoringModelServings{client: a.client}
 }
 
+// ListFlinkDeploymentLogs sends GET /api/v1/flink-deployments/{deployment_id}/logs.
+//
+// Get the historical logs of one Flink deployment, newest first.
+func (a *Monitoring) ListFlinkDeploymentLogs(ctx context.Context, deploymentID uuid.UUID, options *MonitoringListFlinkDeploymentLogsOptions, opts ...RequestOption) (*ResourceLogsResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/flink-deployments/{deployment_id}/logs", opts)
+	req.SetStyledPathParam("deployment_id", deploymentID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Range != nil {
+		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.Search != nil {
+		req.SetQueryParam("search", *options.Search)
+	}
+	if options != nil && options.SearchMode != nil {
+		req.SetQueryParam("search_mode", formatValue(*options.SearchMode))
+	}
+	if options != nil && options.Pod != nil {
+		req.SetQueryParam("pod", *options.Pod)
+	}
+	if options != nil && options.Container != nil {
+		req.SetQueryParam("container", *options.Container)
+	}
+	if options != nil && options.Stream != nil {
+		req.SetQueryParam("stream", formatValue(*options.Stream))
+	}
+	if options != nil && options.Level != nil {
+		req.SetQueryParam("level", formatValue(*options.Level))
+	}
+	if options != nil && options.Start != nil {
+		req.SetQueryParam("start", formatInt(*options.Start))
+	}
+	if options != nil && options.End != nil {
+		req.SetQueryParam("end", formatInt(*options.End))
+	}
+	if options != nil && options.Limit != nil {
+		req.SetQueryParam("limit", formatInt(int64(*options.Limit)))
+	}
+	if options != nil && options.Include != nil {
+		req.SetQueryParam("include", formatValue(*options.Include))
+	}
+	if options != nil && options.Component != nil {
+		req.SetQueryParam("component", formatValue(*options.Component))
+	}
+	if options != nil && options.Tail != nil {
+		req.SetQueryParam("tail", formatInt(int64(*options.Tail)))
+	}
+	var out ResourceLogsResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListFlinkDeploymentMetrics sends GET /api/v1/flink-deployments/{deployment_id}/metrics.
+//
+// Get the metrics of one Flink deployment.
+func (a *Monitoring) ListFlinkDeploymentMetrics(ctx context.Context, deploymentID uuid.UUID, options *MonitoringListFlinkDeploymentMetricsOptions, opts ...RequestOption) (*ResourceMetricsResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/flink-deployments/{deployment_id}/metrics", opts)
+	req.SetStyledPathParam("deployment_id", deploymentID, "simple", false)
+	req.errors = errorSchemas{
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Range != nil {
+		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
+	}
+	var out ResourceMetricsResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListKafkaReplicationMetrics sends GET /api/v1/kafka-replications/{replication_id}/metrics.
+//
+// Get the metrics of one Kafka replication.
+func (a *Monitoring) ListKafkaReplicationMetrics(ctx context.Context, replicationID uuid.UUID, options *MonitoringListKafkaReplicationMetricsOptions, opts ...RequestOption) (*ResourceMetricsResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/kafka-replications/{replication_id}/metrics", opts)
+	req.SetStyledPathParam("replication_id", replicationID, "simple", false)
+	req.errors = errorSchemas{
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Range != nil {
+		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
+	}
+	var out ResourceMetricsResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListAiAgentMetrics sends GET /api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics.
 //
 // Get metrics for an AI agent — the routing pod and every capability it dispatches to.
 //
-// One target covering several pods on purpose: an agent is a routing pod plus one per
-// capability, and a dashboard showing only the router would describe the part that does
-// the least. The series are named after the agent and its capabilities rather than after
-// pods, so the legend reads like the Capabilities tab.
-//
-// There is deliberately no matching `/logs` route: an agent's log lines carry the tool
-// names, dispatch decisions and preamble fragments that are our machinery rather than
-// anything the person who owns the agent can act on.
+// Covers the agent and each of its capabilities; every series is named after one of
+// them.
 func (a *Monitoring) ListAiAgentMetrics(ctx context.Context, organizationID uuid.UUID, agentID uuid.UUID, options *MonitoringListAiAgentMetricsOptions, opts ...RequestOption) (*ResourceMetricsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -318,8 +496,7 @@ func (a *Monitoring) ListAiAgentMetrics(ctx context.Context, organizationID uuid
 // ListAirflowLogs sends GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs.
 //
 // Get historical logs for an Airflow environment's component pods
-// (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are
-// out of scope — see `MonitoringTarget::AirflowEnvironment`.
+// (api-server/scheduler/dag-processor/triggerer/db-migrate).
 func (a *Monitoring) ListAirflowLogs(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, options *MonitoringListAirflowLogsOptions, opts ...RequestOption) (*ResourceLogsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -375,9 +552,8 @@ func (a *Monitoring) ListAirflowLogs(ctx context.Context, organizationID uuid.UU
 //
 // Get org-level logs across all of the organization's namespaces.
 //
-// Restricted to organization editors/admins: viewers keep the per-resource
-// logs tabs, but the org-wide view spans every namespace (including the CNPG
-// pods) and is refused outright for non-editors instead of redacted.
+// For organization editors and admins only. Viewers read the logs of each resource
+// instead.
 func (a *Monitoring) ListLogs(ctx context.Context, organizationID uuid.UUID, options *MonitoringListLogsOptions, opts ...RequestOption) (*ResourceLogsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/logs", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -433,9 +609,7 @@ func (a *Monitoring) ListLogs(ctx context.Context, organizationID uuid.UUID, opt
 // Get the logs of one Nextflow run: its head, its task pods (including the
 // ones Nextflow already deleted) and its cleanup Job.
 //
-// A run whose head has not been scheduled yet (no task namespace on its CR)
-// answers 200 with an empty entry list, so the Logs tab shows its empty
-// state instead of an error while the run is queued.
+// A run that has not started yet answers 200 with an empty entry list.
 func (a *Monitoring) ListNextflowRunLogs(ctx context.Context, organizationID uuid.UUID, nextflowID uuid.UUID, runID uuid.UUID, options *MonitoringListNextflowRunLogsOptions, opts ...RequestOption) (*ResourceLogsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/nextflows/{nextflow_id}/runs/{run_id}/logs", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -523,9 +697,8 @@ func (a *Monitoring) RetrieveOverview(ctx context.Context, organizationID uuid.U
 //
 // Get metrics for a scheduled query.
 //
-// One panel, the query's consecutive failed scheduled runs. A query without
-// a live schedule answers 200 with an empty series: nothing pushes a streak
-// for it.
+// One panel: the query's consecutive failed scheduled runs. A query without a live
+// schedule answers 200 with an empty series.
 func (a *Monitoring) ListScheduledQueryMetrics(ctx context.Context, organizationID uuid.UUID, queryID uuid.UUID, options *MonitoringListScheduledQueryMetricsOptions, opts ...RequestOption) (*ResourceMetricsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/scheduled-queries/{query_id}/metrics", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

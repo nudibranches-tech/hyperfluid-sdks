@@ -7,9 +7,7 @@ import "encoding/json"
 // BackupTargetSourceRequestInternalVariant is the BackupTargetSourceRequestInternalVariant object of the Hyperfluid API.
 //
 // Backup written to a bucket of this environment, on whichever storage
-// backend the bucket lives. The operator resolves the endpoint, bucket
-// name, and credentials at reconcile time, through the bucket's own
-// storage gateway. The bucket must already exist, belong to this
+// backend the bucket lives. The bucket must already exist, belong to this
 // environment, and sit on a backend the organization's grant covers for
 // it (403 otherwise).
 type BackupTargetSourceRequestInternalVariant struct {

@@ -25,15 +25,14 @@ type BifrostOverviewResponse struct {
 
 	Start int64 `json:"start"`
 
-	// `None` under the same empty-window rule as `total_rows`; also honestly
-	// PARTIAL by construction — `bytes_scanned` is Trino-only (ADR-0022:
-	// null on graphql/fts/vector paths), so a non-`None` value still
+	// Absent under the same empty-window rule as `total_rows`; also honestly
+	// PARTIAL by construction — `bytes_scanned` is Trino-only, so a non-absent value still
 	// undercounts non-Trino consumption.
 	TotalBytes *int64 `json:"total_bytes,omitempty"`
 
 	TotalQueries int64 `json:"total_queries"`
 
-	// `None` when the window has zero matching events.
+	// Absent when the window has zero matching events.
 	TotalRows *int64 `json:"total_rows,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

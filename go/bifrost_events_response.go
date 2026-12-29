@@ -10,7 +10,7 @@ type BifrostEventsResponse struct {
 
 	Events RequiredSlice[BifrostEventDto] `json:"events"`
 
-	// Opaque cursor for the next page; `None` when this was the last page.
+	// Opaque cursor for the next page; absent when this was the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
 
 	// The preset read (`1h`…), or `custom` for an explicit `from`/`to`.

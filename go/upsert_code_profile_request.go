@@ -12,13 +12,13 @@ type UpsertCodeProfileRequest struct {
 
 	Docker *bool `json:"docker,omitempty"`
 
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
 	IdleTimeoutMinutes *int32 `json:"idle_timeout_minutes,omitempty"`
 
 	// DNS label (`[a-z0-9-]`, at most 63). Required on create, ignored on
 	// update.
 	Name *string `json:"name,omitempty"`
-
-	Network CodeNetworkDto `json:"network"`
 
 	OpenrouterKey *CodeSecretRefDto `json:"openrouter_key,omitempty"`
 
@@ -49,11 +49,11 @@ func (v *UpsertCodeProfileRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "UpsertCodeProfileRequest", "display_name", "network", "sharing")
+	fields, err := objectFields(data, "UpsertCodeProfileRequest", "display_name", "sharing")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "display_name", "docker", "idle_timeout_minutes", "name", "network", "openrouter_key", "secrets", "service_account", "setup_script", "sharing", "size", "skill_registries", "variables")
+	v.ExtraFields = extraFields(fields, "description", "display_name", "docker", "egress", "idle_timeout_minutes", "name", "openrouter_key", "secrets", "service_account", "setup_script", "sharing", "size", "skill_registries", "variables")
 	return nil
 }
 

@@ -6,7 +6,7 @@ import "encoding/json"
 
 // PlatformUplinkEventLog is the PlatformUplinkEventLog object of the Hyperfluid API.
 //
-// Audit payload of the platform uplink (ADR-0071). Rows carry no
+// Audit payload of the platform uplink. Rows carry no
 // organization and the nil `oauth_id`: the actor is here.
 type PlatformUplinkEventLog struct {
 	Action PlatformUplinkAction `json:"action"`
@@ -44,7 +44,7 @@ type PlatformUplinkEventLog struct {
 
 	PartCount *int32 `json:"part_count,omitempty"`
 
-	// `UplinkFailure::as_str()`.
+	// Why the link failed.
 	Reason *string `json:"reason,omitempty"`
 
 	Revision *int64 `json:"revision,omitempty"`

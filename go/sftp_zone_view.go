@@ -10,13 +10,11 @@ import "encoding/json"
 type SftpZoneView struct {
 	ClientAddress *SftpClientAddress `json:"client_address,omitempty"`
 
-	// `SftpReady` and `SftpExposed`, when the operator has set them.
+	// `SftpReady` and `SftpExposed`, when the platform has set them.
 	Conditions RequiredSlice[SftpConditionView] `json:"conditions"`
 
-	// Whether the partner's client must pin 32 KiB reads (`sftp -B 32768`):
-	// an SFTP s0 below 0.8.0 stalls a download past about 25 MB at OpenSSH's
-	// default read size. True while the operator has not stamped the zone's
-	// SFTP release (`status.sftpRelease`), since the console cannot tell.
+	// Whether the partner's client must pin 32 KiB reads (`sftp -B 32768`): without it, a download
+	// past about 25 MB stalls. True while the platform does not know the zone's SFTP release.
 	DownloadsNeedSmallReads bool `json:"downloads_need_small_reads"`
 
 	// Whether SFTP is on for this zone. Follows the organization's feature;
@@ -31,9 +29,8 @@ type SftpZoneView struct {
 	// `SHA256:…` host-key fingerprints, for partners to pin.
 	HostKeyFingerprints RequiredSlice[string] `json:"host_key_fingerprints"`
 
-	// Whether `ssh-keyscan` reads this zone's host keys: an SFTP s0 below
-	// 0.8.0 closes its connection before sending one. False while the
-	// release is not stamped.
+	// Whether `ssh-keyscan` reads this zone's host keys. False while the zone's SFTP release is
+	// not known.
 	HostKeysScannable bool `json:"host_keys_scannable"`
 
 	// In-cluster `host:port`, while SFTP is on.

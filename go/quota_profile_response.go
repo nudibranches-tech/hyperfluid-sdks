@@ -30,21 +30,28 @@ type QuotaProfileResponse struct {
 
 	MaxDataDocks int32 `json:"max_data_docks"`
 
-	// GPUs the org may hold at once, across every workload kind (#3708).
+	MaxFlinkDeployments int32 `json:"max_flink_deployments"`
+
+	// GPUs the org may hold at once, across every workload kind.
 	MaxGpus int32 `json:"max_gpus"`
 
 	MaxHarbors int32 `json:"max_harbors"`
 
+	MaxKafkaClients int32 `json:"max_kafka_clients"`
+
+	MaxKafkaGatewayPorts int32 `json:"max_kafka_gateway_ports"`
+
+	MaxKafkaReplications int32 `json:"max_kafka_replications"`
+
 	MaxKafkaServices int32 `json:"max_kafka_services"`
 
-	// Inference requests per minute allowed through the LLM gateway
-	// (ADR-0039). `-1` = unlimited, in which case the platform's
+	// Inference requests per minute allowed through the LLM gateway. `-1` = unlimited, in which case the platform's
 	// `InferencePolicy` defaults apply instead.
 	MaxLlmRpm int32 `json:"max_llm_rpm"`
 
 	MaxLlmTokensMonthly int64 `json:"max_llm_tokens_monthly"`
 
-	// Counted tokens per 2h slot (ADR-0084). `-1` = unlimited. Optional in the
+	// Counted tokens per 2h slot. `-1` = unlimited. Optional in the
 	// schema so a client generated from this spec still reads a console that
 	// predates the field.
 	MaxLlmTokensPerSlot *int64 `json:"max_llm_tokens_per_slot,omitempty"`
@@ -67,6 +74,8 @@ type QuotaProfileResponse struct {
 	MaxServiceAccounts int32 `json:"max_service_accounts"`
 
 	MaxStorageGb int32 `json:"max_storage_gb"`
+
+	MaxStreamConnectors int32 `json:"max_stream_connectors"`
 
 	MaxUsers int32 `json:"max_users"`
 
@@ -91,11 +100,11 @@ func (v *QuotaProfileResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "QuotaProfileResponse", "id", "is_default", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_red_team_runs_monthly", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "max_virtual_machines", "name", "slug")
+	fields, err := objectFields(data, "QuotaProfileResponse", "id", "is_default", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_flink_deployments", "max_gpus", "max_harbors", "max_kafka_clients", "max_kafka_gateway_ports", "max_kafka_replications", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_red_team_runs_monthly", "max_service_accounts", "max_storage_gb", "max_stream_connectors", "max_users", "max_vcpu", "max_virtual_machines", "name", "slug")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "id", "is_default", "llm_default_class", "llm_offpeak_eligible", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tokens_per_slot", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_red_team_runs_monthly", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "max_virtual_machines", "name", "slug", "storage_limits")
+	v.ExtraFields = extraFields(fields, "description", "id", "is_default", "llm_default_class", "llm_offpeak_eligible", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_flink_deployments", "max_gpus", "max_harbors", "max_kafka_clients", "max_kafka_gateway_ports", "max_kafka_replications", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tokens_per_slot", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_red_team_runs_monthly", "max_service_accounts", "max_storage_gb", "max_stream_connectors", "max_users", "max_vcpu", "max_virtual_machines", "name", "slug", "storage_limits")
 	return nil
 }
 

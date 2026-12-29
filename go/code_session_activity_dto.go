@@ -10,15 +10,17 @@ type CodeSessionActivityDto string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	CodeSessionActivityDtoWorking CodeSessionActivityDto = "working"
-	CodeSessionActivityDtoWaiting CodeSessionActivityDto = "waiting"
-	CodeSessionActivityDtoIdle    CodeSessionActivityDto = "idle"
+	CodeSessionActivityDtoWorking    CodeSessionActivityDto = "working"
+	CodeSessionActivityDtoWaiting    CodeSessionActivityDto = "waiting"
+	CodeSessionActivityDtoBackground CodeSessionActivityDto = "background"
+	CodeSessionActivityDtoIdle       CodeSessionActivityDto = "idle"
 )
 
 // AllCodeSessionActivityDtoValues lists every CodeSessionActivityDto value known to this SDK version.
 var AllCodeSessionActivityDtoValues = []CodeSessionActivityDto{
 	CodeSessionActivityDtoWorking,
 	CodeSessionActivityDtoWaiting,
+	CodeSessionActivityDtoBackground,
 	CodeSessionActivityDtoIdle,
 }
 

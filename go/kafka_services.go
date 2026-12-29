@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 
 	"github.com/google/uuid"
@@ -12,16 +13,24 @@ import (
 // KafkaServicesListOptions carries the optional query and header parameters of
 // [KafkaServices.List]. Leave a field nil to omit it.
 type KafkaServicesListOptions struct {
-	// Maximum results (default 100).
+	// Zero-based page (default 0).
+	Page *int64
+
+	// Page size, clamped to 1..=200 (default 50).
 	Limit *int64
 
-	// Pagination offset (default 0).
-	Offset *int64
+	// Case-insensitive part of the name.
+	Search *string
 }
 
 // KafkaServices groups the kafka services operations of the Hyperfluid API.
 type KafkaServices struct {
 	client *Client
+}
+
+// Rebalance returns the rebalance API.
+func (a *KafkaServices) Rebalance() *KafkaServicesRebalance {
+	return &KafkaServicesRebalance{client: a.client}
 }
 
 // Retrieve sends GET /api/v1/kafka-services/{kafka_service_id}.
@@ -47,6 +56,7 @@ func (a *KafkaServices) DeleteKafkaHfService(ctx context.Context, kafkaServiceID
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
@@ -59,7 +69,9 @@ func (a *KafkaServices) Update(ctx context.Context, kafkaServiceID uuid.UUID, up
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(updateKafkaHfServiceRequest)
 	var out KafkaHfServiceResponse
@@ -69,22 +81,28 @@ func (a *KafkaServices) Update(ctx context.Context, kafkaServiceID uuid.UUID, up
 	return &out, nil
 }
 
-// RetrieveLastBundle sends GET /api/v1/kafka-services/{kafka_service_id}/last-bundle.
-//
-// It returns once the headers arrive: read the body as it streams in, or whole with Bytes,
-// and close it.
-func (a *KafkaServices) RetrieveLastBundle(ctx context.Context, kafkaServiceID uuid.UUID, opts ...RequestOption) (*BinaryResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/kafka-services/{kafka_service_id}/last-bundle", opts)
+// RetrieveClusterCa sends GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca.
+func (a *KafkaServices) RetrieveClusterCa(ctx context.Context, kafkaServiceID uuid.UUID, opts ...RequestOption) (*KafkaClusterCaResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/kafka-services/{kafka_service_id}/cluster-ca", opts)
 	req.SetStyledPathParam("kafka_service_id", kafkaServiceID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
-	return a.client.executeBinary(ctx, req)
+	var out KafkaClusterCaResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // RetrieveMetadata sends GET /api/v1/kafka-services/{kafka_service_id}/metadata.
+//
+// The cluster's metadata as the console stored it. Superseded by the live broker routes
+// (`GET .../broker`, `.../topics`, `.../consumer-groups`): the console no longer calls it.
+//
+// Deprecated: this operation is deprecated in the Hyperfluid API.
 func (a *KafkaServices) RetrieveMetadata(ctx context.Context, kafkaServiceID uuid.UUID, opts ...RequestOption) (*KafkaMetadata, error) {
 	req := newRequest(http.MethodGet, "/api/v1/kafka-services/{kafka_service_id}/metadata", opts)
 	req.SetStyledPathParam("kafka_service_id", kafkaServiceID, "simple", false)
@@ -100,8 +118,25 @@ func (a *KafkaServices) RetrieveMetadata(ctx context.Context, kafkaServiceID uui
 	return &out, nil
 }
 
-// List sends GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services.
-func (a *KafkaServices) List(ctx context.Context, orgID uuid.UUID, harborID uuid.UUID, options *KafkaServicesListOptions, opts ...RequestOption) ([]KafkaHfServiceResponse, error) {
+// NodePoolMigration sends POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration.
+func (a *KafkaServices) NodePoolMigration(ctx context.Context, kafkaServiceID uuid.UUID, opts ...RequestOption) (*KafkaNodePoolMigrationResponse, error) {
+	req := newRequest(http.MethodPost, "/api/v1/kafka-services/{kafka_service_id}/node-pool-migration", opts)
+	req.SetStyledPathParam("kafka_service_id", kafkaServiceID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out KafkaNodePoolMigrationResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// fetchList sends GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services and decodes the response, for [KafkaServices.List].
+func (a *KafkaServices) fetchList(ctx context.Context, orgID uuid.UUID, harborID uuid.UUID, options *KafkaServicesListOptions, opts ...RequestOption) (*KafkaHfServicesPage, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services", opts)
 	req.SetStyledPathParam("org_id", orgID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
@@ -109,17 +144,89 @@ func (a *KafkaServices) List(ctx context.Context, orgID uuid.UUID, harborID uuid
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
+	if options != nil && options.Page != nil {
+		req.SetQueryParam("page", formatInt(*options.Page))
+	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(*options.Limit))
 	}
-	if options != nil && options.Offset != nil {
-		req.SetQueryParam("offset", formatInt(*options.Offset))
+	if options != nil && options.Search != nil {
+		req.SetQueryParam("search", *options.Search)
 	}
-	var out []KafkaHfServiceResponse
+	var out KafkaHfServicesPage
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}
-	return out, nil
+	return &out, nil
+}
+
+// KafkaServicesListPage is a page of [KafkaServices.List]. It embeds the
+// decoded [KafkaHfServicesPage], promoting its fields, with the Items of the page; a field
+// named like a page member stays reachable through the embedded KafkaHfServicesPage.
+type KafkaServicesListPage struct {
+	KafkaHfServicesPage
+
+	// Items holds the items of this page.
+	Items []KafkaHfServiceResponse
+
+	next func(ctx context.Context) (*KafkaServicesListPage, error)
+}
+
+// HasNextPage reports whether another page follows this one.
+func (p *KafkaServicesListPage) HasNextPage() bool {
+	return p != nil && p.next != nil
+}
+
+// NextPage fetches the page after this one. It returns nil and no error after
+// the last page.
+func (p *KafkaServicesListPage) NextPage(ctx context.Context) (*KafkaServicesListPage, error) {
+	if !p.HasNextPage() {
+		return nil, nil
+	}
+	return p.next(ctx)
+}
+
+// MarshalJSON encodes the KafkaHfServicesPage of the page, as received.
+func (p KafkaServicesListPage) MarshalJSON() ([]byte, error) {
+	return json.Marshal(&p.KafkaHfServicesPage)
+}
+
+func (p *KafkaServicesListPage) pageItems() []KafkaHfServiceResponse { return p.Items }
+
+// List sends GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services and returns the first page of results.
+//
+// [KafkaServices.ListAutoPaging] iterates over every item instead.
+func (a *KafkaServices) List(ctx context.Context, orgID uuid.UUID, harborID uuid.UUID, options *KafkaServicesListOptions, opts ...RequestOption) (*KafkaServicesListPage, error) {
+	var params KafkaServicesListOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchList(ctx, orgID, harborID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &KafkaServicesListPage{KafkaHfServicesPage: *resp, Items: resp.Data}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	current := int64(0)
+	if params.Page != nil {
+		current = *params.Page
+	}
+	next := current + 1
+	params.Page = &next
+	page.next = func(ctx context.Context) (*KafkaServicesListPage, error) {
+		return a.List(ctx, orgID, harborID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListAutoPaging iterates over every item of [KafkaServices.List], fetching
+// further pages on demand.
+func (a *KafkaServices) ListAutoPaging(ctx context.Context, orgID uuid.UUID, harborID uuid.UUID, options *KafkaServicesListOptions, opts ...RequestOption) *AutoPager[KafkaHfServiceResponse] {
+	return newAutoPager[KafkaHfServiceResponse](ctx, func(ctx context.Context) (*KafkaServicesListPage, error) {
+		return a.List(ctx, orgID, harborID, options, opts...)
+	})
 }
 
 // Create sends POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services.
@@ -158,6 +265,7 @@ func (a *KafkaServices) DeleteKafkaHfServiceByHarbor(ctx context.Context, orgID 
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)

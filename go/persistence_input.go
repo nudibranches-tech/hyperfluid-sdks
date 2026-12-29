@@ -7,11 +7,6 @@ import "encoding/json"
 // PersistenceInput is the PersistenceInput object of the Hyperfluid API.
 //
 // One persistent volume attached to the container.
-//
-// Lifecycle is coupled to the `ContainerApp` — deleting the app deletes the
-// PVC, which in turn releases the PV per its StorageClass `reclaimPolicy`.
-// `size`, `storageClass` and `access` are immutable after creation (volume
-// expansion is out of scope for v1).
 type PersistenceInput struct {
 	Access *PersistenceAccess `json:"access,omitempty"`
 
@@ -39,12 +34,10 @@ type PersistenceInput struct {
 	// Mutually exclusive with `volume_backend`.
 	StorageClass *string `json:"storage_class,omitempty"`
 
-	// Volume backend (a `VolumeBackend` id, from
-	// `GET /organizations/{id}/volume-backends`) to place the volume on.
-	// Omitted, the platform resolves the default at reconcile time and
-	// nothing is stored. Mutually exclusive with `storage_class`; `403` when
-	// the backend is not granted to the environment, `422` when it is not
-	// ready or does not serve this volume's access mode.
+	// Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends`) to
+	// place the volume on. Omitted, the platform chooses the default. Mutually exclusive with
+	// `storage_class`; `403` when the backend is not granted to the environment, `422` when it is
+	// not ready or does not serve this volume's access mode.
 	VolumeBackend *string `json:"volume_backend,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

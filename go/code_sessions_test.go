@@ -88,7 +88,7 @@ func TestCodeSessions_Fork(t *testing.T) {
 }
 
 func TestCodeSessions_RetrieveNetwork(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"access":"limited","allowed":["sample"],"always_allowed":["platform_api"],"blocked":[{"count":-9007199254740993,"destination":"sample","last_seen":"2024-03-15T10:30:45.123+02:00"}],"blocked_available":false,"package_managers":true,"window_secs":-9007199254740993}`)
+	client, requests := mock(200, "application/json", `{"always_allowed":["platform_api"],"blocked":[{"count":-9007199254740993,"destination":"sample","last_seen":"2023-12-31T23:59:59.999-05:30"}],"blocked_available":false,"lists":["sample"],"window_secs":9007199254740993}`)
 	call(t, client.Code().Sessions().RetrieveNetwork, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/network")
 }
@@ -121,4 +121,10 @@ func TestCodeSessions_Retry(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","is_owner":true,"last_activity_at":"2023-12-31T23:59:59.999-05:30","name":"sample","owner":{"kind":"user","name":"sample"},"permission_mode":"auto","phase":"suspended","purpose":"automated","repositories":[{"cloned":true,"name":"sample","provider":"gitlab","url":"sample"}],"suspended":false,"title":"sample","title_source":"agent","visibility":"team_view","failed_prompts":9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":true}`)
 	call(t, client.Code().Sessions().Retry, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/retry")
+}
+
+func TestCodeSessions_RetrieveShellOutput(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"cursor":-9007199254740993,"output":"sample","skipped":false}`)
+	call(t, client.Code().Sessions().RetrieveShellOutput, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "command_id", nil)
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/shell/command_id/output")
 }

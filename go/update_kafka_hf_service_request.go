@@ -5,14 +5,30 @@ package hyperfluid
 import "encoding/json"
 
 // UpdateKafkaHfServiceRequest is the UpdateKafkaHFServiceRequest object of the Hyperfluid API.
+//
+// A field left out is left alone; a JSON `null` on a resource field clears its override.
 type UpdateKafkaHfServiceRequest struct {
+	Authorization *Nullable[KafkaAuthorizationModeDto] `json:"authorization,omitempty"`
+
 	BrokerReplicas *Nullable[int32] `json:"broker_replicas,omitempty"`
+
+	ConsumerLagMetrics *Nullable[bool] `json:"consumer_lag_metrics,omitempty"`
 
 	CPULimit *Nullable[string] `json:"cpu_limit,omitempty"`
 
 	CPURequest *Nullable[string] `json:"cpu_request,omitempty"`
 
+	CruiseControl *Nullable[bool] `json:"cruise_control,omitempty"`
+
 	Description *Nullable[string] `json:"description,omitempty"`
+
+	Egress *Nullable[WorkloadEgress] `json:"egress,omitempty"`
+
+	ExternalAccess *Nullable[KafkaExternalAccessDto] `json:"external_access,omitempty"`
+
+	// Switches to `grants` although principals other than the cluster's own service accounts
+	// used it in the last 7 days (they lose access). Not stored.
+	Force *Nullable[bool] `json:"force,omitempty"`
 
 	MemoryLimit *Nullable[string] `json:"memory_limit,omitempty"`
 
@@ -24,7 +40,16 @@ type UpdateKafkaHfServiceRequest struct {
 
 	SchemaRegistryEnabled *Nullable[bool] `json:"schema_registry_enabled,omitempty"`
 
+	Size *Nullable[KafkaSizePresetDto] `json:"size,omitempty"`
+
+	// `true` puts the cluster to sleep (409 `KAFKA_SLEEP_BLOCKED_BY_CDC` while a running
+	// postgres-cdc connector uses it, 409 `KAFKA_NODE_POOL_MIGRATION_IN_PROGRESS` during a
+	// node pool migration); `false` wakes it.
+	SleepMode *Nullable[bool] `json:"sleep_mode,omitempty"`
+
 	StorageSizeGb *Nullable[int32] `json:"storage_size_gb,omitempty"`
+
+	TieredStorage *Nullable[bool] `json:"tiered_storage,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -41,7 +66,7 @@ func (v *UpdateKafkaHfServiceRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "broker_replicas", "cpu_limit", "cpu_request", "description", "memory_limit", "memory_request", "min_insync_replicas", "replication_factor", "schema_registry_enabled", "storage_size_gb")
+	v.ExtraFields = extraFields(fields, "authorization", "broker_replicas", "consumer_lag_metrics", "cpu_limit", "cpu_request", "cruise_control", "description", "egress", "external_access", "force", "memory_limit", "memory_request", "min_insync_replicas", "replication_factor", "schema_registry_enabled", "size", "sleep_mode", "storage_size_gb", "tiered_storage")
 	return nil
 }
 

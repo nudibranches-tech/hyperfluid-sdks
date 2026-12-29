@@ -9,6 +9,14 @@ import (
 	"github.com/google/uuid"
 )
 
+// NextflowListOptions carries the optional query and header parameters of
+// [Nextflow.List]. Leave a field nil to omit it.
+type NextflowListOptions struct {
+	// Keep only the resource with this exact slug (case-sensitive). Absent:
+	// no slug filter.
+	Slug *string
+}
+
 // Nextflow groups the nextflow operations of the Hyperfluid API.
 type Nextflow struct {
 	client *Client
@@ -20,13 +28,16 @@ func (a *Nextflow) Runs() *NextflowRuns {
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows.
-func (a *Nextflow) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) ([]NextflowResponse, error) {
+func (a *Nextflow) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *NextflowListOptions, opts ...RequestOption) ([]NextflowResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Slug != nil {
+		req.SetQueryParam("slug", *options.Slug)
 	}
 	var out []NextflowResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

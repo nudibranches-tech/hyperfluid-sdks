@@ -12,8 +12,7 @@ import (
 type IssuedS3Key struct {
 	AccessKeyID string `json:"access_key_id"`
 
-	// A long-lived key is only valid at the gateway; presenting it to RGW
-	// answers `InvalidAccessKeyId`.
+	// The S3 endpoint the key is valid at. No other endpoint accepts it.
 	Endpoint string `json:"endpoint"`
 
 	ID uuid.UUID `json:"id"`

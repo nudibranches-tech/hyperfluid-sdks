@@ -6,9 +6,8 @@ import "encoding/json"
 
 // CrdOwner is a tagged union discriminated by the kind field.
 //
-// Who "owns" a CRD from the console's point of view — derived purely
-// from metadata markers, never from the CRD's spec. Useful to explain to
-// the user what will happen when they delete it.
+// Where the declaration of a table or a schema comes from, as far as the console can tell. It
+// explains what deleting it will do.
 //
 // When [CrdOwner.IsKnown] reports true, exactly one variant pointer is
 // set, matching Kind. A variant added to the API after this SDK

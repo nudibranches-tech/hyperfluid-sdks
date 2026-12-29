@@ -6,13 +6,12 @@ import "encoding/json"
 
 // ProposedProperty is the ProposedProperty object of the Hyperfluid API.
 //
-// One proposed [`PropertyDefinition`] on a [`ProposedObjectType`].
+// One proposed `PropertyDefinition` on a `ProposedObjectType`.
 type ProposedProperty struct {
 	APIName string `json:"api_name"`
 
-	// One of string|integer|double|boolean|date|timestamp (open-ended like
-	// [`PropertyDefinition::data_type`] — not validated against a closed
-	// set, since the vocabulary is free-form by design).
+	// One of string|integer|double|boolean|date|timestamp. Other values are accepted: the list is
+	// not closed.
 	DataType string `json:"data_type"`
 
 	Description *string `json:"description,omitempty"`

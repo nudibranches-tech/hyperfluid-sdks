@@ -12,20 +12,16 @@ import (
 type PatchAirflowConnectionRequest struct {
 	BucketRef *Nullable[string] `json:"bucket_ref,omitempty"`
 
-	// Travels with `trino_ref`, never alone: a target edit replaces the whole
-	// payload (see the `PATCH` handler), so changing the catalog of a Trino
-	// connection names its dock again in the same request. The console form
-	// reads both back from the projection, so it always has them to send.
-	//
-	// Same charset as the create body's, and checked for the same reason.
+	// Travels with `trino_ref`, never alone: an edit replaces the whole target, so changing the
+	// catalog of a Trino connection names its dock again in the same request.
 	Catalog *Nullable[string] `json:"catalog,omitempty"`
 
 	ManagedPostgresqlRef *Nullable[string] `json:"managed_postgresql_ref,omitempty"`
 
-	PermissionLevel *Nullable[PermissionLevel] `json:"permission_level,omitempty"`
+	PermissionLevel *Nullable[AirflowConnectionPermissionLevel] `json:"permission_level,omitempty"`
 
-	// A collision challenge copied from the current safe projection. The
-	// controller consumes it once after its own final observation.
+	// A collision challenge copied from the current safe projection,
+	// usable once.
 	TakeoverChallenge *Nullable[uuid.UUID] `json:"takeover_challenge,omitempty"`
 
 	TrinoRef *Nullable[string] `json:"trino_ref,omitempty"`

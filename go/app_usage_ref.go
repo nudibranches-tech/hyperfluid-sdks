@@ -11,17 +11,14 @@ import (
 // AppUsageRef is the AppUsageRef object of the Hyperfluid API.
 //
 // Reference to a ContainerApp that has a custom domain under this apex.
-//
-// Populated by walking the org namespace's ContainerApps and matching FQDNs that
-// fall under the apex. Empty in list responses; populated on detail.
 type AppUsageRef struct {
-	// Console DB id of the ContainerApp. `None` before the operator's first reconcile.
+	// Console id of the container app. Absent until the platform has registered it.
 	ContainerAppID *uuid.UUID `json:"containerAppId,omitempty"`
 
 	// Specific FQDN under this apex declared on the ContainerApp's `customDomains`.
 	Fqdn string `json:"fqdn"`
 
-	// Container app slug (also the CRD name in the org namespace).
+	// Slug of the container app.
 	Name string `json:"name"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
