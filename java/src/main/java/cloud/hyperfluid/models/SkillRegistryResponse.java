@@ -167,7 +167,7 @@ public final class SkillRegistryResponse {
     }
 
     /**
-     * <code>null</code> for a platform registry (no DB row; address it by <code>name</code>).
+     * <code>null</code> for a platform registry: address it by <code>name</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -176,8 +176,7 @@ public final class SkillRegistryResponse {
     }
 
     /**
-     * Slug. Immutable once created: it is the CR name and the in-pod mount directory, so renaming
-     * would move every attached workstation's path.
+     * Slug. Immutable once created.
      *
      * @return the value, never null
      */
@@ -196,8 +195,7 @@ public final class SkillRegistryResponse {
     }
 
     /**
-     * Bumped on every mutation; stamped onto the projected CR so the operator can tell a real
-     * change from a re-apply.
+     * Raised on every change of the registry.
      *
      * @return the value, never null
      */
@@ -400,7 +398,7 @@ public final class SkillRegistryResponse {
         }
 
         /**
-         * <code>null</code> for a platform registry (no DB row; address it by <code>name</code>).
+         * <code>null</code> for a platform registry: address it by <code>name</code>.
          *
          * @param id the value, null to send an explicit {@code null}
          * @return this builder
@@ -411,8 +409,7 @@ public final class SkillRegistryResponse {
         }
 
         /**
-         * Slug. Immutable once created: it is the CR name and the in-pod mount directory, so
-         * renaming would move every attached workstation's path.
+         * Slug. Immutable once created.
          *
          * @param name the value
          * @return this builder
@@ -435,8 +432,7 @@ public final class SkillRegistryResponse {
         }
 
         /**
-         * Bumped on every mutation; stamped onto the projected CR so the operator can tell a real
-         * change from a re-apply.
+         * Raised on every change of the registry.
          *
          * @param revision the value
          * @return this builder

@@ -14,10 +14,6 @@ import java.util.Objects;
  * model the organization serves on Hyperfluid, reached through its LLM gateway with a key minted
  * for the run. The kind is declared, never sniffed from the value.
  *
- * <p>The two Anthropic kinds served the retired <code>claudeCode</code> engine. Like it, they are
- * read and never written: settings naming one are refused, and a CR or a row an earlier release
- * stored still parses.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

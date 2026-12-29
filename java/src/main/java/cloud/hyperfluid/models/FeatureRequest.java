@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A product (an [<code>OrgFeature</code>]) the organization does not have yet.
+ * A product (an <code>OrgFeature</code>) the organization does not have yet.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

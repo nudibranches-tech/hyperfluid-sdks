@@ -126,9 +126,8 @@ public final class ContainerAppPodInfo {
     /**
      * Name of the container <code>status_reason</code>/<code>status_message</code> describe, when
      * it names an init container specifically (e.g. <code>Init:0/1</code> surfaces as "blocked on
-     * init container <code>bootstrap-oidc</code>" rather than a bare phase). <code>None</code> when
-     * the app has no init containers, every init container has already completed, or the pod is
-     * ready.
+     * init container <code>bootstrap-oidc</code>" rather than a bare phase). Absent when the app
+     * has no init containers, every init container has already completed, or the pod is ready.
      *
      * @return the value, empty when unset or null
      */
@@ -138,9 +137,7 @@ public final class ContainerAppPodInfo {
 
     /**
      * Every container this pod actually has, app container first then init containers in declared
-     * order (<code>pod_container_names</code>). The log-picker UI builds its options from here, not
-     * from the CRD's current spec, so an older or newer pod mid-rollout only ever offers containers
-     * it really has.
+     * order (<code>pod_container_names</code>).
      *
      * @return the value, never null
      */
@@ -216,7 +213,7 @@ public final class ContainerAppPodInfo {
 
     /**
      * True = still starting up (no readiness verdict yet, e.g. ContainerCreating /
-     * PodInitializing); False = container running but probe actively failing / unready; None when
+     * PodInitializing); False = container running but probe actively failing / unready; absent when
      * <code>ready == true</code>.
      *
      * @return the value, empty when unset or null
@@ -227,7 +224,7 @@ public final class ContainerAppPodInfo {
 
     /**
      * Longer human-readable explanation (waiting.message / prior-termination detail /
-     * Ready-condition message). None when <code>ready == true</code>.
+     * Ready-condition message). Absent when <code>ready == true</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -237,7 +234,7 @@ public final class ContainerAppPodInfo {
 
     /**
      * Short, machine-ish reason a non-ready instance is unhealthy, e.g. "ContainerCreating",
-     * "CrashLoopBackOff", "ImagePullBackOff", "ContainersNotReady". None when <code>ready == true
+     * "CrashLoopBackOff", "ImagePullBackOff", "ContainersNotReady". Absent when <code>ready == true
      * </code>.
      *
      * @return the value, empty when unset or null
@@ -360,9 +357,9 @@ public final class ContainerAppPodInfo {
         /**
          * Name of the container <code>status_reason</code>/<code>status_message</code> describe,
          * when it names an init container specifically (e.g. <code>Init:0/1</code> surfaces as
-         * "blocked on init container <code>bootstrap-oidc</code>" rather than a bare phase). <code>
-         * None</code> when the app has no init containers, every init container has already
-         * completed, or the pod is ready.
+         * "blocked on init container <code>bootstrap-oidc</code>" rather than a bare phase). Absent
+         * when the app has no init containers, every init container has already completed, or the
+         * pod is ready.
          *
          * @param blockingContainer the value, null to send an explicit {@code null}
          * @return this builder
@@ -374,9 +371,7 @@ public final class ContainerAppPodInfo {
 
         /**
          * Every container this pod actually has, app container first then init containers in
-         * declared order (<code>pod_container_names</code>). The log-picker UI builds its options
-         * from here, not from the CRD's current spec, so an older or newer pod mid-rollout only
-         * ever offers containers it really has.
+         * declared order (<code>pod_container_names</code>).
          *
          * @param containers the value
          * @return this builder
@@ -482,7 +477,7 @@ public final class ContainerAppPodInfo {
 
         /**
          * True = still starting up (no readiness verdict yet, e.g. ContainerCreating /
-         * PodInitializing); False = container running but probe actively failing / unready; None
+         * PodInitializing); False = container running but probe actively failing / unready; absent
          * when <code>ready == true</code>.
          *
          * @param starting the value, null to send an explicit {@code null}
@@ -495,7 +490,7 @@ public final class ContainerAppPodInfo {
 
         /**
          * Longer human-readable explanation (waiting.message / prior-termination detail /
-         * Ready-condition message). None when <code>ready == true</code>.
+         * Ready-condition message). Absent when <code>ready == true</code>.
          *
          * @param statusMessage the value, null to send an explicit {@code null}
          * @return this builder
@@ -507,7 +502,7 @@ public final class ContainerAppPodInfo {
 
         /**
          * Short, machine-ish reason a non-ready instance is unhealthy, e.g. "ContainerCreating",
-         * "CrashLoopBackOff", "ImagePullBackOff", "ContainersNotReady". None when <code>
+         * "CrashLoopBackOff", "ImagePullBackOff", "ContainersNotReady". Absent when <code>
          * ready == true</code>.
          *
          * @param statusReason the value, null to send an explicit {@code null}

@@ -118,7 +118,7 @@ public final class McpToolCallLog {
     }
 
     /**
-     * The signed-in user's Keycloak subject.
+     * The signed-in user's identity subject.
      *
      * @return the value, never null
      */
@@ -323,7 +323,7 @@ public final class McpToolCallLog {
         private Builder() {}
 
         /**
-         * The signed-in user's Keycloak subject.
+         * The signed-in user's identity subject.
          *
          * @param actor the value
          * @return this builder

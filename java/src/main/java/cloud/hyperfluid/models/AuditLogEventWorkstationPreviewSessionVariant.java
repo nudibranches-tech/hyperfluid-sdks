@@ -18,9 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A preview session was opened into a workstation while the organization was in audit mode with
- * <code>PreviewPosture::Record</code>. Records that an unrecorded interactive channel was
- * available, and for how long, which is the fact a reviewer needs even without its contents.
+ * A preview session was opened into a workstation while the organization was in audit mode. It
+ * records that an unrecorded interactive channel was available, and for how long.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

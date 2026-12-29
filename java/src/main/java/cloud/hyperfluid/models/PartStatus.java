@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What one part of a logs answer holds (ADR-0064 §4.1).
+ * What one part of a logs answer holds.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

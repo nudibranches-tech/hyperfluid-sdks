@@ -21,8 +21,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Audit payload for an edge of the network map that was cut or restored (#5723), by an organization
- * member from the console or a platform administrator from the cockpit.
+ * Audit payload for an edge of the network map that was cut or restored, by an organization member
+ * from the console or a platform administrator from the cockpit.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -202,7 +202,7 @@ public final class NetworkEdgeAuditLog {
     }
 
     /**
-     * The destination port, <code>None</code> for a protocol without one.
+     * The destination port, absent for a protocol without one.
      *
      * @return the value, empty when unset or null
      */
@@ -455,7 +455,7 @@ public final class NetworkEdgeAuditLog {
         }
 
         /**
-         * The destination port, <code>None</code> for a protocol without one.
+         * The destination port, absent for a protocol without one.
          *
          * @param port the value, null to send an explicit {@code null}
          * @return this builder

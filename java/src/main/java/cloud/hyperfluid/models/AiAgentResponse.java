@@ -198,7 +198,7 @@ public final class AiAgentResponse {
     }
 
     /**
-     * The chat channels may drive general <code>hfctl</code> (ADR-0058 §3).
+     * The chat channels may drive general <code>hfctl</code>.
      *
      * @return the value, empty when unset
      */
@@ -370,16 +370,6 @@ public final class AiAgentResponse {
 
     /**
      * This agent's URL-safe identifier: its display name, slugified.
-     *
-     * <p>Exposed because <code>subagent_of</code> is resolved against this value, so a caller
-     * attaching a capability to this agent needs the identifier the platform will look for. The
-     * alternative — re-implementing <code>slugify</code> in the caller — puts that rule in two
-     * languages, and a disagreement between them leaves a capability waiting forever for a parent
-     * that does not exist.
-     *
-     * <p>Named <code>slug</code> rather than after the object it happens to name: an external API
-     * should not teach a caller the platform's internals, and the value is a slug whatever stores
-     * it (review on #3485).
      *
      * @return the value, never null
      */
@@ -623,7 +613,7 @@ public final class AiAgentResponse {
         private Builder() {}
 
         /**
-         * The chat channels may drive general <code>hfctl</code> (ADR-0058 §3).
+         * The chat channels may drive general <code>hfctl</code>.
          *
          * @param allowPlatformTools the value
          * @return this builder
@@ -875,16 +865,6 @@ public final class AiAgentResponse {
 
         /**
          * This agent's URL-safe identifier: its display name, slugified.
-         *
-         * <p>Exposed because <code>subagent_of</code> is resolved against this value, so a caller
-         * attaching a capability to this agent needs the identifier the platform will look for. The
-         * alternative — re-implementing <code>slugify</code> in the caller — puts that rule in two
-         * languages, and a disagreement between them leaves a capability waiting forever for a
-         * parent that does not exist.
-         *
-         * <p>Named <code>slug</code> rather than after the object it happens to name: an external
-         * API should not teach a caller the platform's internals, and the value is a slug whatever
-         * stores it (review on #3485).
          *
          * @param slug the value
          * @return this builder

@@ -22,13 +22,9 @@ import java.util.Optional;
 /**
  * Audit payload for a cockpit mutation. <code>actor</code> is the platform admin's validated token
  * subject (<code>sub</code>); the email, when the token carries one, is beside it in <code>
- * actor_email</code>. Rows written before <code>actor_email</code> existed hold the email (or the
- * subject) in <code>actor</code> and no <code>actor_email</code>, and so do the rows of the
- * internal CVE policy routes until #5896; <code>action</code> is a stable machine key (<code>
- * quota_profile_assigned</code>, <code>custom_limits_updated</code>, <code>feature_override_set
- * </code>, <code>feature_override_cleared</code>); <code>details</code> carries the action-specific
- * payload as string key/values (new plan slug, the limits written, the flag…) — stringly-typed so
- * the event enum keeps its <code>Eq</code> derive.
+ * actor_email</code>. <code>action</code> is a stable machine key (<code>quota_profile_assigned
+ * </code>, <code>custom_limits_updated</code>, <code>feature_override_set</code>, <code>
+ * feature_override_cleared</code>); <code>details</code> carries the values that go with it.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

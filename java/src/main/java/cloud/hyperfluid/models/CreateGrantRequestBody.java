@@ -129,8 +129,8 @@ public final class CreateGrantRequestBody {
     }
 
     /**
-     * Optional exact-resource anchor: the immutable DB id of the one resource this grant targets.
-     * Set it (with <code>scope_path</code> = that resource's exact path, no wildcard) for a grant
+     * Optional exact-resource anchor: the immutable id of the one resource this grant targets. Set
+     * it (with <code>scope_path</code> = that resource's exact path, no wildcard) for a grant
      * managed from the resource itself — it then survives a slug rename and is cascade-removed when
      * the resource is deleted. Omit for a path/pattern grant.
      *
@@ -279,9 +279,9 @@ public final class CreateGrantRequestBody {
         }
 
         /**
-         * Optional exact-resource anchor: the immutable DB id of the one resource this grant
-         * targets. Set it (with <code>scope_path</code> = that resource's exact path, no wildcard)
-         * for a grant managed from the resource itself — it then survives a slug rename and is
+         * Optional exact-resource anchor: the immutable id of the one resource this grant targets.
+         * Set it (with <code>scope_path</code> = that resource's exact path, no wildcard) for a
+         * grant managed from the resource itself — it then survives a slug rename and is
          * cascade-removed when the resource is deleted. Omit for a path/pattern grant.
          *
          * @param resourceUuid the value, null to send an explicit {@code null}

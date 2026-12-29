@@ -6,6 +6,8 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.AbortMultipartUploadRequest;
 import cloud.hyperfluid.models.ArchiveExportRequest;
 import cloud.hyperfluid.models.ArchiveImportRequest;
+import cloud.hyperfluid.models.ArchivePartUrls;
+import cloud.hyperfluid.models.ArchiveTransitInfo;
 import cloud.hyperfluid.models.BucketArchiveOperation;
 import cloud.hyperfluid.models.BucketCredentials;
 import cloud.hyperfluid.models.BucketLifecycleResponse;
@@ -21,6 +23,8 @@ import cloud.hyperfluid.models.PrepareArchiveImportResponse;
 import cloud.hyperfluid.models.SetBucketLifecycleRequest;
 import cloud.hyperfluid.models.SetBucketObjectLockRequest;
 import cloud.hyperfluid.models.SetBucketVersioningRequest;
+import cloud.hyperfluid.models.SignArchivePartUrlsRequest;
+import cloud.hyperfluid.models.TransferObjectsRequest;
 
 import java.util.List;
 import java.util.UUID;
@@ -38,6 +42,8 @@ public final class BucketsAsync {
 
     private final BucketsObjectsAsync objects;
 
+    private final BucketsTagsAsync tags;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -50,6 +56,8 @@ public final class BucketsAsync {
         this.archiveOperations = new BucketsArchiveOperationsAsync(sync.archiveOperations());
 
         this.objects = new BucketsObjectsAsync(sync.objects());
+
+        this.tags = new BucketsTagsAsync(sync.tags());
     }
 
     /**
@@ -77,6 +85,15 @@ public final class BucketsAsync {
      */
     public BucketsObjectsAsync objects() {
         return objects;
+    }
+
+    /**
+     * The {@code tags} operations.
+     *
+     * @return the operations
+     */
+    public BucketsTagsAsync tags() {
+        return tags;
     }
 
     /**
@@ -188,7 +205,20 @@ public final class BucketsAsync {
      * @return the response body, once received
      */
     public CompletableFuture<Void> delete(final UUID harborId, final String bucketName) {
-        return delete(harborId, bucketName, RequestOptions.none());
+        return delete(harborId, bucketName, BucketsDeleteOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> delete(
+            final UUID harborId, final String bucketName, final BucketsDeleteOptions options) {
+        return delete(harborId, bucketName, options, RequestOptions.none());
     }
 
     /**
@@ -201,7 +231,24 @@ public final class BucketsAsync {
      */
     public CompletableFuture<Void> delete(
             final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-        return sync.exchangeDelete(harborId, bucketName, requestOptions).sendAsync();
+        return delete(harborId, bucketName, BucketsDeleteOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> delete(
+            final UUID harborId,
+            final String bucketName,
+            final BucketsDeleteOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeDelete(harborId, bucketName, options, requestOptions).sendAsync();
     }
 
     /**
@@ -380,6 +427,47 @@ public final class BucketsAsync {
     }
 
     /**
+     * Sign parts of a transit upload again. A part URL lives 15 minutes, so an upload that lasts
+     * longer asks for the next ones as it goes: the caller is authorized anew each time, on their
+     * own open reservation, and every URL still signs the length the size declared at prepare gives
+     * it.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param signArchivePartUrlsRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<ArchivePartUrls> archiveImportPartUrls(
+            final UUID harborId,
+            final String bucketName,
+            final SignArchivePartUrlsRequest signArchivePartUrlsRequest) {
+        return archiveImportPartUrls(
+                harborId, bucketName, signArchivePartUrlsRequest, RequestOptions.none());
+    }
+
+    /**
+     * Sign parts of a transit upload again. A part URL lives 15 minutes, so an upload that lasts
+     * longer asks for the next ones as it goes: the caller is authorized anew each time, on their
+     * own open reservation, and every URL still signs the length the size declared at prepare gives
+     * it.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param signArchivePartUrlsRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ArchivePartUrls> archiveImportPartUrls(
+            final UUID harborId,
+            final String bucketName,
+            final SignArchivePartUrlsRequest signArchivePartUrlsRequest,
+            final RequestOptions requestOptions) {
+        return sync.exchangeArchiveImportPartUrls(
+                        harborId, bucketName, signArchivePartUrlsRequest, requestOptions)
+                .sendAsync();
+    }
+
+    /**
      * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare}.
      *
      * @param harborId the {@code harbor_id} path parameter
@@ -415,14 +503,72 @@ public final class BucketsAsync {
     }
 
     /**
-     * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
-     * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set on
-     * this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced. Requires
-     * <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than <code>
-     * bucket:read</code>, which only gates metadata.
+     * Release a transit upload reservation whose upload or import failed, by the <code>
+     * upload_operation_id</code> prepare returned: the creator's slot is free at once rather than
+     * two hours later, and what was uploaded is removed.
      *
-     * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured, not
-     * recreated, so a repeat call returns the SAME credential until it is rotated or revoked.
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param uploadOperationId the {@code upload_operation_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteArchiveImportUpload(
+            final UUID harborId, final String bucketName, final UUID uploadOperationId) {
+        return deleteArchiveImportUpload(
+                harborId, bucketName, uploadOperationId, RequestOptions.none());
+    }
+
+    /**
+     * Release a transit upload reservation whose upload or import failed, by the <code>
+     * upload_operation_id</code> prepare returned: the creator's slot is free at once rather than
+     * two hours later, and what was uploaded is removed.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param uploadOperationId the {@code upload_operation_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteArchiveImportUpload(
+            final UUID harborId,
+            final String bucketName,
+            final UUID uploadOperationId,
+            final RequestOptions requestOptions) {
+        return sync.exchangeDeleteArchiveImportUpload(
+                        harborId, bucketName, uploadOperationId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<ArchiveTransitInfo> archiveTransit(
+            final UUID harborId, final String bucketName) {
+        return archiveTransit(harborId, bucketName, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ArchiveTransitInfo> archiveTransit(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        return sync.exchangeArchiveTransit(harborId, bucketName, requestOptions).sendAsync();
+    }
+
+    /**
+     * Returns an S3 key that reads and writes this one bucket. Requires <code>
+     * bucket:credentials_read</code> (Owner tier), not only <code>bucket:read</code>.
+     *
+     * <p>Idempotent: a repeat call returns the same credential until it is rotated or revoked.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
@@ -434,14 +580,10 @@ public final class BucketsAsync {
     }
 
     /**
-     * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
-     * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set on
-     * this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced. Requires
-     * <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than <code>
-     * bucket:read</code>, which only gates metadata.
+     * Returns an S3 key that reads and writes this one bucket. Requires <code>
+     * bucket:credentials_read</code> (Owner tier), not only <code>bucket:read</code>.
      *
-     * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured, not
-     * recreated, so a repeat call returns the SAME credential until it is rotated or revoked.
+     * <p>Idempotent: a repeat call returns the same credential until it is rotated or revoked.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
@@ -609,31 +751,38 @@ public final class BucketsAsync {
     }
 
     /**
-     * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with it
-     * unavailable (a create-time tag set the zone refused) the setting is removed altogether, so
-     * the bucket's other changes stop waiting on it.
+     * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers}.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
+     * @param transferObjectsRequest the request body
      * @return the response body, once received
      */
-    public CompletableFuture<Void> deleteTags(final UUID harborId, final String bucketName) {
-        return deleteTags(harborId, bucketName, RequestOptions.none());
+    public CompletableFuture<BucketArchiveOperation> createObjectTransfer(
+            final UUID harborId,
+            final String bucketName,
+            final TransferObjectsRequest transferObjectsRequest) {
+        return createObjectTransfer(
+                harborId, bucketName, transferObjectsRequest, RequestOptions.none());
     }
 
     /**
-     * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with it
-     * unavailable (a create-time tag set the zone refused) the setting is removed altogether, so
-     * the bucket's other changes stop waiting on it.
+     * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers}.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
+     * @param transferObjectsRequest the request body
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
      */
-    public CompletableFuture<Void> deleteTags(
-            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-        return sync.exchangeDeleteTags(harborId, bucketName, requestOptions).sendAsync();
+    public CompletableFuture<BucketArchiveOperation> createObjectTransfer(
+            final UUID harborId,
+            final String bucketName,
+            final TransferObjectsRequest transferObjectsRequest,
+            final RequestOptions requestOptions) {
+        return sync.exchangeCreateObjectTransfer(
+                        harborId, bucketName, transferObjectsRequest, requestOptions)
+                .sendAsync();
     }
 
     /**
@@ -720,6 +869,15 @@ public final class BucketsAsync {
          */
         public BucketsObjectsAsync.WithRawResponse objects() {
             return BucketsAsync.this.objects.withRawResponse();
+        }
+
+        /**
+         * The {@code tags} operations.
+         *
+         * @return the operations
+         */
+        public BucketsTagsAsync.WithRawResponse tags() {
+            return BucketsAsync.this.tags.withRawResponse();
         }
 
         /**
@@ -833,7 +991,20 @@ public final class BucketsAsync {
          */
         public CompletableFuture<ApiResponse<Void>> delete(
                 final UUID harborId, final String bucketName) {
-            return delete(harborId, bucketName, RequestOptions.none());
+            return delete(harborId, bucketName, BucketsDeleteOptions.none(), RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> delete(
+                final UUID harborId, final String bucketName, final BucketsDeleteOptions options) {
+            return delete(harborId, bucketName, options, RequestOptions.none());
         }
 
         /**
@@ -846,7 +1017,25 @@ public final class BucketsAsync {
          */
         public CompletableFuture<ApiResponse<Void>> delete(
                 final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-            return sync.exchangeDelete(harborId, bucketName, requestOptions).sendRawAsync();
+            return delete(harborId, bucketName, BucketsDeleteOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> delete(
+                final UUID harborId,
+                final String bucketName,
+                final BucketsDeleteOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeDelete(harborId, bucketName, options, requestOptions)
+                    .sendRawAsync();
         }
 
         /**
@@ -1025,6 +1214,47 @@ public final class BucketsAsync {
         }
 
         /**
+         * Sign parts of a transit upload again. A part URL lives 15 minutes, so an upload that
+         * lasts longer asks for the next ones as it goes: the caller is authorized anew each time,
+         * on their own open reservation, and every URL still signs the length the size declared at
+         * prepare gives it.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param signArchivePartUrlsRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ArchivePartUrls>> archiveImportPartUrls(
+                final UUID harborId,
+                final String bucketName,
+                final SignArchivePartUrlsRequest signArchivePartUrlsRequest) {
+            return archiveImportPartUrls(
+                    harborId, bucketName, signArchivePartUrlsRequest, RequestOptions.none());
+        }
+
+        /**
+         * Sign parts of a transit upload again. A part URL lives 15 minutes, so an upload that
+         * lasts longer asks for the next ones as it goes: the caller is authorized anew each time,
+         * on their own open reservation, and every URL still signs the length the size declared at
+         * prepare gives it.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param signArchivePartUrlsRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ArchivePartUrls>> archiveImportPartUrls(
+                final UUID harborId,
+                final String bucketName,
+                final SignArchivePartUrlsRequest signArchivePartUrlsRequest,
+                final RequestOptions requestOptions) {
+            return sync.exchangeArchiveImportPartUrls(
+                            harborId, bucketName, signArchivePartUrlsRequest, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
          * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare}.
          *
          * @param harborId the {@code harbor_id} path parameter
@@ -1060,15 +1290,72 @@ public final class BucketsAsync {
         }
 
         /**
-         * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
-         * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set
-         * on this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced.
-         * Requires <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than
-         * <code>bucket:read</code>, which only gates metadata.
+         * Release a transit upload reservation whose upload or import failed, by the <code>
+         * upload_operation_id</code> prepare returned: the creator's slot is free at once rather
+         * than two hours later, and what was uploaded is removed.
          *
-         * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured,
-         * not recreated, so a repeat call returns the SAME credential until it is rotated or
-         * revoked.
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param uploadOperationId the {@code upload_operation_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteArchiveImportUpload(
+                final UUID harborId, final String bucketName, final UUID uploadOperationId) {
+            return deleteArchiveImportUpload(
+                    harborId, bucketName, uploadOperationId, RequestOptions.none());
+        }
+
+        /**
+         * Release a transit upload reservation whose upload or import failed, by the <code>
+         * upload_operation_id</code> prepare returned: the creator's slot is free at once rather
+         * than two hours later, and what was uploaded is removed.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param uploadOperationId the {@code upload_operation_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteArchiveImportUpload(
+                final UUID harborId,
+                final String bucketName,
+                final UUID uploadOperationId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeDeleteArchiveImportUpload(
+                            harborId, bucketName, uploadOperationId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ArchiveTransitInfo>> archiveTransit(
+                final UUID harborId, final String bucketName) {
+            return archiveTransit(harborId, bucketName, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ArchiveTransitInfo>> archiveTransit(
+                final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+            return sync.exchangeArchiveTransit(harborId, bucketName, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * Returns an S3 key that reads and writes this one bucket. Requires <code>
+         * bucket:credentials_read</code> (Owner tier), not only <code>bucket:read</code>.
+         *
+         * <p>Idempotent: a repeat call returns the same credential until it is rotated or revoked.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
@@ -1080,15 +1367,10 @@ public final class BucketsAsync {
         }
 
         /**
-         * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
-         * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set
-         * on this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced.
-         * Requires <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than
-         * <code>bucket:read</code>, which only gates metadata.
+         * Returns an S3 key that reads and writes this one bucket. Requires <code>
+         * bucket:credentials_read</code> (Owner tier), not only <code>bucket:read</code>.
          *
-         * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured,
-         * not recreated, so a repeat call returns the SAME credential until it is rotated or
-         * revoked.
+         * <p>Idempotent: a repeat call returns the same credential until it is rotated or revoked.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
@@ -1262,32 +1544,38 @@ public final class BucketsAsync {
         }
 
         /**
-         * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with
-         * it unavailable (a create-time tag set the zone refused) the setting is removed
-         * altogether, so the bucket's other changes stop waiting on it.
+         * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers}.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
+         * @param transferObjectsRequest the request body
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<Void>> deleteTags(
-                final UUID harborId, final String bucketName) {
-            return deleteTags(harborId, bucketName, RequestOptions.none());
+        public CompletableFuture<ApiResponse<BucketArchiveOperation>> createObjectTransfer(
+                final UUID harborId,
+                final String bucketName,
+                final TransferObjectsRequest transferObjectsRequest) {
+            return createObjectTransfer(
+                    harborId, bucketName, transferObjectsRequest, RequestOptions.none());
         }
 
         /**
-         * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with
-         * it unavailable (a create-time tag set the zone refused) the setting is removed
-         * altogether, so the bucket's other changes stop waiting on it.
+         * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers}.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
+         * @param transferObjectsRequest the request body
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<Void>> deleteTags(
-                final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-            return sync.exchangeDeleteTags(harborId, bucketName, requestOptions).sendRawAsync();
+        public CompletableFuture<ApiResponse<BucketArchiveOperation>> createObjectTransfer(
+                final UUID harborId,
+                final String bucketName,
+                final TransferObjectsRequest transferObjectsRequest,
+                final RequestOptions requestOptions) {
+            return sync.exchangeCreateObjectTransfer(
+                            harborId, bucketName, transferObjectsRequest, requestOptions)
+                    .sendRawAsync();
         }
 
         /**

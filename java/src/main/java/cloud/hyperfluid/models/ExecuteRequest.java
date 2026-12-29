@@ -39,6 +39,9 @@ public final class ExecuteRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<UUID> queryId = JsonField.missing();
 
+    @JsonProperty("read_only")
+    private Boolean readOnly;
+
     @JsonProperty("sql")
     private String sql;
 
@@ -54,6 +57,7 @@ public final class ExecuteRequest {
         this.dataDockId = builder.dataDockId;
         this.limit = builder.limit;
         this.queryId = builder.queryId;
+        this.readOnly = builder.readOnly;
         this.sql = builder.sql;
         this.timeoutSeconds = builder.timeoutSeconds;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -78,6 +82,7 @@ public final class ExecuteRequest {
         builder.dataDockId = dataDockId;
         builder.limit = limit;
         builder.queryId = queryId;
+        builder.readOnly = readOnly;
         builder.sql = sql;
         builder.timeoutSeconds = timeoutSeconds;
         builder.additionalProperties.putAll(additionalProperties);
@@ -110,6 +115,17 @@ public final class ExecuteRequest {
      */
     public Optional<UUID> queryId() {
         return queryId.asOptional();
+    }
+
+    /**
+     * Refuse the statement with a 400 unless it only reads (<code>SELECT</code>, <code>WITH</code>,
+     * <code>VALUES</code>, <code>TABLE</code>, <code>SHOW</code>, <code>DESCRIBE</code>, <code>
+     * EXPLAIN</code>). Nothing runs then.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> readOnly() {
+        return Optional.ofNullable(readOnly);
     }
 
     /**
@@ -163,6 +179,7 @@ public final class ExecuteRequest {
         return Objects.equals(dataDockId, that.dataDockId)
                 && Objects.equals(limit, that.limit)
                 && Objects.equals(queryId, that.queryId)
+                && Objects.equals(readOnly, that.readOnly)
                 && Objects.equals(sql, that.sql)
                 && Objects.equals(timeoutSeconds, that.timeoutSeconds)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -170,7 +187,8 @@ public final class ExecuteRequest {
 
     @Override
     public int hashCode() {
-        return Objects.hash(dataDockId, limit, queryId, sql, timeoutSeconds, additionalProperties);
+        return Objects.hash(
+                dataDockId, limit, queryId, readOnly, sql, timeoutSeconds, additionalProperties);
     }
 
     @Override
@@ -182,6 +200,8 @@ public final class ExecuteRequest {
                 + limit
                 + ", queryId="
                 + queryId
+                + ", readOnly="
+                + readOnly
                 + ", sql="
                 + sql
                 + ", timeoutSeconds="
@@ -196,6 +216,7 @@ public final class ExecuteRequest {
         private UUID dataDockId;
         private JsonField<Long> limit = JsonField.missing();
         private JsonField<UUID> queryId = JsonField.missing();
+        private Boolean readOnly;
         private String sql;
         private JsonField<Long> timeoutSeconds = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -233,6 +254,19 @@ public final class ExecuteRequest {
          */
         public Builder queryId(UUID queryId) {
             this.queryId = JsonField.ofNullable(queryId);
+            return this;
+        }
+
+        /**
+         * Refuse the statement with a 400 unless it only reads (<code>SELECT</code>, <code>WITH
+         * </code>, <code>VALUES</code>, <code>TABLE</code>, <code>SHOW</code>, <code>DESCRIBE
+         * </code>, <code>EXPLAIN</code>). Nothing runs then.
+         *
+         * @param readOnly the value
+         * @return this builder
+         */
+        public Builder readOnly(Boolean readOnly) {
+            this.readOnly = readOnly;
             return this;
         }
 

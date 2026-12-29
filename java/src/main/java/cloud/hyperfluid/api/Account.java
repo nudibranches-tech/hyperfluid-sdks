@@ -7,6 +7,7 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.AccountOverview;
 import cloud.hyperfluid.models.AccountSession;
+import cloud.hyperfluid.models.ConnectedApp;
 import cloud.hyperfluid.models.RevokeSessionsResponse;
 import cloud.hyperfluid.models.UpdateAccountProfile;
 
@@ -73,8 +74,112 @@ public final class Account {
     }
 
     /**
-     * Unlink one of the caller's identity providers. Linking goes through Keycloak's <code>idp_link
-     * </code> action, which signs the user in at the provider.
+     * List the apps signed in as the caller or approved by them: <code>hfctl</code> and AI agents.
+     *
+     * @return the response body
+     */
+    public List<ConnectedApp> listUsersConnectedApps() {
+        return listUsersConnectedApps(RequestOptions.none());
+    }
+
+    /**
+     * List the apps signed in as the caller or approved by them: <code>hfctl</code> and AI agents.
+     *
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<ConnectedApp> listUsersConnectedApps(final RequestOptions requestOptions) {
+        return exchangeListUsersConnectedApps(requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<List<ConnectedApp>> exchangeListUsersConnectedApps(
+            final RequestOptions requestOptions) {
+        HttpUrl url =
+                client.newUrlBuilder().addPathSegments("api/v1/users/me/connected-apps").build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "503")
+                .options(requestOptions)
+                .returning(new TypeReference<List<ConnectedApp>>() {});
+    }
+
+    /**
+     * Disconnect an app everywhere it is signed in as the caller. Browsers stay signed in, and the
+     * app has to be approved again at its next sign-in.
+     *
+     * @param appId the {@code app_id} path parameter
+     */
+    public void disconnectMyApp(final String appId) {
+        disconnectMyApp(appId, RequestOptions.none());
+    }
+
+    /**
+     * Disconnect an app everywhere it is signed in as the caller. Browsers stay signed in, and the
+     * app has to be approved again at its next sign-in.
+     *
+     * @param appId the {@code app_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void disconnectMyApp(final String appId, final RequestOptions requestOptions) {
+        exchangeDisconnectMyApp(appId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<Void> exchangeDisconnectMyApp(
+            final String appId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(appId, "app_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/users/me/connected-apps")
+                        .addPathSegment(Utils.pathSegment("app_id", appId))
+                        .build();
+        return client.call("DELETE", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "503")
+                .options(requestOptions)
+                .returningNothing();
+    }
+
+    /**
+     * Sign an app out of one of the caller's sessions, unless something else is signed in through
+     * that session.
+     *
+     * @param appId the {@code app_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     */
+    public void deleteUserConnectedAppSession(final String appId, final String sessionId) {
+        deleteUserConnectedAppSession(appId, sessionId, RequestOptions.none());
+    }
+
+    /**
+     * Sign an app out of one of the caller's sessions, unless something else is signed in through
+     * that session.
+     *
+     * @param appId the {@code app_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void deleteUserConnectedAppSession(
+            final String appId, final String sessionId, final RequestOptions requestOptions) {
+        exchangeDeleteUserConnectedAppSession(appId, sessionId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<Void> exchangeDeleteUserConnectedAppSession(
+            final String appId, final String sessionId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(appId, "app_id");
+        Objects.requireNonNull(sessionId, "session_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/users/me/connected-apps")
+                        .addPathSegment(Utils.pathSegment("app_id", appId))
+                        .addPathSegments("sessions")
+                        .addPathSegment(Utils.pathSegment("session_id", sessionId))
+                        .build();
+        return client.call("DELETE", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "503")
+                .options(requestOptions)
+                .returningNothing();
+    }
+
+    /**
+     * Unlink one of the caller's identity providers.
      *
      * @param alias the {@code alias} path parameter
      */
@@ -83,8 +188,7 @@ public final class Account {
     }
 
     /**
-     * Unlink one of the caller's identity providers. Linking goes through Keycloak's <code>idp_link
-     * </code> action, which signs the user in at the provider.
+     * Unlink one of the caller's identity providers.
      *
      * @param alias the {@code alias} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -261,8 +365,82 @@ public final class Account {
         }
 
         /**
-         * Unlink one of the caller's identity providers. Linking goes through Keycloak's <code>
-         * idp_link</code> action, which signs the user in at the provider.
+         * List the apps signed in as the caller or approved by them: <code>hfctl</code> and AI
+         * agents.
+         *
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<ConnectedApp>> listUsersConnectedApps() {
+            return listUsersConnectedApps(RequestOptions.none());
+        }
+
+        /**
+         * List the apps signed in as the caller or approved by them: <code>hfctl</code> and AI
+         * agents.
+         *
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<ConnectedApp>> listUsersConnectedApps(
+                final RequestOptions requestOptions) {
+            return Account.this.exchangeListUsersConnectedApps(requestOptions).sendRaw();
+        }
+
+        /**
+         * Disconnect an app everywhere it is signed in as the caller. Browsers stay signed in, and
+         * the app has to be approved again at its next sign-in.
+         *
+         * @param appId the {@code app_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> disconnectMyApp(final String appId) {
+            return disconnectMyApp(appId, RequestOptions.none());
+        }
+
+        /**
+         * Disconnect an app everywhere it is signed in as the caller. Browsers stay signed in, and
+         * the app has to be approved again at its next sign-in.
+         *
+         * @param appId the {@code app_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> disconnectMyApp(
+                final String appId, final RequestOptions requestOptions) {
+            return Account.this.exchangeDisconnectMyApp(appId, requestOptions).sendRaw();
+        }
+
+        /**
+         * Sign an app out of one of the caller's sessions, unless something else is signed in
+         * through that session.
+         *
+         * @param appId the {@code app_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteUserConnectedAppSession(
+                final String appId, final String sessionId) {
+            return deleteUserConnectedAppSession(appId, sessionId, RequestOptions.none());
+        }
+
+        /**
+         * Sign an app out of one of the caller's sessions, unless something else is signed in
+         * through that session.
+         *
+         * @param appId the {@code app_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteUserConnectedAppSession(
+                final String appId, final String sessionId, final RequestOptions requestOptions) {
+            return Account.this
+                    .exchangeDeleteUserConnectedAppSession(appId, sessionId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Unlink one of the caller's identity providers.
          *
          * @param alias the {@code alias} path parameter
          * @return the status, headers and body
@@ -272,8 +450,7 @@ public final class Account {
         }
 
         /**
-         * Unlink one of the caller's identity providers. Linking goes through Keycloak's <code>
-         * idp_link</code> action, which signs the user in at the provider.
+         * Unlink one of the caller's identity providers.
          *
          * @param alias the {@code alias} path parameter
          * @param requestOptions headers, timeout and retries of this call

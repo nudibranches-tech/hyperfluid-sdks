@@ -138,7 +138,7 @@ public final class CreateDecisionScanPipelineRequest {
     }
 
     /**
-     * Per-model gateway URL, as in [<code>DecideStepConfig::url</code>].
+     * Per-model gateway URL, as in <code>url</code>.
      *
      * @return the value, never null
      */
@@ -292,7 +292,7 @@ public final class CreateDecisionScanPipelineRequest {
         }
 
         /**
-         * Per-model gateway URL, as in [<code>DecideStepConfig::url</code>].
+         * Per-model gateway URL, as in <code>url</code>.
          *
          * @param url the value
          * @return this builder

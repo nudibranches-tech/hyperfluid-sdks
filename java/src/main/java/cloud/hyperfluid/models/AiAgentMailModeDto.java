@@ -10,9 +10,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * How the mailbox is provisioned (ADR-0027 / PRD-006). <code>External</code> is the default: the
- * create-agent payload predating this field (or one that omits <code>mode</code>) keeps today's
- * bring-your-own behaviour.
+ * How the mailbox is provisioned. <code>External</code> is the default: the create-agent payload
+ * predating this field (or one that omits <code>mode</code>) keeps today's bring-your-own
+ * behaviour.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

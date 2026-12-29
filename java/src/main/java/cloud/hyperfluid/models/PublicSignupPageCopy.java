@@ -22,9 +22,6 @@ import java.util.Objects;
  * (<code>signup</code>, <code>invite</code>, <code>system</code>) and nested exactly like the
  * shipped locale files, so the SPA merges them in without mapping anything itself.
  *
- * <p>Only overridden keys appear. An empty <code>bundles</code> is the normal answer on a
- * deployment that never customised the copy.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

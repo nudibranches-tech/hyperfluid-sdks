@@ -22,8 +22,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Decision-specific serving options. Every field is an explicit override: absent means "the
- * platform resolves it at reconcile".
+ * Decision-specific serving options. Every field is an explicit override: an absent one takes the
+ * platform default.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

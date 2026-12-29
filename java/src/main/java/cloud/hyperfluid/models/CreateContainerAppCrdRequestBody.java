@@ -61,6 +61,10 @@ public final class CreateContainerAppCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("enabled")
     private Boolean enabled;
 
@@ -170,6 +174,7 @@ public final class CreateContainerAppCrdRequestBody {
         this.customDomains = Utils.copyList(builder.customDomains);
         this.customResources = builder.customResources;
         this.description = builder.description;
+        this.egress = builder.egress;
         this.enabled = builder.enabled;
         this.env = Utils.copyList(builder.env);
         this.exposeToInternet = builder.exposeToInternet;
@@ -225,6 +230,7 @@ public final class CreateContainerAppCrdRequestBody {
         builder.customDomains = Utils.mutableList(customDomains);
         builder.customResources = customResources;
         builder.description = description;
+        builder.egress = egress;
         builder.enabled = enabled;
         builder.env = Utils.mutableList(env);
         builder.exposeToInternet = exposeToInternet;
@@ -286,8 +292,8 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
-     * Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See [
-     * <code>BucketRefInput</code>].
+     * Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See
+     * <code>BucketRefInput</code>.
      *
      * @return the value, empty when unset
      */
@@ -315,7 +321,7 @@ public final class CreateContainerAppCrdRequestBody {
 
     /**
      * Bring-your-own custom domains. Each FQDN's apex must have a <code>Verified</code> <code>
-     * DomainVerification</code> for the operator to provision a route + cert; otherwise the
+     * DomainVerification</code> for the platform to provision a route + cert; otherwise the
      * per-domain status sits in <code>PendingVerification</code> until the user completes ownership
      * verification.
      *
@@ -344,6 +350,15 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
      * The {@code enabled} property.
      *
      * @return the value, never null
@@ -364,7 +379,7 @@ public final class CreateContainerAppCrdRequestBody {
     /**
      * Whether to create internet-facing routes (platform host route and custom-domain routes) for
      * this app. Defaults to <code>false</code> — new apps are private by default. When <code>false
-     * </code>, the operator keeps the ClusterIP Service so the app is still reachable in-cluster.
+     * </code>, the platform keeps the ClusterIP Service so the app is still reachable in-cluster.
      * Set to <code>true</code> to opt into a public endpoint explicitly.
      *
      * @return the value, empty when unset
@@ -489,10 +504,9 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
-     * Persistent volumes attached to the container. Each entry is reconciled into a <code>
-     * PersistentVolumeClaim</code> owned by the <code>ContainerApp</code>. Capped at 8 entries.
-     * PVCs are always <code>ReadWriteOnce</code>; <code>size</code> and <code>storageClass</code>
-     * are immutable after creation in v1 — volume expansion is not yet supported.
+     * Persistent volumes attached to the container. Capped at 8 entries. PVCs are always <code>
+     * ReadWriteOnce</code>; <code>size</code> and <code>storageClass</code> are immutable after
+     * creation in v1 — volume expansion is not yet supported.
      *
      * @return the value, empty when unset
      */
@@ -501,7 +515,7 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
-     * The placement group to run in (ADR-0070), <code>shared-pool</code> included: id from <code>
+     * The placement group to run in, <code>shared-pool</code> included: id from <code>
      * GET .../placement-groups?product=ContainerApp</code>. Absent takes the defaults, resolved by
      * the platform when the app is created and never written into the app. A group that does not
      * exist or that the organization may not use is refused with 422 <code>
@@ -516,7 +530,7 @@ public final class CreateContainerAppCrdRequestBody {
 
     /**
      * **Deprecated — use <code>ports</code>.** With <code>ports</code> omitted, it becomes the
-     * app's single <code>http</code> port; it is never written to the CR itself.
+     * app's single <code>http</code> port; it is never stored on the app itself.
      *
      * @return the value, empty when unset or null
      */
@@ -525,8 +539,8 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
-     * Port forwarding (ADR-0062): <code>true</code> lets principals holding <code>
-     * container_app:port_forward</code> on this app open tunnels to its TCP ports with <code>
+     * Port forwarding: <code>true</code> lets principals holding <code>container_app:port_forward
+     * </code> on this app open tunnels to its TCP ports with <code>
      * hfctl port-forward app/&lt;slug&gt; &lt;port&gt;</code>. Omit, or <code>false</code>, to keep
      * it off. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the
      * platform administrator keeps the <code>container_apps_port_forward</code> rule off.
@@ -599,7 +613,8 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
-     * Tags shown on the app: at most 20, none blank, each at most 64 characters.
+     * Tags shown on the app, under the platform tag rule: at most 20, none blank, each at most 64
+     * bytes, none reserved for the platform.
      *
      * @return the value, empty when unset
      */
@@ -653,6 +668,7 @@ public final class CreateContainerAppCrdRequestBody {
                 && Objects.equals(customDomains, that.customDomains)
                 && Objects.equals(customResources, that.customResources)
                 && Objects.equals(description, that.description)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(env, that.env)
                 && Objects.equals(exposeToInternet, that.exposeToInternet)
@@ -695,6 +711,7 @@ public final class CreateContainerAppCrdRequestBody {
                 customDomains,
                 customResources,
                 description,
+                egress,
                 enabled,
                 env,
                 exposeToInternet,
@@ -746,6 +763,8 @@ public final class CreateContainerAppCrdRequestBody {
                 + customResources
                 + ", description="
                 + description
+                + ", egress="
+                + egress
                 + ", enabled="
                 + enabled
                 + ", env="
@@ -816,6 +835,7 @@ public final class CreateContainerAppCrdRequestBody {
         private List<CustomDomainInput> customDomains;
         private JsonField<CustomResourceInput> customResources = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private Boolean enabled;
         private List<EnvVarInput> env;
         private Boolean exposeToInternet;
@@ -897,8 +917,8 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
-         * Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See [
-         * <code>BucketRefInput</code>].
+         * Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See
+         * <code>BucketRefInput</code>.
          *
          * @param bucketRefs the value
          * @return this builder
@@ -960,7 +980,7 @@ public final class CreateContainerAppCrdRequestBody {
 
         /**
          * Bring-your-own custom domains. Each FQDN's apex must have a <code>Verified</code> <code>
-         * DomainVerification</code> for the operator to provision a route + cert; otherwise the
+         * DomainVerification</code> for the platform to provision a route + cert; otherwise the
          * per-domain status sits in <code>PendingVerification</code> until the user completes
          * ownership verification.
          *
@@ -1010,6 +1030,17 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
          * The {@code enabled} property.
          *
          * @param enabled the value
@@ -1048,7 +1079,7 @@ public final class CreateContainerAppCrdRequestBody {
         /**
          * Whether to create internet-facing routes (platform host route and custom-domain routes)
          * for this app. Defaults to <code>false</code> — new apps are private by default. When
-         * <code>false</code>, the operator keeps the ClusterIP Service so the app is still
+         * <code>false</code>, the platform keeps the ClusterIP Service so the app is still
          * reachable in-cluster. Set to <code>true</code> to opt into a public endpoint explicitly.
          *
          * @param exposeToInternet the value
@@ -1242,10 +1273,9 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
-         * Persistent volumes attached to the container. Each entry is reconciled into a <code>
-         * PersistentVolumeClaim</code> owned by the <code>ContainerApp</code>. Capped at 8 entries.
-         * PVCs are always <code>ReadWriteOnce</code>; <code>size</code> and <code>storageClass
-         * </code> are immutable after creation in v1 — volume expansion is not yet supported.
+         * Persistent volumes attached to the container. Capped at 8 entries. PVCs are always <code>
+         * ReadWriteOnce</code>; <code>size</code> and <code>storageClass</code> are immutable after
+         * creation in v1 — volume expansion is not yet supported.
          *
          * @param persistence the value
          * @return this builder
@@ -1270,10 +1300,10 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
-         * The placement group to run in (ADR-0070), <code>shared-pool</code> included: id from
-         * <code>GET .../placement-groups?product=ContainerApp</code>. Absent takes the defaults,
-         * resolved by the platform when the app is created and never written into the app. A group
-         * that does not exist or that the organization may not use is refused with 422 <code>
+         * The placement group to run in, <code>shared-pool</code> included: id from <code>
+         * GET .../placement-groups?product=ContainerApp</code>. Absent takes the defaults, resolved
+         * by the platform when the app is created and never written into the app. A group that does
+         * not exist or that the organization may not use is refused with 422 <code>
          * PLACEMENT_GROUP_NOT_USABLE</code>; a volume that would land on storage not serving the
          * group with 422 <code>STORAGE_NOT_SERVING</code>.
          *
@@ -1287,7 +1317,7 @@ public final class CreateContainerAppCrdRequestBody {
 
         /**
          * **Deprecated — use <code>ports</code>.** With <code>ports</code> omitted, it becomes the
-         * app's single <code>http</code> port; it is never written to the CR itself.
+         * app's single <code>http</code> port; it is never stored on the app itself.
          *
          * @param port the value, null to send an explicit {@code null}
          * @return this builder
@@ -1298,7 +1328,7 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
-         * Port forwarding (ADR-0062): <code>true</code> lets principals holding <code>
+         * Port forwarding: <code>true</code> lets principals holding <code>
          * container_app:port_forward</code> on this app open tunnels to its TCP ports with <code>
          * hfctl port-forward app/&lt;slug&gt; &lt;port&gt;</code>. Omit, or <code>false</code>, to
          * keep it off. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code>
@@ -1418,7 +1448,8 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
-         * Tags shown on the app: at most 20, none blank, each at most 64 characters.
+         * Tags shown on the app, under the platform tag rule: at most 20, none blank, each at most
+         * 64 bytes, none reserved for the platform.
          *
          * @param tags the value
          * @return this builder

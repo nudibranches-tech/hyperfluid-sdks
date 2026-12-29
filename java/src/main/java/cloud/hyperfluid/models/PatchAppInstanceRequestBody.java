@@ -22,8 +22,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * PATCH body for updating an app instance's DB-only metadata. Does NOT touch the CRD — use <code>
- * PATCH .../crd</code> for spec changes (parameters).
+ * PATCH body for updating an app instance's display metadata. Use <code>PATCH .../crd</code> to
+ * change its parameters.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -84,7 +84,9 @@ public final class PatchAppInstanceRequestBody {
     }
 
     /**
-     * Replacement tag list. Pass an empty array to clear all tags.
+     * Replacement tag list, under the platform tag rule: at most 20, none blank, each at most 64
+     * bytes, none reserved for the platform. A tag already stored on the instance is accepted as it
+     * is. Pass an empty array to clear all tags.
      *
      * @return the value, empty when unset or null
      */
@@ -162,7 +164,9 @@ public final class PatchAppInstanceRequestBody {
         }
 
         /**
-         * Replacement tag list. Pass an empty array to clear all tags.
+         * Replacement tag list, under the platform tag rule: at most 20, none blank, each at most
+         * 64 bytes, none reserved for the platform. A tag already stored on the instance is
+         * accepted as it is. Pass an empty array to clear all tags.
          *
          * @param tags the value, null to send an explicit {@code null}
          * @return this builder

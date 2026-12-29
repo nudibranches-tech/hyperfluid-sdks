@@ -1,7 +1,6 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
-import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -24,6 +23,8 @@ import java.util.Optional;
 /**
  * Egress an environment's task pods are granted **on top of** the fixed platform baseline
  * (Execution API, object store, Bifrost, DNS). The baseline is not editable and never appears here.
+ * No host is named: what task pods reach outside the cluster is the items of the attached egress
+ * lists.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -37,13 +38,6 @@ public final class AirflowEgressRequest {
     @JsonProperty("allowlists")
     private List<String> allowlists;
 
-    @JsonProperty("fqdns")
-    private List<String> fqdns;
-
-    @JsonProperty("hosts")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<List<AirflowEgressHostRequest>> hosts = JsonField.missing();
-
     @JsonProperty("in_cluster")
     private List<AirflowInClusterLinkRequest> inCluster;
 
@@ -53,8 +47,6 @@ public final class AirflowEgressRequest {
 
     private AirflowEgressRequest(Builder builder) {
         this.allowlists = Utils.copyList(builder.allowlists);
-        this.fqdns = Utils.copyList(builder.fqdns);
-        this.hosts = builder.hosts.map(Utils::copyList);
         this.inCluster = Utils.copyList(builder.inCluster);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -76,47 +68,19 @@ public final class AirflowEgressRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.allowlists = Utils.mutableList(allowlists);
-        builder.fqdns = Utils.mutableList(fqdns);
-        builder.hosts = hosts.map(Utils::mutableList);
         builder.inCluster = Utils.mutableList(inCluster);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * Names of the harbor's egress allow-lists to attach — the same named lists dev workstations
-     * and CI runners attach, managed on the harbor's allow-lists screen. At most <code>
-     * MAX_ALLOWLISTS_PER_WORKLOAD</code>.
+     * Names of the environment's egress lists to attach — the same lists every other workload of
+     * the environment attaches.
      *
      * @return the value, empty when unset
      */
     public Optional<List<String>> allowlists() {
         return Optional.ofNullable(allowlists);
-    }
-
-    /**
-     * Public FQDNs task pods may reach on 443 (<code>example.com</code>, <code>*.example.org</code>
-     * ). No IP literals, no bare wildcards; at most <code>MAX_ALLOWLIST_FQDNS</code> entries.
-     *
-     * @return the value, empty when unset
-     */
-    public Optional<List<String>> fqdns() {
-        return Optional.ofNullable(fqdns);
-    }
-
-    /**
-     * Public hosts task pods may reach on explicit TCP ports (1 to 5 per host, at most
-     * `MAX_EGRESS_HOSTS` hosts). Each entry is refused with `400 egress host refused: `` when its
-     * host is not public, names a cluster service or a wildcard-IP DNS service, or a port is one of
-     * the abuse ports 25, 23, 135-139, 445, 3389 (the message names the port and why).
-     *
-     * <p>On a `PATCH`, **absent keeps** the environment's current entries (a client that predates
-     * the field never clears them) and `[]` clears them. On a create, absent means none.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<List<AirflowEgressHostRequest>> hosts() {
-        return hosts.asOptional();
     }
 
     /**
@@ -157,15 +121,13 @@ public final class AirflowEgressRequest {
         }
         AirflowEgressRequest that = (AirflowEgressRequest) o;
         return Objects.equals(allowlists, that.allowlists)
-                && Objects.equals(fqdns, that.fqdns)
-                && Objects.equals(hosts, that.hosts)
                 && Objects.equals(inCluster, that.inCluster)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(allowlists, fqdns, hosts, inCluster, additionalProperties);
+        return Objects.hash(allowlists, inCluster, additionalProperties);
     }
 
     @Override
@@ -173,10 +135,6 @@ public final class AirflowEgressRequest {
         return "AirflowEgressRequest{"
                 + "allowlists="
                 + allowlists
-                + ", fqdns="
-                + fqdns
-                + ", hosts="
-                + hosts
                 + ", inCluster="
                 + inCluster
                 + ", additionalProperties="
@@ -187,17 +145,14 @@ public final class AirflowEgressRequest {
     /** Builds {@link AirflowEgressRequest}. */
     public static final class Builder {
         private List<String> allowlists;
-        private List<String> fqdns;
-        private JsonField<List<AirflowEgressHostRequest>> hosts = JsonField.missing();
         private List<AirflowInClusterLinkRequest> inCluster;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * Names of the harbor's egress allow-lists to attach — the same named lists dev
-         * workstations and CI runners attach, managed on the harbor's allow-lists screen. At most
-         * <code>MAX_ALLOWLISTS_PER_WORKLOAD</code>.
+         * Names of the environment's egress lists to attach — the same lists every other workload
+         * of the environment attaches.
          *
          * @param allowlists the value
          * @return this builder
@@ -218,68 +173,6 @@ public final class AirflowEgressRequest {
                 this.allowlists = new ArrayList<>();
             }
             this.allowlists.add(item);
-            return this;
-        }
-
-        /**
-         * Public FQDNs task pods may reach on 443 (<code>example.com</code>, <code>*.example.org
-         * </code>). No IP literals, no bare wildcards; at most <code>MAX_ALLOWLIST_FQDNS</code>
-         * entries.
-         *
-         * @param fqdns the value
-         * @return this builder
-         */
-        public Builder fqdns(List<String> fqdns) {
-            this.fqdns = Utils.mutableList(fqdns);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code fqdns}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addFqdnsItem(String item) {
-            if (this.fqdns == null) {
-                this.fqdns = new ArrayList<>();
-            }
-            this.fqdns.add(item);
-            return this;
-        }
-
-        /**
-         * Public hosts task pods may reach on explicit TCP ports (1 to 5 per host, at most
-         * `MAX_EGRESS_HOSTS` hosts). Each entry is refused with `400 egress host refused: `` when
-         * its host is not public, names a cluster service or a wildcard-IP DNS service, or a port
-         * is one of the abuse ports 25, 23, 135-139, 445, 3389 (the message names the port and
-         * why).
-         *
-         * <p>On a `PATCH`, **absent keeps** the environment's current entries (a client that
-         * predates the field never clears them) and `[]` clears them. On a create, absent means
-         * none.
-         *
-         * @param hosts the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder hosts(List<AirflowEgressHostRequest> hosts) {
-            this.hosts = JsonField.ofNullable(Utils.mutableList(hosts));
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code hosts}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addHostsItem(AirflowEgressHostRequest item) {
-            List<AirflowEgressHostRequest> items = this.hosts.orNull();
-            if (items == null) {
-                items = new ArrayList<>();
-                this.hosts = JsonField.ofNullable(items);
-            }
-            items.add(item);
             return this;
         }
 

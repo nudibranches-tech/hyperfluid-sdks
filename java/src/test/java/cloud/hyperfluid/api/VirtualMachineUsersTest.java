@@ -83,6 +83,29 @@ class VirtualMachineUsersTest {
     }
 
     @Test
+    void updateOrganizationVirtualMachineUser() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"has_password\":false,\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"slug\":\"sample\",\"tags\":[\"sample\"],\"updated_at\":\"2024-03-15T10:30:45.123+02:00\",\"username\":\"sample\",\"virtual_machine_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}");
+        mock.client
+                .virtualMachineUsers()
+                .updateOrganizationVirtualMachineUser(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.PatchVirtualMachineUserRequestBody.class,
+                                "{}"));
+        assertEquals(
+                List.of(
+                        "PATCH"
+                            + " /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                mock.requests);
+    }
+
+    @Test
     void deleteOrganizationVirtualMachineUserCrd() throws Exception {
         PerseidMock mock = new PerseidMock(204, null, "");
         mock.client

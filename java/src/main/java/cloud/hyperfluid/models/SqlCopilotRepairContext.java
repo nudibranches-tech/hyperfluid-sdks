@@ -18,11 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Carries a previously-generated SQL statement back to the model along with why it didn't validate,
- * so the copilot can fix it instead of starting over. Constructed by the handler (not the frontend)
- * when a first generation fails <code>TinyQueryService::validate_sql</code> — there is no
- * user-facing "fix it" trigger yet, unlike the dashboards copilot's repair mode, but the shape
- * mirrors it so one is a small addition later.
+ * A SQL statement that failed and why, for the copilot to explain and fix instead of starting over.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -72,7 +68,7 @@ public final class SqlCopilotRepairContext {
     }
 
     /**
-     * The {@code error} property.
+     * The engine's error. Only its beginning is given to the model.
      *
      * @return the value, never null
      */
@@ -81,7 +77,7 @@ public final class SqlCopilotRepairContext {
     }
 
     /**
-     * The {@code sql} property.
+     * The statement that failed, at most 6000 characters.
      *
      * @return the value, never null
      */
@@ -148,7 +144,7 @@ public final class SqlCopilotRepairContext {
         private Builder() {}
 
         /**
-         * The {@code error} property.
+         * The engine's error. Only its beginning is given to the model.
          *
          * @param error the value
          * @return this builder
@@ -159,7 +155,7 @@ public final class SqlCopilotRepairContext {
         }
 
         /**
-         * The {@code sql} property.
+         * The statement that failed, at most 6000 characters.
          *
          * @param sql the value
          * @return this builder

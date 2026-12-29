@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * One foreign row: exactly what the operator publishes (D8), plus the verdict.
+ * One foreign row: exactly what the platform publishes, plus the verdict.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

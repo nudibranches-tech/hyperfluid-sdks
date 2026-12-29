@@ -24,15 +24,6 @@ import java.util.Optional;
 /**
  * OIDC authentication for a container app.
  *
- * <p>When present and <code>enabled</code>, the operator provisions an OIDC client in the harbor's
- * organization realm and injects its configuration into the pod as environment variables (<code>
- * OIDC_ISSUER_URL</code>, <code>OIDC_CLIENT_ID</code>, <code>OIDC_SCOPES</code>, and — for <code>
- * Confidential</code> clients — <code>OIDC_CLIENT_SECRET</code>). The container is responsible for
- * performing the OIDC flow itself against that config.
- *
- * <p>The provisioned client is deleted when the app is removed or when <code>enabled</code> flips
- * to false.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -116,7 +107,7 @@ public final class AuthSpec {
     }
 
     /**
-     * Whether the operator provisions an OIDC client for this app.
+     * Whether the platform provisions an OIDC client for this app.
      *
      * @return the value, empty when unset
      */
@@ -257,7 +248,7 @@ public final class AuthSpec {
         }
 
         /**
-         * Whether the operator provisions an OIDC client for this app.
+         * Whether the platform provisions an OIDC client for this app.
          *
          * @param enabled the value
          * @return this builder

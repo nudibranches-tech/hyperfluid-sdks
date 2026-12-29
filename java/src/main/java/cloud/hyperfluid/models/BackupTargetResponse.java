@@ -35,6 +35,10 @@ public final class BackupTargetResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> accessKeySecretName = JsonField.missing();
 
+    @JsonProperty("bucket_name")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> bucketName = JsonField.missing();
+
     @JsonProperty("conditions")
     private Object conditions;
 
@@ -83,6 +87,10 @@ public final class BackupTargetResponse {
     @JsonProperty("slug")
     private String slug;
 
+    @JsonProperty("source_type")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<BackupTargetSourceType> sourceType = JsonField.missing();
+
     @JsonProperty("tags")
     private List<String> tags;
 
@@ -95,6 +103,7 @@ public final class BackupTargetResponse {
 
     private BackupTargetResponse(Builder builder) {
         this.accessKeySecretName = builder.accessKeySecretName;
+        this.bucketName = builder.bucketName;
         this.conditions = builder.conditions;
         this.createdAt = builder.createdAt;
         this.description = builder.description;
@@ -110,6 +119,7 @@ public final class BackupTargetResponse {
         this.retentionDays = builder.retentionDays;
         this.secretAccessKeySecretName = builder.secretAccessKeySecretName;
         this.slug = builder.slug;
+        this.sourceType = builder.sourceType;
         this.tags = Utils.copyList(builder.tags);
         this.updatedAt = builder.updatedAt;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -132,6 +142,7 @@ public final class BackupTargetResponse {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.accessKeySecretName = accessKeySecretName;
+        builder.bucketName = bucketName;
         builder.conditions = conditions;
         builder.createdAt = createdAt;
         builder.description = description;
@@ -147,6 +158,7 @@ public final class BackupTargetResponse {
         builder.retentionDays = retentionDays;
         builder.secretAccessKeySecretName = secretAccessKeySecretName;
         builder.slug = slug;
+        builder.sourceType = sourceType;
         builder.tags = Utils.mutableList(tags);
         builder.updatedAt = updatedAt;
         builder.additionalProperties.putAll(additionalProperties);
@@ -160,6 +172,16 @@ public final class BackupTargetResponse {
      */
     public Optional<String> accessKeySecretName() {
         return accessKeySecretName.asOptional();
+    }
+
+    /**
+     * The bucket an <code>internal</code> target was created with (<code>source.bucket_name</code>
+     * ). <code>null</code> for any other source, or when <code>source_type</code> is.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> bucketName() {
+        return bucketName.asOptional();
     }
 
     /**
@@ -299,6 +321,15 @@ public final class BackupTargetResponse {
     }
 
     /**
+     * The {@code source_type} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<BackupTargetSourceType> sourceType() {
+        return sourceType.asOptional();
+    }
+
+    /**
      * The {@code tags} property.
      *
      * @return the value, never null
@@ -345,6 +376,7 @@ public final class BackupTargetResponse {
         }
         BackupTargetResponse that = (BackupTargetResponse) o;
         return Objects.equals(accessKeySecretName, that.accessKeySecretName)
+                && Objects.equals(bucketName, that.bucketName)
                 && Objects.equals(conditions, that.conditions)
                 && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(description, that.description)
@@ -360,6 +392,7 @@ public final class BackupTargetResponse {
                 && Objects.equals(retentionDays, that.retentionDays)
                 && Objects.equals(secretAccessKeySecretName, that.secretAccessKeySecretName)
                 && Objects.equals(slug, that.slug)
+                && Objects.equals(sourceType, that.sourceType)
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(updatedAt, that.updatedAt)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -369,6 +402,7 @@ public final class BackupTargetResponse {
     public int hashCode() {
         return Objects.hash(
                 accessKeySecretName,
+                bucketName,
                 conditions,
                 createdAt,
                 description,
@@ -384,6 +418,7 @@ public final class BackupTargetResponse {
                 retentionDays,
                 secretAccessKeySecretName,
                 slug,
+                sourceType,
                 tags,
                 updatedAt,
                 additionalProperties);
@@ -394,6 +429,8 @@ public final class BackupTargetResponse {
         return "BackupTargetResponse{"
                 + "accessKeySecretName="
                 + accessKeySecretName
+                + ", bucketName="
+                + bucketName
                 + ", conditions="
                 + conditions
                 + ", createdAt="
@@ -424,6 +461,8 @@ public final class BackupTargetResponse {
                 + secretAccessKeySecretName
                 + ", slug="
                 + slug
+                + ", sourceType="
+                + sourceType
                 + ", tags="
                 + tags
                 + ", updatedAt="
@@ -436,6 +475,7 @@ public final class BackupTargetResponse {
     /** Builds {@link BackupTargetResponse}. */
     public static final class Builder {
         private JsonField<String> accessKeySecretName = JsonField.missing();
+        private JsonField<String> bucketName = JsonField.missing();
         private Object conditions;
         private OffsetDateTime createdAt;
         private JsonField<String> description = JsonField.missing();
@@ -451,6 +491,7 @@ public final class BackupTargetResponse {
         private Integer retentionDays;
         private JsonField<String> secretAccessKeySecretName = JsonField.missing();
         private String slug;
+        private JsonField<BackupTargetSourceType> sourceType = JsonField.missing();
         private List<String> tags;
         private OffsetDateTime updatedAt;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -465,6 +506,18 @@ public final class BackupTargetResponse {
          */
         public Builder accessKeySecretName(String accessKeySecretName) {
             this.accessKeySecretName = JsonField.ofNullable(accessKeySecretName);
+            return this;
+        }
+
+        /**
+         * The bucket an <code>internal</code> target was created with (<code>source.bucket_name
+         * </code>). <code>null</code> for any other source, or when <code>source_type</code> is.
+         *
+         * @param bucketName the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder bucketName(String bucketName) {
+            this.bucketName = JsonField.ofNullable(bucketName);
             return this;
         }
 
@@ -631,6 +684,17 @@ public final class BackupTargetResponse {
          */
         public Builder slug(String slug) {
             this.slug = slug;
+            return this;
+        }
+
+        /**
+         * The {@code source_type} property.
+         *
+         * @param sourceType the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder sourceType(BackupTargetSourceType sourceType) {
+            this.sourceType = JsonField.ofNullable(sourceType);
             return this;
         }
 

@@ -172,15 +172,8 @@ public final class GetConsoleConfigResponse {
     }
 
     /**
-     * Base domain under which ContainerApp workloads are served (e.g. <code>
-     * "apps.192.168.121.100.nip.io"</code> in dev). <code>None</code> when the platform has not
-     * configured a CaaS apps domain.
-     *
-     * <p>Platform information only: a client cannot derive a ContainerApp URL from it, because the
-     * operator scopes the app's bare <code>network.host</code> label with the org and harbor per a
-     * platform-wide host naming mode the client never sees. The serving URL is <code>
-     * ContainerApp.status.endpoint</code>, or <code>status.customDomains[]</code> for a
-     * bring-your-own domain.
+     * Base domain under which ContainerApp workloads are served (e.g. <code>"apps.example.com"
+     * </code>). Absent when the platform has not configured a CaaS apps domain.
      *
      * @return the value, empty when unset or null
      */
@@ -207,7 +200,7 @@ public final class GetConsoleConfigResponse {
     }
 
     /**
-     * Available Ceph zones for DataDock creation.
+     * Storage zones a data dock can be created in.
      *
      * @return the value, never null
      */
@@ -216,9 +209,8 @@ public final class GetConsoleConfigResponse {
     }
 
     /**
-     * Keycloak client id <code>hfctl</code> signs a user in with (ADR-0082), in the organization's
-     * realm under <code>oidc_base_url</code>. Absent when the platform does not accept user login
-     * from the CLI.
+     * Client id <code>hfctl</code> signs a user in with, in the organization's realm under <code>
+     * oidc_base_url</code>. Absent when the platform does not accept user login from the CLI.
      *
      * @return the value, empty when unset or null
      */
@@ -334,11 +326,10 @@ public final class GetConsoleConfigResponse {
     }
 
     /**
-     * Public base URL of the port-forward relay (ADR-0062), e.g. <code>
-     * "https://console.example.com"</code>: <code>hfctl port-forward</code> opens <code>
-     * &lt;tunnel_base_url&gt;/tunnel/v1/...</code> on it, as <code>wss://</code>. Absent when port
-     * forwarding is unavailable (the body is then unchanged); a client that finds none uses the
-     * console origin.
+     * Public base URL of the port-forward relay, e.g. <code>"https://console.example.com"</code>:
+     * <code>hfctl port-forward</code> opens <code>&lt;tunnel_base_url&gt;/tunnel/v1/...</code> on
+     * it, as <code>wss://</code>. Absent when port forwarding is unavailable (the body is then
+     * unchanged); a client that finds none uses the console origin.
      *
      * @return the value, empty when unset or null
      */
@@ -347,8 +338,8 @@ public final class GetConsoleConfigResponse {
     }
 
     /**
-     * The volume backup engine runs (ADR-0063): the console shows the environment's Backups page.
-     * Absent means <code>false</code>.
+     * The volume backup engine runs: the console shows the environment's Backups page. Absent means
+     * <code>false</code>.
      *
      * @return the value, empty when unset
      */
@@ -528,15 +519,8 @@ public final class GetConsoleConfigResponse {
         }
 
         /**
-         * Base domain under which ContainerApp workloads are served (e.g. <code>
-         * "apps.192.168.121.100.nip.io"</code> in dev). <code>None</code> when the platform has not
-         * configured a CaaS apps domain.
-         *
-         * <p>Platform information only: a client cannot derive a ContainerApp URL from it, because
-         * the operator scopes the app's bare <code>network.host</code> label with the org and
-         * harbor per a platform-wide host naming mode the client never sees. The serving URL is
-         * <code>ContainerApp.status.endpoint</code>, or <code>status.customDomains[]</code> for a
-         * bring-your-own domain.
+         * Base domain under which ContainerApp workloads are served (e.g. <code>"apps.example.com"
+         * </code>). Absent when the platform has not configured a CaaS apps domain.
          *
          * @param appsBaseDomain the value, null to send an explicit {@code null}
          * @return this builder
@@ -569,7 +553,7 @@ public final class GetConsoleConfigResponse {
         }
 
         /**
-         * Available Ceph zones for DataDock creation.
+         * Storage zones a data dock can be created in.
          *
          * @param cephZones the value
          * @return this builder
@@ -594,9 +578,9 @@ public final class GetConsoleConfigResponse {
         }
 
         /**
-         * Keycloak client id <code>hfctl</code> signs a user in with (ADR-0082), in the
-         * organization's realm under <code>oidc_base_url</code>. Absent when the platform does not
-         * accept user login from the CLI.
+         * Client id <code>hfctl</code> signs a user in with, in the organization's realm under
+         * <code>oidc_base_url</code>. Absent when the platform does not accept user login from the
+         * CLI.
          *
          * @param cliPublicClientId the value, null to send an explicit {@code null}
          * @return this builder
@@ -764,8 +748,8 @@ public final class GetConsoleConfigResponse {
         }
 
         /**
-         * Public base URL of the port-forward relay (ADR-0062), e.g. <code>
-         * "https://console.example.com"</code>: <code>hfctl port-forward</code> opens <code>
+         * Public base URL of the port-forward relay, e.g. <code>"https://console.example.com"
+         * </code>: <code>hfctl port-forward</code> opens <code>
          * &lt;tunnel_base_url&gt;/tunnel/v1/...</code> on it, as <code>wss://</code>. Absent when
          * port forwarding is unavailable (the body is then unchanged); a client that finds none
          * uses the console origin.
@@ -779,8 +763,8 @@ public final class GetConsoleConfigResponse {
         }
 
         /**
-         * The volume backup engine runs (ADR-0063): the console shows the environment's Backups
-         * page. Absent means <code>false</code>.
+         * The volume backup engine runs: the console shows the environment's Backups page. Absent
+         * means <code>false</code>.
          *
          * @param volumeBackupsEnabled the value
          * @return this builder

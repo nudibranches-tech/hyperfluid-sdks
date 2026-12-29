@@ -197,7 +197,21 @@ public final class ComputeDocksAsync {
      */
     public CompletableFuture<List<ComputeDockResponse>> list(
             final UUID organizationId, final UUID harborId) {
-        return list(organizationId, harborId, RequestOptions.none());
+        return list(
+                organizationId, harborId, ComputeDocksListOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<ComputeDockResponse>> list(
+            final UUID organizationId, final UUID harborId, final ComputeDocksListOptions options) {
+        return list(organizationId, harborId, options, RequestOptions.none());
     }
 
     /**
@@ -210,7 +224,24 @@ public final class ComputeDocksAsync {
      */
     public CompletableFuture<List<ComputeDockResponse>> list(
             final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
-        return sync.exchangeList(organizationId, harborId, requestOptions).sendAsync();
+        return list(organizationId, harborId, ComputeDocksListOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<ComputeDockResponse>> list(
+            final UUID organizationId,
+            final UUID harborId,
+            final ComputeDocksListOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeList(organizationId, harborId, options, requestOptions).sendAsync();
     }
 
     /**
@@ -428,7 +459,26 @@ public final class ComputeDocksAsync {
          */
         public CompletableFuture<ApiResponse<List<ComputeDockResponse>>> list(
                 final UUID organizationId, final UUID harborId) {
-            return list(organizationId, harborId, RequestOptions.none());
+            return list(
+                    organizationId,
+                    harborId,
+                    ComputeDocksListOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<ComputeDockResponse>>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final ComputeDocksListOptions options) {
+            return list(organizationId, harborId, options, RequestOptions.none());
         }
 
         /**
@@ -443,7 +493,25 @@ public final class ComputeDocksAsync {
                 final UUID organizationId,
                 final UUID harborId,
                 final RequestOptions requestOptions) {
-            return sync.exchangeList(organizationId, harborId, requestOptions).sendRawAsync();
+            return list(organizationId, harborId, ComputeDocksListOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<ComputeDockResponse>>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final ComputeDocksListOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeList(organizationId, harborId, options, requestOptions)
+                    .sendRawAsync();
         }
 
         /**

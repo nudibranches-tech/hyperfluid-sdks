@@ -22,10 +22,6 @@ import java.util.UUID;
 /**
  * One message in a thread.
  *
- * <p>There is no <code>internal_note</code> field, and that is deliberate: the tenant read filters
- * internal notes out in SQL, so a flag here could only ever be <code>false</code> — and publishing
- * it would invite a future caller to trust it instead of the query.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

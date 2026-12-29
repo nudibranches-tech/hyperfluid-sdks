@@ -18,8 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What was masked before the text left the platform, per secret kind (<code>SecretKind::as_str
- * </code>).
+ * What was masked before the text left the platform, per kind of secret.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

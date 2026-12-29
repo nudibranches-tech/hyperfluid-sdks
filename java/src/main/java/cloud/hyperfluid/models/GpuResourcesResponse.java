@@ -70,7 +70,7 @@ public final class GpuResourcesResponse {
     }
 
     /**
-     * Per-node inventory + allocation, one entry per <code>GpuNode</code> CR.
+     * Inventory and allocation, one entry per GPU node.
      *
      * @return the value, never null
      */
@@ -146,7 +146,7 @@ public final class GpuResourcesResponse {
         private Builder() {}
 
         /**
-         * Per-node inventory + allocation, one entry per <code>GpuNode</code> CR.
+         * Inventory and allocation, one entry per GPU node.
          *
          * @param nodes the value
          * @return this builder

@@ -89,6 +89,10 @@ public final class PatchContainerAppCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<CustomResourceInput> customResources = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("enabled")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> enabled = JsonField.missing();
@@ -209,6 +213,7 @@ public final class PatchContainerAppCrdRequestBody {
         this.cronJob = builder.cronJob;
         this.customDomains = builder.customDomains.map(Utils::copyList);
         this.customResources = builder.customResources;
+        this.egress = builder.egress;
         this.enabled = builder.enabled;
         this.env = builder.env.map(Utils::copyList);
         this.exposeToInternet = builder.exposeToInternet;
@@ -268,6 +273,7 @@ public final class PatchContainerAppCrdRequestBody {
         builder.cronJob = cronJob;
         builder.customDomains = customDomains.map(Utils::mutableList);
         builder.customResources = customResources;
+        builder.egress = egress;
         builder.enabled = enabled;
         builder.env = env.map(Utils::mutableList);
         builder.exposeToInternet = exposeToInternet;
@@ -450,6 +456,15 @@ public final class PatchContainerAppCrdRequestBody {
     }
 
     /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
      * Stop (<code>false</code>) or start (<code>true</code>) the application. <code>false</code>
      * scales the workload to zero while keeping <code>replicas</code> in the spec; <code>true
      * </code> runs that count again. Starting an app whose <code>replicas</code> is 0 (scaled down
@@ -596,16 +611,6 @@ public final class PatchContainerAppCrdRequestBody {
      * leaves existing entries alone; an empty array removes every entry from the spec; a non-empty
      * array replaces the full list.
      *
-     * <p>Note: removing an entry does NOT delete the underlying PVC. The operator surfaces <code>
-     * PersistenceReady=False</code> (<code>OrphanPersistenceVolumes</code>) listing the
-     * now-unreferenced PVCs and leaves them intact so data is never lost by accident. The only way
-     * to release the volumes is to delete the <code>ContainerApp</code> itself, at which point
-     * owner-reference GC releases the underlying PVs per the StorageClass <code>reclaimPolicy
-     * </code>. <code>size</code> and <code>storageClass</code> are immutable per entry — the
-     * operator surfaces <code>PersistenceReady=False</code> (<code>ImmutablePersistenceChanged
-     * </code>) and refuses to apply the workload until the change is reverted. Adding or removing
-     * entries is allowed (subject to the orphan behavior above).
-     *
      * @return the value, empty when unset or null
      */
     public Optional<List<PersistenceInput>> persistence() {
@@ -624,7 +629,7 @@ public final class PatchContainerAppCrdRequestBody {
     /**
      * **Deprecated — use <code>ports</code>.** On an app without <code>ports</code> it becomes the
      * app's single <code>http</code> port; once the app has <code>ports</code> it is ignored. It is
-     * never written to the CR itself.
+     * never stored on the app itself.
      *
      * @return the value, empty when unset or null
      */
@@ -633,12 +638,12 @@ public final class PatchContainerAppCrdRequestBody {
     }
 
     /**
-     * Turn port forwarding (ADR-0062) on (<code>true</code>) or off (<code>false</code>) for this
-     * app: while on, principals holding <code>container_app:port_forward</code> on it can open
-     * tunnels to its TCP ports with <code>hfctl port-forward app/&lt;slug&gt; &lt;port&gt;</code>.
-     * Omit to leave it unchanged. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED
-     * </code> while the platform keeps the <code>container_apps_port_forward</code> rule off, and
-     * with 400 for an app that backs a dev workstation; <code>false</code> is always accepted.
+     * Turn port forwarding on (<code>true</code>) or off (<code>false</code>) for this app: while
+     * on, principals holding <code>container_app:port_forward</code> on it can open tunnels to its
+     * TCP ports with <code>hfctl port-forward app/&lt;slug&gt; &lt;port&gt;</code>. Omit to leave
+     * it unchanged. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while
+     * the platform keeps the <code>container_apps_port_forward</code> rule off, and with 400 for an
+     * app that backs a dev workstation; <code>false</code> is always accepted.
      *
      * @return the value, empty when unset or null
      */
@@ -757,6 +762,7 @@ public final class PatchContainerAppCrdRequestBody {
                 && Objects.equals(cronJob, that.cronJob)
                 && Objects.equals(customDomains, that.customDomains)
                 && Objects.equals(customResources, that.customResources)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(env, that.env)
                 && Objects.equals(exposeToInternet, that.exposeToInternet)
@@ -803,6 +809,7 @@ public final class PatchContainerAppCrdRequestBody {
                 cronJob,
                 customDomains,
                 customResources,
+                egress,
                 enabled,
                 env,
                 exposeToInternet,
@@ -864,6 +871,8 @@ public final class PatchContainerAppCrdRequestBody {
                 + customDomains
                 + ", customResources="
                 + customResources
+                + ", egress="
+                + egress
                 + ", enabled="
                 + enabled
                 + ", env="
@@ -936,6 +945,7 @@ public final class PatchContainerAppCrdRequestBody {
         private JsonField<CronJobInput> cronJob = JsonField.missing();
         private JsonField<List<CustomDomainInput>> customDomains = JsonField.missing();
         private JsonField<CustomResourceInput> customResources = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<Boolean> enabled = JsonField.missing();
         private JsonField<List<EnvVarInput>> env = JsonField.missing();
         private JsonField<Boolean> exposeToInternet = JsonField.missing();
@@ -1216,6 +1226,17 @@ public final class PatchContainerAppCrdRequestBody {
         }
 
         /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
          * Stop (<code>false</code>) or start (<code>true</code>) the application. <code>false
          * </code> scales the workload to zero while keeping <code>replicas</code> in the spec;
          * <code>true</code> runs that count again. Starting an app whose <code>replicas</code> is 0
@@ -1454,16 +1475,6 @@ public final class PatchContainerAppCrdRequestBody {
          * leaves existing entries alone; an empty array removes every entry from the spec; a
          * non-empty array replaces the full list.
          *
-         * <p>Note: removing an entry does NOT delete the underlying PVC. The operator surfaces
-         * <code>PersistenceReady=False</code> (<code>OrphanPersistenceVolumes</code>) listing the
-         * now-unreferenced PVCs and leaves them intact so data is never lost by accident. The only
-         * way to release the volumes is to delete the <code>ContainerApp</code> itself, at which
-         * point owner-reference GC releases the underlying PVs per the StorageClass <code>
-         * reclaimPolicy</code>. <code>size</code> and <code>storageClass</code> are immutable per
-         * entry — the operator surfaces <code>PersistenceReady=False</code> (<code>
-         * ImmutablePersistenceChanged</code>) and refuses to apply the workload until the change is
-         * reverted. Adding or removing entries is allowed (subject to the orphan behavior above).
-         *
          * @param persistence the value, null to send an explicit {@code null}
          * @return this builder
          */
@@ -1502,7 +1513,7 @@ public final class PatchContainerAppCrdRequestBody {
         /**
          * **Deprecated — use <code>ports</code>.** On an app without <code>ports</code> it becomes
          * the app's single <code>http</code> port; once the app has <code>ports</code> it is
-         * ignored. It is never written to the CR itself.
+         * ignored. It is never stored on the app itself.
          *
          * @param port the value, null to send an explicit {@code null}
          * @return this builder
@@ -1513,9 +1524,9 @@ public final class PatchContainerAppCrdRequestBody {
         }
 
         /**
-         * Turn port forwarding (ADR-0062) on (<code>true</code>) or off (<code>false</code>) for
-         * this app: while on, principals holding <code>container_app:port_forward</code> on it can
-         * open tunnels to its TCP ports with <code>hfctl port-forward app/&lt;slug&gt; &lt;port&gt;
+         * Turn port forwarding on (<code>true</code>) or off (<code>false</code>) for this app:
+         * while on, principals holding <code>container_app:port_forward</code> on it can open
+         * tunnels to its TCP ports with <code>hfctl port-forward app/&lt;slug&gt; &lt;port&gt;
          * </code>. Omit to leave it unchanged. <code>true</code> is refused with 403 <code>
          * PORT_FORWARD_DISABLED</code> while the platform keeps the <code>
          * container_apps_port_forward</code> rule off, and with 400 for an app that backs a dev

@@ -21,7 +21,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * A change of a VM's configuration made through the console (ADR-0079).
+ * A change of a VM's configuration made through the console.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -134,8 +134,9 @@ public final class VirtualMachineChangeLog {
     }
 
     /**
-     * The staged fields before the write (<code>{cpu, memory, disk}</code>, <code>
-     * {media, bootOrder, bootDisk}</code>).
+     * The changed fields before the write (<code>{cpu, memory, disk}</code>, <code>
+     * {media, bootOrder, bootDisk}</code>, <code>{clipboard, fileTransfer}</code> with <code>null
+     * </code> for a flag that was absent).
      *
      * @return the value, empty when unset
      */
@@ -318,8 +319,9 @@ public final class VirtualMachineChangeLog {
         }
 
         /**
-         * The staged fields before the write (<code>{cpu, memory, disk}</code>, <code>
-         * {media, bootOrder, bootDisk}</code>).
+         * The changed fields before the write (<code>{cpu, memory, disk}</code>, <code>
+         * {media, bootOrder, bootDisk}</code>, <code>{clipboard, fileTransfer}</code> with <code>
+         * null</code> for a flag that was absent).
          *
          * @param before the value
          * @return this builder

@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Falco's <code>priority</code> field, ordered most to least severe — the same order syslog/RFC
- * 5424 uses, which is what Falco itself follows.
+ * Priority of a runtime alert, from the most to the least severe.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

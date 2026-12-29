@@ -13,18 +13,18 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Audit payload for one step of a virtual desktop session (ADR-0078). The actor is the enclosing
- * request's <code>oauth_id</code>, or the console job's identity for the steps it observes.
- *
- * <p>It never carries the guest password, a token or what the session shows.
+ * Audit payload for one step of a virtual desktop session. The actor is the enclosing request's
+ * <code>oauth_id</code>, or the console job's identity for the steps it observes.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -38,6 +38,10 @@ public final class VirtualDesktopSessionLog {
     @JsonProperty("break_glass_reason")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> breakGlassReason = JsonField.missing();
+
+    @JsonProperty("channel_limits")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VirtualDesktopChannelLimits> channelLimits = JsonField.missing();
 
     @JsonProperty("client")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -56,6 +60,9 @@ public final class VirtualDesktopSessionLog {
 
     @JsonProperty("file_transfer")
     private Boolean fileTransfer;
+
+    @JsonProperty("grants")
+    private List<String> grants;
 
     @JsonProperty("guest_username")
     private String guestUsername;
@@ -94,11 +101,13 @@ public final class VirtualDesktopSessionLog {
 
     private VirtualDesktopSessionLog(Builder builder) {
         this.breakGlassReason = builder.breakGlassReason;
+        this.channelLimits = builder.channelLimits;
         this.client = builder.client;
         this.clipboard = builder.clipboard;
         this.durationSeconds = builder.durationSeconds;
         this.endReason = builder.endReason;
         this.fileTransfer = builder.fileTransfer;
+        this.grants = Utils.copyList(builder.grants);
         this.guestUsername = builder.guestUsername;
         this.hostReason = builder.hostReason;
         this.phase = builder.phase;
@@ -128,11 +137,13 @@ public final class VirtualDesktopSessionLog {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.breakGlassReason = breakGlassReason;
+        builder.channelLimits = channelLimits;
         builder.client = client;
         builder.clipboard = clipboard;
         builder.durationSeconds = durationSeconds;
         builder.endReason = endReason;
         builder.fileTransfer = fileTransfer;
+        builder.grants = Utils.mutableList(grants);
         builder.guestUsername = guestUsername;
         builder.hostReason = hostReason;
         builder.phase = phase;
@@ -153,6 +164,15 @@ public final class VirtualDesktopSessionLog {
      */
     public Optional<String> breakGlassReason() {
         return breakGlassReason.asOptional();
+    }
+
+    /**
+     * The {@code channel_limits} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VirtualDesktopChannelLimits> channelLimits() {
+        return channelLimits.asOptional();
     }
 
     /**
@@ -198,6 +218,17 @@ public final class VirtualDesktopSessionLog {
      */
     public Boolean fileTransfer() {
         return Utils.required(fileTransfer, "file_transfer");
+    }
+
+    /**
+     * The session's grants: <code>view</code>, <code>control</code> and the channel grants (<code>
+     * clipboard_to_host</code>, <code>file_from_host</code>, <code>audio_out</code>, <code>
+     * drive_to_host</code>…). Absent on older entries and on RDP.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> grants() {
+        return Optional.ofNullable(grants);
     }
 
     /**
@@ -318,11 +349,13 @@ public final class VirtualDesktopSessionLog {
         }
         VirtualDesktopSessionLog that = (VirtualDesktopSessionLog) o;
         return Objects.equals(breakGlassReason, that.breakGlassReason)
+                && Objects.equals(channelLimits, that.channelLimits)
                 && Objects.equals(client, that.client)
                 && Objects.equals(clipboard, that.clipboard)
                 && Objects.equals(durationSeconds, that.durationSeconds)
                 && Objects.equals(endReason, that.endReason)
                 && Objects.equals(fileTransfer, that.fileTransfer)
+                && Objects.equals(grants, that.grants)
                 && Objects.equals(guestUsername, that.guestUsername)
                 && Objects.equals(hostReason, that.hostReason)
                 && Objects.equals(phase, that.phase)
@@ -339,11 +372,13 @@ public final class VirtualDesktopSessionLog {
     public int hashCode() {
         return Objects.hash(
                 breakGlassReason,
+                channelLimits,
                 client,
                 clipboard,
                 durationSeconds,
                 endReason,
                 fileTransfer,
+                grants,
                 guestUsername,
                 hostReason,
                 phase,
@@ -361,6 +396,8 @@ public final class VirtualDesktopSessionLog {
         return "VirtualDesktopSessionLog{"
                 + "breakGlassReason="
                 + breakGlassReason
+                + ", channelLimits="
+                + channelLimits
                 + ", client="
                 + client
                 + ", clipboard="
@@ -371,6 +408,8 @@ public final class VirtualDesktopSessionLog {
                 + endReason
                 + ", fileTransfer="
                 + fileTransfer
+                + ", grants="
+                + grants
                 + ", guestUsername="
                 + guestUsername
                 + ", hostReason="
@@ -397,11 +436,13 @@ public final class VirtualDesktopSessionLog {
     /** Builds {@link VirtualDesktopSessionLog}. */
     public static final class Builder {
         private JsonField<String> breakGlassReason = JsonField.missing();
+        private JsonField<VirtualDesktopChannelLimits> channelLimits = JsonField.missing();
         private JsonField<String> client = JsonField.missing();
         private Boolean clipboard;
         private JsonField<Long> durationSeconds = JsonField.missing();
         private JsonField<VirtualDesktopEndReason> endReason = JsonField.missing();
         private Boolean fileTransfer;
+        private List<String> grants;
         private String guestUsername;
         private JsonField<String> hostReason = JsonField.missing();
         private VirtualDesktopSessionPhase phase;
@@ -423,6 +464,17 @@ public final class VirtualDesktopSessionLog {
          */
         public Builder breakGlassReason(String breakGlassReason) {
             this.breakGlassReason = JsonField.ofNullable(breakGlassReason);
+            return this;
+        }
+
+        /**
+         * The {@code channel_limits} property.
+         *
+         * @param channelLimits the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder channelLimits(VirtualDesktopChannelLimits channelLimits) {
+            this.channelLimits = JsonField.ofNullable(channelLimits);
             return this;
         }
 
@@ -478,6 +530,33 @@ public final class VirtualDesktopSessionLog {
          */
         public Builder fileTransfer(Boolean fileTransfer) {
             this.fileTransfer = fileTransfer;
+            return this;
+        }
+
+        /**
+         * The session's grants: <code>view</code>, <code>control</code> and the channel grants (
+         * <code>clipboard_to_host</code>, <code>file_from_host</code>, <code>audio_out</code>,
+         * <code>drive_to_host</code>…). Absent on older entries and on RDP.
+         *
+         * @param grants the value
+         * @return this builder
+         */
+        public Builder grants(List<String> grants) {
+            this.grants = Utils.mutableList(grants);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code grants}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addGrantsItem(String item) {
+            if (this.grants == null) {
+                this.grants = new ArrayList<>();
+            }
+            this.grants.add(item);
             return this;
         }
 

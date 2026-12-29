@@ -73,6 +73,14 @@ public final class ContainerAppCrdSpecResponse {
     @JsonProperty("custom_domains")
     private List<CustomDomainResponse> customDomains;
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
+    @JsonProperty("egress_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
+
     @JsonProperty("enabled")
     private Boolean enabled;
 
@@ -217,6 +225,8 @@ public final class ContainerAppCrdSpecResponse {
         this.cpuRequest = builder.cpuRequest;
         this.cronJob = builder.cronJob;
         this.customDomains = Utils.copyList(builder.customDomains);
+        this.egress = builder.egress;
+        this.egressStatus = builder.egressStatus;
         this.enabled = builder.enabled;
         this.entitlementCpuMillis = builder.entitlementCpuMillis;
         this.env = Utils.copyList(builder.env);
@@ -284,6 +294,8 @@ public final class ContainerAppCrdSpecResponse {
         builder.cpuRequest = cpuRequest;
         builder.cronJob = cronJob;
         builder.customDomains = Utils.mutableList(customDomains);
+        builder.egress = egress;
+        builder.egressStatus = egressStatus;
         builder.enabled = enabled;
         builder.entitlementCpuMillis = entitlementCpuMillis;
         builder.env = Utils.mutableList(env);
@@ -373,8 +385,8 @@ public final class ContainerAppCrdSpecResponse {
      * The free burst above the sold envelope, in millicores (<code>
      * cpu_limit millis - entitlement_cpu_millis</code>), read directly off the live <code>cpu_limit
      * </code>/entitlement — not re-derived from <code>CaasTierConfig</code> ratios, which would be
-     * undefined for a <code>resource_tier: null</code> app. <code>None</code> when the spec renders
-     * no explicit CPU limit (nothing to compute a ceiling from) or failed to parse.
+     * undefined for a <code>resource_tier: null</code> app. Absent when the spec renders no
+     * explicit CPU limit (nothing to compute a ceiling from) or failed to parse.
      *
      * @return the value, empty when unset or null
      */
@@ -437,6 +449,24 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * The {@code egress_status} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egressStatus() {
+        return egressStatus.asOptional();
+    }
+
+    /**
      * The {@code enabled} property.
      *
      * @return the value, never null
@@ -446,13 +476,8 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
-     * What this app's live CRD spec sells, in millicores — <code>resources.entitlement.cpu</code>
-     * via <code>footprint_from_spec</code> (ADR-0012 <code>× replicas</code>), with the same
-     * pre-#3628 fallback to <code>resources.requests.cpu</code> <code>footprint_from_spec</code>
-     * applies. Populated even when <code>resource_tier</code> is <code>None</code> (a legacy CRD or
-     * a custom entitlement that doesn't match any tier on the table exactly) — self-sufficient for
-     * the detail screen so it never has to invent a sold number from the catalog (#3631). <code>
-     * None</code> only when the live spec itself failed to parse.
+     * CPU this app is sold, in millicores, for all its replicas. Set even when <code>resource_tier
+     * </code> is absent. Absent only when the live spec cannot be read.
      *
      * @return the value, empty when unset or null
      */
@@ -470,8 +495,7 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
-     * Whether internet-facing routes are enabled for this app. Reflects the live CRD value so the
-     * edit dialog can prefill the current state.
+     * Whether internet-facing routes are enabled for this app.
      *
      * @return the value, never null
      */
@@ -480,7 +504,7 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
-     * The external networks (ADR-0093) the app is attached to, as written in <code>
+     * The external networks the app is attached to, as written in <code>
      * spec.network.externalNetworks</code>. Absent when none.
      *
      * @return the value, empty when unset or null
@@ -490,7 +514,7 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
-     * What the operator observes of each attachment (<code>status.externalNetworks</code>): the
+     * What the platform observes of each attachment (<code>status.externalNetworks</code>): the
      * range carved, the pods' addresses, the rules digest and the <code>Attached</code> condition.
      * Absent until it reports.
      *
@@ -582,9 +606,8 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
-     * Init containers, run to completion (in order) before the main container starts. Defaults to
-     * empty so a newer hfctl (or any other generated client) talking to a server that predates this
-     * field does not fail to deserialize the response.
+     * Init containers, run to completion (in order) before the main container starts. Empty when
+     * there is none.
      *
      * @return the value, empty when unset
      */
@@ -605,8 +628,8 @@ public final class ContainerAppCrdSpecResponse {
      * <code>memory_limit</code> as exact bytes — the ceiling a replica is killed at. Equal to
      * <code>memory_request_bytes</code> for every tier (RAM gets no burst headroom: it is
      * incompressible, so headroom above the reservation would only make the pod evictable under
-     * pressure); reported separately so a spec where the two do differ is shown as it is. <code>
-     * None</code> when the spec declares no memory limit or the quantity failed to parse.
+     * pressure); reported separately so a spec where the two do differ is shown as it is. Absent
+     * when the spec declares no memory limit or the quantity failed to parse.
      *
      * @return the value, empty when unset or null
      */
@@ -628,8 +651,8 @@ public final class ContainerAppCrdSpecResponse {
      * tier model, where memory <code>limit == request</code>) what was sold. Same rationale as
      * <code>entitlement_cpu_millis</code>: the detail screen draws live working-set bytes against
      * this figure, so it is handed over in the metric's own unit instead of as a <code>"256Mi"
-     * </code> string the frontend would have to parse. <code>None</code> when the spec declares no
-     * memory request or the quantity failed to parse.
+     * </code> string the frontend would have to parse. Absent when the spec declares no memory
+     * request or the quantity failed to parse.
      *
      * @return the value, empty when unset or null
      */
@@ -656,9 +679,8 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
-     * The placement group the owner chose (ADR-0070 D5), <code>spec.placementGroup</code>. <code>
-     * None</code>: the app takes the defaults (where it runs is in the app's <code>placement</code>
-     * ).
+     * The placement group the owner chose, <code>spec.placementGroup</code>. Absent: the app takes
+     * the defaults (where it runs is in the app's <code>placement</code>).
      *
      * @return the value, empty when unset or null
      */
@@ -678,10 +700,10 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
-     * Whether port forwarding (<code>spec.portForward</code>, ADR-0062) is on for this app:
-     * principals holding <code>container_app:port_forward</code> on it can open tunnels to its TCP
-     * ports. Tunnels open only while the platform's rules allow them too (<code>
-     * port_forward_allowed</code>). Absent (an older console) reads as off.
+     * Whether port forwarding (<code>spec.portForward</code>) is on for this app: principals
+     * holding <code>container_app:port_forward</code> on it can open tunnels to its TCP ports.
+     * Tunnels open only while the platform's rules allow them too (<code>port_forward_allowed
+     * </code>). Absent reads as off.
      *
      * @return the value, empty when unset
      */
@@ -745,15 +767,6 @@ public final class ContainerAppCrdSpecResponse {
      * resource_version</code> in PATCH requests; the server returns 409 Conflict when someone else
      * has edited the spec in the meantime.
      *
-     * <p>It carries <code>metadata.generation</code>, not <code>metadata.resourceVersion</code>,
-     * and the difference is the whole point: the operator writes <code>.status</code> on every
-     * reconcile, which bumps <code>resourceVersion</code> without touching the spec. Keying the
-     * check on <code>resourceVersion</code> meant a busy app — a crashlooping one reconciles every
-     * few seconds — invalidated the token between the read and the user pressing Save, so the edit
-     * was rejected as a conflict with a change that had never happened. <code>generation</code>
-     * advances only when <code>.spec</code> does, which is exactly the thing two editors can race
-     * on. The field name is kept for wire compatibility; treat the value as opaque.
-     *
      * @return the value, never null
      */
     public String resourceVersion() {
@@ -792,8 +805,8 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
-     * Whether the app's volumes are backed up (ADR-0063 D2): its <code>volumeBackup</code> choice,
-     * or always for the source-control forge.
+     * Whether the app's volumes are backed up: its <code>volumeBackup</code> choice, or always for
+     * the source-control forge.
      *
      * @return the value, empty when unset
      */
@@ -851,6 +864,8 @@ public final class ContainerAppCrdSpecResponse {
                 && Objects.equals(cpuRequest, that.cpuRequest)
                 && Objects.equals(cronJob, that.cronJob)
                 && Objects.equals(customDomains, that.customDomains)
+                && Objects.equals(egress, that.egress)
+                && Objects.equals(egressStatus, that.egressStatus)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(entitlementCpuMillis, that.entitlementCpuMillis)
                 && Objects.equals(env, that.env)
@@ -905,6 +920,8 @@ public final class ContainerAppCrdSpecResponse {
                 cpuRequest,
                 cronJob,
                 customDomains,
+                egress,
+                egressStatus,
                 enabled,
                 entitlementCpuMillis,
                 env,
@@ -971,6 +988,10 @@ public final class ContainerAppCrdSpecResponse {
                 + cronJob
                 + ", customDomains="
                 + customDomains
+                + ", egress="
+                + egress
+                + ", egressStatus="
+                + egressStatus
                 + ", enabled="
                 + enabled
                 + ", entitlementCpuMillis="
@@ -1062,6 +1083,8 @@ public final class ContainerAppCrdSpecResponse {
         private JsonField<String> cpuRequest = JsonField.missing();
         private JsonField<CronJobResponse> cronJob = JsonField.missing();
         private List<CustomDomainResponse> customDomains;
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
+        private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
         private Boolean enabled;
         private JsonField<Long> entitlementCpuMillis = JsonField.missing();
         private List<EnvVarSpecResponse> env;
@@ -1177,9 +1200,8 @@ public final class ContainerAppCrdSpecResponse {
          * The free burst above the sold envelope, in millicores (<code>
          * cpu_limit millis - entitlement_cpu_millis</code>), read directly off the live <code>
          * cpu_limit</code>/entitlement — not re-derived from <code>CaasTierConfig</code> ratios,
-         * which would be undefined for a <code>resource_tier: null</code> app. <code>None</code>
-         * when the spec renders no explicit CPU limit (nothing to compute a ceiling from) or failed
-         * to parse.
+         * which would be undefined for a <code>resource_tier: null</code> app. Absent when the spec
+         * renders no explicit CPU limit (nothing to compute a ceiling from) or failed to parse.
          *
          * @param bonusCpuMillis the value, null to send an explicit {@code null}
          * @return this builder
@@ -1298,6 +1320,28 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The {@code egress_status} property.
+         *
+         * @param egressStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egressStatus(WorkloadEgressStatus egressStatus) {
+            this.egressStatus = JsonField.ofNullable(egressStatus);
+            return this;
+        }
+
+        /**
          * The {@code enabled} property.
          *
          * @param enabled the value
@@ -1309,13 +1353,8 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
-         * What this app's live CRD spec sells, in millicores — <code>resources.entitlement.cpu
-         * </code> via <code>footprint_from_spec</code> (ADR-0012 <code>× replicas</code>), with the
-         * same pre-#3628 fallback to <code>resources.requests.cpu</code> <code>footprint_from_spec
-         * </code> applies. Populated even when <code>resource_tier</code> is <code>None</code> (a
-         * legacy CRD or a custom entitlement that doesn't match any tier on the table exactly) —
-         * self-sufficient for the detail screen so it never has to invent a sold number from the
-         * catalog (#3631). <code>None</code> only when the live spec itself failed to parse.
+         * CPU this app is sold, in millicores, for all its replicas. Set even when <code>
+         * resource_tier</code> is absent. Absent only when the live spec cannot be read.
          *
          * @param entitlementCpuMillis the value, null to send an explicit {@code null}
          * @return this builder
@@ -1351,8 +1390,7 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
-         * Whether internet-facing routes are enabled for this app. Reflects the live CRD value so
-         * the edit dialog can prefill the current state.
+         * Whether internet-facing routes are enabled for this app.
          *
          * @param exposeToInternet the value
          * @return this builder
@@ -1363,7 +1401,7 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
-         * The external networks (ADR-0093) the app is attached to, as written in <code>
+         * The external networks the app is attached to, as written in <code>
          * spec.network.externalNetworks</code>. Absent when none.
          *
          * @param externalNetworks the value, null to send an explicit {@code null}
@@ -1391,7 +1429,7 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
-         * What the operator observes of each attachment (<code>status.externalNetworks</code>): the
+         * What the platform observes of each attachment (<code>status.externalNetworks</code>): the
          * range carved, the pods' addresses, the rules digest and the <code>Attached</code>
          * condition. Absent until it reports.
          *
@@ -1549,9 +1587,8 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
-         * Init containers, run to completion (in order) before the main container starts. Defaults
-         * to empty so a newer hfctl (or any other generated client) talking to a server that
-         * predates this field does not fail to deserialize the response.
+         * Init containers, run to completion (in order) before the main container starts. Empty
+         * when there is none.
          *
          * @param initContainers the value
          * @return this builder
@@ -1591,7 +1628,7 @@ public final class ContainerAppCrdSpecResponse {
          * <code>memory_request_bytes</code> for every tier (RAM gets no burst headroom: it is
          * incompressible, so headroom above the reservation would only make the pod evictable under
          * pressure); reported separately so a spec where the two do differ is shown as it is.
-         * <code>None</code> when the spec declares no memory limit or the quantity failed to parse.
+         * Absent when the spec declares no memory limit or the quantity failed to parse.
          *
          * @param memoryLimitBytes the value, null to send an explicit {@code null}
          * @return this builder
@@ -1617,8 +1654,8 @@ public final class ContainerAppCrdSpecResponse {
          * the tier model, where memory <code>limit == request</code>) what was sold. Same rationale
          * as <code>entitlement_cpu_millis</code>: the detail screen draws live working-set bytes
          * against this figure, so it is handed over in the metric's own unit instead of as a <code>
-         * "256Mi"</code> string the frontend would have to parse. <code>None</code> when the spec
-         * declares no memory request or the quantity failed to parse.
+         * "256Mi"</code> string the frontend would have to parse. Absent when the spec declares no
+         * memory request or the quantity failed to parse.
          *
          * @param memoryRequestBytes the value, null to send an explicit {@code null}
          * @return this builder
@@ -1665,9 +1702,8 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
-         * The placement group the owner chose (ADR-0070 D5), <code>spec.placementGroup</code>.
-         * <code>None</code>: the app takes the defaults (where it runs is in the app's <code>
-         * placement</code>).
+         * The placement group the owner chose, <code>spec.placementGroup</code>. Absent: the app
+         * takes the defaults (where it runs is in the app's <code>placement</code>).
          *
          * @param placementGroup the value, null to send an explicit {@code null}
          * @return this builder
@@ -1691,10 +1727,10 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
-         * Whether port forwarding (<code>spec.portForward</code>, ADR-0062) is on for this app:
-         * principals holding <code>container_app:port_forward</code> on it can open tunnels to its
-         * TCP ports. Tunnels open only while the platform's rules allow them too (<code>
-         * port_forward_allowed</code>). Absent (an older console) reads as off.
+         * Whether port forwarding (<code>spec.portForward</code>) is on for this app: principals
+         * holding <code>container_app:port_forward</code> on it can open tunnels to its TCP ports.
+         * Tunnels open only while the platform's rules allow them too (<code>port_forward_allowed
+         * </code>). Absent reads as off.
          *
          * @param portForward the value
          * @return this builder
@@ -1785,16 +1821,6 @@ public final class ContainerAppCrdSpecResponse {
          * <code>resource_version</code> in PATCH requests; the server returns 409 Conflict when
          * someone else has edited the spec in the meantime.
          *
-         * <p>It carries <code>metadata.generation</code>, not <code>metadata.resourceVersion</code>
-         * , and the difference is the whole point: the operator writes <code>.status</code> on
-         * every reconcile, which bumps <code>resourceVersion</code> without touching the spec.
-         * Keying the check on <code>resourceVersion</code> meant a busy app — a crashlooping one
-         * reconciles every few seconds — invalidated the token between the read and the user
-         * pressing Save, so the edit was rejected as a conflict with a change that had never
-         * happened. <code>generation</code> advances only when <code>.spec</code> does, which is
-         * exactly the thing two editors can race on. The field name is kept for wire compatibility;
-         * treat the value as opaque.
-         *
          * @param resourceVersion the value
          * @return this builder
          */
@@ -1855,8 +1881,8 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
-         * Whether the app's volumes are backed up (ADR-0063 D2): its <code>volumeBackup</code>
-         * choice, or always for the source-control forge.
+         * Whether the app's volumes are backed up: its <code>volumeBackup</code> choice, or always
+         * for the source-control forge.
          *
          * @param volumeBackupEnabled the value
          * @return this builder

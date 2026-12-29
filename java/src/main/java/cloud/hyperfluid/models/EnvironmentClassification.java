@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * How an environment was labelled by the organization (D-C2-13). Production is a label, never a
- * guess: until an organization labels it, an environment is <code>unlabelled</code>.
+ * How an environment was labelled by the organization. Production is a label, never a guess: until
+ * an organization labels it, an environment is <code>unlabelled</code>.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

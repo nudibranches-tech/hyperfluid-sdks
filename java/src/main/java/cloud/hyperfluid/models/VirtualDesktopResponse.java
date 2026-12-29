@@ -35,8 +35,14 @@ public final class VirtualDesktopResponse {
     @JsonProperty("clipboard")
     private Boolean clipboard;
 
+    @JsonProperty("clipboard_opted_out")
+    private Boolean clipboardOptedOut;
+
     @JsonProperty("file_transfer")
     private Boolean fileTransfer;
+
+    @JsonProperty("file_transfer_opted_out")
+    private Boolean fileTransferOptedOut;
 
     @JsonProperty("guest_username")
     private String guestUsername;
@@ -73,7 +79,9 @@ public final class VirtualDesktopResponse {
 
     private VirtualDesktopResponse(Builder builder) {
         this.clipboard = builder.clipboard;
+        this.clipboardOptedOut = builder.clipboardOptedOut;
         this.fileTransfer = builder.fileTransfer;
+        this.fileTransferOptedOut = builder.fileTransferOptedOut;
         this.guestUsername = builder.guestUsername;
         this.harborId = builder.harborId;
         this.name = builder.name;
@@ -103,7 +111,9 @@ public final class VirtualDesktopResponse {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.clipboard = clipboard;
+        builder.clipboardOptedOut = clipboardOptedOut;
         builder.fileTransfer = fileTransfer;
+        builder.fileTransferOptedOut = fileTransferOptedOut;
         builder.guestUsername = guestUsername;
         builder.harborId = harborId;
         builder.name = name;
@@ -118,7 +128,8 @@ public final class VirtualDesktopResponse {
     }
 
     /**
-     * The {@code clipboard} property.
+     * The desktop was created asking for the clipboard. It does not say what a session gets: see
+     * <code>clipboard_opted_out</code>.
      *
      * @return the value, never null
      */
@@ -127,12 +138,32 @@ public final class VirtualDesktopResponse {
     }
 
     /**
-     * The {@code file_transfer} property.
+     * The clipboard is off on this desktop for good, whatever its organization allows. <code>false
+     * </code>: the desktop follows its organization's channel rule.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> clipboardOptedOut() {
+        return Optional.ofNullable(clipboardOptedOut);
+    }
+
+    /**
+     * The same for file transfer; see <code>file_transfer_opted_out</code>.
      *
      * @return the value, never null
      */
     public Boolean fileTransfer() {
         return Utils.required(fileTransfer, "file_transfer");
+    }
+
+    /**
+     * File transfer and the shared folder are off on this desktop for good, whatever its
+     * organization allows.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> fileTransferOptedOut() {
+        return Optional.ofNullable(fileTransferOptedOut);
     }
 
     /**
@@ -183,7 +214,7 @@ public final class VirtualDesktopResponse {
     }
 
     /**
-     * The VM's phase, as the operator last reported it.
+     * The VM's phase, as the platform last reported it.
      *
      * @return the value, empty when unset or null
      */
@@ -192,8 +223,8 @@ public final class VirtualDesktopResponse {
     }
 
     /**
-     * Whether a Bluewarp session can be opened now (ADR-0097): the operator's readiness verdict,
-     * and a host that answers with its encoder and the owner's session running.
+     * Whether a Bluewarp session can be opened now: the platform's readiness verdict, and a host
+     * that answers with its encoder and the owner's session running.
      *
      * @return the value, never null
      */
@@ -248,7 +279,9 @@ public final class VirtualDesktopResponse {
         }
         VirtualDesktopResponse that = (VirtualDesktopResponse) o;
         return Objects.equals(clipboard, that.clipboard)
+                && Objects.equals(clipboardOptedOut, that.clipboardOptedOut)
                 && Objects.equals(fileTransfer, that.fileTransfer)
+                && Objects.equals(fileTransferOptedOut, that.fileTransferOptedOut)
                 && Objects.equals(guestUsername, that.guestUsername)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(name, that.name)
@@ -265,7 +298,9 @@ public final class VirtualDesktopResponse {
     public int hashCode() {
         return Objects.hash(
                 clipboard,
+                clipboardOptedOut,
                 fileTransfer,
+                fileTransferOptedOut,
                 guestUsername,
                 harborId,
                 name,
@@ -283,8 +318,12 @@ public final class VirtualDesktopResponse {
         return "VirtualDesktopResponse{"
                 + "clipboard="
                 + clipboard
+                + ", clipboardOptedOut="
+                + clipboardOptedOut
                 + ", fileTransfer="
                 + fileTransfer
+                + ", fileTransferOptedOut="
+                + fileTransferOptedOut
                 + ", guestUsername="
                 + guestUsername
                 + ", harborId="
@@ -311,7 +350,9 @@ public final class VirtualDesktopResponse {
     /** Builds {@link VirtualDesktopResponse}. */
     public static final class Builder {
         private Boolean clipboard;
+        private Boolean clipboardOptedOut;
         private Boolean fileTransfer;
+        private Boolean fileTransferOptedOut;
         private String guestUsername;
         private UUID harborId;
         private String name;
@@ -326,7 +367,8 @@ public final class VirtualDesktopResponse {
         private Builder() {}
 
         /**
-         * The {@code clipboard} property.
+         * The desktop was created asking for the clipboard. It does not say what a session gets:
+         * see <code>clipboard_opted_out</code>.
          *
          * @param clipboard the value
          * @return this builder
@@ -337,13 +379,37 @@ public final class VirtualDesktopResponse {
         }
 
         /**
-         * The {@code file_transfer} property.
+         * The clipboard is off on this desktop for good, whatever its organization allows. <code>
+         * false</code>: the desktop follows its organization's channel rule.
+         *
+         * @param clipboardOptedOut the value
+         * @return this builder
+         */
+        public Builder clipboardOptedOut(Boolean clipboardOptedOut) {
+            this.clipboardOptedOut = clipboardOptedOut;
+            return this;
+        }
+
+        /**
+         * The same for file transfer; see <code>file_transfer_opted_out</code>.
          *
          * @param fileTransfer the value
          * @return this builder
          */
         public Builder fileTransfer(Boolean fileTransfer) {
             this.fileTransfer = fileTransfer;
+            return this;
+        }
+
+        /**
+         * File transfer and the shared folder are off on this desktop for good, whatever its
+         * organization allows.
+         *
+         * @param fileTransferOptedOut the value
+         * @return this builder
+         */
+        public Builder fileTransferOptedOut(Boolean fileTransferOptedOut) {
+            this.fileTransferOptedOut = fileTransferOptedOut;
             return this;
         }
 
@@ -405,7 +471,7 @@ public final class VirtualDesktopResponse {
         }
 
         /**
-         * The VM's phase, as the operator last reported it.
+         * The VM's phase, as the platform last reported it.
          *
          * @param phase the value, null to send an explicit {@code null}
          * @return this builder
@@ -416,8 +482,8 @@ public final class VirtualDesktopResponse {
         }
 
         /**
-         * Whether a Bluewarp session can be opened now (ADR-0097): the operator's readiness
-         * verdict, and a host that answers with its encoder and the owner's session running.
+         * Whether a Bluewarp session can be opened now: the platform's readiness verdict, and a
+         * host that answers with its encoder and the owner's session running.
          *
          * @param ready the value
          * @return this builder

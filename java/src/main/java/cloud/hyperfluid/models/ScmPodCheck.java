@@ -106,8 +106,8 @@ public final class ScmPodCheck {
     }
 
     /**
-     * Whether the token in the pod is the stored one. <code>None</code> for a minted token, or when
-     * the pod could not say.
+     * Whether the token in the pod is the stored one. Absent for a minted token, or when the pod
+     * could not say.
      *
      * @return the value, empty when unset or null
      */
@@ -230,8 +230,8 @@ public final class ScmPodCheck {
         }
 
         /**
-         * Whether the token in the pod is the stored one. <code>None</code> for a minted token, or
-         * when the pod could not say.
+         * Whether the token in the pod is the stored one. Absent for a minted token, or when the
+         * pod could not say.
          *
          * @param tokenCurrent the value, null to send an explicit {@code null}
          * @return this builder

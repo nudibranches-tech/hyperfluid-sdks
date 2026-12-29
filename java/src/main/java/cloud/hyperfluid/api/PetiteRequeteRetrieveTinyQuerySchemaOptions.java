@@ -47,9 +47,6 @@ public final class PetiteRequeteRetrieveTinyQuerySchemaOptions {
     /**
      * Re-introspect the cluster instead of serving the cached schema.
      *
-     * <p>This is what the schema browser's refresh button sends. Absent or <code>false</code> is
-     * the normal path and answers from cache while it is warm.
-     *
      * @return the value, empty when unset
      */
     public Optional<Boolean> refresh() {
@@ -87,9 +84,6 @@ public final class PetiteRequeteRetrieveTinyQuerySchemaOptions {
 
         /**
          * Re-introspect the cluster instead of serving the cached schema.
-         *
-         * <p>This is what the schema browser's refresh button sends. Absent or <code>false</code>
-         * is the normal path and answers from cache while it is warm.
          *
          * @param refresh the value, null to leave it out
          * @return this builder

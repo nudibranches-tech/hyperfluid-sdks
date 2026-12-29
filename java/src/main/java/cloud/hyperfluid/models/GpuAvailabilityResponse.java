@@ -19,7 +19,7 @@ import java.util.Objects;
 
 /**
  * What the deploy surface needs to decide whether to offer the form at all, and how big a GPU count
- * it may offer (#3710).
+ * it may offer.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

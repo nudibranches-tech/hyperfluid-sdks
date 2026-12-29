@@ -21,9 +21,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A short-lived object-store credential for one bucket connection. <code>endpoint</code> is the
- * IN-CLUSTER gateway address: a session authenticates at the gateway that minted it and nowhere
- * else, and the only caller of this route runs inside the cluster.
+ * A short-lived object-store credential for one bucket connection.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -121,8 +119,8 @@ public final class AirflowConnectionS3Session {
     }
 
     /**
-     * SigV4 signs over the region: ours is the RGW zonegroup <code>api_name</code> (<code>default
-     * </code>), not <code>us-east-1</code>.
+     * Region to sign the requests for: <code>default</code>, not <code>us-east-1</code>. Any other
+     * value fails the signature check.
      *
      * @return the value, never null
      */
@@ -263,8 +261,8 @@ public final class AirflowConnectionS3Session {
         }
 
         /**
-         * SigV4 signs over the region: ours is the RGW zonegroup <code>api_name</code> (<code>
-         * default</code>), not <code>us-east-1</code>.
+         * Region to sign the requests for: <code>default</code>, not <code>us-east-1</code>. Any
+         * other value fails the signature check.
          *
          * @param region the value
          * @return this builder

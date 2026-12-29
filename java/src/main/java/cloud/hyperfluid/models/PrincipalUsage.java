@@ -22,9 +22,9 @@ import java.util.Optional;
 /**
  * Token totals grouped by principal. <code>principal_type</code> is <code>"api_key"</code> | <code>
  * "service_account"</code> | <code>"user"</code> | <code>"unknown"</code>; <code>principal_id
- * </code> is the principal's console DB row id (or <code>"unknown"</code>). <code>name</code> is
- * <code>None</code> for the unknown sentinel or a principal that has since been deleted; <code>
- * key_prefix</code> is populated for API-key principals only.
+ * </code> is the principal's id (or <code>"unknown"</code>). <code>name</code> is absent for the
+ * unknown sentinel or a principal that has since been deleted; <code>key_prefix</code> is populated
+ * for API-key principals only.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

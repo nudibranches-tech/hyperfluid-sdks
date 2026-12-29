@@ -11,8 +11,7 @@ import java.util.Objects;
 
 /**
  * The run profile a requester chooses (<code>quick</code>, <code>standard</code>, <code>deep</code>
- * ). Also <code>RedTeamRun.spec.profile</code> ([<code>super::crd</code>]), hence <code>JsonSchema
- * </code>.
+ * ). Also <code>RedTeamRun.spec.profile</code> (<code>crd</code>), hence <code>JsonSchema</code>.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

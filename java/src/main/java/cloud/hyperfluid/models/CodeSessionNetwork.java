@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -18,9 +19,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
- * The sandbox's network: what its profile opens and what was refused.
+ * The sandbox's network: the egress lists its profile attaches, what the platform resolved for
+ * them, and what was refused.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -31,12 +34,6 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CodeSessionNetwork {
-    @JsonProperty("access")
-    private CodeNetworkAccessDto access;
-
-    @JsonProperty("allowed")
-    private List<String> allowed;
-
     @JsonProperty("always_allowed")
     private List<CodeAlwaysAllowedDto> alwaysAllowed;
 
@@ -46,8 +43,12 @@ public final class CodeSessionNetwork {
     @JsonProperty("blocked_available")
     private Boolean blockedAvailable;
 
-    @JsonProperty("package_managers")
-    private Boolean packageManagers;
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egress = JsonField.missing();
+
+    @JsonProperty("lists")
+    private List<String> lists;
 
     @JsonProperty("window_secs")
     private Long windowSecs;
@@ -57,12 +58,11 @@ public final class CodeSessionNetwork {
     private CodeSessionNetwork() {}
 
     private CodeSessionNetwork(Builder builder) {
-        this.access = builder.access;
-        this.allowed = Utils.copyList(builder.allowed);
         this.alwaysAllowed = Utils.copyList(builder.alwaysAllowed);
         this.blocked = Utils.copyList(builder.blocked);
         this.blockedAvailable = builder.blockedAvailable;
-        this.packageManagers = builder.packageManagers;
+        this.egress = builder.egress;
+        this.lists = Utils.copyList(builder.lists);
         this.windowSecs = builder.windowSecs;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -83,33 +83,14 @@ public final class CodeSessionNetwork {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
-        builder.access = access;
-        builder.allowed = Utils.mutableList(allowed);
         builder.alwaysAllowed = Utils.mutableList(alwaysAllowed);
         builder.blocked = Utils.mutableList(blocked);
         builder.blockedAvailable = blockedAvailable;
-        builder.packageManagers = packageManagers;
+        builder.egress = egress;
+        builder.lists = Utils.mutableList(lists);
         builder.windowSecs = windowSecs;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
-    }
-
-    /**
-     * The {@code access} property.
-     *
-     * @return the value, never null
-     */
-    public CodeNetworkAccessDto access() {
-        return Utils.required(access, "access");
-    }
-
-    /**
-     * Internet hosts the policy allows, as the operator applied it.
-     *
-     * @return the value, never null
-     */
-    public List<String> allowed() {
-        return Utils.required(allowed, "allowed");
     }
 
     /**
@@ -131,8 +112,8 @@ public final class CodeSessionNetwork {
     }
 
     /**
-     * <code>false</code> when flow visibility (Cilium Hubble) is off or did not answer: <code>
-     * blocked</code> is then empty without meaning nothing was refused.
+     * <code>false</code> when flow visibility is off or did not answer: <code>blocked</code> is
+     * then empty without meaning nothing was refused.
      *
      * @return the value, never null
      */
@@ -141,12 +122,21 @@ public final class CodeSessionNetwork {
     }
 
     /**
-     * The curated package registries are reachable.
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * The egress lists of the environment the session's profile attaches.
      *
      * @return the value, never null
      */
-    public Boolean packageManagers() {
-        return Utils.required(packageManagers, "package_managers");
+    public List<String> lists() {
+        return Utils.required(lists, "lists");
     }
 
     /**
@@ -186,12 +176,11 @@ public final class CodeSessionNetwork {
             return false;
         }
         CodeSessionNetwork that = (CodeSessionNetwork) o;
-        return Objects.equals(access, that.access)
-                && Objects.equals(allowed, that.allowed)
-                && Objects.equals(alwaysAllowed, that.alwaysAllowed)
+        return Objects.equals(alwaysAllowed, that.alwaysAllowed)
                 && Objects.equals(blocked, that.blocked)
                 && Objects.equals(blockedAvailable, that.blockedAvailable)
-                && Objects.equals(packageManagers, that.packageManagers)
+                && Objects.equals(egress, that.egress)
+                && Objects.equals(lists, that.lists)
                 && Objects.equals(windowSecs, that.windowSecs)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -199,12 +188,11 @@ public final class CodeSessionNetwork {
     @Override
     public int hashCode() {
         return Objects.hash(
-                access,
-                allowed,
                 alwaysAllowed,
                 blocked,
                 blockedAvailable,
-                packageManagers,
+                egress,
+                lists,
                 windowSecs,
                 additionalProperties);
     }
@@ -212,18 +200,16 @@ public final class CodeSessionNetwork {
     @Override
     public String toString() {
         return "CodeSessionNetwork{"
-                + "access="
-                + access
-                + ", allowed="
-                + allowed
-                + ", alwaysAllowed="
+                + "alwaysAllowed="
                 + alwaysAllowed
                 + ", blocked="
                 + blocked
                 + ", blockedAvailable="
                 + blockedAvailable
-                + ", packageManagers="
-                + packageManagers
+                + ", egress="
+                + egress
+                + ", lists="
+                + lists
                 + ", windowSecs="
                 + windowSecs
                 + ", additionalProperties="
@@ -233,52 +219,15 @@ public final class CodeSessionNetwork {
 
     /** Builds {@link CodeSessionNetwork}. */
     public static final class Builder {
-        private CodeNetworkAccessDto access;
-        private List<String> allowed;
         private List<CodeAlwaysAllowedDto> alwaysAllowed;
         private List<CodeBlockedDestination> blocked;
         private Boolean blockedAvailable;
-        private Boolean packageManagers;
+        private JsonField<WorkloadEgressStatus> egress = JsonField.missing();
+        private List<String> lists;
         private Long windowSecs;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
-
-        /**
-         * The {@code access} property.
-         *
-         * @param access the value
-         * @return this builder
-         */
-        public Builder access(CodeNetworkAccessDto access) {
-            this.access = access;
-            return this;
-        }
-
-        /**
-         * Internet hosts the policy allows, as the operator applied it.
-         *
-         * @param allowed the value
-         * @return this builder
-         */
-        public Builder allowed(List<String> allowed) {
-            this.allowed = Utils.mutableList(allowed);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code allowed}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addAllowedItem(String item) {
-            if (this.allowed == null) {
-                this.allowed = new ArrayList<>();
-            }
-            this.allowed.add(item);
-            return this;
-        }
 
         /**
          * The {@code always_allowed} property.
@@ -331,8 +280,8 @@ public final class CodeSessionNetwork {
         }
 
         /**
-         * <code>false</code> when flow visibility (Cilium Hubble) is off or did not answer: <code>
-         * blocked</code> is then empty without meaning nothing was refused.
+         * <code>false</code> when flow visibility is off or did not answer: <code>blocked</code> is
+         * then empty without meaning nothing was refused.
          *
          * @param blockedAvailable the value
          * @return this builder
@@ -343,13 +292,38 @@ public final class CodeSessionNetwork {
         }
 
         /**
-         * The curated package registries are reachable.
+         * The {@code egress} property.
          *
-         * @param packageManagers the value
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder packageManagers(Boolean packageManagers) {
-            this.packageManagers = packageManagers;
+        public Builder egress(WorkloadEgressStatus egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The egress lists of the environment the session's profile attaches.
+         *
+         * @param lists the value
+         * @return this builder
+         */
+        public Builder lists(List<String> lists) {
+            this.lists = Utils.mutableList(lists);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code lists}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addListsItem(String item) {
+            if (this.lists == null) {
+                this.lists = new ArrayList<>();
+            }
+            this.lists.add(item);
             return this;
         }
 
@@ -405,12 +379,10 @@ public final class CodeSessionNetwork {
          * @throws IllegalStateException when a required property is not set
          */
         public CodeSessionNetwork build() {
-            Utils.checkRequired(access, "access");
-            Utils.checkRequired(allowed, "allowed");
             Utils.checkRequired(alwaysAllowed, "always_allowed");
             Utils.checkRequired(blocked, "blocked");
             Utils.checkRequired(blockedAvailable, "blocked_available");
-            Utils.checkRequired(packageManagers, "package_managers");
+            Utils.checkRequired(lists, "lists");
             Utils.checkRequired(windowSecs, "window_secs");
             return new CodeSessionNetwork(this);
         }

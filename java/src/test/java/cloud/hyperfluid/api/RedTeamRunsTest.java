@@ -43,7 +43,7 @@ class RedTeamRunsTest {
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.StartRedTeamRunRequest.class,
-                                "{\"profile\":\"standard\",\"repository_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}"));
+                                "{\"profile\":\"standard\",\"repository_id\":\"00000000-0000-0000-0000-000000000000\"}"));
         assertEquals(
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/red-team/runs"),

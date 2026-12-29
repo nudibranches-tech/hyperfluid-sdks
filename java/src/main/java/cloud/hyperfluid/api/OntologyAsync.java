@@ -128,11 +128,8 @@ public final class OntologyAsync {
     }
 
     /**
-     * Natural-language Q&amp;A over the org's semantic model. Grounds the LLM on the ontology
-     * DEFINITIONS only (object types, properties, links, actions — pure console-DB metadata, no
-     * Trino), so it answers "how do X and Y relate?" / "what can I do to Z?" and returns validated
-     * <code>api_name</code> pointers the UI turns into one-click chips. Invented suggestions are
-     * dropped server-side.
+     * Natural-language Q&amp;A over the org's semantic model. Invented suggestions are dropped
+     * server-side.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param assistantRequest the request body
@@ -144,11 +141,8 @@ public final class OntologyAsync {
     }
 
     /**
-     * Natural-language Q&amp;A over the org's semantic model. Grounds the LLM on the ontology
-     * DEFINITIONS only (object types, properties, links, actions — pure console-DB metadata, no
-     * Trino), so it answers "how do X and Y relate?" / "what can I do to Z?" and returns validated
-     * <code>api_name</code> pointers the UI turns into one-click chips. Invented suggestions are
-     * dropped server-side.
+     * Natural-language Q&amp;A over the org's semantic model. Invented suggestions are dropped
+     * server-side.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param assistantRequest the request body
@@ -272,11 +266,8 @@ public final class OntologyAsync {
         }
 
         /**
-         * Natural-language Q&amp;A over the org's semantic model. Grounds the LLM on the ontology
-         * DEFINITIONS only (object types, properties, links, actions — pure console-DB metadata, no
-         * Trino), so it answers "how do X and Y relate?" / "what can I do to Z?" and returns
-         * validated <code>api_name</code> pointers the UI turns into one-click chips. Invented
-         * suggestions are dropped server-side.
+         * Natural-language Q&amp;A over the org's semantic model. Invented suggestions are dropped
+         * server-side.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param assistantRequest the request body
@@ -288,11 +279,8 @@ public final class OntologyAsync {
         }
 
         /**
-         * Natural-language Q&amp;A over the org's semantic model. Grounds the LLM on the ontology
-         * DEFINITIONS only (object types, properties, links, actions — pure console-DB metadata, no
-         * Trino), so it answers "how do X and Y relate?" / "what can I do to Z?" and returns
-         * validated <code>api_name</code> pointers the UI turns into one-click chips. Invented
-         * suggestions are dropped server-side.
+         * Natural-language Q&amp;A over the org's semantic model. Invented suggestions are dropped
+         * server-side.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param assistantRequest the request body

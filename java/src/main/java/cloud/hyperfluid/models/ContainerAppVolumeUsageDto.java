@@ -156,7 +156,7 @@ public final class ContainerAppVolumeUsageDto {
     }
 
     /**
-     * The class the volume is actually on: the class the operator recorded for it (<code>
+     * The class the volume is actually on: the class the platform recorded for it (<code>
      * status.volumes</code>), else the cluster default's name when the volume took it, else <code>
      * storage_class</code>. <code>null</code> when none is known.
      *
@@ -389,7 +389,7 @@ public final class ContainerAppVolumeUsageDto {
         }
 
         /**
-         * The class the volume is actually on: the class the operator recorded for it (<code>
+         * The class the volume is actually on: the class the platform recorded for it (<code>
          * status.volumes</code>), else the cluster default's name when the volume took it, else
          * <code>storage_class</code>. <code>null</code> when none is known.
          *

@@ -101,9 +101,8 @@ public final class DevWorkstationsFiles {
     /**
      * Search the text of the files of one clone.
      *
-     * <p>One read-exec permit per workstation is held for the whole search; a request waits up to 5
-     * s for it before it is answered 429, so a fan-out over several clones queues instead of
-     * failing. The clone must still be the registered repository.
+     * <p>A request waits up to 5 s while another one reads the same workstation, then is answered
+     * 429. The clone must still be a registered repository.
      *
      * @param id the {@code id} path parameter
      * @param q the {@code q} required parameter
@@ -117,9 +116,8 @@ public final class DevWorkstationsFiles {
     /**
      * Search the text of the files of one clone.
      *
-     * <p>One read-exec permit per workstation is held for the whole search; a request waits up to 5
-     * s for it before it is answered 429, so a fan-out over several clones queues instead of
-     * failing. The clone must still be the registered repository.
+     * <p>A request waits up to 5 s while another one reads the same workstation, then is answered
+     * 429. The clone must still be a registered repository.
      *
      * @param id the {@code id} path parameter
      * @param q the {@code q} required parameter
@@ -136,9 +134,8 @@ public final class DevWorkstationsFiles {
     /**
      * Search the text of the files of one clone.
      *
-     * <p>One read-exec permit per workstation is held for the whole search; a request waits up to 5
-     * s for it before it is answered 429, so a fan-out over several clones queues instead of
-     * failing. The clone must still be the registered repository.
+     * <p>A request waits up to 5 s while another one reads the same workstation, then is answered
+     * 429. The clone must still be a registered repository.
      *
      * @param id the {@code id} path parameter
      * @param q the {@code q} required parameter
@@ -154,9 +151,8 @@ public final class DevWorkstationsFiles {
     /**
      * Search the text of the files of one clone.
      *
-     * <p>One read-exec permit per workstation is held for the whole search; a request waits up to 5
-     * s for it before it is answered 429, so a fan-out over several clones queues instead of
-     * failing. The clone must still be the registered repository.
+     * <p>A request waits up to 5 s while another one reads the same workstation, then is answered
+     * 429. The clone must still be a registered repository.
      *
      * @param id the {@code id} path parameter
      * @param q the {@code q} required parameter
@@ -275,9 +271,8 @@ public final class DevWorkstationsFiles {
         /**
          * Search the text of the files of one clone.
          *
-         * <p>One read-exec permit per workstation is held for the whole search; a request waits up
-         * to 5 s for it before it is answered 429, so a fan-out over several clones queues instead
-         * of failing. The clone must still be the registered repository.
+         * <p>A request waits up to 5 s while another one reads the same workstation, then is
+         * answered 429. The clone must still be a registered repository.
          *
          * @param id the {@code id} path parameter
          * @param q the {@code q} required parameter
@@ -295,9 +290,8 @@ public final class DevWorkstationsFiles {
         /**
          * Search the text of the files of one clone.
          *
-         * <p>One read-exec permit per workstation is held for the whole search; a request waits up
-         * to 5 s for it before it is answered 429, so a fan-out over several clones queues instead
-         * of failing. The clone must still be the registered repository.
+         * <p>A request waits up to 5 s while another one reads the same workstation, then is
+         * answered 429. The clone must still be a registered repository.
          *
          * @param id the {@code id} path parameter
          * @param q the {@code q} required parameter
@@ -314,9 +308,8 @@ public final class DevWorkstationsFiles {
         /**
          * Search the text of the files of one clone.
          *
-         * <p>One read-exec permit per workstation is held for the whole search; a request waits up
-         * to 5 s for it before it is answered 429, so a fan-out over several clones queues instead
-         * of failing. The clone must still be the registered repository.
+         * <p>A request waits up to 5 s while another one reads the same workstation, then is
+         * answered 429. The clone must still be a registered repository.
          *
          * @param id the {@code id} path parameter
          * @param q the {@code q} required parameter
@@ -332,9 +325,8 @@ public final class DevWorkstationsFiles {
         /**
          * Search the text of the files of one clone.
          *
-         * <p>One read-exec permit per workstation is held for the whole search; a request waits up
-         * to 5 s for it before it is answered 429, so a fan-out over several clones queues instead
-         * of failing. The clone must still be the registered repository.
+         * <p>A request waits up to 5 s while another one reads the same workstation, then is
+         * answered 429. The clone must still be a registered repository.
          *
          * @param id the {@code id} path parameter
          * @param q the {@code q} required parameter

@@ -21,7 +21,7 @@ import java.util.Optional;
 
 /**
  * One line-level error of a rejected batch (at most <code>VALIDATION_ERRORS_MAX</code>). <code>line
- * </code> is 0-based; <code>None</code> for a file-level error.
+ * </code> is 0-based; absent for a file-level error.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

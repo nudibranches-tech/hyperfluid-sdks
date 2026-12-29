@@ -22,11 +22,6 @@ import java.util.Optional;
 /**
  * One persistent volume attached to the container.
  *
- * <p>Lifecycle is coupled to the <code>ContainerApp</code> — deleting the app deletes the PVC,
- * which in turn releases the PV per its StorageClass <code>reclaimPolicy</code>. <code>size</code>,
- * <code>storageClass</code> and <code>access</code> are immutable after creation (volume expansion
- * is out of scope for v1).
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -167,9 +162,9 @@ public final class PersistenceInput {
     /**
      * Volume backend (a <code>VolumeBackend</code> id, from <code>
      * GET /organizations/{id}/volume-backends</code>) to place the volume on. Omitted, the platform
-     * resolves the default at reconcile time and nothing is stored. Mutually exclusive with <code>
-     * storage_class</code>; <code>403</code> when the backend is not granted to the environment,
-     * <code>422</code> when it is not ready or does not serve this volume's access mode.
+     * chooses the default. Mutually exclusive with <code>storage_class</code>; <code>403</code>
+     * when the backend is not granted to the environment, <code>422</code> when it is not ready or
+     * does not serve this volume's access mode.
      *
      * @return the value, empty when unset or null
      */
@@ -341,10 +336,9 @@ public final class PersistenceInput {
         /**
          * Volume backend (a <code>VolumeBackend</code> id, from <code>
          * GET /organizations/{id}/volume-backends</code>) to place the volume on. Omitted, the
-         * platform resolves the default at reconcile time and nothing is stored. Mutually exclusive
-         * with <code>storage_class</code>; <code>403</code> when the backend is not granted to the
-         * environment, <code>422</code> when it is not ready or does not serve this volume's access
-         * mode.
+         * platform chooses the default. Mutually exclusive with <code>storage_class</code>; <code>
+         * 403</code> when the backend is not granted to the environment, <code>422</code> when it
+         * is not ready or does not serve this volume's access mode.
          *
          * @param volumeBackend the value, null to send an explicit {@code null}
          * @return this builder

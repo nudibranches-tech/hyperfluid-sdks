@@ -20,10 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Decision models the agent consults (decision-models.md section 6.2). <code>routing</code> is
- * accepted on a routing agent only, <code>grounding</code> on an agent that can retrieve content (
- * <code>search</code> or <code>query</code>). A threshold left out is the runtime's constant
- * (routing 0.80, grounding 0.50) and is never filled in here.
+ * Decision models the agent consults (decision-models.md section 6.2).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

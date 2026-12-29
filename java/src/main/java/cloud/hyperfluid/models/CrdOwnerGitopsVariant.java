@@ -20,8 +20,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Any ArgoCD/Flux/Helm marker detected. Deleting here is almost always pointless — the GitOps
- * reconciler will recreate the CRD on its next sync.
+ * Any ArgoCD/Flux/Helm marker detected. Deleting it here is almost always pointless: the GitOps
+ * tool creates it again at its next sync.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -87,8 +87,8 @@ public final class CrdOwnerGitopsVariant {
 
     /**
      * Best-effort app / release identifier (ArgoCD app name, Helm release name, Flux
-     * kustomization). <code>None</code> if the marker is a bare <code>managed-by</code> label
-     * without a qualifying annotation.
+     * kustomization). Absent if the marker is a bare <code>managed-by</code> label without a
+     * qualifying annotation.
      *
      * @return the value, empty when unset or null
      */
@@ -180,8 +180,8 @@ public final class CrdOwnerGitopsVariant {
 
         /**
          * Best-effort app / release identifier (ArgoCD app name, Helm release name, Flux
-         * kustomization). <code>None</code> if the marker is a bare <code>managed-by</code> label
-         * without a qualifying annotation.
+         * kustomization). Absent if the marker is a bare <code>managed-by</code> label without a
+         * qualifying annotation.
          *
          * @param reference the value, null to send an explicit {@code null}
          * @return this builder

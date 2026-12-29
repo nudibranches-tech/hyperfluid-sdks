@@ -11,7 +11,7 @@ import java.util.Objects;
 
 /**
  * Whether the environment's task pods have a network path to a foreign row's host and port, read
- * from what the operator renders (C26). Advisory only (D11): never a control.
+ * from the egress the task pods resolve to. Advisory only: never a control.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
@@ -26,10 +26,6 @@ public final class ForeignConnectionReachability implements ToQueryParam {
     public static final ForeignConnectionReachability NO_PATH =
             new ForeignConnectionReachability("no_path", Value.NO_PATH);
 
-    /** The value {@code "disabled_by_rule"}. */
-    public static final ForeignConnectionReachability DISABLED_BY_RULE =
-            new ForeignConnectionReachability("disabled_by_rule", Value.DISABLED_BY_RULE);
-
     /** The value {@code "unknown"}. */
     public static final ForeignConnectionReachability UNKNOWN =
             new ForeignConnectionReachability("unknown", Value.UNKNOWN);
@@ -38,7 +34,6 @@ public final class ForeignConnectionReachability implements ToQueryParam {
             Map.ofEntries(
                     Map.entry("open", OPEN),
                     Map.entry("no_path", NO_PATH),
-                    Map.entry("disabled_by_rule", DISABLED_BY_RULE),
                     Map.entry("unknown", UNKNOWN));
 
     private final String value;
@@ -134,8 +129,6 @@ public final class ForeignConnectionReachability implements ToQueryParam {
         OPEN,
         /** The {@code NO_PATH} constant. */
         NO_PATH,
-        /** The {@code DISABLED_BY_RULE} constant. */
-        DISABLED_BY_RULE,
         /** The {@code UNKNOWN} constant. */
         UNKNOWN
     }
@@ -146,8 +139,6 @@ public final class ForeignConnectionReachability implements ToQueryParam {
         OPEN,
         /** The {@code NO_PATH} constant. */
         NO_PATH,
-        /** The {@code DISABLED_BY_RULE} constant. */
-        DISABLED_BY_RULE,
         /** The {@code UNKNOWN} constant. */
         UNKNOWN,
         /** A value this version of the SDK does not know. */

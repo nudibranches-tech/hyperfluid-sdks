@@ -115,7 +115,7 @@ public final class RedTeamRepositoryResponse {
     }
 
     /**
-     * The run in flight on this repository, if any (one at a time, D7).
+     * The run in flight on this repository, if any (one at a time).
      *
      * @return the value, empty when unset or null
      */
@@ -320,7 +320,7 @@ public final class RedTeamRepositoryResponse {
         private Builder() {}
 
         /**
-         * The run in flight on this repository, if any (one at a time, D7).
+         * The run in flight on this repository, if any (one at a time).
          *
          * @param activeRunId the value, null to send an explicit {@code null}
          * @return this builder

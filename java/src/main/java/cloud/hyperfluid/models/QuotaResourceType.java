@@ -51,6 +51,26 @@ public final class QuotaResourceType implements ToQueryParam {
     public static final QuotaResourceType VIRTUAL_MACHINE =
             new QuotaResourceType("virtual_machine", Value.VIRTUAL_MACHINE);
 
+    /** The value {@code "kafka_client"}. */
+    public static final QuotaResourceType KAFKA_CLIENT =
+            new QuotaResourceType("kafka_client", Value.KAFKA_CLIENT);
+
+    /** The value {@code "stream_connector"}. */
+    public static final QuotaResourceType STREAM_CONNECTOR =
+            new QuotaResourceType("stream_connector", Value.STREAM_CONNECTOR);
+
+    /** The value {@code "kafka_replication"}. */
+    public static final QuotaResourceType KAFKA_REPLICATION =
+            new QuotaResourceType("kafka_replication", Value.KAFKA_REPLICATION);
+
+    /** The value {@code "flink_deployment"}. */
+    public static final QuotaResourceType FLINK_DEPLOYMENT =
+            new QuotaResourceType("flink_deployment", Value.FLINK_DEPLOYMENT);
+
+    /** The value {@code "kafka_gateway_port"}. */
+    public static final QuotaResourceType KAFKA_GATEWAY_PORT =
+            new QuotaResourceType("kafka_gateway_port", Value.KAFKA_GATEWAY_PORT);
+
     private static final Map<String, QuotaResourceType> constants =
             Map.ofEntries(
                     Map.entry("harbor", HARBOR),
@@ -62,7 +82,12 @@ public final class QuotaResourceType implements ToQueryParam {
                     Map.entry("service_account", SERVICE_ACCOUNT),
                     Map.entry("kafka_service", KAFKA_SERVICE),
                     Map.entry("nextflow_environment", NEXTFLOW_ENVIRONMENT),
-                    Map.entry("virtual_machine", VIRTUAL_MACHINE));
+                    Map.entry("virtual_machine", VIRTUAL_MACHINE),
+                    Map.entry("kafka_client", KAFKA_CLIENT),
+                    Map.entry("stream_connector", STREAM_CONNECTOR),
+                    Map.entry("kafka_replication", KAFKA_REPLICATION),
+                    Map.entry("flink_deployment", FLINK_DEPLOYMENT),
+                    Map.entry("kafka_gateway_port", KAFKA_GATEWAY_PORT));
 
     private final String value;
     private final Value variant;
@@ -169,7 +194,17 @@ public final class QuotaResourceType implements ToQueryParam {
         /** The {@code NEXTFLOW_ENVIRONMENT} constant. */
         NEXTFLOW_ENVIRONMENT,
         /** The {@code VIRTUAL_MACHINE} constant. */
-        VIRTUAL_MACHINE
+        VIRTUAL_MACHINE,
+        /** The {@code KAFKA_CLIENT} constant. */
+        KAFKA_CLIENT,
+        /** The {@code STREAM_CONNECTOR} constant. */
+        STREAM_CONNECTOR,
+        /** The {@code KAFKA_REPLICATION} constant. */
+        KAFKA_REPLICATION,
+        /** The {@code FLINK_DEPLOYMENT} constant. */
+        FLINK_DEPLOYMENT,
+        /** The {@code KAFKA_GATEWAY_PORT} constant. */
+        KAFKA_GATEWAY_PORT
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -194,6 +229,16 @@ public final class QuotaResourceType implements ToQueryParam {
         NEXTFLOW_ENVIRONMENT,
         /** The {@code VIRTUAL_MACHINE} constant. */
         VIRTUAL_MACHINE,
+        /** The {@code KAFKA_CLIENT} constant. */
+        KAFKA_CLIENT,
+        /** The {@code STREAM_CONNECTOR} constant. */
+        STREAM_CONNECTOR,
+        /** The {@code KAFKA_REPLICATION} constant. */
+        KAFKA_REPLICATION,
+        /** The {@code FLINK_DEPLOYMENT} constant. */
+        FLINK_DEPLOYMENT,
+        /** The {@code KAFKA_GATEWAY_PORT} constant. */
+        KAFKA_GATEWAY_PORT,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

@@ -22,8 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The pipeline's own health, independent of any single scan's outcome — see [<code>
- * crate::hf_console::domain::workload_security::risk::pipeline_health</code>].
+ * Health of the scan pipeline itself, whatever the outcome of any one scan.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

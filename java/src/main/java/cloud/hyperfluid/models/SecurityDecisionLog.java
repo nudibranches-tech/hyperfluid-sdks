@@ -25,9 +25,6 @@ import java.util.UUID;
 /**
  * A security decision log entry for the audit log system.
  *
- * <p>This is the data payload stored in the <code>event</code> JSONB column of the <code>audit_logs
- * </code> table.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

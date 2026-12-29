@@ -163,6 +163,18 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType VIRTUAL_MACHINE_CHANGE =
             new AuditLogEventType("virtual_machine_change", Value.VIRTUAL_MACHINE_CHANGE);
 
+    /** The value {@code "archive_transfer"}. */
+    public static final AuditLogEventType ARCHIVE_TRANSFER =
+            new AuditLogEventType("archive_transfer", Value.ARCHIVE_TRANSFER);
+
+    /** The value {@code "bucket_objects_copy"}. */
+    public static final AuditLogEventType BUCKET_OBJECTS_COPY =
+            new AuditLogEventType("bucket_objects_copy", Value.BUCKET_OBJECTS_COPY);
+
+    /** The value {@code "bucket_objects_move"}. */
+    public static final AuditLogEventType BUCKET_OBJECTS_MOVE =
+            new AuditLogEventType("bucket_objects_move", Value.BUCKET_OBJECTS_MOVE);
+
     /** The value {@code "port_forward"}. */
     public static final AuditLogEventType PORT_FORWARD =
             new AuditLogEventType("port_forward", Value.PORT_FORWARD);
@@ -175,6 +187,10 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType SERVICE_ACCOUNT_CREDENTIALS_ISSUED =
             new AuditLogEventType(
                     "service_account_credentials_issued", Value.SERVICE_ACCOUNT_CREDENTIALS_ISSUED);
+
+    /** The value {@code "kafka_data_plane"}. */
+    public static final AuditLogEventType KAFKA_DATA_PLANE =
+            new AuditLogEventType("kafka_data_plane", Value.KAFKA_DATA_PLANE);
 
     /** The value {@code "red_team_repository_registered"}. */
     public static final AuditLogEventType RED_TEAM_REPOSITORY_REGISTERED =
@@ -301,6 +317,36 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType SFTP_KEY_REVOKED =
             new AuditLogEventType("sftp_key_revoked", Value.SFTP_KEY_REVOKED);
 
+    /** The value {@code "managed_postgresql_identity_login_enrolled"}. */
+    public static final AuditLogEventType MANAGED_POSTGRESQL_IDENTITY_LOGIN_ENROLLED =
+            new AuditLogEventType(
+                    "managed_postgresql_identity_login_enrolled",
+                    Value.MANAGED_POSTGRESQL_IDENTITY_LOGIN_ENROLLED);
+
+    /** The value {@code "managed_postgresql_identity_login_unenrolled"}. */
+    public static final AuditLogEventType MANAGED_POSTGRESQL_IDENTITY_LOGIN_UNENROLLED =
+            new AuditLogEventType(
+                    "managed_postgresql_identity_login_unenrolled",
+                    Value.MANAGED_POSTGRESQL_IDENTITY_LOGIN_UNENROLLED);
+
+    /** The value {@code "managed_postgresql_identity_role_password_cleared"}. */
+    public static final AuditLogEventType MANAGED_POSTGRESQL_IDENTITY_ROLE_PASSWORD_CLEARED =
+            new AuditLogEventType(
+                    "managed_postgresql_identity_role_password_cleared",
+                    Value.MANAGED_POSTGRESQL_IDENTITY_ROLE_PASSWORD_CLEARED);
+
+    /** The value {@code "managed_postgresql_temporary_password_issued"}. */
+    public static final AuditLogEventType MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_ISSUED =
+            new AuditLogEventType(
+                    "managed_postgresql_temporary_password_issued",
+                    Value.MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_ISSUED);
+
+    /** The value {@code "managed_postgresql_temporary_password_revoked"}. */
+    public static final AuditLogEventType MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_REVOKED =
+            new AuditLogEventType(
+                    "managed_postgresql_temporary_password_revoked",
+                    Value.MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_REVOKED);
+
     /** The value {@code "yggdrasil_process"}. */
     public static final AuditLogEventType YGGDRASIL_PROCESS =
             new AuditLogEventType("yggdrasil_process", Value.YGGDRASIL_PROCESS);
@@ -312,6 +358,15 @@ public final class AuditLogEventType implements ToQueryParam {
     /** The value {@code "virtual_desktop_transport"}. */
     public static final AuditLogEventType VIRTUAL_DESKTOP_TRANSPORT =
             new AuditLogEventType("virtual_desktop_transport", Value.VIRTUAL_DESKTOP_TRANSPORT);
+
+    /** The value {@code "virtual_desktop_channel_rules"}. */
+    public static final AuditLogEventType VIRTUAL_DESKTOP_CHANNEL_RULES =
+            new AuditLogEventType(
+                    "virtual_desktop_channel_rules", Value.VIRTUAL_DESKTOP_CHANNEL_RULES);
+
+    /** The value {@code "virtual_desktop_channel"}. */
+    public static final AuditLogEventType VIRTUAL_DESKTOP_CHANNEL =
+            new AuditLogEventType("virtual_desktop_channel", Value.VIRTUAL_DESKTOP_CHANNEL);
 
     /** The value {@code "access_request_created"}. */
     public static final AuditLogEventType ACCESS_REQUEST_CREATED =
@@ -453,9 +508,64 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType MCP_TOOL_CALL =
             new AuditLogEventType("mcp_tool_call", Value.MCP_TOOL_CALL);
 
+    /** The value {@code "mcp_gateway_call"}. */
+    public static final AuditLogEventType MCP_GATEWAY_CALL =
+            new AuditLogEventType("mcp_gateway_call", Value.MCP_GATEWAY_CALL);
+
+    /** The value {@code "federation_peer_call"}. */
+    public static final AuditLogEventType FEDERATION_PEER_CALL =
+            new AuditLogEventType("federation_peer_call", Value.FEDERATION_PEER_CALL);
+
     /** The value {@code "security_rule_changed"}. */
     public static final AuditLogEventType SECURITY_RULE_CHANGED =
             new AuditLogEventType("security_rule_changed", Value.SECURITY_RULE_CHANGED);
+
+    /** The value {@code "cve_rule_changed"}. */
+    public static final AuditLogEventType CVE_RULE_CHANGED =
+            new AuditLogEventType("cve_rule_changed", Value.CVE_RULE_CHANGED);
+
+    /** The value {@code "workload_vulnerabilities_exported"}. */
+    public static final AuditLogEventType WORKLOAD_VULNERABILITIES_EXPORTED =
+            new AuditLogEventType(
+                    "workload_vulnerabilities_exported", Value.WORKLOAD_VULNERABILITIES_EXPORTED);
+
+    /** The value {@code "mcp_server_changed"}. */
+    public static final AuditLogEventType MCP_SERVER_CHANGED =
+            new AuditLogEventType("mcp_server_changed", Value.MCP_SERVER_CHANGED);
+
+    /** The value {@code "tags_rewrite"}. */
+    public static final AuditLogEventType TAGS_REWRITE =
+            new AuditLogEventType("tags_rewrite", Value.TAGS_REWRITE);
+
+    /** The value {@code "egress_list_changed"}. */
+    public static final AuditLogEventType EGRESS_LIST_CHANGED =
+            new AuditLogEventType("egress_list_changed", Value.EGRESS_LIST_CHANGED);
+
+    /** The value {@code "egress_item_reviewed"}. */
+    public static final AuditLogEventType EGRESS_ITEM_REVIEWED =
+            new AuditLogEventType("egress_item_reviewed", Value.EGRESS_ITEM_REVIEWED);
+
+    /** The value {@code "egress_organization_list_changed"}. */
+    public static final AuditLogEventType EGRESS_ORGANIZATION_LIST_CHANGED =
+            new AuditLogEventType(
+                    "egress_organization_list_changed", Value.EGRESS_ORGANIZATION_LIST_CHANGED);
+
+    /** The value {@code "egress_environment_list_changed"}. */
+    public static final AuditLogEventType EGRESS_ENVIRONMENT_LIST_CHANGED =
+            new AuditLogEventType(
+                    "egress_environment_list_changed", Value.EGRESS_ENVIRONMENT_LIST_CHANGED);
+
+    /** The value {@code "egress_offer_accepted"}. */
+    public static final AuditLogEventType EGRESS_OFFER_ACCEPTED =
+            new AuditLogEventType("egress_offer_accepted", Value.EGRESS_OFFER_ACCEPTED);
+
+    /** The value {@code "egress_entry_expiring"}. */
+    public static final AuditLogEventType EGRESS_ENTRY_EXPIRING =
+            new AuditLogEventType("egress_entry_expiring", Value.EGRESS_ENTRY_EXPIRING);
+
+    /** The value {@code "egress_entry_expired"}. */
+    public static final AuditLogEventType EGRESS_ENTRY_EXPIRED =
+            new AuditLogEventType("egress_entry_expired", Value.EGRESS_ENTRY_EXPIRED);
 
     private static final Map<String, AuditLogEventType> constants =
             Map.ofEntries(
@@ -498,11 +608,15 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("network_edge_restored", NETWORK_EDGE_RESTORED),
                     Map.entry("volume_lifecycle", VOLUME_LIFECYCLE),
                     Map.entry("virtual_machine_change", VIRTUAL_MACHINE_CHANGE),
+                    Map.entry("archive_transfer", ARCHIVE_TRANSFER),
+                    Map.entry("bucket_objects_copy", BUCKET_OBJECTS_COPY),
+                    Map.entry("bucket_objects_move", BUCKET_OBJECTS_MOVE),
                     Map.entry("port_forward", PORT_FORWARD),
                     Map.entry("platform_uplink_event", PLATFORM_UPLINK_EVENT),
                     Map.entry(
                             "service_account_credentials_issued",
                             SERVICE_ACCOUNT_CREDENTIALS_ISSUED),
+                    Map.entry("kafka_data_plane", KAFKA_DATA_PLANE),
                     Map.entry("red_team_repository_registered", RED_TEAM_REPOSITORY_REGISTERED),
                     Map.entry("red_team_run_requested", RED_TEAM_RUN_REQUESTED),
                     Map.entry("red_team_run_cancelled", RED_TEAM_RUN_CANCELLED),
@@ -541,9 +655,26 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("sftp_account_updated", SFTP_ACCOUNT_UPDATED),
                     Map.entry("sftp_key_added", SFTP_KEY_ADDED),
                     Map.entry("sftp_key_revoked", SFTP_KEY_REVOKED),
+                    Map.entry(
+                            "managed_postgresql_identity_login_enrolled",
+                            MANAGED_POSTGRESQL_IDENTITY_LOGIN_ENROLLED),
+                    Map.entry(
+                            "managed_postgresql_identity_login_unenrolled",
+                            MANAGED_POSTGRESQL_IDENTITY_LOGIN_UNENROLLED),
+                    Map.entry(
+                            "managed_postgresql_identity_role_password_cleared",
+                            MANAGED_POSTGRESQL_IDENTITY_ROLE_PASSWORD_CLEARED),
+                    Map.entry(
+                            "managed_postgresql_temporary_password_issued",
+                            MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_ISSUED),
+                    Map.entry(
+                            "managed_postgresql_temporary_password_revoked",
+                            MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_REVOKED),
                     Map.entry("yggdrasil_process", YGGDRASIL_PROCESS),
                     Map.entry("virtual_desktop_session", VIRTUAL_DESKTOP_SESSION),
                     Map.entry("virtual_desktop_transport", VIRTUAL_DESKTOP_TRANSPORT),
+                    Map.entry("virtual_desktop_channel_rules", VIRTUAL_DESKTOP_CHANNEL_RULES),
+                    Map.entry("virtual_desktop_channel", VIRTUAL_DESKTOP_CHANNEL),
                     Map.entry("access_request_created", ACCESS_REQUEST_CREATED),
                     Map.entry("access_request_approved", ACCESS_REQUEST_APPROVED),
                     Map.entry(
@@ -582,7 +713,21 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("argocd_revision_changed", ARGOCD_REVISION_CHANGED),
                     Map.entry("argocd_application_deleted", ARGOCD_APPLICATION_DELETED),
                     Map.entry("mcp_tool_call", MCP_TOOL_CALL),
-                    Map.entry("security_rule_changed", SECURITY_RULE_CHANGED));
+                    Map.entry("mcp_gateway_call", MCP_GATEWAY_CALL),
+                    Map.entry("federation_peer_call", FEDERATION_PEER_CALL),
+                    Map.entry("security_rule_changed", SECURITY_RULE_CHANGED),
+                    Map.entry("cve_rule_changed", CVE_RULE_CHANGED),
+                    Map.entry(
+                            "workload_vulnerabilities_exported", WORKLOAD_VULNERABILITIES_EXPORTED),
+                    Map.entry("mcp_server_changed", MCP_SERVER_CHANGED),
+                    Map.entry("tags_rewrite", TAGS_REWRITE),
+                    Map.entry("egress_list_changed", EGRESS_LIST_CHANGED),
+                    Map.entry("egress_item_reviewed", EGRESS_ITEM_REVIEWED),
+                    Map.entry("egress_organization_list_changed", EGRESS_ORGANIZATION_LIST_CHANGED),
+                    Map.entry("egress_environment_list_changed", EGRESS_ENVIRONMENT_LIST_CHANGED),
+                    Map.entry("egress_offer_accepted", EGRESS_OFFER_ACCEPTED),
+                    Map.entry("egress_entry_expiring", EGRESS_ENTRY_EXPIRING),
+                    Map.entry("egress_entry_expired", EGRESS_ENTRY_EXPIRED));
 
     private final String value;
     private final Value variant;
@@ -740,12 +885,20 @@ public final class AuditLogEventType implements ToQueryParam {
         VOLUME_LIFECYCLE,
         /** The {@code VIRTUAL_MACHINE_CHANGE} constant. */
         VIRTUAL_MACHINE_CHANGE,
+        /** The {@code ARCHIVE_TRANSFER} constant. */
+        ARCHIVE_TRANSFER,
+        /** The {@code BUCKET_OBJECTS_COPY} constant. */
+        BUCKET_OBJECTS_COPY,
+        /** The {@code BUCKET_OBJECTS_MOVE} constant. */
+        BUCKET_OBJECTS_MOVE,
         /** The {@code PORT_FORWARD} constant. */
         PORT_FORWARD,
         /** The {@code PLATFORM_UPLINK_EVENT} constant. */
         PLATFORM_UPLINK_EVENT,
         /** The {@code SERVICE_ACCOUNT_CREDENTIALS_ISSUED} constant. */
         SERVICE_ACCOUNT_CREDENTIALS_ISSUED,
+        /** The {@code KAFKA_DATA_PLANE} constant. */
+        KAFKA_DATA_PLANE,
         /** The {@code RED_TEAM_REPOSITORY_REGISTERED} constant. */
         RED_TEAM_REPOSITORY_REGISTERED,
         /** The {@code RED_TEAM_RUN_REQUESTED} constant. */
@@ -802,12 +955,26 @@ public final class AuditLogEventType implements ToQueryParam {
         SFTP_KEY_ADDED,
         /** The {@code SFTP_KEY_REVOKED} constant. */
         SFTP_KEY_REVOKED,
+        /** The {@code MANAGED_POSTGRESQL_IDENTITY_LOGIN_ENROLLED} constant. */
+        MANAGED_POSTGRESQL_IDENTITY_LOGIN_ENROLLED,
+        /** The {@code MANAGED_POSTGRESQL_IDENTITY_LOGIN_UNENROLLED} constant. */
+        MANAGED_POSTGRESQL_IDENTITY_LOGIN_UNENROLLED,
+        /** The {@code MANAGED_POSTGRESQL_IDENTITY_ROLE_PASSWORD_CLEARED} constant. */
+        MANAGED_POSTGRESQL_IDENTITY_ROLE_PASSWORD_CLEARED,
+        /** The {@code MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_ISSUED} constant. */
+        MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_ISSUED,
+        /** The {@code MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_REVOKED} constant. */
+        MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_REVOKED,
         /** The {@code YGGDRASIL_PROCESS} constant. */
         YGGDRASIL_PROCESS,
         /** The {@code VIRTUAL_DESKTOP_SESSION} constant. */
         VIRTUAL_DESKTOP_SESSION,
         /** The {@code VIRTUAL_DESKTOP_TRANSPORT} constant. */
         VIRTUAL_DESKTOP_TRANSPORT,
+        /** The {@code VIRTUAL_DESKTOP_CHANNEL_RULES} constant. */
+        VIRTUAL_DESKTOP_CHANNEL_RULES,
+        /** The {@code VIRTUAL_DESKTOP_CHANNEL} constant. */
+        VIRTUAL_DESKTOP_CHANNEL,
         /** The {@code ACCESS_REQUEST_CREATED} constant. */
         ACCESS_REQUEST_CREATED,
         /** The {@code ACCESS_REQUEST_APPROVED} constant. */
@@ -874,8 +1041,34 @@ public final class AuditLogEventType implements ToQueryParam {
         ARGOCD_APPLICATION_DELETED,
         /** The {@code MCP_TOOL_CALL} constant. */
         MCP_TOOL_CALL,
+        /** The {@code MCP_GATEWAY_CALL} constant. */
+        MCP_GATEWAY_CALL,
+        /** The {@code FEDERATION_PEER_CALL} constant. */
+        FEDERATION_PEER_CALL,
         /** The {@code SECURITY_RULE_CHANGED} constant. */
-        SECURITY_RULE_CHANGED
+        SECURITY_RULE_CHANGED,
+        /** The {@code CVE_RULE_CHANGED} constant. */
+        CVE_RULE_CHANGED,
+        /** The {@code WORKLOAD_VULNERABILITIES_EXPORTED} constant. */
+        WORKLOAD_VULNERABILITIES_EXPORTED,
+        /** The {@code MCP_SERVER_CHANGED} constant. */
+        MCP_SERVER_CHANGED,
+        /** The {@code TAGS_REWRITE} constant. */
+        TAGS_REWRITE,
+        /** The {@code EGRESS_LIST_CHANGED} constant. */
+        EGRESS_LIST_CHANGED,
+        /** The {@code EGRESS_ITEM_REVIEWED} constant. */
+        EGRESS_ITEM_REVIEWED,
+        /** The {@code EGRESS_ORGANIZATION_LIST_CHANGED} constant. */
+        EGRESS_ORGANIZATION_LIST_CHANGED,
+        /** The {@code EGRESS_ENVIRONMENT_LIST_CHANGED} constant. */
+        EGRESS_ENVIRONMENT_LIST_CHANGED,
+        /** The {@code EGRESS_OFFER_ACCEPTED} constant. */
+        EGRESS_OFFER_ACCEPTED,
+        /** The {@code EGRESS_ENTRY_EXPIRING} constant. */
+        EGRESS_ENTRY_EXPIRING,
+        /** The {@code EGRESS_ENTRY_EXPIRED} constant. */
+        EGRESS_ENTRY_EXPIRED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -950,12 +1143,20 @@ public final class AuditLogEventType implements ToQueryParam {
         VOLUME_LIFECYCLE,
         /** The {@code VIRTUAL_MACHINE_CHANGE} constant. */
         VIRTUAL_MACHINE_CHANGE,
+        /** The {@code ARCHIVE_TRANSFER} constant. */
+        ARCHIVE_TRANSFER,
+        /** The {@code BUCKET_OBJECTS_COPY} constant. */
+        BUCKET_OBJECTS_COPY,
+        /** The {@code BUCKET_OBJECTS_MOVE} constant. */
+        BUCKET_OBJECTS_MOVE,
         /** The {@code PORT_FORWARD} constant. */
         PORT_FORWARD,
         /** The {@code PLATFORM_UPLINK_EVENT} constant. */
         PLATFORM_UPLINK_EVENT,
         /** The {@code SERVICE_ACCOUNT_CREDENTIALS_ISSUED} constant. */
         SERVICE_ACCOUNT_CREDENTIALS_ISSUED,
+        /** The {@code KAFKA_DATA_PLANE} constant. */
+        KAFKA_DATA_PLANE,
         /** The {@code RED_TEAM_REPOSITORY_REGISTERED} constant. */
         RED_TEAM_REPOSITORY_REGISTERED,
         /** The {@code RED_TEAM_RUN_REQUESTED} constant. */
@@ -1012,12 +1213,26 @@ public final class AuditLogEventType implements ToQueryParam {
         SFTP_KEY_ADDED,
         /** The {@code SFTP_KEY_REVOKED} constant. */
         SFTP_KEY_REVOKED,
+        /** The {@code MANAGED_POSTGRESQL_IDENTITY_LOGIN_ENROLLED} constant. */
+        MANAGED_POSTGRESQL_IDENTITY_LOGIN_ENROLLED,
+        /** The {@code MANAGED_POSTGRESQL_IDENTITY_LOGIN_UNENROLLED} constant. */
+        MANAGED_POSTGRESQL_IDENTITY_LOGIN_UNENROLLED,
+        /** The {@code MANAGED_POSTGRESQL_IDENTITY_ROLE_PASSWORD_CLEARED} constant. */
+        MANAGED_POSTGRESQL_IDENTITY_ROLE_PASSWORD_CLEARED,
+        /** The {@code MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_ISSUED} constant. */
+        MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_ISSUED,
+        /** The {@code MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_REVOKED} constant. */
+        MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_REVOKED,
         /** The {@code YGGDRASIL_PROCESS} constant. */
         YGGDRASIL_PROCESS,
         /** The {@code VIRTUAL_DESKTOP_SESSION} constant. */
         VIRTUAL_DESKTOP_SESSION,
         /** The {@code VIRTUAL_DESKTOP_TRANSPORT} constant. */
         VIRTUAL_DESKTOP_TRANSPORT,
+        /** The {@code VIRTUAL_DESKTOP_CHANNEL_RULES} constant. */
+        VIRTUAL_DESKTOP_CHANNEL_RULES,
+        /** The {@code VIRTUAL_DESKTOP_CHANNEL} constant. */
+        VIRTUAL_DESKTOP_CHANNEL,
         /** The {@code ACCESS_REQUEST_CREATED} constant. */
         ACCESS_REQUEST_CREATED,
         /** The {@code ACCESS_REQUEST_APPROVED} constant. */
@@ -1084,8 +1299,34 @@ public final class AuditLogEventType implements ToQueryParam {
         ARGOCD_APPLICATION_DELETED,
         /** The {@code MCP_TOOL_CALL} constant. */
         MCP_TOOL_CALL,
+        /** The {@code MCP_GATEWAY_CALL} constant. */
+        MCP_GATEWAY_CALL,
+        /** The {@code FEDERATION_PEER_CALL} constant. */
+        FEDERATION_PEER_CALL,
         /** The {@code SECURITY_RULE_CHANGED} constant. */
         SECURITY_RULE_CHANGED,
+        /** The {@code CVE_RULE_CHANGED} constant. */
+        CVE_RULE_CHANGED,
+        /** The {@code WORKLOAD_VULNERABILITIES_EXPORTED} constant. */
+        WORKLOAD_VULNERABILITIES_EXPORTED,
+        /** The {@code MCP_SERVER_CHANGED} constant. */
+        MCP_SERVER_CHANGED,
+        /** The {@code TAGS_REWRITE} constant. */
+        TAGS_REWRITE,
+        /** The {@code EGRESS_LIST_CHANGED} constant. */
+        EGRESS_LIST_CHANGED,
+        /** The {@code EGRESS_ITEM_REVIEWED} constant. */
+        EGRESS_ITEM_REVIEWED,
+        /** The {@code EGRESS_ORGANIZATION_LIST_CHANGED} constant. */
+        EGRESS_ORGANIZATION_LIST_CHANGED,
+        /** The {@code EGRESS_ENVIRONMENT_LIST_CHANGED} constant. */
+        EGRESS_ENVIRONMENT_LIST_CHANGED,
+        /** The {@code EGRESS_OFFER_ACCEPTED} constant. */
+        EGRESS_OFFER_ACCEPTED,
+        /** The {@code EGRESS_ENTRY_EXPIRING} constant. */
+        EGRESS_ENTRY_EXPIRING,
+        /** The {@code EGRESS_ENTRY_EXPIRED} constant. */
+        EGRESS_ENTRY_EXPIRED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

@@ -76,8 +76,8 @@ public final class SyncImageSourceResponse {
     }
 
     /**
-     * The <code>hyperfluid.nudibranches.tech/sync-requested-at</code> annotation written on the
-     * ContainerApp.
+     * Identifies the sync request, compared with <code>lastObservedSyncRequestedAt</code> to know
+     * that it was handled.
      *
      * @return the value, never null
      */
@@ -155,8 +155,8 @@ public final class SyncImageSourceResponse {
         }
 
         /**
-         * The <code>hyperfluid.nudibranches.tech/sync-requested-at</code> annotation written on the
-         * ContainerApp.
+         * Identifies the sync request, compared with <code>lastObservedSyncRequestedAt</code> to
+         * know that it was handled.
          *
          * @param requestedAt the value
          * @return this builder

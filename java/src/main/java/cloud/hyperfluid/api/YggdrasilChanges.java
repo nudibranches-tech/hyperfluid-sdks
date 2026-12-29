@@ -631,12 +631,12 @@ public final class YggdrasilChanges {
     }
 
     /**
-     * Apply a Change (UI "Apply", ADR-0060 D13.4): queued on the product's apply lock. The job
-     * brings the branch up to date when it is behind (a clean merge only), waits for that head's
-     * Build and checks, and fast-forwards <code>main</code>, or sends the Change back with the
-     * reason (<code>code_conflict</code>, <code>build_failed</code>, <code>checks_failed</code>,
-     * <code>item_conflict</code>, <code>approvals_moved</code>). In continuous mode it then cuts
-     * the release and puts it on Staging as the person who applied.
+     * Apply a Change: queued behind the product's other applies. The job brings the branch up to
+     * date when it is behind (a clean merge only), waits for that head's Build and checks, and
+     * fast-forwards <code>main</code>, or sends the Change back with the reason (<code>
+     * code_conflict</code>, <code>build_failed</code>, <code>checks_failed</code>, <code>
+     * item_conflict</code>, <code>approvals_moved</code>). In continuous mode it then cuts the
+     * release and puts it on Staging as the person who applied.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -648,12 +648,12 @@ public final class YggdrasilChanges {
     }
 
     /**
-     * Apply a Change (UI "Apply", ADR-0060 D13.4): queued on the product's apply lock. The job
-     * brings the branch up to date when it is behind (a clean merge only), waits for that head's
-     * Build and checks, and fast-forwards <code>main</code>, or sends the Change back with the
-     * reason (<code>code_conflict</code>, <code>build_failed</code>, <code>checks_failed</code>,
-     * <code>item_conflict</code>, <code>approvals_moved</code>). In continuous mode it then cuts
-     * the release and puts it on Staging as the person who applied.
+     * Apply a Change: queued behind the product's other applies. The job brings the branch up to
+     * date when it is behind (a clean merge only), waits for that head's Build and checks, and
+     * fast-forwards <code>main</code>, or sends the Change back with the reason (<code>
+     * code_conflict</code>, <code>build_failed</code>, <code>checks_failed</code>, <code>
+     * item_conflict</code>, <code>approvals_moved</code>). In continuous mode it then cuts the
+     * release and puts it on Staging as the person who applied.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -1789,13 +1789,12 @@ public final class YggdrasilChanges {
         }
 
         /**
-         * Apply a Change (UI "Apply", ADR-0060 D13.4): queued on the product's apply lock. The job
-         * brings the branch up to date when it is behind (a clean merge only), waits for that
-         * head's Build and checks, and fast-forwards <code>main</code>, or sends the Change back
-         * with the reason (<code>code_conflict</code>, <code>build_failed</code>, <code>
-         * checks_failed</code>, <code>item_conflict</code>, <code>approvals_moved</code>). In
-         * continuous mode it then cuts the release and puts it on Staging as the person who
-         * applied.
+         * Apply a Change: queued behind the product's other applies. The job brings the branch up
+         * to date when it is behind (a clean merge only), waits for that head's Build and checks,
+         * and fast-forwards <code>main</code>, or sends the Change back with the reason (<code>
+         * code_conflict</code>, <code>build_failed</code>, <code>checks_failed</code>, <code>
+         * item_conflict</code>, <code>approvals_moved</code>). In continuous mode it then cuts the
+         * release and puts it on Staging as the person who applied.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -1808,13 +1807,12 @@ public final class YggdrasilChanges {
         }
 
         /**
-         * Apply a Change (UI "Apply", ADR-0060 D13.4): queued on the product's apply lock. The job
-         * brings the branch up to date when it is behind (a clean merge only), waits for that
-         * head's Build and checks, and fast-forwards <code>main</code>, or sends the Change back
-         * with the reason (<code>code_conflict</code>, <code>build_failed</code>, <code>
-         * checks_failed</code>, <code>item_conflict</code>, <code>approvals_moved</code>). In
-         * continuous mode it then cuts the release and puts it on Staging as the person who
-         * applied.
+         * Apply a Change: queued behind the product's other applies. The job brings the branch up
+         * to date when it is behind (a clean merge only), waits for that head's Build and checks,
+         * and fast-forwards <code>main</code>, or sends the Change back with the reason (<code>
+         * code_conflict</code>, <code>build_failed</code>, <code>checks_failed</code>, <code>
+         * item_conflict</code>, <code>approvals_moved</code>). In continuous mode it then cuts the
+         * release and puts it on Staging as the person who applied.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter

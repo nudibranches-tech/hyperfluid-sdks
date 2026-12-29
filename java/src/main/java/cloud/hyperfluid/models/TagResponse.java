@@ -107,14 +107,6 @@ public final class TagResponse {
     /**
      * When the image was **built** — the <code>created</code> field of its config blob.
      *
-     * <p>Deliberately not called a push time: distribution's v2 API exposes no push timestamp at
-     * all (the tag list returns bare strings and a manifest read carries no <code>Last-Modified
-     * </code>), so this builder-stamped instant is the only time available without persisting
-     * registry notification events. For a CI-built image it tracks the push closely; a retagged or
-     * reproducibly built image can report something much older. <code>None</code> when the config
-     * blob could not be read (best-effort), when the builder omitted <code>created</code>, or when
-     * it stamped a zero/epoch sentinel.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<OffsetDateTime> imageCreatedAt() {
@@ -253,14 +245,6 @@ public final class TagResponse {
 
         /**
          * When the image was **built** — the <code>created</code> field of its config blob.
-         *
-         * <p>Deliberately not called a push time: distribution's v2 API exposes no push timestamp
-         * at all (the tag list returns bare strings and a manifest read carries no <code>
-         * Last-Modified</code>), so this builder-stamped instant is the only time available without
-         * persisting registry notification events. For a CI-built image it tracks the push closely;
-         * a retagged or reproducibly built image can report something much older. <code>None</code>
-         * when the config blob could not be read (best-effort), when the builder omitted <code>
-         * created</code>, or when it stamped a zero/epoch sentinel.
          *
          * @param imageCreatedAt the value, null to send an explicit {@code null}
          * @return this builder

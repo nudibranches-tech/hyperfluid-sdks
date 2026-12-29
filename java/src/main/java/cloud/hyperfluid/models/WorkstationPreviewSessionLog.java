@@ -19,12 +19,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Audit payload for a preview session opened while the organization is in audit mode with <code>
- * PreviewPosture::Record</code>.
- *
- * <p>The preview forwards arbitrary HTTP and WebSocket traffic to a port the user chose, so its
- * contents are outside every tap this feature installs. What is recordable, and what a reviewer
- * needs, is that the channel was opened at all.
+ * Audit payload for a preview session opened while the organization is in audit mode.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -98,7 +93,7 @@ public final class WorkstationPreviewSessionLog {
     }
 
     /**
-     * See [<code>WorkstationAgentRequestLog::resource_id</code>].
+     * Id of the workstation.
      *
      * @return the value, never null
      */
@@ -217,7 +212,7 @@ public final class WorkstationPreviewSessionLog {
         }
 
         /**
-         * See [<code>WorkstationAgentRequestLog::resource_id</code>].
+         * Id of the workstation.
          *
          * @param resourceId the value
          * @return this builder

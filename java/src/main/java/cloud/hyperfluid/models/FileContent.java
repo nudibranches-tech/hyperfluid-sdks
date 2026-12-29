@@ -126,8 +126,8 @@ public final class FileContent {
     /**
      * Why the file is view-only / unavailable when <code>editable</code> is false: <code>missing
      * </code> | <code>directory</code> | <code>binary</code> | <code>too_large</code> | <code>
-     * outside_repository</code> (the path resolves outside the clone through a symlink). <code>None
-     * </code> when editable.
+     * outside_repository</code> (the path resolves outside the clone through a symlink). Absent
+     * when editable.
      *
      * @return the value, empty when unset or null
      */
@@ -268,7 +268,7 @@ public final class FileContent {
          * Why the file is view-only / unavailable when <code>editable</code> is false: <code>
          * missing</code> | <code>directory</code> | <code>binary</code> | <code>too_large</code> |
          * <code>outside_repository</code> (the path resolves outside the clone through a symlink).
-         * <code>None</code> when editable.
+         * Absent when editable.
          *
          * @param reason the value, null to send an explicit {@code null}
          * @return this builder

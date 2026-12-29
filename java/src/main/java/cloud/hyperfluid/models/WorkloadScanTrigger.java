@@ -10,13 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Wire form is snake_case (<code>first_sight</code>), matching every other API enum in this module
- * (<code>Attribution</code>, <code>ScanState</code>, <code>FlowDirection</code>, <code>FlowVerdict
- * </code>, <code>RescanScope</code>) — camelCase stays confined to the CRD's OWN <code>
- * WorkloadScanTrigger</code> (<code>hf_lib_domain_core::workload_security::scan_crd</code>), a
- * genuinely different type this crate never derives <code>Serialize</code> for on the API surface
- * (see <code>crd_trigger()</code> in <code>workload_scan_sweeper_job.rs</code>, the one place the
- * two meet).
+ * What triggered a scan.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

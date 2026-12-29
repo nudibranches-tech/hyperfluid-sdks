@@ -121,8 +121,8 @@ public final class DevWorkstationStatusResponse {
     }
 
     /**
-     * <code>WorkstationTemplate</code> name the workstation was created from. <code>None</code> =
-     * platform default base.
+     * <code>WorkstationTemplate</code> name the workstation was created from. Absent = platform
+     * default base.
      *
      * @return the value, empty when unset or null
      */
@@ -246,8 +246,8 @@ public final class DevWorkstationStatusResponse {
         }
 
         /**
-         * <code>WorkstationTemplate</code> name the workstation was created from. <code>None</code>
-         * = platform default base.
+         * <code>WorkstationTemplate</code> name the workstation was created from. Absent = platform
+         * default base.
          *
          * @param templateRef the value, null to send an explicit {@code null}
          * @return this builder

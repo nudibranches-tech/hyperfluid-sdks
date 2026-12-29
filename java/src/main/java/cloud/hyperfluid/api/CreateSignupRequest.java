@@ -40,8 +40,8 @@ public final class CreateSignupRequest {
     }
 
     /**
-     * Submit a public trial-signup request (ADR-0026 signup-v1). Sends a 6-digit email verification
-     * code; the id returned here is used by <code>/signup-requests/{id}/verify</code>.
+     * Submit a public trial-signup request. Sends a 6-digit email verification code; the id
+     * returned here is used by <code>/signup-requests/{id}/verify</code>.
      *
      * @param createSignupRequestBody the request body
      * @return the response body
@@ -52,8 +52,8 @@ public final class CreateSignupRequest {
     }
 
     /**
-     * Submit a public trial-signup request (ADR-0026 signup-v1). Sends a 6-digit email verification
-     * code; the id returned here is used by <code>/signup-requests/{id}/verify</code>.
+     * Submit a public trial-signup request. Sends a 6-digit email verification code; the id
+     * returned here is used by <code>/signup-requests/{id}/verify</code>.
      *
      * @param createSignupRequestBody the request body
      * @param requestOptions headers, timeout and retries of this call
@@ -83,9 +83,8 @@ public final class CreateSignupRequest {
         private WithRawResponse() {}
 
         /**
-         * Submit a public trial-signup request (ADR-0026 signup-v1). Sends a 6-digit email
-         * verification code; the id returned here is used by <code>/signup-requests/{id}/verify
-         * </code>.
+         * Submit a public trial-signup request. Sends a 6-digit email verification code; the id
+         * returned here is used by <code>/signup-requests/{id}/verify</code>.
          *
          * @param createSignupRequestBody the request body
          * @return the status, headers and body
@@ -96,9 +95,8 @@ public final class CreateSignupRequest {
         }
 
         /**
-         * Submit a public trial-signup request (ADR-0026 signup-v1). Sends a 6-digit email
-         * verification code; the id returned here is used by <code>/signup-requests/{id}/verify
-         * </code>.
+         * Submit a public trial-signup request. Sends a 6-digit email verification code; the id
+         * returned here is used by <code>/signup-requests/{id}/verify</code>.
          *
          * @param createSignupRequestBody the request body
          * @param requestOptions headers, timeout and retries of this call

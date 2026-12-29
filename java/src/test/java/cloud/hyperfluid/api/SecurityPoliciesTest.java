@@ -15,7 +15,7 @@ class SecurityPoliciesTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"policies\":[{\"policy\":\"crd_docs\",\"value\":{\"type\":\"bool\",\"value\":true}}]}");
+                        "{\"policies\":[{\"policy\":\"key_value_caches_port_forward\",\"value\":{\"type\":\"bool\",\"value\":true}}]}");
         mock.client
                 .securityPolicies()
                 .list(java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));

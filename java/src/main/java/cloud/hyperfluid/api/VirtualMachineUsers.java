@@ -6,6 +6,7 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateVirtualMachineUserCrdRequestBody;
+import cloud.hyperfluid.models.PatchVirtualMachineUserRequestBody;
 import cloud.hyperfluid.models.SortDir;
 import cloud.hyperfluid.models.TagOptions;
 import cloud.hyperfluid.models.VirtualMachineUserResponse;
@@ -426,6 +427,95 @@ public final class VirtualMachineUsers {
     }
 
     /**
+     * {@code PATCH
+     * /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param vmId the {@code vm_id} path parameter
+     * @param userId the {@code user_id} path parameter
+     * @param patchVirtualMachineUserRequestBody the request body
+     * @return the response body
+     */
+    public VirtualMachineUserResponse updateOrganizationVirtualMachineUser(
+            final UUID organizationId,
+            final UUID vmId,
+            final UUID userId,
+            final PatchVirtualMachineUserRequestBody patchVirtualMachineUserRequestBody) {
+        return updateOrganizationVirtualMachineUser(
+                organizationId,
+                vmId,
+                userId,
+                patchVirtualMachineUserRequestBody,
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code PATCH
+     * /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param vmId the {@code vm_id} path parameter
+     * @param userId the {@code user_id} path parameter
+     * @param patchVirtualMachineUserRequestBody the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public VirtualMachineUserResponse updateOrganizationVirtualMachineUser(
+            final UUID organizationId,
+            final UUID vmId,
+            final UUID userId,
+            final PatchVirtualMachineUserRequestBody patchVirtualMachineUserRequestBody,
+            final RequestOptions requestOptions) {
+        return exchangeUpdateOrganizationVirtualMachineUser(
+                        organizationId,
+                        vmId,
+                        userId,
+                        patchVirtualMachineUserRequestBody,
+                        requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<VirtualMachineUserResponse>
+            exchangeUpdateOrganizationVirtualMachineUser(
+                    final UUID organizationId,
+                    final UUID vmId,
+                    final UUID userId,
+                    final PatchVirtualMachineUserRequestBody patchVirtualMachineUserRequestBody,
+                    final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(vmId, "vm_id");
+        Objects.requireNonNull(userId, "user_id");
+        Objects.requireNonNull(patchVirtualMachineUserRequestBody, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("virtual-machines")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "vm_id",
+                                        Utils.encodePathParam("vm_id", vmId, "simple", false)))
+                        .addPathSegments("users")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "user_id",
+                                        Utils.encodePathParam("user_id", userId, "simple", false)))
+                        .build();
+        return client.call("PATCH", url)
+                .json(patchVirtualMachineUserRequestBody)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
+                .options(requestOptions)
+                .returning(VirtualMachineUserResponse.class);
+    }
+
+    /**
      * {@code DELETE
      * /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd}.
      *
@@ -684,6 +774,56 @@ public final class VirtualMachineUsers {
             return VirtualMachineUsers.this
                     .exchangeRetrieveOrganizationVirtualMachineUser(
                             organizationId, vmId, userId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code PATCH
+         * /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param vmId the {@code vm_id} path parameter
+         * @param userId the {@code user_id} path parameter
+         * @param patchVirtualMachineUserRequestBody the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<VirtualMachineUserResponse> updateOrganizationVirtualMachineUser(
+                final UUID organizationId,
+                final UUID vmId,
+                final UUID userId,
+                final PatchVirtualMachineUserRequestBody patchVirtualMachineUserRequestBody) {
+            return updateOrganizationVirtualMachineUser(
+                    organizationId,
+                    vmId,
+                    userId,
+                    patchVirtualMachineUserRequestBody,
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code PATCH
+         * /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param vmId the {@code vm_id} path parameter
+         * @param userId the {@code user_id} path parameter
+         * @param patchVirtualMachineUserRequestBody the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<VirtualMachineUserResponse> updateOrganizationVirtualMachineUser(
+                final UUID organizationId,
+                final UUID vmId,
+                final UUID userId,
+                final PatchVirtualMachineUserRequestBody patchVirtualMachineUserRequestBody,
+                final RequestOptions requestOptions) {
+            return VirtualMachineUsers.this
+                    .exchangeUpdateOrganizationVirtualMachineUser(
+                            organizationId,
+                            vmId,
+                            userId,
+                            patchVirtualMachineUserRequestBody,
+                            requestOptions)
                     .sendRaw();
         }
 

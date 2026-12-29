@@ -180,8 +180,8 @@ public final class ListAuditLogItem {
     }
 
     /**
-     * Set only when <code>actor_kind</code> is <code>platform</code> — see <code>
-     * AuditEntry::platform_client_id</code>.
+     * Set only when <code>actor_kind</code> is <code>platform</code>: the client id of the platform
+     * component.
      *
      * @return the value, empty when unset or null
      */
@@ -400,8 +400,8 @@ public final class ListAuditLogItem {
         }
 
         /**
-         * Set only when <code>actor_kind</code> is <code>platform</code> — see <code>
-         * AuditEntry::platform_client_id</code>.
+         * Set only when <code>actor_kind</code> is <code>platform</code>: the client id of the
+         * platform component.
          *
          * @param platformClientId the value, null to send an explicit {@code null}
          * @return this builder

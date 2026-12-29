@@ -21,8 +21,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A cut declaration (#5723): the object the cut was written to, who owns the cut, and why. The cut
- * is what the operator reconciles into a closed path.
+ * A cut declaration: the object the cut was written to, who owns the cut, and why.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

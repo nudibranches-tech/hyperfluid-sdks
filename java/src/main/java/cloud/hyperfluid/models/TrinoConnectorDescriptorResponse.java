@@ -132,9 +132,7 @@ public final class TrinoConnectorDescriptorResponse {
     /**
      * JSON Schema of the credential bundle, in the shape the console's existing schema-driven form
      * renderer consumes: <code>{properties, required}</code> with <code>title</code>, <code>
-     * description</code>, <code>default</code> and <code>format</code> per property. <code>
-     * format: "password"</code> marks a value that must be entered masked and never rendered back;
-     * <code>format: "textarea"</code> a multi-line one.
+     * description</code>, <code>default</code> and <code>format</code> per property.
      *
      * @return the value, never null
      */
@@ -146,10 +144,6 @@ public final class TrinoConnectorDescriptorResponse {
      * Whether this connector can also be backed by a Hyperfluid-managed instance instead of
      * user-supplied credentials. True only for <code>postgresql</code> today (the DBaaS viewer-user
      * path).
-     *
-     * <p>The console offers a managed/external choice from this, rather than from a hardcoded
-     * <code>kind === "Postgresql"</code>: with the literal, the next connector added by epic #3559
-     * would open on a "Managed instance" tab that renders nothing.
      *
      * @return the value, never null
      */
@@ -289,8 +283,6 @@ public final class TrinoConnectorDescriptorResponse {
          * JSON Schema of the credential bundle, in the shape the console's existing schema-driven
          * form renderer consumes: <code>{properties, required}</code> with <code>title</code>,
          * <code>description</code>, <code>default</code> and <code>format</code> per property.
-         * <code>format: "password"</code> marks a value that must be entered masked and never
-         * rendered back; <code>format: "textarea"</code> a multi-line one.
          *
          * @param paramsSchema the value
          * @return this builder
@@ -304,10 +296,6 @@ public final class TrinoConnectorDescriptorResponse {
          * Whether this connector can also be backed by a Hyperfluid-managed instance instead of
          * user-supplied credentials. True only for <code>postgresql</code> today (the DBaaS
          * viewer-user path).
-         *
-         * <p>The console offers a managed/external choice from this, rather than from a hardcoded
-         * <code>kind === "Postgresql"</code>: with the literal, the next connector added by epic
-         * #3559 would open on a "Managed instance" tab that renders nothing.
          *
          * @param supportsManagedCredentials the value
          * @return this builder

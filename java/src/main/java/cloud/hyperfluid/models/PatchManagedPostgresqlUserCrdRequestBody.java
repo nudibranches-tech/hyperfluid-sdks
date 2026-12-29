@@ -76,7 +76,7 @@ public final class PatchManagedPostgresqlUserCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -94,7 +94,7 @@ public final class PatchManagedPostgresqlUserCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only).
+     * User-defined tags.
      *
      * @return the value, empty when unset or null
      */
@@ -166,7 +166,7 @@ public final class PatchManagedPostgresqlUserCrdRequestBody {
         private Builder() {}
 
         /**
-         * Optional description (DB-only).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -188,7 +188,7 @@ public final class PatchManagedPostgresqlUserCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only).
+         * User-defined tags.
          *
          * @param tags the value, null to send an explicit {@code null}
          * @return this builder

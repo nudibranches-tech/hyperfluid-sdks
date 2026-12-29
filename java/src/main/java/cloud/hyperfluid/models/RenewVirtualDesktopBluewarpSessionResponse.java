@@ -33,6 +33,9 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class RenewVirtualDesktopBluewarpSessionResponse {
+    @JsonProperty("channels")
+    private ChannelsSummary channels;
+
     @JsonProperty("expires_at")
     private OffsetDateTime expiresAt;
 
@@ -47,6 +50,7 @@ public final class RenewVirtualDesktopBluewarpSessionResponse {
     private RenewVirtualDesktopBluewarpSessionResponse() {}
 
     private RenewVirtualDesktopBluewarpSessionResponse(Builder builder) {
+        this.channels = builder.channels;
         this.expiresAt = builder.expiresAt;
         this.grants = Utils.copyList(builder.grants);
         this.token = builder.token;
@@ -69,11 +73,21 @@ public final class RenewVirtualDesktopBluewarpSessionResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.channels = channels;
         builder.expiresAt = expiresAt;
         builder.grants = Utils.mutableList(grants);
         builder.token = token;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code channels} property.
+     *
+     * @return the value, never null
+     */
+    public ChannelsSummary channels() {
+        return Utils.required(channels, "channels");
     }
 
     /**
@@ -132,7 +146,8 @@ public final class RenewVirtualDesktopBluewarpSessionResponse {
         }
         RenewVirtualDesktopBluewarpSessionResponse that =
                 (RenewVirtualDesktopBluewarpSessionResponse) o;
-        return Objects.equals(expiresAt, that.expiresAt)
+        return Objects.equals(channels, that.channels)
+                && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(grants, that.grants)
                 && Objects.equals(token, that.token)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -140,13 +155,15 @@ public final class RenewVirtualDesktopBluewarpSessionResponse {
 
     @Override
     public int hashCode() {
-        return Objects.hash(expiresAt, grants, token, additionalProperties);
+        return Objects.hash(channels, expiresAt, grants, token, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "RenewVirtualDesktopBluewarpSessionResponse{"
-                + "expiresAt="
+                + "channels="
+                + channels
+                + ", expiresAt="
                 + expiresAt
                 + ", grants="
                 + grants
@@ -159,12 +176,24 @@ public final class RenewVirtualDesktopBluewarpSessionResponse {
 
     /** Builds {@link RenewVirtualDesktopBluewarpSessionResponse}. */
     public static final class Builder {
+        private ChannelsSummary channels;
         private OffsetDateTime expiresAt;
         private List<BluewarpGrant> grants;
         private String token;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code channels} property.
+         *
+         * @param channels the value
+         * @return this builder
+         */
+        public Builder channels(ChannelsSummary channels) {
+            this.channels = channels;
+            return this;
+        }
 
         /**
          * The {@code expires_at} property.
@@ -254,6 +283,7 @@ public final class RenewVirtualDesktopBluewarpSessionResponse {
          * @throws IllegalStateException when a required property is not set
          */
         public RenewVirtualDesktopBluewarpSessionResponse build() {
+            Utils.checkRequired(channels, "channels");
             Utils.checkRequired(expiresAt, "expires_at");
             Utils.checkRequired(grants, "grants");
             Utils.checkRequired(token, "token");

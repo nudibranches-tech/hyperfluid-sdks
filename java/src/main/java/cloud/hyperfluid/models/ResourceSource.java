@@ -10,11 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Whether a schema / table was declared via a Hyperfluid CRD (<code>TrinoSchema</code>, <code>
- * TrinoTable</code>) or materialized ad-hoc through Trino DDL.
- *
- * <p>Lives here (domain layer) rather than in the HTTP DTO layer because both domain models and
- * HTTP responses carry this label.
+ * Whether a schema or a table is declared on the platform (<code>Crd</code>) or was created
+ * directly in Trino (<code>Adhoc</code>).
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

@@ -99,7 +99,7 @@ public final class PatchOrgStorageRequest {
     }
 
     /**
-     * RGW gateway replicas.
+     * Object storage gateway replicas.
      *
      * @return the value, empty when unset or null
      */
@@ -211,7 +211,7 @@ public final class PatchOrgStorageRequest {
         }
 
         /**
-         * RGW gateway replicas.
+         * Object storage gateway replicas.
          *
          * @param rgwInstances the value, null to send an explicit {@code null}
          * @return this builder

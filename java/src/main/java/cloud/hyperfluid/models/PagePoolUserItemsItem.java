@@ -50,6 +50,10 @@ public final class PagePoolUserItemsItem {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> firstName = JsonField.missing();
 
+    @JsonProperty("has_password")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> hasPassword = JsonField.missing();
+
     @JsonProperty("id")
     private String id;
 
@@ -68,6 +72,7 @@ public final class PagePoolUserItemsItem {
         this.emailVerified = builder.emailVerified;
         this.enabled = builder.enabled;
         this.firstName = builder.firstName;
+        this.hasPassword = builder.hasPassword;
         this.id = builder.id;
         this.lastName = builder.lastName;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -95,6 +100,7 @@ public final class PagePoolUserItemsItem {
         builder.emailVerified = emailVerified;
         builder.enabled = enabled;
         builder.firstName = firstName;
+        builder.hasPassword = hasPassword;
         builder.id = id;
         builder.lastName = lastName;
         builder.additionalProperties.putAll(additionalProperties);
@@ -156,6 +162,16 @@ public final class PagePoolUserItemsItem {
     }
 
     /**
+     * Whether the user has a password credential. Only set when a single user is read; absent from
+     * list results, which would need one extra call per user.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> hasPassword() {
+        return hasPassword.asOptional();
+    }
+
+    /**
      * The {@code id} property.
      *
      * @return the value, never null
@@ -207,6 +223,7 @@ public final class PagePoolUserItemsItem {
                 && Objects.equals(emailVerified, that.emailVerified)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(firstName, that.firstName)
+                && Objects.equals(hasPassword, that.hasPassword)
                 && Objects.equals(id, that.id)
                 && Objects.equals(lastName, that.lastName)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -221,6 +238,7 @@ public final class PagePoolUserItemsItem {
                 emailVerified,
                 enabled,
                 firstName,
+                hasPassword,
                 id,
                 lastName,
                 additionalProperties);
@@ -241,6 +259,8 @@ public final class PagePoolUserItemsItem {
                 + enabled
                 + ", firstName="
                 + firstName
+                + ", hasPassword="
+                + hasPassword
                 + ", id="
                 + id
                 + ", lastName="
@@ -258,6 +278,7 @@ public final class PagePoolUserItemsItem {
         private Boolean emailVerified;
         private Boolean enabled;
         private JsonField<String> firstName = JsonField.missing();
+        private JsonField<Boolean> hasPassword = JsonField.missing();
         private String id;
         private JsonField<String> lastName = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -341,6 +362,18 @@ public final class PagePoolUserItemsItem {
          */
         public Builder firstName(String firstName) {
             this.firstName = JsonField.ofNullable(firstName);
+            return this;
+        }
+
+        /**
+         * Whether the user has a password credential. Only set when a single user is read; absent
+         * from list results, which would need one extra call per user.
+         *
+         * @param hasPassword the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder hasPassword(Boolean hasPassword) {
+            this.hasPassword = JsonField.ofNullable(hasPassword);
             return this;
         }
 

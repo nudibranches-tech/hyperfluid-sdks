@@ -43,6 +43,14 @@ public final class HfBucketView {
     @JsonProperty("namespace")
     private String namespace;
 
+    @JsonProperty("object_count")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> objectCount = JsonField.missing();
+
+    @JsonProperty("quota_gb")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Integer> quotaGb = JsonField.missing();
+
     @JsonProperty("read_only")
     private Boolean readOnly;
 
@@ -60,6 +68,10 @@ public final class HfBucketView {
     @JsonProperty("ready_reason")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> readyReason = JsonField.missing();
+
+    @JsonProperty("size_bytes")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> sizeBytes = JsonField.missing();
 
     @JsonProperty("source")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -93,11 +105,14 @@ public final class HfBucketView {
         this.harborName = builder.harborName;
         this.name = builder.name;
         this.namespace = builder.namespace;
+        this.objectCount = builder.objectCount;
+        this.quotaGb = builder.quotaGb;
         this.readOnly = builder.readOnly;
         this.readOnlyReason = builder.readOnlyReason;
         this.readOnlyReasonCode = builder.readOnlyReasonCode;
         this.ready = builder.ready;
         this.readyReason = builder.readyReason;
+        this.sizeBytes = builder.sizeBytes;
         this.source = builder.source;
         this.statusMessage = builder.statusMessage;
         this.tags = builder.tags;
@@ -128,11 +143,14 @@ public final class HfBucketView {
         builder.harborName = harborName;
         builder.name = name;
         builder.namespace = namespace;
+        builder.objectCount = objectCount;
+        builder.quotaGb = quotaGb;
         builder.readOnly = readOnly;
         builder.readOnlyReason = readOnlyReason;
         builder.readOnlyReasonCode = readOnlyReasonCode;
         builder.ready = ready;
         builder.readyReason = readyReason;
+        builder.sizeBytes = sizeBytes;
         builder.source = source;
         builder.statusMessage = statusMessage;
         builder.tags = tags;
@@ -144,7 +162,7 @@ public final class HfBucketView {
     }
 
     /**
-     * RFC 3339 timestamp of when the HFBucket CR was created in the cluster.
+     * RFC 3339 timestamp of when the bucket was created.
      *
      * @return the value, empty when unset or null
      */
@@ -153,9 +171,8 @@ public final class HfBucketView {
     }
 
     /**
-     * True once the bucket is being deleted (the HFBucket has a <code>deletionTimestamp</code>) and
-     * the operator's finalizer has not let it go yet: whatever <code>ready</code> says, the bucket
-     * is on its way out.
+     * True once the bucket is being deleted and is not gone yet: whatever <code>ready</code> says,
+     * the bucket is on its way out.
      *
      * @return the value, empty when unset
      */
@@ -191,9 +208,28 @@ public final class HfBucketView {
     }
 
     /**
-     * True when the bucket's grant on its backend is gone (ADR-0048 D4, the HFBucket's <code>
-     * GrantRevoked</code> condition): the bucket is kept and readable, but writes are refused and
-     * nothing new is created on it.
+     * Object count from the same reading. Absent likewise.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> objectCount() {
+        return objectCount.asOptional();
+    }
+
+    /**
+     * The quota applied to the bucket, in GB: its own, otherwise its storage zone's default, capped
+     * by the organization's grant on that zone. Absent when there is none, or when the zone's
+     * default could not be read.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Integer> quotaGb() {
+        return quotaGb.asOptional();
+    }
+
+    /**
+     * True when the bucket's grant on its backend is gone: the bucket is kept and readable, but
+     * writes are refused and nothing new is created on it.
      *
      * @return the value, empty when unset
      */
@@ -202,9 +238,8 @@ public final class HfBucketView {
     }
 
     /**
-     * Why the bucket is read-only: the <code>GrantRevoked</code> condition's message, in the
-     * operator's words (it names CRD fields). Secondary detail: a tenant-facing UI words <code>
-     * read_only_reason_code</code> instead.
+     * Why the bucket is read-only, in the platform's words. For a message shown to users, use
+     * <code>read_only_reason_code</code> instead.
      *
      * @return the value, empty when unset or null
      */
@@ -216,7 +251,7 @@ public final class HfBucketView {
      * The <code>GrantRevoked</code> condition's reason, a stable code for why the bucket is
      * read-only: <code>NoGrant</code>, <code>HarborNotGranted</code>, <code>DuplicateGrant</code>,
      * <code>BackendNotFound</code>, <code>PlatformBackend</code>, <code>SharedIsolationNotAccepted
-     * </code> (the operator's <code>GrantRefusal</code> reasons), or <code>GrantRevoked</code> when
+     * </code> (the platform's <code>GrantRefusal</code> reasons), or <code>GrantRevoked</code> when
      * it gave none.
      *
      * @return the value, empty when unset or null
@@ -226,7 +261,7 @@ public final class HfBucketView {
     }
 
     /**
-     * True when the operator has marked the bucket as Ready in <code>.status</code>.
+     * True when the platform has marked the bucket as Ready in <code>.status</code>.
      *
      * @return the value, never null
      */
@@ -243,6 +278,17 @@ public final class HfBucketView {
      */
     public Optional<String> readyReason() {
         return readyReason.asOptional();
+    }
+
+    /**
+     * Bytes the bucket holds on its backend, unfinished multipart uploads and noncurrent versions
+     * included, as the platform's usage sweep last read it (every 15 minutes). Absent until the
+     * bucket has a reading less than an hour old.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> sizeBytes() {
+        return sizeBytes.asOptional();
     }
 
     /**
@@ -283,8 +329,7 @@ public final class HfBucketView {
 
     /**
      * The zone's display name, from the backend catalogue — present even while the zone is not
-     * granted (and so absent from the zone list). <code>None</code> when no backend serves the zone
-     * any more.
+     * granted (and so absent from the zone list). Absent when no backend serves the zone any more.
      *
      * @return the value, empty when unset or null
      */
@@ -294,7 +339,7 @@ public final class HfBucketView {
 
     /**
      * The zone backend's free-form tier label (<code>spec.tier</code>), from the same catalogue;
-     * <code>None</code> when it has none or no backend serves the zone.
+     * absent when it has none or no backend serves the zone.
      *
      * @return the value, empty when unset or null
      */
@@ -335,11 +380,14 @@ public final class HfBucketView {
                 && Objects.equals(harborName, that.harborName)
                 && Objects.equals(name, that.name)
                 && Objects.equals(namespace, that.namespace)
+                && Objects.equals(objectCount, that.objectCount)
+                && Objects.equals(quotaGb, that.quotaGb)
                 && Objects.equals(readOnly, that.readOnly)
                 && Objects.equals(readOnlyReason, that.readOnlyReason)
                 && Objects.equals(readOnlyReasonCode, that.readOnlyReasonCode)
                 && Objects.equals(ready, that.ready)
                 && Objects.equals(readyReason, that.readyReason)
+                && Objects.equals(sizeBytes, that.sizeBytes)
                 && Objects.equals(source, that.source)
                 && Objects.equals(statusMessage, that.statusMessage)
                 && Objects.equals(tags, that.tags)
@@ -357,11 +405,14 @@ public final class HfBucketView {
                 harborName,
                 name,
                 namespace,
+                objectCount,
+                quotaGb,
                 readOnly,
                 readOnlyReason,
                 readOnlyReasonCode,
                 ready,
                 readyReason,
+                sizeBytes,
                 source,
                 statusMessage,
                 tags,
@@ -384,6 +435,10 @@ public final class HfBucketView {
                 + name
                 + ", namespace="
                 + namespace
+                + ", objectCount="
+                + objectCount
+                + ", quotaGb="
+                + quotaGb
                 + ", readOnly="
                 + readOnly
                 + ", readOnlyReason="
@@ -394,6 +449,8 @@ public final class HfBucketView {
                 + ready
                 + ", readyReason="
                 + readyReason
+                + ", sizeBytes="
+                + sizeBytes
                 + ", source="
                 + source
                 + ", statusMessage="
@@ -418,11 +475,14 @@ public final class HfBucketView {
         private String harborName;
         private String name;
         private String namespace;
+        private JsonField<Long> objectCount = JsonField.missing();
+        private JsonField<Integer> quotaGb = JsonField.missing();
         private Boolean readOnly;
         private JsonField<String> readOnlyReason = JsonField.missing();
         private JsonField<String> readOnlyReasonCode = JsonField.missing();
         private Boolean ready;
         private JsonField<String> readyReason = JsonField.missing();
+        private JsonField<Long> sizeBytes = JsonField.missing();
         private JsonField<ResourceOrigin> source = JsonField.missing();
         private JsonField<String> statusMessage = JsonField.missing();
         private BucketTagsView tags;
@@ -434,7 +494,7 @@ public final class HfBucketView {
         private Builder() {}
 
         /**
-         * RFC 3339 timestamp of when the HFBucket CR was created in the cluster.
+         * RFC 3339 timestamp of when the bucket was created.
          *
          * @param createdAt the value, null to send an explicit {@code null}
          * @return this builder
@@ -445,9 +505,8 @@ public final class HfBucketView {
         }
 
         /**
-         * True once the bucket is being deleted (the HFBucket has a <code>deletionTimestamp</code>)
-         * and the operator's finalizer has not let it go yet: whatever <code>ready</code> says, the
-         * bucket is on its way out.
+         * True once the bucket is being deleted and is not gone yet: whatever <code>ready</code>
+         * says, the bucket is on its way out.
          *
          * @param deleting the value
          * @return this builder
@@ -491,9 +550,32 @@ public final class HfBucketView {
         }
 
         /**
-         * True when the bucket's grant on its backend is gone (ADR-0048 D4, the HFBucket's <code>
-         * GrantRevoked</code> condition): the bucket is kept and readable, but writes are refused
-         * and nothing new is created on it.
+         * Object count from the same reading. Absent likewise.
+         *
+         * @param objectCount the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder objectCount(Long objectCount) {
+            this.objectCount = JsonField.ofNullable(objectCount);
+            return this;
+        }
+
+        /**
+         * The quota applied to the bucket, in GB: its own, otherwise its storage zone's default,
+         * capped by the organization's grant on that zone. Absent when there is none, or when the
+         * zone's default could not be read.
+         *
+         * @param quotaGb the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder quotaGb(Integer quotaGb) {
+            this.quotaGb = JsonField.ofNullable(quotaGb);
+            return this;
+        }
+
+        /**
+         * True when the bucket's grant on its backend is gone: the bucket is kept and readable, but
+         * writes are refused and nothing new is created on it.
          *
          * @param readOnly the value
          * @return this builder
@@ -504,9 +586,8 @@ public final class HfBucketView {
         }
 
         /**
-         * Why the bucket is read-only: the <code>GrantRevoked</code> condition's message, in the
-         * operator's words (it names CRD fields). Secondary detail: a tenant-facing UI words <code>
-         * read_only_reason_code</code> instead.
+         * Why the bucket is read-only, in the platform's words. For a message shown to users, use
+         * <code>read_only_reason_code</code> instead.
          *
          * @param readOnlyReason the value, null to send an explicit {@code null}
          * @return this builder
@@ -520,7 +601,7 @@ public final class HfBucketView {
          * The <code>GrantRevoked</code> condition's reason, a stable code for why the bucket is
          * read-only: <code>NoGrant</code>, <code>HarborNotGranted</code>, <code>DuplicateGrant
          * </code>, <code>BackendNotFound</code>, <code>PlatformBackend</code>, <code>
-         * SharedIsolationNotAccepted</code> (the operator's <code>GrantRefusal</code> reasons), or
+         * SharedIsolationNotAccepted</code> (the platform's <code>GrantRefusal</code> reasons), or
          * <code>GrantRevoked</code> when it gave none.
          *
          * @param readOnlyReasonCode the value, null to send an explicit {@code null}
@@ -532,7 +613,7 @@ public final class HfBucketView {
         }
 
         /**
-         * True when the operator has marked the bucket as Ready in <code>.status</code>.
+         * True when the platform has marked the bucket as Ready in <code>.status</code>.
          *
          * @param ready the value
          * @return this builder
@@ -552,6 +633,19 @@ public final class HfBucketView {
          */
         public Builder readyReason(String readyReason) {
             this.readyReason = JsonField.ofNullable(readyReason);
+            return this;
+        }
+
+        /**
+         * Bytes the bucket holds on its backend, unfinished multipart uploads and noncurrent
+         * versions included, as the platform's usage sweep last read it (every 15 minutes). Absent
+         * until the bucket has a reading less than an hour old.
+         *
+         * @param sizeBytes the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder sizeBytes(Long sizeBytes) {
+            this.sizeBytes = JsonField.ofNullable(sizeBytes);
             return this;
         }
 
@@ -601,8 +695,8 @@ public final class HfBucketView {
 
         /**
          * The zone's display name, from the backend catalogue — present even while the zone is not
-         * granted (and so absent from the zone list). <code>None</code> when no backend serves the
-         * zone any more.
+         * granted (and so absent from the zone list). Absent when no backend serves the zone any
+         * more.
          *
          * @param zoneName the value, null to send an explicit {@code null}
          * @return this builder
@@ -614,7 +708,7 @@ public final class HfBucketView {
 
         /**
          * The zone backend's free-form tier label (<code>spec.tier</code>), from the same
-         * catalogue; <code>None</code> when it has none or no backend serves the zone.
+         * catalogue; absent when it has none or no backend serves the zone.
          *
          * @param zoneTier the value, null to send an explicit {@code null}
          * @return this builder

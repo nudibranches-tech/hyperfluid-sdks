@@ -19,7 +19,7 @@ import java.util.Objects;
 
 /**
  * A Red Team schedule was disabled because its owner no longer holds <code>red_team:manage</code>
- * on its environment (ADR-0066 D8, LIF-7).
+ * on its environment.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

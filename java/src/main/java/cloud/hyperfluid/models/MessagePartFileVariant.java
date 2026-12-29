@@ -52,6 +52,10 @@ public final class MessagePartFileVariant {
     @JsonProperty("mime")
     private String mime;
 
+    @JsonProperty("path")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> path = JsonField.missing();
+
     @JsonProperty("size")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Long> size = JsonField.missing();
@@ -66,6 +70,7 @@ public final class MessagePartFileVariant {
         this.id = builder.id;
         this.kind = builder.kind;
         this.mime = builder.mime;
+        this.path = builder.path;
         this.size = builder.size;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -91,6 +96,7 @@ public final class MessagePartFileVariant {
         builder.id = id;
         builder.kind = kind;
         builder.mime = mime;
+        builder.path = path;
         builder.size = size;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -144,6 +150,16 @@ public final class MessagePartFileVariant {
     }
 
     /**
+     * Where the console wrote the file in the sandbox, for a file the turn's model could not read
+     * natively. Its content is then served from the sandbox while it runs.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> path() {
+        return path.asOptional();
+    }
+
+    /**
      * Decoded size in bytes, when the content is embedded.
      *
      * @return the value, empty when unset or null
@@ -185,13 +201,14 @@ public final class MessagePartFileVariant {
                 && Objects.equals(id, that.id)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(mime, that.mime)
+                && Objects.equals(path, that.path)
                 && Objects.equals(size, that.size)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(embedded, filename, id, kind, mime, size, additionalProperties);
+        return Objects.hash(embedded, filename, id, kind, mime, path, size, additionalProperties);
     }
 
     @Override
@@ -207,6 +224,8 @@ public final class MessagePartFileVariant {
                 + kind
                 + ", mime="
                 + mime
+                + ", path="
+                + path
                 + ", size="
                 + size
                 + ", additionalProperties="
@@ -221,6 +240,7 @@ public final class MessagePartFileVariant {
         private JsonField<String> id = JsonField.missing();
         private String kind = "file";
         private String mime;
+        private JsonField<String> path = JsonField.missing();
         private JsonField<Long> size = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -281,6 +301,18 @@ public final class MessagePartFileVariant {
          */
         public Builder mime(String mime) {
             this.mime = mime;
+            return this;
+        }
+
+        /**
+         * Where the console wrote the file in the sandbox, for a file the turn's model could not
+         * read natively. Its content is then served from the sandbox while it runs.
+         *
+         * @param path the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder path(String path) {
+            this.path = JsonField.ofNullable(path);
             return this;
         }
 

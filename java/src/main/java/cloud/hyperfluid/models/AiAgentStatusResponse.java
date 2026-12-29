@@ -91,7 +91,7 @@ public final class AiAgentStatusResponse {
     }
 
     /**
-     * Operator-reported phase: Pending, Provisioning, AwaitingServiceAccount, AwaitingRuntime,
+     * Platform-reported phase: Pending, Provisioning, AwaitingServiceAccount, AwaitingRuntime,
      * Running, Failed, Terminating.
      *
      * @return the value, never null
@@ -185,7 +185,7 @@ public final class AiAgentStatusResponse {
         }
 
         /**
-         * Operator-reported phase: Pending, Provisioning, AwaitingServiceAccount, AwaitingRuntime,
+         * Platform-reported phase: Pending, Provisioning, AwaitingServiceAccount, AwaitingRuntime,
          * Running, Failed, Terminating.
          *
          * @param phase the value

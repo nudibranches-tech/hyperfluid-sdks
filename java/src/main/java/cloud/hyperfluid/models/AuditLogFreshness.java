@@ -33,6 +33,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class AuditLogFreshness {
+    @JsonProperty("collection_enabled")
+    private Boolean collectionEnabled;
+
     @JsonProperty("complete_as_of")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<OffsetDateTime> completeAsOf = JsonField.missing();
@@ -42,6 +45,7 @@ public final class AuditLogFreshness {
     private AuditLogFreshness() {}
 
     private AuditLogFreshness(Builder builder) {
+        this.collectionEnabled = builder.collectionEnabled;
         this.completeAsOf = builder.completeAsOf;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -62,14 +66,25 @@ public final class AuditLogFreshness {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.collectionEnabled = collectionEnabled;
         builder.completeAsOf = completeAsOf;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * Every decision ingested up to this instant has been rolled up into the durable log; <code>
-     * None</code> until the first rollup has run (or with no audit warehouse configured).
+     * <code>false</code> when this platform has no audit warehouse: every audit read is then empty
+     * because nothing is recorded, not because nothing happened.
+     *
+     * @return the value, never null
+     */
+    public Boolean collectionEnabled() {
+        return Utils.required(collectionEnabled, "collection_enabled");
+    }
+
+    /**
+     * Every decision ingested up to this instant has been rolled up into the durable log; absent
+     * until the first rollup has run (or with no audit warehouse configured).
      *
      * @return the value, empty when unset or null
      */
@@ -105,19 +120,22 @@ public final class AuditLogFreshness {
             return false;
         }
         AuditLogFreshness that = (AuditLogFreshness) o;
-        return Objects.equals(completeAsOf, that.completeAsOf)
+        return Objects.equals(collectionEnabled, that.collectionEnabled)
+                && Objects.equals(completeAsOf, that.completeAsOf)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(completeAsOf, additionalProperties);
+        return Objects.hash(collectionEnabled, completeAsOf, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "AuditLogFreshness{"
-                + "completeAsOf="
+                + "collectionEnabled="
+                + collectionEnabled
+                + ", completeAsOf="
                 + completeAsOf
                 + ", additionalProperties="
                 + additionalProperties
@@ -126,14 +144,27 @@ public final class AuditLogFreshness {
 
     /** Builds {@link AuditLogFreshness}. */
     public static final class Builder {
+        private Boolean collectionEnabled;
         private JsonField<OffsetDateTime> completeAsOf = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
+         * <code>false</code> when this platform has no audit warehouse: every audit read is then
+         * empty because nothing is recorded, not because nothing happened.
+         *
+         * @param collectionEnabled the value
+         * @return this builder
+         */
+        public Builder collectionEnabled(Boolean collectionEnabled) {
+            this.collectionEnabled = collectionEnabled;
+            return this;
+        }
+
+        /**
          * Every decision ingested up to this instant has been rolled up into the durable log;
-         * <code>None</code> until the first rollup has run (or with no audit warehouse configured).
+         * absent until the first rollup has run (or with no audit warehouse configured).
          *
          * @param completeAsOf the value, null to send an explicit {@code null}
          * @return this builder
@@ -184,6 +215,7 @@ public final class AuditLogFreshness {
          * @throws IllegalStateException when a required property is not set
          */
         public AuditLogFreshness build() {
+            Utils.checkRequired(collectionEnabled, "collection_enabled");
             return new AuditLogFreshness(this);
         }
     }

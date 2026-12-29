@@ -26,10 +26,6 @@ import java.util.Optional;
  * One compacted finding — the shape both <code>compact_findings</code> callers (the console's
  * <code>WorkloadVulnerability</code> DTO, and any future consumer) mirror.
  *
- * <p>The scoring fields (ADR-0055 §1) are optional on the wire: rows written before they existed,
- * and scanners that do not report them, read back as <code>None</code>/empty rather than failing to
- * deserialize.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -151,8 +147,7 @@ public final class Finding {
     }
 
     /**
-     * Highest relevant CVSS base score (v4 or v3), see [<code>crate::workload_security::scan_report
-     * </code>] for the source order.
+     * Highest relevant CVSS base score (v4 or v3).
      *
      * @return the value, empty when unset or null
      */
@@ -415,8 +410,7 @@ public final class Finding {
         private Builder() {}
 
         /**
-         * Highest relevant CVSS base score (v4 or v3), see [<code>
-         * crate::workload_security::scan_report</code>] for the source order.
+         * Highest relevant CVSS base score (v4 or v3).
          *
          * @param cvssScore the value, null to send an explicit {@code null}
          * @return this builder

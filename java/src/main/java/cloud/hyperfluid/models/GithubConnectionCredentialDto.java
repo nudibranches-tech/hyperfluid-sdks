@@ -25,12 +25,6 @@ import java.util.Objects;
  * Credential payload for a new <code>GithubConnection</code>. Stored as an org-scoped user-secret
  * in the platform secret store; never returned by any read endpoint.
  *
- * <p>Deliberately **not** <code>Serialize</code> (nothing serializes an inbound credential — the
- * stored document is built from the domain type) and its [<code>fmt::Debug</code>] is hand-written
- * to redact the secret material: a derived <code>Debug</code> puts the raw PAT or App private key
- * one <code>{:?}</code> — an axum rejection log, a <code>dbg!</code>, a <code>tracing</code> field
- * — away from the log pipeline.
- *
  * <p>One of the variants below, told apart by {@code kind}. A value this version of the SDK does
  * not know parses as {@link Unrecognized}, which keeps its properties.
  */

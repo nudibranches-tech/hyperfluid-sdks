@@ -24,12 +24,6 @@ import java.util.UUID;
  * Create a SharePoint connector: copy files from a SharePoint document library into an S3 bucket,
  * optionally extracting their text into an Iceberg table.
  *
- * <p>The extraction block is [<code>GDriveExtractionConfig</code>], reused rather than copied.
- * Nothing in it is specific to Google Drive — it is "the extraction step a file connector appends",
- * with the same two variants and the same OCR configuration — and the name lags for the reason [
- * <code>api_key::ApiKey</code>]'s does: renaming it would churn the OpenAPI schema, the generated
- * console client and the CLI's progenitor types for no behavioural gain.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -113,8 +107,8 @@ public final class CreateSharePointPipelineRequest {
     }
 
     /**
-     * HFBucket CRD name (must be Ready). Exactly one of <code>bucket_name</code> and <code>
-     * external_destination</code> is required.
+     * Name of the destination bucket (must be Ready). Exactly one of <code>bucket_name</code> and
+     * <code>external_destination</code> is required.
      *
      * @return the value, empty when unset or null
      */
@@ -277,8 +271,8 @@ public final class CreateSharePointPipelineRequest {
         private Builder() {}
 
         /**
-         * HFBucket CRD name (must be Ready). Exactly one of <code>bucket_name</code> and <code>
-         * external_destination</code> is required.
+         * Name of the destination bucket (must be Ready). Exactly one of <code>bucket_name</code>
+         * and <code>external_destination</code> is required.
          *
          * @param bucketName the value, null to send an explicit {@code null}
          * @return this builder

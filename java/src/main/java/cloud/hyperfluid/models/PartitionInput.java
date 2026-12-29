@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A compute partition (one Slinky NodeSet + Slurm partition).
+ * A compute partition: a set of nodes and its Slurm partition.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

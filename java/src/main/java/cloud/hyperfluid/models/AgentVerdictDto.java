@@ -182,7 +182,7 @@ public final class AgentVerdictDto {
     }
 
     /**
-     * The Keycloak subject of the human who lifted it.
+     * The identity subject of the human who lifted it.
      *
      * @return the value, empty when unset or null
      */
@@ -413,7 +413,7 @@ public final class AgentVerdictDto {
         }
 
         /**
-         * The Keycloak subject of the human who lifted it.
+         * The identity subject of the human who lifted it.
          *
          * @param liftedBy the value, null to send an explicit {@code null}
          * @return this builder

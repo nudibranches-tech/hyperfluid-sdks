@@ -4,6 +4,7 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateRegistryProxyRequestBody;
+import cloud.hyperfluid.models.PatchRegistryProxyRequestBody;
 import cloud.hyperfluid.models.RegistryProxiesResponse;
 import cloud.hyperfluid.models.RegistryProxyImagesResponse;
 import cloud.hyperfluid.models.RegistryProxyResponse;
@@ -39,7 +40,8 @@ public final class RegistryViewsProxiesAsync {
     }
 
     /**
-     * List the harbor's registry proxies with their state. Member role.
+     * List the harbor's registry proxies with their state. Requires <code>registry:read</code> on
+     * the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -51,7 +53,8 @@ public final class RegistryViewsProxiesAsync {
     }
 
     /**
-     * List the harbor's registry proxies with their state. Member role.
+     * List the harbor's registry proxies with their state. Requires <code>registry:read</code> on
+     * the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -64,8 +67,9 @@ public final class RegistryViewsProxiesAsync {
     }
 
     /**
-     * Declare a registry proxy: writes the <code>RegistryProxy</code> CR, which the operator
-     * reconciles. Editor role.
+     * Declare a registry proxy. Requires <code>registry:manage</code> on the environment.
+     *
+     * <p>Returns as soon as the proxy is declared; it is set up in the background.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -81,8 +85,9 @@ public final class RegistryViewsProxiesAsync {
     }
 
     /**
-     * Declare a registry proxy: writes the <code>RegistryProxy</code> CR, which the operator
-     * reconciles. Editor role.
+     * Declare a registry proxy. Requires <code>registry:manage</code> on the environment.
+     *
+     * <p>Returns as soon as the proxy is declared; it is set up in the background.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -101,9 +106,8 @@ public final class RegistryViewsProxiesAsync {
     }
 
     /**
-     * Remove a registry proxy: deletes the CR, the operator's children go with it. What it cached
-     * is no longer reachable: its tags leave the admission index, the traceability record stays
-     * until the registry is deleted. Editor role.
+     * Remove a registry proxy. What it cached is no longer reachable; its traceability record stays
+     * until the registry is deleted. Requires <code>registry:manage</code> on the environment.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -116,9 +120,8 @@ public final class RegistryViewsProxiesAsync {
     }
 
     /**
-     * Remove a registry proxy: deletes the CR, the operator's children go with it. What it cached
-     * is no longer reachable: its tags leave the admission index, the traceability record stays
-     * until the registry is deleted. Editor role.
+     * Remove a registry proxy. What it cached is no longer reachable; its traceability record stays
+     * until the registry is deleted. Requires <code>registry:manage</code> on the environment.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -135,8 +138,55 @@ public final class RegistryViewsProxiesAsync {
     }
 
     /**
+     * Edit a registry proxy: replaces the egress lists attached to it. Requires the editor role.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param upstream the {@code upstream} path parameter
+     * @param patchRegistryProxyRequestBody the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<RegistryProxyResponse> update(
+            final UUID organizationId,
+            final UUID harborId,
+            final String upstream,
+            final PatchRegistryProxyRequestBody patchRegistryProxyRequestBody) {
+        return update(
+                organizationId,
+                harborId,
+                upstream,
+                patchRegistryProxyRequestBody,
+                RequestOptions.none());
+    }
+
+    /**
+     * Edit a registry proxy: replaces the egress lists attached to it. Requires the editor role.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param upstream the {@code upstream} path parameter
+     * @param patchRegistryProxyRequestBody the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<RegistryProxyResponse> update(
+            final UUID organizationId,
+            final UUID harborId,
+            final String upstream,
+            final PatchRegistryProxyRequestBody patchRegistryProxyRequestBody,
+            final RequestOptions requestOptions) {
+        return sync.exchangeUpdate(
+                        organizationId,
+                        harborId,
+                        upstream,
+                        patchRegistryProxyRequestBody,
+                        requestOptions)
+                .sendAsync();
+    }
+
+    /**
      * The images a proxy cached, most recently synced first, with their upstream reference, digest,
-     * sync times and scan state. Member role.
+     * sync times and scan state. Requires <code>registry:read</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -150,7 +200,7 @@ public final class RegistryViewsProxiesAsync {
 
     /**
      * The images a proxy cached, most recently synced first, with their upstream reference, digest,
-     * sync times and scan state. Member role.
+     * sync times and scan state. Requires <code>registry:read</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -172,7 +222,8 @@ public final class RegistryViewsProxiesAsync {
         private WithRawResponse() {}
 
         /**
-         * List the harbor's registry proxies with their state. Member role.
+         * List the harbor's registry proxies with their state. Requires <code>registry:read</code>
+         * on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -184,7 +235,8 @@ public final class RegistryViewsProxiesAsync {
         }
 
         /**
-         * List the harbor's registry proxies with their state. Member role.
+         * List the harbor's registry proxies with their state. Requires <code>registry:read</code>
+         * on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -199,8 +251,9 @@ public final class RegistryViewsProxiesAsync {
         }
 
         /**
-         * Declare a registry proxy: writes the <code>RegistryProxy</code> CR, which the operator
-         * reconciles. Editor role.
+         * Declare a registry proxy. Requires <code>registry:manage</code> on the environment.
+         *
+         * <p>Returns as soon as the proxy is declared; it is set up in the background.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -219,8 +272,9 @@ public final class RegistryViewsProxiesAsync {
         }
 
         /**
-         * Declare a registry proxy: writes the <code>RegistryProxy</code> CR, which the operator
-         * reconciles. Editor role.
+         * Declare a registry proxy. Requires <code>registry:manage</code> on the environment.
+         *
+         * <p>Returns as soon as the proxy is declared; it is set up in the background.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -242,9 +296,9 @@ public final class RegistryViewsProxiesAsync {
         }
 
         /**
-         * Remove a registry proxy: deletes the CR, the operator's children go with it. What it
-         * cached is no longer reachable: its tags leave the admission index, the traceability
-         * record stays until the registry is deleted. Editor role.
+         * Remove a registry proxy. What it cached is no longer reachable; its traceability record
+         * stays until the registry is deleted. Requires <code>registry:manage</code> on the
+         * environment.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -257,9 +311,9 @@ public final class RegistryViewsProxiesAsync {
         }
 
         /**
-         * Remove a registry proxy: deletes the CR, the operator's children go with it. What it
-         * cached is no longer reachable: its tags leave the admission index, the traceability
-         * record stays until the registry is deleted. Editor role.
+         * Remove a registry proxy. What it cached is no longer reachable; its traceability record
+         * stays until the registry is deleted. Requires <code>registry:manage</code> on the
+         * environment.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -277,8 +331,57 @@ public final class RegistryViewsProxiesAsync {
         }
 
         /**
+         * Edit a registry proxy: replaces the egress lists attached to it. Requires the editor
+         * role.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param upstream the {@code upstream} path parameter
+         * @param patchRegistryProxyRequestBody the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<RegistryProxyResponse>> update(
+                final UUID organizationId,
+                final UUID harborId,
+                final String upstream,
+                final PatchRegistryProxyRequestBody patchRegistryProxyRequestBody) {
+            return update(
+                    organizationId,
+                    harborId,
+                    upstream,
+                    patchRegistryProxyRequestBody,
+                    RequestOptions.none());
+        }
+
+        /**
+         * Edit a registry proxy: replaces the egress lists attached to it. Requires the editor
+         * role.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param upstream the {@code upstream} path parameter
+         * @param patchRegistryProxyRequestBody the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<RegistryProxyResponse>> update(
+                final UUID organizationId,
+                final UUID harborId,
+                final String upstream,
+                final PatchRegistryProxyRequestBody patchRegistryProxyRequestBody,
+                final RequestOptions requestOptions) {
+            return sync.exchangeUpdate(
+                            organizationId,
+                            harborId,
+                            upstream,
+                            patchRegistryProxyRequestBody,
+                            requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
          * The images a proxy cached, most recently synced first, with their upstream reference,
-         * digest, sync times and scan state. Member role.
+         * digest, sync times and scan state. Requires <code>registry:read</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -292,7 +395,7 @@ public final class RegistryViewsProxiesAsync {
 
         /**
          * The images a proxy cached, most recently synced first, with their upstream reference,
-         * digest, sync times and scan state. Member role.
+         * digest, sync times and scan state. Requires <code>registry:read</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter

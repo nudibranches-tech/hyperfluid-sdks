@@ -33,6 +33,8 @@ public final class WorkloadSecurity {
 
     private final WorkloadSecuritySettings settings;
 
+    private final WorkloadSecurityVulnerabilities vulnerabilities;
+
     private final WorkloadSecurityWorkloads workloads;
 
     /**
@@ -47,6 +49,8 @@ public final class WorkloadSecurity {
         this.cvePolicies = new WorkloadSecurityCvePolicies(client);
 
         this.settings = new WorkloadSecuritySettings(client);
+
+        this.vulnerabilities = new WorkloadSecurityVulnerabilities(client);
 
         this.workloads = new WorkloadSecurityWorkloads(client);
     }
@@ -79,6 +83,15 @@ public final class WorkloadSecurity {
     }
 
     /**
+     * The {@code vulnerabilities} operations.
+     *
+     * @return the operations
+     */
+    public WorkloadSecurityVulnerabilities vulnerabilities() {
+        return vulnerabilities;
+    }
+
+    /**
      * The {@code workloads} operations.
      *
      * @return the operations
@@ -88,12 +101,8 @@ public final class WorkloadSecurity {
     }
 
     /**
-     * The harbor-aggregate form of the per-workload observed-flow read (<code>
-     * reads::declared_network_and_observed</code>) — same Hubble/VictoriaMetrics PromQL shape (
-     * <code>flows::observed_flows_for_namespaces</code>, reusing <code>flows.rs</code>), summed
-     * across every namespace the harbor's workloads currently run in (normally one — ADR-0031), and
-     * the same <code>available:
-     * false</code> degradation when Hubble metrics are absent.
+     * The network flows observed for all the environment's workloads together. <code>
+     * available: false</code> when the flow metrics cannot be read.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -104,12 +113,8 @@ public final class WorkloadSecurity {
     }
 
     /**
-     * The harbor-aggregate form of the per-workload observed-flow read (<code>
-     * reads::declared_network_and_observed</code>) — same Hubble/VictoriaMetrics PromQL shape (
-     * <code>flows::observed_flows_for_namespaces</code>, reusing <code>flows.rs</code>), summed
-     * across every namespace the harbor's workloads currently run in (normally one — ADR-0031), and
-     * the same <code>available:
-     * false</code> degradation when Hubble metrics are absent.
+     * The network flows observed for all the environment's workloads together. <code>
+     * available: false</code> when the flow metrics cannot be read.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -206,18 +211,10 @@ public final class WorkloadSecurity {
     }
 
     /**
-     * <code>restart_count</code>/<code>last_termination_*</code> come from the latest inventory
-     * snapshot; <code>restarts_1h</code>/<code>restarts_24h</code> are read from VictoriaMetrics (
-     * <code>increase(kube_pod_container_status_restarts_total{...}[window])</code>), namespace
-     * values gated through <code>PromIdent</code> (the same injection guard every other PromQL
-     * builder in this crate uses — see <code>flows.rs</code>'s module doc). <code>None</code> for
-     * both windows when VictoriaMetrics is unreachable or the metric is absent — degrades, never
-     * 500s. <code>?window=1h</code> or <code>?window=24h</code> runs only that one PromQL query,
-     * leaving the other window <code>None</code> in every row (one backend round trip instead of
-     * two). Any other value (including unset) keeps the original both-windows behaviour — <code>
-     * window</code> NEVER reaches the PromQL string itself (that stays a hardcoded <code>"1h"
-     * </code>/<code>"24h"</code> literal either way), only selects which of the two fixed queries
-     * to skip, so this cannot become an injection vector.
+     * The restarts of the environment's workloads: their total, the last termination, and the count
+     * over the last hour and the last 24 hours. A window is null when its metrics cannot be read.
+     * <code>?window=1h</code> or <code>?window=24h</code> computes only that window and leaves the
+     * other null.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -232,18 +229,10 @@ public final class WorkloadSecurity {
     }
 
     /**
-     * <code>restart_count</code>/<code>last_termination_*</code> come from the latest inventory
-     * snapshot; <code>restarts_1h</code>/<code>restarts_24h</code> are read from VictoriaMetrics (
-     * <code>increase(kube_pod_container_status_restarts_total{...}[window])</code>), namespace
-     * values gated through <code>PromIdent</code> (the same injection guard every other PromQL
-     * builder in this crate uses — see <code>flows.rs</code>'s module doc). <code>None</code> for
-     * both windows when VictoriaMetrics is unreachable or the metric is absent — degrades, never
-     * 500s. <code>?window=1h</code> or <code>?window=24h</code> runs only that one PromQL query,
-     * leaving the other window <code>None</code> in every row (one backend round trip instead of
-     * two). Any other value (including unset) keeps the original both-windows behaviour — <code>
-     * window</code> NEVER reaches the PromQL string itself (that stays a hardcoded <code>"1h"
-     * </code>/<code>"24h"</code> literal either way), only selects which of the two fixed queries
-     * to skip, so this cannot become an injection vector.
+     * The restarts of the environment's workloads: their total, the last termination, and the count
+     * over the last hour and the last 24 hours. A window is null when its metrics cannot be read.
+     * <code>?window=1h</code> or <code>?window=24h</code> computes only that window and leaves the
+     * other null.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -258,18 +247,10 @@ public final class WorkloadSecurity {
     }
 
     /**
-     * <code>restart_count</code>/<code>last_termination_*</code> come from the latest inventory
-     * snapshot; <code>restarts_1h</code>/<code>restarts_24h</code> are read from VictoriaMetrics (
-     * <code>increase(kube_pod_container_status_restarts_total{...}[window])</code>), namespace
-     * values gated through <code>PromIdent</code> (the same injection guard every other PromQL
-     * builder in this crate uses — see <code>flows.rs</code>'s module doc). <code>None</code> for
-     * both windows when VictoriaMetrics is unreachable or the metric is absent — degrades, never
-     * 500s. <code>?window=1h</code> or <code>?window=24h</code> runs only that one PromQL query,
-     * leaving the other window <code>None</code> in every row (one backend round trip instead of
-     * two). Any other value (including unset) keeps the original both-windows behaviour — <code>
-     * window</code> NEVER reaches the PromQL string itself (that stays a hardcoded <code>"1h"
-     * </code>/<code>"24h"</code> literal either way), only selects which of the two fixed queries
-     * to skip, so this cannot become an injection vector.
+     * The restarts of the environment's workloads: their total, the last termination, and the count
+     * over the last hour and the last 24 hours. A window is null when its metrics cannot be read.
+     * <code>?window=1h</code> or <code>?window=24h</code> computes only that window and leaves the
+     * other null.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -286,18 +267,10 @@ public final class WorkloadSecurity {
     }
 
     /**
-     * <code>restart_count</code>/<code>last_termination_*</code> come from the latest inventory
-     * snapshot; <code>restarts_1h</code>/<code>restarts_24h</code> are read from VictoriaMetrics (
-     * <code>increase(kube_pod_container_status_restarts_total{...}[window])</code>), namespace
-     * values gated through <code>PromIdent</code> (the same injection guard every other PromQL
-     * builder in this crate uses — see <code>flows.rs</code>'s module doc). <code>None</code> for
-     * both windows when VictoriaMetrics is unreachable or the metric is absent — degrades, never
-     * 500s. <code>?window=1h</code> or <code>?window=24h</code> runs only that one PromQL query,
-     * leaving the other window <code>None</code> in every row (one backend round trip instead of
-     * two). Any other value (including unset) keeps the original both-windows behaviour — <code>
-     * window</code> NEVER reaches the PromQL string itself (that stays a hardcoded <code>"1h"
-     * </code>/<code>"24h"</code> literal either way), only selects which of the two fixed queries
-     * to skip, so this cannot become an injection vector.
+     * The restarts of the environment's workloads: their total, the last termination, and the count
+     * over the last hour and the last 24 hours. A window is null when its metrics cannot be read.
+     * <code>?window=1h</code> or <code>?window=24h</code> computes only that window and leaves the
+     * other null.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -517,6 +490,15 @@ public final class WorkloadSecurity {
         }
 
         /**
+         * The {@code vulnerabilities} operations.
+         *
+         * @return the operations
+         */
+        public WorkloadSecurityVulnerabilities.WithRawResponse vulnerabilities() {
+            return WorkloadSecurity.this.vulnerabilities.withRawResponse();
+        }
+
+        /**
          * The {@code workloads} operations.
          *
          * @return the operations
@@ -526,12 +508,8 @@ public final class WorkloadSecurity {
         }
 
         /**
-         * The harbor-aggregate form of the per-workload observed-flow read (<code>
-         * reads::declared_network_and_observed</code>) — same Hubble/VictoriaMetrics PromQL shape (
-         * <code>flows::observed_flows_for_namespaces</code>, reusing <code>flows.rs</code>), summed
-         * across every namespace the harbor's workloads currently run in (normally one — ADR-0031),
-         * and the same <code>available:
-         * false</code> degradation when Hubble metrics are absent.
+         * The network flows observed for all the environment's workloads together. <code>
+         * available: false</code> when the flow metrics cannot be read.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -543,12 +521,8 @@ public final class WorkloadSecurity {
         }
 
         /**
-         * The harbor-aggregate form of the per-workload observed-flow read (<code>
-         * reads::declared_network_and_observed</code>) — same Hubble/VictoriaMetrics PromQL shape (
-         * <code>flows::observed_flows_for_namespaces</code>, reusing <code>flows.rs</code>), summed
-         * across every namespace the harbor's workloads currently run in (normally one — ADR-0031),
-         * and the same <code>available:
-         * false</code> degradation when Hubble metrics are absent.
+         * The network flows observed for all the environment's workloads together. <code>
+         * available: false</code> when the flow metrics cannot be read.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -596,18 +570,10 @@ public final class WorkloadSecurity {
         }
 
         /**
-         * <code>restart_count</code>/<code>last_termination_*</code> come from the latest inventory
-         * snapshot; <code>restarts_1h</code>/<code>restarts_24h</code> are read from
-         * VictoriaMetrics (<code>increase(kube_pod_container_status_restarts_total{...}[window])
-         * </code>), namespace values gated through <code>PromIdent</code> (the same injection guard
-         * every other PromQL builder in this crate uses — see <code>flows.rs</code>'s module doc).
-         * <code>None</code> for both windows when VictoriaMetrics is unreachable or the metric is
-         * absent — degrades, never 500s. <code>?window=1h</code> or <code>?window=24h</code> runs
-         * only that one PromQL query, leaving the other window <code>None</code> in every row (one
-         * backend round trip instead of two). Any other value (including unset) keeps the original
-         * both-windows behaviour — <code>window</code> NEVER reaches the PromQL string itself (that
-         * stays a hardcoded <code>"1h"</code>/<code>"24h"</code> literal either way), only selects
-         * which of the two fixed queries to skip, so this cannot become an injection vector.
+         * The restarts of the environment's workloads: their total, the last termination, and the
+         * count over the last hour and the last 24 hours. A window is null when its metrics cannot
+         * be read. <code>?window=1h</code> or <code>?window=24h</code> computes only that window
+         * and leaves the other null.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -623,18 +589,10 @@ public final class WorkloadSecurity {
         }
 
         /**
-         * <code>restart_count</code>/<code>last_termination_*</code> come from the latest inventory
-         * snapshot; <code>restarts_1h</code>/<code>restarts_24h</code> are read from
-         * VictoriaMetrics (<code>increase(kube_pod_container_status_restarts_total{...}[window])
-         * </code>), namespace values gated through <code>PromIdent</code> (the same injection guard
-         * every other PromQL builder in this crate uses — see <code>flows.rs</code>'s module doc).
-         * <code>None</code> for both windows when VictoriaMetrics is unreachable or the metric is
-         * absent — degrades, never 500s. <code>?window=1h</code> or <code>?window=24h</code> runs
-         * only that one PromQL query, leaving the other window <code>None</code> in every row (one
-         * backend round trip instead of two). Any other value (including unset) keeps the original
-         * both-windows behaviour — <code>window</code> NEVER reaches the PromQL string itself (that
-         * stays a hardcoded <code>"1h"</code>/<code>"24h"</code> literal either way), only selects
-         * which of the two fixed queries to skip, so this cannot become an injection vector.
+         * The restarts of the environment's workloads: their total, the last termination, and the
+         * count over the last hour and the last 24 hours. A window is null when its metrics cannot
+         * be read. <code>?window=1h</code> or <code>?window=24h</code> computes only that window
+         * and leaves the other null.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -649,18 +607,10 @@ public final class WorkloadSecurity {
         }
 
         /**
-         * <code>restart_count</code>/<code>last_termination_*</code> come from the latest inventory
-         * snapshot; <code>restarts_1h</code>/<code>restarts_24h</code> are read from
-         * VictoriaMetrics (<code>increase(kube_pod_container_status_restarts_total{...}[window])
-         * </code>), namespace values gated through <code>PromIdent</code> (the same injection guard
-         * every other PromQL builder in this crate uses — see <code>flows.rs</code>'s module doc).
-         * <code>None</code> for both windows when VictoriaMetrics is unreachable or the metric is
-         * absent — degrades, never 500s. <code>?window=1h</code> or <code>?window=24h</code> runs
-         * only that one PromQL query, leaving the other window <code>None</code> in every row (one
-         * backend round trip instead of two). Any other value (including unset) keeps the original
-         * both-windows behaviour — <code>window</code> NEVER reaches the PromQL string itself (that
-         * stays a hardcoded <code>"1h"</code>/<code>"24h"</code> literal either way), only selects
-         * which of the two fixed queries to skip, so this cannot become an injection vector.
+         * The restarts of the environment's workloads: their total, the last termination, and the
+         * count over the last hour and the last 24 hours. A window is null when its metrics cannot
+         * be read. <code>?window=1h</code> or <code>?window=24h</code> computes only that window
+         * and leaves the other null.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -679,18 +629,10 @@ public final class WorkloadSecurity {
         }
 
         /**
-         * <code>restart_count</code>/<code>last_termination_*</code> come from the latest inventory
-         * snapshot; <code>restarts_1h</code>/<code>restarts_24h</code> are read from
-         * VictoriaMetrics (<code>increase(kube_pod_container_status_restarts_total{...}[window])
-         * </code>), namespace values gated through <code>PromIdent</code> (the same injection guard
-         * every other PromQL builder in this crate uses — see <code>flows.rs</code>'s module doc).
-         * <code>None</code> for both windows when VictoriaMetrics is unreachable or the metric is
-         * absent — degrades, never 500s. <code>?window=1h</code> or <code>?window=24h</code> runs
-         * only that one PromQL query, leaving the other window <code>None</code> in every row (one
-         * backend round trip instead of two). Any other value (including unset) keeps the original
-         * both-windows behaviour — <code>window</code> NEVER reaches the PromQL string itself (that
-         * stays a hardcoded <code>"1h"</code>/<code>"24h"</code> literal either way), only selects
-         * which of the two fixed queries to skip, so this cannot become an injection vector.
+         * The restarts of the environment's workloads: their total, the last termination, and the
+         * count over the last hour and the last 24 hours. A window is null when its metrics cannot
+         * be read. <code>?window=1h</code> or <code>?window=24h</code> computes only that window
+         * and leaves the other null.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter

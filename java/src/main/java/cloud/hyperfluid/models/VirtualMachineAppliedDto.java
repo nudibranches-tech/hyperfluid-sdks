@@ -22,8 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The configuration the guest booted with (ADR-0079 §C8), as the operator mirrors it in the CR's
- * <code>status.applied</code>.
+ * The configuration the virtual machine booted with.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

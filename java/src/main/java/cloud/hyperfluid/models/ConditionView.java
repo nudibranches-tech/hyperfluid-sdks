@@ -23,11 +23,6 @@ import java.util.Optional;
 /**
  * Generic Kubernetes-style condition surfaced to the console UI.
  *
- * <p>Mirrors the shape used on <code>OrgStorageStatus.conditions</code> and <code>
- * HarborStorageBindingStatus.conditions</code>. The CRD-side enums for <code>type_</code> are
- * flattened to plain strings (the variant names) so the frontend can render unknown future
- * condition types without a code update.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

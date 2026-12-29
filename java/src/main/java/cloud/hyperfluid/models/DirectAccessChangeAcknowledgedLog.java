@@ -21,8 +21,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * A member acknowledged a change of access made outside a request (ADR-0077 cycle 2, B15). The note
- * the member wrote is untrusted text and stays in the change's record, never here.
+ * A member acknowledged a change of access made outside a request. The note the member wrote is
+ * untrusted text and stays in the change's record, never here.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

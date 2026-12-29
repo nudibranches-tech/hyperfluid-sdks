@@ -94,7 +94,7 @@ public final class AiAgentInferenceDto {
     }
 
     /**
-     * TEST-ONLY (#3021): OpenAI-compatible base URL for the <code>custom</code> provider.
+     * TEST-ONLY: OpenAI-compatible base URL for the <code>custom</code> provider.
      *
      * @return the value, empty when unset or null
      */
@@ -201,7 +201,7 @@ public final class AiAgentInferenceDto {
         }
 
         /**
-         * TEST-ONLY (#3021): OpenAI-compatible base URL for the <code>custom</code> provider.
+         * TEST-ONLY: OpenAI-compatible base URL for the <code>custom</code> provider.
          *
          * @param endpointUrl the value, null to send an explicit {@code null}
          * @return this builder

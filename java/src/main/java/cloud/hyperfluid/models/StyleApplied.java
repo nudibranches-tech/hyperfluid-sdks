@@ -88,8 +88,7 @@ public final class StyleApplied {
     }
 
     /**
-     * The Build queued for the Change's head; <code>None</code> for an open Change that already had
-     * one.
+     * The Build queued for the Change's head; absent for an open Change that already had one.
      *
      * @return the value, empty when unset or null
      */
@@ -204,8 +203,7 @@ public final class StyleApplied {
         private Builder() {}
 
         /**
-         * The Build queued for the Change's head; <code>None</code> for an open Change that already
-         * had one.
+         * The Build queued for the Change's head; absent for an open Change that already had one.
          *
          * @param buildId the value, null to send an explicit {@code null}
          * @return this builder

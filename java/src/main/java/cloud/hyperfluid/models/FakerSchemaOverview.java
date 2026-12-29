@@ -17,6 +17,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
@@ -27,6 +28,9 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class FakerSchemaOverview {
+    @JsonProperty("annotations")
+    private Map<String, String> annotations;
+
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
 
@@ -39,6 +43,9 @@ public final class FakerSchemaOverview {
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("source")
+    private ResourceSource source;
+
     @JsonProperty("updated_at")
     private OffsetDateTime updatedAt;
 
@@ -47,10 +54,12 @@ public final class FakerSchemaOverview {
     private FakerSchemaOverview() {}
 
     private FakerSchemaOverview(Builder builder) {
+        this.annotations = Utils.copyMap(builder.annotations);
         this.createdAt = builder.createdAt;
         this.dataContainerId = builder.dataContainerId;
         this.id = builder.id;
         this.name = builder.name;
+        this.source = builder.source;
         this.updatedAt = builder.updatedAt;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -71,13 +80,24 @@ public final class FakerSchemaOverview {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.annotations = Utils.mutableMap(annotations);
         builder.createdAt = createdAt;
         builder.dataContainerId = dataContainerId;
         builder.id = id;
         builder.name = name;
+        builder.source = source;
         builder.updatedAt = updatedAt;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Annotations of the schema when <code>source = Crd</code>. Empty otherwise.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Map<String, String>> annotations() {
+        return Optional.ofNullable(annotations);
     }
 
     /**
@@ -117,6 +137,15 @@ public final class FakerSchemaOverview {
     }
 
     /**
+     * The {@code source} property.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<ResourceSource> source() {
+        return Optional.ofNullable(source);
+    }
+
+    /**
      * The {@code updated_at} property.
      *
      * @return the value, never null
@@ -153,23 +182,35 @@ public final class FakerSchemaOverview {
             return false;
         }
         FakerSchemaOverview that = (FakerSchemaOverview) o;
-        return Objects.equals(createdAt, that.createdAt)
+        return Objects.equals(annotations, that.annotations)
+                && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(dataContainerId, that.dataContainerId)
                 && Objects.equals(id, that.id)
                 && Objects.equals(name, that.name)
+                && Objects.equals(source, that.source)
                 && Objects.equals(updatedAt, that.updatedAt)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(createdAt, dataContainerId, id, name, updatedAt, additionalProperties);
+        return Objects.hash(
+                annotations,
+                createdAt,
+                dataContainerId,
+                id,
+                name,
+                source,
+                updatedAt,
+                additionalProperties);
     }
 
     @Override
     public String toString() {
         return "FakerSchemaOverview{"
-                + "createdAt="
+                + "annotations="
+                + annotations
+                + ", createdAt="
                 + createdAt
                 + ", dataContainerId="
                 + dataContainerId
@@ -177,6 +218,8 @@ public final class FakerSchemaOverview {
                 + id
                 + ", name="
                 + name
+                + ", source="
+                + source
                 + ", updatedAt="
                 + updatedAt
                 + ", additionalProperties="
@@ -186,14 +229,42 @@ public final class FakerSchemaOverview {
 
     /** Builds {@link FakerSchemaOverview}. */
     public static final class Builder {
+        private Map<String, String> annotations;
         private OffsetDateTime createdAt;
         private UUID dataContainerId;
         private UUID id;
         private String name;
+        private ResourceSource source;
         private OffsetDateTime updatedAt;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Annotations of the schema when <code>source = Crd</code>. Empty otherwise.
+         *
+         * @param annotations the value
+         * @return this builder
+         */
+        public Builder annotations(Map<String, String> annotations) {
+            this.annotations = Utils.mutableMap(annotations);
+            return this;
+        }
+
+        /**
+         * Puts an entry in {@code annotations}.
+         *
+         * @param key the key
+         * @param item the item
+         * @return this builder
+         */
+        public Builder putAnnotationsItem(String key, String item) {
+            if (this.annotations == null) {
+                this.annotations = new LinkedHashMap<>();
+            }
+            this.annotations.put(key, item);
+            return this;
+        }
 
         /**
          * The {@code created_at} property.
@@ -236,6 +307,17 @@ public final class FakerSchemaOverview {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * The {@code source} property.
+         *
+         * @param source the value
+         * @return this builder
+         */
+        public Builder source(ResourceSource source) {
+            this.source = source;
             return this;
         }
 

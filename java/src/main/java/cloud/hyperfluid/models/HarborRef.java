@@ -80,8 +80,8 @@ public final class HarborRef {
     }
 
     /**
-     * Namespace of the referenced Harbor CR, the organization control plane <code>hf-{org}</code>.
-     * The console always sets it; the operator refuses to reconcile a CR without it.
+     * Namespace of the referenced Harbor, the organization's <code>hf-{org}</code> namespace. The
+     * console always sets it, and it is required: a resource without it is refused.
      *
      * @return the value, empty when unset or null
      */
@@ -159,8 +159,8 @@ public final class HarborRef {
         }
 
         /**
-         * Namespace of the referenced Harbor CR, the organization control plane <code>hf-{org}
-         * </code>. The console always sets it; the operator refuses to reconcile a CR without it.
+         * Namespace of the referenced Harbor, the organization's <code>hf-{org}</code> namespace.
+         * The console always sets it, and it is required: a resource without it is refused.
          *
          * @param namespace the value, null to send an explicit {@code null}
          * @return this builder

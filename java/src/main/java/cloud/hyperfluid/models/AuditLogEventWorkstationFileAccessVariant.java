@@ -19,9 +19,9 @@ import java.util.Objects;
 
 /**
  * An IDE file operation on a dev workstation (read, write, upload, download, move, delete, search),
- * recorded as metadata only because the organization is in workstation audit mode (ADR-0058 D0.4,
- * D10.6). Same audience and same exclusion as [<code>Self::WorkstationAgentRequest</code>]: owner
- * transcript only, never a tenant <code>audit_log:read</code> listing.
+ * recorded as metadata only because the organization is in workstation audit mode. Same audience
+ * and same exclusion as <code>WorkstationAgentRequest</code>: owner transcript only, never a tenant
+ * <code>audit_log:read</code> listing.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

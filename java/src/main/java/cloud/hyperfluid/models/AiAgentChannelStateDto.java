@@ -22,7 +22,7 @@ import java.util.Optional;
 
 /**
  * One channel's state: <code>configured</code> is the block present AND its interface listed; the
- * rest is <code>status.channels.&lt;channel&gt;</code> as the operator stored it.
+ * rest is <code>status.channels.&lt;channel&gt;</code> as the platform stored it.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -157,10 +157,9 @@ public final class AiAgentChannelStateDto {
     }
 
     /**
-     * The state below answers the agent's current spec: the operator has reconciled it, and the
-     * channel gateway runs the configuration rendered for it (or the operator decided this
-     * channel's state itself, e.g. refused it). Until then <code>phase</code> may describe the
-     * configuration from before the last write. Wait for this, then read <code>phase</code>.
+     * Whether the state below answers the agent's current spec. Until then <code>phase</code> may
+     * describe the configuration from before the last write. Wait for this, then read <code>phase
+     * </code>.
      *
      * @return the value, never null
      */
@@ -322,10 +321,9 @@ public final class AiAgentChannelStateDto {
         }
 
         /**
-         * The state below answers the agent's current spec: the operator has reconciled it, and the
-         * channel gateway runs the configuration rendered for it (or the operator decided this
-         * channel's state itself, e.g. refused it). Until then <code>phase</code> may describe the
-         * configuration from before the last write. Wait for this, then read <code>phase</code>.
+         * Whether the state below answers the agent's current spec. Until then <code>phase</code>
+         * may describe the configuration from before the last write. Wait for this, then read
+         * <code>phase</code>.
          *
          * @param settled the value
          * @return this builder

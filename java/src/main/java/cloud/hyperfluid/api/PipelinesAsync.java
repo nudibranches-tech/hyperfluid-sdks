@@ -12,6 +12,7 @@ import cloud.hyperfluid.models.PipelineResponseData;
 import cloud.hyperfluid.models.PipelinesPage;
 import cloud.hyperfluid.models.Ref;
 import cloud.hyperfluid.models.RefreshCredentialsSummary;
+import cloud.hyperfluid.models.SetPipelineEgressRequest;
 import cloud.hyperfluid.models.SetPipelineOffPeakRequest;
 import cloud.hyperfluid.models.TestImapConnectionRequest;
 import cloud.hyperfluid.models.TestImapConnectionResponse;
@@ -359,8 +360,44 @@ public final class PipelinesAsync {
     }
 
     /**
-     * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
-     * D17).
+     * Replace the egress lists attached to a pipeline, of any type. Allowed while a run is in
+     * progress.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @param setPipelineEgressRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> updateEgress(
+            final UUID organizationId,
+            final UUID pipelineId,
+            final SetPipelineEgressRequest setPipelineEgressRequest) {
+        return updateEgress(
+                organizationId, pipelineId, setPipelineEgressRequest, RequestOptions.none());
+    }
+
+    /**
+     * Replace the egress lists attached to a pipeline, of any type. Allowed while a run is in
+     * progress.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @param setPipelineEgressRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> updateEgress(
+            final UUID organizationId,
+            final UUID pipelineId,
+            final SetPipelineEgressRequest setPipelineEgressRequest,
+            final RequestOptions requestOptions) {
+        return sync.exchangeUpdateEgress(
+                        organizationId, pipelineId, setPipelineEgressRequest, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * Restrict a pipeline to the platform's off-peak windows, or lift the restriction.
      *
      * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
      * stated, so an omitted field there means "automatic", and a client that only suspends a
@@ -380,8 +417,7 @@ public final class PipelinesAsync {
     }
 
     /**
-     * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
-     * D17).
+     * Restrict a pipeline to the platform's off-peak windows, or lift the restriction.
      *
      * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
      * stated, so an omitted field there means "automatic", and a client that only suspends a
@@ -404,17 +440,11 @@ public final class PipelinesAsync {
     }
 
     /**
-     * Re-resolves S3 credentials for every S3 connection in the pipeline CRD and patches the CRD
-     * <code>spec.pipelineConfig.raw</code>. Intended to be called after an org has migrated off a
-     * legacy DataDock to the shared per-Org RGW (#2228) so scheduled pipeline runs pick up the new
-     * credentials without operator recreating the pipeline.
+     * Refresh the S3 credentials of every S3 connection of a pipeline. <code>409</code> while the
+     * pipeline has a run in progress.
      *
-     * <p>Returns: - <code>200</code> with the per-connection backing sources on success - <code>404
-     * </code> if neither the DB row nor the CRD for the pipeline exists - <code>409</code> if the
-     * pipeline currently has a run in <code>Running</code> status — swapping creds out from under a
-     * running task would corrupt the in-flight transfer - <code>409</code> if the pipeline's CR
-     * runs outside its environment's namespace, where no refresh can reach it; deleting the
-     * pipeline and creating it again can
+     * <p>Call it when the storage credentials of the organization changed, so that the scheduled
+     * runs use the new ones.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param pipelineId the {@code pipeline_id} path parameter
@@ -426,17 +456,11 @@ public final class PipelinesAsync {
     }
 
     /**
-     * Re-resolves S3 credentials for every S3 connection in the pipeline CRD and patches the CRD
-     * <code>spec.pipelineConfig.raw</code>. Intended to be called after an org has migrated off a
-     * legacy DataDock to the shared per-Org RGW (#2228) so scheduled pipeline runs pick up the new
-     * credentials without operator recreating the pipeline.
+     * Refresh the S3 credentials of every S3 connection of a pipeline. <code>409</code> while the
+     * pipeline has a run in progress.
      *
-     * <p>Returns: - <code>200</code> with the per-connection backing sources on success - <code>404
-     * </code> if neither the DB row nor the CRD for the pipeline exists - <code>409</code> if the
-     * pipeline currently has a run in <code>Running</code> status — swapping creds out from under a
-     * running task would corrupt the in-flight transfer - <code>409</code> if the pipeline's CR
-     * runs outside its environment's namespace, where no refresh can reach it; deleting the
-     * pipeline and creating it again can
+     * <p>Call it when the storage credentials of the organization changed, so that the scheduled
+     * runs use the new ones.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param pipelineId the {@code pipeline_id} path parameter
@@ -693,10 +717,6 @@ public final class PipelinesAsync {
      * <code>200 []</code> means every key was already there. This route cannot promote an existing
      * ref.
      *
-     * <p>On the external router the batch must name exactly one pipeline and must not be empty —
-     * that is the resource the request is authorized against — and a body that breaks either rule
-     * answers 422 without reaching the authorization decision.
-     *
      * @param createRefRequest the request body
      * @return the response body, once received
      */
@@ -713,10 +733,6 @@ public final class PipelinesAsync {
      * keeps the status it has and is NOT returned, so the reply is the rows actually created and a
      * <code>200 []</code> means every key was already there. This route cannot promote an existing
      * ref.
-     *
-     * <p>On the external router the batch must name exactly one pipeline and must not be empty —
-     * that is the resource the request is authorized against — and a body that breaks either rule
-     * answers 422 without reaching the authorization decision.
      *
      * @param createRefRequest the request body
      * @param requestOptions headers, timeout and retries of this call
@@ -755,7 +771,7 @@ public final class PipelinesAsync {
     }
 
     /**
-     * Creates a pipeline CRD using the new V2 API with discriminated union
+     * Create a pipeline. The configuration is a union discriminated by pipeline type.
      *
      * @param createPipelineRequestV2 the request body
      * @return the response body, once received
@@ -766,7 +782,7 @@ public final class PipelinesAsync {
     }
 
     /**
-     * Creates a pipeline CRD using the new V2 API with discriminated union
+     * Create a pipeline. The configuration is a union discriminated by pipeline type.
      *
      * @param createPipelineRequestV2 the request body
      * @param requestOptions headers, timeout and retries of this call
@@ -1081,8 +1097,44 @@ public final class PipelinesAsync {
         }
 
         /**
-         * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
-         * D17).
+         * Replace the egress lists attached to a pipeline, of any type. Allowed while a run is in
+         * progress.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @param setPipelineEgressRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> updateEgress(
+                final UUID organizationId,
+                final UUID pipelineId,
+                final SetPipelineEgressRequest setPipelineEgressRequest) {
+            return updateEgress(
+                    organizationId, pipelineId, setPipelineEgressRequest, RequestOptions.none());
+        }
+
+        /**
+         * Replace the egress lists attached to a pipeline, of any type. Allowed while a run is in
+         * progress.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @param setPipelineEgressRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> updateEgress(
+                final UUID organizationId,
+                final UUID pipelineId,
+                final SetPipelineEgressRequest setPipelineEgressRequest,
+                final RequestOptions requestOptions) {
+            return sync.exchangeUpdateEgress(
+                            organizationId, pipelineId, setPipelineEgressRequest, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Restrict a pipeline to the platform's off-peak windows, or lift the restriction.
          *
          * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
          * stated, so an omitted field there means "automatic", and a client that only suspends a
@@ -1102,8 +1154,7 @@ public final class PipelinesAsync {
         }
 
         /**
-         * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
-         * D17).
+         * Restrict a pipeline to the platform's off-peak windows, or lift the restriction.
          *
          * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
          * stated, so an omitted field there means "automatic", and a client that only suspends a
@@ -1126,17 +1177,11 @@ public final class PipelinesAsync {
         }
 
         /**
-         * Re-resolves S3 credentials for every S3 connection in the pipeline CRD and patches the
-         * CRD <code>spec.pipelineConfig.raw</code>. Intended to be called after an org has migrated
-         * off a legacy DataDock to the shared per-Org RGW (#2228) so scheduled pipeline runs pick
-         * up the new credentials without operator recreating the pipeline.
+         * Refresh the S3 credentials of every S3 connection of a pipeline. <code>409</code> while
+         * the pipeline has a run in progress.
          *
-         * <p>Returns: - <code>200</code> with the per-connection backing sources on success -
-         * <code>404</code> if neither the DB row nor the CRD for the pipeline exists - <code>409
-         * </code> if the pipeline currently has a run in <code>Running</code> status — swapping
-         * creds out from under a running task would corrupt the in-flight transfer - <code>409
-         * </code> if the pipeline's CR runs outside its environment's namespace, where no refresh
-         * can reach it; deleting the pipeline and creating it again can
+         * <p>Call it when the storage credentials of the organization changed, so that the
+         * scheduled runs use the new ones.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param pipelineId the {@code pipeline_id} path parameter
@@ -1148,17 +1193,11 @@ public final class PipelinesAsync {
         }
 
         /**
-         * Re-resolves S3 credentials for every S3 connection in the pipeline CRD and patches the
-         * CRD <code>spec.pipelineConfig.raw</code>. Intended to be called after an org has migrated
-         * off a legacy DataDock to the shared per-Org RGW (#2228) so scheduled pipeline runs pick
-         * up the new credentials without operator recreating the pipeline.
+         * Refresh the S3 credentials of every S3 connection of a pipeline. <code>409</code> while
+         * the pipeline has a run in progress.
          *
-         * <p>Returns: - <code>200</code> with the per-connection backing sources on success -
-         * <code>404</code> if neither the DB row nor the CRD for the pipeline exists - <code>409
-         * </code> if the pipeline currently has a run in <code>Running</code> status — swapping
-         * creds out from under a running task would corrupt the in-flight transfer - <code>409
-         * </code> if the pipeline's CR runs outside its environment's namespace, where no refresh
-         * can reach it; deleting the pipeline and creating it again can
+         * <p>Call it when the storage credentials of the organization changed, so that the
+         * scheduled runs use the new ones.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param pipelineId the {@code pipeline_id} path parameter
@@ -1436,10 +1475,6 @@ public final class PipelinesAsync {
          * and a <code>200 []</code> means every key was already there. This route cannot promote an
          * existing ref.
          *
-         * <p>On the external router the batch must name exactly one pipeline and must not be empty
-         * — that is the resource the request is authorized against — and a body that breaks either
-         * rule answers 422 without reaching the authorization decision.
-         *
          * @param createRefRequest the request body
          * @return the status, headers and body, once received
          */
@@ -1456,10 +1491,6 @@ public final class PipelinesAsync {
          * keeps the status it has and is NOT returned, so the reply is the rows actually created
          * and a <code>200 []</code> means every key was already there. This route cannot promote an
          * existing ref.
-         *
-         * <p>On the external router the batch must name exactly one pipeline and must not be empty
-         * — that is the resource the request is authorized against — and a body that breaks either
-         * rule answers 422 without reaching the authorization decision.
          *
          * @param createRefRequest the request body
          * @param requestOptions headers, timeout and retries of this call
@@ -1499,7 +1530,7 @@ public final class PipelinesAsync {
         }
 
         /**
-         * Creates a pipeline CRD using the new V2 API with discriminated union
+         * Create a pipeline. The configuration is a union discriminated by pipeline type.
          *
          * @param createPipelineRequestV2 the request body
          * @return the status, headers and body, once received
@@ -1510,7 +1541,7 @@ public final class PipelinesAsync {
         }
 
         /**
-         * Creates a pipeline CRD using the new V2 API with discriminated union
+         * Create a pipeline. The configuration is a union discriminated by pipeline type.
          *
          * @param createPipelineRequestV2 the request body
          * @param requestOptions headers, timeout and retries of this call

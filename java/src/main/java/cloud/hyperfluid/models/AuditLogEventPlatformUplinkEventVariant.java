@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A platform-level record of the platform uplink (ADR-0071): an admin changed an uplink, or the
- * uplink acted. Carries no organization.
+ * A platform-level record of the platform uplink: an admin changed an uplink, or the uplink acted.
+ * Carries no organization.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -92,9 +92,7 @@ public final class EnvironmentMapNode {
     }
 
     /**
-     * The resource's console id, so the UI can deep-link to its detail page. <code>null</code> for
-     * a workstation the caller does not own: its name is public to the environment (the link's own
-     * name carries it), the page is not.
+     * The resource's console id, so the UI can deep-link to its detail page.
      *
      * @return the value, empty when unset or null
      */
@@ -112,7 +110,7 @@ public final class EnvironmentMapNode {
     }
 
     /**
-     * The resource's slug (matches the operator's pod selector).
+     * The resource's slug (matches the platform's pod selector).
      *
      * @return the value, never null
      */
@@ -199,9 +197,7 @@ public final class EnvironmentMapNode {
         }
 
         /**
-         * The resource's console id, so the UI can deep-link to its detail page. <code>null</code>
-         * for a workstation the caller does not own: its name is public to the environment (the
-         * link's own name carries it), the page is not.
+         * The resource's console id, so the UI can deep-link to its detail page.
          *
          * @param id the value, null to send an explicit {@code null}
          * @return this builder
@@ -223,7 +219,7 @@ public final class EnvironmentMapNode {
         }
 
         /**
-         * The resource's slug (matches the operator's pod selector).
+         * The resource's slug (matches the platform's pod selector).
          *
          * @param name the value
          * @return this builder

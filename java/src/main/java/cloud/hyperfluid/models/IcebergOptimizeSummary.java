@@ -23,10 +23,6 @@ import java.util.Optional;
 /**
  * Rolling outcome of a catalog's maintenance, over the summary window.
  *
- * <p>Everything here is derived from runs the console recorded, not from the metrics store: the
- * runner is a batch pod that is gone by the time anyone looks, so its outcome numbers are reported
- * to us and kept, rather than scraped.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

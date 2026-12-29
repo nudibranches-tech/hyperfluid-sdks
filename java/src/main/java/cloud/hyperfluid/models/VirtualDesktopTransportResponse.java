@@ -88,7 +88,7 @@ public final class VirtualDesktopTransportResponse {
     }
 
     /**
-     * The operator's <code>DesktopReady</code> is <code>True</code>: a Bluewarp session can reach
+     * The platform's <code>DesktopReady</code> is <code>True</code>: a Bluewarp session can reach
      * the desktop.
      *
      * @return the value, never null
@@ -211,7 +211,7 @@ public final class VirtualDesktopTransportResponse {
         private Builder() {}
 
         /**
-         * The operator's <code>DesktopReady</code> is <code>True</code>: a Bluewarp session can
+         * The platform's <code>DesktopReady</code> is <code>True</code>: a Bluewarp session can
          * reach the desktop.
          *
          * @param bluewarpReady the value

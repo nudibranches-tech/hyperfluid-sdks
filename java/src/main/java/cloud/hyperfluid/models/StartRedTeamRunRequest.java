@@ -23,8 +23,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * <code>POST /runs</code>. <code>budget</code> and <code>model</code> stay absent unless chosen:
- * the operator resolves them at reconcile, and the CR never carries a default.
+ * <code>POST /runs</code>. <code>budget</code> and <code>model</code> take the platform default
+ * when absent.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -42,6 +42,10 @@ public final class StartRedTeamRunRequest {
     @JsonProperty("diff_base")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> diffBase = JsonField.missing();
+
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
 
     @JsonProperty("model")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -68,6 +72,7 @@ public final class StartRedTeamRunRequest {
     private StartRedTeamRunRequest(Builder builder) {
         this.budget = builder.budget;
         this.diffBase = builder.diffBase;
+        this.egress = builder.egress;
         this.model = builder.model;
         this.profile = builder.profile;
         this.ref = builder.ref;
@@ -94,6 +99,7 @@ public final class StartRedTeamRunRequest {
         Builder builder = new Builder();
         builder.budget = budget;
         builder.diffBase = diffBase;
+        builder.egress = egress;
         builder.model = model;
         builder.profile = profile;
         builder.ref = ref;
@@ -119,6 +125,15 @@ public final class StartRedTeamRunRequest {
      */
     public Optional<String> diffBase() {
         return diffBase.asOptional();
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -199,6 +214,7 @@ public final class StartRedTeamRunRequest {
         StartRedTeamRunRequest that = (StartRedTeamRunRequest) o;
         return Objects.equals(budget, that.budget)
                 && Objects.equals(diffBase, that.diffBase)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(model, that.model)
                 && Objects.equals(profile, that.profile)
                 && Objects.equals(ref, that.ref)
@@ -212,6 +228,7 @@ public final class StartRedTeamRunRequest {
         return Objects.hash(
                 budget,
                 diffBase,
+                egress,
                 model,
                 profile,
                 ref,
@@ -227,6 +244,8 @@ public final class StartRedTeamRunRequest {
                 + budget
                 + ", diffBase="
                 + diffBase
+                + ", egress="
+                + egress
                 + ", model="
                 + model
                 + ", profile="
@@ -246,6 +265,7 @@ public final class StartRedTeamRunRequest {
     public static final class Builder {
         private JsonField<Integer> budget = JsonField.missing();
         private JsonField<String> diffBase = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<String> model = JsonField.missing();
         private RedTeamProfile profile;
         private JsonField<String> ref = JsonField.missing();
@@ -274,6 +294,17 @@ public final class StartRedTeamRunRequest {
          */
         public Builder diffBase(String diffBase) {
             this.diffBase = JsonField.ofNullable(diffBase);
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 

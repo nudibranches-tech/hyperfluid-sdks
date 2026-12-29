@@ -19,7 +19,7 @@ import java.util.Objects;
 
 /**
  * An env var whose value is one fact about an <code>HFBucket</code> of the harbor, resolved by the
- * operator (<code>valueFrom.bucket</code>). Listed apart from <code>secret_refs</code> so the UI
+ * platform (<code>valueFrom.bucket</code>). Listed apart from <code>secret_refs</code> so the UI
  * never renders it as a secret-manager entry with an empty name.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
@@ -75,7 +75,7 @@ public final class BucketRefSpecResponse {
     }
 
     /**
-     * <code>HFBucket</code> CR name in the harbor's org namespace.
+     * Name of the bucket in the environment's organization.
      *
      * @return the value, never null
      */
@@ -164,7 +164,7 @@ public final class BucketRefSpecResponse {
         private Builder() {}
 
         /**
-         * <code>HFBucket</code> CR name in the harbor's org namespace.
+         * Name of the bucket in the environment's organization.
          *
          * @param bucketName the value
          * @return this builder

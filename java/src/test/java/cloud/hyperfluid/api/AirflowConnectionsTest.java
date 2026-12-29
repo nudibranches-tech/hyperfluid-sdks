@@ -15,7 +15,7 @@ class AirflowConnectionsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"connections\":[{\"conn_id\":\"sample\",\"conn_type\":\"sample\",\"reachability\":\"disabled_by_rule\"}],\"truncated\":false}");
+                        "{\"connections\":[{\"conn_id\":\"sample\",\"conn_type\":\"sample\",\"reachability\":\"unknown\"}],\"truncated\":false}");
         mock.client
                 .airflowConnections()
                 .listOrganizationAirflowForeignConnections(

@@ -34,6 +34,10 @@ public final class AiUsageTotals {
     @JsonProperty("active_organizations")
     private Long activeOrganizations;
 
+    @JsonProperty("cached_input_tokens")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> cachedInputTokens = JsonField.missing();
+
     @JsonProperty("client_error_count")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Long> clientErrorCount = JsonField.missing();
@@ -79,6 +83,7 @@ public final class AiUsageTotals {
 
     private AiUsageTotals(Builder builder) {
         this.activeOrganizations = builder.activeOrganizations;
+        this.cachedInputTokens = builder.cachedInputTokens;
         this.clientErrorCount = builder.clientErrorCount;
         this.decisions = builder.decisions;
         this.errorCount = builder.errorCount;
@@ -110,6 +115,7 @@ public final class AiUsageTotals {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.activeOrganizations = activeOrganizations;
+        builder.cachedInputTokens = cachedInputTokens;
         builder.clientErrorCount = clientErrorCount;
         builder.decisions = decisions;
         builder.errorCount = errorCount;
@@ -132,6 +138,18 @@ public final class AiUsageTotals {
      */
     public Long activeOrganizations() {
         return Utils.required(activeOrganizations, "active_organizations");
+    }
+
+    /**
+     * Prompt tokens the engines served from their prefix cache, from <code>
+     * llm_gateway_cached_prompt_tokens</code>. <code>null</code> when the window has no such series
+     * (no engine reported), never <code>0</code>; <code>null</code> on the hourly source. Billing
+     * does not read it.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> cachedInputTokens() {
+        return cachedInputTokens.asOptional();
     }
 
     /**
@@ -265,6 +283,7 @@ public final class AiUsageTotals {
         }
         AiUsageTotals that = (AiUsageTotals) o;
         return Objects.equals(activeOrganizations, that.activeOrganizations)
+                && Objects.equals(cachedInputTokens, that.cachedInputTokens)
                 && Objects.equals(clientErrorCount, that.clientErrorCount)
                 && Objects.equals(decisions, that.decisions)
                 && Objects.equals(errorCount, that.errorCount)
@@ -283,6 +302,7 @@ public final class AiUsageTotals {
     public int hashCode() {
         return Objects.hash(
                 activeOrganizations,
+                cachedInputTokens,
                 clientErrorCount,
                 decisions,
                 errorCount,
@@ -302,6 +322,8 @@ public final class AiUsageTotals {
         return "AiUsageTotals{"
                 + "activeOrganizations="
                 + activeOrganizations
+                + ", cachedInputTokens="
+                + cachedInputTokens
                 + ", clientErrorCount="
                 + clientErrorCount
                 + ", decisions="
@@ -332,6 +354,7 @@ public final class AiUsageTotals {
     /** Builds {@link AiUsageTotals}. */
     public static final class Builder {
         private Long activeOrganizations;
+        private JsonField<Long> cachedInputTokens = JsonField.missing();
         private JsonField<Long> clientErrorCount = JsonField.missing();
         private Long decisions;
         private JsonField<Long> errorCount = JsonField.missing();
@@ -355,6 +378,20 @@ public final class AiUsageTotals {
          */
         public Builder activeOrganizations(Long activeOrganizations) {
             this.activeOrganizations = activeOrganizations;
+            return this;
+        }
+
+        /**
+         * Prompt tokens the engines served from their prefix cache, from <code>
+         * llm_gateway_cached_prompt_tokens</code>. <code>null</code> when the window has no such
+         * series (no engine reported), never <code>0</code>; <code>null</code> on the hourly
+         * source. Billing does not read it.
+         *
+         * @param cachedInputTokens the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cachedInputTokens(Long cachedInputTokens) {
+            this.cachedInputTokens = JsonField.ofNullable(cachedInputTokens);
             return this;
         }
 

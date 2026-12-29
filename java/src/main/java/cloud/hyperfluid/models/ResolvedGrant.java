@@ -22,8 +22,7 @@ import java.util.Optional;
 /**
  * One fully-resolved effective permission for a principal: a permission the principal can exercise
  * — directly, expanded from a role bundle, or inherited through a group — together with the scope
- * it applies at and its effect. This is the exact projection the OPA enforcement reads, filtered to
- * one subject, so the "resolved access" preview can never drift from what is enforced.
+ * it applies at and its effect.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -119,7 +118,7 @@ public final class ResolvedGrant {
 
     /**
      * Scope key within the family (a harbor slug, a folder path, or a <code>*</code> wildcard);
-     * <code>None</code> with <code>resource_type</code> = organization-wide.
+     * absent with <code>resource_type</code> = organization-wide.
      *
      * @return the value, empty when unset or null
      */
@@ -128,7 +127,7 @@ public final class ResolvedGrant {
     }
 
     /**
-     * Resource family the scope targets; <code>None</code> = organization-wide.
+     * Resource family the scope targets; absent = organization-wide.
      *
      * @return the value, empty when unset or null
      */
@@ -243,7 +242,7 @@ public final class ResolvedGrant {
 
         /**
          * Scope key within the family (a harbor slug, a folder path, or a <code>*</code> wildcard);
-         * <code>None</code> with <code>resource_type</code> = organization-wide.
+         * absent with <code>resource_type</code> = organization-wide.
          *
          * @param resourceId the value, null to send an explicit {@code null}
          * @return this builder
@@ -254,7 +253,7 @@ public final class ResolvedGrant {
         }
 
         /**
-         * Resource family the scope targets; <code>None</code> = organization-wide.
+         * Resource family the scope targets; absent = organization-wide.
          *
          * @param resourceType the value, null to send an explicit {@code null}
          * @return this builder

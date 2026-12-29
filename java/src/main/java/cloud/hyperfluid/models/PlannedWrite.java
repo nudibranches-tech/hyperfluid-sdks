@@ -107,7 +107,7 @@ public final class PlannedWrite {
     }
 
     /**
-     * When the access would end if approved now; <code>None</code> has no end.
+     * When the access would end if approved now; absent has no end.
      *
      * @return the value, empty when unset or null
      */
@@ -125,7 +125,7 @@ public final class PlannedWrite {
     }
 
     /**
-     * <code>None</code> is organization-wide.
+     * Absent is organization-wide.
      *
      * @return the value, empty when unset or null
      */
@@ -227,7 +227,7 @@ public final class PlannedWrite {
         }
 
         /**
-         * When the access would end if approved now; <code>None</code> has no end.
+         * When the access would end if approved now; absent has no end.
          *
          * @param endsAt the value, null to send an explicit {@code null}
          * @return this builder
@@ -249,7 +249,7 @@ public final class PlannedWrite {
         }
 
         /**
-         * <code>None</code> is organization-wide.
+         * Absent is organization-wide.
          *
          * @param scopePath the value, null to send an explicit {@code null}
          * @return this builder

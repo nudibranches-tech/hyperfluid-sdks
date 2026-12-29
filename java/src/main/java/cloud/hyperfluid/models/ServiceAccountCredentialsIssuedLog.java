@@ -19,10 +19,8 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Audit payload for a service account's credentials taken or renewed. The enclosing request's
- * <code>oauth_id</code> is the caller's Keycloak subject.
- *
- * <p>Never carries the secret: only who took which account's.
+ * Audit payload for a service account's credentials taken or renewed. The caller is the enclosing
+ * request's <code>oauth_id</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

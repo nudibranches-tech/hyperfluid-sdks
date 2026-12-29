@@ -82,9 +82,9 @@ public final class GcStatusResponse {
     }
 
     /**
-     * Result of the most-recent GC job: <code>"WaitingForBackup"</code>, <code>"Running"</code>,
-     * <code>"Succeeded"</code>, or <code>"Failed"</code>. <code>null</code> until the first GC run
-     * is recorded.
+     * Result of the most-recent GC job: <code>"WaitingForBackup"</code>, <code>"WaitingForReadOnly"
+     * </code>, <code>"Running"</code>, <code>"Succeeded"</code>, or <code>"Failed"</code>. <code>
+     * null</code> until the first GC run is recorded.
      *
      * @return the value, empty when unset or null
      */
@@ -104,7 +104,7 @@ public final class GcStatusResponse {
 
     /**
      * Active cron schedule (5-field). Falls back to <code>"0 3 * * *"</code> when not set on the
-     * spec — matches the operator default.
+     * spec — matches the platform default.
      *
      * @return the value, never null
      */
@@ -188,9 +188,9 @@ public final class GcStatusResponse {
         private Builder() {}
 
         /**
-         * Result of the most-recent GC job: <code>"WaitingForBackup"</code>, <code>"Running"</code>
-         * , <code>"Succeeded"</code>, or <code>"Failed"</code>. <code>null</code> until the first
-         * GC run is recorded.
+         * Result of the most-recent GC job: <code>"WaitingForBackup"</code>, <code>
+         * "WaitingForReadOnly"</code>, <code>"Running"</code>, <code>"Succeeded"</code>, or <code>
+         * "Failed"</code>. <code>null</code> until the first GC run is recorded.
          *
          * @param lastGcResult the value, null to send an explicit {@code null}
          * @return this builder
@@ -214,7 +214,7 @@ public final class GcStatusResponse {
 
         /**
          * Active cron schedule (5-field). Falls back to <code>"0 3 * * *"</code> when not set on
-         * the spec — matches the operator default.
+         * the spec — matches the platform default.
          *
          * @param schedule the value
          * @return this builder

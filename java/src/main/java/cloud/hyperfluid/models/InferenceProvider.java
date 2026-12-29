@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * The inference providers a model can come from, as the dev workstation and every other surface
- * that picks a model (a Yggdrasil catalog, ADR-0060 D11) name them on the wire.
+ * The inference providers a model can come from.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

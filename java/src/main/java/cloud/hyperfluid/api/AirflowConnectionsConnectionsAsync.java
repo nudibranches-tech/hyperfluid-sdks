@@ -215,25 +215,11 @@ public final class AirflowConnectionsConnectionsAsync {
     }
 
     /**
-     * The environment identity asking is not the identity the session is minted for, and that
+     * Mint a short-lived S3 session scoped to one Airflow connection. Called by the environment's
+     * own service account.
+     *
+     * <p>The environment identity asking is not the identity the session is minted for, and that
      * separation is the whole design.
-     *
-     * <p>A task pod authenticates as the environment's data-plane service account — the one
-     * ADR-0020 §3 makes every DAG act as, whose credentials already sit in the reserved <code>
-     * hyperfluid_default</code> row. That proves *which environment* is asking. What it gets is a
-     * session for the **connection's own** scoped identity, so the access level stays a property of
-     * the declaration (D2) and two connections on one environment still differ.
-     *
-     * <p>Three checks, none of them redundant:
-     *
-     * <p>1. the caller is a service account, and it is *this* environment's (<code>
-     * Airflow.status.dataPlaneIdentity</code>, published by the operator so the derivation lives in
-     * one binary); 2. the declaration is bound to this environment — <code>scoped_connection</code>
-     * compares the CR's <code>airflowRef.uid</code>, so a same-named replacement does not inherit
-     * it; 3. the principal the declaration names is a platform identity owned by that very
-     * declaration. Without this, a forged <code>status.objectStorePrincipal</code> would be a
-     * request to mint a session for any subject at all; with it, a forged value names an account
-     * whose managed owner is not this connection and the mint never happens.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -247,25 +233,11 @@ public final class AirflowConnectionsConnectionsAsync {
     }
 
     /**
-     * The environment identity asking is not the identity the session is minted for, and that
+     * Mint a short-lived S3 session scoped to one Airflow connection. Called by the environment's
+     * own service account.
+     *
+     * <p>The environment identity asking is not the identity the session is minted for, and that
      * separation is the whole design.
-     *
-     * <p>A task pod authenticates as the environment's data-plane service account — the one
-     * ADR-0020 §3 makes every DAG act as, whose credentials already sit in the reserved <code>
-     * hyperfluid_default</code> row. That proves *which environment* is asking. What it gets is a
-     * session for the **connection's own** scoped identity, so the access level stays a property of
-     * the declaration (D2) and two connections on one environment still differ.
-     *
-     * <p>Three checks, none of them redundant:
-     *
-     * <p>1. the caller is a service account, and it is *this* environment's (<code>
-     * Airflow.status.dataPlaneIdentity</code>, published by the operator so the derivation lives in
-     * one binary); 2. the declaration is bound to this environment — <code>scoped_connection</code>
-     * compares the CR's <code>airflowRef.uid</code>, so a same-named replacement does not inherit
-     * it; 3. the principal the declaration names is a platform identity owned by that very
-     * declaration. Without this, a forged <code>status.objectStorePrincipal</code> would be a
-     * request to mint a session for any subject at all; with it, a forged value names an account
-     * whose managed owner is not this connection and the mint never happens.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -471,26 +443,11 @@ public final class AirflowConnectionsConnectionsAsync {
         }
 
         /**
-         * The environment identity asking is not the identity the session is minted for, and that
-         * separation is the whole design.
+         * Mint a short-lived S3 session scoped to one Airflow connection. Called by the
+         * environment's own service account.
          *
-         * <p>A task pod authenticates as the environment's data-plane service account — the one
-         * ADR-0020 §3 makes every DAG act as, whose credentials already sit in the reserved <code>
-         * hyperfluid_default</code> row. That proves *which environment* is asking. What it gets is
-         * a session for the **connection's own** scoped identity, so the access level stays a
-         * property of the declaration (D2) and two connections on one environment still differ.
-         *
-         * <p>Three checks, none of them redundant:
-         *
-         * <p>1. the caller is a service account, and it is *this* environment's (<code>
-         * Airflow.status.dataPlaneIdentity</code>, published by the operator so the derivation
-         * lives in one binary); 2. the declaration is bound to this environment — <code>
-         * scoped_connection</code> compares the CR's <code>airflowRef.uid</code>, so a same-named
-         * replacement does not inherit it; 3. the principal the declaration names is a platform
-         * identity owned by that very declaration. Without this, a forged <code>
-         * status.objectStorePrincipal</code> would be a request to mint a session for any subject
-         * at all; with it, a forged value names an account whose managed owner is not this
-         * connection and the mint never happens.
+         * <p>The environment identity asking is not the identity the session is minted for, and
+         * that separation is the whole design.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -504,26 +461,11 @@ public final class AirflowConnectionsConnectionsAsync {
         }
 
         /**
-         * The environment identity asking is not the identity the session is minted for, and that
-         * separation is the whole design.
+         * Mint a short-lived S3 session scoped to one Airflow connection. Called by the
+         * environment's own service account.
          *
-         * <p>A task pod authenticates as the environment's data-plane service account — the one
-         * ADR-0020 §3 makes every DAG act as, whose credentials already sit in the reserved <code>
-         * hyperfluid_default</code> row. That proves *which environment* is asking. What it gets is
-         * a session for the **connection's own** scoped identity, so the access level stays a
-         * property of the declaration (D2) and two connections on one environment still differ.
-         *
-         * <p>Three checks, none of them redundant:
-         *
-         * <p>1. the caller is a service account, and it is *this* environment's (<code>
-         * Airflow.status.dataPlaneIdentity</code>, published by the operator so the derivation
-         * lives in one binary); 2. the declaration is bound to this environment — <code>
-         * scoped_connection</code> compares the CR's <code>airflowRef.uid</code>, so a same-named
-         * replacement does not inherit it; 3. the principal the declaration names is a platform
-         * identity owned by that very declaration. Without this, a forged <code>
-         * status.objectStorePrincipal</code> would be a request to mint a session for any subject
-         * at all; with it, a forged value names an account whose managed owner is not this
-         * connection and the mint never happens.
+         * <p>The environment identity asking is not the identity the session is minted for, and
+         * that separation is the whole design.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter

@@ -20,11 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * One image attached to a user turn. The BFF re-encodes it as the <code>data:</code> URL <code>file
- * </code> part opencode expects — verified on opencode 1.18.18: a <code>
- * { type: "file", mime, filename, url: "data:&lt;mime&gt;;base64,…" }</code> part is accepted on
- * <code>/session/{id}/message</code>, stored verbatim in the message list, and handed to the model
- * as an image.
+ * One image attached to a user turn.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

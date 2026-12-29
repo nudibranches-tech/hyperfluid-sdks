@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * The organization's Argo CD connection was created, changed or removed (ADR-0081).
+ * The organization's Argo CD connection was created, changed or removed.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

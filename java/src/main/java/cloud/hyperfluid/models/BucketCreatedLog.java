@@ -215,7 +215,7 @@ public final class BucketCreatedLog {
     }
 
     /**
-     * <code>console</code> (REST) or <code>s3</code> (s0's delegated <code>CreateBucket</code>).
+     * <code>console</code> (the console and its API) or <code>s3</code> (the S3 endpoint).
      *
      * @return the value, never null
      */
@@ -507,8 +507,7 @@ public final class BucketCreatedLog {
         }
 
         /**
-         * <code>console</code> (REST) or <code>s3</code> (s0's delegated <code>CreateBucket</code>
-         * ).
+         * <code>console</code> (the console and its API) or <code>s3</code> (the S3 endpoint).
          *
          * @param origin the value
          * @return this builder

@@ -124,9 +124,7 @@ public final class IcebergTableResponseData {
     }
 
     /**
-     * Metadata annotations copied from the CRD when <code>source = Crd</code>. The UI surfaces
-     * well-known keys (e.g. <code>hyperfluid.nudibranches.tech/source</code>, <code>
-     * hyperfluid.nudibranches.tech/pipeline</code>) as coloured badges.
+     * Annotations of the table when <code>source = Crd</code>.
      *
      * @return the value, never null
      */
@@ -359,9 +357,7 @@ public final class IcebergTableResponseData {
         private Builder() {}
 
         /**
-         * Metadata annotations copied from the CRD when <code>source = Crd</code>. The UI surfaces
-         * well-known keys (e.g. <code>hyperfluid.nudibranches.tech/source</code>, <code>
-         * hyperfluid.nudibranches.tech/pipeline</code>) as coloured badges.
+         * Annotations of the table when <code>source = Crd</code>.
          *
          * @param annotations the value
          * @return this builder

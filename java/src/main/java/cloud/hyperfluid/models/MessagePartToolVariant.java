@@ -35,6 +35,18 @@ public final class MessagePartToolVariant {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> callId = JsonField.missing();
 
+    @JsonProperty("command_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> commandId = JsonField.missing();
+
+    @JsonProperty("duration_ms")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> durationMs = JsonField.missing();
+
+    @JsonProperty("exit_code")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> exitCode = JsonField.missing();
+
     @JsonProperty("id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> id = JsonField.missing();
@@ -48,8 +60,20 @@ public final class MessagePartToolVariant {
     @JsonProperty("output")
     private String output;
 
+    @JsonProperty("shell_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> shellId = JsonField.missing();
+
+    @JsonProperty("started_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> startedAt = JsonField.missing();
+
     @JsonProperty("status")
     private String status;
+
+    @JsonProperty("subagent_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> subagentId = JsonField.missing();
 
     @JsonProperty("summary")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -71,11 +95,17 @@ public final class MessagePartToolVariant {
 
     private MessagePartToolVariant(Builder builder) {
         this.callId = builder.callId;
+        this.commandId = builder.commandId;
+        this.durationMs = builder.durationMs;
+        this.exitCode = builder.exitCode;
         this.id = builder.id;
         this.input = Utils.copyMap(builder.input);
         this.kind = builder.kind;
         this.output = builder.output;
+        this.shellId = builder.shellId;
+        this.startedAt = builder.startedAt;
         this.status = builder.status;
+        this.subagentId = builder.subagentId;
         this.summary = builder.summary;
         this.title = builder.title;
         this.tool = builder.tool;
@@ -100,11 +130,17 @@ public final class MessagePartToolVariant {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.callId = callId;
+        builder.commandId = commandId;
+        builder.durationMs = durationMs;
+        builder.exitCode = exitCode;
         builder.id = id;
         builder.input = Utils.mutableMap(input);
         builder.kind = kind;
         builder.output = output;
+        builder.shellId = shellId;
+        builder.startedAt = startedAt;
         builder.status = status;
+        builder.subagentId = subagentId;
         builder.summary = summary;
         builder.title = title;
         builder.tool = tool;
@@ -125,7 +161,35 @@ public final class MessagePartToolVariant {
     }
 
     /**
-     * opencode part id (<code>prt_...</code>); see <code>Text::id</code>.
+     * The background command a shell call started, or was moved to while the agent waited for it.
+     * Such a call runs until the command ends.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> commandId() {
+        return commandId.asOptional();
+    }
+
+    /**
+     * How long it took, in milliseconds; absent while it runs and on engines that do not say.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> durationMs() {
+        return durationMs.asOptional();
+    }
+
+    /**
+     * The exit code of a shell command, once it ended.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> exitCode() {
+        return exitCode.asOptional();
+    }
+
+    /**
+     * Id of the part (<code>prt_...</code>).
      *
      * @return the value, empty when unset or null
      */
@@ -134,7 +198,7 @@ public final class MessagePartToolVariant {
     }
 
     /**
-     * Tool input args, verbatim (e.g. <code>{ "filePath": "src/main.rs" }</code>).
+     * Tool input args, verbatim (e.g. <code>{ "filePath": "src/main.ts" }</code>).
      *
      * @return the value, never null
      */
@@ -161,12 +225,42 @@ public final class MessagePartToolVariant {
     }
 
     /**
-     * pending | running | completed | error
+     * The command the agent waits for, on a shell call that runs in the foreground: what it has
+     * printed so far is read by that id.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> shellId() {
+        return shellId.asOptional();
+    }
+
+    /**
+     * When a sub-agent or a background command was launched (RFC 3339); absent on other calls.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> startedAt() {
+        return startedAt.asOptional();
+    }
+
+    /**
+     * pending | running | completed | error, or <code>cancelled</code> for a sub-agent or a
+     * background command stopped before it ended.
      *
      * @return the value, never null
      */
     public String status() {
         return Utils.required(status, "status");
+    }
+
+    /**
+     * The agent session a sub-agent works in: its own conversation is read by that id. Such a call
+     * runs until the sub-agent reports back.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> subagentId() {
+        return subagentId.asOptional();
     }
 
     /**
@@ -238,11 +332,17 @@ public final class MessagePartToolVariant {
         }
         MessagePartToolVariant that = (MessagePartToolVariant) o;
         return Objects.equals(callId, that.callId)
+                && Objects.equals(commandId, that.commandId)
+                && Objects.equals(durationMs, that.durationMs)
+                && Objects.equals(exitCode, that.exitCode)
                 && Objects.equals(id, that.id)
                 && Objects.equals(input, that.input)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(output, that.output)
+                && Objects.equals(shellId, that.shellId)
+                && Objects.equals(startedAt, that.startedAt)
                 && Objects.equals(status, that.status)
+                && Objects.equals(subagentId, that.subagentId)
                 && Objects.equals(summary, that.summary)
                 && Objects.equals(title, that.title)
                 && Objects.equals(tool, that.tool)
@@ -254,11 +354,17 @@ public final class MessagePartToolVariant {
     public int hashCode() {
         return Objects.hash(
                 callId,
+                commandId,
+                durationMs,
+                exitCode,
                 id,
                 input,
                 kind,
                 output,
+                shellId,
+                startedAt,
                 status,
+                subagentId,
                 summary,
                 title,
                 tool,
@@ -271,6 +377,12 @@ public final class MessagePartToolVariant {
         return "MessagePartToolVariant{"
                 + "callId="
                 + callId
+                + ", commandId="
+                + commandId
+                + ", durationMs="
+                + durationMs
+                + ", exitCode="
+                + exitCode
                 + ", id="
                 + id
                 + ", input="
@@ -279,8 +391,14 @@ public final class MessagePartToolVariant {
                 + kind
                 + ", output="
                 + output
+                + ", shellId="
+                + shellId
+                + ", startedAt="
+                + startedAt
                 + ", status="
                 + status
+                + ", subagentId="
+                + subagentId
                 + ", summary="
                 + summary
                 + ", title="
@@ -297,11 +415,17 @@ public final class MessagePartToolVariant {
     /** Builds {@link MessagePartToolVariant}. */
     public static final class Builder {
         private JsonField<String> callId = JsonField.missing();
+        private JsonField<String> commandId = JsonField.missing();
+        private JsonField<Long> durationMs = JsonField.missing();
+        private JsonField<Long> exitCode = JsonField.missing();
         private JsonField<String> id = JsonField.missing();
         private Map<String, Object> input;
         private String kind = "tool";
         private String output;
+        private JsonField<String> shellId = JsonField.missing();
+        private JsonField<String> startedAt = JsonField.missing();
         private String status;
+        private JsonField<String> subagentId = JsonField.missing();
         private JsonField<String> summary = JsonField.missing();
         private String title;
         private String tool;
@@ -324,7 +448,41 @@ public final class MessagePartToolVariant {
         }
 
         /**
-         * opencode part id (<code>prt_...</code>); see <code>Text::id</code>.
+         * The background command a shell call started, or was moved to while the agent waited for
+         * it. Such a call runs until the command ends.
+         *
+         * @param commandId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder commandId(String commandId) {
+            this.commandId = JsonField.ofNullable(commandId);
+            return this;
+        }
+
+        /**
+         * How long it took, in milliseconds; absent while it runs and on engines that do not say.
+         *
+         * @param durationMs the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder durationMs(Long durationMs) {
+            this.durationMs = JsonField.ofNullable(durationMs);
+            return this;
+        }
+
+        /**
+         * The exit code of a shell command, once it ended.
+         *
+         * @param exitCode the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder exitCode(Long exitCode) {
+            this.exitCode = JsonField.ofNullable(exitCode);
+            return this;
+        }
+
+        /**
+         * Id of the part (<code>prt_...</code>).
          *
          * @param id the value, null to send an explicit {@code null}
          * @return this builder
@@ -335,7 +493,7 @@ public final class MessagePartToolVariant {
         }
 
         /**
-         * Tool input args, verbatim (e.g. <code>{ "filePath": "src/main.rs" }</code>).
+         * Tool input args, verbatim (e.g. <code>{ "filePath": "src/main.ts" }</code>).
          *
          * @param input the value
          * @return this builder
@@ -383,13 +541,49 @@ public final class MessagePartToolVariant {
         }
 
         /**
-         * pending | running | completed | error
+         * The command the agent waits for, on a shell call that runs in the foreground: what it has
+         * printed so far is read by that id.
+         *
+         * @param shellId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder shellId(String shellId) {
+            this.shellId = JsonField.ofNullable(shellId);
+            return this;
+        }
+
+        /**
+         * When a sub-agent or a background command was launched (RFC 3339); absent on other calls.
+         *
+         * @param startedAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder startedAt(String startedAt) {
+            this.startedAt = JsonField.ofNullable(startedAt);
+            return this;
+        }
+
+        /**
+         * pending | running | completed | error, or <code>cancelled</code> for a sub-agent or a
+         * background command stopped before it ended.
          *
          * @param status the value
          * @return this builder
          */
         public Builder status(String status) {
             this.status = status;
+            return this;
+        }
+
+        /**
+         * The agent session a sub-agent works in: its own conversation is read by that id. Such a
+         * call runs until the sub-agent reports back.
+         *
+         * @param subagentId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder subagentId(String subagentId) {
+            this.subagentId = JsonField.ofNullable(subagentId);
             return this;
         }
 

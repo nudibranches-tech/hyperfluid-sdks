@@ -34,7 +34,7 @@ public final class CodeSendMessageRequest {
     private JsonField<String> agent = JsonField.missing();
 
     @JsonProperty("attachments")
-    private List<MessageAttachment> attachments;
+    private List<AttachmentRef> attachments;
 
     @JsonProperty("command")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -106,11 +106,14 @@ public final class CodeSendMessageRequest {
     }
 
     /**
-     * The {@code attachments} property.
+     * Files of any type already uploaded to the session's sandbox (see <code>code_upload_attachment
+     * </code>), at most 8, 25 MiB each and 50 MiB together. A file the turn's model reads natively
+     * (an image to an image model) is read back and sent to it; any other stays where it is, and
+     * the prompt names its path.
      *
      * @return the value, empty when unset
      */
-    public Optional<List<MessageAttachment>> attachments() {
+    public Optional<List<AttachmentRef>> attachments() {
         return Optional.ofNullable(attachments);
     }
 
@@ -237,7 +240,7 @@ public final class CodeSendMessageRequest {
     /** Builds {@link CodeSendMessageRequest}. */
     public static final class Builder {
         private JsonField<String> agent = JsonField.missing();
-        private List<MessageAttachment> attachments;
+        private List<AttachmentRef> attachments;
         private JsonField<String> command = JsonField.missing();
         private String content;
         private JsonField<String> effort = JsonField.missing();
@@ -259,12 +262,15 @@ public final class CodeSendMessageRequest {
         }
 
         /**
-         * The {@code attachments} property.
+         * Files of any type already uploaded to the session's sandbox (see <code>
+         * code_upload_attachment</code>), at most 8, 25 MiB each and 50 MiB together. A file the
+         * turn's model reads natively (an image to an image model) is read back and sent to it; any
+         * other stays where it is, and the prompt names its path.
          *
          * @param attachments the value
          * @return this builder
          */
-        public Builder attachments(List<MessageAttachment> attachments) {
+        public Builder attachments(List<AttachmentRef> attachments) {
             this.attachments = Utils.mutableList(attachments);
             return this;
         }
@@ -275,7 +281,7 @@ public final class CodeSendMessageRequest {
          * @param item the item
          * @return this builder
          */
-        public Builder addAttachmentsItem(MessageAttachment item) {
+        public Builder addAttachmentsItem(AttachmentRef item) {
             if (this.attachments == null) {
                 this.attachments = new ArrayList<>();
             }

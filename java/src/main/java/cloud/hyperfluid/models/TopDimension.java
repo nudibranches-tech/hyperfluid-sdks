@@ -10,13 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Grouping dimension for <code>GET .../bifrost/top</code> (ADR-0022). <code>Tier</code> is NOT a
- * LogsQL grouping field — Bifrost events carry no <code>sensitivity_tier</code> (classification
- * lives in Console/Vauban, not Bifrost). The inbound handler serves it by running the <code>Table
- * </code> grouping and joining each table's tier from <code>table_classifications_service</code> at
- * read time (see <code>handlers::monitoring::bifrost::get_bifrost_top</code>), which is why the
- * domain-level [<code>super::ports::BifrostConsumptionService::top</code>] method takes the
- * narrower [<code>TopGroupBy</code>] instead of this wire enum.
+ * Grouping dimension for <code>GET .../bifrost/top</code>.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

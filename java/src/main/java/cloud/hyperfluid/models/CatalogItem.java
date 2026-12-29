@@ -140,8 +140,8 @@ public final class CatalogItem {
     }
 
     /**
-     * Optional one-click scan prompt the dashboard layouts send. <code>None</code> for the
-     * built-ins (they use their own baked-in prompt).
+     * Optional one-click scan prompt the dashboard layouts send. Absent for the built-ins (they use
+     * their own baked-in prompt).
      *
      * @return the value, empty when unset or null
      */
@@ -288,8 +288,8 @@ public final class CatalogItem {
         }
 
         /**
-         * Optional one-click scan prompt the dashboard layouts send. <code>None</code> for the
-         * built-ins (they use their own baked-in prompt).
+         * Optional one-click scan prompt the dashboard layouts send. Absent for the built-ins (they
+         * use their own baked-in prompt).
          *
          * @param scanPrompt the value, null to send an explicit {@code null}
          * @return this builder

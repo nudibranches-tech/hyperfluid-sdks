@@ -146,10 +146,6 @@ public final class ImapTransportConfig {
     /**
      * The mailbox password, as a literal.
      *
-     * <p>Optional since #4237: a caller may send <code>password_secret</code> instead, and exactly
-     * one of the two is required. It stays a plain string so every client written before the secret
-     * form keeps working unchanged — and it remains the only form an already-created connector has.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> password() {
@@ -334,11 +330,6 @@ public final class ImapTransportConfig {
 
         /**
          * The mailbox password, as a literal.
-         *
-         * <p>Optional since #4237: a caller may send <code>password_secret</code> instead, and
-         * exactly one of the two is required. It stays a plain string so every client written
-         * before the secret form keeps working unchanged — and it remains the only form an
-         * already-created connector has.
          *
          * @param password the value, null to send an explicit {@code null}
          * @return this builder

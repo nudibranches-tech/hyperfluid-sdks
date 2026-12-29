@@ -23,19 +23,6 @@ import java.util.UUID;
  * <code>org_id</code>, <code>api_url</code>) required by <code>hfctl auth login --service-account
  * </code>.
  *
- * <p>This is the ONE wire shape for service-account credentials in this crate — shared, verbatim,
- * by two handlers: - <code>download_service_account_handler</code> (user-facing, <code>GET
- *   /api/v1/orgs/{organization_id}/service-accounts/{service_account_id}/download</code>) - <code>
- * dev_workstations::internal_handlers::get_workstation_service_account_credentials</code>
- * (operator-only, <code>GET
- *   /internal/orgs/{organization_id}/service-accounts/{service_account_id}/credentials</code>)
- *
- * <p>Both routes appear in different OpenAPI documents (external vs internal) but reference this
- * same Rust type, so their schemas can never drift from each other. <code>
- * hf_bin_cli::commands::auth::ServiceAccountFile</code> is the CLI's parse target for the JSON this
- * struct serializes to (either downloaded by hand from the console, or materialized into a dev
- * workstation by the operator) — see the compile-time shape guard next to that struct.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

@@ -29,6 +29,11 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey ORGANIZATION_DELETE =
             new PermissionKey("organization:delete", Value.ORGANIZATION_DELETE);
 
+    /** The value {@code "organization:set_inference_rules"}. */
+    public static final PermissionKey ORGANIZATION_SET_INFERENCE_RULES =
+            new PermissionKey(
+                    "organization:set_inference_rules", Value.ORGANIZATION_SET_INFERENCE_RULES);
+
     /** The value {@code "harbor:create"}. */
     public static final PermissionKey HARBOR_CREATE =
             new PermissionKey("harbor:create", Value.HARBOR_CREATE);
@@ -267,6 +272,150 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey KAFKA_HF_SERVICE_DELETE =
             new PermissionKey("kafka_hf_service:delete", Value.KAFKA_HF_SERVICE_DELETE);
 
+    /** The value {@code "kafka_hf_service:rebalance"}. */
+    public static final PermissionKey KAFKA_HF_SERVICE_REBALANCE =
+            new PermissionKey("kafka_hf_service:rebalance", Value.KAFKA_HF_SERVICE_REBALANCE);
+
+    /** The value {@code "kafka_hf_topic:read_messages"}. */
+    public static final PermissionKey KAFKA_HF_TOPIC_READ_MESSAGES =
+            new PermissionKey("kafka_hf_topic:read_messages", Value.KAFKA_HF_TOPIC_READ_MESSAGES);
+
+    /** The value {@code "kafka_hf_topic:produce"}. */
+    public static final PermissionKey KAFKA_HF_TOPIC_PRODUCE =
+            new PermissionKey("kafka_hf_topic:produce", Value.KAFKA_HF_TOPIC_PRODUCE);
+
+    /** The value {@code "kafka_hf_consumer_group:read"}. */
+    public static final PermissionKey KAFKA_HF_CONSUMER_GROUP_READ =
+            new PermissionKey("kafka_hf_consumer_group:read", Value.KAFKA_HF_CONSUMER_GROUP_READ);
+
+    /** The value {@code "kafka_hf_consumer_group:reset_offsets"}. */
+    public static final PermissionKey KAFKA_HF_CONSUMER_GROUP_RESET_OFFSETS =
+            new PermissionKey(
+                    "kafka_hf_consumer_group:reset_offsets",
+                    Value.KAFKA_HF_CONSUMER_GROUP_RESET_OFFSETS);
+
+    /** The value {@code "kafka_hf_consumer_group:delete"}. */
+    public static final PermissionKey KAFKA_HF_CONSUMER_GROUP_DELETE =
+            new PermissionKey(
+                    "kafka_hf_consumer_group:delete", Value.KAFKA_HF_CONSUMER_GROUP_DELETE);
+
+    /** The value {@code "kafka_hf_client:read"}. */
+    public static final PermissionKey KAFKA_HF_CLIENT_READ =
+            new PermissionKey("kafka_hf_client:read", Value.KAFKA_HF_CLIENT_READ);
+
+    /** The value {@code "kafka_hf_client:create"}. */
+    public static final PermissionKey KAFKA_HF_CLIENT_CREATE =
+            new PermissionKey("kafka_hf_client:create", Value.KAFKA_HF_CLIENT_CREATE);
+
+    /** The value {@code "kafka_hf_client:update"}. */
+    public static final PermissionKey KAFKA_HF_CLIENT_UPDATE =
+            new PermissionKey("kafka_hf_client:update", Value.KAFKA_HF_CLIENT_UPDATE);
+
+    /** The value {@code "kafka_hf_client:delete"}. */
+    public static final PermissionKey KAFKA_HF_CLIENT_DELETE =
+            new PermissionKey("kafka_hf_client:delete", Value.KAFKA_HF_CLIENT_DELETE);
+
+    /** The value {@code "kafka_hf_client:rotate_secret"}. */
+    public static final PermissionKey KAFKA_HF_CLIENT_ROTATE_SECRET =
+            new PermissionKey("kafka_hf_client:rotate_secret", Value.KAFKA_HF_CLIENT_ROTATE_SECRET);
+
+    /** The value {@code "kafka_hf_access:read"}. */
+    public static final PermissionKey KAFKA_HF_ACCESS_READ =
+            new PermissionKey("kafka_hf_access:read", Value.KAFKA_HF_ACCESS_READ);
+
+    /** The value {@code "kafka_hf_access:create"}. */
+    public static final PermissionKey KAFKA_HF_ACCESS_CREATE =
+            new PermissionKey("kafka_hf_access:create", Value.KAFKA_HF_ACCESS_CREATE);
+
+    /** The value {@code "kafka_hf_access:update"}. */
+    public static final PermissionKey KAFKA_HF_ACCESS_UPDATE =
+            new PermissionKey("kafka_hf_access:update", Value.KAFKA_HF_ACCESS_UPDATE);
+
+    /** The value {@code "kafka_hf_access:delete"}. */
+    public static final PermissionKey KAFKA_HF_ACCESS_DELETE =
+            new PermissionKey("kafka_hf_access:delete", Value.KAFKA_HF_ACCESS_DELETE);
+
+    /** The value {@code "kafka_hf_schema:read"}. */
+    public static final PermissionKey KAFKA_HF_SCHEMA_READ =
+            new PermissionKey("kafka_hf_schema:read", Value.KAFKA_HF_SCHEMA_READ);
+
+    /** The value {@code "kafka_hf_schema:write"}. */
+    public static final PermissionKey KAFKA_HF_SCHEMA_WRITE =
+            new PermissionKey("kafka_hf_schema:write", Value.KAFKA_HF_SCHEMA_WRITE);
+
+    /** The value {@code "kafka_hf_replication:read"}. */
+    public static final PermissionKey KAFKA_HF_REPLICATION_READ =
+            new PermissionKey("kafka_hf_replication:read", Value.KAFKA_HF_REPLICATION_READ);
+
+    /** The value {@code "kafka_hf_replication:create"}. */
+    public static final PermissionKey KAFKA_HF_REPLICATION_CREATE =
+            new PermissionKey("kafka_hf_replication:create", Value.KAFKA_HF_REPLICATION_CREATE);
+
+    /** The value {@code "kafka_hf_replication:update"}. */
+    public static final PermissionKey KAFKA_HF_REPLICATION_UPDATE =
+            new PermissionKey("kafka_hf_replication:update", Value.KAFKA_HF_REPLICATION_UPDATE);
+
+    /** The value {@code "kafka_hf_replication:delete"}. */
+    public static final PermissionKey KAFKA_HF_REPLICATION_DELETE =
+            new PermissionKey("kafka_hf_replication:delete", Value.KAFKA_HF_REPLICATION_DELETE);
+
+    /** The value {@code "stream_connector:read"}. */
+    public static final PermissionKey STREAM_CONNECTOR_READ =
+            new PermissionKey("stream_connector:read", Value.STREAM_CONNECTOR_READ);
+
+    /** The value {@code "stream_connector:create"}. */
+    public static final PermissionKey STREAM_CONNECTOR_CREATE =
+            new PermissionKey("stream_connector:create", Value.STREAM_CONNECTOR_CREATE);
+
+    /** The value {@code "stream_connector:update"}. */
+    public static final PermissionKey STREAM_CONNECTOR_UPDATE =
+            new PermissionKey("stream_connector:update", Value.STREAM_CONNECTOR_UPDATE);
+
+    /** The value {@code "stream_connector:delete"}. */
+    public static final PermissionKey STREAM_CONNECTOR_DELETE =
+            new PermissionKey("stream_connector:delete", Value.STREAM_CONNECTOR_DELETE);
+
+    /** The value {@code "flink_hf_deployment:read"}. */
+    public static final PermissionKey FLINK_HF_DEPLOYMENT_READ =
+            new PermissionKey("flink_hf_deployment:read", Value.FLINK_HF_DEPLOYMENT_READ);
+
+    /** The value {@code "flink_hf_deployment:create"}. */
+    public static final PermissionKey FLINK_HF_DEPLOYMENT_CREATE =
+            new PermissionKey("flink_hf_deployment:create", Value.FLINK_HF_DEPLOYMENT_CREATE);
+
+    /** The value {@code "flink_hf_deployment:update"}. */
+    public static final PermissionKey FLINK_HF_DEPLOYMENT_UPDATE =
+            new PermissionKey("flink_hf_deployment:update", Value.FLINK_HF_DEPLOYMENT_UPDATE);
+
+    /** The value {@code "flink_hf_deployment:delete"}. */
+    public static final PermissionKey FLINK_HF_DEPLOYMENT_DELETE =
+            new PermissionKey("flink_hf_deployment:delete", Value.FLINK_HF_DEPLOYMENT_DELETE);
+
+    /** The value {@code "stream_connector:operate"}. */
+    public static final PermissionKey STREAM_CONNECTOR_OPERATE =
+            new PermissionKey("stream_connector:operate", Value.STREAM_CONNECTOR_OPERATE);
+
+    /** The value {@code "flink_hf_deployment:operate"}. */
+    public static final PermissionKey FLINK_HF_DEPLOYMENT_OPERATE =
+            new PermissionKey("flink_hf_deployment:operate", Value.FLINK_HF_DEPLOYMENT_OPERATE);
+
+    /** The value {@code "flink_hf_deployment:execute_sql"}. */
+    public static final PermissionKey FLINK_HF_DEPLOYMENT_EXECUTE_SQL =
+            new PermissionKey(
+                    "flink_hf_deployment:execute_sql", Value.FLINK_HF_DEPLOYMENT_EXECUTE_SQL);
+
+    /** The value {@code "flink_artifact:read"}. */
+    public static final PermissionKey FLINK_ARTIFACT_READ =
+            new PermissionKey("flink_artifact:read", Value.FLINK_ARTIFACT_READ);
+
+    /** The value {@code "flink_artifact:create"}. */
+    public static final PermissionKey FLINK_ARTIFACT_CREATE =
+            new PermissionKey("flink_artifact:create", Value.FLINK_ARTIFACT_CREATE);
+
+    /** The value {@code "flink_artifact:delete"}. */
+    public static final PermissionKey FLINK_ARTIFACT_DELETE =
+            new PermissionKey("flink_artifact:delete", Value.FLINK_ARTIFACT_DELETE);
+
     /** The value {@code "managed_postgresql:create"}. */
     public static final PermissionKey MANAGED_POSTGRESQL_CREATE =
             new PermissionKey("managed_postgresql:create", Value.MANAGED_POSTGRESQL_CREATE);
@@ -287,6 +436,14 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey MANAGED_POSTGRESQL_PORT_FORWARD =
             new PermissionKey(
                     "managed_postgresql:port_forward", Value.MANAGED_POSTGRESQL_PORT_FORWARD);
+
+    /** The value {@code "managed_postgresql:sql_read"}. */
+    public static final PermissionKey MANAGED_POSTGRESQL_SQL_READ =
+            new PermissionKey("managed_postgresql:sql_read", Value.MANAGED_POSTGRESQL_SQL_READ);
+
+    /** The value {@code "managed_postgresql:sql_write"}. */
+    public static final PermissionKey MANAGED_POSTGRESQL_SQL_WRITE =
+            new PermissionKey("managed_postgresql:sql_write", Value.MANAGED_POSTGRESQL_SQL_WRITE);
 
     /** The value {@code "managed_postgresql_user:create"}. */
     public static final PermissionKey MANAGED_POSTGRESQL_USER_CREATE =
@@ -709,6 +866,18 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey LLM_ASYNC_JOB_SET_RETENTION =
             new PermissionKey("llm_async_job:set_retention", Value.LLM_ASYNC_JOB_SET_RETENTION);
 
+    /** The value {@code "mcp_server:read"}. */
+    public static final PermissionKey MCP_SERVER_READ =
+            new PermissionKey("mcp_server:read", Value.MCP_SERVER_READ);
+
+    /** The value {@code "mcp_server:manage"}. */
+    public static final PermissionKey MCP_SERVER_MANAGE =
+            new PermissionKey("mcp_server:manage", Value.MCP_SERVER_MANAGE);
+
+    /** The value {@code "mcp_server:invoke"}. */
+    public static final PermissionKey MCP_SERVER_INVOKE =
+            new PermissionKey("mcp_server:invoke", Value.MCP_SERVER_INVOKE);
+
     /** The value {@code "user:invite"}. */
     public static final PermissionKey USER_INVITE =
             new PermissionKey("user:invite", Value.USER_INVITE);
@@ -1088,11 +1257,28 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey EXTERNAL_NETWORK_ATTACH =
             new PermissionKey("external_network:attach", Value.EXTERNAL_NETWORK_ATTACH);
 
+    /** The value {@code "egress_policy:read"}. */
+    public static final PermissionKey EGRESS_POLICY_READ =
+            new PermissionKey("egress_policy:read", Value.EGRESS_POLICY_READ);
+
+    /** The value {@code "egress_policy:manage"}. */
+    public static final PermissionKey EGRESS_POLICY_MANAGE =
+            new PermissionKey("egress_policy:manage", Value.EGRESS_POLICY_MANAGE);
+
+    /** The value {@code "organization_egress:manage"}. */
+    public static final PermissionKey ORGANIZATION_EGRESS_MANAGE =
+            new PermissionKey("organization_egress:manage", Value.ORGANIZATION_EGRESS_MANAGE);
+
+    /** The value {@code "organization_egress:review"}. */
+    public static final PermissionKey ORGANIZATION_EGRESS_REVIEW =
+            new PermissionKey("organization_egress:review", Value.ORGANIZATION_EGRESS_REVIEW);
+
     private static final Map<String, PermissionKey> constants =
             Map.ofEntries(
                     Map.entry("organization:read", ORGANIZATION_READ),
                     Map.entry("organization:update", ORGANIZATION_UPDATE),
                     Map.entry("organization:delete", ORGANIZATION_DELETE),
+                    Map.entry("organization:set_inference_rules", ORGANIZATION_SET_INFERENCE_RULES),
                     Map.entry("harbor:create", HARBOR_CREATE),
                     Map.entry("harbor:read", HARBOR_READ),
                     Map.entry("harbor:delete", HARBOR_DELETE),
@@ -1152,11 +1338,50 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("kafka_hf_service:read", KAFKA_HF_SERVICE_READ),
                     Map.entry("kafka_hf_service:update", KAFKA_HF_SERVICE_UPDATE),
                     Map.entry("kafka_hf_service:delete", KAFKA_HF_SERVICE_DELETE),
+                    Map.entry("kafka_hf_service:rebalance", KAFKA_HF_SERVICE_REBALANCE),
+                    Map.entry("kafka_hf_topic:read_messages", KAFKA_HF_TOPIC_READ_MESSAGES),
+                    Map.entry("kafka_hf_topic:produce", KAFKA_HF_TOPIC_PRODUCE),
+                    Map.entry("kafka_hf_consumer_group:read", KAFKA_HF_CONSUMER_GROUP_READ),
+                    Map.entry(
+                            "kafka_hf_consumer_group:reset_offsets",
+                            KAFKA_HF_CONSUMER_GROUP_RESET_OFFSETS),
+                    Map.entry("kafka_hf_consumer_group:delete", KAFKA_HF_CONSUMER_GROUP_DELETE),
+                    Map.entry("kafka_hf_client:read", KAFKA_HF_CLIENT_READ),
+                    Map.entry("kafka_hf_client:create", KAFKA_HF_CLIENT_CREATE),
+                    Map.entry("kafka_hf_client:update", KAFKA_HF_CLIENT_UPDATE),
+                    Map.entry("kafka_hf_client:delete", KAFKA_HF_CLIENT_DELETE),
+                    Map.entry("kafka_hf_client:rotate_secret", KAFKA_HF_CLIENT_ROTATE_SECRET),
+                    Map.entry("kafka_hf_access:read", KAFKA_HF_ACCESS_READ),
+                    Map.entry("kafka_hf_access:create", KAFKA_HF_ACCESS_CREATE),
+                    Map.entry("kafka_hf_access:update", KAFKA_HF_ACCESS_UPDATE),
+                    Map.entry("kafka_hf_access:delete", KAFKA_HF_ACCESS_DELETE),
+                    Map.entry("kafka_hf_schema:read", KAFKA_HF_SCHEMA_READ),
+                    Map.entry("kafka_hf_schema:write", KAFKA_HF_SCHEMA_WRITE),
+                    Map.entry("kafka_hf_replication:read", KAFKA_HF_REPLICATION_READ),
+                    Map.entry("kafka_hf_replication:create", KAFKA_HF_REPLICATION_CREATE),
+                    Map.entry("kafka_hf_replication:update", KAFKA_HF_REPLICATION_UPDATE),
+                    Map.entry("kafka_hf_replication:delete", KAFKA_HF_REPLICATION_DELETE),
+                    Map.entry("stream_connector:read", STREAM_CONNECTOR_READ),
+                    Map.entry("stream_connector:create", STREAM_CONNECTOR_CREATE),
+                    Map.entry("stream_connector:update", STREAM_CONNECTOR_UPDATE),
+                    Map.entry("stream_connector:delete", STREAM_CONNECTOR_DELETE),
+                    Map.entry("flink_hf_deployment:read", FLINK_HF_DEPLOYMENT_READ),
+                    Map.entry("flink_hf_deployment:create", FLINK_HF_DEPLOYMENT_CREATE),
+                    Map.entry("flink_hf_deployment:update", FLINK_HF_DEPLOYMENT_UPDATE),
+                    Map.entry("flink_hf_deployment:delete", FLINK_HF_DEPLOYMENT_DELETE),
+                    Map.entry("stream_connector:operate", STREAM_CONNECTOR_OPERATE),
+                    Map.entry("flink_hf_deployment:operate", FLINK_HF_DEPLOYMENT_OPERATE),
+                    Map.entry("flink_hf_deployment:execute_sql", FLINK_HF_DEPLOYMENT_EXECUTE_SQL),
+                    Map.entry("flink_artifact:read", FLINK_ARTIFACT_READ),
+                    Map.entry("flink_artifact:create", FLINK_ARTIFACT_CREATE),
+                    Map.entry("flink_artifact:delete", FLINK_ARTIFACT_DELETE),
                     Map.entry("managed_postgresql:create", MANAGED_POSTGRESQL_CREATE),
                     Map.entry("managed_postgresql:read", MANAGED_POSTGRESQL_READ),
                     Map.entry("managed_postgresql:update", MANAGED_POSTGRESQL_UPDATE),
                     Map.entry("managed_postgresql:delete", MANAGED_POSTGRESQL_DELETE),
                     Map.entry("managed_postgresql:port_forward", MANAGED_POSTGRESQL_PORT_FORWARD),
+                    Map.entry("managed_postgresql:sql_read", MANAGED_POSTGRESQL_SQL_READ),
+                    Map.entry("managed_postgresql:sql_write", MANAGED_POSTGRESQL_SQL_WRITE),
                     Map.entry("managed_postgresql_user:create", MANAGED_POSTGRESQL_USER_CREATE),
                     Map.entry("managed_postgresql_user:read", MANAGED_POSTGRESQL_USER_READ),
                     Map.entry("managed_postgresql_user:update", MANAGED_POSTGRESQL_USER_UPDATE),
@@ -1261,6 +1486,9 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("llm_async_job:read", LLM_ASYNC_JOB_READ),
                     Map.entry("llm_async_job:cancel", LLM_ASYNC_JOB_CANCEL),
                     Map.entry("llm_async_job:set_retention", LLM_ASYNC_JOB_SET_RETENTION),
+                    Map.entry("mcp_server:read", MCP_SERVER_READ),
+                    Map.entry("mcp_server:manage", MCP_SERVER_MANAGE),
+                    Map.entry("mcp_server:invoke", MCP_SERVER_INVOKE),
                     Map.entry("user:invite", USER_INVITE),
                     Map.entry("user:read", USER_READ),
                     Map.entry("user:update", USER_UPDATE),
@@ -1357,7 +1585,11 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("argocd:read", ARGOCD_READ),
                     Map.entry("argocd:operate", ARGOCD_OPERATE),
                     Map.entry("argocd:delete", ARGOCD_DELETE),
-                    Map.entry("external_network:attach", EXTERNAL_NETWORK_ATTACH));
+                    Map.entry("external_network:attach", EXTERNAL_NETWORK_ATTACH),
+                    Map.entry("egress_policy:read", EGRESS_POLICY_READ),
+                    Map.entry("egress_policy:manage", EGRESS_POLICY_MANAGE),
+                    Map.entry("organization_egress:manage", ORGANIZATION_EGRESS_MANAGE),
+                    Map.entry("organization_egress:review", ORGANIZATION_EGRESS_REVIEW));
 
     private final String value;
     private final Value variant;
@@ -1450,6 +1682,8 @@ public final class PermissionKey implements ToQueryParam {
         ORGANIZATION_UPDATE,
         /** The {@code ORGANIZATION_DELETE} constant. */
         ORGANIZATION_DELETE,
+        /** The {@code ORGANIZATION_SET_INFERENCE_RULES} constant. */
+        ORGANIZATION_SET_INFERENCE_RULES,
         /** The {@code HARBOR_CREATE} constant. */
         HARBOR_CREATE,
         /** The {@code HARBOR_READ} constant. */
@@ -1568,6 +1802,76 @@ public final class PermissionKey implements ToQueryParam {
         KAFKA_HF_SERVICE_UPDATE,
         /** The {@code KAFKA_HF_SERVICE_DELETE} constant. */
         KAFKA_HF_SERVICE_DELETE,
+        /** The {@code KAFKA_HF_SERVICE_REBALANCE} constant. */
+        KAFKA_HF_SERVICE_REBALANCE,
+        /** The {@code KAFKA_HF_TOPIC_READ_MESSAGES} constant. */
+        KAFKA_HF_TOPIC_READ_MESSAGES,
+        /** The {@code KAFKA_HF_TOPIC_PRODUCE} constant. */
+        KAFKA_HF_TOPIC_PRODUCE,
+        /** The {@code KAFKA_HF_CONSUMER_GROUP_READ} constant. */
+        KAFKA_HF_CONSUMER_GROUP_READ,
+        /** The {@code KAFKA_HF_CONSUMER_GROUP_RESET_OFFSETS} constant. */
+        KAFKA_HF_CONSUMER_GROUP_RESET_OFFSETS,
+        /** The {@code KAFKA_HF_CONSUMER_GROUP_DELETE} constant. */
+        KAFKA_HF_CONSUMER_GROUP_DELETE,
+        /** The {@code KAFKA_HF_CLIENT_READ} constant. */
+        KAFKA_HF_CLIENT_READ,
+        /** The {@code KAFKA_HF_CLIENT_CREATE} constant. */
+        KAFKA_HF_CLIENT_CREATE,
+        /** The {@code KAFKA_HF_CLIENT_UPDATE} constant. */
+        KAFKA_HF_CLIENT_UPDATE,
+        /** The {@code KAFKA_HF_CLIENT_DELETE} constant. */
+        KAFKA_HF_CLIENT_DELETE,
+        /** The {@code KAFKA_HF_CLIENT_ROTATE_SECRET} constant. */
+        KAFKA_HF_CLIENT_ROTATE_SECRET,
+        /** The {@code KAFKA_HF_ACCESS_READ} constant. */
+        KAFKA_HF_ACCESS_READ,
+        /** The {@code KAFKA_HF_ACCESS_CREATE} constant. */
+        KAFKA_HF_ACCESS_CREATE,
+        /** The {@code KAFKA_HF_ACCESS_UPDATE} constant. */
+        KAFKA_HF_ACCESS_UPDATE,
+        /** The {@code KAFKA_HF_ACCESS_DELETE} constant. */
+        KAFKA_HF_ACCESS_DELETE,
+        /** The {@code KAFKA_HF_SCHEMA_READ} constant. */
+        KAFKA_HF_SCHEMA_READ,
+        /** The {@code KAFKA_HF_SCHEMA_WRITE} constant. */
+        KAFKA_HF_SCHEMA_WRITE,
+        /** The {@code KAFKA_HF_REPLICATION_READ} constant. */
+        KAFKA_HF_REPLICATION_READ,
+        /** The {@code KAFKA_HF_REPLICATION_CREATE} constant. */
+        KAFKA_HF_REPLICATION_CREATE,
+        /** The {@code KAFKA_HF_REPLICATION_UPDATE} constant. */
+        KAFKA_HF_REPLICATION_UPDATE,
+        /** The {@code KAFKA_HF_REPLICATION_DELETE} constant. */
+        KAFKA_HF_REPLICATION_DELETE,
+        /** The {@code STREAM_CONNECTOR_READ} constant. */
+        STREAM_CONNECTOR_READ,
+        /** The {@code STREAM_CONNECTOR_CREATE} constant. */
+        STREAM_CONNECTOR_CREATE,
+        /** The {@code STREAM_CONNECTOR_UPDATE} constant. */
+        STREAM_CONNECTOR_UPDATE,
+        /** The {@code STREAM_CONNECTOR_DELETE} constant. */
+        STREAM_CONNECTOR_DELETE,
+        /** The {@code FLINK_HF_DEPLOYMENT_READ} constant. */
+        FLINK_HF_DEPLOYMENT_READ,
+        /** The {@code FLINK_HF_DEPLOYMENT_CREATE} constant. */
+        FLINK_HF_DEPLOYMENT_CREATE,
+        /** The {@code FLINK_HF_DEPLOYMENT_UPDATE} constant. */
+        FLINK_HF_DEPLOYMENT_UPDATE,
+        /** The {@code FLINK_HF_DEPLOYMENT_DELETE} constant. */
+        FLINK_HF_DEPLOYMENT_DELETE,
+        /** The {@code STREAM_CONNECTOR_OPERATE} constant. */
+        STREAM_CONNECTOR_OPERATE,
+        /** The {@code FLINK_HF_DEPLOYMENT_OPERATE} constant. */
+        FLINK_HF_DEPLOYMENT_OPERATE,
+        /** The {@code FLINK_HF_DEPLOYMENT_EXECUTE_SQL} constant. */
+        FLINK_HF_DEPLOYMENT_EXECUTE_SQL,
+        /** The {@code FLINK_ARTIFACT_READ} constant. */
+        FLINK_ARTIFACT_READ,
+        /** The {@code FLINK_ARTIFACT_CREATE} constant. */
+        FLINK_ARTIFACT_CREATE,
+        /** The {@code FLINK_ARTIFACT_DELETE} constant. */
+        FLINK_ARTIFACT_DELETE,
         /** The {@code MANAGED_POSTGRESQL_CREATE} constant. */
         MANAGED_POSTGRESQL_CREATE,
         /** The {@code MANAGED_POSTGRESQL_READ} constant. */
@@ -1578,6 +1882,10 @@ public final class PermissionKey implements ToQueryParam {
         MANAGED_POSTGRESQL_DELETE,
         /** The {@code MANAGED_POSTGRESQL_PORT_FORWARD} constant. */
         MANAGED_POSTGRESQL_PORT_FORWARD,
+        /** The {@code MANAGED_POSTGRESQL_SQL_READ} constant. */
+        MANAGED_POSTGRESQL_SQL_READ,
+        /** The {@code MANAGED_POSTGRESQL_SQL_WRITE} constant. */
+        MANAGED_POSTGRESQL_SQL_WRITE,
         /** The {@code MANAGED_POSTGRESQL_USER_CREATE} constant. */
         MANAGED_POSTGRESQL_USER_CREATE,
         /** The {@code MANAGED_POSTGRESQL_USER_READ} constant. */
@@ -1782,538 +2090,12 @@ public final class PermissionKey implements ToQueryParam {
         LLM_ASYNC_JOB_CANCEL,
         /** The {@code LLM_ASYNC_JOB_SET_RETENTION} constant. */
         LLM_ASYNC_JOB_SET_RETENTION,
-        /** The {@code USER_INVITE} constant. */
-        USER_INVITE,
-        /** The {@code USER_READ} constant. */
-        USER_READ,
-        /** The {@code USER_UPDATE} constant. */
-        USER_UPDATE,
-        /** The {@code USER_REMOVE} constant. */
-        USER_REMOVE,
-        /** The {@code SERVICE_ACCOUNT_CREATE} constant. */
-        SERVICE_ACCOUNT_CREATE,
-        /** The {@code SERVICE_ACCOUNT_READ} constant. */
-        SERVICE_ACCOUNT_READ,
-        /** The {@code SERVICE_ACCOUNT_UPDATE} constant. */
-        SERVICE_ACCOUNT_UPDATE,
-        /** The {@code SERVICE_ACCOUNT_DELETE} constant. */
-        SERVICE_ACCOUNT_DELETE,
-        /** The {@code SERVICE_ACCOUNT_ISSUE_S3_KEY} constant. */
-        SERVICE_ACCOUNT_ISSUE_S3_KEY,
-        /** The {@code SERVICE_ACCOUNT_MANAGE_CREDENTIALS} constant. */
-        SERVICE_ACCOUNT_MANAGE_CREDENTIALS,
-        /** The {@code GROUP_CREATE} constant. */
-        GROUP_CREATE,
-        /** The {@code GROUP_READ} constant. */
-        GROUP_READ,
-        /** The {@code GROUP_UPDATE} constant. */
-        GROUP_UPDATE,
-        /** The {@code GROUP_DELETE} constant. */
-        GROUP_DELETE,
-        /** The {@code ROLE_CREATE} constant. */
-        ROLE_CREATE,
-        /** The {@code ROLE_READ} constant. */
-        ROLE_READ,
-        /** The {@code ROLE_UPDATE} constant. */
-        ROLE_UPDATE,
-        /** The {@code ROLE_DELETE} constant. */
-        ROLE_DELETE,
-        /** The {@code GRANT_READ} constant. */
-        GRANT_READ,
-        /** The {@code GRANT_CREATE} constant. */
-        GRANT_CREATE,
-        /** The {@code GRANT_DELETE} constant. */
-        GRANT_DELETE,
-        /** The {@code ORGANIZATION_POLICY_READ} constant. */
-        ORGANIZATION_POLICY_READ,
-        /** The {@code ORGANIZATION_POLICY_CREATE} constant. */
-        ORGANIZATION_POLICY_CREATE,
-        /** The {@code ORGANIZATION_POLICY_DELETE} constant. */
-        ORGANIZATION_POLICY_DELETE,
-        /** The {@code USER_ATTRIBUTE_READ} constant. */
-        USER_ATTRIBUTE_READ,
-        /** The {@code USER_ATTRIBUTE_ASSIGN} constant. */
-        USER_ATTRIBUTE_ASSIGN,
-        /** The {@code AUDIT_LOG_READ} constant. */
-        AUDIT_LOG_READ,
-        /** The {@code VAUBAN_RULE_CREATE} constant. */
-        VAUBAN_RULE_CREATE,
-        /** The {@code VAUBAN_RULE_READ} constant. */
-        VAUBAN_RULE_READ,
-        /** The {@code VAUBAN_RULE_UPDATE} constant. */
-        VAUBAN_RULE_UPDATE,
-        /** The {@code VAUBAN_RULE_DELETE} constant. */
-        VAUBAN_RULE_DELETE,
-        /** The {@code LABEL_CREATE} constant. */
-        LABEL_CREATE,
-        /** The {@code LABEL_READ} constant. */
-        LABEL_READ,
-        /** The {@code LABEL_UPDATE} constant. */
-        LABEL_UPDATE,
-        /** The {@code LABEL_DELETE} constant. */
-        LABEL_DELETE,
-        /** The {@code MONITORING_READ} constant. */
-        MONITORING_READ,
-        /** The {@code ALERTING_READ} constant. */
-        ALERTING_READ,
-        /** The {@code ALERTING_MANAGE} constant. */
-        ALERTING_MANAGE,
-        /** The {@code SUPPORT_READ} constant. */
-        SUPPORT_READ,
-        /** The {@code SUPPORT_READ_ALL} constant. */
-        SUPPORT_READ_ALL,
-        /** The {@code SUPPORT_WRITE} constant. */
-        SUPPORT_WRITE,
-        /** The {@code REQUEST_READ} constant. */
-        REQUEST_READ,
-        /** The {@code REQUEST_WRITE} constant. */
-        REQUEST_WRITE,
-        /** The {@code REQUEST_AUDIT} constant. */
-        REQUEST_AUDIT,
-        /** The {@code LOG_INVESTIGATION_USE} constant. */
-        LOG_INVESTIGATION_USE,
-        /** The {@code LOG_INVESTIGATION_PURGE} constant. */
-        LOG_INVESTIGATION_PURGE,
-        /** The {@code DOCS_READ} constant. */
-        DOCS_READ,
-        /** The {@code DOCS_MANAGE} constant. */
-        DOCS_MANAGE,
-        /** The {@code YGGDRASIL_READ} constant. */
-        YGGDRASIL_READ,
-        /** The {@code YGGDRASIL_WRITE} constant. */
-        YGGDRASIL_WRITE,
-        /** The {@code REGISTRY_PULL} constant. */
-        REGISTRY_PULL,
-        /** The {@code REGISTRY_PUSH} constant. */
-        REGISTRY_PUSH,
-        /** The {@code REGISTRY_DELETE} constant. */
-        REGISTRY_DELETE,
-        /** The {@code REGISTRY_READ} constant. */
-        REGISTRY_READ,
-        /** The {@code REGISTRY_MANAGE} constant. */
-        REGISTRY_MANAGE,
-        /** The {@code REGISTRY_ADMIN} constant. */
-        REGISTRY_ADMIN,
-        /** The {@code FORGEJO_RUNNER_READ} constant. */
-        FORGEJO_RUNNER_READ,
-        /** The {@code FORGEJO_RUNNER_MANAGE} constant. */
-        FORGEJO_RUNNER_MANAGE,
-        /** The {@code HF_KEY_VALUE_CACHE_READ} constant. */
-        HF_KEY_VALUE_CACHE_READ,
-        /** The {@code HF_KEY_VALUE_CACHE_MANAGE} constant. */
-        HF_KEY_VALUE_CACHE_MANAGE,
-        /** The {@code HF_KEY_VALUE_CACHE_PORT_FORWARD} constant. */
-        HF_KEY_VALUE_CACHE_PORT_FORWARD,
-        /** The {@code HF_RABBITMQ_READ} constant. */
-        HF_RABBITMQ_READ,
-        /** The {@code HF_RABBITMQ_MANAGE} constant. */
-        HF_RABBITMQ_MANAGE,
-        /** The {@code SERVICE_LINK_READ} constant. */
-        SERVICE_LINK_READ,
-        /** The {@code SERVICE_LINK_MANAGE} constant. */
-        SERVICE_LINK_MANAGE,
-        /** The {@code DASHBOARD_READ} constant. */
-        DASHBOARD_READ,
-        /** The {@code DASHBOARD_WRITE} constant. */
-        DASHBOARD_WRITE,
-        /** The {@code ONTOLOGY_CREATE} constant. */
-        ONTOLOGY_CREATE,
-        /** The {@code ONTOLOGY_READ} constant. */
-        ONTOLOGY_READ,
-        /** The {@code ONTOLOGY_UPDATE} constant. */
-        ONTOLOGY_UPDATE,
-        /** The {@code ONTOLOGY_DELETE} constant. */
-        ONTOLOGY_DELETE,
-        /** The {@code ONTOLOGY_EXECUTE} constant. */
-        ONTOLOGY_EXECUTE,
-        /** The {@code WORKLOAD_SECURITY_READ} constant. */
-        WORKLOAD_SECURITY_READ,
-        /** The {@code WORKLOAD_SECURITY_SCAN} constant. */
-        WORKLOAD_SECURITY_SCAN,
-        /** The {@code RED_TEAM_READ} constant. */
-        RED_TEAM_READ,
-        /** The {@code RED_TEAM_RUN} constant. */
-        RED_TEAM_RUN,
-        /** The {@code RED_TEAM_FINDINGS_READ} constant. */
-        RED_TEAM_FINDINGS_READ,
-        /** The {@code RED_TEAM_TRIAGE} constant. */
-        RED_TEAM_TRIAGE,
-        /** The {@code RED_TEAM_MANAGE} constant. */
-        RED_TEAM_MANAGE,
-        /** The {@code HELM_CONVERSION_READ} constant. */
-        HELM_CONVERSION_READ,
-        /** The {@code HELM_CONVERSION_RUN} constant. */
-        HELM_CONVERSION_RUN,
-        /** The {@code HELM_CONVERSION_MANAGE} constant. */
-        HELM_CONVERSION_MANAGE,
-        /** The {@code SQL_ENGINE_TABLE_DESCRIBE} constant. */
-        SQL_ENGINE_TABLE_DESCRIBE,
-        /** The {@code SQL_ENGINE_TABLE_SELECT} constant. */
-        SQL_ENGINE_TABLE_SELECT,
-        /** The {@code SQL_ENGINE_TABLE_INSERT} constant. */
-        SQL_ENGINE_TABLE_INSERT,
-        /** The {@code SQL_ENGINE_TABLE_UPDATE} constant. */
-        SQL_ENGINE_TABLE_UPDATE,
-        /** The {@code SQL_ENGINE_TABLE_DELETE} constant. */
-        SQL_ENGINE_TABLE_DELETE,
-        /** The {@code SQL_ENGINE_TABLE_ANNOTATE} constant. */
-        SQL_ENGINE_TABLE_ANNOTATE,
-        /** The {@code SQL_ENGINE_TABLE_ALTER} constant. */
-        SQL_ENGINE_TABLE_ALTER,
-        /** The {@code SQL_ENGINE_TABLE_CREATE} constant. */
-        SQL_ENGINE_TABLE_CREATE,
-        /** The {@code SQL_ENGINE_TABLE_DROP} constant. */
-        SQL_ENGINE_TABLE_DROP,
-        /** The {@code ARGOCD_READ} constant. */
-        ARGOCD_READ,
-        /** The {@code ARGOCD_OPERATE} constant. */
-        ARGOCD_OPERATE,
-        /** The {@code ARGOCD_DELETE} constant. */
-        ARGOCD_DELETE,
-        /** The {@code EXTERNAL_NETWORK_ATTACH} constant. */
-        EXTERNAL_NETWORK_ATTACH
-    }
-
-    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
-    public enum Value {
-        /** The {@code ORGANIZATION_READ} constant. */
-        ORGANIZATION_READ,
-        /** The {@code ORGANIZATION_UPDATE} constant. */
-        ORGANIZATION_UPDATE,
-        /** The {@code ORGANIZATION_DELETE} constant. */
-        ORGANIZATION_DELETE,
-        /** The {@code HARBOR_CREATE} constant. */
-        HARBOR_CREATE,
-        /** The {@code HARBOR_READ} constant. */
-        HARBOR_READ,
-        /** The {@code HARBOR_DELETE} constant. */
-        HARBOR_DELETE,
-        /** The {@code HARBOR_NETWORK_ISOLATION_UPDATE} constant. */
-        HARBOR_NETWORK_ISOLATION_UPDATE,
-        /** The {@code DATA_DOCK_CREATE} constant. */
-        DATA_DOCK_CREATE,
-        /** The {@code DATA_DOCK_READ} constant. */
-        DATA_DOCK_READ,
-        /** The {@code DATA_DOCK_UPDATE} constant. */
-        DATA_DOCK_UPDATE,
-        /** The {@code DATA_DOCK_DELETE} constant. */
-        DATA_DOCK_DELETE,
-        /** The {@code DATA_CONTAINER_CREATE} constant. */
-        DATA_CONTAINER_CREATE,
-        /** The {@code DATA_CONTAINER_READ} constant. */
-        DATA_CONTAINER_READ,
-        /** The {@code DATA_CONTAINER_UPDATE} constant. */
-        DATA_CONTAINER_UPDATE,
-        /** The {@code DATA_CONTAINER_DELETE} constant. */
-        DATA_CONTAINER_DELETE,
-        /** The {@code QUERY_READ} constant. */
-        QUERY_READ,
-        /** The {@code QUERY_EXECUTE} constant. */
-        QUERY_EXECUTE,
-        /** The {@code QUERY_CANCEL} constant. */
-        QUERY_CANCEL,
-        /** The {@code QUERY_CREATE} constant. */
-        QUERY_CREATE,
-        /** The {@code QUERY_UPDATE} constant. */
-        QUERY_UPDATE,
-        /** The {@code QUERY_DELETE} constant. */
-        QUERY_DELETE,
-        /** The {@code PIPELINE_CREATE} constant. */
-        PIPELINE_CREATE,
-        /** The {@code PIPELINE_READ} constant. */
-        PIPELINE_READ,
-        /** The {@code PIPELINE_UPDATE} constant. */
-        PIPELINE_UPDATE,
-        /** The {@code PIPELINE_DELETE} constant. */
-        PIPELINE_DELETE,
-        /** The {@code PIPELINE_RUN} constant. */
-        PIPELINE_RUN,
-        /** The {@code SECRET_CREATE} constant. */
-        SECRET_CREATE,
-        /** The {@code SECRET_READ} constant. */
-        SECRET_READ,
-        /** The {@code SECRET_ACCESS} constant. */
-        SECRET_ACCESS,
-        /** The {@code SECRET_UPDATE} constant. */
-        SECRET_UPDATE,
-        /** The {@code SECRET_DELETE} constant. */
-        SECRET_DELETE,
-        /** The {@code INFERENCE_SERVICE_CREATE} constant. */
-        INFERENCE_SERVICE_CREATE,
-        /** The {@code INFERENCE_SERVICE_READ} constant. */
-        INFERENCE_SERVICE_READ,
-        /** The {@code INFERENCE_SERVICE_UPDATE} constant. */
-        INFERENCE_SERVICE_UPDATE,
-        /** The {@code INFERENCE_SERVICE_DELETE} constant. */
-        INFERENCE_SERVICE_DELETE,
-        /** The {@code INFERENCE_SERVICE_INVOKE} constant. */
-        INFERENCE_SERVICE_INVOKE,
-        /** The {@code BUCKET_CREATE} constant. */
-        BUCKET_CREATE,
-        /** The {@code BUCKET_READ} constant. */
-        BUCKET_READ,
-        /** The {@code BUCKET_UPDATE} constant. */
-        BUCKET_UPDATE,
-        /** The {@code BUCKET_DELETE} constant. */
-        BUCKET_DELETE,
-        /** The {@code BUCKET_PROTECTION_UPDATE} constant. */
-        BUCKET_PROTECTION_UPDATE,
-        /** The {@code BUCKET_OBJECT_LOCK_UPDATE} constant. */
-        BUCKET_OBJECT_LOCK_UPDATE,
-        /** The {@code BUCKET_CREDENTIALS_READ} constant. */
-        BUCKET_CREDENTIALS_READ,
-        /** The {@code BUCKET_READ_OBJECTS} constant. */
-        BUCKET_READ_OBJECTS,
-        /** The {@code BUCKET_LIST_OBJECTS} constant. */
-        BUCKET_LIST_OBJECTS,
-        /** The {@code BUCKET_WRITE_OBJECTS} constant. */
-        BUCKET_WRITE_OBJECTS,
-        /** The {@code BUCKET_CREATE_OBJECTS} constant. */
-        BUCKET_CREATE_OBJECTS,
-        /** The {@code BUCKET_DELETE_OBJECTS} constant. */
-        BUCKET_DELETE_OBJECTS,
-        /** The {@code BUCKET_DELETE_OBJECT_VERSIONS} constant. */
-        BUCKET_DELETE_OBJECT_VERSIONS,
-        /** The {@code BUCKET_WRITE_OBJECT_TAGS} constant. */
-        BUCKET_WRITE_OBJECT_TAGS,
-        /** The {@code BUCKET_WRITE_OBJECT_RETENTION} constant. */
-        BUCKET_WRITE_OBJECT_RETENTION,
-        /** The {@code BUCKET_WRITE_OBJECT_LEGAL_HOLD} constant. */
-        BUCKET_WRITE_OBJECT_LEGAL_HOLD,
-        /** The {@code ORG_STORAGE_READ} constant. */
-        ORG_STORAGE_READ,
-        /** The {@code ORG_STORAGE_UPDATE} constant. */
-        ORG_STORAGE_UPDATE,
-        /** The {@code BACKUP_TARGET_CREATE} constant. */
-        BACKUP_TARGET_CREATE,
-        /** The {@code BACKUP_TARGET_READ} constant. */
-        BACKUP_TARGET_READ,
-        /** The {@code BACKUP_TARGET_UPDATE} constant. */
-        BACKUP_TARGET_UPDATE,
-        /** The {@code BACKUP_TARGET_DELETE} constant. */
-        BACKUP_TARGET_DELETE,
-        /** The {@code KAFKA_HF_SERVICE_CREATE} constant. */
-        KAFKA_HF_SERVICE_CREATE,
-        /** The {@code KAFKA_HF_SERVICE_READ} constant. */
-        KAFKA_HF_SERVICE_READ,
-        /** The {@code KAFKA_HF_SERVICE_UPDATE} constant. */
-        KAFKA_HF_SERVICE_UPDATE,
-        /** The {@code KAFKA_HF_SERVICE_DELETE} constant. */
-        KAFKA_HF_SERVICE_DELETE,
-        /** The {@code MANAGED_POSTGRESQL_CREATE} constant. */
-        MANAGED_POSTGRESQL_CREATE,
-        /** The {@code MANAGED_POSTGRESQL_READ} constant. */
-        MANAGED_POSTGRESQL_READ,
-        /** The {@code MANAGED_POSTGRESQL_UPDATE} constant. */
-        MANAGED_POSTGRESQL_UPDATE,
-        /** The {@code MANAGED_POSTGRESQL_DELETE} constant. */
-        MANAGED_POSTGRESQL_DELETE,
-        /** The {@code MANAGED_POSTGRESQL_PORT_FORWARD} constant. */
-        MANAGED_POSTGRESQL_PORT_FORWARD,
-        /** The {@code MANAGED_POSTGRESQL_USER_CREATE} constant. */
-        MANAGED_POSTGRESQL_USER_CREATE,
-        /** The {@code MANAGED_POSTGRESQL_USER_READ} constant. */
-        MANAGED_POSTGRESQL_USER_READ,
-        /** The {@code MANAGED_POSTGRESQL_USER_UPDATE} constant. */
-        MANAGED_POSTGRESQL_USER_UPDATE,
-        /** The {@code MANAGED_POSTGRESQL_USER_DELETE} constant. */
-        MANAGED_POSTGRESQL_USER_DELETE,
-        /** The {@code MANAGED_POSTGRESQL_BACKUP_CREATE} constant. */
-        MANAGED_POSTGRESQL_BACKUP_CREATE,
-        /** The {@code MANAGED_POSTGRESQL_BACKUP_READ} constant. */
-        MANAGED_POSTGRESQL_BACKUP_READ,
-        /** The {@code MANAGED_POSTGRESQL_BACKUP_DELETE} constant. */
-        MANAGED_POSTGRESQL_BACKUP_DELETE,
-        /** The {@code VOLUME_BACKUP_READ} constant. */
-        VOLUME_BACKUP_READ,
-        /** The {@code VOLUME_BACKUP_CREATE} constant. */
-        VOLUME_BACKUP_CREATE,
-        /** The {@code VOLUME_BACKUP_RESTORE} constant. */
-        VOLUME_BACKUP_RESTORE,
-        /** The {@code VOLUME_BACKUP_MANAGE_WORKSPACES} constant. */
-        VOLUME_BACKUP_MANAGE_WORKSPACES,
-        /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATE} constant. */
-        MANAGED_POSTGRESQL_IMPORT_CREATE,
-        /** The {@code MANAGED_POSTGRESQL_IMPORT_READ} constant. */
-        MANAGED_POSTGRESQL_IMPORT_READ,
-        /** The {@code MANAGED_POSTGRESQL_IMPORT_DELETE} constant. */
-        MANAGED_POSTGRESQL_IMPORT_DELETE,
-        /** The {@code USER_POOL_CREATE} constant. */
-        USER_POOL_CREATE,
-        /** The {@code USER_POOL_READ} constant. */
-        USER_POOL_READ,
-        /** The {@code USER_POOL_UPDATE} constant. */
-        USER_POOL_UPDATE,
-        /** The {@code USER_POOL_DELETE} constant. */
-        USER_POOL_DELETE,
-        /** The {@code USER_POOL_MANAGE_USERS} constant. */
-        USER_POOL_MANAGE_USERS,
-        /** The {@code VIRTUAL_MACHINE_CREATE} constant. */
-        VIRTUAL_MACHINE_CREATE,
-        /** The {@code VIRTUAL_MACHINE_READ} constant. */
-        VIRTUAL_MACHINE_READ,
-        /** The {@code VIRTUAL_MACHINE_UPDATE} constant. */
-        VIRTUAL_MACHINE_UPDATE,
-        /** The {@code VIRTUAL_MACHINE_DELETE} constant. */
-        VIRTUAL_MACHINE_DELETE,
-        /** The {@code VIRTUAL_MACHINE_CONSOLE} constant. */
-        VIRTUAL_MACHINE_CONSOLE,
-        /** The {@code VIRTUAL_MACHINE_PORT_FORWARD} constant. */
-        VIRTUAL_MACHINE_PORT_FORWARD,
-        /** The {@code VIRTUAL_MACHINE_DESKTOP} constant. */
-        VIRTUAL_MACHINE_DESKTOP,
-        /** The {@code VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS} constant. */
-        VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS,
-        /** The {@code VIRTUAL_MACHINE_USER_CREATE} constant. */
-        VIRTUAL_MACHINE_USER_CREATE,
-        /** The {@code VIRTUAL_MACHINE_USER_READ} constant. */
-        VIRTUAL_MACHINE_USER_READ,
-        /** The {@code VIRTUAL_MACHINE_USER_UPDATE} constant. */
-        VIRTUAL_MACHINE_USER_UPDATE,
-        /** The {@code VIRTUAL_MACHINE_USER_DELETE} constant. */
-        VIRTUAL_MACHINE_USER_DELETE,
-        /** The {@code VOLUME_CREATE} constant. */
-        VOLUME_CREATE,
-        /** The {@code VOLUME_READ} constant. */
-        VOLUME_READ,
-        /** The {@code VOLUME_UPDATE} constant. */
-        VOLUME_UPDATE,
-        /** The {@code VOLUME_ATTACH} constant. */
-        VOLUME_ATTACH,
-        /** The {@code VOLUME_DELETE} constant. */
-        VOLUME_DELETE,
-        /** The {@code AIRFLOW_CREATE} constant. */
-        AIRFLOW_CREATE,
-        /** The {@code AIRFLOW_READ} constant. */
-        AIRFLOW_READ,
-        /** The {@code AIRFLOW_UPDATE} constant. */
-        AIRFLOW_UPDATE,
-        /** The {@code AIRFLOW_DELETE} constant. */
-        AIRFLOW_DELETE,
-        /** The {@code AIRFLOW_OPERATE} constant. */
-        AIRFLOW_OPERATE,
-        /** The {@code AIRFLOW_DAGS_WRITE} constant. */
-        AIRFLOW_DAGS_WRITE,
-        /** The {@code AIRFLOW_CONNECTIONS_MANAGE} constant. */
-        AIRFLOW_CONNECTIONS_MANAGE,
-        /** The {@code AIRFLOW_ENVIRONMENT_LOGS_READ} constant. */
-        AIRFLOW_ENVIRONMENT_LOGS_READ,
-        /** The {@code AIRFLOW_RUN_LOGS_READ} constant. */
-        AIRFLOW_RUN_LOGS_READ,
-        /** The {@code AIRFLOW_UI_ACCESS} constant. */
-        AIRFLOW_UI_ACCESS,
-        /** The {@code AIRFLOW_DAG_RUN} constant. */
-        AIRFLOW_DAG_RUN,
-        /** The {@code AIRFLOW_UI_OPERATE} constant. */
-        AIRFLOW_UI_OPERATE,
-        /** The {@code AIRFLOW_UI_ADMIN} constant. */
-        AIRFLOW_UI_ADMIN,
-        /** The {@code CONTAINER_APP_CREATE} constant. */
-        CONTAINER_APP_CREATE,
-        /** The {@code CONTAINER_APP_READ} constant. */
-        CONTAINER_APP_READ,
-        /** The {@code CONTAINER_APP_UPDATE} constant. */
-        CONTAINER_APP_UPDATE,
-        /** The {@code CONTAINER_APP_RESTART} constant. */
-        CONTAINER_APP_RESTART,
-        /** The {@code CONTAINER_APP_DELETE} constant. */
-        CONTAINER_APP_DELETE,
-        /** The {@code CONTAINER_APP_PORT_FORWARD} constant. */
-        CONTAINER_APP_PORT_FORWARD,
-        /** The {@code COMPUTE_DOCK_CREATE} constant. */
-        COMPUTE_DOCK_CREATE,
-        /** The {@code COMPUTE_DOCK_READ} constant. */
-        COMPUTE_DOCK_READ,
-        /** The {@code COMPUTE_DOCK_UPDATE} constant. */
-        COMPUTE_DOCK_UPDATE,
-        /** The {@code COMPUTE_DOCK_DELETE} constant. */
-        COMPUTE_DOCK_DELETE,
-        /** The {@code NEXTFLOW_CREATE} constant. */
-        NEXTFLOW_CREATE,
-        /** The {@code NEXTFLOW_READ} constant. */
-        NEXTFLOW_READ,
-        /** The {@code NEXTFLOW_UPDATE} constant. */
-        NEXTFLOW_UPDATE,
-        /** The {@code NEXTFLOW_DELETE} constant. */
-        NEXTFLOW_DELETE,
-        /** The {@code NEXTFLOW_RUN} constant. */
-        NEXTFLOW_RUN,
-        /** The {@code APP_INSTANCE_CREATE} constant. */
-        APP_INSTANCE_CREATE,
-        /** The {@code APP_INSTANCE_READ} constant. */
-        APP_INSTANCE_READ,
-        /** The {@code APP_INSTANCE_UPDATE} constant. */
-        APP_INSTANCE_UPDATE,
-        /** The {@code APP_INSTANCE_DELETE} constant. */
-        APP_INSTANCE_DELETE,
-        /** The {@code DOMAIN_VERIFICATION_CREATE} constant. */
-        DOMAIN_VERIFICATION_CREATE,
-        /** The {@code DOMAIN_VERIFICATION_READ} constant. */
-        DOMAIN_VERIFICATION_READ,
-        /** The {@code DOMAIN_VERIFICATION_UPDATE} constant. */
-        DOMAIN_VERIFICATION_UPDATE,
-        /** The {@code DOMAIN_VERIFICATION_DELETE} constant. */
-        DOMAIN_VERIFICATION_DELETE,
-        /** The {@code WORKSTATION_TEMPLATE_CREATE} constant. */
-        WORKSTATION_TEMPLATE_CREATE,
-        /** The {@code WORKSTATION_TEMPLATE_UPDATE} constant. */
-        WORKSTATION_TEMPLATE_UPDATE,
-        /** The {@code WORKSTATION_TEMPLATE_DELETE} constant. */
-        WORKSTATION_TEMPLATE_DELETE,
-        /** The {@code DEV_WORKSTATION_CREATE} constant. */
-        DEV_WORKSTATION_CREATE,
-        /** The {@code DEV_WORKSTATION_READ} constant. */
-        DEV_WORKSTATION_READ,
-        /** The {@code DEV_WORKSTATION_UPDATE} constant. */
-        DEV_WORKSTATION_UPDATE,
-        /** The {@code DEV_WORKSTATION_DELETE} constant. */
-        DEV_WORKSTATION_DELETE,
-        /** The {@code DEV_WORKSTATION_AUDIT_READ} constant. */
-        DEV_WORKSTATION_AUDIT_READ,
-        /** The {@code CODE_SESSION_READ} constant. */
-        CODE_SESSION_READ,
-        /** The {@code CODE_SESSION_CREATE} constant. */
-        CODE_SESSION_CREATE,
-        /** The {@code CODE_SESSION_UPDATE} constant. */
-        CODE_SESSION_UPDATE,
-        /** The {@code CODE_SESSION_DELETE} constant. */
-        CODE_SESSION_DELETE,
-        /** The {@code CODE_PROFILE_CREATE} constant. */
-        CODE_PROFILE_CREATE,
-        /** The {@code CODE_PROFILE_UPDATE} constant. */
-        CODE_PROFILE_UPDATE,
-        /** The {@code CODE_PROFILE_DELETE} constant. */
-        CODE_PROFILE_DELETE,
-        /** The {@code AGENT_VERDICTS_READ} constant. */
-        AGENT_VERDICTS_READ,
-        /** The {@code AGENT_VERDICTS_LIFT} constant. */
-        AGENT_VERDICTS_LIFT,
-        /** The {@code AI_AGENT_CREATE} constant. */
-        AI_AGENT_CREATE,
-        /** The {@code AI_AGENT_READ} constant. */
-        AI_AGENT_READ,
-        /** The {@code AI_AGENT_UPDATE} constant. */
-        AI_AGENT_UPDATE,
-        /** The {@code AI_AGENT_DELETE} constant. */
-        AI_AGENT_DELETE,
-        /** The {@code API_KEY_CREATE} constant. */
-        API_KEY_CREATE,
-        /** The {@code API_KEY_CREATE_ORGANIZATION_KEY} constant. */
-        API_KEY_CREATE_ORGANIZATION_KEY,
-        /** The {@code API_KEY_UPDATE_ANY} constant. */
-        API_KEY_UPDATE_ANY,
-        /** The {@code API_KEY_READ} constant. */
-        API_KEY_READ,
-        /** The {@code API_KEY_DELETE} constant. */
-        API_KEY_DELETE,
-        /** The {@code API_KEY_SET_DATA_TAGS} constant. */
-        API_KEY_SET_DATA_TAGS,
-        /** The {@code LLM_ASYNC_JOB_READ} constant. */
-        LLM_ASYNC_JOB_READ,
-        /** The {@code LLM_ASYNC_JOB_CANCEL} constant. */
-        LLM_ASYNC_JOB_CANCEL,
-        /** The {@code LLM_ASYNC_JOB_SET_RETENTION} constant. */
-        LLM_ASYNC_JOB_SET_RETENTION,
+        /** The {@code MCP_SERVER_READ} constant. */
+        MCP_SERVER_READ,
+        /** The {@code MCP_SERVER_MANAGE} constant. */
+        MCP_SERVER_MANAGE,
+        /** The {@code MCP_SERVER_INVOKE} constant. */
+        MCP_SERVER_INVOKE,
         /** The {@code USER_INVITE} constant. */
         USER_INVITE,
         /** The {@code USER_READ} constant. */
@@ -2504,6 +2286,636 @@ public final class PermissionKey implements ToQueryParam {
         ARGOCD_DELETE,
         /** The {@code EXTERNAL_NETWORK_ATTACH} constant. */
         EXTERNAL_NETWORK_ATTACH,
+        /** The {@code EGRESS_POLICY_READ} constant. */
+        EGRESS_POLICY_READ,
+        /** The {@code EGRESS_POLICY_MANAGE} constant. */
+        EGRESS_POLICY_MANAGE,
+        /** The {@code ORGANIZATION_EGRESS_MANAGE} constant. */
+        ORGANIZATION_EGRESS_MANAGE,
+        /** The {@code ORGANIZATION_EGRESS_REVIEW} constant. */
+        ORGANIZATION_EGRESS_REVIEW
+    }
+
+    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
+    public enum Value {
+        /** The {@code ORGANIZATION_READ} constant. */
+        ORGANIZATION_READ,
+        /** The {@code ORGANIZATION_UPDATE} constant. */
+        ORGANIZATION_UPDATE,
+        /** The {@code ORGANIZATION_DELETE} constant. */
+        ORGANIZATION_DELETE,
+        /** The {@code ORGANIZATION_SET_INFERENCE_RULES} constant. */
+        ORGANIZATION_SET_INFERENCE_RULES,
+        /** The {@code HARBOR_CREATE} constant. */
+        HARBOR_CREATE,
+        /** The {@code HARBOR_READ} constant. */
+        HARBOR_READ,
+        /** The {@code HARBOR_DELETE} constant. */
+        HARBOR_DELETE,
+        /** The {@code HARBOR_NETWORK_ISOLATION_UPDATE} constant. */
+        HARBOR_NETWORK_ISOLATION_UPDATE,
+        /** The {@code DATA_DOCK_CREATE} constant. */
+        DATA_DOCK_CREATE,
+        /** The {@code DATA_DOCK_READ} constant. */
+        DATA_DOCK_READ,
+        /** The {@code DATA_DOCK_UPDATE} constant. */
+        DATA_DOCK_UPDATE,
+        /** The {@code DATA_DOCK_DELETE} constant. */
+        DATA_DOCK_DELETE,
+        /** The {@code DATA_CONTAINER_CREATE} constant. */
+        DATA_CONTAINER_CREATE,
+        /** The {@code DATA_CONTAINER_READ} constant. */
+        DATA_CONTAINER_READ,
+        /** The {@code DATA_CONTAINER_UPDATE} constant. */
+        DATA_CONTAINER_UPDATE,
+        /** The {@code DATA_CONTAINER_DELETE} constant. */
+        DATA_CONTAINER_DELETE,
+        /** The {@code QUERY_READ} constant. */
+        QUERY_READ,
+        /** The {@code QUERY_EXECUTE} constant. */
+        QUERY_EXECUTE,
+        /** The {@code QUERY_CANCEL} constant. */
+        QUERY_CANCEL,
+        /** The {@code QUERY_CREATE} constant. */
+        QUERY_CREATE,
+        /** The {@code QUERY_UPDATE} constant. */
+        QUERY_UPDATE,
+        /** The {@code QUERY_DELETE} constant. */
+        QUERY_DELETE,
+        /** The {@code PIPELINE_CREATE} constant. */
+        PIPELINE_CREATE,
+        /** The {@code PIPELINE_READ} constant. */
+        PIPELINE_READ,
+        /** The {@code PIPELINE_UPDATE} constant. */
+        PIPELINE_UPDATE,
+        /** The {@code PIPELINE_DELETE} constant. */
+        PIPELINE_DELETE,
+        /** The {@code PIPELINE_RUN} constant. */
+        PIPELINE_RUN,
+        /** The {@code SECRET_CREATE} constant. */
+        SECRET_CREATE,
+        /** The {@code SECRET_READ} constant. */
+        SECRET_READ,
+        /** The {@code SECRET_ACCESS} constant. */
+        SECRET_ACCESS,
+        /** The {@code SECRET_UPDATE} constant. */
+        SECRET_UPDATE,
+        /** The {@code SECRET_DELETE} constant. */
+        SECRET_DELETE,
+        /** The {@code INFERENCE_SERVICE_CREATE} constant. */
+        INFERENCE_SERVICE_CREATE,
+        /** The {@code INFERENCE_SERVICE_READ} constant. */
+        INFERENCE_SERVICE_READ,
+        /** The {@code INFERENCE_SERVICE_UPDATE} constant. */
+        INFERENCE_SERVICE_UPDATE,
+        /** The {@code INFERENCE_SERVICE_DELETE} constant. */
+        INFERENCE_SERVICE_DELETE,
+        /** The {@code INFERENCE_SERVICE_INVOKE} constant. */
+        INFERENCE_SERVICE_INVOKE,
+        /** The {@code BUCKET_CREATE} constant. */
+        BUCKET_CREATE,
+        /** The {@code BUCKET_READ} constant. */
+        BUCKET_READ,
+        /** The {@code BUCKET_UPDATE} constant. */
+        BUCKET_UPDATE,
+        /** The {@code BUCKET_DELETE} constant. */
+        BUCKET_DELETE,
+        /** The {@code BUCKET_PROTECTION_UPDATE} constant. */
+        BUCKET_PROTECTION_UPDATE,
+        /** The {@code BUCKET_OBJECT_LOCK_UPDATE} constant. */
+        BUCKET_OBJECT_LOCK_UPDATE,
+        /** The {@code BUCKET_CREDENTIALS_READ} constant. */
+        BUCKET_CREDENTIALS_READ,
+        /** The {@code BUCKET_READ_OBJECTS} constant. */
+        BUCKET_READ_OBJECTS,
+        /** The {@code BUCKET_LIST_OBJECTS} constant. */
+        BUCKET_LIST_OBJECTS,
+        /** The {@code BUCKET_WRITE_OBJECTS} constant. */
+        BUCKET_WRITE_OBJECTS,
+        /** The {@code BUCKET_CREATE_OBJECTS} constant. */
+        BUCKET_CREATE_OBJECTS,
+        /** The {@code BUCKET_DELETE_OBJECTS} constant. */
+        BUCKET_DELETE_OBJECTS,
+        /** The {@code BUCKET_DELETE_OBJECT_VERSIONS} constant. */
+        BUCKET_DELETE_OBJECT_VERSIONS,
+        /** The {@code BUCKET_WRITE_OBJECT_TAGS} constant. */
+        BUCKET_WRITE_OBJECT_TAGS,
+        /** The {@code BUCKET_WRITE_OBJECT_RETENTION} constant. */
+        BUCKET_WRITE_OBJECT_RETENTION,
+        /** The {@code BUCKET_WRITE_OBJECT_LEGAL_HOLD} constant. */
+        BUCKET_WRITE_OBJECT_LEGAL_HOLD,
+        /** The {@code ORG_STORAGE_READ} constant. */
+        ORG_STORAGE_READ,
+        /** The {@code ORG_STORAGE_UPDATE} constant. */
+        ORG_STORAGE_UPDATE,
+        /** The {@code BACKUP_TARGET_CREATE} constant. */
+        BACKUP_TARGET_CREATE,
+        /** The {@code BACKUP_TARGET_READ} constant. */
+        BACKUP_TARGET_READ,
+        /** The {@code BACKUP_TARGET_UPDATE} constant. */
+        BACKUP_TARGET_UPDATE,
+        /** The {@code BACKUP_TARGET_DELETE} constant. */
+        BACKUP_TARGET_DELETE,
+        /** The {@code KAFKA_HF_SERVICE_CREATE} constant. */
+        KAFKA_HF_SERVICE_CREATE,
+        /** The {@code KAFKA_HF_SERVICE_READ} constant. */
+        KAFKA_HF_SERVICE_READ,
+        /** The {@code KAFKA_HF_SERVICE_UPDATE} constant. */
+        KAFKA_HF_SERVICE_UPDATE,
+        /** The {@code KAFKA_HF_SERVICE_DELETE} constant. */
+        KAFKA_HF_SERVICE_DELETE,
+        /** The {@code KAFKA_HF_SERVICE_REBALANCE} constant. */
+        KAFKA_HF_SERVICE_REBALANCE,
+        /** The {@code KAFKA_HF_TOPIC_READ_MESSAGES} constant. */
+        KAFKA_HF_TOPIC_READ_MESSAGES,
+        /** The {@code KAFKA_HF_TOPIC_PRODUCE} constant. */
+        KAFKA_HF_TOPIC_PRODUCE,
+        /** The {@code KAFKA_HF_CONSUMER_GROUP_READ} constant. */
+        KAFKA_HF_CONSUMER_GROUP_READ,
+        /** The {@code KAFKA_HF_CONSUMER_GROUP_RESET_OFFSETS} constant. */
+        KAFKA_HF_CONSUMER_GROUP_RESET_OFFSETS,
+        /** The {@code KAFKA_HF_CONSUMER_GROUP_DELETE} constant. */
+        KAFKA_HF_CONSUMER_GROUP_DELETE,
+        /** The {@code KAFKA_HF_CLIENT_READ} constant. */
+        KAFKA_HF_CLIENT_READ,
+        /** The {@code KAFKA_HF_CLIENT_CREATE} constant. */
+        KAFKA_HF_CLIENT_CREATE,
+        /** The {@code KAFKA_HF_CLIENT_UPDATE} constant. */
+        KAFKA_HF_CLIENT_UPDATE,
+        /** The {@code KAFKA_HF_CLIENT_DELETE} constant. */
+        KAFKA_HF_CLIENT_DELETE,
+        /** The {@code KAFKA_HF_CLIENT_ROTATE_SECRET} constant. */
+        KAFKA_HF_CLIENT_ROTATE_SECRET,
+        /** The {@code KAFKA_HF_ACCESS_READ} constant. */
+        KAFKA_HF_ACCESS_READ,
+        /** The {@code KAFKA_HF_ACCESS_CREATE} constant. */
+        KAFKA_HF_ACCESS_CREATE,
+        /** The {@code KAFKA_HF_ACCESS_UPDATE} constant. */
+        KAFKA_HF_ACCESS_UPDATE,
+        /** The {@code KAFKA_HF_ACCESS_DELETE} constant. */
+        KAFKA_HF_ACCESS_DELETE,
+        /** The {@code KAFKA_HF_SCHEMA_READ} constant. */
+        KAFKA_HF_SCHEMA_READ,
+        /** The {@code KAFKA_HF_SCHEMA_WRITE} constant. */
+        KAFKA_HF_SCHEMA_WRITE,
+        /** The {@code KAFKA_HF_REPLICATION_READ} constant. */
+        KAFKA_HF_REPLICATION_READ,
+        /** The {@code KAFKA_HF_REPLICATION_CREATE} constant. */
+        KAFKA_HF_REPLICATION_CREATE,
+        /** The {@code KAFKA_HF_REPLICATION_UPDATE} constant. */
+        KAFKA_HF_REPLICATION_UPDATE,
+        /** The {@code KAFKA_HF_REPLICATION_DELETE} constant. */
+        KAFKA_HF_REPLICATION_DELETE,
+        /** The {@code STREAM_CONNECTOR_READ} constant. */
+        STREAM_CONNECTOR_READ,
+        /** The {@code STREAM_CONNECTOR_CREATE} constant. */
+        STREAM_CONNECTOR_CREATE,
+        /** The {@code STREAM_CONNECTOR_UPDATE} constant. */
+        STREAM_CONNECTOR_UPDATE,
+        /** The {@code STREAM_CONNECTOR_DELETE} constant. */
+        STREAM_CONNECTOR_DELETE,
+        /** The {@code FLINK_HF_DEPLOYMENT_READ} constant. */
+        FLINK_HF_DEPLOYMENT_READ,
+        /** The {@code FLINK_HF_DEPLOYMENT_CREATE} constant. */
+        FLINK_HF_DEPLOYMENT_CREATE,
+        /** The {@code FLINK_HF_DEPLOYMENT_UPDATE} constant. */
+        FLINK_HF_DEPLOYMENT_UPDATE,
+        /** The {@code FLINK_HF_DEPLOYMENT_DELETE} constant. */
+        FLINK_HF_DEPLOYMENT_DELETE,
+        /** The {@code STREAM_CONNECTOR_OPERATE} constant. */
+        STREAM_CONNECTOR_OPERATE,
+        /** The {@code FLINK_HF_DEPLOYMENT_OPERATE} constant. */
+        FLINK_HF_DEPLOYMENT_OPERATE,
+        /** The {@code FLINK_HF_DEPLOYMENT_EXECUTE_SQL} constant. */
+        FLINK_HF_DEPLOYMENT_EXECUTE_SQL,
+        /** The {@code FLINK_ARTIFACT_READ} constant. */
+        FLINK_ARTIFACT_READ,
+        /** The {@code FLINK_ARTIFACT_CREATE} constant. */
+        FLINK_ARTIFACT_CREATE,
+        /** The {@code FLINK_ARTIFACT_DELETE} constant. */
+        FLINK_ARTIFACT_DELETE,
+        /** The {@code MANAGED_POSTGRESQL_CREATE} constant. */
+        MANAGED_POSTGRESQL_CREATE,
+        /** The {@code MANAGED_POSTGRESQL_READ} constant. */
+        MANAGED_POSTGRESQL_READ,
+        /** The {@code MANAGED_POSTGRESQL_UPDATE} constant. */
+        MANAGED_POSTGRESQL_UPDATE,
+        /** The {@code MANAGED_POSTGRESQL_DELETE} constant. */
+        MANAGED_POSTGRESQL_DELETE,
+        /** The {@code MANAGED_POSTGRESQL_PORT_FORWARD} constant. */
+        MANAGED_POSTGRESQL_PORT_FORWARD,
+        /** The {@code MANAGED_POSTGRESQL_SQL_READ} constant. */
+        MANAGED_POSTGRESQL_SQL_READ,
+        /** The {@code MANAGED_POSTGRESQL_SQL_WRITE} constant. */
+        MANAGED_POSTGRESQL_SQL_WRITE,
+        /** The {@code MANAGED_POSTGRESQL_USER_CREATE} constant. */
+        MANAGED_POSTGRESQL_USER_CREATE,
+        /** The {@code MANAGED_POSTGRESQL_USER_READ} constant. */
+        MANAGED_POSTGRESQL_USER_READ,
+        /** The {@code MANAGED_POSTGRESQL_USER_UPDATE} constant. */
+        MANAGED_POSTGRESQL_USER_UPDATE,
+        /** The {@code MANAGED_POSTGRESQL_USER_DELETE} constant. */
+        MANAGED_POSTGRESQL_USER_DELETE,
+        /** The {@code MANAGED_POSTGRESQL_BACKUP_CREATE} constant. */
+        MANAGED_POSTGRESQL_BACKUP_CREATE,
+        /** The {@code MANAGED_POSTGRESQL_BACKUP_READ} constant. */
+        MANAGED_POSTGRESQL_BACKUP_READ,
+        /** The {@code MANAGED_POSTGRESQL_BACKUP_DELETE} constant. */
+        MANAGED_POSTGRESQL_BACKUP_DELETE,
+        /** The {@code VOLUME_BACKUP_READ} constant. */
+        VOLUME_BACKUP_READ,
+        /** The {@code VOLUME_BACKUP_CREATE} constant. */
+        VOLUME_BACKUP_CREATE,
+        /** The {@code VOLUME_BACKUP_RESTORE} constant. */
+        VOLUME_BACKUP_RESTORE,
+        /** The {@code VOLUME_BACKUP_MANAGE_WORKSPACES} constant. */
+        VOLUME_BACKUP_MANAGE_WORKSPACES,
+        /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATE} constant. */
+        MANAGED_POSTGRESQL_IMPORT_CREATE,
+        /** The {@code MANAGED_POSTGRESQL_IMPORT_READ} constant. */
+        MANAGED_POSTGRESQL_IMPORT_READ,
+        /** The {@code MANAGED_POSTGRESQL_IMPORT_DELETE} constant. */
+        MANAGED_POSTGRESQL_IMPORT_DELETE,
+        /** The {@code USER_POOL_CREATE} constant. */
+        USER_POOL_CREATE,
+        /** The {@code USER_POOL_READ} constant. */
+        USER_POOL_READ,
+        /** The {@code USER_POOL_UPDATE} constant. */
+        USER_POOL_UPDATE,
+        /** The {@code USER_POOL_DELETE} constant. */
+        USER_POOL_DELETE,
+        /** The {@code USER_POOL_MANAGE_USERS} constant. */
+        USER_POOL_MANAGE_USERS,
+        /** The {@code VIRTUAL_MACHINE_CREATE} constant. */
+        VIRTUAL_MACHINE_CREATE,
+        /** The {@code VIRTUAL_MACHINE_READ} constant. */
+        VIRTUAL_MACHINE_READ,
+        /** The {@code VIRTUAL_MACHINE_UPDATE} constant. */
+        VIRTUAL_MACHINE_UPDATE,
+        /** The {@code VIRTUAL_MACHINE_DELETE} constant. */
+        VIRTUAL_MACHINE_DELETE,
+        /** The {@code VIRTUAL_MACHINE_CONSOLE} constant. */
+        VIRTUAL_MACHINE_CONSOLE,
+        /** The {@code VIRTUAL_MACHINE_PORT_FORWARD} constant. */
+        VIRTUAL_MACHINE_PORT_FORWARD,
+        /** The {@code VIRTUAL_MACHINE_DESKTOP} constant. */
+        VIRTUAL_MACHINE_DESKTOP,
+        /** The {@code VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS} constant. */
+        VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS,
+        /** The {@code VIRTUAL_MACHINE_USER_CREATE} constant. */
+        VIRTUAL_MACHINE_USER_CREATE,
+        /** The {@code VIRTUAL_MACHINE_USER_READ} constant. */
+        VIRTUAL_MACHINE_USER_READ,
+        /** The {@code VIRTUAL_MACHINE_USER_UPDATE} constant. */
+        VIRTUAL_MACHINE_USER_UPDATE,
+        /** The {@code VIRTUAL_MACHINE_USER_DELETE} constant. */
+        VIRTUAL_MACHINE_USER_DELETE,
+        /** The {@code VOLUME_CREATE} constant. */
+        VOLUME_CREATE,
+        /** The {@code VOLUME_READ} constant. */
+        VOLUME_READ,
+        /** The {@code VOLUME_UPDATE} constant. */
+        VOLUME_UPDATE,
+        /** The {@code VOLUME_ATTACH} constant. */
+        VOLUME_ATTACH,
+        /** The {@code VOLUME_DELETE} constant. */
+        VOLUME_DELETE,
+        /** The {@code AIRFLOW_CREATE} constant. */
+        AIRFLOW_CREATE,
+        /** The {@code AIRFLOW_READ} constant. */
+        AIRFLOW_READ,
+        /** The {@code AIRFLOW_UPDATE} constant. */
+        AIRFLOW_UPDATE,
+        /** The {@code AIRFLOW_DELETE} constant. */
+        AIRFLOW_DELETE,
+        /** The {@code AIRFLOW_OPERATE} constant. */
+        AIRFLOW_OPERATE,
+        /** The {@code AIRFLOW_DAGS_WRITE} constant. */
+        AIRFLOW_DAGS_WRITE,
+        /** The {@code AIRFLOW_CONNECTIONS_MANAGE} constant. */
+        AIRFLOW_CONNECTIONS_MANAGE,
+        /** The {@code AIRFLOW_ENVIRONMENT_LOGS_READ} constant. */
+        AIRFLOW_ENVIRONMENT_LOGS_READ,
+        /** The {@code AIRFLOW_RUN_LOGS_READ} constant. */
+        AIRFLOW_RUN_LOGS_READ,
+        /** The {@code AIRFLOW_UI_ACCESS} constant. */
+        AIRFLOW_UI_ACCESS,
+        /** The {@code AIRFLOW_DAG_RUN} constant. */
+        AIRFLOW_DAG_RUN,
+        /** The {@code AIRFLOW_UI_OPERATE} constant. */
+        AIRFLOW_UI_OPERATE,
+        /** The {@code AIRFLOW_UI_ADMIN} constant. */
+        AIRFLOW_UI_ADMIN,
+        /** The {@code CONTAINER_APP_CREATE} constant. */
+        CONTAINER_APP_CREATE,
+        /** The {@code CONTAINER_APP_READ} constant. */
+        CONTAINER_APP_READ,
+        /** The {@code CONTAINER_APP_UPDATE} constant. */
+        CONTAINER_APP_UPDATE,
+        /** The {@code CONTAINER_APP_RESTART} constant. */
+        CONTAINER_APP_RESTART,
+        /** The {@code CONTAINER_APP_DELETE} constant. */
+        CONTAINER_APP_DELETE,
+        /** The {@code CONTAINER_APP_PORT_FORWARD} constant. */
+        CONTAINER_APP_PORT_FORWARD,
+        /** The {@code COMPUTE_DOCK_CREATE} constant. */
+        COMPUTE_DOCK_CREATE,
+        /** The {@code COMPUTE_DOCK_READ} constant. */
+        COMPUTE_DOCK_READ,
+        /** The {@code COMPUTE_DOCK_UPDATE} constant. */
+        COMPUTE_DOCK_UPDATE,
+        /** The {@code COMPUTE_DOCK_DELETE} constant. */
+        COMPUTE_DOCK_DELETE,
+        /** The {@code NEXTFLOW_CREATE} constant. */
+        NEXTFLOW_CREATE,
+        /** The {@code NEXTFLOW_READ} constant. */
+        NEXTFLOW_READ,
+        /** The {@code NEXTFLOW_UPDATE} constant. */
+        NEXTFLOW_UPDATE,
+        /** The {@code NEXTFLOW_DELETE} constant. */
+        NEXTFLOW_DELETE,
+        /** The {@code NEXTFLOW_RUN} constant. */
+        NEXTFLOW_RUN,
+        /** The {@code APP_INSTANCE_CREATE} constant. */
+        APP_INSTANCE_CREATE,
+        /** The {@code APP_INSTANCE_READ} constant. */
+        APP_INSTANCE_READ,
+        /** The {@code APP_INSTANCE_UPDATE} constant. */
+        APP_INSTANCE_UPDATE,
+        /** The {@code APP_INSTANCE_DELETE} constant. */
+        APP_INSTANCE_DELETE,
+        /** The {@code DOMAIN_VERIFICATION_CREATE} constant. */
+        DOMAIN_VERIFICATION_CREATE,
+        /** The {@code DOMAIN_VERIFICATION_READ} constant. */
+        DOMAIN_VERIFICATION_READ,
+        /** The {@code DOMAIN_VERIFICATION_UPDATE} constant. */
+        DOMAIN_VERIFICATION_UPDATE,
+        /** The {@code DOMAIN_VERIFICATION_DELETE} constant. */
+        DOMAIN_VERIFICATION_DELETE,
+        /** The {@code WORKSTATION_TEMPLATE_CREATE} constant. */
+        WORKSTATION_TEMPLATE_CREATE,
+        /** The {@code WORKSTATION_TEMPLATE_UPDATE} constant. */
+        WORKSTATION_TEMPLATE_UPDATE,
+        /** The {@code WORKSTATION_TEMPLATE_DELETE} constant. */
+        WORKSTATION_TEMPLATE_DELETE,
+        /** The {@code DEV_WORKSTATION_CREATE} constant. */
+        DEV_WORKSTATION_CREATE,
+        /** The {@code DEV_WORKSTATION_READ} constant. */
+        DEV_WORKSTATION_READ,
+        /** The {@code DEV_WORKSTATION_UPDATE} constant. */
+        DEV_WORKSTATION_UPDATE,
+        /** The {@code DEV_WORKSTATION_DELETE} constant. */
+        DEV_WORKSTATION_DELETE,
+        /** The {@code DEV_WORKSTATION_AUDIT_READ} constant. */
+        DEV_WORKSTATION_AUDIT_READ,
+        /** The {@code CODE_SESSION_READ} constant. */
+        CODE_SESSION_READ,
+        /** The {@code CODE_SESSION_CREATE} constant. */
+        CODE_SESSION_CREATE,
+        /** The {@code CODE_SESSION_UPDATE} constant. */
+        CODE_SESSION_UPDATE,
+        /** The {@code CODE_SESSION_DELETE} constant. */
+        CODE_SESSION_DELETE,
+        /** The {@code CODE_PROFILE_CREATE} constant. */
+        CODE_PROFILE_CREATE,
+        /** The {@code CODE_PROFILE_UPDATE} constant. */
+        CODE_PROFILE_UPDATE,
+        /** The {@code CODE_PROFILE_DELETE} constant. */
+        CODE_PROFILE_DELETE,
+        /** The {@code AGENT_VERDICTS_READ} constant. */
+        AGENT_VERDICTS_READ,
+        /** The {@code AGENT_VERDICTS_LIFT} constant. */
+        AGENT_VERDICTS_LIFT,
+        /** The {@code AI_AGENT_CREATE} constant. */
+        AI_AGENT_CREATE,
+        /** The {@code AI_AGENT_READ} constant. */
+        AI_AGENT_READ,
+        /** The {@code AI_AGENT_UPDATE} constant. */
+        AI_AGENT_UPDATE,
+        /** The {@code AI_AGENT_DELETE} constant. */
+        AI_AGENT_DELETE,
+        /** The {@code API_KEY_CREATE} constant. */
+        API_KEY_CREATE,
+        /** The {@code API_KEY_CREATE_ORGANIZATION_KEY} constant. */
+        API_KEY_CREATE_ORGANIZATION_KEY,
+        /** The {@code API_KEY_UPDATE_ANY} constant. */
+        API_KEY_UPDATE_ANY,
+        /** The {@code API_KEY_READ} constant. */
+        API_KEY_READ,
+        /** The {@code API_KEY_DELETE} constant. */
+        API_KEY_DELETE,
+        /** The {@code API_KEY_SET_DATA_TAGS} constant. */
+        API_KEY_SET_DATA_TAGS,
+        /** The {@code LLM_ASYNC_JOB_READ} constant. */
+        LLM_ASYNC_JOB_READ,
+        /** The {@code LLM_ASYNC_JOB_CANCEL} constant. */
+        LLM_ASYNC_JOB_CANCEL,
+        /** The {@code LLM_ASYNC_JOB_SET_RETENTION} constant. */
+        LLM_ASYNC_JOB_SET_RETENTION,
+        /** The {@code MCP_SERVER_READ} constant. */
+        MCP_SERVER_READ,
+        /** The {@code MCP_SERVER_MANAGE} constant. */
+        MCP_SERVER_MANAGE,
+        /** The {@code MCP_SERVER_INVOKE} constant. */
+        MCP_SERVER_INVOKE,
+        /** The {@code USER_INVITE} constant. */
+        USER_INVITE,
+        /** The {@code USER_READ} constant. */
+        USER_READ,
+        /** The {@code USER_UPDATE} constant. */
+        USER_UPDATE,
+        /** The {@code USER_REMOVE} constant. */
+        USER_REMOVE,
+        /** The {@code SERVICE_ACCOUNT_CREATE} constant. */
+        SERVICE_ACCOUNT_CREATE,
+        /** The {@code SERVICE_ACCOUNT_READ} constant. */
+        SERVICE_ACCOUNT_READ,
+        /** The {@code SERVICE_ACCOUNT_UPDATE} constant. */
+        SERVICE_ACCOUNT_UPDATE,
+        /** The {@code SERVICE_ACCOUNT_DELETE} constant. */
+        SERVICE_ACCOUNT_DELETE,
+        /** The {@code SERVICE_ACCOUNT_ISSUE_S3_KEY} constant. */
+        SERVICE_ACCOUNT_ISSUE_S3_KEY,
+        /** The {@code SERVICE_ACCOUNT_MANAGE_CREDENTIALS} constant. */
+        SERVICE_ACCOUNT_MANAGE_CREDENTIALS,
+        /** The {@code GROUP_CREATE} constant. */
+        GROUP_CREATE,
+        /** The {@code GROUP_READ} constant. */
+        GROUP_READ,
+        /** The {@code GROUP_UPDATE} constant. */
+        GROUP_UPDATE,
+        /** The {@code GROUP_DELETE} constant. */
+        GROUP_DELETE,
+        /** The {@code ROLE_CREATE} constant. */
+        ROLE_CREATE,
+        /** The {@code ROLE_READ} constant. */
+        ROLE_READ,
+        /** The {@code ROLE_UPDATE} constant. */
+        ROLE_UPDATE,
+        /** The {@code ROLE_DELETE} constant. */
+        ROLE_DELETE,
+        /** The {@code GRANT_READ} constant. */
+        GRANT_READ,
+        /** The {@code GRANT_CREATE} constant. */
+        GRANT_CREATE,
+        /** The {@code GRANT_DELETE} constant. */
+        GRANT_DELETE,
+        /** The {@code ORGANIZATION_POLICY_READ} constant. */
+        ORGANIZATION_POLICY_READ,
+        /** The {@code ORGANIZATION_POLICY_CREATE} constant. */
+        ORGANIZATION_POLICY_CREATE,
+        /** The {@code ORGANIZATION_POLICY_DELETE} constant. */
+        ORGANIZATION_POLICY_DELETE,
+        /** The {@code USER_ATTRIBUTE_READ} constant. */
+        USER_ATTRIBUTE_READ,
+        /** The {@code USER_ATTRIBUTE_ASSIGN} constant. */
+        USER_ATTRIBUTE_ASSIGN,
+        /** The {@code AUDIT_LOG_READ} constant. */
+        AUDIT_LOG_READ,
+        /** The {@code VAUBAN_RULE_CREATE} constant. */
+        VAUBAN_RULE_CREATE,
+        /** The {@code VAUBAN_RULE_READ} constant. */
+        VAUBAN_RULE_READ,
+        /** The {@code VAUBAN_RULE_UPDATE} constant. */
+        VAUBAN_RULE_UPDATE,
+        /** The {@code VAUBAN_RULE_DELETE} constant. */
+        VAUBAN_RULE_DELETE,
+        /** The {@code LABEL_CREATE} constant. */
+        LABEL_CREATE,
+        /** The {@code LABEL_READ} constant. */
+        LABEL_READ,
+        /** The {@code LABEL_UPDATE} constant. */
+        LABEL_UPDATE,
+        /** The {@code LABEL_DELETE} constant. */
+        LABEL_DELETE,
+        /** The {@code MONITORING_READ} constant. */
+        MONITORING_READ,
+        /** The {@code ALERTING_READ} constant. */
+        ALERTING_READ,
+        /** The {@code ALERTING_MANAGE} constant. */
+        ALERTING_MANAGE,
+        /** The {@code SUPPORT_READ} constant. */
+        SUPPORT_READ,
+        /** The {@code SUPPORT_READ_ALL} constant. */
+        SUPPORT_READ_ALL,
+        /** The {@code SUPPORT_WRITE} constant. */
+        SUPPORT_WRITE,
+        /** The {@code REQUEST_READ} constant. */
+        REQUEST_READ,
+        /** The {@code REQUEST_WRITE} constant. */
+        REQUEST_WRITE,
+        /** The {@code REQUEST_AUDIT} constant. */
+        REQUEST_AUDIT,
+        /** The {@code LOG_INVESTIGATION_USE} constant. */
+        LOG_INVESTIGATION_USE,
+        /** The {@code LOG_INVESTIGATION_PURGE} constant. */
+        LOG_INVESTIGATION_PURGE,
+        /** The {@code DOCS_READ} constant. */
+        DOCS_READ,
+        /** The {@code DOCS_MANAGE} constant. */
+        DOCS_MANAGE,
+        /** The {@code YGGDRASIL_READ} constant. */
+        YGGDRASIL_READ,
+        /** The {@code YGGDRASIL_WRITE} constant. */
+        YGGDRASIL_WRITE,
+        /** The {@code REGISTRY_PULL} constant. */
+        REGISTRY_PULL,
+        /** The {@code REGISTRY_PUSH} constant. */
+        REGISTRY_PUSH,
+        /** The {@code REGISTRY_DELETE} constant. */
+        REGISTRY_DELETE,
+        /** The {@code REGISTRY_READ} constant. */
+        REGISTRY_READ,
+        /** The {@code REGISTRY_MANAGE} constant. */
+        REGISTRY_MANAGE,
+        /** The {@code REGISTRY_ADMIN} constant. */
+        REGISTRY_ADMIN,
+        /** The {@code FORGEJO_RUNNER_READ} constant. */
+        FORGEJO_RUNNER_READ,
+        /** The {@code FORGEJO_RUNNER_MANAGE} constant. */
+        FORGEJO_RUNNER_MANAGE,
+        /** The {@code HF_KEY_VALUE_CACHE_READ} constant. */
+        HF_KEY_VALUE_CACHE_READ,
+        /** The {@code HF_KEY_VALUE_CACHE_MANAGE} constant. */
+        HF_KEY_VALUE_CACHE_MANAGE,
+        /** The {@code HF_KEY_VALUE_CACHE_PORT_FORWARD} constant. */
+        HF_KEY_VALUE_CACHE_PORT_FORWARD,
+        /** The {@code HF_RABBITMQ_READ} constant. */
+        HF_RABBITMQ_READ,
+        /** The {@code HF_RABBITMQ_MANAGE} constant. */
+        HF_RABBITMQ_MANAGE,
+        /** The {@code SERVICE_LINK_READ} constant. */
+        SERVICE_LINK_READ,
+        /** The {@code SERVICE_LINK_MANAGE} constant. */
+        SERVICE_LINK_MANAGE,
+        /** The {@code DASHBOARD_READ} constant. */
+        DASHBOARD_READ,
+        /** The {@code DASHBOARD_WRITE} constant. */
+        DASHBOARD_WRITE,
+        /** The {@code ONTOLOGY_CREATE} constant. */
+        ONTOLOGY_CREATE,
+        /** The {@code ONTOLOGY_READ} constant. */
+        ONTOLOGY_READ,
+        /** The {@code ONTOLOGY_UPDATE} constant. */
+        ONTOLOGY_UPDATE,
+        /** The {@code ONTOLOGY_DELETE} constant. */
+        ONTOLOGY_DELETE,
+        /** The {@code ONTOLOGY_EXECUTE} constant. */
+        ONTOLOGY_EXECUTE,
+        /** The {@code WORKLOAD_SECURITY_READ} constant. */
+        WORKLOAD_SECURITY_READ,
+        /** The {@code WORKLOAD_SECURITY_SCAN} constant. */
+        WORKLOAD_SECURITY_SCAN,
+        /** The {@code RED_TEAM_READ} constant. */
+        RED_TEAM_READ,
+        /** The {@code RED_TEAM_RUN} constant. */
+        RED_TEAM_RUN,
+        /** The {@code RED_TEAM_FINDINGS_READ} constant. */
+        RED_TEAM_FINDINGS_READ,
+        /** The {@code RED_TEAM_TRIAGE} constant. */
+        RED_TEAM_TRIAGE,
+        /** The {@code RED_TEAM_MANAGE} constant. */
+        RED_TEAM_MANAGE,
+        /** The {@code HELM_CONVERSION_READ} constant. */
+        HELM_CONVERSION_READ,
+        /** The {@code HELM_CONVERSION_RUN} constant. */
+        HELM_CONVERSION_RUN,
+        /** The {@code HELM_CONVERSION_MANAGE} constant. */
+        HELM_CONVERSION_MANAGE,
+        /** The {@code SQL_ENGINE_TABLE_DESCRIBE} constant. */
+        SQL_ENGINE_TABLE_DESCRIBE,
+        /** The {@code SQL_ENGINE_TABLE_SELECT} constant. */
+        SQL_ENGINE_TABLE_SELECT,
+        /** The {@code SQL_ENGINE_TABLE_INSERT} constant. */
+        SQL_ENGINE_TABLE_INSERT,
+        /** The {@code SQL_ENGINE_TABLE_UPDATE} constant. */
+        SQL_ENGINE_TABLE_UPDATE,
+        /** The {@code SQL_ENGINE_TABLE_DELETE} constant. */
+        SQL_ENGINE_TABLE_DELETE,
+        /** The {@code SQL_ENGINE_TABLE_ANNOTATE} constant. */
+        SQL_ENGINE_TABLE_ANNOTATE,
+        /** The {@code SQL_ENGINE_TABLE_ALTER} constant. */
+        SQL_ENGINE_TABLE_ALTER,
+        /** The {@code SQL_ENGINE_TABLE_CREATE} constant. */
+        SQL_ENGINE_TABLE_CREATE,
+        /** The {@code SQL_ENGINE_TABLE_DROP} constant. */
+        SQL_ENGINE_TABLE_DROP,
+        /** The {@code ARGOCD_READ} constant. */
+        ARGOCD_READ,
+        /** The {@code ARGOCD_OPERATE} constant. */
+        ARGOCD_OPERATE,
+        /** The {@code ARGOCD_DELETE} constant. */
+        ARGOCD_DELETE,
+        /** The {@code EXTERNAL_NETWORK_ATTACH} constant. */
+        EXTERNAL_NETWORK_ATTACH,
+        /** The {@code EGRESS_POLICY_READ} constant. */
+        EGRESS_POLICY_READ,
+        /** The {@code EGRESS_POLICY_MANAGE} constant. */
+        EGRESS_POLICY_MANAGE,
+        /** The {@code ORGANIZATION_EGRESS_MANAGE} constant. */
+        ORGANIZATION_EGRESS_MANAGE,
+        /** The {@code ORGANIZATION_EGRESS_REVIEW} constant. */
+        ORGANIZATION_EGRESS_REVIEW,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

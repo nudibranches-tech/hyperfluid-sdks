@@ -158,7 +158,7 @@ public final class GpuNodeView {
     }
 
     /**
-     * Workloads consuming GPUs on this node, tenancy-redacted (see [<code>GpuConsumerView</code>]).
+     * Workloads consuming GPUs on this node, tenancy-redacted (see <code>GpuConsumerView</code>).
      *
      * @return the value, never null
      */
@@ -185,7 +185,7 @@ public final class GpuNodeView {
     }
 
     /**
-     * When the operator last observed this node (RFC3339).
+     * When the platform last observed this node (RFC3339).
      *
      * @return the value, empty when unset or null
      */
@@ -194,7 +194,7 @@ public final class GpuNodeView {
     }
 
     /**
-     * Node name (== <code>GpuNode</code> CR name).
+     * Name of the node.
      *
      * @return the value, never null
      */
@@ -397,8 +397,8 @@ public final class GpuNodeView {
         }
 
         /**
-         * Workloads consuming GPUs on this node, tenancy-redacted (see [<code>GpuConsumerView
-         * </code>]).
+         * Workloads consuming GPUs on this node, tenancy-redacted (see <code>GpuConsumerView</code>
+         * ).
          *
          * @param consumers the value
          * @return this builder
@@ -445,7 +445,7 @@ public final class GpuNodeView {
         }
 
         /**
-         * When the operator last observed this node (RFC3339).
+         * When the platform last observed this node (RFC3339).
          *
          * @param lastObserved the value, null to send an explicit {@code null}
          * @return this builder
@@ -456,7 +456,7 @@ public final class GpuNodeView {
         }
 
         /**
-         * Node name (== <code>GpuNode</code> CR name).
+         * Name of the node.
          *
          * @param nodeName the value
          * @return this builder

@@ -223,9 +223,7 @@ public final class IcebergOptimizeAsync {
     /**
      * Rolling outcome of this catalog's maintenance.
      *
-     * <p>Read from the runs the console recorded, not from the metrics store: the runner is a batch
-     * pod that is gone by the time anyone looks, so what it did is reported to us and kept rather
-     * than scraped.
+     * <p>Computed from the recorded maintenance runs.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @return the response body, once received
@@ -238,9 +236,7 @@ public final class IcebergOptimizeAsync {
     /**
      * Rolling outcome of this catalog's maintenance.
      *
-     * <p>Read from the runs the console recorded, not from the metrics store: the runner is a batch
-     * pod that is gone by the time anyone looks, so what it did is reported to us and kept rather
-     * than scraped.
+     * <p>Computed from the recorded maintenance runs.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -448,9 +444,7 @@ public final class IcebergOptimizeAsync {
         /**
          * Rolling outcome of this catalog's maintenance.
          *
-         * <p>Read from the runs the console recorded, not from the metrics store: the runner is a
-         * batch pod that is gone by the time anyone looks, so what it did is reported to us and
-         * kept rather than scraped.
+         * <p>Computed from the recorded maintenance runs.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @return the status, headers and body, once received
@@ -463,9 +457,7 @@ public final class IcebergOptimizeAsync {
         /**
          * Rolling outcome of this catalog's maintenance.
          *
-         * <p>Read from the runs the console recorded, not from the metrics store: the runner is a
-         * batch pod that is gone by the time anyone looks, so what it did is reported to us and
-         * kept rather than scraped.
+         * <p>Computed from the recorded maintenance runs.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param requestOptions headers, timeout and retries of this call

@@ -20,8 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The environment's shared work volume (ADR-0050 §2). Omitted fields resolve to the platform
- * defaults.
+ * The environment's shared work volume. Omitted fields resolve to the platform defaults.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -99,13 +98,12 @@ public final class NextflowStorageRequest {
     }
 
     /**
-     * Volume backend (a <code>VolumeBackend</code> id, from <code>
-     * GET /organizations/{id}/volume-backends?product=NextflowWork</code>) for the work volume,
-     * which needs <code>ReadWriteMany</code>. Omitted, the platform resolves the default at
-     * reconcile time and nothing is stored. Mutually exclusive with <code>storage_class_name</code>
-     * ; <code>403</code> when the backend is not granted to the environment, <code>422</code> when
-     * it is not ready or is not <code>ReadWriteMany</code>. Never returned: reads show the
-     * effective backend.
+     * Volume backend (a <code>VolumeBackend</code> id, from <code>GET
+     * /organizations/{id}/volume-backends?product=NextflowWork</code>) for the work volume, which
+     * needs <code>ReadWriteMany</code>. Omitted, the platform chooses the default. Mutually
+     * exclusive with <code>storage_class_name</code>; <code>403</code> when the backend is not
+     * granted to the environment, <code>422</code> when it is not ready or is not <code>
+     * ReadWriteMany</code>. Never returned: reads show the effective backend.
      *
      * @return the value, empty when unset or null
      */
@@ -200,13 +198,12 @@ public final class NextflowStorageRequest {
         }
 
         /**
-         * Volume backend (a <code>VolumeBackend</code> id, from <code>
-         * GET /organizations/{id}/volume-backends?product=NextflowWork</code>) for the work volume,
-         * which needs <code>ReadWriteMany</code>. Omitted, the platform resolves the default at
-         * reconcile time and nothing is stored. Mutually exclusive with <code>storage_class_name
-         * </code>; <code>403</code> when the backend is not granted to the environment, <code>422
-         * </code> when it is not ready or is not <code>ReadWriteMany</code>. Never returned: reads
-         * show the effective backend.
+         * Volume backend (a <code>VolumeBackend</code> id, from <code>GET
+         * /organizations/{id}/volume-backends?product=NextflowWork</code>) for the work volume,
+         * which needs <code>ReadWriteMany</code>. Omitted, the platform chooses the default.
+         * Mutually exclusive with <code>storage_class_name</code>; <code>403</code> when the
+         * backend is not granted to the environment, <code>422</code> when it is not ready or is
+         * not <code>ReadWriteMany</code>. Never returned: reads show the effective backend.
          *
          * @param volumeBackend the value, null to send an explicit {@code null}
          * @return this builder

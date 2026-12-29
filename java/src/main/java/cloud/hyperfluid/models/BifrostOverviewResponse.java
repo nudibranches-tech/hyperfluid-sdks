@@ -203,10 +203,9 @@ public final class BifrostOverviewResponse {
     }
 
     /**
-     * <code>None</code> under the same empty-window rule as <code>total_rows</code>; also honestly
-     * PARTIAL by construction — <code>bytes_scanned</code> is Trino-only (ADR-0022: null on
-     * graphql/fts/vector paths), so a non-<code>None</code> value still undercounts non-Trino
-     * consumption.
+     * Absent under the same empty-window rule as <code>total_rows</code>; also honestly PARTIAL by
+     * construction — <code>bytes_scanned</code> is Trino-only, so a non-absent value still
+     * undercounts non-Trino consumption.
      *
      * @return the value, empty when unset or null
      */
@@ -224,7 +223,7 @@ public final class BifrostOverviewResponse {
     }
 
     /**
-     * <code>None</code> when the window has zero matching events.
+     * Absent when the window has zero matching events.
      *
      * @return the value, empty when unset or null
      */
@@ -444,10 +443,9 @@ public final class BifrostOverviewResponse {
         }
 
         /**
-         * <code>None</code> under the same empty-window rule as <code>total_rows</code>; also
-         * honestly PARTIAL by construction — <code>bytes_scanned</code> is Trino-only (ADR-0022:
-         * null on graphql/fts/vector paths), so a non-<code>None</code> value still undercounts
-         * non-Trino consumption.
+         * Absent under the same empty-window rule as <code>total_rows</code>; also honestly PARTIAL
+         * by construction — <code>bytes_scanned</code> is Trino-only, so a non-absent value still
+         * undercounts non-Trino consumption.
          *
          * @param totalBytes the value, null to send an explicit {@code null}
          * @return this builder
@@ -469,7 +467,7 @@ public final class BifrostOverviewResponse {
         }
 
         /**
-         * <code>None</code> when the window has zero matching events.
+         * Absent when the window has zero matching events.
          *
          * @param totalRows the value, null to send an explicit {@code null}
          * @return this builder

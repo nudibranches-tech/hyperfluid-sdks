@@ -79,7 +79,7 @@ public final class UserPoolPolicy {
     }
 
     /**
-     * <code>OrgFeature::UserPoolsEnabled</code>, deployment kill switch included.
+     * Whether user pools are available to the organization.
      *
      * @return the value, never null
      */
@@ -200,7 +200,7 @@ public final class UserPoolPolicy {
         private Builder() {}
 
         /**
-         * <code>OrgFeature::UserPoolsEnabled</code>, deployment kill switch included.
+         * Whether user pools are available to the organization.
          *
          * @param enabled the value
          * @return this builder

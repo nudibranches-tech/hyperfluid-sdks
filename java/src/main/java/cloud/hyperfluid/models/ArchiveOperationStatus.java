@@ -30,12 +30,17 @@ public final class ArchiveOperationStatus implements ToQueryParam {
     public static final ArchiveOperationStatus FAILED =
             new ArchiveOperationStatus("failed", Value.FAILED);
 
+    /** The value {@code "expired"}. */
+    public static final ArchiveOperationStatus EXPIRED =
+            new ArchiveOperationStatus("expired", Value.EXPIRED);
+
     private static final Map<String, ArchiveOperationStatus> constants =
             Map.ofEntries(
                     Map.entry("pending", PENDING),
                     Map.entry("processing", PROCESSING),
                     Map.entry("completed", COMPLETED),
-                    Map.entry("failed", FAILED));
+                    Map.entry("failed", FAILED),
+                    Map.entry("expired", EXPIRED));
 
     private final String value;
     private final Value variant;
@@ -130,7 +135,9 @@ public final class ArchiveOperationStatus implements ToQueryParam {
         /** The {@code COMPLETED} constant. */
         COMPLETED,
         /** The {@code FAILED} constant. */
-        FAILED
+        FAILED,
+        /** The {@code EXPIRED} constant. */
+        EXPIRED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -143,6 +150,8 @@ public final class ArchiveOperationStatus implements ToQueryParam {
         COMPLETED,
         /** The {@code FAILED} constant. */
         FAILED,
+        /** The {@code EXPIRED} constant. */
+        EXPIRED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

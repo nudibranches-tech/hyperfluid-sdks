@@ -23,7 +23,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * What the operator reports about the bot's notifier, read live from its custom resource.
+ * What the platform reports about the bot's notifier, read live from its custom resource.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

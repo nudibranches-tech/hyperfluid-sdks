@@ -145,11 +145,11 @@ public final class YggdrasilRunsAsync {
     }
 
     /**
-     * What the Builder did in a run, as kept (UX revision 9.9 F3): its messages, the commands it
-     * ran with their output, the files it edited with their diff. Kept every 10 seconds while the
-     * run works and at its end, so it reads after the workstation is gone. Empty, with no <code>
-     * kept_at</code>, while nothing was kept. Answers with an <code>ETag</code>; a matching <code>
-     * If-None-Match</code> gets a 304.
+     * What the Builder did in a run, as kept: its messages, the commands it ran with their output,
+     * the files it edited with their diff. Kept every 10 seconds while the run works and at its
+     * end, so it reads after the workstation is gone. Empty, with no <code>kept_at</code>, while
+     * nothing was kept. Answers with an <code>ETag</code>; a matching <code>If-None-Match</code>
+     * gets a 304.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -162,11 +162,11 @@ public final class YggdrasilRunsAsync {
     }
 
     /**
-     * What the Builder did in a run, as kept (UX revision 9.9 F3): its messages, the commands it
-     * ran with their output, the files it edited with their diff. Kept every 10 seconds while the
-     * run works and at its end, so it reads after the workstation is gone. Empty, with no <code>
-     * kept_at</code>, while nothing was kept. Answers with an <code>ETag</code>; a matching <code>
-     * If-None-Match</code> gets a 304.
+     * What the Builder did in a run, as kept: its messages, the commands it ran with their output,
+     * the files it edited with their diff. Kept every 10 seconds while the run works and at its
+     * end, so it reads after the workstation is gone. Empty, with no <code>kept_at</code>, while
+     * nothing was kept. Answers with an <code>ETag</code>; a matching <code>If-None-Match</code>
+     * gets a 304.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -295,11 +295,11 @@ public final class YggdrasilRunsAsync {
         }
 
         /**
-         * What the Builder did in a run, as kept (UX revision 9.9 F3): its messages, the commands
-         * it ran with their output, the files it edited with their diff. Kept every 10 seconds
-         * while the run works and at its end, so it reads after the workstation is gone. Empty,
-         * with no <code>kept_at</code>, while nothing was kept. Answers with an <code>ETag</code>;
-         * a matching <code>If-None-Match</code> gets a 304.
+         * What the Builder did in a run, as kept: its messages, the commands it ran with their
+         * output, the files it edited with their diff. Kept every 10 seconds while the run works
+         * and at its end, so it reads after the workstation is gone. Empty, with no <code>kept_at
+         * </code>, while nothing was kept. Answers with an <code>ETag</code>; a matching <code>
+         * If-None-Match</code> gets a 304.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -312,11 +312,11 @@ public final class YggdrasilRunsAsync {
         }
 
         /**
-         * What the Builder did in a run, as kept (UX revision 9.9 F3): its messages, the commands
-         * it ran with their output, the files it edited with their diff. Kept every 10 seconds
-         * while the run works and at its end, so it reads after the workstation is gone. Empty,
-         * with no <code>kept_at</code>, while nothing was kept. Answers with an <code>ETag</code>;
-         * a matching <code>If-None-Match</code> gets a 304.
+         * What the Builder did in a run, as kept: its messages, the commands it ran with their
+         * output, the files it edited with their diff. Kept every 10 seconds while the run works
+         * and at its end, so it reads after the workstation is gone. Empty, with no <code>kept_at
+         * </code>, while nothing was kept. Answers with an <code>ETag</code>; a matching <code>
+         * If-None-Match</code> gets a 304.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter

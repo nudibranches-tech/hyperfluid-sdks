@@ -105,8 +105,8 @@ public final class CatalogRepositoryResponse {
     }
 
     /**
-     * Full repository path <code>&lt;harbor-slug&gt;/&lt;project-name&gt;/&lt;image&gt;</code> (the
-     * org is in the registry Host, not the path — ADR-0014 §Scoping amendment).
+     * Full repository path <code>&lt;harbor-slug&gt;/&lt;project-name&gt;/&lt;image&gt;</code>. The
+     * organization is in the registry host, not in the path.
      *
      * @return the value, never null
      */
@@ -215,8 +215,8 @@ public final class CatalogRepositoryResponse {
         }
 
         /**
-         * Full repository path <code>&lt;harbor-slug&gt;/&lt;project-name&gt;/&lt;image&gt;</code>
-         * (the org is in the registry Host, not the path — ADR-0014 §Scoping amendment).
+         * Full repository path <code>&lt;harbor-slug&gt;/&lt;project-name&gt;/&lt;image&gt;</code>.
+         * The organization is in the registry host, not in the path.
          *
          * @param repository the value
          * @return this builder

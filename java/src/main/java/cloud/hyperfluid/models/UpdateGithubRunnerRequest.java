@@ -13,26 +13,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
 /**
  * Request body for editing a <code>GithubRunner</code> pool in place.
- *
- * <p>**Every field is optional and absent means unchanged** — this is a partial update, applied to
- * the live CR spec as a JSON merge patch, not a replace. A field that is present is validated
- * exactly as it would be on create, and the *merged* result is re-checked against every create-time
- * rule (sizing ceiling, <code>min &lt;= max</code>, image shape, FQDN sanitation, connection
- * exists).
- *
- * <p>[<code>scope</code>](Self::scope) is accepted only so a scope change can be refused with an
- * explanation: the scope is what the runner scale set is registered under on GitHub, and moving it
- * means deregistering and re-registering — delete and recreate the pool instead.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -47,13 +35,9 @@ public final class UpdateGithubRunnerRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> connection = JsonField.missing();
 
-    @JsonProperty("egress_mode")
+    @JsonProperty("egress")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<GithubRunnerEgressModeDto> egressMode = JsonField.missing();
-
-    @JsonProperty("extra_egress_fqdns")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<List<String>> extraEgressFqdns = JsonField.missing();
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
 
     @JsonProperty("flavor")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -89,8 +73,7 @@ public final class UpdateGithubRunnerRequest {
 
     private UpdateGithubRunnerRequest(Builder builder) {
         this.connection = builder.connection;
-        this.egressMode = builder.egressMode;
-        this.extraEgressFqdns = builder.extraEgressFqdns.map(Utils::copyList);
+        this.egress = builder.egress;
         this.flavor = builder.flavor;
         this.maxRunners = builder.maxRunners;
         this.minRunners = builder.minRunners;
@@ -118,8 +101,7 @@ public final class UpdateGithubRunnerRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.connection = connection;
-        builder.egressMode = egressMode;
-        builder.extraEgressFqdns = extraEgressFqdns.map(Utils::mutableList);
+        builder.egress = egress;
         builder.flavor = flavor;
         builder.maxRunners = maxRunners;
         builder.minRunners = minRunners;
@@ -144,23 +126,12 @@ public final class UpdateGithubRunnerRequest {
     }
 
     /**
-     * The {@code egress_mode} property.
+     * The {@code egress} property.
      *
      * @return the value, empty when unset or null
      */
-    public Optional<GithubRunnerEgressModeDto> egressMode() {
-        return egressMode.asOptional();
-    }
-
-    /**
-     * Replacement egress allow-list (it replaces the previous one wholesale, it is not merged entry
-     * by entry). Send <code>[]</code> to keep only the built-in GitHub Actions preset. Entries are
-     * <code>host</code> (443/TCP) or <code>host:port</code>.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<List<String>> extraEgressFqdns() {
-        return extraEgressFqdns.asOptional();
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -182,7 +153,7 @@ public final class UpdateGithubRunnerRequest {
     }
 
     /**
-     * New warm-runner floor. Live resize — ARC changes the target without recreating pods.
+     * New warm-runner floor. Applied without recreating pods.
      *
      * @return the value, empty when unset or null
      */
@@ -213,16 +184,6 @@ public final class UpdateGithubRunnerRequest {
     /**
      * New <code>runs-on:</code> name. Send <code>""</code> to go back to the name Hyperfluid
      * derives from the pool name.
-     *
-     * <p>Unlike every other field here this one is **not** transparent to running workflows: the
-     * scale set is deregistered and registered again under the new name, so a workflow still saying
-     * <code>runs-on: &lt;old name&gt;</code> queues until it is edited.
-     *
-     * <p>It is also the only edit with downtime. GitHub will not move a registration's runner label
-     * in place, so the <code>AutoscalingRunnerSet</code> is deleted and re-applied (under its
-     * unchanged Kubernetes name). ARC drains in-flight runners first — no job is killed — but the
-     * pool accepts nothing until the new registration is live. <code>status.message</code> names
-     * the old value to keep using meanwhile.
      *
      * @return the value, empty when unset or null
      */
@@ -268,8 +229,7 @@ public final class UpdateGithubRunnerRequest {
         }
         UpdateGithubRunnerRequest that = (UpdateGithubRunnerRequest) o;
         return Objects.equals(connection, that.connection)
-                && Objects.equals(egressMode, that.egressMode)
-                && Objects.equals(extraEgressFqdns, that.extraEgressFqdns)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(flavor, that.flavor)
                 && Objects.equals(maxRunners, that.maxRunners)
                 && Objects.equals(minRunners, that.minRunners)
@@ -284,8 +244,7 @@ public final class UpdateGithubRunnerRequest {
     public int hashCode() {
         return Objects.hash(
                 connection,
-                egressMode,
-                extraEgressFqdns,
+                egress,
                 flavor,
                 maxRunners,
                 minRunners,
@@ -301,10 +260,8 @@ public final class UpdateGithubRunnerRequest {
         return "UpdateGithubRunnerRequest{"
                 + "connection="
                 + connection
-                + ", egressMode="
-                + egressMode
-                + ", extraEgressFqdns="
-                + extraEgressFqdns
+                + ", egress="
+                + egress
                 + ", flavor="
                 + flavor
                 + ", maxRunners="
@@ -327,8 +284,7 @@ public final class UpdateGithubRunnerRequest {
     /** Builds {@link UpdateGithubRunnerRequest}. */
     public static final class Builder {
         private JsonField<String> connection = JsonField.missing();
-        private JsonField<GithubRunnerEgressModeDto> egressMode = JsonField.missing();
-        private JsonField<List<String>> extraEgressFqdns = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<RunnerFlavorDto> flavor = JsonField.missing();
         private JsonField<Integer> maxRunners = JsonField.missing();
         private JsonField<Integer> minRunners = JsonField.missing();
@@ -355,42 +311,13 @@ public final class UpdateGithubRunnerRequest {
         }
 
         /**
-         * The {@code egress_mode} property.
+         * The {@code egress} property.
          *
-         * @param egressMode the value, null to send an explicit {@code null}
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder egressMode(GithubRunnerEgressModeDto egressMode) {
-            this.egressMode = JsonField.ofNullable(egressMode);
-            return this;
-        }
-
-        /**
-         * Replacement egress allow-list (it replaces the previous one wholesale, it is not merged
-         * entry by entry). Send <code>[]</code> to keep only the built-in GitHub Actions preset.
-         * Entries are <code>host</code> (443/TCP) or <code>host:port</code>.
-         *
-         * @param extraEgressFqdns the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder extraEgressFqdns(List<String> extraEgressFqdns) {
-            this.extraEgressFqdns = JsonField.ofNullable(Utils.mutableList(extraEgressFqdns));
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code extra_egress_fqdns}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addExtraEgressFqdnsItem(String item) {
-            List<String> items = this.extraEgressFqdns.orNull();
-            if (items == null) {
-                items = new ArrayList<>();
-                this.extraEgressFqdns = JsonField.ofNullable(items);
-            }
-            items.add(item);
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -417,7 +344,7 @@ public final class UpdateGithubRunnerRequest {
         }
 
         /**
-         * New warm-runner floor. Live resize — ARC changes the target without recreating pods.
+         * New warm-runner floor. Applied without recreating pods.
          *
          * @param minRunners the value, null to send an explicit {@code null}
          * @return this builder
@@ -454,16 +381,6 @@ public final class UpdateGithubRunnerRequest {
         /**
          * New <code>runs-on:</code> name. Send <code>""</code> to go back to the name Hyperfluid
          * derives from the pool name.
-         *
-         * <p>Unlike every other field here this one is **not** transparent to running workflows:
-         * the scale set is deregistered and registered again under the new name, so a workflow
-         * still saying <code>runs-on: &lt;old name&gt;</code> queues until it is edited.
-         *
-         * <p>It is also the only edit with downtime. GitHub will not move a registration's runner
-         * label in place, so the <code>AutoscalingRunnerSet</code> is deleted and re-applied (under
-         * its unchanged Kubernetes name). ARC drains in-flight runners first — no job is killed —
-         * but the pool accepts nothing until the new registration is live. <code>status.message
-         * </code> names the old value to keep using meanwhile.
          *
          * @param runsOn the value, null to send an explicit {@code null}
          * @return this builder

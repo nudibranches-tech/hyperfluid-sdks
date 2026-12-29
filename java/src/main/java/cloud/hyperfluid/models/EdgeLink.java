@@ -94,7 +94,7 @@ public final class EdgeLink {
     }
 
     /**
-     * <code>None</code> when an end of the link is hidden from the caller: the name would spell it.
+     * Absent when an end of the link is hidden from the caller: the name would spell it.
      *
      * @return the value, empty when unset or null
      */
@@ -103,7 +103,7 @@ public final class EdgeLink {
     }
 
     /**
-     * The <code>(port, protocol)</code> pairs the link opens; empty until the operator resolved
+     * The <code>(port, protocol)</code> pairs the link opens; empty until the platform resolved
      * them.
      *
      * @return the value, never null
@@ -113,7 +113,7 @@ public final class EdgeLink {
     }
 
     /**
-     * The operator reports the link ready.
+     * The platform reports the link ready.
      *
      * @return the value, never null
      */
@@ -200,8 +200,7 @@ public final class EdgeLink {
         }
 
         /**
-         * <code>None</code> when an end of the link is hidden from the caller: the name would spell
-         * it.
+         * Absent when an end of the link is hidden from the caller: the name would spell it.
          *
          * @param name the value, null to send an explicit {@code null}
          * @return this builder
@@ -212,7 +211,7 @@ public final class EdgeLink {
         }
 
         /**
-         * The <code>(port, protocol)</code> pairs the link opens; empty until the operator resolved
+         * The <code>(port, protocol)</code> pairs the link opens; empty until the platform resolved
          * them.
          *
          * @param ports the value
@@ -238,7 +237,7 @@ public final class EdgeLink {
         }
 
         /**
-         * The operator reports the link ready.
+         * The platform reports the link ready.
          *
          * @param ready the value
          * @return this builder

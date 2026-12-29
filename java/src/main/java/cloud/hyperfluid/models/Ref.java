@@ -160,9 +160,8 @@ public final class Ref {
 
     /**
      * ARN-style metadata accumulated per step for this ref. Append-only. Format <code>
-     * hf:pipelines:{kind}[:{qualifier}]::{value}</code> — see <code>crate::models::labels</code>
-     * for builders. Used by retriable steps to skip already-completed work and by routing steps to
-     * record produced paths.
+     * hf:pipelines:{kind}[:{qualifier}]::{value}</code>. Used by retriable steps to skip
+     * already-completed work and by routing steps to record produced paths.
      *
      * @return the value, empty when unset
      */
@@ -378,9 +377,8 @@ public final class Ref {
 
         /**
          * ARN-style metadata accumulated per step for this ref. Append-only. Format <code>
-         * hf:pipelines:{kind}[:{qualifier}]::{value}</code> — see <code>crate::models::labels
-         * </code> for builders. Used by retriable steps to skip already-completed work and by
-         * routing steps to record produced paths.
+         * hf:pipelines:{kind}[:{qualifier}]::{value}</code>. Used by retriable steps to skip
+         * already-completed work and by routing steps to record produced paths.
          *
          * @param labels the value
          * @return this builder

@@ -21,7 +21,7 @@ import java.util.Optional;
 
 /**
  * One item that differs between two Specs read from git: its hash before and after, which is what
- * approvals bind to (ADR-0060 D7). Edges are items.
+ * approvals bind to. Edges are items.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

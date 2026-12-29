@@ -23,10 +23,6 @@ import java.util.UUID;
 /**
  * Request body for <code>POST /api/v1/data-docks/{data_dock_id}/catalogs</code>.
  *
- * <p>Declaratively applies a <code>TrinoCatalog</code> CRD in the dock namespace. Returns
- * immediately with 201; the operator reconciles asynchronously. <code>wait_for_trino_catalog_ready
- * </code> is **never** called.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -43,6 +39,10 @@ public final class CreateDataDockCatalogRequest {
     @JsonProperty("connection_secret_name")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> connectionSecretName = JsonField.missing();
+
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
 
     @JsonProperty("kind")
     private DataDockCatalogKind kind;
@@ -64,6 +64,7 @@ public final class CreateDataDockCatalogRequest {
     private CreateDataDockCatalogRequest(Builder builder) {
         this.bucketName = builder.bucketName;
         this.connectionSecretName = builder.connectionSecretName;
+        this.egress = builder.egress;
         this.kind = builder.kind;
         this.managedPostgresqlUserId = builder.managedPostgresqlUserId;
         this.name = builder.name;
@@ -89,6 +90,7 @@ public final class CreateDataDockCatalogRequest {
         Builder builder = new Builder();
         builder.bucketName = bucketName;
         builder.connectionSecretName = connectionSecretName;
+        builder.egress = egress;
         builder.kind = kind;
         builder.managedPostgresqlUserId = managedPostgresqlUserId;
         builder.name = name;
@@ -113,19 +115,19 @@ public final class CreateDataDockCatalogRequest {
      * unless the kind is <code>Postgresql</code> and <code>managed_postgresql_user_id</code> is
      * given instead.
      *
-     * <p>One field for all 29 external connectors of epic #3559, rather than one optional field per
-     * connector: the bundle's *shape* is per-connector and lives in the registry (<code>
-     * GET /api/v1/organizations/{id}/trino/connectors</code>), not in this DTO.
-     *
-     * <p>The console reads the secret once, here, only to validate it against that descriptor — so
-     * an unusable bundle is a 400 naming the field rather than a <code>Terminal</code> condition
-     * the user discovers minutes later. The value is never stored on the CR; the operator
-     * re-resolves it, org-scoped, at every reconcile.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> connectionSecretName() {
         return connectionSecretName.asOptional();
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -144,12 +146,6 @@ public final class CreateDataDockCatalogRequest {
      * than being ignored, so a mistargeted request fails loudly instead of silently producing an
      * unconfigured catalog.
      *
-     * <p>Must be a read-only (<code>viewer</code>) user of a DBaaS cluster in the same
-     * organization, already synced on the cluster (<code>observed_permission_level = viewer</code>)
-     * — the console derives the connection secret from the user's CRD status, so arbitrary secrets
-     * can't be linked. Mirrors <code>
-     * CreatePostgresqlDataContainerRequestBody::managed_postgresql_user_id</code>.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<UUID> managedPostgresqlUserId() {
@@ -157,9 +153,8 @@ public final class CreateDataDockCatalogRequest {
     }
 
     /**
-     * Catalog name — becomes both <code>metadata.name</code> and <code>spec.name</code> on the
-     * <code>TrinoCatalog</code> CR. Must be a K8s RFC1123 DNS label: lowercase alphanumeric +
-     * hyphens, no leading/trailing hyphens, ≤ 63 characters.
+     * Catalog name, an RFC1123 DNS label: lowercase alphanumeric + hyphens, no leading/trailing
+     * hyphens, ≤ 63 characters.
      *
      * @return the value, never null
      */
@@ -208,6 +203,7 @@ public final class CreateDataDockCatalogRequest {
         CreateDataDockCatalogRequest that = (CreateDataDockCatalogRequest) o;
         return Objects.equals(bucketName, that.bucketName)
                 && Objects.equals(connectionSecretName, that.connectionSecretName)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(managedPostgresqlUserId, that.managedPostgresqlUserId)
                 && Objects.equals(name, that.name)
@@ -220,6 +216,7 @@ public final class CreateDataDockCatalogRequest {
         return Objects.hash(
                 bucketName,
                 connectionSecretName,
+                egress,
                 kind,
                 managedPostgresqlUserId,
                 name,
@@ -234,6 +231,8 @@ public final class CreateDataDockCatalogRequest {
                 + bucketName
                 + ", connectionSecretName="
                 + connectionSecretName
+                + ", egress="
+                + egress
                 + ", kind="
                 + kind
                 + ", managedPostgresqlUserId="
@@ -251,6 +250,7 @@ public final class CreateDataDockCatalogRequest {
     public static final class Builder {
         private JsonField<String> bucketName = JsonField.missing();
         private JsonField<String> connectionSecretName = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private DataDockCatalogKind kind;
         private JsonField<UUID> managedPostgresqlUserId = JsonField.missing();
         private String name;
@@ -277,20 +277,22 @@ public final class CreateDataDockCatalogRequest {
          * unless the kind is <code>Postgresql</code> and <code>managed_postgresql_user_id</code> is
          * given instead.
          *
-         * <p>One field for all 29 external connectors of epic #3559, rather than one optional field
-         * per connector: the bundle's *shape* is per-connector and lives in the registry (<code>
-         * GET /api/v1/organizations/{id}/trino/connectors</code>), not in this DTO.
-         *
-         * <p>The console reads the secret once, here, only to validate it against that descriptor —
-         * so an unusable bundle is a 400 naming the field rather than a <code>Terminal</code>
-         * condition the user discovers minutes later. The value is never stored on the CR; the
-         * operator re-resolves it, org-scoped, at every reconcile.
-         *
          * @param connectionSecretName the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder connectionSecretName(String connectionSecretName) {
             this.connectionSecretName = JsonField.ofNullable(connectionSecretName);
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -312,12 +314,6 @@ public final class CreateDataDockCatalogRequest {
          * rather than being ignored, so a mistargeted request fails loudly instead of silently
          * producing an unconfigured catalog.
          *
-         * <p>Must be a read-only (<code>viewer</code>) user of a DBaaS cluster in the same
-         * organization, already synced on the cluster (<code>observed_permission_level = viewer
-         * </code>) — the console derives the connection secret from the user's CRD status, so
-         * arbitrary secrets can't be linked. Mirrors <code>
-         * CreatePostgresqlDataContainerRequestBody::managed_postgresql_user_id</code>.
-         *
          * @param managedPostgresqlUserId the value, null to send an explicit {@code null}
          * @return this builder
          */
@@ -327,9 +323,8 @@ public final class CreateDataDockCatalogRequest {
         }
 
         /**
-         * Catalog name — becomes both <code>metadata.name</code> and <code>spec.name</code> on the
-         * <code>TrinoCatalog</code> CR. Must be a K8s RFC1123 DNS label: lowercase alphanumeric +
-         * hyphens, no leading/trailing hyphens, ≤ 63 characters.
+         * Catalog name, an RFC1123 DNS label: lowercase alphanumeric + hyphens, no leading/trailing
+         * hyphens, ≤ 63 characters.
          *
          * @param name the value
          * @return this builder

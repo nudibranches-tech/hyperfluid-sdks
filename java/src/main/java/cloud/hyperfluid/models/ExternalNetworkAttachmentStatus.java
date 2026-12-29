@@ -23,7 +23,7 @@ import java.util.Optional;
 
 /**
  * Observed state of one attachment (<code>status.externalNetworks[]</code>), written by the
- * operator only.
+ * platform only.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -92,7 +92,9 @@ public final class ExternalNetworkAttachmentStatus {
     }
 
     /**
-     * <code>Attached</code>, with the reasons of <code>conditions::reasons</code>.
+     * <code>Attached</code>: whether the app is attached to the network. Its reason says why it is
+     * not, such as <code>NetworkNotFound</code>, <code>EnvironmentNotAllowed</code>, <code>
+     * DestinationNotOffered</code> or <code>RangeExhausted</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -207,7 +209,9 @@ public final class ExternalNetworkAttachmentStatus {
         private Builder() {}
 
         /**
-         * <code>Attached</code>, with the reasons of <code>conditions::reasons</code>.
+         * <code>Attached</code>: whether the app is attached to the network. Its reason says why it
+         * is not, such as <code>NetworkNotFound</code>, <code>EnvironmentNotAllowed</code>, <code>
+         * DestinationNotOffered</code> or <code>RangeExhausted</code>.
          *
          * @param conditions the value, null to send an explicit {@code null}
          * @return this builder

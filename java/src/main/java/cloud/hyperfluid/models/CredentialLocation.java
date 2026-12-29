@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Where a credential a detail row describes actually lives — the three forms <code>
- * hf_lib_domain_pipeline::models::api_key::ApiKey</code> can take in the document.
+ * Where a credential is stored.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

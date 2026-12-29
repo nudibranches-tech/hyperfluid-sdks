@@ -21,10 +21,6 @@ import java.util.Objects;
  * A request a user made of the agent inside a dev workstation, recorded because the organization is
  * in workstation audit mode.
  *
- * <p>Content, not a decision. Not part of the tenant audit trail: it is served only by the
- * workstation transcript endpoint, behind <code>Permission::DevWorkstationAuditRead</code>, and is
- * filtered out of <code>GET /api/v1/audit-logs</code> the way platform-admin actions are.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

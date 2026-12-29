@@ -13,17 +13,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Operator-owned runtime state read straight off the <code>Airflow</code> CR status — the fields
- * the console DB does not cache (task namespace, network mode, public host) travel through here.
+ * Runtime state of an Airflow environment: its task namespace, its network mode, its public host.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -42,11 +39,9 @@ public final class AirflowCrdStatusResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<DagsRefreshResponse> dagsRefresh = JsonField.missing();
 
-    @JsonProperty("external_egress")
-    private List<ExternalEgressPathResponse> externalEgress;
-
-    @JsonProperty("external_egress_current")
-    private Boolean externalEgressCurrent;
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egress = JsonField.missing();
 
     @JsonProperty("message")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -78,9 +73,6 @@ public final class AirflowCrdStatusResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<AirflowUiPermissionsResponse> uiPermissions = JsonField.missing();
 
-    @JsonProperty("unresolved_allowlists")
-    private List<String> unresolvedAllowlists;
-
     @JsonProperty("web_url")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> webUrl = JsonField.missing();
@@ -92,8 +84,7 @@ public final class AirflowCrdStatusResponse {
     private AirflowCrdStatusResponse(Builder builder) {
         this.dagBucket = builder.dagBucket;
         this.dagsRefresh = builder.dagsRefresh;
-        this.externalEgress = Utils.copyList(builder.externalEgress);
-        this.externalEgressCurrent = builder.externalEgressCurrent;
+        this.egress = builder.egress;
         this.message = builder.message;
         this.networkMode = builder.networkMode;
         this.phase = builder.phase;
@@ -102,7 +93,6 @@ public final class AirflowCrdStatusResponse {
         this.specObserved = builder.specObserved;
         this.taskNamespace = builder.taskNamespace;
         this.uiPermissions = builder.uiPermissions;
-        this.unresolvedAllowlists = Utils.copyList(builder.unresolvedAllowlists);
         this.webUrl = builder.webUrl;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -125,8 +115,7 @@ public final class AirflowCrdStatusResponse {
         Builder builder = new Builder();
         builder.dagBucket = dagBucket;
         builder.dagsRefresh = dagsRefresh;
-        builder.externalEgress = Utils.mutableList(externalEgress);
-        builder.externalEgressCurrent = externalEgressCurrent;
+        builder.egress = egress;
         builder.message = message;
         builder.networkMode = networkMode;
         builder.phase = phase;
@@ -135,7 +124,6 @@ public final class AirflowCrdStatusResponse {
         builder.specObserved = specObserved;
         builder.taskNamespace = taskNamespace;
         builder.uiPermissions = uiPermissions;
-        builder.unresolvedAllowlists = Utils.mutableList(unresolvedAllowlists);
         builder.webUrl = webUrl;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -160,33 +148,12 @@ public final class AirflowCrdStatusResponse {
     }
 
     /**
-     * The network paths of the environment's custom egress hosts, as the operator last rendered
-     * them (<code>status.externalEgress</code>). Empty when there is none.
+     * The {@code egress} property.
      *
-     * <p>Not <code>required</code> in the schema: a client generated from this spec must still
-     * decode the body of a console that predates the field. Absent means empty.
-     *
-     * @return the value, empty when unset
+     * @return the value, empty when unset or null
      */
-    public Optional<List<ExternalEgressPathResponse>> externalEgress() {
-        return Optional.ofNullable(externalEgress);
-    }
-
-    /**
-     * Whether <code>external_egress</code> was planned from the spec as it is now (C31): <code>
-     * false</code> only for an environment with host entries (in the spec or published) whose
-     * <code>status.externalEgressGeneration</code> is absent or differs from <code>
-     * metadata.generation</code>. While <code>false</code>, every spec entry reads pending, and a
-     * published entry the spec no longer carries may still be open (an operator that does not plan
-     * host entries, or has not yet).
-     *
-     * <p>Not <code>required</code> in the schema, like <code>external_egress</code>; absent means
-     * current.
-     *
-     * @return the value, empty when unset
-     */
-    public Optional<Boolean> externalEgressCurrent() {
-        return Optional.ofNullable(externalEgressCurrent);
+    public Optional<WorkloadEgressStatus> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -237,11 +204,7 @@ public final class AirflowCrdStatusResponse {
     }
 
     /**
-     * <code>status.observedGeneration == metadata.generation</code>. Without it a spec the operator
-     * has not looked at yet and one it has looked at and cannot satisfy render identically, and a
-     * <code>waitReady</code>-style poller cannot tell a pre-patch read of <code>phase</code>/<code>
-     * message</code> from a converged one — mirrors <code>AirflowConnectionResponse::spec_observed
-     * </code> for the same reason.
+     * <code>status.observedGeneration == metadata.generation</code>.
      *
      * @return the value, never null
      */
@@ -265,17 +228,6 @@ public final class AirflowCrdStatusResponse {
      */
     public Optional<AirflowUiPermissionsResponse> uiPermissions() {
         return uiPermissions.asOptional();
-    }
-
-    /**
-     * Names from <code>egress.allowlists</code> the operator's last reconcile could not resolve to
-     * an <code>EgressAllowlist</code> of this Harbor. Empty is the healthy case; a name here
-     * reaches the task policy as nothing at all.
-     *
-     * @return the value, never null
-     */
-    public List<String> unresolvedAllowlists() {
-        return Utils.required(unresolvedAllowlists, "unresolved_allowlists");
     }
 
     /**
@@ -317,8 +269,7 @@ public final class AirflowCrdStatusResponse {
         AirflowCrdStatusResponse that = (AirflowCrdStatusResponse) o;
         return Objects.equals(dagBucket, that.dagBucket)
                 && Objects.equals(dagsRefresh, that.dagsRefresh)
-                && Objects.equals(externalEgress, that.externalEgress)
-                && Objects.equals(externalEgressCurrent, that.externalEgressCurrent)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(message, that.message)
                 && Objects.equals(networkMode, that.networkMode)
                 && Objects.equals(phase, that.phase)
@@ -327,7 +278,6 @@ public final class AirflowCrdStatusResponse {
                 && Objects.equals(specObserved, that.specObserved)
                 && Objects.equals(taskNamespace, that.taskNamespace)
                 && Objects.equals(uiPermissions, that.uiPermissions)
-                && Objects.equals(unresolvedAllowlists, that.unresolvedAllowlists)
                 && Objects.equals(webUrl, that.webUrl)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -337,8 +287,7 @@ public final class AirflowCrdStatusResponse {
         return Objects.hash(
                 dagBucket,
                 dagsRefresh,
-                externalEgress,
-                externalEgressCurrent,
+                egress,
                 message,
                 networkMode,
                 phase,
@@ -347,7 +296,6 @@ public final class AirflowCrdStatusResponse {
                 specObserved,
                 taskNamespace,
                 uiPermissions,
-                unresolvedAllowlists,
                 webUrl,
                 additionalProperties);
     }
@@ -359,10 +307,8 @@ public final class AirflowCrdStatusResponse {
                 + dagBucket
                 + ", dagsRefresh="
                 + dagsRefresh
-                + ", externalEgress="
-                + externalEgress
-                + ", externalEgressCurrent="
-                + externalEgressCurrent
+                + ", egress="
+                + egress
                 + ", message="
                 + message
                 + ", networkMode="
@@ -379,8 +325,6 @@ public final class AirflowCrdStatusResponse {
                 + taskNamespace
                 + ", uiPermissions="
                 + uiPermissions
-                + ", unresolvedAllowlists="
-                + unresolvedAllowlists
                 + ", webUrl="
                 + webUrl
                 + ", additionalProperties="
@@ -392,8 +336,7 @@ public final class AirflowCrdStatusResponse {
     public static final class Builder {
         private JsonField<String> dagBucket = JsonField.missing();
         private JsonField<DagsRefreshResponse> dagsRefresh = JsonField.missing();
-        private List<ExternalEgressPathResponse> externalEgress;
-        private Boolean externalEgressCurrent;
+        private JsonField<WorkloadEgressStatus> egress = JsonField.missing();
         private JsonField<String> message = JsonField.missing();
         private JsonField<String> networkMode = JsonField.missing();
         private String phase;
@@ -402,7 +345,6 @@ public final class AirflowCrdStatusResponse {
         private Boolean specObserved;
         private JsonField<String> taskNamespace = JsonField.missing();
         private JsonField<AirflowUiPermissionsResponse> uiPermissions = JsonField.missing();
-        private List<String> unresolvedAllowlists;
         private JsonField<String> webUrl = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -431,50 +373,13 @@ public final class AirflowCrdStatusResponse {
         }
 
         /**
-         * The network paths of the environment's custom egress hosts, as the operator last rendered
-         * them (<code>status.externalEgress</code>). Empty when there is none.
+         * The {@code egress} property.
          *
-         * <p>Not <code>required</code> in the schema: a client generated from this spec must still
-         * decode the body of a console that predates the field. Absent means empty.
-         *
-         * @param externalEgress the value
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder externalEgress(List<ExternalEgressPathResponse> externalEgress) {
-            this.externalEgress = Utils.mutableList(externalEgress);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code external_egress}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addExternalEgressItem(ExternalEgressPathResponse item) {
-            if (this.externalEgress == null) {
-                this.externalEgress = new ArrayList<>();
-            }
-            this.externalEgress.add(item);
-            return this;
-        }
-
-        /**
-         * Whether <code>external_egress</code> was planned from the spec as it is now (C31): <code>
-         * false</code> only for an environment with host entries (in the spec or published) whose
-         * <code>status.externalEgressGeneration</code> is absent or differs from <code>
-         * metadata.generation</code>. While <code>false</code>, every spec entry reads pending, and
-         * a published entry the spec no longer carries may still be open (an operator that does not
-         * plan host entries, or has not yet).
-         *
-         * <p>Not <code>required</code> in the schema, like <code>external_egress</code>; absent
-         * means current.
-         *
-         * @param externalEgressCurrent the value
-         * @return this builder
-         */
-        public Builder externalEgressCurrent(Boolean externalEgressCurrent) {
-            this.externalEgressCurrent = externalEgressCurrent;
+        public Builder egress(WorkloadEgressStatus egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -536,11 +441,7 @@ public final class AirflowCrdStatusResponse {
         }
 
         /**
-         * <code>status.observedGeneration == metadata.generation</code>. Without it a spec the
-         * operator has not looked at yet and one it has looked at and cannot satisfy render
-         * identically, and a <code>waitReady</code>-style poller cannot tell a pre-patch read of
-         * <code>phase</code>/<code>message</code> from a converged one — mirrors <code>
-         * AirflowConnectionResponse::spec_observed</code> for the same reason.
+         * <code>status.observedGeneration == metadata.generation</code>.
          *
          * @param specObserved the value
          * @return this builder
@@ -569,33 +470,6 @@ public final class AirflowCrdStatusResponse {
          */
         public Builder uiPermissions(AirflowUiPermissionsResponse uiPermissions) {
             this.uiPermissions = JsonField.ofNullable(uiPermissions);
-            return this;
-        }
-
-        /**
-         * Names from <code>egress.allowlists</code> the operator's last reconcile could not resolve
-         * to an <code>EgressAllowlist</code> of this Harbor. Empty is the healthy case; a name here
-         * reaches the task policy as nothing at all.
-         *
-         * @param unresolvedAllowlists the value
-         * @return this builder
-         */
-        public Builder unresolvedAllowlists(List<String> unresolvedAllowlists) {
-            this.unresolvedAllowlists = Utils.mutableList(unresolvedAllowlists);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code unresolved_allowlists}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addUnresolvedAllowlistsItem(String item) {
-            if (this.unresolvedAllowlists == null) {
-                this.unresolvedAllowlists = new ArrayList<>();
-            }
-            this.unresolvedAllowlists.add(item);
             return this;
         }
 
@@ -653,7 +527,6 @@ public final class AirflowCrdStatusResponse {
         public AirflowCrdStatusResponse build() {
             Utils.checkRequired(phase, "phase");
             Utils.checkRequired(specObserved, "spec_observed");
-            Utils.checkRequired(unresolvedAllowlists, "unresolved_allowlists");
             return new AirflowCrdStatusResponse(this);
         }
     }

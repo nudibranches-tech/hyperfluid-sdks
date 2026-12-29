@@ -16,6 +16,8 @@ public final class SecurityPoliciesAsync {
     private final SecurityPolicies sync;
     private final WithRawResponse withRawResponse;
 
+    private final SecurityPoliciesInferenceRulesAsync inferenceRules;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -24,6 +26,8 @@ public final class SecurityPoliciesAsync {
     public SecurityPoliciesAsync(SecurityPolicies sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.inferenceRules = new SecurityPoliciesInferenceRulesAsync(sync.inferenceRules());
     }
 
     /**
@@ -33,6 +37,15 @@ public final class SecurityPoliciesAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code inference_rules} operations.
+     *
+     * @return the operations
+     */
+    public SecurityPoliciesInferenceRulesAsync inferenceRules() {
+        return inferenceRules;
     }
 
     /**
@@ -60,6 +73,15 @@ public final class SecurityPoliciesAsync {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code inference_rules} operations.
+         *
+         * @return the operations
+         */
+        public SecurityPoliciesInferenceRulesAsync.WithRawResponse inferenceRules() {
+            return SecurityPoliciesAsync.this.inferenceRules.withRawResponse();
+        }
 
         /**
          * Effective security policies for the organization.

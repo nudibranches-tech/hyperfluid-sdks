@@ -110,7 +110,7 @@ public final class CreateApiKeyResponse {
     }
 
     /**
-     * The data tags bound to the key (ADR-0098).
+     * The data tags bound to the key.
      *
      * @return the value, empty when unset
      */
@@ -275,7 +275,7 @@ public final class CreateApiKeyResponse {
         }
 
         /**
-         * The data tags bound to the key (ADR-0098).
+         * The data tags bound to the key.
          *
          * @param dataTags the value
          * @return this builder

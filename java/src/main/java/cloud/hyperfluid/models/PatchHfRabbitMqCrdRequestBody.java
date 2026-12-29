@@ -33,6 +33,10 @@ public final class PatchHfRabbitMqCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("image")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> image = JsonField.missing();
@@ -63,6 +67,7 @@ public final class PatchHfRabbitMqCrdRequestBody {
 
     private PatchHfRabbitMqCrdRequestBody(Builder builder) {
         this.description = builder.description;
+        this.egress = builder.egress;
         this.image = builder.image;
         this.plugins = builder.plugins.map(Utils::copyList);
         this.replicas = builder.replicas;
@@ -89,6 +94,7 @@ public final class PatchHfRabbitMqCrdRequestBody {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.description = description;
+        builder.egress = egress;
         builder.image = image;
         builder.plugins = plugins.map(Utils::mutableList);
         builder.replicas = replicas;
@@ -100,12 +106,21 @@ public final class PatchHfRabbitMqCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only, not in CRD).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
     public Optional<String> description() {
         return description.asOptional();
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -155,7 +170,7 @@ public final class PatchHfRabbitMqCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only, not in CRD).
+     * User-defined tags.
      *
      * @return the value, empty when unset or null
      */
@@ -192,6 +207,7 @@ public final class PatchHfRabbitMqCrdRequestBody {
         }
         PatchHfRabbitMqCrdRequestBody that = (PatchHfRabbitMqCrdRequestBody) o;
         return Objects.equals(description, that.description)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(image, that.image)
                 && Objects.equals(plugins, that.plugins)
                 && Objects.equals(replicas, that.replicas)
@@ -205,6 +221,7 @@ public final class PatchHfRabbitMqCrdRequestBody {
     public int hashCode() {
         return Objects.hash(
                 description,
+                egress,
                 image,
                 plugins,
                 replicas,
@@ -219,6 +236,8 @@ public final class PatchHfRabbitMqCrdRequestBody {
         return "PatchHfRabbitMqCrdRequestBody{"
                 + "description="
                 + description
+                + ", egress="
+                + egress
                 + ", image="
                 + image
                 + ", plugins="
@@ -239,6 +258,7 @@ public final class PatchHfRabbitMqCrdRequestBody {
     /** Builds {@link PatchHfRabbitMqCrdRequestBody}. */
     public static final class Builder {
         private JsonField<String> description = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<String> image = JsonField.missing();
         private JsonField<List<RabbitMqPlugin>> plugins = JsonField.missing();
         private JsonField<Integer> replicas = JsonField.missing();
@@ -250,13 +270,24 @@ public final class PatchHfRabbitMqCrdRequestBody {
         private Builder() {}
 
         /**
-         * Optional description (DB-only, not in CRD).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder description(String description) {
             this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -334,7 +365,7 @@ public final class PatchHfRabbitMqCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only, not in CRD).
+         * User-defined tags.
          *
          * @param tags the value, null to send an explicit {@code null}
          * @return this builder

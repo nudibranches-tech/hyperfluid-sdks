@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Where one attachment stands. Closed on the wire: the operator's status carries an open state, and
+ * Where one attachment stands. Closed on the wire: the platform's status carries an open state, and
  * a state this console does not know reads as <code>Waiting</code> (not settled) rather than
  * failing the decode of the VM.
  *

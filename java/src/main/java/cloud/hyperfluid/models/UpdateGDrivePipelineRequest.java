@@ -20,9 +20,9 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Update a GDrive connector's settings. Same contract as [<code>UpdateSharePointPipelineRequest
- * </code>] - see it for what is and is not editable and why; the two connectors share one pipeline
- * shape ([<code>Self</code>]'s sibling <code>create_gdrive_pipeline_crd</code>/<code>
+ * Update a GDrive connector's settings. Same contract as <code>UpdateSharePointPipelineRequest
+ * </code> - see it for what is and is not editable and why; the two connectors share one pipeline
+ * shape (<code>Self</code>'s sibling <code>create_gdrive_pipeline_crd</code>/<code>
  * create_sharepoint_pipeline_crd</code> are deliberately identical, differing only in <code>source
  * </code>).
  *
@@ -93,9 +93,9 @@ public final class UpdateGDrivePipelineRequest {
     }
 
     /**
-     * HFBucket CRD name (must be Ready). The destination is resolved in the harbor that owns the
-     * bucket, which may differ from the pipeline's. Exactly one of <code>bucket_name</code> and
-     * <code>external_destination</code> is required.
+     * Name of the destination bucket (must be Ready). The destination is resolved in the harbor
+     * that owns the bucket, which may differ from the pipeline's. Exactly one of <code>bucket_name
+     * </code> and <code>external_destination</code> is required.
      *
      * @return the value, empty when unset or null
      */
@@ -122,9 +122,8 @@ public final class UpdateGDrivePipelineRequest {
     }
 
     /**
-     * New cron expression or <code>"one_off"</code>. Omit to leave the schedule unchanged; see [
-     * <code>UpdateSharePointPipelineRequest::schedule</code>] for why a one-off/recurring switch is
-     * refused.
+     * New cron expression or <code>"one_off"</code>. Omit to leave the schedule unchanged; see
+     * <code>schedule</code> for why a one-off/recurring switch is refused.
      *
      * @return the value, empty when unset or null
      */
@@ -218,9 +217,9 @@ public final class UpdateGDrivePipelineRequest {
         private Builder() {}
 
         /**
-         * HFBucket CRD name (must be Ready). The destination is resolved in the harbor that owns
-         * the bucket, which may differ from the pipeline's. Exactly one of <code>bucket_name</code>
-         * and <code>external_destination</code> is required.
+         * Name of the destination bucket (must be Ready). The destination is resolved in the harbor
+         * that owns the bucket, which may differ from the pipeline's. Exactly one of <code>
+         * bucket_name</code> and <code>external_destination</code> is required.
          *
          * @param bucketName the value, null to send an explicit {@code null}
          * @return this builder
@@ -254,8 +253,7 @@ public final class UpdateGDrivePipelineRequest {
 
         /**
          * New cron expression or <code>"one_off"</code>. Omit to leave the schedule unchanged; see
-         * [<code>UpdateSharePointPipelineRequest::schedule</code>] for why a one-off/recurring
-         * switch is refused.
+         * <code>schedule</code> for why a one-off/recurring switch is refused.
          *
          * @param schedule the value, null to send an explicit {@code null}
          * @return this builder

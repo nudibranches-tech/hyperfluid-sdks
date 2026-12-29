@@ -19,7 +19,7 @@ import java.util.Objects;
 
 /**
  * Audit payload for a change of one of the organization's own security rules. Values are written as
- * text (<code>24</code>, <code>true</code>…) so the event enum keeps its <code>Eq</code> derive.
+ * text (<code>24</code>, <code>true</code>…).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

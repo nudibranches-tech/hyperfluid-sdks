@@ -48,7 +48,26 @@ public final class HfKeyValueCachesAsync {
      */
     public CompletableFuture<List<HfKeyValueCacheResponse>> list(
             final UUID organizationId, final UUID harborId) {
-        return list(organizationId, harborId, RequestOptions.none());
+        return list(
+                organizationId,
+                harborId,
+                HfKeyValueCachesListOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<HfKeyValueCacheResponse>> list(
+            final UUID organizationId,
+            final UUID harborId,
+            final HfKeyValueCachesListOptions options) {
+        return list(organizationId, harborId, options, RequestOptions.none());
     }
 
     /**
@@ -61,7 +80,24 @@ public final class HfKeyValueCachesAsync {
      */
     public CompletableFuture<List<HfKeyValueCacheResponse>> list(
             final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
-        return sync.exchangeList(organizationId, harborId, requestOptions).sendAsync();
+        return list(organizationId, harborId, HfKeyValueCachesListOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<HfKeyValueCacheResponse>> list(
+            final UUID organizationId,
+            final UUID harborId,
+            final HfKeyValueCachesListOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeList(organizationId, harborId, options, requestOptions).sendAsync();
     }
 
     /**
@@ -230,7 +266,27 @@ public final class HfKeyValueCachesAsync {
          */
         public CompletableFuture<ApiResponse<List<HfKeyValueCacheResponse>>> list(
                 final UUID organizationId, final UUID harborId) {
-            return list(organizationId, harborId, RequestOptions.none());
+            return list(
+                    organizationId,
+                    harborId,
+                    HfKeyValueCachesListOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<HfKeyValueCacheResponse>>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final HfKeyValueCachesListOptions options) {
+            return list(organizationId, harborId, options, RequestOptions.none());
         }
 
         /**
@@ -246,7 +302,27 @@ public final class HfKeyValueCachesAsync {
                 final UUID organizationId,
                 final UUID harborId,
                 final RequestOptions requestOptions) {
-            return sync.exchangeList(organizationId, harborId, requestOptions).sendRawAsync();
+            return list(
+                    organizationId, harborId, HfKeyValueCachesListOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<HfKeyValueCacheResponse>>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final HfKeyValueCachesListOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeList(organizationId, harborId, options, requestOptions)
+                    .sendRawAsync();
         }
 
         /**

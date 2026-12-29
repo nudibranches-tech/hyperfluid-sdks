@@ -21,14 +21,6 @@ import java.util.Optional;
 /**
  * Whether this agent has its conversation memory, as the POD reports it.
  *
- * <p>Deliberately not read from <code>AiAgent.status.sessions</code>, which the operator publishes:
- * that says what the platform provisioned and mounted, this says whether the pod can use it, and
- * the two have been measured disagreeing in both directions — a Ready database and role no pod
- * could reach, and unreadable credentials on pods that were connected and remembering fine. The
- * console asks the pod, because the pod is the only one that knows. <code>Default</code> is "no
- * memory reported", which is what an agent pod from before this block existed means — see <code>
- * RuntimeStats::sessions</code>.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -78,12 +70,6 @@ public final class AiAgentMemoryResponse {
 
     /**
      * Whether a conversation database was configured for this agent at all.
-     *
-     * <p>Separate from <code>connected</code> so the console can tell "this harbour has no
-     * conversation database, as configured" from "it has one and this agent cannot reach it". With
-     * one flag, an agent that was never given a database would read as broken forever. <code>
-     * serde(default)</code> so a console talking to an agent from before this field existed —
-     * mid-rollout — reads false instead of failing the whole response.
      *
      * @return the value, empty when unset
      */
@@ -161,12 +147,6 @@ public final class AiAgentMemoryResponse {
 
         /**
          * Whether a conversation database was configured for this agent at all.
-         *
-         * <p>Separate from <code>connected</code> so the console can tell "this harbour has no
-         * conversation database, as configured" from "it has one and this agent cannot reach it".
-         * With one flag, an agent that was never given a database would read as broken forever.
-         * <code>serde(default)</code> so a console talking to an agent from before this field
-         * existed — mid-rollout — reads false instead of failing the whole response.
          *
          * @param configured the value
          * @return this builder

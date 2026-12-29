@@ -169,9 +169,12 @@ public final class UpdateApiKeyRequest {
     }
 
     /**
-     * The models the key may call, replacing the whole list: <code>model:*</code> or <code>
-     * model:&lt;name&gt;</code>. A key cannot have none: <code>null</code> and an empty list are
-     * refused (400). Refused for a managed key (409), like <code>name</code>.
+     * What the key may call, replacing the whole list: <code>model:*</code> or <code>
+     * model:&lt;name&gt;</code> for models, <code>mcp:&lt;server&gt;</code> or <code>
+     * mcp:&lt;server&gt;/&lt;tool&gt;</code> for tool servers. A key cannot have none: <code>null
+     * </code> and an empty list are refused (400). Every tool server named needs <code>
+     * mcp_server:invoke</code> on it (403 without it). Refused for a managed key (409), like <code>
+     * name</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -352,9 +355,12 @@ public final class UpdateApiKeyRequest {
         }
 
         /**
-         * The models the key may call, replacing the whole list: <code>model:*</code> or <code>
-         * model:&lt;name&gt;</code>. A key cannot have none: <code>null</code> and an empty list
-         * are refused (400). Refused for a managed key (409), like <code>name</code>.
+         * What the key may call, replacing the whole list: <code>model:*</code> or <code>
+         * model:&lt;name&gt;</code> for models, <code>mcp:&lt;server&gt;</code> or <code>
+         * mcp:&lt;server&gt;/&lt;tool&gt;</code> for tool servers. A key cannot have none: <code>
+         * null</code> and an empty list are refused (400). Every tool server named needs <code>
+         * mcp_server:invoke</code> on it (403 without it). Refused for a managed key (409), like
+         * <code>name</code>.
          *
          * @param scopes the value, null to send an explicit {@code null}
          * @return this builder

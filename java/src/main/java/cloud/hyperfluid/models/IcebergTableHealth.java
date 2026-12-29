@@ -25,10 +25,6 @@ import java.util.Optional;
 /**
  * One table, measured and graded.
  *
- * <p>The raw measurement travels with the verdict on purpose: a badge nobody can check is a badge
- * nobody believes, and the numbers are what make "compact this" an argument rather than an
- * instruction.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -288,9 +284,6 @@ public final class IcebergTableHealth {
 
     /**
      * Whether the catalog's maintenance schedule would touch this table.
-     *
-     * <p>A fragmented table its own schedule excludes is the finding nobody goes looking for: the
-     * maintenance page says everything succeeded, because everything it was allowed to touch did.
      *
      * @return the value, never null
      */
@@ -741,10 +734,6 @@ public final class IcebergTableHealth {
 
         /**
          * Whether the catalog's maintenance schedule would touch this table.
-         *
-         * <p>A fragmented table its own schedule excludes is the finding nobody goes looking for:
-         * the maintenance page says everything succeeded, because everything it was allowed to
-         * touch did.
          *
          * @param inMaintenanceScope the value
          * @return this builder

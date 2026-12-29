@@ -102,8 +102,8 @@ public final class CreateGDrivePipelineRequest {
     }
 
     /**
-     * HFBucket CRD name (must be Ready). Exactly one of <code>bucket_name</code> and <code>
-     * external_destination</code> is required.
+     * Name of the destination bucket (must be Ready). Exactly one of <code>bucket_name</code> and
+     * <code>external_destination</code> is required.
      *
      * @return the value, empty when unset or null
      */
@@ -266,8 +266,8 @@ public final class CreateGDrivePipelineRequest {
         private Builder() {}
 
         /**
-         * HFBucket CRD name (must be Ready). Exactly one of <code>bucket_name</code> and <code>
-         * external_destination</code> is required.
+         * Name of the destination bucket (must be Ready). Exactly one of <code>bucket_name</code>
+         * and <code>external_destination</code> is required.
          *
          * @param bucketName the value, null to send an explicit {@code null}
          * @return this builder

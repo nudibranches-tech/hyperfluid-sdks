@@ -72,9 +72,8 @@ public final class BifrostTopRowDto {
     }
 
     /**
-     * The dimension's key. For <code>dimension=table</code>/<code>tier</code>, a
-     * blank/"unclassified" key means the underlying events had no captured <code>table</code>
-     * (raw-SQL paths — ADR-0022 non-goal, no SQL parser yet).
+     * The dimension's key. For <code>dimension=table</code> or <code>tier</code>, a blank or
+     * "unclassified" key means that the table of these queries is not known.
      *
      * @return the value, never null
      */
@@ -163,9 +162,8 @@ public final class BifrostTopRowDto {
         private Builder() {}
 
         /**
-         * The dimension's key. For <code>dimension=table</code>/<code>tier</code>, a
-         * blank/"unclassified" key means the underlying events had no captured <code>table</code>
-         * (raw-SQL paths — ADR-0022 non-goal, no SQL parser yet).
+         * The dimension's key. For <code>dimension=table</code> or <code>tier</code>, a blank or
+         * "unclassified" key means that the table of these queries is not known.
          *
          * @param key the value
          * @return this builder

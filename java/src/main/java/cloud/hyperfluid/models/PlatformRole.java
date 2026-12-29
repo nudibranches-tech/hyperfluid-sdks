@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What a platform component does for the environment (ADR-0080). Clients decode it tolerantly: a
- * later release may add a value.
+ * What a platform component does for the environment. Clients decode it tolerantly: a later release
+ * may add a value.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

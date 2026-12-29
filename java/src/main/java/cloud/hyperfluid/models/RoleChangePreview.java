@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What an edit of a role's permission bundle would do (ADR-0077 cycle 2, D-C2-15).
+ * What an edit of a role's permission bundle would do.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

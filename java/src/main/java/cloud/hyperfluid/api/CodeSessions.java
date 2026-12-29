@@ -6,9 +6,11 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.AgentMode;
+import cloud.hyperfluid.models.AttachmentRef;
 import cloud.hyperfluid.models.AuthorizePreviewResponse;
 import cloud.hyperfluid.models.CodeAbortResponse;
 import cloud.hyperfluid.models.CodeChanges;
+import cloud.hyperfluid.models.CodeCommandOutput;
 import cloud.hyperfluid.models.CodeContextUsage;
 import cloud.hyperfluid.models.CodePullRequestRequest;
 import cloud.hyperfluid.models.CodePullRequestResponse;
@@ -22,6 +24,7 @@ import cloud.hyperfluid.models.CreateCodeSessionRequest;
 import cloud.hyperfluid.models.ForkCodeSessionRequest;
 import cloud.hyperfluid.models.PreviewPortsResponse;
 import cloud.hyperfluid.models.UpdateCodeSessionRequest;
+import cloud.hyperfluid.streaming.Upload;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -41,6 +44,8 @@ public final class CodeSessions {
 
     private final CodeSessionsAccessAsks accessAsks;
 
+    private final CodeSessionsBackground background;
+
     private final CodeSessionsByName byName;
 
     private final CodeSessionsFiles files;
@@ -53,6 +58,8 @@ public final class CodeSessions {
 
     private final CodeSessionsQueue queue;
 
+    private final CodeSessionsSubagents subagents;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -63,6 +70,8 @@ public final class CodeSessions {
         this.withRawResponse = new WithRawResponse();
 
         this.accessAsks = new CodeSessionsAccessAsks(client);
+
+        this.background = new CodeSessionsBackground(client);
 
         this.byName = new CodeSessionsByName(client);
 
@@ -75,6 +84,8 @@ public final class CodeSessions {
         this.questions = new CodeSessionsQuestions(client);
 
         this.queue = new CodeSessionsQueue(client);
+
+        this.subagents = new CodeSessionsSubagents(client);
     }
 
     /**
@@ -93,6 +104,15 @@ public final class CodeSessions {
      */
     public CodeSessionsAccessAsks accessAsks() {
         return accessAsks;
+    }
+
+    /**
+     * The {@code background} operations.
+     *
+     * @return the operations
+     */
+    public CodeSessionsBackground background() {
+        return background;
     }
 
     /**
@@ -147,6 +167,15 @@ public final class CodeSessions {
      */
     public CodeSessionsQueue queue() {
         return queue;
+    }
+
+    /**
+     * The {@code subagents} operations.
+     *
+     * @return the operations
+     */
+    public CodeSessionsSubagents subagents() {
+        return subagents;
     }
 
     /**
@@ -768,6 +797,110 @@ public final class CodeSessions {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
                 .options(requestOptions)
                 .returning(new TypeReference<List<AgentMode>>() {});
+    }
+
+    /**
+     * Upload one file into the session's sandbox, to refer to it in a prompt.
+     *
+     * <p>The request wakes a sleeping sandbox and waits up to two minutes for it to accept prompts;
+     * a sandbox still not ready is a 409 <code>SESSION_NOT_READY</code>, answered before the body
+     * is read, and the browser sends the file again.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param name the {@code name} required parameter
+     * @param body the request body
+     * @return the response body
+     */
+    public AttachmentRef createAttachment(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String name,
+            final Upload body) {
+        return createAttachment(
+                organizationId, harborId, sessionId, name, body, RequestOptions.none());
+    }
+
+    /**
+     * Upload one file into the session's sandbox, to refer to it in a prompt.
+     *
+     * <p>The request wakes a sleeping sandbox and waits up to two minutes for it to accept prompts;
+     * a sandbox still not ready is a 409 <code>SESSION_NOT_READY</code>, answered before the body
+     * is read, and the browser sends the file again.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param name the {@code name} required parameter
+     * @param body the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public AttachmentRef createAttachment(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String name,
+            final Upload body,
+            final RequestOptions requestOptions) {
+        return exchangeCreateAttachment(
+                        organizationId, harborId, sessionId, name, body, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<AttachmentRef> exchangeCreateAttachment(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String name,
+            final Upload body,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(sessionId, "session_id");
+        Objects.requireNonNull(name, "name");
+        Objects.requireNonNull(body, "body");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("code/sessions")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "session_id",
+                                        Utils.encodePathParam(
+                                                "session_id", sessionId, "simple", false)))
+                        .addPathSegments("attachments");
+        url.addQueryParameter("name", name);
+        return client.call("POST", url.build())
+                .body(body.toRequestBody("application/octet-stream"))
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "408",
+                        "409",
+                        "413",
+                        "429",
+                        "504")
+                .options(requestOptions)
+                .returning(AttachmentRef.class);
     }
 
     /**
@@ -1701,6 +1834,149 @@ public final class CodeSessions {
                 .returning(CodeSessionResponse.class);
     }
 
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param commandId the {@code command_id} path parameter
+     * @return the response body
+     */
+    public CodeCommandOutput retrieveShellOutput(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String commandId) {
+        return retrieveShellOutput(
+                organizationId,
+                harborId,
+                sessionId,
+                commandId,
+                CodeSessionsRetrieveShellOutputOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param commandId the {@code command_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public CodeCommandOutput retrieveShellOutput(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String commandId,
+            final CodeSessionsRetrieveShellOutputOptions options) {
+        return retrieveShellOutput(
+                organizationId, harborId, sessionId, commandId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param commandId the {@code command_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public CodeCommandOutput retrieveShellOutput(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String commandId,
+            final RequestOptions requestOptions) {
+        return retrieveShellOutput(
+                organizationId,
+                harborId,
+                sessionId,
+                commandId,
+                CodeSessionsRetrieveShellOutputOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param commandId the {@code command_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public CodeCommandOutput retrieveShellOutput(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String commandId,
+            final CodeSessionsRetrieveShellOutputOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeRetrieveShellOutput(
+                        organizationId, harborId, sessionId, commandId, options, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<CodeCommandOutput> exchangeRetrieveShellOutput(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String commandId,
+            final CodeSessionsRetrieveShellOutputOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(sessionId, "session_id");
+        Objects.requireNonNull(commandId, "command_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("code/sessions")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "session_id",
+                                        Utils.encodePathParam(
+                                                "session_id", sessionId, "simple", false)))
+                        .addPathSegments("shell")
+                        .addPathSegment(Utils.pathSegment("command_id", commandId))
+                        .addPathSegments("output");
+        Long value1 = options.cursor().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("cursor", Utils.serializeQueryParam(value1));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "409")
+                .options(requestOptions)
+                .returning(CodeCommandOutput.class);
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -1712,6 +1988,15 @@ public final class CodeSessions {
          */
         public CodeSessionsAccessAsks.WithRawResponse accessAsks() {
             return CodeSessions.this.accessAsks.withRawResponse();
+        }
+
+        /**
+         * The {@code background} operations.
+         *
+         * @return the operations
+         */
+        public CodeSessionsBackground.WithRawResponse background() {
+            return CodeSessions.this.background.withRawResponse();
         }
 
         /**
@@ -1766,6 +2051,15 @@ public final class CodeSessions {
          */
         public CodeSessionsQueue.WithRawResponse queue() {
             return CodeSessions.this.queue.withRawResponse();
+        }
+
+        /**
+         * The {@code subagents} operations.
+         *
+         * @return the operations
+         */
+        public CodeSessionsSubagents.WithRawResponse subagents() {
+            return CodeSessions.this.subagents.withRawResponse();
         }
 
         /**
@@ -2115,6 +2409,58 @@ public final class CodeSessions {
                 final RequestOptions requestOptions) {
             return CodeSessions.this
                     .exchangeListAgents(organizationId, harborId, sessionId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Upload one file into the session's sandbox, to refer to it in a prompt.
+         *
+         * <p>The request wakes a sleeping sandbox and waits up to two minutes for it to accept
+         * prompts; a sandbox still not ready is a 409 <code>SESSION_NOT_READY</code>, answered
+         * before the body is read, and the browser sends the file again.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param name the {@code name} required parameter
+         * @param body the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<AttachmentRef> createAttachment(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String name,
+                final Upload body) {
+            return createAttachment(
+                    organizationId, harborId, sessionId, name, body, RequestOptions.none());
+        }
+
+        /**
+         * Upload one file into the session's sandbox, to refer to it in a prompt.
+         *
+         * <p>The request wakes a sleeping sandbox and waits up to two minutes for it to accept
+         * prompts; a sandbox still not ready is a 409 <code>SESSION_NOT_READY</code>, answered
+         * before the body is read, and the browser sends the file again.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param name the {@code name} required parameter
+         * @param body the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<AttachmentRef> createAttachment(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String name,
+                final Upload body,
+                final RequestOptions requestOptions) {
+            return CodeSessions.this
+                    .exchangeCreateAttachment(
+                            organizationId, harborId, sessionId, name, body, requestOptions)
                     .sendRaw();
         }
 
@@ -2628,6 +2974,102 @@ public final class CodeSessions {
                 final RequestOptions requestOptions) {
             return CodeSessions.this
                     .exchangeRetry(organizationId, harborId, sessionId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param commandId the {@code command_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<CodeCommandOutput> retrieveShellOutput(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String commandId) {
+            return retrieveShellOutput(
+                    organizationId,
+                    harborId,
+                    sessionId,
+                    commandId,
+                    CodeSessionsRetrieveShellOutputOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param commandId the {@code command_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<CodeCommandOutput> retrieveShellOutput(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String commandId,
+                final CodeSessionsRetrieveShellOutputOptions options) {
+            return retrieveShellOutput(
+                    organizationId, harborId, sessionId, commandId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param commandId the {@code command_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<CodeCommandOutput> retrieveShellOutput(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String commandId,
+                final RequestOptions requestOptions) {
+            return retrieveShellOutput(
+                    organizationId,
+                    harborId,
+                    sessionId,
+                    commandId,
+                    CodeSessionsRetrieveShellOutputOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param commandId the {@code command_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<CodeCommandOutput> retrieveShellOutput(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String commandId,
+                final CodeSessionsRetrieveShellOutputOptions options,
+                final RequestOptions requestOptions) {
+            return CodeSessions.this
+                    .exchangeRetrieveShellOutput(
+                            organizationId, harborId, sessionId, commandId, options, requestOptions)
                     .sendRaw();
         }
     }

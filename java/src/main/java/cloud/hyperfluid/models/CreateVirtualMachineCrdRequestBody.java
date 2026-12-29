@@ -43,6 +43,10 @@ public final class CreateVirtualMachineCrdRequestBody {
     @JsonProperty("disk")
     private String disk;
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("image_key")
     private String imageKey;
 
@@ -94,6 +98,7 @@ public final class CreateVirtualMachineCrdRequestBody {
         this.description = builder.description;
         this.desktop = builder.desktop;
         this.disk = builder.disk;
+        this.egress = builder.egress;
         this.imageKey = builder.imageKey;
         this.imageSourceRef = builder.imageSourceRef;
         this.memory = builder.memory;
@@ -129,6 +134,7 @@ public final class CreateVirtualMachineCrdRequestBody {
         builder.description = description;
         builder.desktop = desktop;
         builder.disk = disk;
+        builder.egress = egress;
         builder.imageKey = imageKey;
         builder.imageSourceRef = imageSourceRef;
         builder.memory = memory;
@@ -155,7 +161,7 @@ public final class CreateVirtualMachineCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -179,6 +185,15 @@ public final class CreateVirtualMachineCrdRequestBody {
      */
     public String disk() {
         return Utils.required(disk, "disk");
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -209,8 +224,8 @@ public final class CreateVirtualMachineCrdRequestBody {
     }
 
     /**
-     * VM name, used as the CRD metadata.name and, with a <code>vm-</code> prefix, as the name of
-     * its in-environment Service. Must be a DNS label of at most 60 characters.
+     * VM name, a DNS label of at most 60 characters. With a <code>vm-</code> prefix, it is also the
+     * name the VM is reached by inside its environment.
      *
      * @return the value, never null
      */
@@ -230,9 +245,9 @@ public final class CreateVirtualMachineCrdRequestBody {
     }
 
     /**
-     * The placement group to run in (ADR-0070), <code>shared-pool</code> included. Absent takes the
-     * defaults, resolved by the platform when the VM is created and never written into the VM. A
-     * group that does not exist or that the organization may not use is refused with 422 <code>
+     * The placement group to run in, <code>shared-pool</code> included. Absent takes the defaults,
+     * resolved by the platform when the VM is created and never written into the VM. A group that
+     * does not exist or that the organization may not use is refused with 422 <code>
      * PLACEMENT_GROUP_NOT_USABLE</code>; a root disk that could only land on storage not serving
      * the group with 422 <code>STORAGE_NOT_SERVING</code>.
      *
@@ -243,9 +258,9 @@ public final class CreateVirtualMachineCrdRequestBody {
     }
 
     /**
-     * Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec, which
-     * reads as off. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while
-     * the platform keeps port forwarding off.
+     * Turn port forwarding on for this VM. Absent writes nothing into the spec, which reads as off.
+     * <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the platform
+     * keeps port forwarding off.
      *
      * @return the value, empty when unset or null
      */
@@ -274,7 +289,7 @@ public final class CreateVirtualMachineCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only).
+     * User-defined tags.
      *
      * @return the value, empty when unset
      */
@@ -333,6 +348,7 @@ public final class CreateVirtualMachineCrdRequestBody {
                 && Objects.equals(description, that.description)
                 && Objects.equals(desktop, that.desktop)
                 && Objects.equals(disk, that.disk)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(imageKey, that.imageKey)
                 && Objects.equals(imageSourceRef, that.imageSourceRef)
                 && Objects.equals(memory, that.memory)
@@ -355,6 +371,7 @@ public final class CreateVirtualMachineCrdRequestBody {
                 description,
                 desktop,
                 disk,
+                egress,
                 imageKey,
                 imageSourceRef,
                 memory,
@@ -381,6 +398,8 @@ public final class CreateVirtualMachineCrdRequestBody {
                 + desktop
                 + ", disk="
                 + disk
+                + ", egress="
+                + egress
                 + ", imageKey="
                 + imageKey
                 + ", imageSourceRef="
@@ -416,6 +435,7 @@ public final class CreateVirtualMachineCrdRequestBody {
         private JsonField<String> description = JsonField.missing();
         private JsonField<CreateVirtualMachineDesktopBody> desktop = JsonField.missing();
         private String disk;
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private String imageKey;
         private String imageSourceRef;
         private String memory;
@@ -444,7 +464,7 @@ public final class CreateVirtualMachineCrdRequestBody {
         }
 
         /**
-         * Optional description (DB-only).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -473,6 +493,17 @@ public final class CreateVirtualMachineCrdRequestBody {
          */
         public Builder disk(String disk) {
             this.disk = disk;
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -510,8 +541,8 @@ public final class CreateVirtualMachineCrdRequestBody {
         }
 
         /**
-         * VM name, used as the CRD metadata.name and, with a <code>vm-</code> prefix, as the name
-         * of its in-environment Service. Must be a DNS label of at most 60 characters.
+         * VM name, a DNS label of at most 60 characters. With a <code>vm-</code> prefix, it is also
+         * the name the VM is reached by inside its environment.
          *
          * @param name the value
          * @return this builder
@@ -551,9 +582,9 @@ public final class CreateVirtualMachineCrdRequestBody {
         }
 
         /**
-         * The placement group to run in (ADR-0070), <code>shared-pool</code> included. Absent takes
-         * the defaults, resolved by the platform when the VM is created and never written into the
-         * VM. A group that does not exist or that the organization may not use is refused with 422
+         * The placement group to run in, <code>shared-pool</code> included. Absent takes the
+         * defaults, resolved by the platform when the VM is created and never written into the VM.
+         * A group that does not exist or that the organization may not use is refused with 422
          * <code>PLACEMENT_GROUP_NOT_USABLE</code>; a root disk that could only land on storage not
          * serving the group with 422 <code>STORAGE_NOT_SERVING</code>.
          *
@@ -566,9 +597,9 @@ public final class CreateVirtualMachineCrdRequestBody {
         }
 
         /**
-         * Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec,
-         * which reads as off. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED
-         * </code> while the platform keeps port forwarding off.
+         * Turn port forwarding on for this VM. Absent writes nothing into the spec, which reads as
+         * off. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the
+         * platform keeps port forwarding off.
          *
          * @param portForward the value, null to send an explicit {@code null}
          * @return this builder
@@ -603,7 +634,7 @@ public final class CreateVirtualMachineCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only).
+         * User-defined tags.
          *
          * @param tags the value
          * @return this builder

@@ -22,15 +22,6 @@ import java.util.Optional;
 /**
  * SharePoint source configuration.
  *
- * <p>The connector authenticates as an Entra ID (Azure AD) **application**, not as a user: the
- * client-credentials grant against the tenant's token endpoint, exchanged for a Microsoft Graph
- * token. That is the only shape that survives an unattended nightly run, since it involves no
- * refresh token to expire and no user whose password rotation stops the pipeline.
- *
- * <p>The app registration needs the <code>Sites.Read.All</code> application permission with tenant
- * admin consent — or, better scoped, <code>Sites.Selected</code> plus a per-site grant on just the
- * libraries being ingested.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -119,11 +110,6 @@ public final class SharePointSourceConfig {
     /**
      * The application's client secret, as a literal.
      *
-     * <p>Optional, and mutually exclusive with <code>client_secret_secret</code>: exactly one of
-     * the two is required. Present at all only so a caller with no secret manager entry can still
-     * create a connector; the reference form is the one the console sends, and the only one that
-     * keeps the credential out of the pipeline document.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> clientSecret() {
@@ -162,10 +148,6 @@ public final class SharePointSourceConfig {
     /**
      * The site to read, as its browser URL: <code>https://contoso.sharepoint.com/sites/Documents
      * </code>.
-     *
-     * <p>Taken as a URL rather than a Graph site id because the URL is what a user can copy out of
-     * their address bar, and the id is what no one can find. The connector resolves one to the
-     * other at run time.
      *
      * @return the value, never null
      */
@@ -282,11 +264,6 @@ public final class SharePointSourceConfig {
         /**
          * The application's client secret, as a literal.
          *
-         * <p>Optional, and mutually exclusive with <code>client_secret_secret</code>: exactly one
-         * of the two is required. Present at all only so a caller with no secret manager entry can
-         * still create a connector; the reference form is the one the console sends, and the only
-         * one that keeps the credential out of the pipeline document.
-         *
          * @param clientSecret the value, null to send an explicit {@code null}
          * @return this builder
          */
@@ -333,10 +310,6 @@ public final class SharePointSourceConfig {
         /**
          * The site to read, as its browser URL: <code>
          * https://contoso.sharepoint.com/sites/Documents</code>.
-         *
-         * <p>Taken as a URL rather than a Graph site id because the URL is what a user can copy out
-         * of their address bar, and the id is what no one can find. The connector resolves one to
-         * the other at run time.
          *
          * @param siteUrl the value
          * @return this builder

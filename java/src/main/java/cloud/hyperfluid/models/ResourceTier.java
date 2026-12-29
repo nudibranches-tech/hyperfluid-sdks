@@ -12,24 +12,6 @@ import java.util.Objects;
 /**
  * Predefined resource tiers for container apps.
  *
- * <p>A tier sells ONE number — `entitlement_cpu_millis`, what the customer buys and is billed for
- * (ADR-0012 `requests × replicas`... except since #3628 the *billed* request is no longer the
- * *scheduled* request: see below). `request`/`limit`/`bonus` are all DERIVED from it via
- * [`CaasTierConfig`]'s ratios, never a hand-written per-tier pair:
- *
- * <p>```text vCPU sold = what the customer picks -&gt; quota, invoice request = reserved_ratio of
- * sold -&gt; scheduler, density limit = max(limit_ratio * sold, limit_floor_millis) -&gt; ceiling,
- * burst given away ```
- *
- * <p>The ratios are PLATFORM configuration ([`CaasTierConfig`]), not code — they were measured on
- * one cluster (chimera / `hyperfluid.cloud`) and must not silently apply to every deployment this
- * image ships to. Every method below that derives request/limit/bonus takes the deployment's
- * `CaasTierConfig` explicitly rather than reading a hardcoded constant.
- *
- * <p>Memory limits are always equal to memory requests — RAM does not get the ceiling's gift (it is
- * incompressible; granting headroom above the reservation would make the pod evictable under
- * pressure).
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

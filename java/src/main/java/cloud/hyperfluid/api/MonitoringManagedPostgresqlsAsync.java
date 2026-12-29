@@ -39,8 +39,7 @@ public final class MonitoringManagedPostgresqlsAsync {
     /**
      * Get historical logs for a managed PostgreSQL instance.
      *
-     * <p>Sensitive-line parity with the live SSE path: non-editor members get the same <code>
-     * is_sensitive_postgres_log</code> redaction the streaming endpoint applies.
+     * <p>Sensitive lines are redacted for members who are not editors, as in the live stream.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -58,8 +57,7 @@ public final class MonitoringManagedPostgresqlsAsync {
     /**
      * Get historical logs for a managed PostgreSQL instance.
      *
-     * <p>Sensitive-line parity with the live SSE path: non-editor members get the same <code>
-     * is_sensitive_postgres_log</code> redaction the streaming endpoint applies.
+     * <p>Sensitive lines are redacted for members who are not editors, as in the live stream.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -76,8 +74,7 @@ public final class MonitoringManagedPostgresqlsAsync {
     /**
      * Get historical logs for a managed PostgreSQL instance.
      *
-     * <p>Sensitive-line parity with the live SSE path: non-editor members get the same <code>
-     * is_sensitive_postgres_log</code> redaction the streaming endpoint applies.
+     * <p>Sensitive lines are redacted for members who are not editors, as in the live stream.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -96,8 +93,7 @@ public final class MonitoringManagedPostgresqlsAsync {
     /**
      * Get historical logs for a managed PostgreSQL instance.
      *
-     * <p>Sensitive-line parity with the live SSE path: non-editor members get the same <code>
-     * is_sensitive_postgres_log</code> redaction the streaming endpoint applies.
+     * <p>Sensitive lines are redacted for members who are not editors, as in the live stream.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -187,8 +183,7 @@ public final class MonitoringManagedPostgresqlsAsync {
         /**
          * Get historical logs for a managed PostgreSQL instance.
          *
-         * <p>Sensitive-line parity with the live SSE path: non-editor members get the same <code>
-         * is_sensitive_postgres_log</code> redaction the streaming endpoint applies.
+         * <p>Sensitive lines are redacted for members who are not editors, as in the live stream.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -206,8 +201,7 @@ public final class MonitoringManagedPostgresqlsAsync {
         /**
          * Get historical logs for a managed PostgreSQL instance.
          *
-         * <p>Sensitive-line parity with the live SSE path: non-editor members get the same <code>
-         * is_sensitive_postgres_log</code> redaction the streaming endpoint applies.
+         * <p>Sensitive lines are redacted for members who are not editors, as in the live stream.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -224,8 +218,7 @@ public final class MonitoringManagedPostgresqlsAsync {
         /**
          * Get historical logs for a managed PostgreSQL instance.
          *
-         * <p>Sensitive-line parity with the live SSE path: non-editor members get the same <code>
-         * is_sensitive_postgres_log</code> redaction the streaming endpoint applies.
+         * <p>Sensitive lines are redacted for members who are not editors, as in the live stream.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -246,8 +239,7 @@ public final class MonitoringManagedPostgresqlsAsync {
         /**
          * Get historical logs for a managed PostgreSQL instance.
          *
-         * <p>Sensitive-line parity with the live SSE path: non-editor members get the same <code>
-         * is_sensitive_postgres_log</code> redaction the streaming endpoint applies.
+         * <p>Sensitive lines are redacted for members who are not editors, as in the live stream.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter

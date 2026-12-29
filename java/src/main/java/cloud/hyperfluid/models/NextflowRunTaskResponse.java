@@ -22,7 +22,7 @@ import java.util.Optional;
 
 /**
  * One task pod of a <code>NextflowRun</code> - a pod <code>nf-k8s</code> created for one process
- * invocation, labelled with the run (ADR-0050 §3).
+ * invocation, labelled with the run.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -139,7 +139,7 @@ public final class NextflowRunTaskResponse {
 
     /**
      * Termination message, same fallback as <code>reason</code> (for <code>Unschedulable</code>,
-     * the scheduler's own message), capped at [<code>MAX_TASK_MESSAGE_BYTES</code>].
+     * the scheduler's own message), at most 1024 bytes.
      *
      * @return the value, empty when unset or null
      */
@@ -338,7 +338,7 @@ public final class NextflowRunTaskResponse {
 
         /**
          * Termination message, same fallback as <code>reason</code> (for <code>Unschedulable</code>
-         * , the scheduler's own message), capped at [<code>MAX_TASK_MESSAGE_BYTES</code>].
+         * , the scheduler's own message), at most 1024 bytes.
          *
          * @param message the value, null to send an explicit {@code null}
          * @return this builder

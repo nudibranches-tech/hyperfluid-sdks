@@ -109,7 +109,7 @@ public final class VirtualMachineNetworkResponse {
     }
 
     /**
-     * In-cluster DNS name of the Service, stable across restarts. Absent until the operator has
+     * In-cluster DNS name of the Service, stable across restarts. Absent until the platform has
      * reported it.
      *
      * @return the value, empty when unset or null
@@ -246,7 +246,7 @@ public final class VirtualMachineNetworkResponse {
         }
 
         /**
-         * In-cluster DNS name of the Service, stable across restarts. Absent until the operator has
+         * In-cluster DNS name of the Service, stable across restarts. Absent until the platform has
          * reported it.
          *
          * @param serviceHost the value, null to send an explicit {@code null}

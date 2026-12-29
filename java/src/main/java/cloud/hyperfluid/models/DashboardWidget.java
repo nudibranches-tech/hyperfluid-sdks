@@ -24,13 +24,7 @@ import java.util.UUID;
  * A widget takes its data from exactly one source (text widgets, which carry markdown only, from
  * none): - SQL: <code>data_dock_id</code> + <code>sql</code>, run through Bifrost as the viewer; -
  * app metrics: <code>container_app_id</code> + <code>promql</code>, run against the app's own
- * custom metrics through the tenant-scoped monitoring API (ADR-0051).
- *
- * <p>The source is a set of optional fields rather than a tagged enum so every widget already
- * stored in <code>dashboards.widgets</code> (top-level <code>data_dock_id</code> and <code>sql
- * </code>) deserialises untouched, with no migration and no <code>#[serde(untagged)]</code>
- * fallback. [<code>DashboardWidget::source</code>] gives the typed view; <code>spec.rs</code>
- * enforces "exactly one source" on save.
+ * custom metrics through the tenant-scoped monitoring API.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

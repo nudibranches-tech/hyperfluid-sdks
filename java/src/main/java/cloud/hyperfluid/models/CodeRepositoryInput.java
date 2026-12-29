@@ -100,7 +100,7 @@ public final class CodeRepositoryInput {
 
     /**
      * The working branch, created from <code>base_ref</code> when it does not exist yet; absent = a
-     * branch the operator generates. A git ref: letters, digits, <code>.</code>, <code>_</code>,
+     * branch the platform generates. A git ref: letters, digits, <code>.</code>, <code>_</code>,
      * <code>-</code> and <code>/</code>, at most 255 characters, not starting with <code>-</code>,
      * not holding <code>..</code>, not ending in <code>.lock</code> or <code>/</code>.
      *
@@ -234,7 +234,7 @@ public final class CodeRepositoryInput {
 
         /**
          * The working branch, created from <code>base_ref</code> when it does not exist yet; absent
-         * = a branch the operator generates. A git ref: letters, digits, <code>.</code>, <code>_
+         * = a branch the platform generates. A git ref: letters, digits, <code>.</code>, <code>_
          * </code>, <code>-</code> and <code>/</code>, at most 255 characters, not starting with
          * <code>-</code>, not holding <code>..</code>, not ending in <code>.lock</code> or <code>/
          * </code>.

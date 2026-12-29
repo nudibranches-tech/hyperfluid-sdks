@@ -14,10 +14,6 @@ import java.util.Objects;
  * </code>). A closed vocabulary: the repository maps each variant to a fixed <code>ORDER BY</code>
  * fragment, so caller input never reaches the SQL.
  *
- * <p>Only the two orders a statement reads sensibly in. Each line carries the balance it left
- * behind (<code>balance_after_micro_credits</code>, stored when the line was written), so the value
- * stays right in any order, but a running balance only reads as one in time order.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

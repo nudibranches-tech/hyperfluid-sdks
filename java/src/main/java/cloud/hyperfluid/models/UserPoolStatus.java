@@ -158,8 +158,7 @@ public final class UserPoolStatus {
     }
 
     /**
-     * Codes of the security rules the operator applied to the spec (<code>Restriction::code</code>
-     * ), for the console to explain.
+     * Codes of the security rules the platform applied to the spec.
      *
      * @return the value, empty when unset
      */
@@ -349,8 +348,7 @@ public final class UserPoolStatus {
         }
 
         /**
-         * Codes of the security rules the operator applied to the spec (<code>Restriction::code
-         * </code>), for the console to explain.
+         * Codes of the security rules the platform applied to the spec.
          *
          * @param restrictions the value
          * @return this builder

@@ -129,7 +129,7 @@ public final class DevWorkstationAuditStatus {
     }
 
     /**
-     * Days a record is kept. <code>None</code> when nothing is being recorded.
+     * Days a record is kept. Absent when nothing is being recorded.
      *
      * @return the value, empty when unset or null
      */
@@ -273,7 +273,7 @@ public final class DevWorkstationAuditStatus {
         }
 
         /**
-         * Days a record is kept. <code>None</code> when nothing is being recorded.
+         * Days a record is kept. Absent when nothing is being recorded.
          *
          * @param retentionDays the value, null to send an explicit {@code null}
          * @return this builder

@@ -22,10 +22,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A chat message in the stable shape the React panel renders. The BFF normalizes opencode's <code>
- * { info, parts }</code> envelope into this so the frontend never has to know opencode's wire
- * schema (and so an opencode upgrade can't silently reshape the chat). <code>content</code> stays
- * for a quick text-only render; <code>parts</code> carries the full ordered agentic stream.
+ * A chat message in the stable shape the React panel renders. <code>content</code> stays for a
+ * quick text-only render; <code>parts</code> carries the full ordered agentic stream.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -38,6 +36,10 @@ import java.util.Optional;
 public final class NormalizedMessage {
     @JsonProperty("completed")
     private Boolean completed;
+
+    @JsonProperty("completed_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> completedAt = JsonField.missing();
 
     @JsonProperty("content")
     private String content;
@@ -55,6 +57,9 @@ public final class NormalizedMessage {
 
     @JsonProperty("id")
     private String id;
+
+    @JsonProperty("interrupted")
+    private Boolean interrupted;
 
     @JsonProperty("parts")
     private List<MessagePart> parts;
@@ -79,11 +84,13 @@ public final class NormalizedMessage {
 
     private NormalizedMessage(Builder builder) {
         this.completed = builder.completed;
+        this.completedAt = builder.completedAt;
         this.content = builder.content;
         this.cost = builder.cost;
         this.createdAt = builder.createdAt;
         this.error = builder.error;
         this.id = builder.id;
+        this.interrupted = builder.interrupted;
         this.parts = Utils.copyList(builder.parts);
         this.retry = builder.retry;
         this.role = builder.role;
@@ -109,11 +116,13 @@ public final class NormalizedMessage {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.completed = completed;
+        builder.completedAt = completedAt;
         builder.content = content;
         builder.cost = cost;
         builder.createdAt = createdAt;
         builder.error = error;
         builder.id = id;
+        builder.interrupted = interrupted;
         builder.parts = Utils.mutableList(parts);
         builder.retry = retry;
         builder.role = role;
@@ -133,6 +142,15 @@ public final class NormalizedMessage {
      */
     public Boolean completed() {
         return Utils.required(completed, "completed");
+    }
+
+    /**
+     * ISO-8601 time the message was finished, once it is.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> completedAt() {
+        return completedAt.asOptional();
     }
 
     /**
@@ -181,6 +199,15 @@ public final class NormalizedMessage {
      */
     public String id() {
         return Utils.required(id, "id");
+    }
+
+    /**
+     * The user stopped the turn while this message was written.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> interrupted() {
+        return Optional.ofNullable(interrupted);
     }
 
     /**
@@ -257,11 +284,13 @@ public final class NormalizedMessage {
         }
         NormalizedMessage that = (NormalizedMessage) o;
         return Objects.equals(completed, that.completed)
+                && Objects.equals(completedAt, that.completedAt)
                 && Objects.equals(content, that.content)
                 && Objects.equals(cost, that.cost)
                 && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(error, that.error)
                 && Objects.equals(id, that.id)
+                && Objects.equals(interrupted, that.interrupted)
                 && Objects.equals(parts, that.parts)
                 && Objects.equals(retry, that.retry)
                 && Objects.equals(role, that.role)
@@ -274,11 +303,13 @@ public final class NormalizedMessage {
     public int hashCode() {
         return Objects.hash(
                 completed,
+                completedAt,
                 content,
                 cost,
                 createdAt,
                 error,
                 id,
+                interrupted,
                 parts,
                 retry,
                 role,
@@ -292,6 +323,8 @@ public final class NormalizedMessage {
         return "NormalizedMessage{"
                 + "completed="
                 + completed
+                + ", completedAt="
+                + completedAt
                 + ", content="
                 + content
                 + ", cost="
@@ -302,6 +335,8 @@ public final class NormalizedMessage {
                 + error
                 + ", id="
                 + id
+                + ", interrupted="
+                + interrupted
                 + ", parts="
                 + parts
                 + ", retry="
@@ -320,11 +355,13 @@ public final class NormalizedMessage {
     /** Builds {@link NormalizedMessage}. */
     public static final class Builder {
         private Boolean completed;
+        private JsonField<String> completedAt = JsonField.missing();
         private String content;
         private JsonField<Double> cost = JsonField.missing();
         private String createdAt;
         private JsonField<String> error = JsonField.missing();
         private String id;
+        private Boolean interrupted;
         private List<MessagePart> parts;
         private JsonField<MessageRetry> retry = JsonField.missing();
         private MessageRole role;
@@ -345,6 +382,17 @@ public final class NormalizedMessage {
          */
         public Builder completed(Boolean completed) {
             this.completed = completed;
+            return this;
+        }
+
+        /**
+         * ISO-8601 time the message was finished, once it is.
+         *
+         * @param completedAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder completedAt(String completedAt) {
+            this.completedAt = JsonField.ofNullable(completedAt);
             return this;
         }
 
@@ -403,6 +451,17 @@ public final class NormalizedMessage {
          */
         public Builder id(String id) {
             this.id = id;
+            return this;
+        }
+
+        /**
+         * The user stopped the turn while this message was written.
+         *
+         * @param interrupted the value
+         * @return this builder
+         */
+        public Builder interrupted(Boolean interrupted) {
+            this.interrupted = interrupted;
             return this;
         }
 

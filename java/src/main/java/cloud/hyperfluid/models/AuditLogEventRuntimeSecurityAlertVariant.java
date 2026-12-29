@@ -18,13 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A runtime-security detection fired on a node. Emitted by Falco and ingested through the internal
- * runtime-security router.
- *
- * <p>Attribution is best-effort: the enclosing request's <code>organization_id</code> is <code>None
- * </code> for platform namespaces and for anything the namespace-label resolver could not place.
- * Those are surfaced as "unattributed", never silently dropped — see <code>
- * runtime_security::attribution</code>.
+ * A runtime-security detection fired on a node.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A product whose workloads are placed. The wire form is the variant name (PascalCase, no <code>
- * rename_all</code>), like <code>VolumeProduct</code>.
+ * A product whose workloads are placed.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

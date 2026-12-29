@@ -14,6 +14,7 @@ public final class PipelinesListOptions {
     private final Long page;
     private final Long limit;
     private final String search;
+    private final String name;
     private final PipelineStatusFilter status;
     private final UUID harborId;
     private final PipelineSort sort;
@@ -23,6 +24,7 @@ public final class PipelinesListOptions {
         this.page = builder.page;
         this.limit = builder.limit;
         this.search = builder.search;
+        this.name = builder.name;
         this.status = builder.status;
         this.harborId = builder.harborId;
         this.sort = builder.sort;
@@ -57,6 +59,7 @@ public final class PipelinesListOptions {
         builder.page = page;
         builder.limit = limit;
         builder.search = search;
+        builder.name = name;
         builder.status = status;
         builder.harborId = harborId;
         builder.sort = sort;
@@ -89,6 +92,16 @@ public final class PipelinesListOptions {
      */
     public Optional<String> search() {
         return Optional.ofNullable(search);
+    }
+
+    /**
+     * Exact, case-sensitive match on the pipeline name. Pipelines of two harbors may share a name:
+     * add <code>harbor_id</code> to name one of them. Absent matches every name.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<String> name() {
+        return Optional.ofNullable(name);
     }
 
     /**
@@ -143,6 +156,7 @@ public final class PipelinesListOptions {
         return Objects.equals(page, that.page)
                 && Objects.equals(limit, that.limit)
                 && Objects.equals(search, that.search)
+                && Objects.equals(name, that.name)
                 && Objects.equals(status, that.status)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(sort, that.sort)
@@ -151,7 +165,7 @@ public final class PipelinesListOptions {
 
     @Override
     public int hashCode() {
-        return Objects.hash(page, limit, search, status, harborId, sort, dir);
+        return Objects.hash(page, limit, search, name, status, harborId, sort, dir);
     }
 
     @Override
@@ -163,6 +177,8 @@ public final class PipelinesListOptions {
                 + limit
                 + ", search="
                 + search
+                + ", name="
+                + name
                 + ", status="
                 + status
                 + ", harborId="
@@ -179,6 +195,7 @@ public final class PipelinesListOptions {
         private Long page;
         private Long limit;
         private String search;
+        private String name;
         private PipelineStatusFilter status;
         private UUID harborId;
         private PipelineSort sort;
@@ -216,6 +233,18 @@ public final class PipelinesListOptions {
          */
         public Builder search(String search) {
             this.search = search;
+            return this;
+        }
+
+        /**
+         * Exact, case-sensitive match on the pipeline name. Pipelines of two harbors may share a
+         * name: add <code>harbor_id</code> to name one of them. Absent matches every name.
+         *
+         * @param name the value, null to leave it out
+         * @return this builder
+         */
+        public Builder name(String name) {
+            this.name = name;
             return this;
         }
 

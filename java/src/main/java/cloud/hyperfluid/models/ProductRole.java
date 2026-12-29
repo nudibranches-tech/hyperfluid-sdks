@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A responsibility on a node (ADR-0060 D13.6). The defaults keep who answers today: the owner team
- * holds every role but architect, which the steward team holds when there is one.
+ * A responsibility on a node. The defaults keep who answers today: the owner team holds every role
+ * but architect, which the steward team holds when there is one.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

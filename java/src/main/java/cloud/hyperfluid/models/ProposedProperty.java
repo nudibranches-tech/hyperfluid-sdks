@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * One proposed [<code>PropertyDefinition</code>] on a [<code>ProposedObjectType</code>].
+ * One proposed <code>PropertyDefinition</code> on a <code>ProposedObjectType</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -105,9 +105,8 @@ public final class ProposedProperty {
     }
 
     /**
-     * One of string|integer|double|boolean|date|timestamp (open-ended like [<code>
-     * PropertyDefinition::data_type</code>] — not validated against a closed set, since the
-     * vocabulary is free-form by design).
+     * One of string|integer|double|boolean|date|timestamp. Other values are accepted: the list is
+     * not closed.
      *
      * @return the value, never null
      */
@@ -258,9 +257,8 @@ public final class ProposedProperty {
         }
 
         /**
-         * One of string|integer|double|boolean|date|timestamp (open-ended like [<code>
-         * PropertyDefinition::data_type</code>] — not validated against a closed set, since the
-         * vocabulary is free-form by design).
+         * One of string|integer|double|boolean|date|timestamp. Other values are accepted: the list
+         * is not closed.
          *
          * @param dataType the value
          * @return this builder

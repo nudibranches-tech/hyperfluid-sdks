@@ -20,7 +20,7 @@ import java.util.Objects;
 
 /**
  * What an archive a database wrote before its current one can restore, kept until <code>expires_at
- * </code> (ADR-0047 D8).
+ * </code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

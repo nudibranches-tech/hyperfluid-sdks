@@ -23,15 +23,6 @@ import java.util.UUID;
 /**
  * Audit payload for one command line submitted in a workstation terminal.
  *
- * <p>METADATA ONLY, and that is a deliberate contract rather than a limitation to be lifted
- * quietly. There is no field for the command text, so no defect in the capture path can put a
- * password into an audit record. See <code>domain::workstation_audit::terminal_capture</code> for
- * why the previous, content-carrying design was withdrawn, and ADR-0045 D2 for the shell-hook
- * mechanism that is the supported route to content.
- *
- * <p>What a reviewer gets: who was at a terminal, when, in which session, and at what volume. What
- * they do not get: what was run. Do not describe this event as a command history.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -137,7 +128,7 @@ public final class WorkstationTerminalCommandLog {
     }
 
     /**
-     * The terminal WebSocket this line arrived on. See [<code>Self::sequence</code>].
+     * The terminal WebSocket this line arrived on. See <code>sequence</code>.
      *
      * @return the value, never null
      */
@@ -146,7 +137,7 @@ public final class WorkstationTerminalCommandLog {
     }
 
     /**
-     * See [<code>WorkstationAgentRequestLog::resource_id</code>].
+     * Id of the workstation.
      *
      * @return the value, never null
      */
@@ -157,10 +148,6 @@ public final class WorkstationTerminalCommandLog {
     /**
      * Position of this line within one WebSocket connection, from 1.
      *
-     * <p>Scoped to <code>connection_id</code>, not to the tmux session: a tmux session outlives its
-     * sockets, so a sequence restarting at 1 is a reconnect and not a gap. Without the pair, a
-     * reviewer cannot tell those apart.
-     *
      * @return the value, never null
      */
     public Long sequence() {
@@ -168,7 +155,7 @@ public final class WorkstationTerminalCommandLog {
     }
 
     /**
-     * tmux session the line was typed into; <code>None</code> for a plain login shell.
+     * tmux session the line was typed into; absent for a plain login shell.
      *
      * @return the value, empty when unset or null
      */
@@ -325,7 +312,7 @@ public final class WorkstationTerminalCommandLog {
         }
 
         /**
-         * The terminal WebSocket this line arrived on. See [<code>Self::sequence</code>].
+         * The terminal WebSocket this line arrived on. See <code>sequence</code>.
          *
          * @param connectionId the value
          * @return this builder
@@ -336,7 +323,7 @@ public final class WorkstationTerminalCommandLog {
         }
 
         /**
-         * See [<code>WorkstationAgentRequestLog::resource_id</code>].
+         * Id of the workstation.
          *
          * @param resourceId the value
          * @return this builder
@@ -349,10 +336,6 @@ public final class WorkstationTerminalCommandLog {
         /**
          * Position of this line within one WebSocket connection, from 1.
          *
-         * <p>Scoped to <code>connection_id</code>, not to the tmux session: a tmux session outlives
-         * its sockets, so a sequence restarting at 1 is a reconnect and not a gap. Without the
-         * pair, a reviewer cannot tell those apart.
-         *
          * @param sequence the value
          * @return this builder
          */
@@ -362,7 +345,7 @@ public final class WorkstationTerminalCommandLog {
         }
 
         /**
-         * tmux session the line was typed into; <code>None</code> for a plain login shell.
+         * tmux session the line was typed into; absent for a plain login shell.
          *
          * @param tmuxSession the value, null to send an explicit {@code null}
          * @return this builder

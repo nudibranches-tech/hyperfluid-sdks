@@ -4,9 +4,11 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.AgentMode;
+import cloud.hyperfluid.models.AttachmentRef;
 import cloud.hyperfluid.models.AuthorizePreviewResponse;
 import cloud.hyperfluid.models.CodeAbortResponse;
 import cloud.hyperfluid.models.CodeChanges;
+import cloud.hyperfluid.models.CodeCommandOutput;
 import cloud.hyperfluid.models.CodeContextUsage;
 import cloud.hyperfluid.models.CodePullRequestRequest;
 import cloud.hyperfluid.models.CodePullRequestResponse;
@@ -19,6 +21,7 @@ import cloud.hyperfluid.models.CreateCodeSessionRequest;
 import cloud.hyperfluid.models.ForkCodeSessionRequest;
 import cloud.hyperfluid.models.PreviewPortsResponse;
 import cloud.hyperfluid.models.UpdateCodeSessionRequest;
+import cloud.hyperfluid.streaming.Upload;
 
 import java.util.List;
 import java.util.UUID;
@@ -34,6 +37,8 @@ public final class CodeSessionsAsync {
 
     private final CodeSessionsAccessAsksAsync accessAsks;
 
+    private final CodeSessionsBackgroundAsync background;
+
     private final CodeSessionsByNameAsync byName;
 
     private final CodeSessionsFilesAsync files;
@@ -46,6 +51,8 @@ public final class CodeSessionsAsync {
 
     private final CodeSessionsQueueAsync queue;
 
+    private final CodeSessionsSubagentsAsync subagents;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -56,6 +63,8 @@ public final class CodeSessionsAsync {
         this.withRawResponse = new WithRawResponse();
 
         this.accessAsks = new CodeSessionsAccessAsksAsync(sync.accessAsks());
+
+        this.background = new CodeSessionsBackgroundAsync(sync.background());
 
         this.byName = new CodeSessionsByNameAsync(sync.byName());
 
@@ -68,6 +77,8 @@ public final class CodeSessionsAsync {
         this.questions = new CodeSessionsQuestionsAsync(sync.questions());
 
         this.queue = new CodeSessionsQueueAsync(sync.queue());
+
+        this.subagents = new CodeSessionsSubagentsAsync(sync.subagents());
     }
 
     /**
@@ -86,6 +97,15 @@ public final class CodeSessionsAsync {
      */
     public CodeSessionsAccessAsksAsync accessAsks() {
         return accessAsks;
+    }
+
+    /**
+     * The {@code background} operations.
+     *
+     * @return the operations
+     */
+    public CodeSessionsBackgroundAsync background() {
+        return background;
     }
 
     /**
@@ -140,6 +160,15 @@ public final class CodeSessionsAsync {
      */
     public CodeSessionsQueueAsync queue() {
         return queue;
+    }
+
+    /**
+     * The {@code subagents} operations.
+     *
+     * @return the operations
+     */
+    public CodeSessionsSubagentsAsync subagents() {
+        return subagents;
     }
 
     /**
@@ -476,6 +505,57 @@ public final class CodeSessionsAsync {
             final UUID sessionId,
             final RequestOptions requestOptions) {
         return sync.exchangeListAgents(organizationId, harborId, sessionId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * Upload one file into the session's sandbox, to refer to it in a prompt.
+     *
+     * <p>The request wakes a sleeping sandbox and waits up to two minutes for it to accept prompts;
+     * a sandbox still not ready is a 409 <code>SESSION_NOT_READY</code>, answered before the body
+     * is read, and the browser sends the file again.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param name the {@code name} required parameter
+     * @param body the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<AttachmentRef> createAttachment(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String name,
+            final Upload body) {
+        return createAttachment(
+                organizationId, harborId, sessionId, name, body, RequestOptions.none());
+    }
+
+    /**
+     * Upload one file into the session's sandbox, to refer to it in a prompt.
+     *
+     * <p>The request wakes a sleeping sandbox and waits up to two minutes for it to accept prompts;
+     * a sandbox still not ready is a 409 <code>SESSION_NOT_READY</code>, answered before the body
+     * is read, and the browser sends the file again.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param name the {@code name} required parameter
+     * @param body the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<AttachmentRef> createAttachment(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String name,
+            final Upload body,
+            final RequestOptions requestOptions) {
+        return sync.exchangeCreateAttachment(
+                        organizationId, harborId, sessionId, name, body, requestOptions)
                 .sendAsync();
     }
 
@@ -963,6 +1043,101 @@ public final class CodeSessionsAsync {
         return sync.exchangeRetry(organizationId, harborId, sessionId, requestOptions).sendAsync();
     }
 
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param commandId the {@code command_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<CodeCommandOutput> retrieveShellOutput(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String commandId) {
+        return retrieveShellOutput(
+                organizationId,
+                harborId,
+                sessionId,
+                commandId,
+                CodeSessionsRetrieveShellOutputOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param commandId the {@code command_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<CodeCommandOutput> retrieveShellOutput(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String commandId,
+            final CodeSessionsRetrieveShellOutputOptions options) {
+        return retrieveShellOutput(
+                organizationId, harborId, sessionId, commandId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param commandId the {@code command_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<CodeCommandOutput> retrieveShellOutput(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String commandId,
+            final RequestOptions requestOptions) {
+        return retrieveShellOutput(
+                organizationId,
+                harborId,
+                sessionId,
+                commandId,
+                CodeSessionsRetrieveShellOutputOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param commandId the {@code command_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<CodeCommandOutput> retrieveShellOutput(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final String commandId,
+            final CodeSessionsRetrieveShellOutputOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveShellOutput(
+                        organizationId, harborId, sessionId, commandId, options, requestOptions)
+                .sendAsync();
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -974,6 +1149,15 @@ public final class CodeSessionsAsync {
          */
         public CodeSessionsAccessAsksAsync.WithRawResponse accessAsks() {
             return CodeSessionsAsync.this.accessAsks.withRawResponse();
+        }
+
+        /**
+         * The {@code background} operations.
+         *
+         * @return the operations
+         */
+        public CodeSessionsBackgroundAsync.WithRawResponse background() {
+            return CodeSessionsAsync.this.background.withRawResponse();
         }
 
         /**
@@ -1028,6 +1212,15 @@ public final class CodeSessionsAsync {
          */
         public CodeSessionsQueueAsync.WithRawResponse queue() {
             return CodeSessionsAsync.this.queue.withRawResponse();
+        }
+
+        /**
+         * The {@code subagents} operations.
+         *
+         * @return the operations
+         */
+        public CodeSessionsSubagentsAsync.WithRawResponse subagents() {
+            return CodeSessionsAsync.this.subagents.withRawResponse();
         }
 
         /**
@@ -1373,6 +1566,57 @@ public final class CodeSessionsAsync {
                 final UUID sessionId,
                 final RequestOptions requestOptions) {
             return sync.exchangeListAgents(organizationId, harborId, sessionId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Upload one file into the session's sandbox, to refer to it in a prompt.
+         *
+         * <p>The request wakes a sleeping sandbox and waits up to two minutes for it to accept
+         * prompts; a sandbox still not ready is a 409 <code>SESSION_NOT_READY</code>, answered
+         * before the body is read, and the browser sends the file again.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param name the {@code name} required parameter
+         * @param body the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AttachmentRef>> createAttachment(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String name,
+                final Upload body) {
+            return createAttachment(
+                    organizationId, harborId, sessionId, name, body, RequestOptions.none());
+        }
+
+        /**
+         * Upload one file into the session's sandbox, to refer to it in a prompt.
+         *
+         * <p>The request wakes a sleeping sandbox and waits up to two minutes for it to accept
+         * prompts; a sandbox still not ready is a 409 <code>SESSION_NOT_READY</code>, answered
+         * before the body is read, and the browser sends the file again.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param name the {@code name} required parameter
+         * @param body the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AttachmentRef>> createAttachment(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String name,
+                final Upload body,
+                final RequestOptions requestOptions) {
+            return sync.exchangeCreateAttachment(
+                            organizationId, harborId, sessionId, name, body, requestOptions)
                     .sendRawAsync();
         }
 
@@ -1875,6 +2119,101 @@ public final class CodeSessionsAsync {
                 final UUID sessionId,
                 final RequestOptions requestOptions) {
             return sync.exchangeRetry(organizationId, harborId, sessionId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param commandId the {@code command_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<CodeCommandOutput>> retrieveShellOutput(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String commandId) {
+            return retrieveShellOutput(
+                    organizationId,
+                    harborId,
+                    sessionId,
+                    commandId,
+                    CodeSessionsRetrieveShellOutputOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param commandId the {@code command_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<CodeCommandOutput>> retrieveShellOutput(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String commandId,
+                final CodeSessionsRetrieveShellOutputOptions options) {
+            return retrieveShellOutput(
+                    organizationId, harborId, sessionId, commandId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param commandId the {@code command_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<CodeCommandOutput>> retrieveShellOutput(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String commandId,
+                final RequestOptions requestOptions) {
+            return retrieveShellOutput(
+                    organizationId,
+                    harborId,
+                    sessionId,
+                    commandId,
+                    CodeSessionsRetrieveShellOutputOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param commandId the {@code command_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<CodeCommandOutput>> retrieveShellOutput(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final String commandId,
+                final CodeSessionsRetrieveShellOutputOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveShellOutput(
+                            organizationId, harborId, sessionId, commandId, options, requestOptions)
                     .sendRawAsync();
         }
     }

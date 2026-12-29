@@ -22,8 +22,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * An organization is a collection of [Users](super::user::User) and
- * [DataDocks](super::datadock::DataDock)
+ * An organization: a collection of users and data docks.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -104,11 +103,7 @@ public final class Org {
     }
 
     /**
-     * External HTTPS S3 endpoint for this org's shared object storage — s0's own external endpoint
-     * (<code>https://&lt;slug&gt;.s3-gateway.&lt;domain&gt;</code>), set by the operator's
-     * OrgStorage reconciler once it is published. <code>None</code> until provisioned. Never RGW's
-     * (ADR-0048 Amendment 1 / decommission PR 7, decision 7, 2026-09-30: RGW has no external
-     * endpoint at all any more).
+     * External HTTPS S3 endpoint of the organization's object storage. Absent until provisioned.
      *
      * @return the value, empty when unset or null
      */
@@ -126,11 +121,10 @@ public final class Org {
     }
 
     /**
-     * Per-organization logs retention, in days (ADR-0020). A query-time visibility clamp: the
-     * console never surfaces logs older than this to the org's members. <code>None</code> = no
-     * org-specific clamp (the org sees the full global window). When set, the valid range is <code>
-     * 1..=30</code> (the global vlsingle disk retention, which stays global regardless of this
-     * setting).
+     * Per-organization logs retention, in days. A query-time visibility clamp: the console never
+     * surfaces logs older than this to the org's members. Absent = no org-specific clamp (the org
+     * sees the full global window). When set, the valid range is <code>1..=30</code> (the global
+     * vlsingle disk retention, which stays global regardless of this setting).
      *
      * @return the value, empty when unset or null
      */
@@ -249,11 +243,8 @@ public final class Org {
         }
 
         /**
-         * External HTTPS S3 endpoint for this org's shared object storage — s0's own external
-         * endpoint (<code>https://&lt;slug&gt;.s3-gateway.&lt;domain&gt;</code>), set by the
-         * operator's OrgStorage reconciler once it is published. <code>None</code> until
-         * provisioned. Never RGW's (ADR-0048 Amendment 1 / decommission PR 7, decision 7,
-         * 2026-09-30: RGW has no external endpoint at all any more).
+         * External HTTPS S3 endpoint of the organization's object storage. Absent until
+         * provisioned.
          *
          * @param externalS3Endpoint the value, null to send an explicit {@code null}
          * @return this builder
@@ -275,11 +266,10 @@ public final class Org {
         }
 
         /**
-         * Per-organization logs retention, in days (ADR-0020). A query-time visibility clamp: the
-         * console never surfaces logs older than this to the org's members. <code>None</code> = no
-         * org-specific clamp (the org sees the full global window). When set, the valid range is
-         * <code>1..=30</code> (the global vlsingle disk retention, which stays global regardless of
-         * this setting).
+         * Per-organization logs retention, in days. A query-time visibility clamp: the console
+         * never surfaces logs older than this to the org's members. Absent = no org-specific clamp
+         * (the org sees the full global window). When set, the valid range is <code>1..=30</code>
+         * (the global vlsingle disk retention, which stays global regardless of this setting).
          *
          * @param logsRetentionDays the value, null to send an explicit {@code null}
          * @return this builder

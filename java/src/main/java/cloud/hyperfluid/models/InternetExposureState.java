@@ -10,15 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Where a Data Dock's Trino stands between the exposure its spec asks for and the one the operator
+ * Where a Data Dock's Trino stands between the exposure its spec asks for and the one the platform
  * has actually enforced.
- *
- * <p>The distinction is the whole point: the Trino strategy provisions a Keycloak service account,
- * writes to the secret store, calls the console API three times and applies the
- * OPA/coordinator/worker objects BEFORE it reaches the ingress-prune step, and the status is only
- * written once the whole pass succeeds — so a spec that says "private" can sit in front of a live
- * public Ingress indefinitely if any of that fails. A reader that only looks at the spec would
- * announce a security posture nobody has verified.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

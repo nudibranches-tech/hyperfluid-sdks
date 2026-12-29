@@ -141,8 +141,8 @@ public final class CreditLedgerLine {
     }
 
     /**
-     * Who authorised it. <code>None</code> for machine-written spend lines, which are attributed by
-     * principal instead.
+     * Who authorised it. Absent for machine-written spend lines, which are attributed by principal
+     * instead.
      *
      * @return the value, empty when unset or null
      */
@@ -160,8 +160,7 @@ public final class CreditLedgerLine {
     }
 
     /**
-     * Seconds of audio a transcription debit paid for (ADR-0075). <code>None</code> on every other
-     * line.
+     * Seconds of audio a transcription debit paid for. Absent on every other line.
      *
      * @return the value, empty when unset or null
      */
@@ -197,8 +196,8 @@ public final class CreditLedgerLine {
     }
 
     /**
-     * Decisions a decision-model debit paid for (decision-models.md section 7). <code>None</code>
-     * on every other line.
+     * Decisions a decision-model debit paid for (decision-models.md section 7). Absent on every
+     * other line.
      *
      * @return the value, empty when unset or null
      */
@@ -391,8 +390,8 @@ public final class CreditLedgerLine {
         private Builder() {}
 
         /**
-         * Who authorised it. <code>None</code> for machine-written spend lines, which are
-         * attributed by principal instead.
+         * Who authorised it. Absent for machine-written spend lines, which are attributed by
+         * principal instead.
          *
          * @param actor the value, null to send an explicit {@code null}
          * @return this builder
@@ -414,8 +413,7 @@ public final class CreditLedgerLine {
         }
 
         /**
-         * Seconds of audio a transcription debit paid for (ADR-0075). <code>None</code> on every
-         * other line.
+         * Seconds of audio a transcription debit paid for. Absent on every other line.
          *
          * @param audioSeconds the value, null to send an explicit {@code null}
          * @return this builder
@@ -459,8 +457,8 @@ public final class CreditLedgerLine {
         }
 
         /**
-         * Decisions a decision-model debit paid for (decision-models.md section 7). <code>None
-         * </code> on every other line.
+         * Decisions a decision-model debit paid for (decision-models.md section 7). Absent on every
+         * other line.
          *
          * @param decisions the value, null to send an explicit {@code null}
          * @return this builder

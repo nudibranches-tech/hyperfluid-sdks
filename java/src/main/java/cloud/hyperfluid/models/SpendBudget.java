@@ -103,7 +103,7 @@ public final class SpendBudget {
     }
 
     /**
-     * <code>None</code> for the organization-wide ceiling.
+     * Absent for the organization-wide ceiling.
      *
      * @return the value, empty when unset or null
      */
@@ -266,7 +266,7 @@ public final class SpendBudget {
         private Builder() {}
 
         /**
-         * <code>None</code> for the organization-wide ceiling.
+         * Absent for the organization-wide ceiling.
          *
          * @param apiKeyId the value, null to send an explicit {@code null}
          * @return this builder

@@ -18,10 +18,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Explicit CPU + memory for a "custom" flavor (#4275) — the alternative to <code>resource_tier
- * </code> for a customer whose workload sits between two catalog tiers. Mutually exclusive with
- * <code>resource_tier</code> on the request body: a request setting both is rejected by [<code>
- * resolve_resource_requirements</code>].
+ * Explicit CPU + memory for a "custom" flavor — the alternative to <code>resource_tier</code> for a
+ * customer whose workload sits between two catalog tiers. Mutually exclusive with <code>
+ * resource_tier</code>: a request setting both is refused.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -71,10 +70,8 @@ public final class CustomResourceInput {
     }
 
     /**
-     * Sold/billed CPU entitlement, in millicores. Bounded by [<code>CUSTOM_CPU_MILLIS_MIN</code>
-     * ]..=[<code>CUSTOM_CPU_MILLIS_MAX</code>] — the same span the tier catalog itself covers.
-     * Request and limit are derived from this value exactly like a tier's sold number (see [<code>
-     * custom_resource_requirements</code>]).
+     * Sold/billed CPU entitlement, in millicores. From 50 to 8000. The request and the limit are
+     * derived from it, as for a tier.
      *
      * @return the value, never null
      */
@@ -83,8 +80,7 @@ public final class CustomResourceInput {
     }
 
     /**
-     * Memory, in MiB. Bounded by [<code>CUSTOM_MEMORY_MIB_MIN</code>]..=[<code>
-     * CUSTOM_MEMORY_MIB_MAX</code>]. Request and limit are both set to this value — memory never
+     * Memory, in MiB. From 64 to 8192. Request and limit are both set to this value — memory never
      * gets a burst ceiling, the same rule every tier follows.
      *
      * @return the value, never null
@@ -152,10 +148,8 @@ public final class CustomResourceInput {
         private Builder() {}
 
         /**
-         * Sold/billed CPU entitlement, in millicores. Bounded by [<code>CUSTOM_CPU_MILLIS_MIN
-         * </code>]..=[<code>CUSTOM_CPU_MILLIS_MAX</code>] — the same span the tier catalog itself
-         * covers. Request and limit are derived from this value exactly like a tier's sold number
-         * (see [<code>custom_resource_requirements</code>]).
+         * Sold/billed CPU entitlement, in millicores. From 50 to 8000. The request and the limit
+         * are derived from it, as for a tier.
          *
          * @param cpuMillis the value
          * @return this builder
@@ -166,8 +160,7 @@ public final class CustomResourceInput {
         }
 
         /**
-         * Memory, in MiB. Bounded by [<code>CUSTOM_MEMORY_MIB_MIN</code>]..=[<code>
-         * CUSTOM_MEMORY_MIB_MAX</code>]. Request and limit are both set to this value — memory
+         * Memory, in MiB. From 64 to 8192. Request and limit are both set to this value — memory
          * never gets a burst ceiling, the same rule every tier follows.
          *
          * @param memoryMib the value

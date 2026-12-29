@@ -3,6 +3,7 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
+import cloud.hyperfluid.models.BucketObjectDetails;
 import cloud.hyperfluid.models.BucketObjectListing;
 import cloud.hyperfluid.models.DeletePrefixResult;
 import cloud.hyperfluid.streaming.BinaryResponse;
@@ -137,7 +138,38 @@ public final class BucketsObjectsAsync {
     }
 
     /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param key the {@code key} required parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<BucketObjectDetails> listDetails(
+            final UUID harborId, final String bucketName, final String key) {
+        return listDetails(harborId, bucketName, key, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param key the {@code key} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<BucketObjectDetails> listDetails(
+            final UUID harborId,
+            final String bucketName,
+            final String key,
+            final RequestOptions requestOptions) {
+        return sync.exchangeListDetails(harborId, bucketName, key, requestOptions).sendAsync();
+    }
+
+    /**
+     * Streams an object. A <code>Range</code> header (<code>bytes=0-1023</code>) reads only these
+     * bytes.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
@@ -155,7 +187,8 @@ public final class BucketsObjectsAsync {
     }
 
     /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+     * Streams an object. A <code>Range</code> header (<code>bytes=0-1023</code>) reads only these
+     * bytes.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
@@ -172,7 +205,8 @@ public final class BucketsObjectsAsync {
     }
 
     /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+     * Streams an object. A <code>Range</code> header (<code>bytes=0-1023</code>) reads only these
+     * bytes.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
@@ -190,7 +224,8 @@ public final class BucketsObjectsAsync {
     }
 
     /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+     * Streams an object. A <code>Range</code> header (<code>bytes=0-1023</code>) reads only these
+     * bytes.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
@@ -374,7 +409,39 @@ public final class BucketsObjectsAsync {
         }
 
         /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param key the {@code key} required parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BucketObjectDetails>> listDetails(
+                final UUID harborId, final String bucketName, final String key) {
+            return listDetails(harborId, bucketName, key, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param key the {@code key} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BucketObjectDetails>> listDetails(
+                final UUID harborId,
+                final String bucketName,
+                final String key,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListDetails(harborId, bucketName, key, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Streams an object. A <code>Range</code> header (<code>bytes=0-1023</code>) reads only
+         * these bytes.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
@@ -392,7 +459,8 @@ public final class BucketsObjectsAsync {
         }
 
         /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+         * Streams an object. A <code>Range</code> header (<code>bytes=0-1023</code>) reads only
+         * these bytes.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
@@ -409,7 +477,8 @@ public final class BucketsObjectsAsync {
         }
 
         /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+         * Streams an object. A <code>Range</code> header (<code>bytes=0-1023</code>) reads only
+         * these bytes.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
@@ -431,7 +500,8 @@ public final class BucketsObjectsAsync {
         }
 
         /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+         * Streams an object. A <code>Range</code> header (<code>bytes=0-1023</code>) reads only
+         * these bytes.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter

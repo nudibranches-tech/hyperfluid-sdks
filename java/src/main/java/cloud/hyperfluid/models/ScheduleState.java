@@ -24,9 +24,9 @@ import java.util.UUID;
 /**
  * A saved query's cron schedule and everything about its scheduled execution — grouped into one
  * type so "does this query have a schedule" and "what's its run state" can't drift apart into
- * independently optional columns that are only ever meaningful together. <code>None</code> on
- * <code>SavedQuery.schedule</code> means on-demand execution only; every field here is otherwise
- * only ever read once that's <code>Some</code>.
+ * independently optional columns that are only ever meaningful together. Absent on <code>
+ * SavedQuery.schedule</code> means on-demand execution only; every field here is otherwise only
+ * ever read once that's <code>Some</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -142,15 +142,9 @@ public final class ScheduleState {
     }
 
     /**
-     * Cron expression in the platform's shared dialect — the same grammar Pipelines accept (5
-     * fields with ranges/steps/lists and <code>JAN</code>/<code>MON</code> names, or a <code>
-     * &#64;daily</code>/<code>&#64;every 1h</code> shorthand), validated by <code>
-     * hf_lib_domain_pipeline::models::validate_schedule</code>.
-     *
-     * <p>Always evaluated in **UTC**, like every other cron on the platform (Pipeline CronJobs,
-     * Iceberg optimize, CNPG scheduled backups). There is deliberately no per-query timezone:
-     * adding one is a product decision that has to cover DST for all of them at once, not just this
-     * surface.
+     * Cron expression: 5 fields with ranges, steps, lists and <code>JAN</code>/<code>MON</code>
+     * names, or a <code>&#64;daily</code>/<code>&#64;every 1h</code> shorthand, the same grammar as
+     * Pipelines.
      *
      * @return the value, never null
      */
@@ -159,10 +153,8 @@ public final class ScheduleState {
     }
 
     /**
-     * Why the last run failed. **Redacted to <code>None</code> for every reader except the query's
-     * owner** (see <code>SavedQuery::redact_for</code>): engine errors name catalogs, schemas,
-     * tables and columns, and any org member can read any saved query today, so a raw passthrough
-     * would route Trino's error text around the dock's OPA column policy.
+     * Why the last run failed. Absent for every reader except the query's owner: engine errors name
+     * catalogs, schemas, tables and columns.
      *
      * @return the value, empty when unset or null
      */
@@ -190,9 +182,9 @@ public final class ScheduleState {
 
     /**
      * When this schedule last completed successfully, distinct from <code>last_run_at</code> (which
-     * updates on every attempt, success or failure). <code>None</code> if it has never succeeded.
-     * Measures staleness in wall-clock time — <code>consecutive_failures</code> alone can't tell a
-     * 5-minute schedule apart from a daily one that's failed the same number of times.
+     * updates on every attempt, success or failure). Absent if it has never succeeded. Measures
+     * staleness in wall-clock time — <code>consecutive_failures</code> alone can't tell a 5-minute
+     * schedule apart from a daily one that's failed the same number of times.
      *
      * @return the value, empty when unset or null
      */
@@ -201,13 +193,7 @@ public final class ScheduleState {
     }
 
     /**
-     * When the next run is due. <code>None</code> means "due at the next poll" — the scheduler's
-     * claim predicate is <code>(next_run_at IS NULL OR next_run_at &lt;= now())</code>, so a
-     * freshly created or freshly re-scheduled query runs on the next tick rather than waiting for
-     * something to compute an occurrence first. It stays <code>None</code> until the first run:
-     * <code>scheduled_query_runner_job</code> is the only writer, advancing it via <code>
-     * next_occurrence</code> after each attempt. A UI must therefore read <code>None</code> as
-     * "imminent", never as "not scheduled".
+     * When the next run is due.
      *
      * @return the value, empty when unset or null
      */
@@ -216,13 +202,8 @@ public final class ScheduleState {
     }
 
     /**
-     * The service account this schedule runs as. Its token is what reaches Trino, so this — not the
-     * query's <code>created_by</code> — is the identity OPA authorizes the run against (see
-     * ADR-0041). <code>None</code> only ever describes a schedule that cannot currently run: a
-     * pre-ADR-0041 row suspended by the migration and still awaiting an assignment, or one whose
-     * account was removed. The DB mirrors exactly that (<code>
-     * saved_queries_active_schedule_needs_service_account</code>), and <code>claim_due</code> skips
-     * such rows, so an active schedule always has one.
+     * The service account this schedule runs as. The query runs with the rights of this account,
+     * not with those of <code>created_by</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -367,15 +348,9 @@ public final class ScheduleState {
         }
 
         /**
-         * Cron expression in the platform's shared dialect — the same grammar Pipelines accept (5
-         * fields with ranges/steps/lists and <code>JAN</code>/<code>MON</code> names, or a <code>
-         * &#64;daily</code>/<code>&#64;every 1h</code> shorthand), validated by <code>
-         * hf_lib_domain_pipeline::models::validate_schedule</code>.
-         *
-         * <p>Always evaluated in **UTC**, like every other cron on the platform (Pipeline CronJobs,
-         * Iceberg optimize, CNPG scheduled backups). There is deliberately no per-query timezone:
-         * adding one is a product decision that has to cover DST for all of them at once, not just
-         * this surface.
+         * Cron expression: 5 fields with ranges, steps, lists and <code>JAN</code>/<code>MON</code>
+         * names, or a <code>&#64;daily</code>/<code>&#64;every 1h</code> shorthand, the same
+         * grammar as Pipelines.
          *
          * @param cron the value
          * @return this builder
@@ -386,10 +361,8 @@ public final class ScheduleState {
         }
 
         /**
-         * Why the last run failed. **Redacted to <code>None</code> for every reader except the
-         * query's owner** (see <code>SavedQuery::redact_for</code>): engine errors name catalogs,
-         * schemas, tables and columns, and any org member can read any saved query today, so a raw
-         * passthrough would route Trino's error text around the dock's OPA column policy.
+         * Why the last run failed. Absent for every reader except the query's owner: engine errors
+         * name catalogs, schemas, tables and columns.
          *
          * @param lastError the value, null to send an explicit {@code null}
          * @return this builder
@@ -423,10 +396,9 @@ public final class ScheduleState {
 
         /**
          * When this schedule last completed successfully, distinct from <code>last_run_at</code>
-         * (which updates on every attempt, success or failure). <code>None</code> if it has never
-         * succeeded. Measures staleness in wall-clock time — <code>consecutive_failures</code>
-         * alone can't tell a 5-minute schedule apart from a daily one that's failed the same number
-         * of times.
+         * (which updates on every attempt, success or failure). Absent if it has never succeeded.
+         * Measures staleness in wall-clock time — <code>consecutive_failures</code> alone can't
+         * tell a 5-minute schedule apart from a daily one that's failed the same number of times.
          *
          * @param lastSuccessAt the value, null to send an explicit {@code null}
          * @return this builder
@@ -437,13 +409,7 @@ public final class ScheduleState {
         }
 
         /**
-         * When the next run is due. <code>None</code> means "due at the next poll" — the
-         * scheduler's claim predicate is <code>(next_run_at IS NULL OR next_run_at &lt;= now())
-         * </code>, so a freshly created or freshly re-scheduled query runs on the next tick rather
-         * than waiting for something to compute an occurrence first. It stays <code>None</code>
-         * until the first run: <code>scheduled_query_runner_job</code> is the only writer,
-         * advancing it via <code>next_occurrence</code> after each attempt. A UI must therefore
-         * read <code>None</code> as "imminent", never as "not scheduled".
+         * When the next run is due.
          *
          * @param nextRunAt the value, null to send an explicit {@code null}
          * @return this builder
@@ -454,13 +420,8 @@ public final class ScheduleState {
         }
 
         /**
-         * The service account this schedule runs as. Its token is what reaches Trino, so this — not
-         * the query's <code>created_by</code> — is the identity OPA authorizes the run against (see
-         * ADR-0041). <code>None</code> only ever describes a schedule that cannot currently run: a
-         * pre-ADR-0041 row suspended by the migration and still awaiting an assignment, or one
-         * whose account was removed. The DB mirrors exactly that (<code>
-         * saved_queries_active_schedule_needs_service_account</code>), and <code>claim_due</code>
-         * skips such rows, so an active schedule always has one.
+         * The service account this schedule runs as. The query runs with the rights of this
+         * account, not with those of <code>created_by</code>.
          *
          * @param serviceAccountId the value, null to send an explicit {@code null}
          * @return this builder

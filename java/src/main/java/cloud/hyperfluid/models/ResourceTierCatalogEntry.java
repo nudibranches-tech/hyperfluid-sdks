@@ -18,9 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * One row of the tier catalog: everything <code>ResourceTier::to_resource_requirements</code> would
- * put on a new container app's CRD spec, plus the derived bonus, spelled out for direct display
- * rather than requiring the frontend to parse <code>"312m"</code>-style quantity strings.
+ * One row of the tier catalog: the resources a new container app gets with this tier, and its
+ * bonus.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -100,8 +99,8 @@ public final class ResourceTierCatalogEntry {
     }
 
     /**
-     * The burst ceiling: <code>CaasTierConfig::limit_ratio</code> of <code>entitlement_cpu_millis
-     * </code>, floored at <code>CaasTierConfig::limit_floor_millis</code>.
+     * The burst ceiling, in millicores: derived from <code>entitlement_cpu_millis</code> by the
+     * platform's settings, with a minimum.
      *
      * @return the value, never null
      */
@@ -110,8 +109,8 @@ public final class ResourceTierCatalogEntry {
     }
 
     /**
-     * What the scheduler actually reserves: <code>CaasTierConfig::reserved_ratio</code> of <code>
-     * entitlement_cpu_millis</code>.
+     * What the scheduler reserves, in millicores: the share of <code>entitlement_cpu_millis</code>
+     * set by the platform.
      *
      * @return the value, never null
      */
@@ -120,7 +119,7 @@ public final class ResourceTierCatalogEntry {
     }
 
     /**
-     * What the customer buys and is billed for (ADR-0012 <code>× replicas</code>).
+     * What the customer buys and is billed for.
      *
      * @return the value, never null
      */
@@ -240,9 +239,8 @@ public final class ResourceTierCatalogEntry {
         }
 
         /**
-         * The burst ceiling: <code>CaasTierConfig::limit_ratio</code> of <code>
-         * entitlement_cpu_millis</code>, floored at <code>CaasTierConfig::limit_floor_millis</code>
-         * .
+         * The burst ceiling, in millicores: derived from <code>entitlement_cpu_millis</code> by the
+         * platform's settings, with a minimum.
          *
          * @param cpuLimitMillis the value
          * @return this builder
@@ -253,8 +251,8 @@ public final class ResourceTierCatalogEntry {
         }
 
         /**
-         * What the scheduler actually reserves: <code>CaasTierConfig::reserved_ratio</code> of
-         * <code>entitlement_cpu_millis</code>.
+         * What the scheduler reserves, in millicores: the share of <code>entitlement_cpu_millis
+         * </code> set by the platform.
          *
          * @param cpuRequestMillis the value
          * @return this builder
@@ -265,7 +263,7 @@ public final class ResourceTierCatalogEntry {
         }
 
         /**
-         * What the customer buys and is billed for (ADR-0012 <code>× replicas</code>).
+         * What the customer buys and is billed for.
          *
          * @param entitlementCpuMillis the value
          * @return this builder

@@ -61,8 +61,7 @@ public final class LlmCredits {
     /**
      * What the organization holds.
      *
-     * <p>An organization that has never been granted anything gets a zero balance rather than a
-     * 404: holding nothing is a state, not an absence.
+     * <p>An organization that was never granted credits gets a zero balance, not a 404.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the response body
@@ -74,8 +73,7 @@ public final class LlmCredits {
     /**
      * What the organization holds.
      *
-     * <p>An organization that has never been granted anything gets a zero balance rather than a
-     * 404: holding nothing is a state, not an absence.
+     * <p>An organization that was never granted credits gets a zero balance, not a 404.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -320,8 +318,7 @@ public final class LlmCredits {
         /**
          * What the organization holds.
          *
-         * <p>An organization that has never been granted anything gets a zero balance rather than a
-         * 404: holding nothing is a state, not an absence.
+         * <p>An organization that was never granted credits gets a zero balance, not a 404.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body
@@ -334,8 +331,7 @@ public final class LlmCredits {
         /**
          * What the organization holds.
          *
-         * <p>An organization that has never been granted anything gets a zero balance rather than a
-         * 404: holding nothing is a state, not an absence.
+         * <p>An organization that was never granted credits gets a zero balance, not a 404.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call

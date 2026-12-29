@@ -22,12 +22,6 @@ import java.util.UUID;
  * A Passe-Partout secret, addressed the way the secret store addresses one: <code>
  * organizations/{organization_id}/{secret_id}</code>.
  *
- * <p>Deliberately not <code>hf_lib_domain_core::dev_workstations::crd::ScmSecretRef</code>, which
- * carries the same two fields for the agent's model key: that one is named for source-control
- * credentials, lives in the workstation module, and derives neither <code>PartialEq</code> nor
- * <code>ToSchema</code>, both of which this needs. Kept structurally identical so the two can be
- * merged if a neutral home appears.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

@@ -74,7 +74,7 @@ public final class ForeignAirflowConnectionsResponse {
     }
 
     /**
-     * When the operator last saw the inventory change (RFC 3339); absent until it has published
+     * When the platform last saw the inventory change (RFC 3339); absent until it has published
      * one.
      *
      * @return the value, empty when unset or null
@@ -93,7 +93,7 @@ public final class ForeignAirflowConnectionsResponse {
     }
 
     /**
-     * The operator capped the inventory or stopped its listing early.
+     * The platform capped the inventory or stopped its listing early.
      *
      * @return the value, never null
      */
@@ -164,7 +164,7 @@ public final class ForeignAirflowConnectionsResponse {
         private Builder() {}
 
         /**
-         * When the operator last saw the inventory change (RFC 3339); absent until it has published
+         * When the platform last saw the inventory change (RFC 3339); absent until it has published
          * one.
          *
          * @param changedAt the value, null to send an explicit {@code null}
@@ -201,7 +201,7 @@ public final class ForeignAirflowConnectionsResponse {
         }
 
         /**
-         * The operator capped the inventory or stopped its listing early.
+         * The platform capped the inventory or stopped its listing early.
          *
          * @param truncated the value
          * @return this builder

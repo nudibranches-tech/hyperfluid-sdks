@@ -110,6 +110,9 @@ public final class LlmAsyncJobView {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Map<String, Object>> metadata = JsonField.missing();
 
+    @JsonProperty("metadata_sealed")
+    private Boolean metadataSealed;
+
     @JsonProperty("organization_id")
     private UUID organizationId;
 
@@ -184,6 +187,7 @@ public final class LlmAsyncJobView {
         this.inputTokens = builder.inputTokens;
         this.kind = builder.kind;
         this.metadata = builder.metadata.map(Utils::copyMap);
+        this.metadataSealed = builder.metadataSealed;
         this.organizationId = builder.organizationId;
         this.outputFileId = builder.outputFileId;
         this.outputTokens = builder.outputTokens;
@@ -239,6 +243,7 @@ public final class LlmAsyncJobView {
         builder.inputTokens = inputTokens;
         builder.kind = kind;
         builder.metadata = metadata.map(Utils::mutableMap);
+        builder.metadataSealed = metadataSealed;
         builder.organizationId = organizationId;
         builder.outputFileId = outputFileId;
         builder.outputTokens = outputTokens;
@@ -457,6 +462,16 @@ public final class LlmAsyncJobView {
     }
 
     /**
+     * The metadata is sealed (a job that requires <code>hds</code>): only the gateway can open it,
+     * so <code>metadata</code> is absent and the console shows it as protected.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> metadataSealed() {
+        return Optional.ofNullable(metadataSealed);
+    }
+
+    /**
      * The {@code organization_id} property.
      *
      * @return the value, never null
@@ -635,6 +650,7 @@ public final class LlmAsyncJobView {
                 && Objects.equals(inputTokens, that.inputTokens)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(metadata, that.metadata)
+                && Objects.equals(metadataSealed, that.metadataSealed)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(outputFileId, that.outputFileId)
                 && Objects.equals(outputTokens, that.outputTokens)
@@ -677,6 +693,7 @@ public final class LlmAsyncJobView {
                 inputTokens,
                 kind,
                 metadata,
+                metadataSealed,
                 organizationId,
                 outputFileId,
                 outputTokens,
@@ -741,6 +758,8 @@ public final class LlmAsyncJobView {
                 + kind
                 + ", metadata="
                 + metadata
+                + ", metadataSealed="
+                + metadataSealed
                 + ", organizationId="
                 + organizationId
                 + ", outputFileId="
@@ -798,6 +817,7 @@ public final class LlmAsyncJobView {
         private Long inputTokens;
         private LlmAsyncJobKind kind;
         private JsonField<Map<String, Object>> metadata = JsonField.missing();
+        private Boolean metadataSealed;
         private UUID organizationId;
         private JsonField<UUID> outputFileId = JsonField.missing();
         private Long outputTokens;
@@ -1087,6 +1107,18 @@ public final class LlmAsyncJobView {
                 this.metadata = JsonField.ofNullable(items);
             }
             items.put(key, item);
+            return this;
+        }
+
+        /**
+         * The metadata is sealed (a job that requires <code>hds</code>): only the gateway can open
+         * it, so <code>metadata</code> is absent and the console shows it as protected.
+         *
+         * @param metadataSealed the value
+         * @return this builder
+         */
+        public Builder metadataSealed(Boolean metadataSealed) {
+            this.metadataSealed = metadataSealed;
             return this;
         }
 

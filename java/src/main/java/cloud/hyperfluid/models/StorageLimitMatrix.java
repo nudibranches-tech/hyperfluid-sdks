@@ -137,7 +137,7 @@ public final class StorageLimitMatrix {
     }
 
     /**
-     * GiB of volumes whose backend is not resolved yet (a legacy class, or a row the operator has
+     * GiB of volumes whose backend is not resolved yet (a legacy class, or a row the platform has
      * not registered). They count in every level that names no backend.
      *
      * @return the value, never null
@@ -340,7 +340,7 @@ public final class StorageLimitMatrix {
         }
 
         /**
-         * GiB of volumes whose backend is not resolved yet (a legacy class, or a row the operator
+         * GiB of volumes whose backend is not resolved yet (a legacy class, or a row the platform
          * has not registered). They count in every level that names no backend.
          *
          * @param unplacedGib the value

@@ -155,8 +155,8 @@ public final class NetworkNode {
     }
 
     /**
-     * External peers: the IP, the CIDR Cilium matched it to, and the DNS name it was seen resolving
-     * to.
+     * External peers: the IP, the CIDR the network policy matched it to, and the DNS name it was
+     * seen resolving to.
      *
      * @return the value, empty when unset or null
      */
@@ -270,10 +270,9 @@ public final class NetworkNode {
     }
 
     /**
-     * Platform nodes only: the distinct raw pod identities folded into this node; <code>None</code>
-     * when there is one. Counts pods seen in the window, not live replicas, and only rows stored
-     * under a pod name (before the write-time normalisation): a row stored under its workload
-     * counts no pod.
+     * Platform nodes only: the distinct raw pod identities folded into this node; absent when there
+     * is one. Counts pods seen in the window, not live replicas, and only rows stored under a pod
+     * name (before the write-time normalisation): a row stored under its workload counts no pod.
      *
      * @return the value, empty when unset or null
      */
@@ -282,8 +281,8 @@ public final class NetworkNode {
     }
 
     /**
-     * The console id of the resource, for its detail page. <code>None</code> for a kind the console
-     * has no detail page for.
+     * The console id of the resource, for its detail page. Absent for a kind the console has no
+     * detail page for.
      *
      * @return the value, empty when unset or null
      */
@@ -456,8 +455,8 @@ public final class NetworkNode {
         private Builder() {}
 
         /**
-         * External peers: the IP, the CIDR Cilium matched it to, and the DNS name it was seen
-         * resolving to.
+         * External peers: the IP, the CIDR the network policy matched it to, and the DNS name it
+         * was seen resolving to.
          *
          * @param address the value, null to send an explicit {@code null}
          * @return this builder
@@ -595,10 +594,10 @@ public final class NetworkNode {
         }
 
         /**
-         * Platform nodes only: the distinct raw pod identities folded into this node; <code>None
-         * </code> when there is one. Counts pods seen in the window, not live replicas, and only
-         * rows stored under a pod name (before the write-time normalisation): a row stored under
-         * its workload counts no pod.
+         * Platform nodes only: the distinct raw pod identities folded into this node; absent when
+         * there is one. Counts pods seen in the window, not live replicas, and only rows stored
+         * under a pod name (before the write-time normalisation): a row stored under its workload
+         * counts no pod.
          *
          * @param replicas the value, null to send an explicit {@code null}
          * @return this builder
@@ -609,8 +608,8 @@ public final class NetworkNode {
         }
 
         /**
-         * The console id of the resource, for its detail page. <code>None</code> for a kind the
-         * console has no detail page for.
+         * The console id of the resource, for its detail page. Absent for a kind the console has no
+         * detail page for.
          *
          * @param resourceId the value, null to send an explicit {@code null}
          * @return this builder

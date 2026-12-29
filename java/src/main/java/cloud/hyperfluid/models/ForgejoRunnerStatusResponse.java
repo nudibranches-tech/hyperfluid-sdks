@@ -13,10 +13,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -33,12 +31,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ForgejoRunnerStatusResponse {
-    @JsonProperty("effective_egress_fqdns")
-    private List<String> effectiveEgressFqdns;
-
-    @JsonProperty("egress_observed_generation")
+    @JsonProperty("egress")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<Long> egressObservedGeneration = JsonField.missing();
+    private JsonField<WorkloadEgressStatus> egress = JsonField.missing();
 
     @JsonProperty("message")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -55,21 +50,16 @@ public final class ForgejoRunnerStatusResponse {
     @JsonProperty("registered")
     private Boolean registered;
 
-    @JsonProperty("unresolved_allowlists")
-    private List<String> unresolvedAllowlists;
-
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private ForgejoRunnerStatusResponse() {}
 
     private ForgejoRunnerStatusResponse(Builder builder) {
-        this.effectiveEgressFqdns = Utils.copyList(builder.effectiveEgressFqdns);
-        this.egressObservedGeneration = builder.egressObservedGeneration;
+        this.egress = builder.egress;
         this.message = builder.message;
         this.observedPod = builder.observedPod;
         this.phase = builder.phase;
         this.registered = builder.registered;
-        this.unresolvedAllowlists = Utils.copyList(builder.unresolvedAllowlists);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -89,34 +79,22 @@ public final class ForgejoRunnerStatusResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
-        builder.effectiveEgressFqdns = Utils.mutableList(effectiveEgressFqdns);
-        builder.egressObservedGeneration = egressObservedGeneration;
+        builder.egress = egress;
         builder.message = message;
         builder.observedPod = observedPod;
         builder.phase = phase;
         builder.registered = registered;
-        builder.unresolvedAllowlists = Utils.mutableList(unresolvedAllowlists);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * Every FQDN the runner's network policy currently allows: registry hosts, extra FQDNs and the
-     * resolved allow-lists.
-     *
-     * @return the value, never null
-     */
-    public List<String> effectiveEgressFqdns() {
-        return Utils.required(effectiveEgressFqdns, "effective_egress_fqdns");
-    }
-
-    /**
-     * CR generation the network policy was last rendered from.
+     * The {@code egress} property.
      *
      * @return the value, empty when unset or null
      */
-    public Optional<Long> egressObservedGeneration() {
-        return egressObservedGeneration.asOptional();
+    public Optional<WorkloadEgressStatus> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -129,7 +107,7 @@ public final class ForgejoRunnerStatusResponse {
     }
 
     /**
-     * Name of the Pod currently managed by the operator. <code>null</code> before the Pod is
+     * Name of the Pod currently managed by the platform. <code>null</code> before the Pod is
      * created or after it is deleted.
      *
      * @return the value, empty when unset or null
@@ -140,8 +118,8 @@ public final class ForgejoRunnerStatusResponse {
 
     /**
      * Current lifecycle phase string (<code>"Pending"</code>, <code>"Provisioning"</code>, <code>
-     * "Registering"</code>, <code>"Running"</code>, <code>"Failed"</code>). <code>null</code>
-     * before the operator acts on the CR.
+     * "Registering"</code>, <code>"Running"</code>, <code>"Failed"</code>). <code>null</code> until
+     * the platform has reported it.
      *
      * @return the value, empty when unset or null
      */
@@ -156,18 +134,6 @@ public final class ForgejoRunnerStatusResponse {
      */
     public Boolean registered() {
         return Utils.required(registered, "registered");
-    }
-
-    /**
-     * Names from <code>allowlists</code> that could not be resolved on the most recent reconcile —
-     * a dangling reference (the <code>EgressAllowlist</code> was deleted or never existed in this
-     * harbor). Non-empty means the runner's egress policy is narrower than <code>allowlists</code>
-     * implies.
-     *
-     * @return the value, never null
-     */
-    public List<String> unresolvedAllowlists() {
-        return Utils.required(unresolvedAllowlists, "unresolved_allowlists");
     }
 
     /**
@@ -198,36 +164,24 @@ public final class ForgejoRunnerStatusResponse {
             return false;
         }
         ForgejoRunnerStatusResponse that = (ForgejoRunnerStatusResponse) o;
-        return Objects.equals(effectiveEgressFqdns, that.effectiveEgressFqdns)
-                && Objects.equals(egressObservedGeneration, that.egressObservedGeneration)
+        return Objects.equals(egress, that.egress)
                 && Objects.equals(message, that.message)
                 && Objects.equals(observedPod, that.observedPod)
                 && Objects.equals(phase, that.phase)
                 && Objects.equals(registered, that.registered)
-                && Objects.equals(unresolvedAllowlists, that.unresolvedAllowlists)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-                effectiveEgressFqdns,
-                egressObservedGeneration,
-                message,
-                observedPod,
-                phase,
-                registered,
-                unresolvedAllowlists,
-                additionalProperties);
+        return Objects.hash(egress, message, observedPod, phase, registered, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "ForgejoRunnerStatusResponse{"
-                + "effectiveEgressFqdns="
-                + effectiveEgressFqdns
-                + ", egressObservedGeneration="
-                + egressObservedGeneration
+                + "egress="
+                + egress
                 + ", message="
                 + message
                 + ", observedPod="
@@ -236,8 +190,6 @@ public final class ForgejoRunnerStatusResponse {
                 + phase
                 + ", registered="
                 + registered
-                + ", unresolvedAllowlists="
-                + unresolvedAllowlists
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -245,51 +197,23 @@ public final class ForgejoRunnerStatusResponse {
 
     /** Builds {@link ForgejoRunnerStatusResponse}. */
     public static final class Builder {
-        private List<String> effectiveEgressFqdns;
-        private JsonField<Long> egressObservedGeneration = JsonField.missing();
+        private JsonField<WorkloadEgressStatus> egress = JsonField.missing();
         private JsonField<String> message = JsonField.missing();
         private JsonField<String> observedPod = JsonField.missing();
         private JsonField<String> phase = JsonField.missing();
         private Boolean registered;
-        private List<String> unresolvedAllowlists;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * Every FQDN the runner's network policy currently allows: registry hosts, extra FQDNs and
-         * the resolved allow-lists.
+         * The {@code egress} property.
          *
-         * @param effectiveEgressFqdns the value
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder effectiveEgressFqdns(List<String> effectiveEgressFqdns) {
-            this.effectiveEgressFqdns = Utils.mutableList(effectiveEgressFqdns);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code effective_egress_fqdns}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addEffectiveEgressFqdnsItem(String item) {
-            if (this.effectiveEgressFqdns == null) {
-                this.effectiveEgressFqdns = new ArrayList<>();
-            }
-            this.effectiveEgressFqdns.add(item);
-            return this;
-        }
-
-        /**
-         * CR generation the network policy was last rendered from.
-         *
-         * @param egressObservedGeneration the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder egressObservedGeneration(Long egressObservedGeneration) {
-            this.egressObservedGeneration = JsonField.ofNullable(egressObservedGeneration);
+        public Builder egress(WorkloadEgressStatus egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -305,7 +229,7 @@ public final class ForgejoRunnerStatusResponse {
         }
 
         /**
-         * Name of the Pod currently managed by the operator. <code>null</code> before the Pod is
+         * Name of the Pod currently managed by the platform. <code>null</code> before the Pod is
          * created or after it is deleted.
          *
          * @param observedPod the value, null to send an explicit {@code null}
@@ -319,7 +243,7 @@ public final class ForgejoRunnerStatusResponse {
         /**
          * Current lifecycle phase string (<code>"Pending"</code>, <code>"Provisioning"</code>,
          * <code>"Registering"</code>, <code>"Running"</code>, <code>"Failed"</code>). <code>null
-         * </code> before the operator acts on the CR.
+         * </code> until the platform has reported it.
          *
          * @param phase the value, null to send an explicit {@code null}
          * @return this builder
@@ -337,34 +261,6 @@ public final class ForgejoRunnerStatusResponse {
          */
         public Builder registered(Boolean registered) {
             this.registered = registered;
-            return this;
-        }
-
-        /**
-         * Names from <code>allowlists</code> that could not be resolved on the most recent
-         * reconcile — a dangling reference (the <code>EgressAllowlist</code> was deleted or never
-         * existed in this harbor). Non-empty means the runner's egress policy is narrower than
-         * <code>allowlists</code> implies.
-         *
-         * @param unresolvedAllowlists the value
-         * @return this builder
-         */
-        public Builder unresolvedAllowlists(List<String> unresolvedAllowlists) {
-            this.unresolvedAllowlists = Utils.mutableList(unresolvedAllowlists);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code unresolved_allowlists}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addUnresolvedAllowlistsItem(String item) {
-            if (this.unresolvedAllowlists == null) {
-                this.unresolvedAllowlists = new ArrayList<>();
-            }
-            this.unresolvedAllowlists.add(item);
             return this;
         }
 
@@ -409,9 +305,7 @@ public final class ForgejoRunnerStatusResponse {
          * @throws IllegalStateException when a required property is not set
          */
         public ForgejoRunnerStatusResponse build() {
-            Utils.checkRequired(effectiveEgressFqdns, "effective_egress_fqdns");
             Utils.checkRequired(registered, "registered");
-            Utils.checkRequired(unresolvedAllowlists, "unresolved_allowlists");
             return new ForgejoRunnerStatusResponse(this);
         }
     }

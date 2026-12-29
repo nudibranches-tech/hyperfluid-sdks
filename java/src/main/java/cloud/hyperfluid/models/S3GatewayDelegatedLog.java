@@ -24,8 +24,7 @@ import java.util.UUID;
  * A request the S3 gateway delegated to the platform's control backend (bucket creation and
  * configuration) instead of evaluating policy and proxying it. The platform's control backend, not
  * the gateway's policy, decides it, so there is no policy input; this records what was asked and
- * what the control backend answered. <code>decision_id</code> is the gateway's request id, the
- * <code>x-s0-request-id</code> the control backend logs.
+ * what the control backend answered. <code>decision_id</code> is the gateway's request id.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

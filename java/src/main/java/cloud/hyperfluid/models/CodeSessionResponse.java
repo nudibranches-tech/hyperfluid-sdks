@@ -109,7 +109,7 @@ public final class CodeSessionResponse {
     }
 
     /**
-     * Status detail from the operator (why a session failed…).
+     * Status detail from the platform (why a session failed…).
      *
      * @return the value, empty when unset or null
      */
@@ -136,7 +136,7 @@ public final class CodeSessionResponse {
     }
 
     /**
-     * A retry was requested and the operator has not acted on it yet (for at most two minutes): the
+     * A retry was requested and the platform has not acted on it yet (for at most two minutes): the
      * phase still shows the failure.
      *
      * @return the value, never null
@@ -261,7 +261,7 @@ public final class CodeSessionResponse {
         }
 
         /**
-         * Status detail from the operator (why a session failed…).
+         * Status detail from the platform (why a session failed…).
          *
          * @param message the value, null to send an explicit {@code null}
          * @return this builder
@@ -294,7 +294,7 @@ public final class CodeSessionResponse {
         }
 
         /**
-         * A retry was requested and the operator has not acted on it yet (for at most two minutes):
+         * A retry was requested and the platform has not acted on it yet (for at most two minutes):
          * the phase still shows the failure.
          *
          * @param retryPending the value

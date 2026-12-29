@@ -10,9 +10,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What applying an approved permission or role request did to the access of the requester (ADR-0077
- * cycle 2, B6). Stored in <code>requests.result</code> as <code>applied_effect</code>, so the
- * response tells the truth instead of the console recomputing it from the clock.
+ * What applying an approved permission or role request did to the access of the requester. Stored
+ * in <code>requests.result</code> as <code>applied_effect</code>, so the response tells the truth
+ * instead of the console recomputing it from the clock.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

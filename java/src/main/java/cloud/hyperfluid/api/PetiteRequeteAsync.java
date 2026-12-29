@@ -477,10 +477,7 @@ public final class PetiteRequeteAsync {
      * NL → SQL. The schema grounding is fetched with the *caller's* JWT (same trust boundary as the
      * SQL editor and <code>execute_query_handler</code>). Unlike the dashboards copilot, the result
      * is not restricted to SELECT — Tiny Query is a general SQL IDE — and it lands in the editor as
-     * a draft; running it is still a separate, explicit action. One repair round if the generated
-     * SQL fails schema validation (<code>TinyQueryService::validate_sql</code>, a non-executing
-     * <code>EXPLAIN (TYPE VALIDATE)</code>), so a hallucinated table/column name is corrected — or
-     * clearly still wrong — before the caller sees it, rather than silently returned.
+     * a draft; running it is still a separate, explicit action.
      *
      * @param sqlCopilotRequest the request body
      * @return the response body, once received
@@ -494,10 +491,7 @@ public final class PetiteRequeteAsync {
      * NL → SQL. The schema grounding is fetched with the *caller's* JWT (same trust boundary as the
      * SQL editor and <code>execute_query_handler</code>). Unlike the dashboards copilot, the result
      * is not restricted to SELECT — Tiny Query is a general SQL IDE — and it lands in the editor as
-     * a draft; running it is still a separate, explicit action. One repair round if the generated
-     * SQL fails schema validation (<code>TinyQueryService::validate_sql</code>, a non-executing
-     * <code>EXPLAIN (TYPE VALIDATE)</code>), so a hallucinated table/column name is corrected — or
-     * clearly still wrong — before the caller sees it, rather than silently returned.
+     * a draft; running it is still a separate, explicit action.
      *
      * @param sqlCopilotRequest the request body
      * @param requestOptions headers, timeout and retries of this call
@@ -511,9 +505,8 @@ public final class PetiteRequeteAsync {
     /**
      * Run a query and wait for its result
      *
-     * <p>The request stays silent for the whole run, so a gateway idle timeout (300 s on Cilium)
-     * cuts off a longer one: start those with <code>POST /api/v1/tiny-query/runs</code> and poll
-     * instead.
+     * <p>The answer comes only when the query ends, so a gateway may cut a query longer than 300 s:
+     * start those with <code>POST /api/v1/tiny-query/runs</code> and poll instead.
      *
      * @param executeRequest the request body
      * @return the response body, once received
@@ -525,9 +518,8 @@ public final class PetiteRequeteAsync {
     /**
      * Run a query and wait for its result
      *
-     * <p>The request stays silent for the whole run, so a gateway idle timeout (300 s on Cilium)
-     * cuts off a longer one: start those with <code>POST /api/v1/tiny-query/runs</code> and poll
-     * instead.
+     * <p>The answer comes only when the query ends, so a gateway may cut a query longer than 300 s:
+     * start those with <code>POST /api/v1/tiny-query/runs</code> and poll instead.
      *
      * @param executeRequest the request body
      * @param requestOptions headers, timeout and retries of this call
@@ -1339,11 +1331,7 @@ public final class PetiteRequeteAsync {
          * NL → SQL. The schema grounding is fetched with the *caller's* JWT (same trust boundary as
          * the SQL editor and <code>execute_query_handler</code>). Unlike the dashboards copilot,
          * the result is not restricted to SELECT — Tiny Query is a general SQL IDE — and it lands
-         * in the editor as a draft; running it is still a separate, explicit action. One repair
-         * round if the generated SQL fails schema validation (<code>TinyQueryService::validate_sql
-         * </code>, a non-executing <code>EXPLAIN (TYPE VALIDATE)</code>), so a hallucinated
-         * table/column name is corrected — or clearly still wrong — before the caller sees it,
-         * rather than silently returned.
+         * in the editor as a draft; running it is still a separate, explicit action.
          *
          * @param sqlCopilotRequest the request body
          * @return the status, headers and body, once received
@@ -1357,11 +1345,7 @@ public final class PetiteRequeteAsync {
          * NL → SQL. The schema grounding is fetched with the *caller's* JWT (same trust boundary as
          * the SQL editor and <code>execute_query_handler</code>). Unlike the dashboards copilot,
          * the result is not restricted to SELECT — Tiny Query is a general SQL IDE — and it lands
-         * in the editor as a draft; running it is still a separate, explicit action. One repair
-         * round if the generated SQL fails schema validation (<code>TinyQueryService::validate_sql
-         * </code>, a non-executing <code>EXPLAIN (TYPE VALIDATE)</code>), so a hallucinated
-         * table/column name is corrected — or clearly still wrong — before the caller sees it,
-         * rather than silently returned.
+         * in the editor as a draft; running it is still a separate, explicit action.
          *
          * @param sqlCopilotRequest the request body
          * @param requestOptions headers, timeout and retries of this call
@@ -1376,9 +1360,8 @@ public final class PetiteRequeteAsync {
         /**
          * Run a query and wait for its result
          *
-         * <p>The request stays silent for the whole run, so a gateway idle timeout (300 s on
-         * Cilium) cuts off a longer one: start those with <code>POST /api/v1/tiny-query/runs</code>
-         * and poll instead.
+         * <p>The answer comes only when the query ends, so a gateway may cut a query longer than
+         * 300 s: start those with <code>POST /api/v1/tiny-query/runs</code> and poll instead.
          *
          * @param executeRequest the request body
          * @return the status, headers and body, once received
@@ -1391,9 +1374,8 @@ public final class PetiteRequeteAsync {
         /**
          * Run a query and wait for its result
          *
-         * <p>The request stays silent for the whole run, so a gateway idle timeout (300 s on
-         * Cilium) cuts off a longer one: start those with <code>POST /api/v1/tiny-query/runs</code>
-         * and poll instead.
+         * <p>The answer comes only when the query ends, so a gateway may cut a query longer than
+         * 300 s: start those with <code>POST /api/v1/tiny-query/runs</code> and poll instead.
          *
          * @param executeRequest the request body
          * @param requestOptions headers, timeout and retries of this call

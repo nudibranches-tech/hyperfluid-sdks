@@ -24,10 +24,6 @@ import java.util.Objects;
 /**
  * Source for a file mount entry in the GET response.
  *
- * <p>Mirrors <code>FileMountSource</code> in the CRD model but uses a strongly-typed
- * discriminated-union shape so the UI can branch on <code>type</code> without string matching on
- * optional fields.
- *
  * <p>One of the variants below, told apart by {@code type}. A value this version of the SDK does
  * not know parses as {@link Unrecognized}, which keeps its properties.
  */

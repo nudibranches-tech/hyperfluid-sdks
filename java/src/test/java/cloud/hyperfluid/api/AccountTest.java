@@ -21,6 +21,33 @@ class AccountTest {
     }
 
     @Test
+    void listUsersConnectedApps() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "[{\"id\":\"hfctl\",\"sessions\":[{\"current\":true,\"id\":\"sample\",\"last_access_at\":\"2023-12-31T23:59:59.999-05:30\",\"started_at\":\"2023-12-31T23:59:59.999-05:30\"}]}]");
+        mock.client.account().listUsersConnectedApps();
+        assertEquals(List.of("GET /api/v1/users/me/connected-apps"), mock.requests);
+    }
+
+    @Test
+    void disconnectMyApp() throws Exception {
+        PerseidMock mock = new PerseidMock(204, null, "");
+        mock.client.account().disconnectMyApp("app_id");
+        assertEquals(List.of("DELETE /api/v1/users/me/connected-apps/app_id"), mock.requests);
+    }
+
+    @Test
+    void deleteUserConnectedAppSession() throws Exception {
+        PerseidMock mock = new PerseidMock(204, null, "");
+        mock.client.account().deleteUserConnectedAppSession("app_id", "session_id");
+        assertEquals(
+                List.of("DELETE /api/v1/users/me/connected-apps/app_id/sessions/session_id"),
+                mock.requests);
+    }
+
+    @Test
     void unlinkMyIdentityProvider() throws Exception {
         PerseidMock mock = new PerseidMock(204, null, "");
         mock.client.account().unlinkMyIdentityProvider("alias");

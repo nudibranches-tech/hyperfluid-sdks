@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -16,6 +17,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -26,7 +28,8 @@ import java.util.Objects;
         setterVisibility = Visibility.NONE)
 public final class AbortMultipartUploadRequest {
     @JsonProperty("bucket")
-    private String bucket;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> bucket = JsonField.missing();
 
     @JsonProperty("key")
     private String key;
@@ -69,12 +72,12 @@ public final class AbortMultipartUploadRequest {
     }
 
     /**
-     * The {@code bucket} property.
+     * Staging bucket (same Harbor) holding the parts; absent for transit.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String bucket() {
-        return Utils.required(bucket, "bucket");
+    public Optional<String> bucket() {
+        return bucket.asOptional();
     }
 
     /**
@@ -150,7 +153,7 @@ public final class AbortMultipartUploadRequest {
 
     /** Builds {@link AbortMultipartUploadRequest}. */
     public static final class Builder {
-        private String bucket;
+        private JsonField<String> bucket = JsonField.missing();
         private String key;
         private String uploadId;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -158,13 +161,13 @@ public final class AbortMultipartUploadRequest {
         private Builder() {}
 
         /**
-         * The {@code bucket} property.
+         * Staging bucket (same Harbor) holding the parts; absent for transit.
          *
-         * @param bucket the value
+         * @param bucket the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder bucket(String bucket) {
-            this.bucket = bucket;
+            this.bucket = JsonField.ofNullable(bucket);
             return this;
         }
 
@@ -231,7 +234,6 @@ public final class AbortMultipartUploadRequest {
          * @throws IllegalStateException when a required property is not set
          */
         public AbortMultipartUploadRequest build() {
-            Utils.checkRequired(bucket, "bucket");
             Utils.checkRequired(key, "key");
             Utils.checkRequired(uploadId, "upload_id");
             return new AbortMultipartUploadRequest(this);

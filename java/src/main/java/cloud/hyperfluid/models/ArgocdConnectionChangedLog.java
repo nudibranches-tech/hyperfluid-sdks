@@ -118,7 +118,7 @@ public final class ArgocdConnectionChangedLog {
     }
 
     /**
-     * The caller's validated Keycloak subject.
+     * The caller's validated identity subject.
      *
      * @return the value, never null
      */
@@ -285,7 +285,7 @@ public final class ArgocdConnectionChangedLog {
         }
 
         /**
-         * The caller's validated Keycloak subject.
+         * The caller's validated identity subject.
          *
          * @param actor the value
          * @return this builder

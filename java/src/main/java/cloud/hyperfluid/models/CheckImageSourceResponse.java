@@ -59,8 +59,8 @@ public final class CheckImageSourceResponse {
     }
 
     /**
-     * The <code>hyperfluid.nudibranches.tech/check-requested-at</code> annotation written on the
-     * ContainerApp.
+     * Identifies the check request, compared with <code>lastObservedCheckRequestedAt</code> to know
+     * that it was handled.
      *
      * @return the value, never null
      */
@@ -123,8 +123,8 @@ public final class CheckImageSourceResponse {
         private Builder() {}
 
         /**
-         * The <code>hyperfluid.nudibranches.tech/check-requested-at</code> annotation written on
-         * the ContainerApp.
+         * Identifies the check request, compared with <code>lastObservedCheckRequestedAt</code> to
+         * know that it was handled.
          *
          * @param requestedAt the value
          * @return this builder

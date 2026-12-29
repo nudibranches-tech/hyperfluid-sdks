@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A repository was registered for Red Team audits (ADR-0066), with the registrant's attestation
- * that the organization may audit it. Ids and the tracked ref only.
+ * A repository was registered for Red Team audits, with the registrant's attestation that the
+ * organization may audit it. Ids and the tracked ref only.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

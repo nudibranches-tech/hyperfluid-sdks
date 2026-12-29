@@ -20,9 +20,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Mail runtime state (PRD-006 FR7): mode, resolved address, and — managed mode only — a
- * phase/message mirroring the owned <code>MailAccount</code>. Read-only, sourced verbatim from
- * <code>AiAgent.status.mail</code> (the console never talks to Stalwart, ADR-0027 §2).
+ * State of the agent's mail: mode, address and, in managed mode, the phase and message of its
+ * mailbox. Read-only.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -85,7 +84,7 @@ public final class AiAgentMailStatusDto {
     }
 
     /**
-     * The address the agent is reachable at. <code>None</code> in managed mode until the mailbox is
+     * The address the agent is reachable at. Absent in managed mode until the mailbox is
      * provisioned.
      *
      * @return the value, empty when unset or null
@@ -188,8 +187,8 @@ public final class AiAgentMailStatusDto {
         private Builder() {}
 
         /**
-         * The address the agent is reachable at. <code>None</code> in managed mode until the
-         * mailbox is provisioned.
+         * The address the agent is reachable at. Absent in managed mode until the mailbox is
+         * provisioned.
          *
          * @param address the value, null to send an explicit {@code null}
          * @return this builder

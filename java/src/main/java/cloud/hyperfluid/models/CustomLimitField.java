@@ -46,6 +46,26 @@ public final class CustomLimitField implements ToQueryParam {
     public static final CustomLimitField MAX_KAFKA_SERVICES =
             new CustomLimitField("max_kafka_services", Value.MAX_KAFKA_SERVICES);
 
+    /** The value {@code "max_kafka_clients"}. */
+    public static final CustomLimitField MAX_KAFKA_CLIENTS =
+            new CustomLimitField("max_kafka_clients", Value.MAX_KAFKA_CLIENTS);
+
+    /** The value {@code "max_stream_connectors"}. */
+    public static final CustomLimitField MAX_STREAM_CONNECTORS =
+            new CustomLimitField("max_stream_connectors", Value.MAX_STREAM_CONNECTORS);
+
+    /** The value {@code "max_kafka_replications"}. */
+    public static final CustomLimitField MAX_KAFKA_REPLICATIONS =
+            new CustomLimitField("max_kafka_replications", Value.MAX_KAFKA_REPLICATIONS);
+
+    /** The value {@code "max_flink_deployments"}. */
+    public static final CustomLimitField MAX_FLINK_DEPLOYMENTS =
+            new CustomLimitField("max_flink_deployments", Value.MAX_FLINK_DEPLOYMENTS);
+
+    /** The value {@code "max_kafka_gateway_ports"}. */
+    public static final CustomLimitField MAX_KAFKA_GATEWAY_PORTS =
+            new CustomLimitField("max_kafka_gateway_ports", Value.MAX_KAFKA_GATEWAY_PORTS);
+
     /** The value {@code "max_nextflow_environments"}. */
     public static final CustomLimitField MAX_NEXTFLOW_ENVIRONMENTS =
             new CustomLimitField("max_nextflow_environments", Value.MAX_NEXTFLOW_ENVIRONMENTS);
@@ -104,6 +124,11 @@ public final class CustomLimitField implements ToQueryParam {
                     Map.entry("max_api_keys", MAX_API_KEYS),
                     Map.entry("max_service_accounts", MAX_SERVICE_ACCOUNTS),
                     Map.entry("max_kafka_services", MAX_KAFKA_SERVICES),
+                    Map.entry("max_kafka_clients", MAX_KAFKA_CLIENTS),
+                    Map.entry("max_stream_connectors", MAX_STREAM_CONNECTORS),
+                    Map.entry("max_kafka_replications", MAX_KAFKA_REPLICATIONS),
+                    Map.entry("max_flink_deployments", MAX_FLINK_DEPLOYMENTS),
+                    Map.entry("max_kafka_gateway_ports", MAX_KAFKA_GATEWAY_PORTS),
                     Map.entry("max_nextflow_environments", MAX_NEXTFLOW_ENVIRONMENTS),
                     Map.entry("max_storage_gb", MAX_STORAGE_GB),
                     Map.entry("max_vcpu", MAX_VCPU),
@@ -218,6 +243,16 @@ public final class CustomLimitField implements ToQueryParam {
         MAX_SERVICE_ACCOUNTS,
         /** The {@code MAX_KAFKA_SERVICES} constant. */
         MAX_KAFKA_SERVICES,
+        /** The {@code MAX_KAFKA_CLIENTS} constant. */
+        MAX_KAFKA_CLIENTS,
+        /** The {@code MAX_STREAM_CONNECTORS} constant. */
+        MAX_STREAM_CONNECTORS,
+        /** The {@code MAX_KAFKA_REPLICATIONS} constant. */
+        MAX_KAFKA_REPLICATIONS,
+        /** The {@code MAX_FLINK_DEPLOYMENTS} constant. */
+        MAX_FLINK_DEPLOYMENTS,
+        /** The {@code MAX_KAFKA_GATEWAY_PORTS} constant. */
+        MAX_KAFKA_GATEWAY_PORTS,
         /** The {@code MAX_NEXTFLOW_ENVIRONMENTS} constant. */
         MAX_NEXTFLOW_ENVIRONMENTS,
         /** The {@code MAX_STORAGE_GB} constant. */
@@ -262,6 +297,16 @@ public final class CustomLimitField implements ToQueryParam {
         MAX_SERVICE_ACCOUNTS,
         /** The {@code MAX_KAFKA_SERVICES} constant. */
         MAX_KAFKA_SERVICES,
+        /** The {@code MAX_KAFKA_CLIENTS} constant. */
+        MAX_KAFKA_CLIENTS,
+        /** The {@code MAX_STREAM_CONNECTORS} constant. */
+        MAX_STREAM_CONNECTORS,
+        /** The {@code MAX_KAFKA_REPLICATIONS} constant. */
+        MAX_KAFKA_REPLICATIONS,
+        /** The {@code MAX_FLINK_DEPLOYMENTS} constant. */
+        MAX_FLINK_DEPLOYMENTS,
+        /** The {@code MAX_KAFKA_GATEWAY_PORTS} constant. */
+        MAX_KAFKA_GATEWAY_PORTS,
         /** The {@code MAX_NEXTFLOW_ENVIRONMENTS} constant. */
         MAX_NEXTFLOW_ENVIRONMENTS,
         /** The {@code MAX_STORAGE_GB} constant. */

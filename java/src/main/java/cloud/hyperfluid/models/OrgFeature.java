@@ -12,12 +12,6 @@ import java.util.Objects;
 /**
  * The per-org sellable feature entitlements.
  *
- * <p>Every variant maps 1:1 onto a [<code>ConsoleConfigFeatureFlag</code>] variant — the
- * deployment-wide Helm flag stays the kill switch and the org entitlement decides within it (<code>
- * effective = global AND org</code>). Deployment-posture flags (<code>ShowMarketing</code>, <code>
- * ShowDemoBanner</code>) deliberately have no counterpart here: they are unauthenticated-bootstrap
- * state, not entitlements.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.
@@ -167,6 +161,18 @@ public final class OrgFeature implements ToQueryParam {
     public static final OrgFeature LLM_ASYNC_ENABLED =
             new OrgFeature("llm_async_enabled", Value.LLM_ASYNC_ENABLED);
 
+    /** The value {@code "mcp_gateway_enabled"}. */
+    public static final OrgFeature MCP_GATEWAY_ENABLED =
+            new OrgFeature("mcp_gateway_enabled", Value.MCP_GATEWAY_ENABLED);
+
+    /** The value {@code "stream_connect_enabled"}. */
+    public static final OrgFeature STREAM_CONNECT_ENABLED =
+            new OrgFeature("stream_connect_enabled", Value.STREAM_CONNECT_ENABLED);
+
+    /** The value {@code "flink_enabled"}. */
+    public static final OrgFeature FLINK_ENABLED =
+            new OrgFeature("flink_enabled", Value.FLINK_ENABLED);
+
     private static final Map<String, OrgFeature> constants =
             Map.ofEntries(
                     Map.entry("airflow_enabled", AIRFLOW_ENABLED),
@@ -204,7 +210,10 @@ public final class OrgFeature implements ToQueryParam {
                     Map.entry("argocd_enabled", ARGOCD_ENABLED),
                     Map.entry("yggdrasil_enabled", YGGDRASIL_ENABLED),
                     Map.entry("user_pools_enabled", USER_POOLS_ENABLED),
-                    Map.entry("llm_async_enabled", LLM_ASYNC_ENABLED));
+                    Map.entry("llm_async_enabled", LLM_ASYNC_ENABLED),
+                    Map.entry("mcp_gateway_enabled", MCP_GATEWAY_ENABLED),
+                    Map.entry("stream_connect_enabled", STREAM_CONNECT_ENABLED),
+                    Map.entry("flink_enabled", FLINK_ENABLED));
 
     private final String value;
     private final Value variant;
@@ -362,7 +371,13 @@ public final class OrgFeature implements ToQueryParam {
         /** The {@code USER_POOLS_ENABLED} constant. */
         USER_POOLS_ENABLED,
         /** The {@code LLM_ASYNC_ENABLED} constant. */
-        LLM_ASYNC_ENABLED
+        LLM_ASYNC_ENABLED,
+        /** The {@code MCP_GATEWAY_ENABLED} constant. */
+        MCP_GATEWAY_ENABLED,
+        /** The {@code STREAM_CONNECT_ENABLED} constant. */
+        STREAM_CONNECT_ENABLED,
+        /** The {@code FLINK_ENABLED} constant. */
+        FLINK_ENABLED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -439,6 +454,12 @@ public final class OrgFeature implements ToQueryParam {
         USER_POOLS_ENABLED,
         /** The {@code LLM_ASYNC_ENABLED} constant. */
         LLM_ASYNC_ENABLED,
+        /** The {@code MCP_GATEWAY_ENABLED} constant. */
+        MCP_GATEWAY_ENABLED,
+        /** The {@code STREAM_CONNECT_ENABLED} constant. */
+        STREAM_CONNECT_ENABLED,
+        /** The {@code FLINK_ENABLED} constant. */
+        FLINK_ENABLED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

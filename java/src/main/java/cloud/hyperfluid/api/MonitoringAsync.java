@@ -180,16 +180,174 @@ public final class MonitoringAsync {
     }
 
     /**
+     * Get the historical logs of one Flink deployment, newest first.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceLogsResponse> listFlinkDeploymentLogs(
+            final UUID deploymentId) {
+        return listFlinkDeploymentLogs(
+                deploymentId,
+                MonitoringListFlinkDeploymentLogsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Get the historical logs of one Flink deployment, newest first.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceLogsResponse> listFlinkDeploymentLogs(
+            final UUID deploymentId, final MonitoringListFlinkDeploymentLogsOptions options) {
+        return listFlinkDeploymentLogs(deploymentId, options, RequestOptions.none());
+    }
+
+    /**
+     * Get the historical logs of one Flink deployment, newest first.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceLogsResponse> listFlinkDeploymentLogs(
+            final UUID deploymentId, final RequestOptions requestOptions) {
+        return listFlinkDeploymentLogs(
+                deploymentId, MonitoringListFlinkDeploymentLogsOptions.none(), requestOptions);
+    }
+
+    /**
+     * Get the historical logs of one Flink deployment, newest first.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceLogsResponse> listFlinkDeploymentLogs(
+            final UUID deploymentId,
+            final MonitoringListFlinkDeploymentLogsOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeListFlinkDeploymentLogs(deploymentId, options, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * Get the metrics of one Flink deployment.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceMetricsResponse> listFlinkDeploymentMetrics(
+            final UUID deploymentId) {
+        return listFlinkDeploymentMetrics(
+                deploymentId,
+                MonitoringListFlinkDeploymentMetricsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Get the metrics of one Flink deployment.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceMetricsResponse> listFlinkDeploymentMetrics(
+            final UUID deploymentId, final MonitoringListFlinkDeploymentMetricsOptions options) {
+        return listFlinkDeploymentMetrics(deploymentId, options, RequestOptions.none());
+    }
+
+    /**
+     * Get the metrics of one Flink deployment.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceMetricsResponse> listFlinkDeploymentMetrics(
+            final UUID deploymentId, final RequestOptions requestOptions) {
+        return listFlinkDeploymentMetrics(
+                deploymentId, MonitoringListFlinkDeploymentMetricsOptions.none(), requestOptions);
+    }
+
+    /**
+     * Get the metrics of one Flink deployment.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceMetricsResponse> listFlinkDeploymentMetrics(
+            final UUID deploymentId,
+            final MonitoringListFlinkDeploymentMetricsOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeListFlinkDeploymentMetrics(deploymentId, options, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * Get the metrics of one Kafka replication.
+     *
+     * @param replicationId the {@code replication_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceMetricsResponse> listKafkaReplicationMetrics(
+            final UUID replicationId) {
+        return listKafkaReplicationMetrics(
+                replicationId,
+                MonitoringListKafkaReplicationMetricsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Get the metrics of one Kafka replication.
+     *
+     * @param replicationId the {@code replication_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceMetricsResponse> listKafkaReplicationMetrics(
+            final UUID replicationId, final MonitoringListKafkaReplicationMetricsOptions options) {
+        return listKafkaReplicationMetrics(replicationId, options, RequestOptions.none());
+    }
+
+    /**
+     * Get the metrics of one Kafka replication.
+     *
+     * @param replicationId the {@code replication_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceMetricsResponse> listKafkaReplicationMetrics(
+            final UUID replicationId, final RequestOptions requestOptions) {
+        return listKafkaReplicationMetrics(
+                replicationId, MonitoringListKafkaReplicationMetricsOptions.none(), requestOptions);
+    }
+
+    /**
+     * Get the metrics of one Kafka replication.
+     *
+     * @param replicationId the {@code replication_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ResourceMetricsResponse> listKafkaReplicationMetrics(
+            final UUID replicationId,
+            final MonitoringListKafkaReplicationMetricsOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeListKafkaReplicationMetrics(replicationId, options, requestOptions)
+                .sendAsync();
+    }
+
+    /**
      * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
      *
-     * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-     * capability, and a dashboard showing only the router would describe the part that does the
-     * least. The series are named after the agent and its capabilities rather than after pods, so
-     * the legend reads like the Capabilities tab.
-     *
-     * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry the
-     * tool names, dispatch decisions and preamble fragments that are our machinery rather than
-     * anything the person who owns the agent can act on.
+     * <p>Covers the agent and each of its capabilities; every series is named after one of them.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param agentId the {@code agent_id} path parameter
@@ -207,14 +365,7 @@ public final class MonitoringAsync {
     /**
      * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
      *
-     * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-     * capability, and a dashboard showing only the router would describe the part that does the
-     * least. The series are named after the agent and its capabilities rather than after pods, so
-     * the legend reads like the Capabilities tab.
-     *
-     * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry the
-     * tool names, dispatch decisions and preamble fragments that are our machinery rather than
-     * anything the person who owns the agent can act on.
+     * <p>Covers the agent and each of its capabilities; every series is named after one of them.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param agentId the {@code agent_id} path parameter
@@ -231,14 +382,7 @@ public final class MonitoringAsync {
     /**
      * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
      *
-     * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-     * capability, and a dashboard showing only the router would describe the part that does the
-     * least. The series are named after the agent and its capabilities rather than after pods, so
-     * the legend reads like the Capabilities tab.
-     *
-     * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry the
-     * tool names, dispatch decisions and preamble fragments that are our machinery rather than
-     * anything the person who owns the agent can act on.
+     * <p>Covers the agent and each of its capabilities; every series is named after one of them.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param agentId the {@code agent_id} path parameter
@@ -257,14 +401,7 @@ public final class MonitoringAsync {
     /**
      * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
      *
-     * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-     * capability, and a dashboard showing only the router would describe the part that does the
-     * least. The series are named after the agent and its capabilities rather than after pods, so
-     * the legend reads like the Capabilities tab.
-     *
-     * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry the
-     * tool names, dispatch decisions and preamble fragments that are our machinery rather than
-     * anything the person who owns the agent can act on.
+     * <p>Covers the agent and each of its capabilities; every series is named after one of them.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param agentId the {@code agent_id} path parameter
@@ -283,8 +420,7 @@ public final class MonitoringAsync {
 
     /**
      * Get historical logs for an Airflow environment's component pods
-     * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope — see
-     * <code>MonitoringTarget::AirflowEnvironment</code>.
+     * (api-server/scheduler/dag-processor/triggerer/db-migrate).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -301,8 +437,7 @@ public final class MonitoringAsync {
 
     /**
      * Get historical logs for an Airflow environment's component pods
-     * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope — see
-     * <code>MonitoringTarget::AirflowEnvironment</code>.
+     * (api-server/scheduler/dag-processor/triggerer/db-migrate).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -318,8 +453,7 @@ public final class MonitoringAsync {
 
     /**
      * Get historical logs for an Airflow environment's component pods
-     * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope — see
-     * <code>MonitoringTarget::AirflowEnvironment</code>.
+     * (api-server/scheduler/dag-processor/triggerer/db-migrate).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -337,8 +471,7 @@ public final class MonitoringAsync {
 
     /**
      * Get historical logs for an Airflow environment's component pods
-     * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope — see
-     * <code>MonitoringTarget::AirflowEnvironment</code>.
+     * (api-server/scheduler/dag-processor/triggerer/db-migrate).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -358,9 +491,7 @@ public final class MonitoringAsync {
     /**
      * Get org-level logs across all of the organization's namespaces.
      *
-     * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs, but
-     * the org-wide view spans every namespace (including the CNPG pods) and is refused outright for
-     * non-editors instead of redacted.
+     * <p>For organization editors and admins only. Viewers read the logs of each resource instead.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the response body, once received
@@ -372,9 +503,7 @@ public final class MonitoringAsync {
     /**
      * Get org-level logs across all of the organization's namespaces.
      *
-     * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs, but
-     * the org-wide view spans every namespace (including the CNPG pods) and is refused outright for
-     * non-editors instead of redacted.
+     * <p>For organization editors and admins only. Viewers read the logs of each resource instead.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -388,9 +517,7 @@ public final class MonitoringAsync {
     /**
      * Get org-level logs across all of the organization's namespaces.
      *
-     * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs, but
-     * the org-wide view spans every namespace (including the CNPG pods) and is refused outright for
-     * non-editors instead of redacted.
+     * <p>For organization editors and admins only. Viewers read the logs of each resource instead.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -404,9 +531,7 @@ public final class MonitoringAsync {
     /**
      * Get org-level logs across all of the organization's namespaces.
      *
-     * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs, but
-     * the org-wide view spans every namespace (including the CNPG pods) and is refused outright for
-     * non-editors instead of redacted.
+     * <p>For organization editors and admins only. Viewers read the logs of each resource instead.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -424,9 +549,7 @@ public final class MonitoringAsync {
      * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
      * already deleted) and its cleanup Job.
      *
-     * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers **200
-     * with an empty entry list**, so the Logs tab shows its empty state instead of an error while
-     * the run is queued.
+     * <p>A run that has not started yet answers **200 with an empty entry list**.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param nextflowId the {@code nextflow_id} path parameter
@@ -447,9 +570,7 @@ public final class MonitoringAsync {
      * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
      * already deleted) and its cleanup Job.
      *
-     * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers **200
-     * with an empty entry list**, so the Logs tab shows its empty state instead of an error while
-     * the run is queued.
+     * <p>A run that has not started yet answers **200 with an empty entry list**.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param nextflowId the {@code nextflow_id} path parameter
@@ -470,9 +591,7 @@ public final class MonitoringAsync {
      * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
      * already deleted) and its cleanup Job.
      *
-     * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers **200
-     * with an empty entry list**, so the Logs tab shows its empty state instead of an error while
-     * the run is queued.
+     * <p>A run that has not started yet answers **200 with an empty entry list**.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param nextflowId the {@code nextflow_id} path parameter
@@ -497,9 +616,7 @@ public final class MonitoringAsync {
      * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
      * already deleted) and its cleanup Job.
      *
-     * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers **200
-     * with an empty entry list**, so the Logs tab shows its empty state instead of an error while
-     * the run is queued.
+     * <p>A run that has not started yet answers **200 with an empty entry list**.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param nextflowId the {@code nextflow_id} path parameter
@@ -573,8 +690,8 @@ public final class MonitoringAsync {
     /**
      * Get metrics for a scheduled query.
      *
-     * <p>One panel, the query's consecutive failed scheduled runs. A query without a live schedule
-     * answers 200 with an empty series: nothing pushes a streak for it.
+     * <p>One panel: the query's consecutive failed scheduled runs. A query without a live schedule
+     * answers 200 with an empty series.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param queryId the {@code query_id} path parameter
@@ -592,8 +709,8 @@ public final class MonitoringAsync {
     /**
      * Get metrics for a scheduled query.
      *
-     * <p>One panel, the query's consecutive failed scheduled runs. A query without a live schedule
-     * answers 200 with an empty series: nothing pushes a streak for it.
+     * <p>One panel: the query's consecutive failed scheduled runs. A query without a live schedule
+     * answers 200 with an empty series.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param queryId the {@code query_id} path parameter
@@ -610,8 +727,8 @@ public final class MonitoringAsync {
     /**
      * Get metrics for a scheduled query.
      *
-     * <p>One panel, the query's consecutive failed scheduled runs. A query without a live schedule
-     * answers 200 with an empty series: nothing pushes a streak for it.
+     * <p>One panel: the query's consecutive failed scheduled runs. A query without a live schedule
+     * answers 200 with an empty series.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param queryId the {@code query_id} path parameter
@@ -630,8 +747,8 @@ public final class MonitoringAsync {
     /**
      * Get metrics for a scheduled query.
      *
-     * <p>One panel, the query's consecutive failed scheduled runs. A query without a live schedule
-     * answers 200 with an empty series: nothing pushes a streak for it.
+     * <p>One panel: the query's consecutive failed scheduled runs. A query without a live schedule
+     * answers 200 with an empty series.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param queryId the {@code query_id} path parameter
@@ -753,16 +870,181 @@ public final class MonitoringAsync {
         }
 
         /**
+         * Get the historical logs of one Flink deployment, newest first.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceLogsResponse>> listFlinkDeploymentLogs(
+                final UUID deploymentId) {
+            return listFlinkDeploymentLogs(
+                    deploymentId,
+                    MonitoringListFlinkDeploymentLogsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * Get the historical logs of one Flink deployment, newest first.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceLogsResponse>> listFlinkDeploymentLogs(
+                final UUID deploymentId, final MonitoringListFlinkDeploymentLogsOptions options) {
+            return listFlinkDeploymentLogs(deploymentId, options, RequestOptions.none());
+        }
+
+        /**
+         * Get the historical logs of one Flink deployment, newest first.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceLogsResponse>> listFlinkDeploymentLogs(
+                final UUID deploymentId, final RequestOptions requestOptions) {
+            return listFlinkDeploymentLogs(
+                    deploymentId, MonitoringListFlinkDeploymentLogsOptions.none(), requestOptions);
+        }
+
+        /**
+         * Get the historical logs of one Flink deployment, newest first.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceLogsResponse>> listFlinkDeploymentLogs(
+                final UUID deploymentId,
+                final MonitoringListFlinkDeploymentLogsOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListFlinkDeploymentLogs(deploymentId, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Get the metrics of one Flink deployment.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceMetricsResponse>> listFlinkDeploymentMetrics(
+                final UUID deploymentId) {
+            return listFlinkDeploymentMetrics(
+                    deploymentId,
+                    MonitoringListFlinkDeploymentMetricsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * Get the metrics of one Flink deployment.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceMetricsResponse>> listFlinkDeploymentMetrics(
+                final UUID deploymentId,
+                final MonitoringListFlinkDeploymentMetricsOptions options) {
+            return listFlinkDeploymentMetrics(deploymentId, options, RequestOptions.none());
+        }
+
+        /**
+         * Get the metrics of one Flink deployment.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceMetricsResponse>> listFlinkDeploymentMetrics(
+                final UUID deploymentId, final RequestOptions requestOptions) {
+            return listFlinkDeploymentMetrics(
+                    deploymentId,
+                    MonitoringListFlinkDeploymentMetricsOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * Get the metrics of one Flink deployment.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceMetricsResponse>> listFlinkDeploymentMetrics(
+                final UUID deploymentId,
+                final MonitoringListFlinkDeploymentMetricsOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListFlinkDeploymentMetrics(deploymentId, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Get the metrics of one Kafka replication.
+         *
+         * @param replicationId the {@code replication_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceMetricsResponse>> listKafkaReplicationMetrics(
+                final UUID replicationId) {
+            return listKafkaReplicationMetrics(
+                    replicationId,
+                    MonitoringListKafkaReplicationMetricsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * Get the metrics of one Kafka replication.
+         *
+         * @param replicationId the {@code replication_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceMetricsResponse>> listKafkaReplicationMetrics(
+                final UUID replicationId,
+                final MonitoringListKafkaReplicationMetricsOptions options) {
+            return listKafkaReplicationMetrics(replicationId, options, RequestOptions.none());
+        }
+
+        /**
+         * Get the metrics of one Kafka replication.
+         *
+         * @param replicationId the {@code replication_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceMetricsResponse>> listKafkaReplicationMetrics(
+                final UUID replicationId, final RequestOptions requestOptions) {
+            return listKafkaReplicationMetrics(
+                    replicationId,
+                    MonitoringListKafkaReplicationMetricsOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * Get the metrics of one Kafka replication.
+         *
+         * @param replicationId the {@code replication_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ResourceMetricsResponse>> listKafkaReplicationMetrics(
+                final UUID replicationId,
+                final MonitoringListKafkaReplicationMetricsOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListKafkaReplicationMetrics(replicationId, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
          * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
          *
-         * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-         * capability, and a dashboard showing only the router would describe the part that does the
-         * least. The series are named after the agent and its capabilities rather than after pods,
-         * so the legend reads like the Capabilities tab.
-         *
-         * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry
-         * the tool names, dispatch decisions and preamble fragments that are our machinery rather
-         * than anything the person who owns the agent can act on.
+         * <p>Covers the agent and each of its capabilities; every series is named after one of
+         * them.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param agentId the {@code agent_id} path parameter
@@ -780,14 +1062,8 @@ public final class MonitoringAsync {
         /**
          * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
          *
-         * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-         * capability, and a dashboard showing only the router would describe the part that does the
-         * least. The series are named after the agent and its capabilities rather than after pods,
-         * so the legend reads like the Capabilities tab.
-         *
-         * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry
-         * the tool names, dispatch decisions and preamble fragments that are our machinery rather
-         * than anything the person who owns the agent can act on.
+         * <p>Covers the agent and each of its capabilities; every series is named after one of
+         * them.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param agentId the {@code agent_id} path parameter
@@ -804,14 +1080,8 @@ public final class MonitoringAsync {
         /**
          * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
          *
-         * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-         * capability, and a dashboard showing only the router would describe the part that does the
-         * least. The series are named after the agent and its capabilities rather than after pods,
-         * so the legend reads like the Capabilities tab.
-         *
-         * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry
-         * the tool names, dispatch decisions and preamble fragments that are our machinery rather
-         * than anything the person who owns the agent can act on.
+         * <p>Covers the agent and each of its capabilities; every series is named after one of
+         * them.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param agentId the {@code agent_id} path parameter
@@ -832,14 +1102,8 @@ public final class MonitoringAsync {
         /**
          * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
          *
-         * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-         * capability, and a dashboard showing only the router would describe the part that does the
-         * least. The series are named after the agent and its capabilities rather than after pods,
-         * so the legend reads like the Capabilities tab.
-         *
-         * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry
-         * the tool names, dispatch decisions and preamble fragments that are our machinery rather
-         * than anything the person who owns the agent can act on.
+         * <p>Covers the agent and each of its capabilities; every series is named after one of
+         * them.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param agentId the {@code agent_id} path parameter
@@ -858,8 +1122,7 @@ public final class MonitoringAsync {
 
         /**
          * Get historical logs for an Airflow environment's component pods
-         * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope —
-         * see <code>MonitoringTarget::AirflowEnvironment</code>.
+         * (api-server/scheduler/dag-processor/triggerer/db-migrate).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -876,8 +1139,7 @@ public final class MonitoringAsync {
 
         /**
          * Get historical logs for an Airflow environment's component pods
-         * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope —
-         * see <code>MonitoringTarget::AirflowEnvironment</code>.
+         * (api-server/scheduler/dag-processor/triggerer/db-migrate).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -893,8 +1155,7 @@ public final class MonitoringAsync {
 
         /**
          * Get historical logs for an Airflow environment's component pods
-         * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope —
-         * see <code>MonitoringTarget::AirflowEnvironment</code>.
+         * (api-server/scheduler/dag-processor/triggerer/db-migrate).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -914,8 +1175,7 @@ public final class MonitoringAsync {
 
         /**
          * Get historical logs for an Airflow environment's component pods
-         * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope —
-         * see <code>MonitoringTarget::AirflowEnvironment</code>.
+         * (api-server/scheduler/dag-processor/triggerer/db-migrate).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -935,9 +1195,8 @@ public final class MonitoringAsync {
         /**
          * Get org-level logs across all of the organization's namespaces.
          *
-         * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs,
-         * but the org-wide view spans every namespace (including the CNPG pods) and is refused
-         * outright for non-editors instead of redacted.
+         * <p>For organization editors and admins only. Viewers read the logs of each resource
+         * instead.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body, once received
@@ -951,9 +1210,8 @@ public final class MonitoringAsync {
         /**
          * Get org-level logs across all of the organization's namespaces.
          *
-         * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs,
-         * but the org-wide view spans every namespace (including the CNPG pods) and is refused
-         * outright for non-editors instead of redacted.
+         * <p>For organization editors and admins only. Viewers read the logs of each resource
+         * instead.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -967,9 +1225,8 @@ public final class MonitoringAsync {
         /**
          * Get org-level logs across all of the organization's namespaces.
          *
-         * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs,
-         * but the org-wide view spans every namespace (including the CNPG pods) and is refused
-         * outright for non-editors instead of redacted.
+         * <p>For organization editors and admins only. Viewers read the logs of each resource
+         * instead.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -983,9 +1240,8 @@ public final class MonitoringAsync {
         /**
          * Get org-level logs across all of the organization's namespaces.
          *
-         * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs,
-         * but the org-wide view spans every namespace (including the CNPG pods) and is refused
-         * outright for non-editors instead of redacted.
+         * <p>For organization editors and admins only. Viewers read the logs of each resource
+         * instead.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -1003,9 +1259,7 @@ public final class MonitoringAsync {
          * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
          * already deleted) and its cleanup Job.
          *
-         * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers
-         * **200 with an empty entry list**, so the Logs tab shows its empty state instead of an
-         * error while the run is queued.
+         * <p>A run that has not started yet answers **200 with an empty entry list**.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param nextflowId the {@code nextflow_id} path parameter
@@ -1026,9 +1280,7 @@ public final class MonitoringAsync {
          * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
          * already deleted) and its cleanup Job.
          *
-         * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers
-         * **200 with an empty entry list**, so the Logs tab shows its empty state instead of an
-         * error while the run is queued.
+         * <p>A run that has not started yet answers **200 with an empty entry list**.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param nextflowId the {@code nextflow_id} path parameter
@@ -1049,9 +1301,7 @@ public final class MonitoringAsync {
          * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
          * already deleted) and its cleanup Job.
          *
-         * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers
-         * **200 with an empty entry list**, so the Logs tab shows its empty state instead of an
-         * error while the run is queued.
+         * <p>A run that has not started yet answers **200 with an empty entry list**.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param nextflowId the {@code nextflow_id} path parameter
@@ -1076,9 +1326,7 @@ public final class MonitoringAsync {
          * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
          * already deleted) and its cleanup Job.
          *
-         * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers
-         * **200 with an empty entry list**, so the Logs tab shows its empty state instead of an
-         * error while the run is queued.
+         * <p>A run that has not started yet answers **200 with an empty entry list**.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param nextflowId the {@code nextflow_id} path parameter
@@ -1156,8 +1404,8 @@ public final class MonitoringAsync {
         /**
          * Get metrics for a scheduled query.
          *
-         * <p>One panel, the query's consecutive failed scheduled runs. A query without a live
-         * schedule answers 200 with an empty series: nothing pushes a streak for it.
+         * <p>One panel: the query's consecutive failed scheduled runs. A query without a live
+         * schedule answers 200 with an empty series.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param queryId the {@code query_id} path parameter
@@ -1175,8 +1423,8 @@ public final class MonitoringAsync {
         /**
          * Get metrics for a scheduled query.
          *
-         * <p>One panel, the query's consecutive failed scheduled runs. A query without a live
-         * schedule answers 200 with an empty series: nothing pushes a streak for it.
+         * <p>One panel: the query's consecutive failed scheduled runs. A query without a live
+         * schedule answers 200 with an empty series.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param queryId the {@code query_id} path parameter
@@ -1194,8 +1442,8 @@ public final class MonitoringAsync {
         /**
          * Get metrics for a scheduled query.
          *
-         * <p>One panel, the query's consecutive failed scheduled runs. A query without a live
-         * schedule answers 200 with an empty series: nothing pushes a streak for it.
+         * <p>One panel: the query's consecutive failed scheduled runs. A query without a live
+         * schedule answers 200 with an empty series.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param queryId the {@code query_id} path parameter
@@ -1216,8 +1464,8 @@ public final class MonitoringAsync {
         /**
          * Get metrics for a scheduled query.
          *
-         * <p>One panel, the query's consecutive failed scheduled runs. A query without a live
-         * schedule answers 200 with an empty series: nothing pushes a streak for it.
+         * <p>One panel: the query's consecutive failed scheduled runs. A query without a live
+         * schedule answers 200 with an empty series.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param queryId the {@code query_id} path parameter

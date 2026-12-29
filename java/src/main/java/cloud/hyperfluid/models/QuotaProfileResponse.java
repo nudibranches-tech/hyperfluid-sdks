@@ -53,11 +53,23 @@ public final class QuotaProfileResponse {
     @JsonProperty("max_data_docks")
     private Integer maxDataDocks;
 
+    @JsonProperty("max_flink_deployments")
+    private Integer maxFlinkDeployments;
+
     @JsonProperty("max_gpus")
     private Integer maxGpus;
 
     @JsonProperty("max_harbors")
     private Integer maxHarbors;
+
+    @JsonProperty("max_kafka_clients")
+    private Integer maxKafkaClients;
+
+    @JsonProperty("max_kafka_gateway_ports")
+    private Integer maxKafkaGatewayPorts;
+
+    @JsonProperty("max_kafka_replications")
+    private Integer maxKafkaReplications;
 
     @JsonProperty("max_kafka_services")
     private Integer maxKafkaServices;
@@ -98,6 +110,9 @@ public final class QuotaProfileResponse {
     @JsonProperty("max_storage_gb")
     private Integer maxStorageGb;
 
+    @JsonProperty("max_stream_connectors")
+    private Integer maxStreamConnectors;
+
     @JsonProperty("max_users")
     private Integer maxUsers;
 
@@ -129,8 +144,12 @@ public final class QuotaProfileResponse {
         this.maxApiCallsDaily = builder.maxApiCallsDaily;
         this.maxApiKeys = builder.maxApiKeys;
         this.maxDataDocks = builder.maxDataDocks;
+        this.maxFlinkDeployments = builder.maxFlinkDeployments;
         this.maxGpus = builder.maxGpus;
         this.maxHarbors = builder.maxHarbors;
+        this.maxKafkaClients = builder.maxKafkaClients;
+        this.maxKafkaGatewayPorts = builder.maxKafkaGatewayPorts;
+        this.maxKafkaReplications = builder.maxKafkaReplications;
         this.maxKafkaServices = builder.maxKafkaServices;
         this.maxLlmRpm = builder.maxLlmRpm;
         this.maxLlmTokensMonthly = builder.maxLlmTokensMonthly;
@@ -144,6 +163,7 @@ public final class QuotaProfileResponse {
         this.maxRedTeamRunsMonthly = builder.maxRedTeamRunsMonthly;
         this.maxServiceAccounts = builder.maxServiceAccounts;
         this.maxStorageGb = builder.maxStorageGb;
+        this.maxStreamConnectors = builder.maxStreamConnectors;
         this.maxUsers = builder.maxUsers;
         this.maxVcpu = builder.maxVcpu;
         this.maxVirtualMachines = builder.maxVirtualMachines;
@@ -177,8 +197,12 @@ public final class QuotaProfileResponse {
         builder.maxApiCallsDaily = maxApiCallsDaily;
         builder.maxApiKeys = maxApiKeys;
         builder.maxDataDocks = maxDataDocks;
+        builder.maxFlinkDeployments = maxFlinkDeployments;
         builder.maxGpus = maxGpus;
         builder.maxHarbors = maxHarbors;
+        builder.maxKafkaClients = maxKafkaClients;
+        builder.maxKafkaGatewayPorts = maxKafkaGatewayPorts;
+        builder.maxKafkaReplications = maxKafkaReplications;
         builder.maxKafkaServices = maxKafkaServices;
         builder.maxLlmRpm = maxLlmRpm;
         builder.maxLlmTokensMonthly = maxLlmTokensMonthly;
@@ -192,6 +216,7 @@ public final class QuotaProfileResponse {
         builder.maxRedTeamRunsMonthly = maxRedTeamRunsMonthly;
         builder.maxServiceAccounts = maxServiceAccounts;
         builder.maxStorageGb = maxStorageGb;
+        builder.maxStreamConnectors = maxStreamConnectors;
         builder.maxUsers = maxUsers;
         builder.maxVcpu = maxVcpu;
         builder.maxVirtualMachines = maxVirtualMachines;
@@ -276,7 +301,16 @@ public final class QuotaProfileResponse {
     }
 
     /**
-     * GPUs the org may hold at once, across every workload kind (#3708).
+     * The {@code max_flink_deployments} property.
+     *
+     * @return the value, never null
+     */
+    public Integer maxFlinkDeployments() {
+        return Utils.required(maxFlinkDeployments, "max_flink_deployments");
+    }
+
+    /**
+     * GPUs the org may hold at once, across every workload kind.
      *
      * @return the value, never null
      */
@@ -294,6 +328,33 @@ public final class QuotaProfileResponse {
     }
 
     /**
+     * The {@code max_kafka_clients} property.
+     *
+     * @return the value, never null
+     */
+    public Integer maxKafkaClients() {
+        return Utils.required(maxKafkaClients, "max_kafka_clients");
+    }
+
+    /**
+     * The {@code max_kafka_gateway_ports} property.
+     *
+     * @return the value, never null
+     */
+    public Integer maxKafkaGatewayPorts() {
+        return Utils.required(maxKafkaGatewayPorts, "max_kafka_gateway_ports");
+    }
+
+    /**
+     * The {@code max_kafka_replications} property.
+     *
+     * @return the value, never null
+     */
+    public Integer maxKafkaReplications() {
+        return Utils.required(maxKafkaReplications, "max_kafka_replications");
+    }
+
+    /**
      * The {@code max_kafka_services} property.
      *
      * @return the value, never null
@@ -303,8 +364,8 @@ public final class QuotaProfileResponse {
     }
 
     /**
-     * Inference requests per minute allowed through the LLM gateway (ADR-0039). <code>-1</code> =
-     * unlimited, in which case the platform's <code>InferencePolicy</code> defaults apply instead.
+     * Inference requests per minute allowed through the LLM gateway. <code>-1</code> = unlimited,
+     * in which case the platform's <code>InferencePolicy</code> defaults apply instead.
      *
      * @return the value, never null
      */
@@ -322,8 +383,8 @@ public final class QuotaProfileResponse {
     }
 
     /**
-     * Counted tokens per 2h slot (ADR-0084). <code>-1</code> = unlimited. Optional in the schema so
-     * a client generated from this spec still reads a console that predates the field.
+     * Counted tokens per 2h slot. <code>-1</code> = unlimited. Optional in the schema so a client
+     * generated from this spec still reads a console that predates the field.
      *
      * @return the value, empty when unset
      */
@@ -410,6 +471,15 @@ public final class QuotaProfileResponse {
      */
     public Integer maxStorageGb() {
         return Utils.required(maxStorageGb, "max_storage_gb");
+    }
+
+    /**
+     * The {@code max_stream_connectors} property.
+     *
+     * @return the value, never null
+     */
+    public Integer maxStreamConnectors() {
+        return Utils.required(maxStreamConnectors, "max_stream_connectors");
     }
 
     /**
@@ -502,8 +572,12 @@ public final class QuotaProfileResponse {
                 && Objects.equals(maxApiCallsDaily, that.maxApiCallsDaily)
                 && Objects.equals(maxApiKeys, that.maxApiKeys)
                 && Objects.equals(maxDataDocks, that.maxDataDocks)
+                && Objects.equals(maxFlinkDeployments, that.maxFlinkDeployments)
                 && Objects.equals(maxGpus, that.maxGpus)
                 && Objects.equals(maxHarbors, that.maxHarbors)
+                && Objects.equals(maxKafkaClients, that.maxKafkaClients)
+                && Objects.equals(maxKafkaGatewayPorts, that.maxKafkaGatewayPorts)
+                && Objects.equals(maxKafkaReplications, that.maxKafkaReplications)
                 && Objects.equals(maxKafkaServices, that.maxKafkaServices)
                 && Objects.equals(maxLlmRpm, that.maxLlmRpm)
                 && Objects.equals(maxLlmTokensMonthly, that.maxLlmTokensMonthly)
@@ -517,6 +591,7 @@ public final class QuotaProfileResponse {
                 && Objects.equals(maxRedTeamRunsMonthly, that.maxRedTeamRunsMonthly)
                 && Objects.equals(maxServiceAccounts, that.maxServiceAccounts)
                 && Objects.equals(maxStorageGb, that.maxStorageGb)
+                && Objects.equals(maxStreamConnectors, that.maxStreamConnectors)
                 && Objects.equals(maxUsers, that.maxUsers)
                 && Objects.equals(maxVcpu, that.maxVcpu)
                 && Objects.equals(maxVirtualMachines, that.maxVirtualMachines)
@@ -537,8 +612,12 @@ public final class QuotaProfileResponse {
                 maxApiCallsDaily,
                 maxApiKeys,
                 maxDataDocks,
+                maxFlinkDeployments,
                 maxGpus,
                 maxHarbors,
+                maxKafkaClients,
+                maxKafkaGatewayPorts,
+                maxKafkaReplications,
                 maxKafkaServices,
                 maxLlmRpm,
                 maxLlmTokensMonthly,
@@ -552,6 +631,7 @@ public final class QuotaProfileResponse {
                 maxRedTeamRunsMonthly,
                 maxServiceAccounts,
                 maxStorageGb,
+                maxStreamConnectors,
                 maxUsers,
                 maxVcpu,
                 maxVirtualMachines,
@@ -580,10 +660,18 @@ public final class QuotaProfileResponse {
                 + maxApiKeys
                 + ", maxDataDocks="
                 + maxDataDocks
+                + ", maxFlinkDeployments="
+                + maxFlinkDeployments
                 + ", maxGpus="
                 + maxGpus
                 + ", maxHarbors="
                 + maxHarbors
+                + ", maxKafkaClients="
+                + maxKafkaClients
+                + ", maxKafkaGatewayPorts="
+                + maxKafkaGatewayPorts
+                + ", maxKafkaReplications="
+                + maxKafkaReplications
                 + ", maxKafkaServices="
                 + maxKafkaServices
                 + ", maxLlmRpm="
@@ -610,6 +698,8 @@ public final class QuotaProfileResponse {
                 + maxServiceAccounts
                 + ", maxStorageGb="
                 + maxStorageGb
+                + ", maxStreamConnectors="
+                + maxStreamConnectors
                 + ", maxUsers="
                 + maxUsers
                 + ", maxVcpu="
@@ -637,8 +727,12 @@ public final class QuotaProfileResponse {
         private Long maxApiCallsDaily;
         private Integer maxApiKeys;
         private Integer maxDataDocks;
+        private Integer maxFlinkDeployments;
         private Integer maxGpus;
         private Integer maxHarbors;
+        private Integer maxKafkaClients;
+        private Integer maxKafkaGatewayPorts;
+        private Integer maxKafkaReplications;
         private Integer maxKafkaServices;
         private Integer maxLlmRpm;
         private Long maxLlmTokensMonthly;
@@ -652,6 +746,7 @@ public final class QuotaProfileResponse {
         private Integer maxRedTeamRunsMonthly;
         private Integer maxServiceAccounts;
         private Integer maxStorageGb;
+        private Integer maxStreamConnectors;
         private Integer maxUsers;
         private Integer maxVcpu;
         private Integer maxVirtualMachines;
@@ -752,7 +847,18 @@ public final class QuotaProfileResponse {
         }
 
         /**
-         * GPUs the org may hold at once, across every workload kind (#3708).
+         * The {@code max_flink_deployments} property.
+         *
+         * @param maxFlinkDeployments the value
+         * @return this builder
+         */
+        public Builder maxFlinkDeployments(Integer maxFlinkDeployments) {
+            this.maxFlinkDeployments = maxFlinkDeployments;
+            return this;
+        }
+
+        /**
+         * GPUs the org may hold at once, across every workload kind.
          *
          * @param maxGpus the value
          * @return this builder
@@ -774,6 +880,39 @@ public final class QuotaProfileResponse {
         }
 
         /**
+         * The {@code max_kafka_clients} property.
+         *
+         * @param maxKafkaClients the value
+         * @return this builder
+         */
+        public Builder maxKafkaClients(Integer maxKafkaClients) {
+            this.maxKafkaClients = maxKafkaClients;
+            return this;
+        }
+
+        /**
+         * The {@code max_kafka_gateway_ports} property.
+         *
+         * @param maxKafkaGatewayPorts the value
+         * @return this builder
+         */
+        public Builder maxKafkaGatewayPorts(Integer maxKafkaGatewayPorts) {
+            this.maxKafkaGatewayPorts = maxKafkaGatewayPorts;
+            return this;
+        }
+
+        /**
+         * The {@code max_kafka_replications} property.
+         *
+         * @param maxKafkaReplications the value
+         * @return this builder
+         */
+        public Builder maxKafkaReplications(Integer maxKafkaReplications) {
+            this.maxKafkaReplications = maxKafkaReplications;
+            return this;
+        }
+
+        /**
          * The {@code max_kafka_services} property.
          *
          * @param maxKafkaServices the value
@@ -785,8 +924,8 @@ public final class QuotaProfileResponse {
         }
 
         /**
-         * Inference requests per minute allowed through the LLM gateway (ADR-0039). <code>-1</code>
-         * = unlimited, in which case the platform's <code>InferencePolicy</code> defaults apply
+         * Inference requests per minute allowed through the LLM gateway. <code>-1</code> =
+         * unlimited, in which case the platform's <code>InferencePolicy</code> defaults apply
          * instead.
          *
          * @param maxLlmRpm the value
@@ -809,9 +948,8 @@ public final class QuotaProfileResponse {
         }
 
         /**
-         * Counted tokens per 2h slot (ADR-0084). <code>-1</code> = unlimited. Optional in the
-         * schema so a client generated from this spec still reads a console that predates the
-         * field.
+         * Counted tokens per 2h slot. <code>-1</code> = unlimited. Optional in the schema so a
+         * client generated from this spec still reads a console that predates the field.
          *
          * @param maxLlmTokensPerSlot the value
          * @return this builder
@@ -917,6 +1055,17 @@ public final class QuotaProfileResponse {
          */
         public Builder maxStorageGb(Integer maxStorageGb) {
             this.maxStorageGb = maxStorageGb;
+            return this;
+        }
+
+        /**
+         * The {@code max_stream_connectors} property.
+         *
+         * @param maxStreamConnectors the value
+         * @return this builder
+         */
+        public Builder maxStreamConnectors(Integer maxStreamConnectors) {
+            this.maxStreamConnectors = maxStreamConnectors;
             return this;
         }
 
@@ -1032,8 +1181,12 @@ public final class QuotaProfileResponse {
             Utils.checkRequired(maxApiCallsDaily, "max_api_calls_daily");
             Utils.checkRequired(maxApiKeys, "max_api_keys");
             Utils.checkRequired(maxDataDocks, "max_data_docks");
+            Utils.checkRequired(maxFlinkDeployments, "max_flink_deployments");
             Utils.checkRequired(maxGpus, "max_gpus");
             Utils.checkRequired(maxHarbors, "max_harbors");
+            Utils.checkRequired(maxKafkaClients, "max_kafka_clients");
+            Utils.checkRequired(maxKafkaGatewayPorts, "max_kafka_gateway_ports");
+            Utils.checkRequired(maxKafkaReplications, "max_kafka_replications");
             Utils.checkRequired(maxKafkaServices, "max_kafka_services");
             Utils.checkRequired(maxLlmRpm, "max_llm_rpm");
             Utils.checkRequired(maxLlmTokensMonthly, "max_llm_tokens_monthly");
@@ -1046,6 +1199,7 @@ public final class QuotaProfileResponse {
             Utils.checkRequired(maxRedTeamRunsMonthly, "max_red_team_runs_monthly");
             Utils.checkRequired(maxServiceAccounts, "max_service_accounts");
             Utils.checkRequired(maxStorageGb, "max_storage_gb");
+            Utils.checkRequired(maxStreamConnectors, "max_stream_connectors");
             Utils.checkRequired(maxUsers, "max_users");
             Utils.checkRequired(maxVcpu, "max_vcpu");
             Utils.checkRequired(maxVirtualMachines, "max_virtual_machines");

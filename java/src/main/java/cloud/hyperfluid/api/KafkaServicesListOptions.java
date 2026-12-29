@@ -6,12 +6,14 @@ import java.util.Optional;
 
 /** Optional parameters of {@code list}, immutable: build them with {@link #builder()}. */
 public final class KafkaServicesListOptions {
+    private final Long page;
     private final Long limit;
-    private final Long offset;
+    private final String search;
 
     private KafkaServicesListOptions(Builder builder) {
+        this.page = builder.page;
         this.limit = builder.limit;
-        this.offset = builder.offset;
+        this.search = builder.search;
     }
 
     /**
@@ -39,13 +41,23 @@ public final class KafkaServicesListOptions {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.page = page;
         builder.limit = limit;
-        builder.offset = offset;
+        builder.search = search;
         return builder;
     }
 
     /**
-     * Maximum results (default 100).
+     * Zero-based page (default 0).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Long> page() {
+        return Optional.ofNullable(page);
+    }
+
+    /**
+     * Page size, clamped to 1..=200 (default 50).
      *
      * @return the value, empty when unset
      */
@@ -54,12 +66,12 @@ public final class KafkaServicesListOptions {
     }
 
     /**
-     * Pagination offset (default 0).
+     * Case-insensitive part of the name.
      *
      * @return the value, empty when unset
      */
-    public Optional<Long> offset() {
-        return Optional.ofNullable(offset);
+    public Optional<String> search() {
+        return Optional.ofNullable(search);
     }
 
     @Override
@@ -71,28 +83,49 @@ public final class KafkaServicesListOptions {
             return false;
         }
         KafkaServicesListOptions that = (KafkaServicesListOptions) o;
-        return Objects.equals(limit, that.limit) && Objects.equals(offset, that.offset);
+        return Objects.equals(page, that.page)
+                && Objects.equals(limit, that.limit)
+                && Objects.equals(search, that.search);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(limit, offset);
+        return Objects.hash(page, limit, search);
     }
 
     @Override
     public String toString() {
-        return "KafkaServicesListOptions{" + "limit=" + limit + ", offset=" + offset + "}";
+        return "KafkaServicesListOptions{"
+                + "page="
+                + page
+                + ", limit="
+                + limit
+                + ", search="
+                + search
+                + "}";
     }
 
     /** Builds {@link KafkaServicesListOptions}. */
     public static final class Builder {
+        private Long page;
         private Long limit;
-        private Long offset;
+        private String search;
 
         private Builder() {}
 
         /**
-         * Maximum results (default 100).
+         * Zero-based page (default 0).
+         *
+         * @param page the value, null to leave it out
+         * @return this builder
+         */
+        public Builder page(Long page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Page size, clamped to 1..=200 (default 50).
          *
          * @param limit the value, null to leave it out
          * @return this builder
@@ -103,13 +136,13 @@ public final class KafkaServicesListOptions {
         }
 
         /**
-         * Pagination offset (default 0).
+         * Case-insensitive part of the name.
          *
-         * @param offset the value, null to leave it out
+         * @param search the value, null to leave it out
          * @return this builder
          */
-        public Builder offset(Long offset) {
-            this.offset = offset;
+        public Builder search(String search) {
+            this.search = search;
             return this;
         }
 

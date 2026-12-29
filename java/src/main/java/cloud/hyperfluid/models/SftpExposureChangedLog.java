@@ -24,10 +24,6 @@ import java.util.UUID;
  * Audit payload for an organization admin's SFTP exposure change. Recorded once per request that
  * moves at least one zone, before any zone is written; a request that moves none records nothing.
  *
- * <p>Zones can disagree before the change (one written by an earlier request, another not reached
- * by the feature sync yet), so the previous exposure is recorded per zone rather than as one value.
- * Zones already at the requested exposure are left out: they did not change.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -86,7 +82,7 @@ public final class SftpExposureChangedLog {
     }
 
     /**
-     * The caller's validated Keycloak subject, the same value as the entry's <code>oauth_id</code>.
+     * The caller's validated identity subject, the same value as the entry's <code>oauth_id</code>.
      *
      * @return the value, never null
      */
@@ -188,7 +184,7 @@ public final class SftpExposureChangedLog {
         private Builder() {}
 
         /**
-         * The caller's validated Keycloak subject, the same value as the entry's <code>oauth_id
+         * The caller's validated identity subject, the same value as the entry's <code>oauth_id
          * </code>.
          *
          * @param actor the value

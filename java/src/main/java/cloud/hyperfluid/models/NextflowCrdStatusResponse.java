@@ -22,8 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Operator-owned runtime state read straight off the <code>Nextflow</code> CR status - the fields
- * the console DB does not cache (granted buckets, unresolved allowlists) travel through here.
+ * Runtime state of a Nextflow environment: its granted buckets, its unresolved allowlists.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -34,6 +33,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class NextflowCrdStatusResponse {
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egress = JsonField.missing();
+
     @JsonProperty("granted_buckets")
     private List<String> grantedBuckets;
 
@@ -55,9 +58,6 @@ public final class NextflowCrdStatusResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> taskNamespace = JsonField.missing();
 
-    @JsonProperty("unresolved_allowlists")
-    private List<String> unresolvedAllowlists;
-
     @JsonProperty("work_volume_capacity")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> workVolumeCapacity = JsonField.missing();
@@ -67,13 +67,13 @@ public final class NextflowCrdStatusResponse {
     private NextflowCrdStatusResponse() {}
 
     private NextflowCrdStatusResponse(Builder builder) {
+        this.egress = builder.egress;
         this.grantedBuckets = Utils.copyList(builder.grantedBuckets);
         this.message = builder.message;
         this.phase = builder.phase;
         this.runtimeImage = builder.runtimeImage;
         this.specObserved = builder.specObserved;
         this.taskNamespace = builder.taskNamespace;
-        this.unresolvedAllowlists = Utils.copyList(builder.unresolvedAllowlists);
         this.workVolumeCapacity = builder.workVolumeCapacity;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -94,16 +94,25 @@ public final class NextflowCrdStatusResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.egress = egress;
         builder.grantedBuckets = Utils.mutableList(grantedBuckets);
         builder.message = message;
         builder.phase = phase;
         builder.runtimeImage = runtimeImage;
         builder.specObserved = specObserved;
         builder.taskNamespace = taskNamespace;
-        builder.unresolvedAllowlists = Utils.mutableList(unresolvedAllowlists);
         builder.workVolumeCapacity = workVolumeCapacity;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -144,7 +153,7 @@ public final class NextflowCrdStatusResponse {
     }
 
     /**
-     * <code>status.observedGeneration == metadata.generation</code>. Without it a spec the operator
+     * <code>status.observedGeneration == metadata.generation</code>. Without it a spec the platform
      * has not looked at yet and one it has looked at and cannot satisfy render identically -
      * mirrors <code>AirflowCrdStatusResponse</code>.
      *
@@ -161,15 +170,6 @@ public final class NextflowCrdStatusResponse {
      */
     public Optional<String> taskNamespace() {
         return taskNamespace.asOptional();
-    }
-
-    /**
-     * The {@code unresolved_allowlists} property.
-     *
-     * @return the value, never null
-     */
-    public List<String> unresolvedAllowlists() {
-        return Utils.required(unresolvedAllowlists, "unresolved_allowlists");
     }
 
     /**
@@ -209,13 +209,13 @@ public final class NextflowCrdStatusResponse {
             return false;
         }
         NextflowCrdStatusResponse that = (NextflowCrdStatusResponse) o;
-        return Objects.equals(grantedBuckets, that.grantedBuckets)
+        return Objects.equals(egress, that.egress)
+                && Objects.equals(grantedBuckets, that.grantedBuckets)
                 && Objects.equals(message, that.message)
                 && Objects.equals(phase, that.phase)
                 && Objects.equals(runtimeImage, that.runtimeImage)
                 && Objects.equals(specObserved, that.specObserved)
                 && Objects.equals(taskNamespace, that.taskNamespace)
-                && Objects.equals(unresolvedAllowlists, that.unresolvedAllowlists)
                 && Objects.equals(workVolumeCapacity, that.workVolumeCapacity)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -223,13 +223,13 @@ public final class NextflowCrdStatusResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
+                egress,
                 grantedBuckets,
                 message,
                 phase,
                 runtimeImage,
                 specObserved,
                 taskNamespace,
-                unresolvedAllowlists,
                 workVolumeCapacity,
                 additionalProperties);
     }
@@ -237,7 +237,9 @@ public final class NextflowCrdStatusResponse {
     @Override
     public String toString() {
         return "NextflowCrdStatusResponse{"
-                + "grantedBuckets="
+                + "egress="
+                + egress
+                + ", grantedBuckets="
                 + grantedBuckets
                 + ", message="
                 + message
@@ -249,8 +251,6 @@ public final class NextflowCrdStatusResponse {
                 + specObserved
                 + ", taskNamespace="
                 + taskNamespace
-                + ", unresolvedAllowlists="
-                + unresolvedAllowlists
                 + ", workVolumeCapacity="
                 + workVolumeCapacity
                 + ", additionalProperties="
@@ -260,17 +260,28 @@ public final class NextflowCrdStatusResponse {
 
     /** Builds {@link NextflowCrdStatusResponse}. */
     public static final class Builder {
+        private JsonField<WorkloadEgressStatus> egress = JsonField.missing();
         private List<String> grantedBuckets;
         private JsonField<String> message = JsonField.missing();
         private String phase;
         private JsonField<String> runtimeImage = JsonField.missing();
         private Boolean specObserved;
         private JsonField<String> taskNamespace = JsonField.missing();
-        private List<String> unresolvedAllowlists;
         private JsonField<String> workVolumeCapacity = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgressStatus egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
 
         /**
          * The {@code granted_buckets} property.
@@ -333,7 +344,7 @@ public final class NextflowCrdStatusResponse {
 
         /**
          * <code>status.observedGeneration == metadata.generation</code>. Without it a spec the
-         * operator has not looked at yet and one it has looked at and cannot satisfy render
+         * platform has not looked at yet and one it has looked at and cannot satisfy render
          * identically - mirrors <code>AirflowCrdStatusResponse</code>.
          *
          * @param specObserved the value
@@ -352,31 +363,6 @@ public final class NextflowCrdStatusResponse {
          */
         public Builder taskNamespace(String taskNamespace) {
             this.taskNamespace = JsonField.ofNullable(taskNamespace);
-            return this;
-        }
-
-        /**
-         * The {@code unresolved_allowlists} property.
-         *
-         * @param unresolvedAllowlists the value
-         * @return this builder
-         */
-        public Builder unresolvedAllowlists(List<String> unresolvedAllowlists) {
-            this.unresolvedAllowlists = Utils.mutableList(unresolvedAllowlists);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code unresolved_allowlists}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addUnresolvedAllowlistsItem(String item) {
-            if (this.unresolvedAllowlists == null) {
-                this.unresolvedAllowlists = new ArrayList<>();
-            }
-            this.unresolvedAllowlists.add(item);
             return this;
         }
 
@@ -435,7 +421,6 @@ public final class NextflowCrdStatusResponse {
             Utils.checkRequired(grantedBuckets, "granted_buckets");
             Utils.checkRequired(phase, "phase");
             Utils.checkRequired(specObserved, "spec_observed");
-            Utils.checkRequired(unresolvedAllowlists, "unresolved_allowlists");
             return new NextflowCrdStatusResponse(this);
         }
     }

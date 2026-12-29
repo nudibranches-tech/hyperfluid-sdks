@@ -119,16 +119,16 @@ public final class YggdrasilChangesInstructions {
     }
 
     /**
-     * Tell the Builder what to change (UX revision 9.9 F1). Answered at once (202) with the
-     * instruction kept in <code>reading</code>; the AI then reads it against the Change's Spec in
-     * the background: code-only, it becomes a Plan revision with a Task for it, then a run (<code>
-     * building</code>); a change of behaviour comes back as Spec edits proposed in the Change (
-     * <code>proposed</code>), which the person keeps, edits or drops before anything runs; edits
-     * reaching a feature the Change does not touch wait for <code>scope</code> (<code>needs_choice
-     * </code>); a question is answered (<code>answered</code>), even while a proposal waits or
-     * building is blocked; a refusal is kept on the row (<code>failed</code>, <code>error</code>:
-     * <code>proposal_pending</code> for an instruction while a proposal waits). <code>
-     * GET …/instructions</code> follows it.
+     * Tell the Builder what to change. Answered at once (202) with the instruction kept in <code>
+     * reading</code>; the AI then reads it against the Change's Spec in the background: code-only,
+     * it becomes a Plan revision with a Task for it, then a run (<code>building</code>); a change
+     * of behaviour comes back as Spec edits proposed in the Change (<code>proposed</code>), which
+     * the person keeps, edits or drops before anything runs; edits reaching a feature the Change
+     * does not touch wait for <code>scope</code> (<code>needs_choice</code>); a question is
+     * answered (<code>answered</code>), even while a proposal waits or building is blocked; a
+     * refusal is kept on the row (<code>failed</code>, <code>error</code>: <code>proposal_pending
+     * </code> for an instruction while a proposal waits). <code>GET …/instructions</code> follows
+     * it.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -145,16 +145,16 @@ public final class YggdrasilChangesInstructions {
     }
 
     /**
-     * Tell the Builder what to change (UX revision 9.9 F1). Answered at once (202) with the
-     * instruction kept in <code>reading</code>; the AI then reads it against the Change's Spec in
-     * the background: code-only, it becomes a Plan revision with a Task for it, then a run (<code>
-     * building</code>); a change of behaviour comes back as Spec edits proposed in the Change (
-     * <code>proposed</code>), which the person keeps, edits or drops before anything runs; edits
-     * reaching a feature the Change does not touch wait for <code>scope</code> (<code>needs_choice
-     * </code>); a question is answered (<code>answered</code>), even while a proposal waits or
-     * building is blocked; a refusal is kept on the row (<code>failed</code>, <code>error</code>:
-     * <code>proposal_pending</code> for an instruction while a proposal waits). <code>
-     * GET …/instructions</code> follows it.
+     * Tell the Builder what to change. Answered at once (202) with the instruction kept in <code>
+     * reading</code>; the AI then reads it against the Change's Spec in the background: code-only,
+     * it becomes a Plan revision with a Task for it, then a run (<code>building</code>); a change
+     * of behaviour comes back as Spec edits proposed in the Change (<code>proposed</code>), which
+     * the person keeps, edits or drops before anything runs; edits reaching a feature the Change
+     * does not touch wait for <code>scope</code> (<code>needs_choice</code>); a question is
+     * answered (<code>answered</code>), even while a proposal waits or building is blocked; a
+     * refusal is kept on the row (<code>failed</code>, <code>error</code>: <code>proposal_pending
+     * </code> for an instruction while a proposal waits). <code>GET …/instructions</code> follows
+     * it.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -365,13 +365,13 @@ public final class YggdrasilChangesInstructions {
         }
 
         /**
-         * Tell the Builder what to change (UX revision 9.9 F1). Answered at once (202) with the
-         * instruction kept in <code>reading</code>; the AI then reads it against the Change's Spec
-         * in the background: code-only, it becomes a Plan revision with a Task for it, then a run (
-         * <code>building</code>); a change of behaviour comes back as Spec edits proposed in the
-         * Change (<code>proposed</code>), which the person keeps, edits or drops before anything
-         * runs; edits reaching a feature the Change does not touch wait for <code>scope</code> (
-         * <code>needs_choice</code>); a question is answered (<code>answered</code>), even while a
+         * Tell the Builder what to change. Answered at once (202) with the instruction kept in
+         * <code>reading</code>; the AI then reads it against the Change's Spec in the background:
+         * code-only, it becomes a Plan revision with a Task for it, then a run (<code>building
+         * </code>); a change of behaviour comes back as Spec edits proposed in the Change (<code>
+         * proposed</code>), which the person keeps, edits or drops before anything runs; edits
+         * reaching a feature the Change does not touch wait for <code>scope</code> (<code>
+         * needs_choice</code>); a question is answered (<code>answered</code>), even while a
          * proposal waits or building is blocked; a refusal is kept on the row (<code>failed</code>,
          * <code>error</code>: <code>proposal_pending</code> for an instruction while a proposal
          * waits). <code>GET …/instructions</code> follows it.
@@ -392,13 +392,13 @@ public final class YggdrasilChangesInstructions {
         }
 
         /**
-         * Tell the Builder what to change (UX revision 9.9 F1). Answered at once (202) with the
-         * instruction kept in <code>reading</code>; the AI then reads it against the Change's Spec
-         * in the background: code-only, it becomes a Plan revision with a Task for it, then a run (
-         * <code>building</code>); a change of behaviour comes back as Spec edits proposed in the
-         * Change (<code>proposed</code>), which the person keeps, edits or drops before anything
-         * runs; edits reaching a feature the Change does not touch wait for <code>scope</code> (
-         * <code>needs_choice</code>); a question is answered (<code>answered</code>), even while a
+         * Tell the Builder what to change. Answered at once (202) with the instruction kept in
+         * <code>reading</code>; the AI then reads it against the Change's Spec in the background:
+         * code-only, it becomes a Plan revision with a Task for it, then a run (<code>building
+         * </code>); a change of behaviour comes back as Spec edits proposed in the Change (<code>
+         * proposed</code>), which the person keeps, edits or drops before anything runs; edits
+         * reaching a feature the Change does not touch wait for <code>scope</code> (<code>
+         * needs_choice</code>); a question is answered (<code>answered</code>), even while a
          * proposal waits or building is blocked; a refusal is kept on the row (<code>failed</code>,
          * <code>error</code>: <code>proposal_pending</code> for an instruction while a proposal
          * waits). <code>GET …/instructions</code> follows it.

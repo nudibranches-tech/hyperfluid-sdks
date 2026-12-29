@@ -92,7 +92,7 @@ public final class IcebergCreateTable {
                         .build();
         return client.call("POST", url)
                 .json(createIcebergTableMetadataRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "409", "500")
                 .options(requestOptions)
                 .returning(IcebergTableMetadata.class);
     }

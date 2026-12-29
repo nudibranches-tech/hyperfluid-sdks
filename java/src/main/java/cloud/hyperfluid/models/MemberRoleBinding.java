@@ -133,7 +133,7 @@ public final class MemberRoleBinding {
 
     /**
      * Who wrote it: <code>user:&lt;id&gt;</code>, <code>service_account:&lt;id&gt;</code>, <code>
-     * request:&lt;id&gt;</code> or <code>system</code>; <code>None</code> when unknown.
+     * request:&lt;id&gt;</code> or <code>system</code>; absent when unknown.
      *
      * @return the value, empty when unset or null
      */
@@ -142,7 +142,7 @@ public final class MemberRoleBinding {
     }
 
     /**
-     * When the binding ends; <code>None</code> lasts until revoked.
+     * When the binding ends; absent lasts until revoked.
      *
      * @return the value, empty when unset or null
      */
@@ -151,7 +151,7 @@ public final class MemberRoleBinding {
     }
 
     /**
-     * The grant row; <code>None</code> for a <code>user_roles</code> membership that has no grant.
+     * The grant row; absent for a <code>user_roles</code> membership that has no grant.
      *
      * @return the value, empty when unset or null
      */
@@ -343,7 +343,7 @@ public final class MemberRoleBinding {
 
         /**
          * Who wrote it: <code>user:&lt;id&gt;</code>, <code>service_account:&lt;id&gt;</code>,
-         * <code>request:&lt;id&gt;</code> or <code>system</code>; <code>None</code> when unknown.
+         * <code>request:&lt;id&gt;</code> or <code>system</code>; absent when unknown.
          *
          * @param createdBy the value, null to send an explicit {@code null}
          * @return this builder
@@ -354,7 +354,7 @@ public final class MemberRoleBinding {
         }
 
         /**
-         * When the binding ends; <code>None</code> lasts until revoked.
+         * When the binding ends; absent lasts until revoked.
          *
          * @param expiresAt the value, null to send an explicit {@code null}
          * @return this builder
@@ -365,8 +365,7 @@ public final class MemberRoleBinding {
         }
 
         /**
-         * The grant row; <code>None</code> for a <code>user_roles</code> membership that has no
-         * grant.
+         * The grant row; absent for a <code>user_roles</code> membership that has no grant.
          *
          * @param grantId the value, null to send an explicit {@code null}
          * @return this builder

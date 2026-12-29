@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What a principal did to a virtual machine's configuration (ADR-0079).
+ * What a principal did to a virtual machine's configuration.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
@@ -38,13 +38,19 @@ public final class VirtualMachineChangeAction implements ToQueryParam {
     public static final VirtualMachineChangeAction ROOT_DISK_RELEASED =
             new VirtualMachineChangeAction("root_disk_released", Value.ROOT_DISK_RELEASED);
 
+    /** The value {@code "desktop_channels_opted_out"}. */
+    public static final VirtualMachineChangeAction DESKTOP_CHANNELS_OPTED_OUT =
+            new VirtualMachineChangeAction(
+                    "desktop_channels_opted_out", Value.DESKTOP_CHANNELS_OPTED_OUT);
+
     private static final Map<String, VirtualMachineChangeAction> constants =
             Map.ofEntries(
                     Map.entry("hardware_staged", HARDWARE_STAGED),
                     Map.entry("layout_staged", LAYOUT_STAGED),
                     Map.entry("restart_requested", RESTART_REQUESTED),
                     Map.entry("pending_changes_discarded", PENDING_CHANGES_DISCARDED),
-                    Map.entry("root_disk_released", ROOT_DISK_RELEASED));
+                    Map.entry("root_disk_released", ROOT_DISK_RELEASED),
+                    Map.entry("desktop_channels_opted_out", DESKTOP_CHANNELS_OPTED_OUT));
 
     private final String value;
     private final Value variant;
@@ -141,7 +147,9 @@ public final class VirtualMachineChangeAction implements ToQueryParam {
         /** The {@code PENDING_CHANGES_DISCARDED} constant. */
         PENDING_CHANGES_DISCARDED,
         /** The {@code ROOT_DISK_RELEASED} constant. */
-        ROOT_DISK_RELEASED
+        ROOT_DISK_RELEASED,
+        /** The {@code DESKTOP_CHANNELS_OPTED_OUT} constant. */
+        DESKTOP_CHANNELS_OPTED_OUT
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -156,6 +164,8 @@ public final class VirtualMachineChangeAction implements ToQueryParam {
         PENDING_CHANGES_DISCARDED,
         /** The {@code ROOT_DISK_RELEASED} constant. */
         ROOT_DISK_RELEASED,
+        /** The {@code DESKTOP_CHANNELS_OPTED_OUT} constant. */
+        DESKTOP_CHANNELS_OPTED_OUT,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

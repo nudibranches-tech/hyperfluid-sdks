@@ -25,10 +25,6 @@ import java.util.Optional;
 /**
  * A model in the catalog, in our units.
  *
- * <p>Token prices are micro-credits per million tokens; unit prices are micro-credits per image /
- * request / search. One credit is one US dollar of upstream cost — see [<code>price</code>
- * ](super::price) for why none of this is a float.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

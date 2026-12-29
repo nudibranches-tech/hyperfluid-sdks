@@ -199,9 +199,10 @@ public final class DirectAccessChangeResponse {
 
     /**
      * <code>grant</code>, <code>revoke</code>, <code>role_bind</code>, <code>role_unbind</code>,
-     * <code>member_add</code>, <code>member_remove</code>, <code>role_widen</code>, <code>
-     * role_narrow</code>, <code>org_role_assign</code>, <code>invitation_role</code>, <code>
-     * deny_lifted</code>, <code>attribute_set</code> or <code>guardrail_removed</code>.
+     * <code>member_add</code>, <code>member_remove</code>, <code>org_member_remove</code>, <code>
+     * role_widen</code>, <code>role_narrow</code>, <code>org_role_assign</code>, <code>
+     * invitation_role</code>, <code>deny_lifted</code>, <code>attribute_set</code> or <code>
+     * guardrail_removed</code>.
      *
      * @return the value, never null
      */
@@ -487,9 +488,10 @@ public final class DirectAccessChangeResponse {
 
         /**
          * <code>grant</code>, <code>revoke</code>, <code>role_bind</code>, <code>role_unbind</code>
-         * , <code>member_add</code>, <code>member_remove</code>, <code>role_widen</code>, <code>
-         * role_narrow</code>, <code>org_role_assign</code>, <code>invitation_role</code>, <code>
-         * deny_lifted</code>, <code>attribute_set</code> or <code>guardrail_removed</code>.
+         * , <code>member_add</code>, <code>member_remove</code>, <code>org_member_remove</code>,
+         * <code>role_widen</code>, <code>role_narrow</code>, <code>org_role_assign</code>, <code>
+         * invitation_role</code>, <code>deny_lifted</code>, <code>attribute_set</code> or <code>
+         * guardrail_removed</code>.
          *
          * @param change the value
          * @return this builder

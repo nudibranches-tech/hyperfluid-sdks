@@ -33,6 +33,10 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("image")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> image = JsonField.missing();
@@ -65,6 +69,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
 
     private CreateHfKeyValueCacheCrdRequestBody(Builder builder) {
         this.description = builder.description;
+        this.egress = builder.egress;
         this.image = builder.image;
         this.maxmemory = builder.maxmemory;
         this.maxmemoryPolicy = builder.maxmemoryPolicy;
@@ -92,6 +97,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.description = description;
+        builder.egress = egress;
         builder.image = image;
         builder.maxmemory = maxmemory;
         builder.maxmemoryPolicy = maxmemoryPolicy;
@@ -104,7 +110,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -113,9 +119,16 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
     }
 
     /**
-     * Valkey container image. Omit to track the platform default, which is resolved at reconcile
-     * time — do NOT materialise it here, or the value is persisted into the CRD spec and frozen
-     * (see CLAUDE.md).
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * Valkey container image. Omit to use the platform's image, and to follow it when it changes.
      *
      * @return the value, empty when unset or null
      */
@@ -152,7 +165,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
     }
 
     /**
-     * Port forwarding (ADR-0062): <code>true</code> lets principals holding <code>
+     * Port forwarding: <code>true</code> lets principals holding <code>
      * hf_key_value_cache:port_forward</code> on this cache open tunnels to its port with <code>
      * hfctl port-forward cache/&lt;name&gt; 6379</code>. Omit, or <code>false</code>, to keep it
      * off (it is never defaulted). <code>true</code> is refused with 403 <code>
@@ -175,7 +188,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only).
+     * User-defined tags.
      *
      * @return the value, empty when unset
      */
@@ -212,6 +225,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
         }
         CreateHfKeyValueCacheCrdRequestBody that = (CreateHfKeyValueCacheCrdRequestBody) o;
         return Objects.equals(description, that.description)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(image, that.image)
                 && Objects.equals(maxmemory, that.maxmemory)
                 && Objects.equals(maxmemoryPolicy, that.maxmemoryPolicy)
@@ -226,6 +240,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
     public int hashCode() {
         return Objects.hash(
                 description,
+                egress,
                 image,
                 maxmemory,
                 maxmemoryPolicy,
@@ -241,6 +256,8 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
         return "CreateHfKeyValueCacheCrdRequestBody{"
                 + "description="
                 + description
+                + ", egress="
+                + egress
                 + ", image="
                 + image
                 + ", maxmemory="
@@ -263,6 +280,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
     /** Builds {@link CreateHfKeyValueCacheCrdRequestBody}. */
     public static final class Builder {
         private JsonField<String> description = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<String> image = JsonField.missing();
         private JsonField<String> maxmemory = JsonField.missing();
         private JsonField<String> maxmemoryPolicy = JsonField.missing();
@@ -275,7 +293,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
         private Builder() {}
 
         /**
-         * Optional description (DB-only).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -286,9 +304,19 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
         }
 
         /**
-         * Valkey container image. Omit to track the platform default, which is resolved at
-         * reconcile time — do NOT materialise it here, or the value is persisted into the CRD spec
-         * and frozen (see CLAUDE.md).
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * Valkey container image. Omit to use the platform's image, and to follow it when it
+         * changes.
          *
          * @param image the value, null to send an explicit {@code null}
          * @return this builder
@@ -333,7 +361,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
         }
 
         /**
-         * Port forwarding (ADR-0062): <code>true</code> lets principals holding <code>
+         * Port forwarding: <code>true</code> lets principals holding <code>
          * hf_key_value_cache:port_forward</code> on this cache open tunnels to its port with <code>
          * hfctl port-forward cache/&lt;name&gt; 6379</code>. Omit, or <code>false</code>, to keep
          * it off (it is never defaulted). <code>true</code> is refused with 403 <code>
@@ -360,7 +388,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only).
+         * User-defined tags.
          *
          * @param tags the value
          * @return this builder

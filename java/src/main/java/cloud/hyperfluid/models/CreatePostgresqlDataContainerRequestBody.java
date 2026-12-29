@@ -80,8 +80,7 @@ public final class CreatePostgresqlDataContainerRequestBody {
 
     /**
      * Managed PostgreSQL user whose credentials back the catalog. Must be a read-only (<code>viewer
-     * </code>) user of a DBaaS cluster in the same organization — the console derives the
-     * connection secret from the user's CRD status, so arbitrary secrets can no longer be linked.
+     * </code>) user of a managed database of the same organization.
      *
      * @return the value, never null
      */
@@ -174,9 +173,7 @@ public final class CreatePostgresqlDataContainerRequestBody {
 
         /**
          * Managed PostgreSQL user whose credentials back the catalog. Must be a read-only (<code>
-         * viewer</code>) user of a DBaaS cluster in the same organization — the console derives the
-         * connection secret from the user's CRD status, so arbitrary secrets can no longer be
-         * linked.
+         * viewer</code>) user of a managed database of the same organization.
          *
          * @param managedPostgresqlUserId the value
          * @return this builder

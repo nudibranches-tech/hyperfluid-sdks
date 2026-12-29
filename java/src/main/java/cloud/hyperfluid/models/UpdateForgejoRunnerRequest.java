@@ -22,8 +22,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Partial update of a <code>ForgejoRunner</code> CR. Every field is optional; an absent field
- * leaves the current value untouched.
+ * Partial update of a Forgejo runner. Every field is optional; an absent field leaves the current
+ * value untouched.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -34,13 +34,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class UpdateForgejoRunnerRequest {
-    @JsonProperty("allowlists")
+    @JsonProperty("egress")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<List<String>> allowlists = JsonField.missing();
-
-    @JsonProperty("extra_egress_fqdns")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<List<String>> extraEgressFqdns = JsonField.missing();
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
 
     @JsonProperty("flavor")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -63,8 +59,7 @@ public final class UpdateForgejoRunnerRequest {
     private UpdateForgejoRunnerRequest() {}
 
     private UpdateForgejoRunnerRequest(Builder builder) {
-        this.allowlists = builder.allowlists.map(Utils::copyList);
-        this.extraEgressFqdns = builder.extraEgressFqdns.map(Utils::copyList);
+        this.egress = builder.egress;
         this.flavor = builder.flavor;
         this.labels = builder.labels.map(Utils::copyList);
         this.replicas = builder.replicas;
@@ -88,8 +83,7 @@ public final class UpdateForgejoRunnerRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
-        builder.allowlists = allowlists.map(Utils::mutableList);
-        builder.extraEgressFqdns = extraEgressFqdns.map(Utils::mutableList);
+        builder.egress = egress;
         builder.flavor = flavor;
         builder.labels = labels.map(Utils::mutableList);
         builder.replicas = replicas;
@@ -99,22 +93,12 @@ public final class UpdateForgejoRunnerRequest {
     }
 
     /**
-     * Replacement allow-list references. An empty list detaches them all.
+     * The {@code egress} property.
      *
      * @return the value, empty when unset or null
      */
-    public Optional<List<String>> allowlists() {
-        return allowlists.asOptional();
-    }
-
-    /**
-     * Replacement extra egress FQDNs. The platform registry host the console injected at creation
-     * is always kept, so an empty list leaves only that.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<List<String>> extraEgressFqdns() {
-        return extraEgressFqdns.asOptional();
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -146,8 +130,7 @@ public final class UpdateForgejoRunnerRequest {
     }
 
     /**
-     * Replacement runner image. An empty string returns the runner to the platform default, which
-     * is resolved at reconcile time.
+     * Replacement runner image. An empty string returns the runner to the platform default.
      *
      * @return the value, empty when unset or null
      */
@@ -183,8 +166,7 @@ public final class UpdateForgejoRunnerRequest {
             return false;
         }
         UpdateForgejoRunnerRequest that = (UpdateForgejoRunnerRequest) o;
-        return Objects.equals(allowlists, that.allowlists)
-                && Objects.equals(extraEgressFqdns, that.extraEgressFqdns)
+        return Objects.equals(egress, that.egress)
                 && Objects.equals(flavor, that.flavor)
                 && Objects.equals(labels, that.labels)
                 && Objects.equals(replicas, that.replicas)
@@ -194,23 +176,14 @@ public final class UpdateForgejoRunnerRequest {
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-                allowlists,
-                extraEgressFqdns,
-                flavor,
-                labels,
-                replicas,
-                runnerImage,
-                additionalProperties);
+        return Objects.hash(egress, flavor, labels, replicas, runnerImage, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "UpdateForgejoRunnerRequest{"
-                + "allowlists="
-                + allowlists
-                + ", extraEgressFqdns="
-                + extraEgressFqdns
+                + "egress="
+                + egress
                 + ", flavor="
                 + flavor
                 + ", labels="
@@ -226,8 +199,7 @@ public final class UpdateForgejoRunnerRequest {
 
     /** Builds {@link UpdateForgejoRunnerRequest}. */
     public static final class Builder {
-        private JsonField<List<String>> allowlists = JsonField.missing();
-        private JsonField<List<String>> extraEgressFqdns = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<RunnerFlavorDto> flavor = JsonField.missing();
         private JsonField<List<String>> labels = JsonField.missing();
         private JsonField<Integer> replicas = JsonField.missing();
@@ -237,57 +209,13 @@ public final class UpdateForgejoRunnerRequest {
         private Builder() {}
 
         /**
-         * Replacement allow-list references. An empty list detaches them all.
+         * The {@code egress} property.
          *
-         * @param allowlists the value, null to send an explicit {@code null}
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder allowlists(List<String> allowlists) {
-            this.allowlists = JsonField.ofNullable(Utils.mutableList(allowlists));
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code allowlists}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addAllowlistsItem(String item) {
-            List<String> items = this.allowlists.orNull();
-            if (items == null) {
-                items = new ArrayList<>();
-                this.allowlists = JsonField.ofNullable(items);
-            }
-            items.add(item);
-            return this;
-        }
-
-        /**
-         * Replacement extra egress FQDNs. The platform registry host the console injected at
-         * creation is always kept, so an empty list leaves only that.
-         *
-         * @param extraEgressFqdns the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder extraEgressFqdns(List<String> extraEgressFqdns) {
-            this.extraEgressFqdns = JsonField.ofNullable(Utils.mutableList(extraEgressFqdns));
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code extra_egress_fqdns}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addExtraEgressFqdnsItem(String item) {
-            List<String> items = this.extraEgressFqdns.orNull();
-            if (items == null) {
-                items = new ArrayList<>();
-                this.extraEgressFqdns = JsonField.ofNullable(items);
-            }
-            items.add(item);
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -342,8 +270,7 @@ public final class UpdateForgejoRunnerRequest {
         }
 
         /**
-         * Replacement runner image. An empty string returns the runner to the platform default,
-         * which is resolved at reconcile time.
+         * Replacement runner image. An empty string returns the runner to the platform default.
          *
          * @param runnerImage the value, null to send an explicit {@code null}
          * @return this builder

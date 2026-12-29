@@ -28,10 +28,12 @@ import java.util.Optional;
         setterVisibility = Visibility.NONE)
 public final class ArchiveExportRequest {
     @JsonProperty("destination_bucket_name")
-    private String destinationBucketName;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> destinationBucketName = JsonField.missing();
 
     @JsonProperty("destination_file_name")
-    private String destinationFileName;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> destinationFileName = JsonField.missing();
 
     @JsonProperty("destination_file_path")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -40,6 +42,10 @@ public final class ArchiveExportRequest {
     @JsonProperty("prefix")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> prefix = JsonField.missing();
+
+    @JsonProperty("selection")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ArchiveSelection> selection = JsonField.missing();
 
     @JsonProperty("strip_prefix")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -54,6 +60,7 @@ public final class ArchiveExportRequest {
         this.destinationFileName = builder.destinationFileName;
         this.destinationFilePath = builder.destinationFilePath;
         this.prefix = builder.prefix;
+        this.selection = builder.selection;
         this.stripPrefix = builder.stripPrefix;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -78,31 +85,33 @@ public final class ArchiveExportRequest {
         builder.destinationFileName = destinationFileName;
         builder.destinationFilePath = destinationFilePath;
         builder.prefix = prefix;
+        builder.selection = selection;
         builder.stripPrefix = stripPrefix;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * Staging bucket the exported archive is written to (same Harbor).
+     * Staging bucket the exported archive is written to (same Harbor). Absent: the environment's
+     * transit space.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String destinationBucketName() {
-        return Utils.required(destinationBucketName, "destination_bucket_name");
+    public Optional<String> destinationBucketName() {
+        return destinationBucketName.asOptional();
     }
 
     /**
-     * The {@code destination_file_name} property.
+     * Defaults to <code>&lt;bucket_name&gt;.zip</code>.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String destinationFileName() {
-        return Utils.required(destinationFileName, "destination_file_name");
+    public Optional<String> destinationFileName() {
+        return destinationFileName.asOptional();
     }
 
     /**
-     * The {@code destination_file_path} property.
+     * Path within an explicit staging bucket. Refused with transit.
      *
      * @return the value, empty when unset or null
      */
@@ -117,6 +126,15 @@ public final class ArchiveExportRequest {
      */
     public Optional<String> prefix() {
         return prefix.asOptional();
+    }
+
+    /**
+     * The {@code selection} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ArchiveSelection> selection() {
+        return selection.asOptional();
     }
 
     /**
@@ -160,6 +178,7 @@ public final class ArchiveExportRequest {
                 && Objects.equals(destinationFileName, that.destinationFileName)
                 && Objects.equals(destinationFilePath, that.destinationFilePath)
                 && Objects.equals(prefix, that.prefix)
+                && Objects.equals(selection, that.selection)
                 && Objects.equals(stripPrefix, that.stripPrefix)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -171,6 +190,7 @@ public final class ArchiveExportRequest {
                 destinationFileName,
                 destinationFilePath,
                 prefix,
+                selection,
                 stripPrefix,
                 additionalProperties);
     }
@@ -186,6 +206,8 @@ public final class ArchiveExportRequest {
                 + destinationFilePath
                 + ", prefix="
                 + prefix
+                + ", selection="
+                + selection
                 + ", stripPrefix="
                 + stripPrefix
                 + ", additionalProperties="
@@ -195,39 +217,41 @@ public final class ArchiveExportRequest {
 
     /** Builds {@link ArchiveExportRequest}. */
     public static final class Builder {
-        private String destinationBucketName;
-        private String destinationFileName;
+        private JsonField<String> destinationBucketName = JsonField.missing();
+        private JsonField<String> destinationFileName = JsonField.missing();
         private JsonField<String> destinationFilePath = JsonField.missing();
         private JsonField<String> prefix = JsonField.missing();
+        private JsonField<ArchiveSelection> selection = JsonField.missing();
         private JsonField<Boolean> stripPrefix = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * Staging bucket the exported archive is written to (same Harbor).
+         * Staging bucket the exported archive is written to (same Harbor). Absent: the
+         * environment's transit space.
          *
-         * @param destinationBucketName the value
+         * @param destinationBucketName the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder destinationBucketName(String destinationBucketName) {
-            this.destinationBucketName = destinationBucketName;
+            this.destinationBucketName = JsonField.ofNullable(destinationBucketName);
             return this;
         }
 
         /**
-         * The {@code destination_file_name} property.
+         * Defaults to <code>&lt;bucket_name&gt;.zip</code>.
          *
-         * @param destinationFileName the value
+         * @param destinationFileName the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder destinationFileName(String destinationFileName) {
-            this.destinationFileName = destinationFileName;
+            this.destinationFileName = JsonField.ofNullable(destinationFileName);
             return this;
         }
 
         /**
-         * The {@code destination_file_path} property.
+         * Path within an explicit staging bucket. Refused with transit.
          *
          * @param destinationFilePath the value, null to send an explicit {@code null}
          * @return this builder
@@ -245,6 +269,17 @@ public final class ArchiveExportRequest {
          */
         public Builder prefix(String prefix) {
             this.prefix = JsonField.ofNullable(prefix);
+            return this;
+        }
+
+        /**
+         * The {@code selection} property.
+         *
+         * @param selection the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder selection(ArchiveSelection selection) {
+            this.selection = JsonField.ofNullable(selection);
             return this;
         }
 
@@ -300,8 +335,6 @@ public final class ArchiveExportRequest {
          * @throws IllegalStateException when a required property is not set
          */
         public ArchiveExportRequest build() {
-            Utils.checkRequired(destinationBucketName, "destination_bucket_name");
-            Utils.checkRequired(destinationFileName, "destination_file_name");
             return new ArchiveExportRequest(this);
         }
     }

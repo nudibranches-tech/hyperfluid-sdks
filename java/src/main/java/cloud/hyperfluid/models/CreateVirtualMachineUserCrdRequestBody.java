@@ -97,7 +97,7 @@ public final class CreateVirtualMachineUserCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only).
+     * User-defined tags, under the platform tag rule.
      *
      * @return the value, empty when unset
      */
@@ -204,7 +204,7 @@ public final class CreateVirtualMachineUserCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only).
+         * User-defined tags, under the platform tag rule.
          *
          * @param tags the value
          * @return this builder

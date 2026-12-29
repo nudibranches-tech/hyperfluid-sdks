@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -18,6 +19,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -27,6 +29,10 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class DataDockSearchResponse {
+    @JsonProperty("fts_succeeded")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> ftsSucceeded = JsonField.missing();
+
     @JsonProperty("results")
     private List<DataDockSearchResultItem> results;
 
@@ -36,14 +42,25 @@ public final class DataDockSearchResponse {
     @JsonProperty("total")
     private Long total;
 
+    @JsonProperty("vector_fallback")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> vectorFallback = JsonField.missing();
+
+    @JsonProperty("vector_succeeded")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> vectorSucceeded = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private DataDockSearchResponse() {}
 
     private DataDockSearchResponse(Builder builder) {
+        this.ftsSucceeded = builder.ftsSucceeded;
         this.results = Utils.copyList(builder.results);
         this.tookMs = builder.tookMs;
         this.total = builder.total;
+        this.vectorFallback = builder.vectorFallback;
+        this.vectorSucceeded = builder.vectorSucceeded;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -63,11 +80,24 @@ public final class DataDockSearchResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.ftsSucceeded = ftsSucceeded;
         builder.results = Utils.mutableList(results);
         builder.tookMs = tookMs;
         builder.total = total;
+        builder.vectorFallback = vectorFallback;
+        builder.vectorSucceeded = vectorSucceeded;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Whether the full-text half of the search ran. When false, the results come from the vector
+     * half alone. Absent when the search backend is a version that does not report it.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> ftsSucceeded() {
+        return ftsSucceeded.asOptional();
     }
 
     /**
@@ -98,6 +128,28 @@ public final class DataDockSearchResponse {
     }
 
     /**
+     * Whether the query was matched on its spelling (character n-grams) instead of its meaning,
+     * because no embedding model is configured. Absent when the search backend is a version that
+     * does not report it.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> vectorFallback() {
+        return vectorFallback.asOptional();
+    }
+
+    /**
+     * Whether the vector half of the search ran. When false, the results come from the full-text
+     * half alone: nothing was matched by meaning. Absent when the search backend is a version that
+     * does not report it.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> vectorSucceeded() {
+        return vectorSucceeded.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -125,26 +177,42 @@ public final class DataDockSearchResponse {
             return false;
         }
         DataDockSearchResponse that = (DataDockSearchResponse) o;
-        return Objects.equals(results, that.results)
+        return Objects.equals(ftsSucceeded, that.ftsSucceeded)
+                && Objects.equals(results, that.results)
                 && Objects.equals(tookMs, that.tookMs)
                 && Objects.equals(total, that.total)
+                && Objects.equals(vectorFallback, that.vectorFallback)
+                && Objects.equals(vectorSucceeded, that.vectorSucceeded)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(results, tookMs, total, additionalProperties);
+        return Objects.hash(
+                ftsSucceeded,
+                results,
+                tookMs,
+                total,
+                vectorFallback,
+                vectorSucceeded,
+                additionalProperties);
     }
 
     @Override
     public String toString() {
         return "DataDockSearchResponse{"
-                + "results="
+                + "ftsSucceeded="
+                + ftsSucceeded
+                + ", results="
                 + results
                 + ", tookMs="
                 + tookMs
                 + ", total="
                 + total
+                + ", vectorFallback="
+                + vectorFallback
+                + ", vectorSucceeded="
+                + vectorSucceeded
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -152,12 +220,27 @@ public final class DataDockSearchResponse {
 
     /** Builds {@link DataDockSearchResponse}. */
     public static final class Builder {
+        private JsonField<Boolean> ftsSucceeded = JsonField.missing();
         private List<DataDockSearchResultItem> results;
         private Long tookMs;
         private Long total;
+        private JsonField<Boolean> vectorFallback = JsonField.missing();
+        private JsonField<Boolean> vectorSucceeded = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Whether the full-text half of the search ran. When false, the results come from the
+         * vector half alone. Absent when the search backend is a version that does not report it.
+         *
+         * @param ftsSucceeded the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder ftsSucceeded(Boolean ftsSucceeded) {
+            this.ftsSucceeded = JsonField.ofNullable(ftsSucceeded);
+            return this;
+        }
 
         /**
          * The {@code results} property.
@@ -203,6 +286,32 @@ public final class DataDockSearchResponse {
          */
         public Builder total(Long total) {
             this.total = total;
+            return this;
+        }
+
+        /**
+         * Whether the query was matched on its spelling (character n-grams) instead of its meaning,
+         * because no embedding model is configured. Absent when the search backend is a version
+         * that does not report it.
+         *
+         * @param vectorFallback the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder vectorFallback(Boolean vectorFallback) {
+            this.vectorFallback = JsonField.ofNullable(vectorFallback);
+            return this;
+        }
+
+        /**
+         * Whether the vector half of the search ran. When false, the results come from the
+         * full-text half alone: nothing was matched by meaning. Absent when the search backend is a
+         * version that does not report it.
+         *
+         * @param vectorSucceeded the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder vectorSucceeded(Boolean vectorSucceeded) {
+            this.vectorSucceeded = JsonField.ofNullable(vectorSucceeded);
             return this;
         }
 

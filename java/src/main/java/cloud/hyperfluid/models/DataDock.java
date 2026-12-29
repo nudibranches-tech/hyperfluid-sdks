@@ -241,11 +241,6 @@ public final class DataDock {
      * JWT <code>sub</code> of the dock's maintenance service account — the identity Iceberg table
      * maintenance authenticates as, and nothing else does.
      *
-     * <p>The <code>sub</code> rather than the client id because that is what Trino makes the
-     * principal, so it is what OPA matches on <code>input.context.identity.user</code> and what a
-     * resource-group selector on <code>user</code> can name. <code>None</code> until the operator
-     * has reconciled the dock since the identity was introduced.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> maintenanceIdentitySubject() {
@@ -272,7 +267,7 @@ public final class DataDock {
 
     /**
      * JWT <code>sub</code> of the dock's <code>&lt;dock&gt;-trino-oauth-sa</code>, written by the
-     * operator.
+     * platform.
      *
      * @return the value, empty when unset or null
      */
@@ -281,8 +276,7 @@ public final class DataDock {
     }
 
     /**
-     * This is i16 to match the sqlx type for port but this should never be negative (constraints
-     * are already in place in the db)
+     * Port of the data dock.
      *
      * @return the value, never null
      */
@@ -597,11 +591,6 @@ public final class DataDock {
          * JWT <code>sub</code> of the dock's maintenance service account — the identity Iceberg
          * table maintenance authenticates as, and nothing else does.
          *
-         * <p>The <code>sub</code> rather than the client id because that is what Trino makes the
-         * principal, so it is what OPA matches on <code>input.context.identity.user</code> and what
-         * a resource-group selector on <code>user</code> can name. <code>None</code> until the
-         * operator has reconciled the dock since the identity was introduced.
-         *
          * @param maintenanceIdentitySubject the value, null to send an explicit {@code null}
          * @return this builder
          */
@@ -634,7 +623,7 @@ public final class DataDock {
 
         /**
          * JWT <code>sub</code> of the dock's <code>&lt;dock&gt;-trino-oauth-sa</code>, written by
-         * the operator.
+         * the platform.
          *
          * @param operatorIdentitySubject the value, null to send an explicit {@code null}
          * @return this builder
@@ -645,8 +634,7 @@ public final class DataDock {
         }
 
         /**
-         * This is i16 to match the sqlx type for port but this should never be negative
-         * (constraints are already in place in the db)
+         * Port of the data dock.
          *
          * @param port the value
          * @return this builder

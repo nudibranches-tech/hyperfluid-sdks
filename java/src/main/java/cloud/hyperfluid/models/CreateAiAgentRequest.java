@@ -53,6 +53,10 @@ public final class CreateAiAgentRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<AiAgentDesiredStateDto> desiredState = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("harbor_id")
     private UUID harborId;
 
@@ -109,6 +113,7 @@ public final class CreateAiAgentRequest {
         this.decisions = builder.decisions;
         this.description = builder.description;
         this.desiredState = builder.desiredState;
+        this.egress = builder.egress;
         this.harborId = builder.harborId;
         this.inference = builder.inference;
         this.interfaces = builder.interfaces.map(Utils::copyList);
@@ -146,6 +151,7 @@ public final class CreateAiAgentRequest {
         builder.decisions = decisions;
         builder.description = description;
         builder.desiredState = desiredState;
+        builder.egress = egress;
         builder.harborId = harborId;
         builder.inference = inference;
         builder.interfaces = interfaces.map(Utils::mutableList);
@@ -217,6 +223,15 @@ public final class CreateAiAgentRequest {
     }
 
     /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
      * Harbor (environment) the agent belongs to. Must be in the path org.
      *
      * @return the value, never null
@@ -256,7 +271,7 @@ public final class CreateAiAgentRequest {
      * The user's own instructions for a CAPABILITY, layered on top of the catalogue preamble in
      * <code>system_prompt</code> — which, for a capability, is the console's rather than the
      * user's. Kept separate so the runtime composes the two in a fixed order and user text cannot
-     * contradict the tool subset the capability was given (#3477).
+     * contradict the tool subset the capability was given.
      *
      * @return the value, empty when unset or null
      */
@@ -265,12 +280,7 @@ public final class CreateAiAgentRequest {
     }
 
     /**
-     * Agent name (unique within the organization; slugified for the CR name).
-     *
-     * <p>Optional for a CAPABILITY: a request naming <code>subagent_of</code> and a <code>
-     * speciality</code> the platform offers is named <code>
-     * "&lt;agent name&gt; &lt;capability name&gt;"</code>, so what a capability is called does not
-     * depend on which client created it. Required for anything else.
+     * Agent name, unique within the organization.
      *
      * @return the value, empty when unset or null
      */
@@ -309,7 +319,7 @@ public final class CreateAiAgentRequest {
     }
 
     /**
-     * The routing agent this one answers for, by CR name. Omit for a standalone agent. A subagent
+     * The routing agent this one answers for, by its slug. Omit for a standalone agent. A subagent
      * must declare a speciality and cannot have a mailbox.
      *
      * @return the value, empty when unset or null
@@ -321,12 +331,6 @@ public final class CreateAiAgentRequest {
     /**
      * System prompt injected at the start of every agent run.
      *
-     * <p>Optional when <code>speciality</code> names a capability the platform offers: it is then
-     * filled from that capability's catalogue preamble. A preamble is deliberately not a client's
-     * to send — it is measured against the runtime, and a second copy in a client is a second copy
-     * to keep in step. <code>routing</code> still requires one: a router's prompt IS the user's own
-     * mission.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> systemPrompt() {
@@ -336,10 +340,6 @@ public final class CreateAiAgentRequest {
     /**
      * Tools the agent may use: <code>ask_sender</code>, <code>hfctl</code> (all commands) or <code>
      * hfctl:&lt;command&gt;</code>. An empty array means every tool and command.
-     *
-     * <p>Omitting the field — which is not the same as sending <code>[]</code> — takes the subset
-     * the <code>speciality</code> comes with: the capability's own from the catalogue, or <code>
-     * ask_sender</code> + <code>ask_subagent</code> for <code>routing</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -381,6 +381,7 @@ public final class CreateAiAgentRequest {
                 && Objects.equals(decisions, that.decisions)
                 && Objects.equals(description, that.description)
                 && Objects.equals(desiredState, that.desiredState)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(inference, that.inference)
                 && Objects.equals(interfaces, that.interfaces)
@@ -405,6 +406,7 @@ public final class CreateAiAgentRequest {
                 decisions,
                 description,
                 desiredState,
+                egress,
                 harborId,
                 inference,
                 interfaces,
@@ -435,6 +437,8 @@ public final class CreateAiAgentRequest {
                 + description
                 + ", desiredState="
                 + desiredState
+                + ", egress="
+                + egress
                 + ", harborId="
                 + harborId
                 + ", inference="
@@ -472,6 +476,7 @@ public final class CreateAiAgentRequest {
         private JsonField<AiAgentDecisionsDto> decisions = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
         private JsonField<AiAgentDesiredStateDto> desiredState = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private UUID harborId;
         private AiAgentInferenceDto inference;
         private JsonField<List<String>> interfaces = JsonField.missing();
@@ -569,6 +574,17 @@ public final class CreateAiAgentRequest {
         }
 
         /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
          * Harbor (environment) the agent belongs to. Must be in the path org.
          *
          * @param harborId the value
@@ -632,7 +648,7 @@ public final class CreateAiAgentRequest {
          * The user's own instructions for a CAPABILITY, layered on top of the catalogue preamble in
          * <code>system_prompt</code> — which, for a capability, is the console's rather than the
          * user's. Kept separate so the runtime composes the two in a fixed order and user text
-         * cannot contradict the tool subset the capability was given (#3477).
+         * cannot contradict the tool subset the capability was given.
          *
          * @param mission the value, null to send an explicit {@code null}
          * @return this builder
@@ -643,12 +659,7 @@ public final class CreateAiAgentRequest {
         }
 
         /**
-         * Agent name (unique within the organization; slugified for the CR name).
-         *
-         * <p>Optional for a CAPABILITY: a request naming <code>subagent_of</code> and a <code>
-         * speciality</code> the platform offers is named <code>
-         * "&lt;agent name&gt; &lt;capability name&gt;"</code>, so what a capability is called does
-         * not depend on which client created it. Required for anything else.
+         * Agent name, unique within the organization.
          *
          * @param name the value, null to send an explicit {@code null}
          * @return this builder
@@ -709,7 +720,7 @@ public final class CreateAiAgentRequest {
         }
 
         /**
-         * The routing agent this one answers for, by CR name. Omit for a standalone agent. A
+         * The routing agent this one answers for, by its slug. Omit for a standalone agent. A
          * subagent must declare a speciality and cannot have a mailbox.
          *
          * @param subagentOf the value, null to send an explicit {@code null}
@@ -723,12 +734,6 @@ public final class CreateAiAgentRequest {
         /**
          * System prompt injected at the start of every agent run.
          *
-         * <p>Optional when <code>speciality</code> names a capability the platform offers: it is
-         * then filled from that capability's catalogue preamble. A preamble is deliberately not a
-         * client's to send — it is measured against the runtime, and a second copy in a client is a
-         * second copy to keep in step. <code>routing</code> still requires one: a router's prompt
-         * IS the user's own mission.
-         *
          * @param systemPrompt the value, null to send an explicit {@code null}
          * @return this builder
          */
@@ -740,10 +745,6 @@ public final class CreateAiAgentRequest {
         /**
          * Tools the agent may use: <code>ask_sender</code>, <code>hfctl</code> (all commands) or
          * <code>hfctl:&lt;command&gt;</code>. An empty array means every tool and command.
-         *
-         * <p>Omitting the field — which is not the same as sending <code>[]</code> — takes the
-         * subset the <code>speciality</code> comes with: the capability's own from the catalogue,
-         * or <code>ask_sender</code> + <code>ask_subagent</code> for <code>routing</code>.
          *
          * @param tools the value, null to send an explicit {@code null}
          * @return this builder

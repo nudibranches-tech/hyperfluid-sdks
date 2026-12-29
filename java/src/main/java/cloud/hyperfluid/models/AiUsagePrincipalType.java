@@ -28,6 +28,9 @@ public final class AiUsagePrincipalType implements ToQueryParam {
     /** The value {@code "user"}. */
     public static final AiUsagePrincipalType USER = new AiUsagePrincipalType("user", Value.USER);
 
+    /** The value {@code "peer"}. */
+    public static final AiUsagePrincipalType PEER = new AiUsagePrincipalType("peer", Value.PEER);
+
     /** The value {@code "unknown"}. */
     public static final AiUsagePrincipalType UNKNOWN =
             new AiUsagePrincipalType("unknown", Value.UNKNOWN);
@@ -37,6 +40,7 @@ public final class AiUsagePrincipalType implements ToQueryParam {
                     Map.entry("api_key", API_KEY),
                     Map.entry("service_account", SERVICE_ACCOUNT),
                     Map.entry("user", USER),
+                    Map.entry("peer", PEER),
                     Map.entry("unknown", UNKNOWN));
 
     private final String value;
@@ -131,6 +135,8 @@ public final class AiUsagePrincipalType implements ToQueryParam {
         SERVICE_ACCOUNT,
         /** The {@code USER} constant. */
         USER,
+        /** The {@code PEER} constant. */
+        PEER,
         /** The {@code UNKNOWN} constant. */
         UNKNOWN
     }
@@ -143,6 +149,8 @@ public final class AiUsagePrincipalType implements ToQueryParam {
         SERVICE_ACCOUNT,
         /** The {@code USER} constant. */
         USER,
+        /** The {@code PEER} constant. */
+        PEER,
         /** The {@code UNKNOWN} constant. */
         UNKNOWN,
         /** A value this version of the SDK does not know. */

@@ -79,8 +79,8 @@ public final class RegistryProjectUsageResponse {
 
     /**
      * Best-effort sum of manifest sizes (<code>config + layers</code>) across this project's tags,
-     * in bytes. **Approximate** — see [<code>byte_usage_pending</code>
-     * ](RegistryUsageResponse::byte_usage_pending).
+     * in bytes. **Approximate** while the usage's <code>byte_usage_pending</code> is <code>true
+     * </code>.
      *
      * @return the value, never null
      */
@@ -184,8 +184,8 @@ public final class RegistryProjectUsageResponse {
 
         /**
          * Best-effort sum of manifest sizes (<code>config + layers</code>) across this project's
-         * tags, in bytes. **Approximate** — see [<code>byte_usage_pending</code>
-         * ](RegistryUsageResponse::byte_usage_pending).
+         * tags, in bytes. **Approximate** while the usage's <code>byte_usage_pending</code> is
+         * <code>true</code>.
          *
          * @param approximateSizeBytes the value
          * @return this builder

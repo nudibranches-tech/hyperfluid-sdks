@@ -24,9 +24,6 @@ import java.util.Optional;
  * makes the app a CronJob: it must listen on no port, not be exposed to the internet, and have
  * neither autoscaling, custom domains, a health check nor metrics.
  *
- * <p>Every field but <code>schedule</code> is optional and, when left out, takes the platform
- * default at reconcile time (<code>Forbid</code>, 1 retry, no deadline, not suspended).
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

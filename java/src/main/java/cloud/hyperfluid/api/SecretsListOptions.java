@@ -114,7 +114,7 @@ public final class SecretsListOptions {
 
     /**
      * <code>user</code> keeps the secrets people created; <code>platform</code> keeps the
-     * credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail).
+     * credentials provisioned for platform services (databases, object storage, KV cache, mail).
      * Omitted = both.
      *
      * @return the value, empty when unset
@@ -285,8 +285,8 @@ public final class SecretsListOptions {
 
         /**
          * <code>user</code> keeps the secrets people created; <code>platform</code> keeps the
-         * credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail).
-         * Omitted = both.
+         * credentials provisioned for platform services (databases, object storage, KV cache,
+         * mail). Omitted = both.
          *
          * @param origin the value, null to leave it out
          * @return this builder

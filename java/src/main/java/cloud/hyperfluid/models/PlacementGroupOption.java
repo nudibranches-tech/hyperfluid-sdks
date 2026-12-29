@@ -97,7 +97,7 @@ public final class PlacementGroupOption {
     }
 
     /**
-     * Written by the platform administrator, shown as is. <code>None</code> for the shared pool.
+     * Written by the platform administrator, shown as is. Absent for the shared pool.
      *
      * @return the value, empty when unset or null
      */
@@ -106,8 +106,8 @@ public final class PlacementGroupOption {
     }
 
     /**
-     * Written by the platform administrator. <code>None</code> for the shared pool, whose name the
-     * console takes from its translations.
+     * Written by the platform administrator. Absent for the shared pool, whose name the console
+     * takes from its translations.
      *
      * @return the value, empty when unset or null
      */
@@ -136,8 +136,8 @@ public final class PlacementGroupOption {
     }
 
     /**
-     * Machines a workload placed there can land on (overlapping and closed machines left out, D2,
-     * D14).
+     * Machines a workload placed there can land on. Machines shared with another group and closed
+     * machines are left out.
      *
      * @return the value, never null
      */
@@ -146,7 +146,7 @@ public final class PlacementGroupOption {
     }
 
     /**
-     * Whether this option is the built-in shared pool (D7).
+     * Whether this option is the built-in shared pool.
      *
      * @return the value, never null
      */
@@ -250,8 +250,7 @@ public final class PlacementGroupOption {
         private Builder() {}
 
         /**
-         * Written by the platform administrator, shown as is. <code>None</code> for the shared
-         * pool.
+         * Written by the platform administrator, shown as is. Absent for the shared pool.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -262,8 +261,8 @@ public final class PlacementGroupOption {
         }
 
         /**
-         * Written by the platform administrator. <code>None</code> for the shared pool, whose name
-         * the console takes from its translations.
+         * Written by the platform administrator. Absent for the shared pool, whose name the console
+         * takes from its translations.
          *
          * @param displayName the value, null to send an explicit {@code null}
          * @return this builder
@@ -298,8 +297,8 @@ public final class PlacementGroupOption {
         }
 
         /**
-         * Machines a workload placed there can land on (overlapping and closed machines left out,
-         * D2, D14).
+         * Machines a workload placed there can land on. Machines shared with another group and
+         * closed machines are left out.
          *
          * @param machineCount the value
          * @return this builder
@@ -310,7 +309,7 @@ public final class PlacementGroupOption {
         }
 
         /**
-         * Whether this option is the built-in shared pool (D7).
+         * Whether this option is the built-in shared pool.
          *
          * @param sharedPool the value
          * @return this builder

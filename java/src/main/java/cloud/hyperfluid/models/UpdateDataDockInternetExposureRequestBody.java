@@ -59,11 +59,9 @@ public final class UpdateDataDockInternetExposureRequestBody {
     }
 
     /**
-     * <code>false</code> prunes the public Trino Ingress: the URL the console and <code>
-     * hfctl data-docks connect</code> hand out is cleared on the operator's next reconcile, and
-     * native clients (JDBC, DBeaver, the Trino CLI) can no longer reach the coordinator from
-     * outside the cluster — Bifrost and every in-cluster consumer are unaffected, they use the
-     * Service address. <code>true</code> restores it.
+     * <code>false</code> removes the public Trino endpoint: native clients (JDBC, DBeaver, the
+     * Trino CLI) can no longer connect from outside the platform. Bifrost and the platform's own
+     * consumers are unaffected. <code>true</code> restores it.
      *
      * @return the value, never null
      */
@@ -127,11 +125,9 @@ public final class UpdateDataDockInternetExposureRequestBody {
         private Builder() {}
 
         /**
-         * <code>false</code> prunes the public Trino Ingress: the URL the console and <code>
-         * hfctl data-docks connect</code> hand out is cleared on the operator's next reconcile, and
-         * native clients (JDBC, DBeaver, the Trino CLI) can no longer reach the coordinator from
-         * outside the cluster — Bifrost and every in-cluster consumer are unaffected, they use the
-         * Service address. <code>true</code> restores it.
+         * <code>false</code> removes the public Trino endpoint: native clients (JDBC, DBeaver, the
+         * Trino CLI) can no longer connect from outside the platform. Bifrost and the platform's
+         * own consumers are unaffected. <code>true</code> restores it.
          *
          * @param exposeToInternet the value
          * @return this builder

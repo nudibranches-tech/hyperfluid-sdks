@@ -202,8 +202,7 @@ public final class SamlSettings {
     }
 
     /**
-     * Entity ID presented to the provider. Absent means the organization realm's issuer URL (<code>
-     * &lt;keycloak&gt;/realms/&lt;organization&gt;</code>).
+     * Entity ID presented to the provider. Absent means the issuer URL of the organization's realm.
      *
      * @return the value, empty when unset or null
      */
@@ -428,8 +427,8 @@ public final class SamlSettings {
         }
 
         /**
-         * Entity ID presented to the provider. Absent means the organization realm's issuer URL (
-         * <code>&lt;keycloak&gt;/realms/&lt;organization&gt;</code>).
+         * Entity ID presented to the provider. Absent means the issuer URL of the organization's
+         * realm.
          *
          * @param spEntityId the value, null to send an explicit {@code null}
          * @return this builder

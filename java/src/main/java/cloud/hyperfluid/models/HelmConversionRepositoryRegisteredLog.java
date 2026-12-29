@@ -21,8 +21,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Audit payload for a Helm Conversion repository registration (ADR-0072). The actor is the
- * enclosing request's <code>oauth_id</code>.
+ * Audit payload for a Helm Conversion repository registration. The actor is the enclosing request's
+ * <code>oauth_id</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

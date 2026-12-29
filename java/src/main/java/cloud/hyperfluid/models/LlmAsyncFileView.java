@@ -56,6 +56,9 @@ public final class LlmAsyncFileView {
     @JsonProperty("filename")
     private String filename;
 
+    @JsonProperty("filename_sealed")
+    private Boolean filenameSealed;
+
     @JsonProperty("id")
     private UUID id;
 
@@ -102,6 +105,7 @@ public final class LlmAsyncFileView {
         this.deletedAt = builder.deletedAt;
         this.expiresAt = builder.expiresAt;
         this.filename = builder.filename;
+        this.filenameSealed = builder.filenameSealed;
         this.id = builder.id;
         this.jobId = builder.jobId;
         this.lineCount = builder.lineCount;
@@ -138,6 +142,7 @@ public final class LlmAsyncFileView {
         builder.deletedAt = deletedAt;
         builder.expiresAt = expiresAt;
         builder.filename = filename;
+        builder.filenameSealed = filenameSealed;
         builder.id = id;
         builder.jobId = jobId;
         builder.lineCount = lineCount;
@@ -207,12 +212,22 @@ public final class LlmAsyncFileView {
     }
 
     /**
-     * The {@code filename} property.
+     * Empty when <code>filename_sealed</code>.
      *
      * @return the value, never null
      */
     public String filename() {
         return Utils.required(filename, "filename");
+    }
+
+    /**
+     * The name is sealed (a file that requires <code>hds</code>): only the gateway can open it, so
+     * <code>filename</code> is empty and the console shows it as protected.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> filenameSealed() {
+        return Optional.ofNullable(filenameSealed);
     }
 
     /**
@@ -340,6 +355,7 @@ public final class LlmAsyncFileView {
                 && Objects.equals(deletedAt, that.deletedAt)
                 && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(filename, that.filename)
+                && Objects.equals(filenameSealed, that.filenameSealed)
                 && Objects.equals(id, that.id)
                 && Objects.equals(jobId, that.jobId)
                 && Objects.equals(lineCount, that.lineCount)
@@ -363,6 +379,7 @@ public final class LlmAsyncFileView {
                 deletedAt,
                 expiresAt,
                 filename,
+                filenameSealed,
                 id,
                 jobId,
                 lineCount,
@@ -393,6 +410,8 @@ public final class LlmAsyncFileView {
                 + expiresAt
                 + ", filename="
                 + filename
+                + ", filenameSealed="
+                + filenameSealed
                 + ", id="
                 + id
                 + ", jobId="
@@ -427,6 +446,7 @@ public final class LlmAsyncFileView {
         private JsonField<OffsetDateTime> deletedAt = JsonField.missing();
         private OffsetDateTime expiresAt;
         private String filename;
+        private Boolean filenameSealed;
         private UUID id;
         private JsonField<UUID> jobId = JsonField.missing();
         private JsonField<Integer> lineCount = JsonField.missing();
@@ -508,13 +528,25 @@ public final class LlmAsyncFileView {
         }
 
         /**
-         * The {@code filename} property.
+         * Empty when <code>filename_sealed</code>.
          *
          * @param filename the value
          * @return this builder
          */
         public Builder filename(String filename) {
             this.filename = filename;
+            return this;
+        }
+
+        /**
+         * The name is sealed (a file that requires <code>hds</code>): only the gateway can open it,
+         * so <code>filename</code> is empty and the console shows it as protected.
+         *
+         * @param filenameSealed the value
+         * @return this builder
+         */
+        public Builder filenameSealed(Boolean filenameSealed) {
+            this.filenameSealed = filenameSealed;
             return this;
         }
 

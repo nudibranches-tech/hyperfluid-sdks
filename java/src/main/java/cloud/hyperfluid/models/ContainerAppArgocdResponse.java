@@ -97,7 +97,7 @@ public final class ContainerAppArgocdResponse {
     }
 
     /**
-     * Read from the ContainerApp CR, with no call to Argo CD.
+     * Name of the Argo CD application that tracks this app. Absent when none does.
      *
      * @return the value, empty when unset or null
      */
@@ -204,7 +204,7 @@ public final class ContainerAppArgocdResponse {
         }
 
         /**
-         * Read from the ContainerApp CR, with no call to Argo CD.
+         * Name of the Argo CD application that tracks this app. Absent when none does.
          *
          * @param trackedInstance the value, null to send an explicit {@code null}
          * @return this builder

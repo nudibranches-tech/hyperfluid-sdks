@@ -15,7 +15,7 @@ class RegistryViewsProxiesTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"proxies\":[{\"name\":\"sample\",\"ready\":true,\"remote_url\":\"sample\"}]}");
+                        "{\"proxies\":[{\"name\":\"sample\",\"ready\":false,\"remote_url\":\"sample\"}]}");
         mock.client
                 .registryViews()
                 .proxies()
@@ -63,6 +63,29 @@ class RegistryViewsProxiesTest {
         assertEquals(
                 List.of(
                         "DELETE"
+                            + " /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream"),
+                mock.requests);
+    }
+
+    @Test
+    void update() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"name\":\"sample\",\"ready\":false,\"remote_url\":\"sample\"}");
+        mock.client
+                .registryViews()
+                .proxies()
+                .update(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        "upstream",
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.PatchRegistryProxyRequestBody.class, "{}"));
+        assertEquals(
+                List.of(
+                        "PATCH"
                             + " /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream"),
                 mock.requests);
     }

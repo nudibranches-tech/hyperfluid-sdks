@@ -142,7 +142,7 @@ public final class ContainerAppImageSyncedLog {
     }
 
     /**
-     * Image reference that ran before, <code>None</code> for the first sync.
+     * Image reference that ran before, absent for the first sync.
      *
      * @return the value, empty when unset or null
      */
@@ -315,7 +315,7 @@ public final class ContainerAppImageSyncedLog {
         }
 
         /**
-         * Image reference that ran before, <code>None</code> for the first sync.
+         * Image reference that ran before, absent for the first sync.
          *
          * @param previousImage the value, null to send an explicit {@code null}
          * @return this builder

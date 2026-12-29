@@ -78,7 +78,7 @@ public final class SettingsChange {
     }
 
     /**
-     * A key of [<code>rule</code>].
+     * A key of <code>rule</code>.
      *
      * @return the value, never null
      */
@@ -167,7 +167,7 @@ public final class SettingsChange {
         private Builder() {}
 
         /**
-         * A key of [<code>rule</code>].
+         * A key of <code>rule</code>.
          *
          * @param field the value
          * @return this builder

@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What an account's login may do in its home. Stored as text, and mapped to bucket grants by the
- * extension (<code>hf_console_sftp::domain::access_grants</code>).
+ * What an account's login may do in its home.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

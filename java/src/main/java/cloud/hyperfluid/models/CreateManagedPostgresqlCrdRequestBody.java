@@ -52,6 +52,10 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("engine")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Engine> engine = JsonField.missing();
@@ -108,6 +112,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         this.configuration = builder.configuration;
         this.databaseName = builder.databaseName;
         this.description = builder.description;
+        this.egress = builder.egress;
         this.engine = builder.engine;
         this.exposeToInternet = builder.exposeToInternet;
         this.extensions = Utils.copyList(builder.extensions);
@@ -146,6 +151,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         builder.configuration = configuration;
         builder.databaseName = databaseName;
         builder.description = description;
+        builder.egress = egress;
         builder.engine = engine;
         builder.exposeToInternet = exposeToInternet;
         builder.extensions = Utils.mutableList(extensions);
@@ -222,6 +228,15 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     }
 
     /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
      * The {@code engine} property.
      *
      * @return the value, empty when unset or null
@@ -231,8 +246,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     }
 
     /**
-     * When true, the operator creates an external NodePort Service and publishes the endpoint.
-     * Defaults to false — clusters are private (in-cluster only) unless explicitly opted in.
+     * When true, the instance gets an external endpoint, published in its status. Defaults to false
+     * — clusters are private (in-cluster only) unless explicitly opted in.
      *
      * @return the value, empty when unset
      */
@@ -280,7 +295,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     }
 
     /**
-     * The placement group to run in (ADR-0070), <code>shared-pool</code> included: id from <code>
+     * The placement group to run in, <code>shared-pool</code> included: id from <code>
      * GET .../placement-groups?product=ManagedPostgreSQL</code>. Absent takes the defaults,
      * resolved by the platform when the database is created and never written into it. The
      * instances and the connection pooler run there; import and backup jobs run where the scheduler
@@ -295,11 +310,11 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     }
 
     /**
-     * ADR-0062: lets principals holding <code>managed_postgresql:port_forward</code> on this
-     * database open <code>hfctl port-forward</code> tunnels to its PostgreSQL port. Absent is off,
-     * and the field stays absent in the resource: it is never defaulted. <code>true</code> is
-     * refused with 403 <code>PORT_FORWARD_DISABLED</code> while the platform administrator keeps
-     * the <code>managed_postgresql_port_forward</code> security rule off.
+     * Lets principals holding <code>managed_postgresql:port_forward</code> on this database open
+     * <code>hfctl port-forward</code> tunnels to its PostgreSQL port. Absent is off, and the field
+     * stays absent in the resource: it is never defaulted. <code>true</code> is refused with 403
+     * <code>PORT_FORWARD_DISABLED</code> while the platform administrator keeps the <code>
+     * managed_postgresql_port_forward</code> security rule off.
      *
      * @return the value, empty when unset or null
      */
@@ -344,12 +359,12 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     }
 
     /**
-     * Volume backend (a <code>VolumeBackend</code> id, from <code>
-     * GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL</code>) to place the
-     * database volume on, WAL included. Absent, the platform resolves the default (environment,
-     * organization, then platform) when the database is reconciled, and nothing is stored in the
-     * resource; a restore does not inherit the source's backend. <code>403</code> when the backend
-     * is not granted to the environment, <code>422</code> when it is not ready.
+     * Volume backend (a <code>VolumeBackend</code> id, from <code>GET
+     * /organizations/{id}/volume-backends?product=ManagedPostgreSQL</code>) to place the database
+     * volume on, WAL included. Absent, the platform applies the default of the environment, else of
+     * the organization, else its own. A restore does not take the source's backend. <code>403
+     * </code> when the backend is not granted to the environment, <code>422</code> when it is not
+     * ready.
      *
      * @return the value, empty when unset or null
      */
@@ -391,6 +406,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 && Objects.equals(configuration, that.configuration)
                 && Objects.equals(databaseName, that.databaseName)
                 && Objects.equals(description, that.description)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(engine, that.engine)
                 && Objects.equals(exposeToInternet, that.exposeToInternet)
                 && Objects.equals(extensions, that.extensions)
@@ -416,6 +432,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 configuration,
                 databaseName,
                 description,
+                egress,
                 engine,
                 exposeToInternet,
                 extensions,
@@ -447,6 +464,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 + databaseName
                 + ", description="
                 + description
+                + ", egress="
+                + egress
                 + ", engine="
                 + engine
                 + ", exposeToInternet="
@@ -486,6 +505,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         private Configuration configuration;
         private String databaseName;
         private JsonField<String> description = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<Engine> engine = JsonField.missing();
         private Boolean exposeToInternet;
         private List<String> extensions;
@@ -574,6 +594,17 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         }
 
         /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
          * The {@code engine} property.
          *
          * @param engine the value, null to send an explicit {@code null}
@@ -585,8 +616,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         }
 
         /**
-         * When true, the operator creates an external NodePort Service and publishes the endpoint.
-         * Defaults to false — clusters are private (in-cluster only) unless explicitly opted in.
+         * When true, the instance gets an external endpoint, published in its status. Defaults to
+         * false — clusters are private (in-cluster only) unless explicitly opted in.
          *
          * @param exposeToInternet the value
          * @return this builder
@@ -658,13 +689,13 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         }
 
         /**
-         * The placement group to run in (ADR-0070), <code>shared-pool</code> included: id from
-         * <code>GET .../placement-groups?product=ManagedPostgreSQL</code>. Absent takes the
-         * defaults, resolved by the platform when the database is created and never written into
-         * it. The instances and the connection pooler run there; import and backup jobs run where
-         * the scheduler puts them. A group that does not exist or that the organization may not use
-         * is refused with 422 <code>PLACEMENT_GROUP_NOT_USABLE</code>; a data volume that would
-         * land on storage not serving the group with 422 <code>STORAGE_NOT_SERVING</code>.
+         * The placement group to run in, <code>shared-pool</code> included: id from <code>
+         * GET .../placement-groups?product=ManagedPostgreSQL</code>. Absent takes the defaults,
+         * resolved by the platform when the database is created and never written into it. The
+         * instances and the connection pooler run there; import and backup jobs run where the
+         * scheduler puts them. A group that does not exist or that the organization may not use is
+         * refused with 422 <code>PLACEMENT_GROUP_NOT_USABLE</code>; a data volume that would land
+         * on storage not serving the group with 422 <code>STORAGE_NOT_SERVING</code>.
          *
          * @param placementGroup the value, null to send an explicit {@code null}
          * @return this builder
@@ -675,10 +706,10 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         }
 
         /**
-         * ADR-0062: lets principals holding <code>managed_postgresql:port_forward</code> on this
-         * database open <code>hfctl port-forward</code> tunnels to its PostgreSQL port. Absent is
-         * off, and the field stays absent in the resource: it is never defaulted. <code>true</code>
-         * is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the platform administrator
+         * Lets principals holding <code>managed_postgresql:port_forward</code> on this database
+         * open <code>hfctl port-forward</code> tunnels to its PostgreSQL port. Absent is off, and
+         * the field stays absent in the resource: it is never defaulted. <code>true</code> is
+         * refused with 403 <code>PORT_FORWARD_DISABLED</code> while the platform administrator
          * keeps the <code>managed_postgresql_port_forward</code> security rule off.
          *
          * @param portForward the value, null to send an explicit {@code null}
@@ -748,12 +779,12 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         }
 
         /**
-         * Volume backend (a <code>VolumeBackend</code> id, from <code>
-         * GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL</code>) to place the
-         * database volume on, WAL included. Absent, the platform resolves the default (environment,
-         * organization, then platform) when the database is reconciled, and nothing is stored in
-         * the resource; a restore does not inherit the source's backend. <code>403</code> when the
-         * backend is not granted to the environment, <code>422</code> when it is not ready.
+         * Volume backend (a <code>VolumeBackend</code> id, from <code>GET
+         * /organizations/{id}/volume-backends?product=ManagedPostgreSQL</code>) to place the
+         * database volume on, WAL included. Absent, the platform applies the default of the
+         * environment, else of the organization, else its own. A restore does not take the source's
+         * backend. <code>403</code> when the backend is not granted to the environment, <code>422
+         * </code> when it is not ready.
          *
          * @param volumeBackend the value, null to send an explicit {@code null}
          * @return this builder

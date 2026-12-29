@@ -21,10 +21,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * One of the SFTP conditions the operator sets (<code>SftpReady</code>, <code>SftpExposed</code>).
- * The console turns <code>reason</code> into its own words. The operator's message is left out: it
- * names the platform's Helm keys, Gateway and port range, which are the platform operator's
- * business, not the organization's (ADR-0067 D9).
+ * One of the SFTP conditions the platform sets (<code>SftpReady</code>, <code>SftpExposed</code>).
+ * The console turns <code>reason</code> into its own words.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

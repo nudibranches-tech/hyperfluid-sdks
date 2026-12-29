@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Reference to a platform secret by name. Resolved at reconcile time and dropped at <code>
- * mount_path</code> inside the container.
+ * Reference to a platform secret by name. The secret is mounted at <code>mount_path</code> inside
+ * the container.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -207,7 +207,7 @@ public final class Node {
     }
 
     /**
-     * The harbor of the catalog the node belongs to (ADR-0060 D12).
+     * The harbor of the catalog the node belongs to.
      *
      * @return the value, never null
      */
@@ -584,7 +584,7 @@ public final class Node {
         }
 
         /**
-         * The harbor of the catalog the node belongs to (ADR-0060 D12).
+         * The harbor of the catalog the node belongs to.
          *
          * @param harborId the value
          * @return this builder

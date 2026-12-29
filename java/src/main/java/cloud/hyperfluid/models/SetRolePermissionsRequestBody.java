@@ -21,9 +21,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Replace a role's whole permission bundle in one request. The role editor stages adds/removes
- * locally and saves the final set here, so a save is one round-trip + one projection refresh
- * instead of one per toggle.
+ * Replace a role's whole permission bundle in one request.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

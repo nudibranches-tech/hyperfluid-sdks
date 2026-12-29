@@ -69,10 +69,6 @@ public final class DataDockResourceGroupsResponse {
     /**
      * Name of the platform-owned group that catches every query no user selector matched.
      *
-     * <p>Surfaced so the console can render it as a fixed, non-removable last row. A query matching
-     * no selector is REFUSED by Trino, not left ungrouped, so a UI that hides this is a UI in which
-     * a user can build a configuration that rejects traffic without ever seeing why.
-     *
      * @return the value, never null
      */
     public String catchAllGroup() {
@@ -148,11 +144,6 @@ public final class DataDockResourceGroupsResponse {
 
         /**
          * Name of the platform-owned group that catches every query no user selector matched.
-         *
-         * <p>Surfaced so the console can render it as a fixed, non-removable last row. A query
-         * matching no selector is REFUSED by Trino, not left ungrouped, so a UI that hides this is
-         * a UI in which a user can build a configuration that rejects traffic without ever seeing
-         * why.
          *
          * @param catchAllGroup the value
          * @return this builder

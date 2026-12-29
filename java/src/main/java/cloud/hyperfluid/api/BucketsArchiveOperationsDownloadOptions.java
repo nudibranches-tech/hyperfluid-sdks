@@ -42,7 +42,8 @@ public final class BucketsArchiveOperationsDownloadOptions {
     }
 
     /**
-     * URL expiration in seconds (default 3600, max 86400).
+     * URL expiration in seconds. An explicit staging bucket: default 3600, max 86400. Transit:
+     * default 300, max 3600 and never past the export's expiry.
      *
      * @return the value, empty when unset
      */
@@ -79,7 +80,8 @@ public final class BucketsArchiveOperationsDownloadOptions {
         private Builder() {}
 
         /**
-         * URL expiration in seconds (default 3600, max 86400).
+         * URL expiration in seconds. An explicit staging bucket: default 3600, max 86400. Transit:
+         * default 300, max 3600 and never past the export's expiry.
          *
          * @param expiresIn the value, null to leave it out
          * @return this builder

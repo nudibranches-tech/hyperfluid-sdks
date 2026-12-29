@@ -31,6 +31,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class MessagePartReasoningVariant {
+    @JsonProperty("duration_ms")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> durationMs = JsonField.missing();
+
     @JsonProperty("id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> id = JsonField.missing();
@@ -46,6 +50,7 @@ public final class MessagePartReasoningVariant {
     private MessagePartReasoningVariant() {}
 
     private MessagePartReasoningVariant(Builder builder) {
+        this.durationMs = builder.durationMs;
         this.id = builder.id;
         this.kind = builder.kind;
         this.text = builder.text;
@@ -68,6 +73,7 @@ public final class MessagePartReasoningVariant {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.durationMs = durationMs;
         builder.id = id;
         builder.kind = kind;
         builder.text = text;
@@ -76,7 +82,16 @@ public final class MessagePartReasoningVariant {
     }
 
     /**
-     * opencode part id (<code>prt_...</code>); see <code>Text::id</code>.
+     * How long it took, in milliseconds; absent while it runs and on engines that do not say.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> durationMs() {
+        return durationMs.asOptional();
+    }
+
+    /**
+     * Id of the part (<code>prt_...</code>).
      *
      * @return the value, empty when unset or null
      */
@@ -130,7 +145,8 @@ public final class MessagePartReasoningVariant {
             return false;
         }
         MessagePartReasoningVariant that = (MessagePartReasoningVariant) o;
-        return Objects.equals(id, that.id)
+        return Objects.equals(durationMs, that.durationMs)
+                && Objects.equals(id, that.id)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(text, that.text)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -138,13 +154,15 @@ public final class MessagePartReasoningVariant {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, kind, text, additionalProperties);
+        return Objects.hash(durationMs, id, kind, text, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "MessagePartReasoningVariant{"
-                + "id="
+                + "durationMs="
+                + durationMs
+                + ", id="
                 + id
                 + ", kind="
                 + kind
@@ -157,6 +175,7 @@ public final class MessagePartReasoningVariant {
 
     /** Builds {@link MessagePartReasoningVariant}. */
     public static final class Builder {
+        private JsonField<Long> durationMs = JsonField.missing();
         private JsonField<String> id = JsonField.missing();
         private String kind = "reasoning";
         private String text;
@@ -165,7 +184,18 @@ public final class MessagePartReasoningVariant {
         private Builder() {}
 
         /**
-         * opencode part id (<code>prt_...</code>); see <code>Text::id</code>.
+         * How long it took, in milliseconds; absent while it runs and on engines that do not say.
+         *
+         * @param durationMs the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder durationMs(Long durationMs) {
+            this.durationMs = JsonField.ofNullable(durationMs);
+            return this;
+        }
+
+        /**
+         * Id of the part (<code>prt_...</code>).
          *
          * @param id the value, null to send an explicit {@code null}
          * @return this builder

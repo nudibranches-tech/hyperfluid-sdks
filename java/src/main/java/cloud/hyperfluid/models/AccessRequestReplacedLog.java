@@ -19,9 +19,8 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * The requester replaced an open request with a new one (ADR-0077 cycle 2, B10). The old request is
- * closed <code>cancelled</code>; nothing approved on it carries over. Reasons are free text and are
- * not copied here.
+ * The requester replaced an open request with a new one. The old request is closed <code>cancelled
+ * </code>; nothing approved on it carries over. Reasons are free text and are not copied here.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

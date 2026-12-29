@@ -22,9 +22,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A session of the caller's without a console id: still waiting for the operator to register it, or
- * refused (an owner it does not resolve, a CR outside its environment's namespace…). It is
- * addressed by its CR name under <code>/sessions/by-name/{name}</code>, for deletion and, once
+ * A session of the caller's without a console id: still being registered, or refused. It is
+ * addressed by its name under <code>/sessions/by-name/{name}</code>, for deletion and, once
  * refused, retry only.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
@@ -100,7 +99,7 @@ public final class CodeUnregisteredDto {
     }
 
     /**
-     * What the operator reported, when it wrote something.
+     * What the platform reported, when it wrote something.
      *
      * @return the value, empty when unset or null
      */
@@ -119,7 +118,7 @@ public final class CodeUnregisteredDto {
     }
 
     /**
-     * A retry was requested and the operator has not acted on it yet (for at most two minutes).
+     * A retry was requested and the platform has not acted on it yet (for at most two minutes).
      *
      * @return the value, never null
      */
@@ -232,7 +231,7 @@ public final class CodeUnregisteredDto {
         }
 
         /**
-         * What the operator reported, when it wrote something.
+         * What the platform reported, when it wrote something.
          *
          * @param message the value, null to send an explicit {@code null}
          * @return this builder
@@ -255,7 +254,7 @@ public final class CodeUnregisteredDto {
         }
 
         /**
-         * A retry was requested and the operator has not acted on it yet (for at most two minutes).
+         * A retry was requested and the platform has not acted on it yet (for at most two minutes).
          *
          * @param retryPending the value
          * @return this builder

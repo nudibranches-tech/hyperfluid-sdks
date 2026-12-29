@@ -22,12 +22,7 @@ import java.util.UUID;
 
 /**
  * Audit payload for one IDE file operation on a dev workstation, recorded while the organization is
- * in audit mode (ADR-0058 U-1).
- *
- * <p>METADATA ONLY, like [<code>WorkstationTerminalCommandLog</code>]: there is no field for file
- * content, a search query or a match line, so no defect in a capture site can put a secret into the
- * record. A search is identified by the sha256 of its query, which lets a reviewer match two
- * searches without reading either.
+ * in audit mode.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -188,7 +183,7 @@ public final class WorkstationFileAccessLog {
     }
 
     /**
-     * See [<code>WorkstationAgentRequestLog::resource_id</code>].
+     * Id of the workstation.
      *
      * @return the value, never null
      */
@@ -421,7 +416,7 @@ public final class WorkstationFileAccessLog {
         }
 
         /**
-         * See [<code>WorkstationAgentRequestLog::resource_id</code>].
+         * Id of the workstation.
          *
          * @param resourceId the value
          * @return this builder

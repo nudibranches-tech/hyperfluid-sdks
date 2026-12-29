@@ -20,9 +20,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Body to set an org's per-org logs retention (ADR-0020 query-time visibility clamp). <code>null
- * </code> clears the clamp (the org sees the full global window); a value must be within <code>
- * 1..=30</code> days.
+ * Body to set an org's per-org logs retention. <code>null</code> clears the clamp (the org sees the
+ * full global window); a value must be within <code>1..=30</code> days.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -10,9 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What requested a scan (DB <code>registry_scan_trigger</code> ENUM). Mirrors the <code>ScanTrigger
- * </code> carried on the <code>RegistryScan</code> CRD (<code>hf_lib_domain_core</code>); kept as a
- * separate console-DB enum so the domain crate takes no console dep.
+ * What requested a scan.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

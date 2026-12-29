@@ -12,14 +12,6 @@ import java.util.Objects;
 /**
  * The dimensions that can be capacity-constrained.
  *
- * <p>Profile limits use integer columns (<code>max_vcpu</code> cores, <code>max_ram_gb</code> GiB,
- * <code>max_storage_gb</code> GiB, <code>max_gpus</code> devices). [<code>
- * QuotaProfile::capacity_limit</code>] converts them to the canonical units used throughout the
- * enforcement path.
- *
- * <p>Not every dimension is measured the same way, and that difference is load-bearing — see [
- * <code>QuotaCapacityDimension::COMPUTE</code>].
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

@@ -20,8 +20,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * [<code>ObjectType</code>] plus its [<code>PropertyDefinition</code>]s — what <code>
- * get_object_type</code> returns, so a single call gets the whole shape of the type.
+ * <code>ObjectType</code> plus its <code>PropertyDefinition</code>s — what <code>get_object_type
+ * </code> returns, so a single call gets the whole shape of the type.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -13,18 +13,15 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Response DTO for a <code>GithubRunner</code> pool CR, including live status for polling in the
- * UI.
+ * A pool of GitHub runners, with its live status.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -38,12 +35,9 @@ public final class GithubRunnerResponse {
     @JsonProperty("connection")
     private String connection;
 
-    @JsonProperty("egress_mode")
-    private GithubRunnerEgressModeDto egressMode;
-
-    @JsonProperty("extra_egress_fqdns")
+    @JsonProperty("egress")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<List<String>> extraEgressFqdns = JsonField.missing();
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
 
     @JsonProperty("flavor")
     private RunnerFlavorDto flavor;
@@ -90,8 +84,7 @@ public final class GithubRunnerResponse {
 
     private GithubRunnerResponse(Builder builder) {
         this.connection = builder.connection;
-        this.egressMode = builder.egressMode;
-        this.extraEgressFqdns = builder.extraEgressFqdns.map(Utils::copyList);
+        this.egress = builder.egress;
         this.flavor = builder.flavor;
         this.githubConfigUrl = builder.githubConfigUrl;
         this.harborId = builder.harborId;
@@ -124,8 +117,7 @@ public final class GithubRunnerResponse {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.connection = connection;
-        builder.egressMode = egressMode;
-        builder.extraEgressFqdns = extraEgressFqdns.map(Utils::mutableList);
+        builder.egress = egress;
         builder.flavor = flavor;
         builder.githubConfigUrl = githubConfigUrl;
         builder.harborId = harborId;
@@ -152,27 +144,12 @@ public final class GithubRunnerResponse {
     }
 
     /**
-     * The {@code egress_mode} property.
-     *
-     * @return the value, never null
-     */
-    public GithubRunnerEgressModeDto egressMode() {
-        return Utils.required(egressMode, "egress_mode");
-    }
-
-    /**
-     * Destinations allowed for this pool ON TOP of the mandatory GitHub Actions / registry preset
-     * every runner gets — the user-editable half of the pool's egress policy.
-     *
-     * <p>Returned so a client can APPEND to it. Without it the only safe edit is to replace the
-     * whole list, which means the user has to retype every entry to add one — and makes the "allow
-     * this blocked destination" action on the pool's network tab impossible to write correctly.
-     * <code>null</code> when the pool has no extras, which is how it is stored.
+     * The {@code egress} property.
      *
      * @return the value, empty when unset or null
      */
-    public Optional<List<String>> extraEgressFqdns() {
-        return extraEgressFqdns.asOptional();
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -222,8 +199,8 @@ public final class GithubRunnerResponse {
     }
 
     /**
-     * CR <code>metadata.name</code>. The <code>runs-on:</code> target is <code>
-     * status.runner_scale_set_name</code>, which the operator derives from this.
+     * Name of the pool. The <code>runs-on:</code> target is <code>status.runner_scale_set_name
+     * </code>, which the platform derives from this.
      *
      * @return the value, never null
      */
@@ -317,8 +294,7 @@ public final class GithubRunnerResponse {
         }
         GithubRunnerResponse that = (GithubRunnerResponse) o;
         return Objects.equals(connection, that.connection)
-                && Objects.equals(egressMode, that.egressMode)
-                && Objects.equals(extraEgressFqdns, that.extraEgressFqdns)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(flavor, that.flavor)
                 && Objects.equals(githubConfigUrl, that.githubConfigUrl)
                 && Objects.equals(harborId, that.harborId)
@@ -338,8 +314,7 @@ public final class GithubRunnerResponse {
     public int hashCode() {
         return Objects.hash(
                 connection,
-                egressMode,
-                extraEgressFqdns,
+                egress,
                 flavor,
                 githubConfigUrl,
                 harborId,
@@ -360,10 +335,8 @@ public final class GithubRunnerResponse {
         return "GithubRunnerResponse{"
                 + "connection="
                 + connection
-                + ", egressMode="
-                + egressMode
-                + ", extraEgressFqdns="
-                + extraEgressFqdns
+                + ", egress="
+                + egress
                 + ", flavor="
                 + flavor
                 + ", githubConfigUrl="
@@ -396,8 +369,7 @@ public final class GithubRunnerResponse {
     /** Builds {@link GithubRunnerResponse}. */
     public static final class Builder {
         private String connection;
-        private GithubRunnerEgressModeDto egressMode;
-        private JsonField<List<String>> extraEgressFqdns = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private RunnerFlavorDto flavor;
         private String githubConfigUrl;
         private UUID harborId;
@@ -426,46 +398,13 @@ public final class GithubRunnerResponse {
         }
 
         /**
-         * The {@code egress_mode} property.
+         * The {@code egress} property.
          *
-         * @param egressMode the value
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder egressMode(GithubRunnerEgressModeDto egressMode) {
-            this.egressMode = egressMode;
-            return this;
-        }
-
-        /**
-         * Destinations allowed for this pool ON TOP of the mandatory GitHub Actions / registry
-         * preset every runner gets — the user-editable half of the pool's egress policy.
-         *
-         * <p>Returned so a client can APPEND to it. Without it the only safe edit is to replace the
-         * whole list, which means the user has to retype every entry to add one — and makes the
-         * "allow this blocked destination" action on the pool's network tab impossible to write
-         * correctly. <code>null</code> when the pool has no extras, which is how it is stored.
-         *
-         * @param extraEgressFqdns the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder extraEgressFqdns(List<String> extraEgressFqdns) {
-            this.extraEgressFqdns = JsonField.ofNullable(Utils.mutableList(extraEgressFqdns));
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code extra_egress_fqdns}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addExtraEgressFqdnsItem(String item) {
-            List<String> items = this.extraEgressFqdns.orNull();
-            if (items == null) {
-                items = new ArrayList<>();
-                this.extraEgressFqdns = JsonField.ofNullable(items);
-            }
-            items.add(item);
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -526,8 +465,8 @@ public final class GithubRunnerResponse {
         }
 
         /**
-         * CR <code>metadata.name</code>. The <code>runs-on:</code> target is <code>
-         * status.runner_scale_set_name</code>, which the operator derives from this.
+         * Name of the pool. The <code>runs-on:</code> target is <code>status.runner_scale_set_name
+         * </code>, which the platform derives from this.
          *
          * @param name the value
          * @return this builder
@@ -648,7 +587,6 @@ public final class GithubRunnerResponse {
          */
         public GithubRunnerResponse build() {
             Utils.checkRequired(connection, "connection");
-            Utils.checkRequired(egressMode, "egress_mode");
             Utils.checkRequired(flavor, "flavor");
             Utils.checkRequired(githubConfigUrl, "github_config_url");
             Utils.checkRequired(harborId, "harbor_id");

@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A command line submitted in a dev workstation terminal. Same audience and same exclusion as [
- * <code>Self::WorkstationAgentRequest</code>].
+ * A command line submitted in a dev workstation terminal. Same audience and same exclusion as
+ * <code>WorkstationAgentRequest</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

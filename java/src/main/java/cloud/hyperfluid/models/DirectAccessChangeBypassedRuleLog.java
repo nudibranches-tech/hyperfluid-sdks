@@ -58,6 +58,9 @@ public final class DirectAccessChangeBypassedRuleLog {
     @JsonProperty("rule_key")
     private String ruleKey;
 
+    @JsonProperty("rule_unsatisfiable")
+    private Boolean ruleUnsatisfiable;
+
     @JsonProperty("scope_path")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> scopePath = JsonField.missing();
@@ -80,6 +83,7 @@ public final class DirectAccessChangeBypassedRuleLog {
         this.requiredApprovals = builder.requiredApprovals;
         this.roleId = builder.roleId;
         this.ruleKey = builder.ruleKey;
+        this.ruleUnsatisfiable = builder.ruleUnsatisfiable;
         this.scopePath = builder.scopePath;
         this.targetPrincipalId = builder.targetPrincipalId;
         this.targetPrincipalType = builder.targetPrincipalType;
@@ -109,6 +113,7 @@ public final class DirectAccessChangeBypassedRuleLog {
         builder.requiredApprovals = requiredApprovals;
         builder.roleId = roleId;
         builder.ruleKey = ruleKey;
+        builder.ruleUnsatisfiable = ruleUnsatisfiable;
         builder.scopePath = scopePath;
         builder.targetPrincipalId = targetPrincipalId;
         builder.targetPrincipalType = targetPrincipalType;
@@ -180,6 +185,17 @@ public final class DirectAccessChangeBypassedRuleLog {
     }
 
     /**
+     * The change passed because no request for it could ever be decided: the organization had too
+     * few eligible approvers besides the actor. Absent when the organization lets such changes
+     * through and reports them (<code>allow_and_report</code>).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> ruleUnsatisfiable() {
+        return Optional.ofNullable(ruleUnsatisfiable);
+    }
+
+    /**
      * The {@code scope_path} property.
      *
      * @return the value, empty when unset or null
@@ -241,6 +257,7 @@ public final class DirectAccessChangeBypassedRuleLog {
                 && Objects.equals(requiredApprovals, that.requiredApprovals)
                 && Objects.equals(roleId, that.roleId)
                 && Objects.equals(ruleKey, that.ruleKey)
+                && Objects.equals(ruleUnsatisfiable, that.ruleUnsatisfiable)
                 && Objects.equals(scopePath, that.scopePath)
                 && Objects.equals(targetPrincipalId, that.targetPrincipalId)
                 && Objects.equals(targetPrincipalType, that.targetPrincipalType)
@@ -257,6 +274,7 @@ public final class DirectAccessChangeBypassedRuleLog {
                 requiredApprovals,
                 roleId,
                 ruleKey,
+                ruleUnsatisfiable,
                 scopePath,
                 targetPrincipalId,
                 targetPrincipalType,
@@ -280,6 +298,8 @@ public final class DirectAccessChangeBypassedRuleLog {
                 + roleId
                 + ", ruleKey="
                 + ruleKey
+                + ", ruleUnsatisfiable="
+                + ruleUnsatisfiable
                 + ", scopePath="
                 + scopePath
                 + ", targetPrincipalId="
@@ -300,6 +320,7 @@ public final class DirectAccessChangeBypassedRuleLog {
         private Integer requiredApprovals;
         private JsonField<UUID> roleId = JsonField.missing();
         private String ruleKey;
+        private Boolean ruleUnsatisfiable;
         private JsonField<String> scopePath = JsonField.missing();
         private UUID targetPrincipalId;
         private String targetPrincipalType;
@@ -381,6 +402,19 @@ public final class DirectAccessChangeBypassedRuleLog {
          */
         public Builder ruleKey(String ruleKey) {
             this.ruleKey = ruleKey;
+            return this;
+        }
+
+        /**
+         * The change passed because no request for it could ever be decided: the organization had
+         * too few eligible approvers besides the actor. Absent when the organization lets such
+         * changes through and reports them (<code>allow_and_report</code>).
+         *
+         * @param ruleUnsatisfiable the value
+         * @return this builder
+         */
+        public Builder ruleUnsatisfiable(Boolean ruleUnsatisfiable) {
+            this.ruleUnsatisfiable = ruleUnsatisfiable;
             return this;
         }
 

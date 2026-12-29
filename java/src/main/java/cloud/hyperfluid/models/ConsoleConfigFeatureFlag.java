@@ -165,6 +165,14 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     public static final ConsoleConfigFeatureFlag ARGOCD_ENABLED =
             new ConsoleConfigFeatureFlag("argocd_enabled", Value.ARGOCD_ENABLED);
 
+    /** The value {@code "stream_connect_enabled"}. */
+    public static final ConsoleConfigFeatureFlag STREAM_CONNECT_ENABLED =
+            new ConsoleConfigFeatureFlag("stream_connect_enabled", Value.STREAM_CONNECT_ENABLED);
+
+    /** The value {@code "flink_enabled"}. */
+    public static final ConsoleConfigFeatureFlag FLINK_ENABLED =
+            new ConsoleConfigFeatureFlag("flink_enabled", Value.FLINK_ENABLED);
+
     /** The value {@code "show_signup_page"}. */
     public static final ConsoleConfigFeatureFlag SHOW_SIGNUP_PAGE =
             new ConsoleConfigFeatureFlag("show_signup_page", Value.SHOW_SIGNUP_PAGE);
@@ -176,6 +184,10 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     /** The value {@code "llm_async_enabled"}. */
     public static final ConsoleConfigFeatureFlag LLM_ASYNC_ENABLED =
             new ConsoleConfigFeatureFlag("llm_async_enabled", Value.LLM_ASYNC_ENABLED);
+
+    /** The value {@code "mcp_gateway_enabled"}. */
+    public static final ConsoleConfigFeatureFlag MCP_GATEWAY_ENABLED =
+            new ConsoleConfigFeatureFlag("mcp_gateway_enabled", Value.MCP_GATEWAY_ENABLED);
 
     private static final Map<String, ConsoleConfigFeatureFlag> constants =
             Map.ofEntries(
@@ -215,9 +227,12 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
                     Map.entry("virtual_desktops_enabled", VIRTUAL_DESKTOPS_ENABLED),
                     Map.entry("transcription_models_enabled", TRANSCRIPTION_MODELS_ENABLED),
                     Map.entry("argocd_enabled", ARGOCD_ENABLED),
+                    Map.entry("stream_connect_enabled", STREAM_CONNECT_ENABLED),
+                    Map.entry("flink_enabled", FLINK_ENABLED),
                     Map.entry("show_signup_page", SHOW_SIGNUP_PAGE),
                     Map.entry("yggdrasil_enabled", YGGDRASIL_ENABLED),
-                    Map.entry("llm_async_enabled", LLM_ASYNC_ENABLED));
+                    Map.entry("llm_async_enabled", LLM_ASYNC_ENABLED),
+                    Map.entry("mcp_gateway_enabled", MCP_GATEWAY_ENABLED));
 
     private final String value;
     private final Value variant;
@@ -377,12 +392,18 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         TRANSCRIPTION_MODELS_ENABLED,
         /** The {@code ARGOCD_ENABLED} constant. */
         ARGOCD_ENABLED,
+        /** The {@code STREAM_CONNECT_ENABLED} constant. */
+        STREAM_CONNECT_ENABLED,
+        /** The {@code FLINK_ENABLED} constant. */
+        FLINK_ENABLED,
         /** The {@code SHOW_SIGNUP_PAGE} constant. */
         SHOW_SIGNUP_PAGE,
         /** The {@code YGGDRASIL_ENABLED} constant. */
         YGGDRASIL_ENABLED,
         /** The {@code LLM_ASYNC_ENABLED} constant. */
-        LLM_ASYNC_ENABLED
+        LLM_ASYNC_ENABLED,
+        /** The {@code MCP_GATEWAY_ENABLED} constant. */
+        MCP_GATEWAY_ENABLED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -459,12 +480,18 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         TRANSCRIPTION_MODELS_ENABLED,
         /** The {@code ARGOCD_ENABLED} constant. */
         ARGOCD_ENABLED,
+        /** The {@code STREAM_CONNECT_ENABLED} constant. */
+        STREAM_CONNECT_ENABLED,
+        /** The {@code FLINK_ENABLED} constant. */
+        FLINK_ENABLED,
         /** The {@code SHOW_SIGNUP_PAGE} constant. */
         SHOW_SIGNUP_PAGE,
         /** The {@code YGGDRASIL_ENABLED} constant. */
         YGGDRASIL_ENABLED,
         /** The {@code LLM_ASYNC_ENABLED} constant. */
         LLM_ASYNC_ENABLED,
+        /** The {@code MCP_GATEWAY_ENABLED} constant. */
+        MCP_GATEWAY_ENABLED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

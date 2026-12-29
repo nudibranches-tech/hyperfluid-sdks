@@ -132,7 +132,7 @@ public final class SftpAccountCreatedLog {
     }
 
     /**
-     * The caller's validated Keycloak subject, the same value as the entry's <code>oauth_id</code>.
+     * The caller's validated identity subject, the same value as the entry's <code>oauth_id</code>.
      *
      * @return the value, never null
      */
@@ -327,7 +327,7 @@ public final class SftpAccountCreatedLog {
         }
 
         /**
-         * The caller's validated Keycloak subject, the same value as the entry's <code>oauth_id
+         * The caller's validated identity subject, the same value as the entry's <code>oauth_id
          * </code>.
          *
          * @param actor the value

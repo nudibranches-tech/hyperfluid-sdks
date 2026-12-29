@@ -134,7 +134,7 @@ public final class Dashboard {
     }
 
     /**
-     * The Container App this dashboard belongs to, when it charts its custom metrics (issue #4727).
+     * The Container App this dashboard belongs to, when it charts its custom metrics.
      *
      * @return the value, empty when unset or null
      */
@@ -206,7 +206,7 @@ public final class Dashboard {
     }
 
     /**
-     * Auto-refresh cadence in seconds; <code>None</code> = manual only (issue #2958).
+     * Auto-refresh cadence in seconds; absent = manual only.
      *
      * @return the value, empty when unset or null
      */
@@ -242,7 +242,7 @@ public final class Dashboard {
     }
 
     /**
-     * Dashboard-level filters (issue #2948).
+     * Dashboard-level filters.
      *
      * @return the value, empty when unset
      */
@@ -381,8 +381,7 @@ public final class Dashboard {
         private Builder() {}
 
         /**
-         * The Container App this dashboard belongs to, when it charts its custom metrics (issue
-         * #4727).
+         * The Container App this dashboard belongs to, when it charts its custom metrics.
          *
          * @param containerAppId the value, null to send an explicit {@code null}
          * @return this builder
@@ -470,7 +469,7 @@ public final class Dashboard {
         }
 
         /**
-         * Auto-refresh cadence in seconds; <code>None</code> = manual only (issue #2958).
+         * Auto-refresh cadence in seconds; absent = manual only.
          *
          * @param refreshIntervalSeconds the value, null to send an explicit {@code null}
          * @return this builder
@@ -514,7 +513,7 @@ public final class Dashboard {
         }
 
         /**
-         * Dashboard-level filters (issue #2948).
+         * Dashboard-level filters.
          *
          * @param variables the value
          * @return this builder

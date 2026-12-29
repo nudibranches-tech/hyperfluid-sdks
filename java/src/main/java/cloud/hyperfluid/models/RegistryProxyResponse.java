@@ -31,6 +31,14 @@ public final class RegistryProxyResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> credentialsSecret = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
+    @JsonProperty("egress_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
+
     @JsonProperty("message")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> message = JsonField.missing();
@@ -66,6 +74,8 @@ public final class RegistryProxyResponse {
 
     private RegistryProxyResponse(Builder builder) {
         this.credentialsSecret = builder.credentialsSecret;
+        this.egress = builder.egress;
+        this.egressStatus = builder.egressStatus;
         this.message = builder.message;
         this.mirror = builder.mirror;
         this.name = builder.name;
@@ -94,6 +104,8 @@ public final class RegistryProxyResponse {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.credentialsSecret = credentialsSecret;
+        builder.egress = egress;
+        builder.egressStatus = egressStatus;
         builder.message = message;
         builder.mirror = mirror;
         builder.name = name;
@@ -116,7 +128,25 @@ public final class RegistryProxyResponse {
     }
 
     /**
-     * Why the proxy is not ready, or the last reconcile message.
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * The {@code egress_status} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egressStatus() {
+        return egressStatus.asOptional();
+    }
+
+    /**
+     * Why the proxy is not ready, or its last status message.
      *
      * @return the value, empty when unset or null
      */
@@ -152,7 +182,7 @@ public final class RegistryProxyResponse {
     }
 
     /**
-     * The reference prefix clients pull through, once reconciled: <code>
+     * The reference prefix clients pull through, once the proxy is ready: <code>
      * &lt;org&gt;.rg.&lt;base&gt;/&lt;harbor&gt;/proxy-&lt;name&gt;/</code>.
      *
      * @return the value, empty when unset or null
@@ -171,7 +201,7 @@ public final class RegistryProxyResponse {
     }
 
     /**
-     * Host the upstream's images are named with (<code>docker.io</code>), once reconciled.
+     * Host the upstream's images are named with (<code>docker.io</code>), once the proxy is ready.
      *
      * @return the value, empty when unset or null
      */
@@ -217,6 +247,8 @@ public final class RegistryProxyResponse {
         }
         RegistryProxyResponse that = (RegistryProxyResponse) o;
         return Objects.equals(credentialsSecret, that.credentialsSecret)
+                && Objects.equals(egress, that.egress)
+                && Objects.equals(egressStatus, that.egressStatus)
                 && Objects.equals(message, that.message)
                 && Objects.equals(mirror, that.mirror)
                 && Objects.equals(name, that.name)
@@ -232,6 +264,8 @@ public final class RegistryProxyResponse {
     public int hashCode() {
         return Objects.hash(
                 credentialsSecret,
+                egress,
+                egressStatus,
                 message,
                 mirror,
                 name,
@@ -248,6 +282,10 @@ public final class RegistryProxyResponse {
         return "RegistryProxyResponse{"
                 + "credentialsSecret="
                 + credentialsSecret
+                + ", egress="
+                + egress
+                + ", egressStatus="
+                + egressStatus
                 + ", message="
                 + message
                 + ", mirror="
@@ -272,6 +310,8 @@ public final class RegistryProxyResponse {
     /** Builds {@link RegistryProxyResponse}. */
     public static final class Builder {
         private JsonField<String> credentialsSecret = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
+        private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
         private JsonField<String> message = JsonField.missing();
         private JsonField<MirrorStateResponse> mirror = JsonField.missing();
         private String name;
@@ -296,7 +336,29 @@ public final class RegistryProxyResponse {
         }
 
         /**
-         * Why the proxy is not ready, or the last reconcile message.
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The {@code egress_status} property.
+         *
+         * @param egressStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egressStatus(WorkloadEgressStatus egressStatus) {
+            this.egressStatus = JsonField.ofNullable(egressStatus);
+            return this;
+        }
+
+        /**
+         * Why the proxy is not ready, or its last status message.
          *
          * @param message the value, null to send an explicit {@code null}
          * @return this builder
@@ -340,7 +402,7 @@ public final class RegistryProxyResponse {
         }
 
         /**
-         * The reference prefix clients pull through, once reconciled: <code>
+         * The reference prefix clients pull through, once the proxy is ready: <code>
          * &lt;org&gt;.rg.&lt;base&gt;/&lt;harbor&gt;/proxy-&lt;name&gt;/</code>.
          *
          * @param pullPrefix the value, null to send an explicit {@code null}
@@ -363,7 +425,8 @@ public final class RegistryProxyResponse {
         }
 
         /**
-         * Host the upstream's images are named with (<code>docker.io</code>), once reconciled.
+         * Host the upstream's images are named with (<code>docker.io</code>), once the proxy is
+         * ready.
          *
          * @param referenceHost the value, null to send an explicit {@code null}
          * @return this builder

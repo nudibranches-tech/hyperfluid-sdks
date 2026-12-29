@@ -125,7 +125,7 @@ public final class BudgetsOverview {
     }
 
     /**
-     * Month budgets are enforced (D7). Month limits are listed either way.
+     * Month budgets are enforced. Month limits are listed either way.
      *
      * @return the value, never null
      */
@@ -332,7 +332,7 @@ public final class BudgetsOverview {
         }
 
         /**
-         * Month budgets are enforced (D7). Month limits are listed either way.
+         * Month budgets are enforced. Month limits are listed either way.
          *
          * @param enforceMonthly the value
          * @return this builder

@@ -12,11 +12,6 @@ import java.util.Objects;
 /**
  * Outcome of a saved query's most recent scheduled run.
  *
- * <p>Mirrored into the DB column <code>last_status</code> (TEXT with a CHECK constraint on the same
- * vocabulary) and into the OpenAPI spec as an <code>enum</code>, so every consumer — frontend via
- * hey-api, operator via progenitor, SDK users — sees the same closed set instead of guessing at
- * free-form text.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

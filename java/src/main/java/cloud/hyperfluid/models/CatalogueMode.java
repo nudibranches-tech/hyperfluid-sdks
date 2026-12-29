@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Whether the catalogue drives placement (ADR-0056 D8). One switch, from the Helm value <code>
- * volumeStorage.catalogue</code>, read by the operator, the console and the cockpit.
+ * Whether the catalogue drives placement. One switch, from the Helm value <code>
+ * volumeStorage.catalogue</code>, read by the platform, the console and the cockpit.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

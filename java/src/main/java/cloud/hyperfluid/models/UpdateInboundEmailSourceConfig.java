@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * [<code>InboundEmailSourceConfig</code>] for an edit.
+ * <code>InboundEmailSourceConfig</code> for an edit.
  *
  * <p>One of the variants below, told apart by {@code transport}. A value this version of the SDK
  * does not know parses as {@link Unrecognized}, which keeps its properties.

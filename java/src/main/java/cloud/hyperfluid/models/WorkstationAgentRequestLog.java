@@ -23,11 +23,6 @@ import java.util.UUID;
 /**
  * Audit payload for a request made of the agent inside a dev workstation.
  *
- * <p>The prompt is stored verbatim. Unlike terminal input there is no echo to correlate and no
- * password prompt to protect against: this text was typed into a chat box and sent to a third-party
- * model, so recording it discloses nothing to the organization that the model provider was not
- * already given.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -138,7 +133,7 @@ public final class WorkstationAgentRequestLog {
     }
 
     /**
-     * What the user asked, truncated to [<code>MAX_RECORDED_PROMPT_CHARS</code>].
+     * What the user asked, truncated to 8000 characters.
      *
      * @return the value, never null
      */
@@ -184,8 +179,7 @@ public final class WorkstationAgentRequestLog {
     }
 
     /**
-     * opencode session the turn belongs to. <code>None</code> for a request that is not
-     * session-scoped.
+     * opencode session the turn belongs to. Absent for a request that is not session-scoped.
      *
      * @return the value, empty when unset or null
      */
@@ -337,7 +331,7 @@ public final class WorkstationAgentRequestLog {
         }
 
         /**
-         * What the user asked, truncated to [<code>MAX_RECORDED_PROMPT_CHARS</code>].
+         * What the user asked, truncated to 8000 characters.
          *
          * @param content the value
          * @return this builder
@@ -393,8 +387,7 @@ public final class WorkstationAgentRequestLog {
         }
 
         /**
-         * opencode session the turn belongs to. <code>None</code> for a request that is not
-         * session-scoped.
+         * opencode session the turn belongs to. Absent for a request that is not session-scoped.
          *
          * @param sessionId the value, null to send an explicit {@code null}
          * @return this builder

@@ -116,7 +116,7 @@ public final class CopilotGenerateRequest {
 
     /**
      * Titles of widgets already on the dashboard, so the copilot avoids duplicates and builds
-     * complementary ones (issue #2955).
+     * complementary ones.
      *
      * @return the value, empty when unset
      */
@@ -125,7 +125,7 @@ public final class CopilotGenerateRequest {
     }
 
     /**
-     * Prior conversation turns for context (issue #2955). Bounded server-side.
+     * Prior conversation turns for context. Bounded server-side.
      *
      * @return the value, empty when unset
      */
@@ -271,7 +271,7 @@ public final class CopilotGenerateRequest {
 
         /**
          * Titles of widgets already on the dashboard, so the copilot avoids duplicates and builds
-         * complementary ones (issue #2955).
+         * complementary ones.
          *
          * @param existingWidgetTitles the value
          * @return this builder
@@ -296,7 +296,7 @@ public final class CopilotGenerateRequest {
         }
 
         /**
-         * Prior conversation turns for context (issue #2955). Bounded server-side.
+         * Prior conversation turns for context. Bounded server-side.
          *
          * @param history the value
          * @return this builder

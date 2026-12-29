@@ -158,7 +158,13 @@ public final class ContainerAppsGitSourceContainerAppsImageSource {
                         .build();
         return client.call("POST", url)
                 .json(detachImageSourceRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "409")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "422")
                 .options(requestOptions)
                 .returningNothing();
     }

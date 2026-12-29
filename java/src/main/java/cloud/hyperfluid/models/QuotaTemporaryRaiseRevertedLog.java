@@ -21,10 +21,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * The job ended a time-limited quota raise (ADR-0077 cycle 2, D-C2-11). <code>outcome</code> is
- * <code>reverted</code> when the limit went back to what it was, <code>settled</code> when it
- * already was, <code>needs_review</code> when someone changed it in the meantime (nothing was
- * written; a platform administrator decides).
+ * The job ended a time-limited quota raise. <code>outcome</code> is <code>reverted</code> when the
+ * limit went back to what it was, <code>settled</code> when it already was, <code>needs_review
+ * </code> when someone changed it in the meantime (nothing was written; a platform administrator
+ * decides).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

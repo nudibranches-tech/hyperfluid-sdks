@@ -87,7 +87,8 @@ public final class AccountIdentityProvider {
     }
 
     /**
-     * Alias in the organization's realm, the argument of Keycloak's <code>idp_link</code> action.
+     * Alias of the provider in the organization's realm, the argument of the <code>idp_link</code>
+     * account action.
      *
      * @return the value, never null
      */
@@ -224,8 +225,8 @@ public final class AccountIdentityProvider {
         private Builder() {}
 
         /**
-         * Alias in the organization's realm, the argument of Keycloak's <code>idp_link</code>
-         * action.
+         * Alias of the provider in the organization's realm, the argument of the <code>idp_link
+         * </code> account action.
          *
          * @param alias the value
          * @return this builder

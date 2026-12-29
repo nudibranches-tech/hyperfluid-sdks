@@ -19,8 +19,8 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Result of executing an [<code>ActionType</code>] — the DML ran (and was audited via query
- * history); this reports the outcome, not the affected rows.
+ * Result of executing an <code>ActionType</code> — the DML ran (and was audited via query history);
+ * this reports the outcome, not the affected rows.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

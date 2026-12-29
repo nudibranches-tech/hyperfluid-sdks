@@ -184,10 +184,8 @@ public final class OrgStorageView {
     }
 
     /**
-     * External HTTPS endpoint of the per-org s0 gateway — the org's only path to object storage
-     * (ADR-0048 Amendment 1: s0 is mandatory). <code>None</code> until the operator's first
-     * reconcile publishes it. Replaces the RGW endpoint this field used to carry (<code>
-     * hfctl storage get</code>'s data source; decommission PR 5e).
+     * External HTTPS S3 endpoint of the organization, the only path to its object storage. Absent
+     * until provisioned.
      *
      * @return the value, empty when unset or null
      */
@@ -409,10 +407,8 @@ public final class OrgStorageView {
         }
 
         /**
-         * External HTTPS endpoint of the per-org s0 gateway — the org's only path to object storage
-         * (ADR-0048 Amendment 1: s0 is mandatory). <code>None</code> until the operator's first
-         * reconcile publishes it. Replaces the RGW endpoint this field used to carry (<code>
-         * hfctl storage get</code>'s data source; decommission PR 5e).
+         * External HTTPS S3 endpoint of the organization, the only path to its object storage.
+         * Absent until provisioned.
          *
          * @param s3GatewayEndpoint the value, null to send an explicit {@code null}
          * @return this builder

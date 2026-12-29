@@ -117,7 +117,7 @@ public final class CreateHfBucketRequest {
 
     /**
      * On an <code>s3</code>-driver zone this is the suffix only: the console prepends the
-     * organization's prefix (ADR-0048 D6) before anything is created.
+     * organization's prefix before anything is created.
      *
      * @return the value, never null
      */
@@ -137,7 +137,7 @@ public final class CreateHfBucketRequest {
     /**
      * Per-bucket quota in GB, at least 1. Omit it to take the organization's default per-bucket
      * quota on the zone. A quota above the ceiling of the organization's grant on the zone's
-     * backend is refused (403), never lowered (ADR-0048 D4).
+     * backend is refused (403), never lowered.
      *
      * @return the value, empty when unset or null
      */
@@ -146,9 +146,9 @@ public final class CreateHfBucketRequest {
     }
 
     /**
-     * Data classification (ADR-0048 D3, decision 13). <code>High</code> is refused when the zone's
-     * resolved backend perimeter is <code>Outside</code> the customer's certified perimeter. <code>
-     * None</code> means "unset / low default".
+     * Data classification. <code>High</code> is refused when the zone's resolved backend perimeter
+     * is <code>Outside</code> the customer's certified perimeter. Absent means "unset / low
+     * default".
      *
      * @return the value, empty when unset or null
      */
@@ -308,7 +308,7 @@ public final class CreateHfBucketRequest {
 
         /**
          * On an <code>s3</code>-driver zone this is the suffix only: the console prepends the
-         * organization's prefix (ADR-0048 D6) before anything is created.
+         * organization's prefix before anything is created.
          *
          * @param name the value
          * @return this builder
@@ -332,7 +332,7 @@ public final class CreateHfBucketRequest {
         /**
          * Per-bucket quota in GB, at least 1. Omit it to take the organization's default per-bucket
          * quota on the zone. A quota above the ceiling of the organization's grant on the zone's
-         * backend is refused (403), never lowered (ADR-0048 D4).
+         * backend is refused (403), never lowered.
          *
          * @param quotaGb the value, null to send an explicit {@code null}
          * @return this builder
@@ -343,9 +343,9 @@ public final class CreateHfBucketRequest {
         }
 
         /**
-         * Data classification (ADR-0048 D3, decision 13). <code>High</code> is refused when the
-         * zone's resolved backend perimeter is <code>Outside</code> the customer's certified
-         * perimeter. <code>None</code> means "unset / low default".
+         * Data classification. <code>High</code> is refused when the zone's resolved backend
+         * perimeter is <code>Outside</code> the customer's certified perimeter. Absent means "unset
+         * / low default".
          *
          * @param sensitivity the value, null to send an explicit {@code null}
          * @return this builder

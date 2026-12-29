@@ -73,7 +73,7 @@ public final class VolumeBackendsAsync {
      * <p>Each cell must be at most the organization's effective limit at the same level (an absent
      * or unlimited organization level allows any budget); budgets may add up to more than the
      * organization's limit. <code>-1</code> is unlimited. The budget bounds the harbor in the
-     * locked admission of every create and, through the operator, as a per-class <code>
+     * locked admission of every create and, through the platform, as a per-class <code>
      * ResourceQuota</code> in the harbor namespace.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -95,7 +95,7 @@ public final class VolumeBackendsAsync {
      * <p>Each cell must be at most the organization's effective limit at the same level (an absent
      * or unlimited organization level allows any budget); budgets may add up to more than the
      * organization's limit. <code>-1</code> is unlimited. The budget bounds the harbor in the
-     * locked admission of every create and, through the operator, as a per-class <code>
+     * locked admission of every create and, through the platform, as a per-class <code>
      * ResourceQuota</code> in the harbor namespace.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -309,7 +309,7 @@ public final class VolumeBackendsAsync {
          * <p>Each cell must be at most the organization's effective limit at the same level (an
          * absent or unlimited organization level allows any budget); budgets may add up to more
          * than the organization's limit. <code>-1</code> is unlimited. The budget bounds the harbor
-         * in the locked admission of every create and, through the operator, as a per-class <code>
+         * in the locked admission of every create and, through the platform, as a per-class <code>
          * ResourceQuota</code> in the harbor namespace.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -332,7 +332,7 @@ public final class VolumeBackendsAsync {
          * <p>Each cell must be at most the organization's effective limit at the same level (an
          * absent or unlimited organization level allows any budget); budgets may add up to more
          * than the organization's limit. <code>-1</code> is unlimited. The budget bounds the harbor
-         * in the locked admission of every create and, through the operator, as a per-class <code>
+         * in the locked admission of every create and, through the platform, as a per-class <code>
          * ResourceQuota</code> in the harbor namespace.
          *
          * @param organizationId the {@code organization_id} path parameter

@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A colored KPI threshold (issue #2959): when the stat value crosses <code>at</code>, render it in
- * <code>color</code>.
+ * A colored KPI threshold: when the stat value crosses <code>at</code>, render it in <code>color
+ * </code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

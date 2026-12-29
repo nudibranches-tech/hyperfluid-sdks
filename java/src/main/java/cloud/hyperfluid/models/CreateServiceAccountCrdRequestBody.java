@@ -22,13 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The Keycloak client settings that can be chosen up front.
- *
- * <p>All of them are optional and fall back to the confidential-machine-account defaults this
- * endpoint has always applied, so a caller that only sends <code>client_id</code> gets exactly the
- * account it used to get. <code>public_client</code> is worth setting here rather than editing
- * afterwards: switching a confidential client to public later destroys its stored secret and there
- * is no way to recover the old one.
+ * The client settings that can be chosen when the service account is created.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -109,9 +103,8 @@ public final class CreateServiceAccountCrdRequestBody {
     }
 
     /**
-     * The Keycloak client id, also the name of the <code>ServiceAccount</code> resource: lowercase
-     * letters, digits and hyphens. Clients usually derive it from <code>display_name</code> as a
-     * slug.
+     * The client id, also the name of the service account: lowercase letters, digits and hyphens.
+     * Clients usually derive it from <code>display_name</code> as a slug.
      *
      * @return the value, never null
      */
@@ -260,9 +253,8 @@ public final class CreateServiceAccountCrdRequestBody {
         private Builder() {}
 
         /**
-         * The Keycloak client id, also the name of the <code>ServiceAccount</code> resource:
-         * lowercase letters, digits and hyphens. Clients usually derive it from <code>display_name
-         * </code> as a slug.
+         * The client id, also the name of the service account: lowercase letters, digits and
+         * hyphens. Clients usually derive it from <code>display_name</code> as a slug.
          *
          * @param clientId the value
          * @return this builder

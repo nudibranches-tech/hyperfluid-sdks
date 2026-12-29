@@ -125,7 +125,7 @@ public final class FileSummary {
     }
 
     /**
-     * Columns left out of <code>columns</code> (a sheet wider than [<code>COLUMNS_MAX</code>]).
+     * Columns left out of <code>columns</code> (a sheet wider than 40).
      *
      * @return the value, empty when unset
      */
@@ -295,7 +295,7 @@ public final class FileSummary {
         }
 
         /**
-         * Columns left out of <code>columns</code> (a sheet wider than [<code>COLUMNS_MAX</code>]).
+         * Columns left out of <code>columns</code> (a sheet wider than 40).
          *
          * @param moreColumns the value
          * @return this builder

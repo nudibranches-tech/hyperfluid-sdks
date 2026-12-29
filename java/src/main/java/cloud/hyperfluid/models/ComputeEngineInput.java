@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Compute engine backing the dock. v1 ships <code>Slurm</code> only; the enum is the extension
- * point for a future engine, mirroring the CRD's <code>ComputeEngine</code>.
+ * Compute engine backing the dock.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

@@ -259,9 +259,8 @@ public final class WorkloadRow {
     }
 
     /**
-     * Every container of this workload is platform machinery (the per-org OPA, the DataDock's
-     * Trino, Strimzi's entity operator…). Only ever <code>true</code> in a cockpit ([<code>
-     * Audience::Platform</code>]) response — an organization never sees such a workload at all.
+     * Every container of this workload belongs to the platform, not to the organization. An
+     * organization never sees such a workload.
      *
      * @return the value, never null
      */
@@ -640,9 +639,8 @@ public final class WorkloadRow {
         }
 
         /**
-         * Every container of this workload is platform machinery (the per-org OPA, the DataDock's
-         * Trino, Strimzi's entity operator…). Only ever <code>true</code> in a cockpit ([<code>
-         * Audience::Platform</code>]) response — an organization never sees such a workload at all.
+         * Every container of this workload belongs to the platform, not to the organization. An
+         * organization never sees such a workload.
          *
          * @param internal the value
          * @return this builder

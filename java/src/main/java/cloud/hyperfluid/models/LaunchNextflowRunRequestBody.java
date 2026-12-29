@@ -113,8 +113,8 @@ public final class LaunchNextflowRunRequestBody {
     }
 
     /**
-     * The run's name (also the <code>NextflowRun</code> CR name). When omitted, one is generated
-     * from the pipeline's repository slug plus a short random suffix.
+     * The run's name. When omitted, one is generated from the pipeline's repository slug plus a
+     * short random suffix.
      *
      * @return the value, empty when unset or null
      */
@@ -281,8 +281,8 @@ public final class LaunchNextflowRunRequestBody {
         }
 
         /**
-         * The run's name (also the <code>NextflowRun</code> CR name). When omitted, one is
-         * generated from the pipeline's repository slug plus a short random suffix.
+         * The run's name. When omitted, one is generated from the pipeline's repository slug plus a
+         * short random suffix.
          *
          * @param name the value, null to send an explicit {@code null}
          * @return this builder

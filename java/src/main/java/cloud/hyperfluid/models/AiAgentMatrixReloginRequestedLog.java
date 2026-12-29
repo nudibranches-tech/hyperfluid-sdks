@@ -77,7 +77,7 @@ public final class AiAgentMatrixReloginRequestedLog {
     }
 
     /**
-     * The agent's object name (<code>AiAgent</code> CR).
+     * The agent's name.
      *
      * @return the value, never null
      */
@@ -166,7 +166,7 @@ public final class AiAgentMatrixReloginRequestedLog {
         private Builder() {}
 
         /**
-         * The agent's object name (<code>AiAgent</code> CR).
+         * The agent's name.
          *
          * @param agent the value
          * @return this builder

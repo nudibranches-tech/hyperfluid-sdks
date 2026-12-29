@@ -25,11 +25,6 @@ import java.util.Objects;
  * An optional predicate that gates whether a grant applies, evaluated at decision time against the
  * principal's attributes (ABAC) or the request context derived from the call's payload.
  *
- * <p>The tagged representation lets new context sources be added without reshaping stored grants.
- * Matching is membership-based: a key may carry multiple values (a user holding <code>
- * region::occitanie</code> and <code>region::paris</code>, or a create request tagging several
- * labels), and the condition holds when <code>value</code> is among them.
- *
  * <p>One of the variants below, told apart by {@code kind}. A value this version of the SDK does
  * not know parses as {@link Unrecognized}, which keeps its properties.
  */

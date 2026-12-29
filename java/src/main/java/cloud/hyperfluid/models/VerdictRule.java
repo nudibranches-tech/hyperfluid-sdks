@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * The detector that produced a verdict. The wire names are the <code>rule</code> column and what
- * OPA reports in <code>agent_verdicts[&lt;subject&gt;].rule</code>.
+ * The detector that produced a verdict.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

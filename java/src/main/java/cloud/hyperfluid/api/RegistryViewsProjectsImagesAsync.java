@@ -37,8 +37,9 @@ public final class RegistryViewsProjectsImagesAsync {
     }
 
     /**
-     * Delete a whole image: resolve every tag's digest and delete each manifest. Editor role.
-     * Idempotent in spirit — an image with no tags is a no-op <code>204</code>.
+     * Delete a whole image: resolve every tag's digest and delete each manifest. Requires <code>
+     * registry:admin</code> on the harbor. Idempotent in spirit — an image with no tags is a no-op
+     * <code>204</code>.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -55,8 +56,9 @@ public final class RegistryViewsProjectsImagesAsync {
     }
 
     /**
-     * Delete a whole image: resolve every tag's digest and delete each manifest. Editor role.
-     * Idempotent in spirit — an image with no tags is a no-op <code>204</code>.
+     * Delete a whole image: resolve every tag's digest and delete each manifest. Requires <code>
+     * registry:admin</code> on the harbor. Idempotent in spirit — an image with no tags is a no-op
+     * <code>204</code>.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -77,7 +79,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
     /**
      * Delete a single manifest by digest. Every tag pointing at this digest is removed with it
-     * (registry v2 deletes by digest). Editor role.
+     * (registry v2 deletes by digest). Requires <code>registry:admin</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -98,7 +100,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
     /**
      * Delete a single manifest by digest. Every tag pointing at this digest is removed with it
-     * (registry v2 deletes by digest). Editor role.
+     * (registry v2 deletes by digest). Requires <code>registry:admin</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -122,7 +124,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
     /**
      * Fetch the stored scan report for an image reference's digest. <code>404</code> when the
-     * caller has no org role or the digest has no recorded scan.
+     * digest has no recorded scan.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -146,7 +148,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
     /**
      * Fetch the stored scan report for an image reference's digest. <code>404</code> when the
-     * caller has no org role or the digest has no recorded scan.
+     * digest has no recorded scan.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -167,7 +169,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
     /**
      * Fetch the stored scan report for an image reference's digest. <code>404</code> when the
-     * caller has no org role or the digest has no recorded scan.
+     * digest has no recorded scan.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -193,7 +195,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
     /**
      * Fetch the stored scan report for an image reference's digest. <code>404</code> when the
-     * caller has no org role or the digest has no recorded scan.
+     * digest has no recorded scan.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -216,10 +218,8 @@ public final class RegistryViewsProjectsImagesAsync {
     }
 
     /**
-     * Request a manual scan of an image reference. Records a <code>pending</code> row and creates a
-     * <code>RegistryScan</code> CR (operator → Trivy Job → report). Editor role. Idempotent:
-     * re-requesting the same digest resets the row to <code>pending</code> and the CR create is a
-     * no-op on the deterministic name.
+     * Request a manual scan of an image reference. Requesting the same image again resets its scan
+     * to <code>pending</code>. Requires <code>registry:manage</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -242,10 +242,8 @@ public final class RegistryViewsProjectsImagesAsync {
     }
 
     /**
-     * Request a manual scan of an image reference. Records a <code>pending</code> row and creates a
-     * <code>RegistryScan</code> CR (operator → Trivy Job → report). Editor role. Idempotent:
-     * re-requesting the same digest resets the row to <code>pending</code> and the CR create is a
-     * no-op on the deterministic name.
+     * Request a manual scan of an image reference. Requesting the same image again resets its scan
+     * to <code>pending</code>. Requires <code>registry:manage</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -264,10 +262,8 @@ public final class RegistryViewsProjectsImagesAsync {
     }
 
     /**
-     * Request a manual scan of an image reference. Records a <code>pending</code> row and creates a
-     * <code>RegistryScan</code> CR (operator → Trivy Job → report). Editor role. Idempotent:
-     * re-requesting the same digest resets the row to <code>pending</code> and the CR create is a
-     * no-op on the deterministic name.
+     * Request a manual scan of an image reference. Requesting the same image again resets its scan
+     * to <code>pending</code>. Requires <code>registry:manage</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -292,10 +288,8 @@ public final class RegistryViewsProjectsImagesAsync {
     }
 
     /**
-     * Request a manual scan of an image reference. Records a <code>pending</code> row and creates a
-     * <code>RegistryScan</code> CR (operator → Trivy Job → report). Editor role. Idempotent:
-     * re-requesting the same digest resets the row to <code>pending</code> and the CR create is a
-     * no-op on the deterministic name.
+     * Request a manual scan of an image reference. Requesting the same image again resets its scan
+     * to <code>pending</code>. Requires <code>registry:manage</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -319,12 +313,8 @@ public final class RegistryViewsProjectsImagesAsync {
 
     /**
      * List tags for <code>&lt;harbor&gt;/&lt;project&gt;/&lt;image&gt;</code>, with each tag's
-     * manifest digest and best-effort size, **gated on the caller's Hyperfluid org role**.
-     *
-     * <p>Any org member (viewer / editor / owner) can read tags for any project in the harbor's
-     * registry. A caller with no org role gets <code>404</code> (indistinguishable from "no such
-     * project" — no existence leak). This mirrors how caas / dbaas / buckets are gated — a single
-     * org-level role, no per-project membership table.
+     * manifest digest and best-effort size, whatever the project. Requires <code>registry:read
+     * </code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -342,12 +332,8 @@ public final class RegistryViewsProjectsImagesAsync {
 
     /**
      * List tags for <code>&lt;harbor&gt;/&lt;project&gt;/&lt;image&gt;</code>, with each tag's
-     * manifest digest and best-effort size, **gated on the caller's Hyperfluid org role**.
-     *
-     * <p>Any org member (viewer / editor / owner) can read tags for any project in the harbor's
-     * registry. A caller with no org role gets <code>404</code> (indistinguishable from "no such
-     * project" — no existence leak). This mirrors how caas / dbaas / buckets are gated — a single
-     * org-level role, no per-project membership table.
+     * manifest digest and best-effort size, whatever the project. Requires <code>registry:read
+     * </code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -371,8 +357,9 @@ public final class RegistryViewsProjectsImagesAsync {
         private WithRawResponse() {}
 
         /**
-         * Delete a whole image: resolve every tag's digest and delete each manifest. Editor role.
-         * Idempotent in spirit — an image with no tags is a no-op <code>204</code>.
+         * Delete a whole image: resolve every tag's digest and delete each manifest. Requires
+         * <code>registry:admin</code> on the harbor. Idempotent in spirit — an image with no tags
+         * is a no-op <code>204</code>.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -389,8 +376,9 @@ public final class RegistryViewsProjectsImagesAsync {
         }
 
         /**
-         * Delete a whole image: resolve every tag's digest and delete each manifest. Editor role.
-         * Idempotent in spirit — an image with no tags is a no-op <code>204</code>.
+         * Delete a whole image: resolve every tag's digest and delete each manifest. Requires
+         * <code>registry:admin</code> on the harbor. Idempotent in spirit — an image with no tags
+         * is a no-op <code>204</code>.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -411,7 +399,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
         /**
          * Delete a single manifest by digest. Every tag pointing at this digest is removed with it
-         * (registry v2 deletes by digest). Editor role.
+         * (registry v2 deletes by digest). Requires <code>registry:admin</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -432,7 +420,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
         /**
          * Delete a single manifest by digest. Every tag pointing at this digest is removed with it
-         * (registry v2 deletes by digest). Editor role.
+         * (registry v2 deletes by digest). Requires <code>registry:admin</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -456,7 +444,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
         /**
          * Fetch the stored scan report for an image reference's digest. <code>404</code> when the
-         * caller has no org role or the digest has no recorded scan.
+         * digest has no recorded scan.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -480,7 +468,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
         /**
          * Fetch the stored scan report for an image reference's digest. <code>404</code> when the
-         * caller has no org role or the digest has no recorded scan.
+         * digest has no recorded scan.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -501,7 +489,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
         /**
          * Fetch the stored scan report for an image reference's digest. <code>404</code> when the
-         * caller has no org role or the digest has no recorded scan.
+         * digest has no recorded scan.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -527,7 +515,7 @@ public final class RegistryViewsProjectsImagesAsync {
 
         /**
          * Fetch the stored scan report for an image reference's digest. <code>404</code> when the
-         * caller has no org role or the digest has no recorded scan.
+         * digest has no recorded scan.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -550,10 +538,8 @@ public final class RegistryViewsProjectsImagesAsync {
         }
 
         /**
-         * Request a manual scan of an image reference. Records a <code>pending</code> row and
-         * creates a <code>RegistryScan</code> CR (operator → Trivy Job → report). Editor role.
-         * Idempotent: re-requesting the same digest resets the row to <code>pending</code> and the
-         * CR create is a no-op on the deterministic name.
+         * Request a manual scan of an image reference. Requesting the same image again resets its
+         * scan to <code>pending</code>. Requires <code>registry:manage</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -576,10 +562,8 @@ public final class RegistryViewsProjectsImagesAsync {
         }
 
         /**
-         * Request a manual scan of an image reference. Records a <code>pending</code> row and
-         * creates a <code>RegistryScan</code> CR (operator → Trivy Job → report). Editor role.
-         * Idempotent: re-requesting the same digest resets the row to <code>pending</code> and the
-         * CR create is a no-op on the deterministic name.
+         * Request a manual scan of an image reference. Requesting the same image again resets its
+         * scan to <code>pending</code>. Requires <code>registry:manage</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -598,10 +582,8 @@ public final class RegistryViewsProjectsImagesAsync {
         }
 
         /**
-         * Request a manual scan of an image reference. Records a <code>pending</code> row and
-         * creates a <code>RegistryScan</code> CR (operator → Trivy Job → report). Editor role.
-         * Idempotent: re-requesting the same digest resets the row to <code>pending</code> and the
-         * CR create is a no-op on the deterministic name.
+         * Request a manual scan of an image reference. Requesting the same image again resets its
+         * scan to <code>pending</code>. Requires <code>registry:manage</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -626,10 +608,8 @@ public final class RegistryViewsProjectsImagesAsync {
         }
 
         /**
-         * Request a manual scan of an image reference. Records a <code>pending</code> row and
-         * creates a <code>RegistryScan</code> CR (operator → Trivy Job → report). Editor role.
-         * Idempotent: re-requesting the same digest resets the row to <code>pending</code> and the
-         * CR create is a no-op on the deterministic name.
+         * Request a manual scan of an image reference. Requesting the same image again resets its
+         * scan to <code>pending</code>. Requires <code>registry:manage</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -653,12 +633,8 @@ public final class RegistryViewsProjectsImagesAsync {
 
         /**
          * List tags for <code>&lt;harbor&gt;/&lt;project&gt;/&lt;image&gt;</code>, with each tag's
-         * manifest digest and best-effort size, **gated on the caller's Hyperfluid org role**.
-         *
-         * <p>Any org member (viewer / editor / owner) can read tags for any project in the harbor's
-         * registry. A caller with no org role gets <code>404</code> (indistinguishable from "no
-         * such project" — no existence leak). This mirrors how caas / dbaas / buckets are gated — a
-         * single org-level role, no per-project membership table.
+         * manifest digest and best-effort size, whatever the project. Requires <code>registry:read
+         * </code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -676,12 +652,8 @@ public final class RegistryViewsProjectsImagesAsync {
 
         /**
          * List tags for <code>&lt;harbor&gt;/&lt;project&gt;/&lt;image&gt;</code>, with each tag's
-         * manifest digest and best-effort size, **gated on the caller's Hyperfluid org role**.
-         *
-         * <p>Any org member (viewer / editor / owner) can read tags for any project in the harbor's
-         * registry. A caller with no org role gets <code>404</code> (indistinguishable from "no
-         * such project" — no existence leak). This mirrors how caas / dbaas / buckets are gated — a
-         * single org-level role, no per-project membership table.
+         * manifest digest and best-effort size, whatever the project. Requires <code>registry:read
+         * </code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter

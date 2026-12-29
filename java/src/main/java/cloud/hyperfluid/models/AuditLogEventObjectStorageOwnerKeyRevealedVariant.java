@@ -18,11 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A console-mediated read returned the raw value of a Ceph RGW tenant-owner key (a Secret-Manager
- * entry named under <code>services/ceph/&lt;binding&gt;/owner/</code> or tagged <code>
- * ceph-harbor-owner-user</code>). The only observability left once that credential leaves Secret
- * Manager — see <code>handlers::secrets::read_secret_value</code>. Recorded through the acked
- * emitter: a reveal that cannot be recorded is refused.
+ * The raw value of an object-storage owner key was read through the console. A reveal that cannot
+ * be recorded is refused.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * The request the operator will answer: <code>status.dagsRefresh.requestedAt</code> of the CRD read
- * carries this same value once the run has started.
+ * The accepted refresh request: <code>status.dagsRefresh.requestedAt</code> carries this same value
+ * once the refresh has started.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

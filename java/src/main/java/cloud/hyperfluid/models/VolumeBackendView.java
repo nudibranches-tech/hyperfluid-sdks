@@ -159,7 +159,7 @@ public final class VolumeBackendView {
     }
 
     /**
-     * The operator declared the backend <code>Ready</code>. A backend that is not is listed, but a
+     * The platform declared the backend <code>Ready</code>. A backend that is not is listed, but a
      * create naming it is refused.
      *
      * @return the value, never null
@@ -366,7 +366,7 @@ public final class VolumeBackendView {
         }
 
         /**
-         * The operator declared the backend <code>Ready</code>. A backend that is not is listed,
+         * The platform declared the backend <code>Ready</code>. A backend that is not is listed,
          * but a create naming it is refused.
          *
          * @param ready the value

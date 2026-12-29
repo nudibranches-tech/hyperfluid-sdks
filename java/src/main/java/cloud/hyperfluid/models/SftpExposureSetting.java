@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * An SFTP exposure as the audit trail records it, spelled like the console's SFTP settings API (
- * <code>none</code>, <code>tcp_route</code>), not like the CRD (<code>tcpRoute</code>).
+ * An SFTP exposure, spelled as in the SFTP settings API (<code>none</code>, <code>tcp_route</code>
+ * ).
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

@@ -37,6 +37,9 @@ public final class CreateAppInstanceCrdRequestBody {
     @JsonProperty("slug")
     private String slug;
 
+    @JsonProperty("tags")
+    private List<String> tags;
+
     @JsonProperty("template_name")
     private String templateName;
 
@@ -51,6 +54,7 @@ public final class CreateAppInstanceCrdRequestBody {
         this.customDomains = Utils.copyList(builder.customDomains);
         this.parameters = builder.parameters;
         this.slug = builder.slug;
+        this.tags = Utils.copyList(builder.tags);
         this.templateName = builder.templateName;
         this.templateVersion = builder.templateVersion;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -75,6 +79,7 @@ public final class CreateAppInstanceCrdRequestBody {
         builder.customDomains = Utils.mutableList(customDomains);
         builder.parameters = parameters;
         builder.slug = slug;
+        builder.tags = Utils.mutableList(tags);
         builder.templateName = templateName;
         builder.templateVersion = templateVersion;
         builder.additionalProperties.putAll(additionalProperties);
@@ -86,10 +91,6 @@ public final class CreateAppInstanceCrdRequestBody {
      * <code>ContainerApp</code> component declaring <code>network.host</code>) it names. Optional,
      * at most 8.
      *
-     * <p>An initial value: the operator adds them once, after which each app's Network tab owns its
-     * list. Each must be covered by a verified domain (Organization → Domains) and not be used by
-     * another app, exactly as on the Network tab.
-     *
      * @return the value, empty when unset
      */
     public Optional<List<AppInstanceCustomDomain>> customDomains() {
@@ -98,7 +99,7 @@ public final class CreateAppInstanceCrdRequestBody {
 
     /**
      * Concrete parameter values. Keys must match <code>AppTemplate.spec.parameters[*].name</code>.
-     * Validation against the declared parameter schema happens in the operator.
+     * Validation against the declared parameter schema happens in the platform.
      *
      * @return the value, empty when unset
      */
@@ -107,13 +108,22 @@ public final class CreateAppInstanceCrdRequestBody {
     }
 
     /**
-     * DNS-1123 slug — also the CRD object name in the org namespace, and the initial display name
-     * (override later via <code>PATCH .../app-instances/{slug}</code>).
+     * DNS-1123 slug, also the initial display name (override later via <code>
+     * PATCH .../app-instances/{slug}</code>).
      *
      * @return the value, never null
      */
     public String slug() {
         return Utils.required(slug, "slug");
+    }
+
+    /**
+     * Tags on the installed app, under the platform tag rule. Absent stores none.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> tags() {
+        return Optional.ofNullable(tags);
     }
 
     /**
@@ -165,6 +175,7 @@ public final class CreateAppInstanceCrdRequestBody {
         return Objects.equals(customDomains, that.customDomains)
                 && Objects.equals(parameters, that.parameters)
                 && Objects.equals(slug, that.slug)
+                && Objects.equals(tags, that.tags)
                 && Objects.equals(templateName, that.templateName)
                 && Objects.equals(templateVersion, that.templateVersion)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -176,6 +187,7 @@ public final class CreateAppInstanceCrdRequestBody {
                 customDomains,
                 parameters,
                 slug,
+                tags,
                 templateName,
                 templateVersion,
                 additionalProperties);
@@ -190,6 +202,8 @@ public final class CreateAppInstanceCrdRequestBody {
                 + parameters
                 + ", slug="
                 + slug
+                + ", tags="
+                + tags
                 + ", templateName="
                 + templateName
                 + ", templateVersion="
@@ -204,6 +218,7 @@ public final class CreateAppInstanceCrdRequestBody {
         private List<AppInstanceCustomDomain> customDomains;
         private Object parameters;
         private String slug;
+        private List<String> tags;
         private String templateName;
         private String templateVersion;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -214,10 +229,6 @@ public final class CreateAppInstanceCrdRequestBody {
          * Custom domains to attach at install time, each to the template's public ContainerApp (a
          * <code>ContainerApp</code> component declaring <code>network.host</code>) it names.
          * Optional, at most 8.
-         *
-         * <p>An initial value: the operator adds them once, after which each app's Network tab owns
-         * its list. Each must be covered by a verified domain (Organization → Domains) and not be
-         * used by another app, exactly as on the Network tab.
          *
          * @param customDomains the value
          * @return this builder
@@ -243,7 +254,7 @@ public final class CreateAppInstanceCrdRequestBody {
 
         /**
          * Concrete parameter values. Keys must match <code>AppTemplate.spec.parameters[*].name
-         * </code>. Validation against the declared parameter schema happens in the operator.
+         * </code>. Validation against the declared parameter schema happens in the platform.
          *
          * @param parameters the value
          * @return this builder
@@ -254,14 +265,39 @@ public final class CreateAppInstanceCrdRequestBody {
         }
 
         /**
-         * DNS-1123 slug — also the CRD object name in the org namespace, and the initial display
-         * name (override later via <code>PATCH .../app-instances/{slug}</code>).
+         * DNS-1123 slug, also the initial display name (override later via <code>
+         * PATCH .../app-instances/{slug}</code>).
          *
          * @param slug the value
          * @return this builder
          */
         public Builder slug(String slug) {
             this.slug = slug;
+            return this;
+        }
+
+        /**
+         * Tags on the installed app, under the platform tag rule. Absent stores none.
+         *
+         * @param tags the value
+         * @return this builder
+         */
+        public Builder tags(List<String> tags) {
+            this.tags = Utils.mutableList(tags);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code tags}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addTagsItem(String item) {
+            if (this.tags == null) {
+                this.tags = new ArrayList<>();
+            }
+            this.tags.add(item);
             return this;
         }
 

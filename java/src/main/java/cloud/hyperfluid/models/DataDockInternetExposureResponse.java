@@ -78,7 +78,7 @@ public final class DataDockInternetExposureResponse {
     }
 
     /**
-     * What the operator resolves that to — the REQUESTED state. An unset toggle resolves to <code>
+     * What the platform resolves that to — the REQUESTED state. An unset toggle resolves to <code>
      * true</code>, so every Data Dock created before the toggle existed stays public. Never render
      * a security claim off this alone: it says what was asked for, not what exists.
      *
@@ -89,9 +89,8 @@ public final class DataDockInternetExposureResponse {
     }
 
     /**
-     * <code>DataDockStatus.exposed_to_internet</code>: what the operator's last successful
-     * reconcile actually left in place. <code>null</code> on a dock that has not reconciled since
-     * the field was introduced.
+     * Whether the data dock is really reachable from the internet, as last applied. <code>null
+     * </code> on a dock where it was never reported.
      *
      * @return the value, empty when unset or null
      */
@@ -101,7 +100,7 @@ public final class DataDockInternetExposureResponse {
 
     /**
      * The spec value as written: <code>null</code> when the toggle was never set. Distinguishing
-     * "never set" from "set to true" is what lets the operator keep a resolved default out of the
+     * "never set" from "set to true" is what lets the platform keep a resolved default out of the
      * spec.
      *
      * @return the value, empty when unset or null
@@ -187,7 +186,7 @@ public final class DataDockInternetExposureResponse {
         private Builder() {}
 
         /**
-         * What the operator resolves that to — the REQUESTED state. An unset toggle resolves to
+         * What the platform resolves that to — the REQUESTED state. An unset toggle resolves to
          * <code>true</code>, so every Data Dock created before the toggle existed stays public.
          * Never render a security claim off this alone: it says what was asked for, not what
          * exists.
@@ -201,9 +200,8 @@ public final class DataDockInternetExposureResponse {
         }
 
         /**
-         * <code>DataDockStatus.exposed_to_internet</code>: what the operator's last successful
-         * reconcile actually left in place. <code>null</code> on a dock that has not reconciled
-         * since the field was introduced.
+         * Whether the data dock is really reachable from the internet, as last applied. <code>null
+         * </code> on a dock where it was never reported.
          *
          * @param enforcedExposed the value, null to send an explicit {@code null}
          * @return this builder
@@ -215,7 +213,7 @@ public final class DataDockInternetExposureResponse {
 
         /**
          * The spec value as written: <code>null</code> when the toggle was never set.
-         * Distinguishing "never set" from "set to true" is what lets the operator keep a resolved
+         * Distinguishing "never set" from "set to true" is what lets the platform keep a resolved
          * default out of the spec.
          *
          * @param exposeToInternet the value, null to send an explicit {@code null}

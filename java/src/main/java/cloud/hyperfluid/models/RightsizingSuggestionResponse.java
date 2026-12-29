@@ -21,10 +21,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The CPU rightsizing suggestion for one app (#3635 measures it, #3636 surfaces it). <code>None
- * </code> on <code>ContainerAppCrdSpecResponse</code> when this app has never been measured, has
- * fewer than 48h of history, or <code>resource_mode != Advisory</code> — see [<code>
- * classify_rightsizing</code>].
+ * The CPU rightsizing suggestion for one app. Absent when this app has never been measured, has
+ * fewer than 48h of history, or when its <code>resource_mode</code> is not <code>Advisory</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -131,7 +129,7 @@ public final class RightsizingSuggestionResponse {
     }
 
     /**
-     * When the #3635 job last measured this app.
+     * When this app was last measured.
      *
      * @return the value, never null
      */
@@ -140,8 +138,8 @@ public final class RightsizingSuggestionResponse {
     }
 
     /**
-     * p95 CPU usage over the trailing 7 days, millicores. <code>None</code> when the job ran but
-     * the query returned no series.
+     * p95 CPU usage over the trailing 7 days, millicores. Absent when the job ran but the query
+     * returned no series.
      *
      * @return the value, empty when unset or null
      */
@@ -159,8 +157,8 @@ public final class RightsizingSuggestionResponse {
     }
 
     /**
-     * The #3635 policy's last recommended <code>reserved_vcpu_millis</code>. <code>None</code>
-     * until 48h of history has cleared the guard for this app.
+     * The last recommended CPU reservation, in millicores. Absent until there are 48h of history
+     * for this app.
      *
      * @return the value, empty when unset or null
      */
@@ -169,12 +167,8 @@ public final class RightsizingSuggestionResponse {
     }
 
     /**
-     * The guaranteed reservation the measurement was classified against — <code>
-     * ResourceTier::cpu_request_millis</code> for the tier matching <code>
-     * entitlement_cpu_millis_at_measurement</code>, under this deployment's <code>CaasTierConfig
-     * </code>. What the under-sized banner's "guaranteed only …" figure is. <code>None</code> when
-     * <code>direction</code> is <code>None</code> (nothing was classified, so there is nothing this
-     * number would explain).
+     * The guaranteed CPU reservation the measurement was compared with, in millicores. Absent when
+     * <code>direction</code> is absent.
      *
      * @return the value, empty when unset or null
      */
@@ -310,7 +304,7 @@ public final class RightsizingSuggestionResponse {
         }
 
         /**
-         * When the #3635 job last measured this app.
+         * When this app was last measured.
          *
          * @param measuredAt the value
          * @return this builder
@@ -321,8 +315,8 @@ public final class RightsizingSuggestionResponse {
         }
 
         /**
-         * p95 CPU usage over the trailing 7 days, millicores. <code>None</code> when the job ran
-         * but the query returned no series.
+         * p95 CPU usage over the trailing 7 days, millicores. Absent when the job ran but the query
+         * returned no series.
          *
          * @param p95CpuMillis the value, null to send an explicit {@code null}
          * @return this builder
@@ -344,8 +338,8 @@ public final class RightsizingSuggestionResponse {
         }
 
         /**
-         * The #3635 policy's last recommended <code>reserved_vcpu_millis</code>. <code>None</code>
-         * until 48h of history has cleared the guard for this app.
+         * The last recommended CPU reservation, in millicores. Absent until there are 48h of
+         * history for this app.
          *
          * @param recommendedReservedCpuMillis the value, null to send an explicit {@code null}
          * @return this builder
@@ -356,12 +350,8 @@ public final class RightsizingSuggestionResponse {
         }
 
         /**
-         * The guaranteed reservation the measurement was classified against — <code>
-         * ResourceTier::cpu_request_millis</code> for the tier matching <code>
-         * entitlement_cpu_millis_at_measurement</code>, under this deployment's <code>
-         * CaasTierConfig</code>. What the under-sized banner's "guaranteed only …" figure is.
-         * <code>None</code> when <code>direction</code> is <code>None</code> (nothing was
-         * classified, so there is nothing this number would explain).
+         * The guaranteed CPU reservation the measurement was compared with, in millicores. Absent
+         * when <code>direction</code> is absent.
          *
          * @param reservationCpuMillisAtMeasurement the value, null to send an explicit {@code null}
          * @return this builder

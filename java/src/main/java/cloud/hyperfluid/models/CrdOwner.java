@@ -22,8 +22,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Who "owns" a CRD from the console's point of view — derived purely from metadata markers, never
- * from the CRD's spec. Useful to explain to the user what will happen when they delete it.
+ * Where the declaration of a table or a schema comes from, as far as the console can tell. It
+ * explains what deleting it will do.
  *
  * <p>One of the variants below, told apart by {@code kind}. A value this version of the SDK does
  * not know parses as {@link Unrecognized}, which keeps its properties.

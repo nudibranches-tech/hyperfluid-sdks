@@ -22,12 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Projection of a Hyperfluid CRD's <code>.status</code> subresource, suitable for surfacing in list
- * endpoints so the UI can render a live status badge without having to call kube-apiserver itself.
- *
- * <p>- For <code>TrinoSchema</code>: <code>phase</code> + <code>message</code> are populated; drift
- * fields stay empty. - For <code>TrinoTable</code>: all four fields are meaningful — <code>
- * missing_columns</code> and <code>extra_columns</code> come from the reconciler's drift detection.
+ * Live state of a table or a schema declared on the platform.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -88,8 +83,8 @@ public final class CrdStatusSnapshot {
     }
 
     /**
-     * Columns present in Trino but not declared in the CRD spec. The reconciler never drops these
-     * automatically. Empty for schemas.
+     * Columns present in Trino but not declared in the spec. They are never dropped automatically.
+     * Empty for schemas.
      *
      * @return the value, empty when unset
      */
@@ -107,8 +102,7 @@ public final class CrdStatusSnapshot {
     }
 
     /**
-     * Columns declared in the CRD spec but absent from the actual Trino table (subject to opt-in
-     * migration). Empty for schemas.
+     * Columns declared in the spec but absent from the Trino table. Empty for schemas.
      *
      * @return the value, empty when unset
      */
@@ -194,8 +188,8 @@ public final class CrdStatusSnapshot {
         private Builder() {}
 
         /**
-         * Columns present in Trino but not declared in the CRD spec. The reconciler never drops
-         * these automatically. Empty for schemas.
+         * Columns present in Trino but not declared in the spec. They are never dropped
+         * automatically. Empty for schemas.
          *
          * @param extraColumns the value
          * @return this builder
@@ -231,8 +225,7 @@ public final class CrdStatusSnapshot {
         }
 
         /**
-         * Columns declared in the CRD spec but absent from the actual Trino table (subject to
-         * opt-in migration). Empty for schemas.
+         * Columns declared in the spec but absent from the Trino table. Empty for schemas.
          *
          * @param missingColumns the value
          * @return this builder

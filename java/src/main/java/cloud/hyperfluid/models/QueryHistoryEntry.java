@@ -260,15 +260,7 @@ public final class QueryHistoryEntry {
     }
 
     /**
-     * The service account whose token actually executed this run, and which Trino/OPA therefore
-     * authorized it as.
-     *
-     * <p>Distinct from <code>user_id</code>, which is who the run is attributed to. For an
-     * interactive run they are the same person and this is <code>None</code>. For a scheduled run
-     * they differ by design (see ADR-0041): the query belongs to its author, but it reads the data
-     * as the account assigned to it. Recorded per run rather than derived from the schedule,
-     * because a schedule's account can be reassigned and the audit question is about the identity
-     * that held the token at run time.
+     * The service account that ran this query, and whose rights applied to it.
      *
      * @return the value, empty when unset or null
      */
@@ -367,11 +359,8 @@ public final class QueryHistoryEntry {
     }
 
     /**
-     * The run's actual output — <code>{columns, rows, total_rows, truncated}</code> — populated
-     * only for scheduled runs (<code>scheduled_query_id.is_some()</code>), capped to <code>
-     * MAX_STORED_RESULT_ROWS</code>. <code>None</code> on every row returned by <code>list()</code>
-     * (kept out of that query to stay light for the interactive History tab); only a single-entry
-     * fetch selects it.
+     * The output of a scheduled run, <code>{columns, rows, total_rows, truncated}</code>. Returned
+     * when a single entry is read, never in a list.
      *
      * @return the value, empty when unset
      */
@@ -401,12 +390,6 @@ public final class QueryHistoryEntry {
      * Set when a scheduler triggered this run, to the id of the saved query whose <code>schedule
      * </code> came due — <code>saved_query_id</code> alone cannot tell a scheduled run from a user
      * clicking Run on the same saved query.
-     *
-     * <p>Reserved by the original SQL Runner design (PRD-001), which modelled a scheduled query as
-     * its own entity. A schedule is a property of a saved query instead, so this now points at that
-     * saved query rather than at a separate row. Populated whenever a run is schedule-triggered —
-     * the cron poller or an on-demand <code>run_saved_query</code> call — and <code>None</code> for
-     * ordinary interactive runs.
      *
      * @return the value, empty when unset or null
      */
@@ -707,15 +690,7 @@ public final class QueryHistoryEntry {
         }
 
         /**
-         * The service account whose token actually executed this run, and which Trino/OPA therefore
-         * authorized it as.
-         *
-         * <p>Distinct from <code>user_id</code>, which is who the run is attributed to. For an
-         * interactive run they are the same person and this is <code>None</code>. For a scheduled
-         * run they differ by design (see ADR-0041): the query belongs to its author, but it reads
-         * the data as the account assigned to it. Recorded per run rather than derived from the
-         * schedule, because a schedule's account can be reassigned and the audit question is about
-         * the identity that held the token at run time.
+         * The service account that ran this query, and whose rights applied to it.
          *
          * @param executedAsServiceAccountId the value, null to send an explicit {@code null}
          * @return this builder
@@ -836,11 +811,8 @@ public final class QueryHistoryEntry {
         }
 
         /**
-         * The run's actual output — <code>{columns, rows, total_rows, truncated}</code> — populated
-         * only for scheduled runs (<code>scheduled_query_id.is_some()</code>), capped to <code>
-         * MAX_STORED_RESULT_ROWS</code>. <code>None</code> on every row returned by <code>list()
-         * </code> (kept out of that query to stay light for the interactive History tab); only a
-         * single-entry fetch selects it.
+         * The output of a scheduled run, <code>{columns, rows, total_rows, truncated}</code>.
+         * Returned when a single entry is read, never in a list.
          *
          * @param resultData the value
          * @return this builder
@@ -876,12 +848,6 @@ public final class QueryHistoryEntry {
          * Set when a scheduler triggered this run, to the id of the saved query whose <code>
          * schedule</code> came due — <code>saved_query_id</code> alone cannot tell a scheduled run
          * from a user clicking Run on the same saved query.
-         *
-         * <p>Reserved by the original SQL Runner design (PRD-001), which modelled a scheduled query
-         * as its own entity. A schedule is a property of a saved query instead, so this now points
-         * at that saved query rather than at a separate row. Populated whenever a run is
-         * schedule-triggered — the cron poller or an on-demand <code>run_saved_query</code> call —
-         * and <code>None</code> for ordinary interactive runs.
          *
          * @param scheduledQueryId the value, null to send an explicit {@code null}
          * @return this builder

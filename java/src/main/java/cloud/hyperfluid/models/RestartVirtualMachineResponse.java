@@ -60,7 +60,7 @@ public final class RestartVirtualMachineResponse {
 
     /**
      * The token written to <code>spec.restartRequest</code>. The restart is handled once the
-     * operator stamps it on the virtual machine it runs.
+     * platform stamps it on the virtual machine it runs.
      *
      * @return the value, never null
      */
@@ -124,7 +124,7 @@ public final class RestartVirtualMachineResponse {
 
         /**
          * The token written to <code>spec.restartRequest</code>. The restart is handled once the
-         * operator stamps it on the virtual machine it runs.
+         * platform stamps it on the virtual machine it runs.
          *
          * @param restartRequest the value
          * @return this builder

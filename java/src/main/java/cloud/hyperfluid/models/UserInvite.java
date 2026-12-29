@@ -31,6 +31,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class UserInvite {
+    @JsonProperty("client_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> clientId = JsonField.missing();
+
     @JsonProperty("email")
     private String email;
 
@@ -42,14 +46,24 @@ public final class UserInvite {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> lastName = JsonField.missing();
 
+    @JsonProperty("redirect_uri")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> redirectUri = JsonField.missing();
+
+    @JsonProperty("send_invitation")
+    private Boolean sendInvitation;
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private UserInvite() {}
 
     private UserInvite(Builder builder) {
+        this.clientId = builder.clientId;
         this.email = builder.email;
         this.firstName = builder.firstName;
         this.lastName = builder.lastName;
+        this.redirectUri = builder.redirectUri;
+        this.sendInvitation = builder.sendInvitation;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -69,11 +83,24 @@ public final class UserInvite {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.clientId = clientId;
         builder.email = email;
         builder.firstName = firstName;
         builder.lastName = lastName;
+        builder.redirectUri = redirectUri;
+        builder.sendInvitation = sendInvitation;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Client of the pool the email's "back to application" link returns to. Goes with <code>
+     * redirect_uri</code>: both or neither.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> clientId() {
+        return clientId.asOptional();
     }
 
     /**
@@ -104,6 +131,25 @@ public final class UserInvite {
     }
 
     /**
+     * One of the redirect URIs registered on <code>client_id</code>, matched exactly.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> redirectUri() {
+        return redirectUri.asOptional();
+    }
+
+    /**
+     * Email the invitation now. With <code>false</code> the account is only created and the
+     * invitation can be sent later with <code>POST /users/{user_id}/invitation</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> sendInvitation() {
+        return Optional.ofNullable(sendInvitation);
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -131,26 +177,42 @@ public final class UserInvite {
             return false;
         }
         UserInvite that = (UserInvite) o;
-        return Objects.equals(email, that.email)
+        return Objects.equals(clientId, that.clientId)
+                && Objects.equals(email, that.email)
                 && Objects.equals(firstName, that.firstName)
                 && Objects.equals(lastName, that.lastName)
+                && Objects.equals(redirectUri, that.redirectUri)
+                && Objects.equals(sendInvitation, that.sendInvitation)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(email, firstName, lastName, additionalProperties);
+        return Objects.hash(
+                clientId,
+                email,
+                firstName,
+                lastName,
+                redirectUri,
+                sendInvitation,
+                additionalProperties);
     }
 
     @Override
     public String toString() {
         return "UserInvite{"
-                + "email="
+                + "clientId="
+                + clientId
+                + ", email="
                 + email
                 + ", firstName="
                 + firstName
                 + ", lastName="
                 + lastName
+                + ", redirectUri="
+                + redirectUri
+                + ", sendInvitation="
+                + sendInvitation
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -158,12 +220,27 @@ public final class UserInvite {
 
     /** Builds {@link UserInvite}. */
     public static final class Builder {
+        private JsonField<String> clientId = JsonField.missing();
         private String email;
         private JsonField<String> firstName = JsonField.missing();
         private JsonField<String> lastName = JsonField.missing();
+        private JsonField<String> redirectUri = JsonField.missing();
+        private Boolean sendInvitation;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Client of the pool the email's "back to application" link returns to. Goes with <code>
+         * redirect_uri</code>: both or neither.
+         *
+         * @param clientId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder clientId(String clientId) {
+            this.clientId = JsonField.ofNullable(clientId);
+            return this;
+        }
 
         /**
          * The {@code email} property.
@@ -195,6 +272,29 @@ public final class UserInvite {
          */
         public Builder lastName(String lastName) {
             this.lastName = JsonField.ofNullable(lastName);
+            return this;
+        }
+
+        /**
+         * One of the redirect URIs registered on <code>client_id</code>, matched exactly.
+         *
+         * @param redirectUri the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder redirectUri(String redirectUri) {
+            this.redirectUri = JsonField.ofNullable(redirectUri);
+            return this;
+        }
+
+        /**
+         * Email the invitation now. With <code>false</code> the account is only created and the
+         * invitation can be sent later with <code>POST /users/{user_id}/invitation</code>.
+         *
+         * @param sendInvitation the value
+         * @return this builder
+         */
+        public Builder sendInvitation(Boolean sendInvitation) {
+            this.sendInvitation = sendInvitation;
             return this;
         }
 

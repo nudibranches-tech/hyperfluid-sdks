@@ -87,7 +87,7 @@ public final class MessagePartPatchVariant {
     }
 
     /**
-     * opencode part id (<code>prt_...</code>); see <code>Text::id</code>.
+     * Id of the part (<code>prt_...</code>).
      *
      * @return the value, empty when unset or null
      */
@@ -192,7 +192,7 @@ public final class MessagePartPatchVariant {
         }
 
         /**
-         * opencode part id (<code>prt_...</code>); see <code>Text::id</code>.
+         * Id of the part (<code>prt_...</code>).
          *
          * @param id the value, null to send an explicit {@code null}
          * @return this builder

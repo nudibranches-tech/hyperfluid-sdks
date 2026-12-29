@@ -144,7 +144,7 @@ public final class VirtualMachineDiskDto {
     }
 
     /**
-     * The volume's console id, once the operator has registered it.
+     * The volume's console id, once the platform has registered it.
      *
      * @return the value, empty when unset or null
      */
@@ -303,7 +303,7 @@ public final class VirtualMachineDiskDto {
         }
 
         /**
-         * The volume's console id, once the operator has registered it.
+         * The volume's console id, once the platform has registered it.
          *
          * @param volumeId the value, null to send an explicit {@code null}
          * @return this builder

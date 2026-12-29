@@ -22,8 +22,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The notes of a release (ADR-0060 D13.5), drafted from the Spec deltas of the Changes it carries,
- * never from commit messages; editable, outside <code>content_hash</code>.
+ * The notes of a release, drafted from the Spec deltas of the Changes it carries, never from commit
+ * messages; editable, outside <code>content_hash</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -128,7 +128,7 @@ public final class ReleaseNotes {
 
     /**
      * What <code>describe</code> Changes wrote into the Spec of what was already built: never New,
-     * since users already had it (UX revision 9.8). Absent in notes kept before it existed.
+     * since users already had it. Absent in notes kept before it existed.
      *
      * @return the value, empty when unset
      */
@@ -325,8 +325,7 @@ public final class ReleaseNotes {
 
         /**
          * What <code>describe</code> Changes wrote into the Spec of what was already built: never
-         * New, since users already had it (UX revision 9.8). Absent in notes kept before it
-         * existed.
+         * New, since users already had it. Absent in notes kept before it existed.
          *
          * @param described the value
          * @return this builder

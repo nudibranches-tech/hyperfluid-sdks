@@ -18,10 +18,10 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A port-forward session (ADR-0062) was opened, is still open (a periodic <code>active</code> row
- * with the bytes so far), or closed. Generic across the kinds a tunnel can reach (<code>target_kind
- * </code>); the console writes every row from its session table, and a session whose relay vanished
- * is closed <code>lost</code>.
+ * A port-forward session was opened, is still open (a periodic <code>active</code> row with the
+ * bytes so far), or closed. Generic across the kinds a tunnel can reach (<code>target_kind</code>);
+ * the console writes every row from its session table, and a session whose relay vanished is closed
+ * <code>lost</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

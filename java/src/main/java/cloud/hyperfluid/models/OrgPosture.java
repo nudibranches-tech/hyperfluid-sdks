@@ -211,8 +211,8 @@ public final class OrgPosture {
     }
 
     /**
-     * <code>true</code> for the platform bucket, <code>false</code> for unattributed, <code>None
-     * </code> for a real organization.
+     * <code>true</code> for the platform bucket, <code>false</code> for unattributed, absent for a
+     * real organization.
      *
      * @return the value, empty when unset or null
      */
@@ -463,8 +463,8 @@ public final class OrgPosture {
         }
 
         /**
-         * <code>true</code> for the platform bucket, <code>false</code> for unattributed, <code>
-         * None</code> for a real organization.
+         * <code>true</code> for the platform bucket, <code>false</code> for unattributed, absent
+         * for a real organization.
          *
          * @param platform the value, null to send an explicit {@code null}
          * @return this builder

@@ -22,11 +22,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Access was changed outside an access request (ADR-0077 cycle 2, D-C2-5): one record per change,
- * whether or not it stepped around a two-approver rule ([<code>DirectAccessChangeBypassedRuleLog
- * </code>] says that). Grants, revocations, role bindings, group members, role edits, invitation
- * roles, attribute writes and guardrail removals all land here, so a change made without a request
- * leaves the same kind of evidence as one made with it.
+ * Access was changed outside an access request: one record per change, whether or not it stepped
+ * around a two-approver rule (<code>DirectAccessChangeBypassedRuleLog</code> says that). Grants,
+ * revocations, role bindings, group members, role edits, invitation roles, attribute writes and
+ * guardrail removals all land here, so a change made without a request leaves the same kind of
+ * evidence as one made with it.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -79,6 +79,9 @@ public final class DirectAccessChangedLog {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<UUID> roleId = JsonField.missing();
 
+    @JsonProperty("rule_unsatisfiable")
+    private Boolean ruleUnsatisfiable;
+
     @JsonProperty("scope_path")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> scopePath = JsonField.missing();
@@ -107,6 +110,7 @@ public final class DirectAccessChangedLog {
         this.permissionId = builder.permissionId;
         this.reason = builder.reason;
         this.roleId = builder.roleId;
+        this.ruleUnsatisfiable = builder.ruleUnsatisfiable;
         this.scopePath = builder.scopePath;
         this.targetPrincipalId = builder.targetPrincipalId;
         this.targetPrincipalType = builder.targetPrincipalType;
@@ -140,6 +144,7 @@ public final class DirectAccessChangedLog {
         builder.permissionId = permissionId;
         builder.reason = reason;
         builder.roleId = roleId;
+        builder.ruleUnsatisfiable = ruleUnsatisfiable;
         builder.scopePath = scopePath;
         builder.targetPrincipalId = targetPrincipalId;
         builder.targetPrincipalType = targetPrincipalType;
@@ -169,9 +174,10 @@ public final class DirectAccessChangedLog {
 
     /**
      * What changed: <code>grant</code>, <code>revoke</code>, <code>role_bind</code>, <code>
-     * role_unbind</code>, <code>member_add</code>, <code>member_remove</code>, <code>role_widen
-     * </code>, <code>role_narrow</code>, <code>org_role_assign</code>, <code>invitation_role</code>
-     * , <code>deny_lifted</code>, <code>attribute_set</code> or <code>guardrail_removed</code>.
+     * role_unbind</code>, <code>member_add</code>, <code>member_remove</code>, <code>
+     * org_member_remove</code>, <code>role_widen</code>, <code>role_narrow</code>, <code>
+     * org_role_assign</code>, <code>invitation_role</code>, <code>deny_lifted</code>, <code>
+     * attribute_set</code> or <code>guardrail_removed</code>.
      *
      * @return the value, never null
      */
@@ -252,6 +258,15 @@ public final class DirectAccessChangedLog {
     }
 
     /**
+     * The change passed a two-approver rule nobody could satisfy.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> ruleUnsatisfiable() {
+        return Optional.ofNullable(ruleUnsatisfiable);
+    }
+
+    /**
      * The {@code scope_path} property.
      *
      * @return the value, empty when unset or null
@@ -317,6 +332,7 @@ public final class DirectAccessChangedLog {
                 && Objects.equals(permissionId, that.permissionId)
                 && Objects.equals(reason, that.reason)
                 && Objects.equals(roleId, that.roleId)
+                && Objects.equals(ruleUnsatisfiable, that.ruleUnsatisfiable)
                 && Objects.equals(scopePath, that.scopePath)
                 && Objects.equals(targetPrincipalId, that.targetPrincipalId)
                 && Objects.equals(targetPrincipalType, that.targetPrincipalType)
@@ -337,6 +353,7 @@ public final class DirectAccessChangedLog {
                 permissionId,
                 reason,
                 roleId,
+                ruleUnsatisfiable,
                 scopePath,
                 targetPrincipalId,
                 targetPrincipalType,
@@ -368,6 +385,8 @@ public final class DirectAccessChangedLog {
                 + reason
                 + ", roleId="
                 + roleId
+                + ", ruleUnsatisfiable="
+                + ruleUnsatisfiable
                 + ", scopePath="
                 + scopePath
                 + ", targetPrincipalId="
@@ -392,6 +411,7 @@ public final class DirectAccessChangedLog {
         private JsonField<UUID> permissionId = JsonField.missing();
         private JsonField<String> reason = JsonField.missing();
         private JsonField<UUID> roleId = JsonField.missing();
+        private Boolean ruleUnsatisfiable;
         private JsonField<String> scopePath = JsonField.missing();
         private JsonField<UUID> targetPrincipalId = JsonField.missing();
         private JsonField<String> targetPrincipalType = JsonField.missing();
@@ -425,10 +445,10 @@ public final class DirectAccessChangedLog {
 
         /**
          * What changed: <code>grant</code>, <code>revoke</code>, <code>role_bind</code>, <code>
-         * role_unbind</code>, <code>member_add</code>, <code>member_remove</code>, <code>role_widen
-         * </code>, <code>role_narrow</code>, <code>org_role_assign</code>, <code>invitation_role
-         * </code>, <code>deny_lifted</code>, <code>attribute_set</code> or <code>guardrail_removed
-         * </code>.
+         * role_unbind</code>, <code>member_add</code>, <code>member_remove</code>, <code>
+         * org_member_remove</code>, <code>role_widen</code>, <code>role_narrow</code>, <code>
+         * org_role_assign</code>, <code>invitation_role</code>, <code>deny_lifted</code>, <code>
+         * attribute_set</code> or <code>guardrail_removed</code>.
          *
          * @param change the value
          * @return this builder
@@ -523,6 +543,17 @@ public final class DirectAccessChangedLog {
          */
         public Builder roleId(UUID roleId) {
             this.roleId = JsonField.ofNullable(roleId);
+            return this;
+        }
+
+        /**
+         * The change passed a two-approver rule nobody could satisfy.
+         *
+         * @param ruleUnsatisfiable the value
+         * @return this builder
+         */
+        public Builder ruleUnsatisfiable(Boolean ruleUnsatisfiable) {
+            this.ruleUnsatisfiable = ruleUnsatisfiable;
             return this;
         }
 

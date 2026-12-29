@@ -121,7 +121,7 @@ public final class IssuedScopedS3Key {
     }
 
     /**
-     * A long-lived key is only valid at the gateway; RGW answers <code>InvalidAccessKeyId</code>.
+     * The S3 endpoint the key is valid at. No other endpoint accepts it.
      *
      * @return the value, never null
      */
@@ -329,8 +329,7 @@ public final class IssuedScopedS3Key {
         }
 
         /**
-         * A long-lived key is only valid at the gateway; RGW answers <code>InvalidAccessKeyId
-         * </code>.
+         * The S3 endpoint the key is valid at. No other endpoint accepts it.
          *
          * @param endpoint the value
          * @return this builder

@@ -104,7 +104,7 @@ public final class CreateKafkaHfTopicRequest {
     }
 
     /**
-     * <code>None</code> = inherit the owning KafkaHFService's <code>replication_factor</code>.
+     * Absent = inherit the owning KafkaHFService's <code>replication_factor</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -227,7 +227,7 @@ public final class CreateKafkaHfTopicRequest {
         }
 
         /**
-         * <code>None</code> = inherit the owning KafkaHFService's <code>replication_factor</code>.
+         * Absent = inherit the owning KafkaHFService's <code>replication_factor</code>.
          *
          * @param replicas the value, null to send an explicit {@code null}
          * @return this builder

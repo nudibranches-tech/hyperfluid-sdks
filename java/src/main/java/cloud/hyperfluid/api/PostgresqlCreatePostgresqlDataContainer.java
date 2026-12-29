@@ -39,11 +39,16 @@ public final class PostgresqlCreatePostgresqlDataContainer {
     }
 
     /**
-     * {@code POST /api/v1/data-containers/postgresql}.
+     * Create a PostgreSQL data container, and wait for its catalog to be ready.
+     *
+     * <p>Deprecated: <code>POST /api/v1/data-docks/{data_dock_id}/catalogs</code> declares the same
+     * catalog without blocking.
      *
      * @param createPostgresqlDataContainerRequestBody the request body
      * @return the response body
+     * @deprecated the API deprecates this operation.
      */
+    @Deprecated
     public DataContainerOverview createPostgresqlDataContainer(
             final CreatePostgresqlDataContainerRequestBody
                     createPostgresqlDataContainerRequestBody) {
@@ -52,12 +57,17 @@ public final class PostgresqlCreatePostgresqlDataContainer {
     }
 
     /**
-     * {@code POST /api/v1/data-containers/postgresql}.
+     * Create a PostgreSQL data container, and wait for its catalog to be ready.
+     *
+     * <p>Deprecated: <code>POST /api/v1/data-docks/{data_dock_id}/catalogs</code> declares the same
+     * catalog without blocking.
      *
      * @param createPostgresqlDataContainerRequestBody the request body
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body
+     * @deprecated the API deprecates this operation.
      */
+    @Deprecated
     public DataContainerOverview createPostgresqlDataContainer(
             final CreatePostgresqlDataContainerRequestBody createPostgresqlDataContainerRequestBody,
             final RequestOptions requestOptions) {
@@ -90,11 +100,16 @@ public final class PostgresqlCreatePostgresqlDataContainer {
         private WithRawResponse() {}
 
         /**
-         * {@code POST /api/v1/data-containers/postgresql}.
+         * Create a PostgreSQL data container, and wait for its catalog to be ready.
+         *
+         * <p>Deprecated: <code>POST /api/v1/data-docks/{data_dock_id}/catalogs</code> declares the
+         * same catalog without blocking.
          *
          * @param createPostgresqlDataContainerRequestBody the request body
          * @return the status, headers and body
+         * @deprecated the API deprecates this operation.
          */
+        @Deprecated
         public ApiResponse<DataContainerOverview> createPostgresqlDataContainer(
                 final CreatePostgresqlDataContainerRequestBody
                         createPostgresqlDataContainerRequestBody) {
@@ -103,12 +118,17 @@ public final class PostgresqlCreatePostgresqlDataContainer {
         }
 
         /**
-         * {@code POST /api/v1/data-containers/postgresql}.
+         * Create a PostgreSQL data container, and wait for its catalog to be ready.
+         *
+         * <p>Deprecated: <code>POST /api/v1/data-docks/{data_dock_id}/catalogs</code> declares the
+         * same catalog without blocking.
          *
          * @param createPostgresqlDataContainerRequestBody the request body
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
+         * @deprecated the API deprecates this operation.
          */
+        @Deprecated
         public ApiResponse<DataContainerOverview> createPostgresqlDataContainer(
                 final CreatePostgresqlDataContainerRequestBody
                         createPostgresqlDataContainerRequestBody,

@@ -102,7 +102,7 @@ public final class BifrostEventsResponse {
     }
 
     /**
-     * Opaque cursor for the next page; <code>None</code> when this was the last page.
+     * Opaque cursor for the next page; absent when this was the last page.
      *
      * @return the value, empty when unset or null
      */
@@ -236,7 +236,7 @@ public final class BifrostEventsResponse {
         }
 
         /**
-         * Opaque cursor for the next page; <code>None</code> when this was the last page.
+         * Opaque cursor for the next page; absent when this was the last page.
          *
          * @param nextCursor the value, null to send an explicit {@code null}
          * @return this builder

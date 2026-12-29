@@ -123,7 +123,7 @@ public final class CronJobResponse {
     }
 
     /**
-     * Runs going right now. Absent until the operator has read the CronJob.
+     * Runs going right now. Absent until the platform has read the CronJob.
      *
      * @return the value, empty when unset or null
      */
@@ -302,7 +302,7 @@ public final class CronJobResponse {
         }
 
         /**
-         * Runs going right now. Absent until the operator has read the CronJob.
+         * Runs going right now. Absent until the platform has read the CronJob.
          *
          * @param activeJobs the value, null to send an explicit {@code null}
          * @return this builder

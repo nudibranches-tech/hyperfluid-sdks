@@ -8,6 +8,7 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateDataDockCatalogRequest;
 import cloud.hyperfluid.models.CreateDataDockCatalogResponse;
 import cloud.hyperfluid.models.DataDockCatalogInfo;
+import cloud.hyperfluid.models.PatchDataDockCatalogRequest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -188,6 +189,67 @@ public final class SuperCatalogHandlers {
                 .returningNothing();
     }
 
+    /**
+     * {@code PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}}.
+     *
+     * @param dataDockId the {@code data_dock_id} path parameter
+     * @param catalogName the {@code catalog_name} path parameter
+     * @param patchDataDockCatalogRequest the request body
+     * @return the response body
+     */
+    public DataDockCatalogInfo updateDataDockCatalog(
+            final UUID dataDockId,
+            final String catalogName,
+            final PatchDataDockCatalogRequest patchDataDockCatalogRequest) {
+        return updateDataDockCatalog(
+                dataDockId, catalogName, patchDataDockCatalogRequest, RequestOptions.none());
+    }
+
+    /**
+     * {@code PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}}.
+     *
+     * @param dataDockId the {@code data_dock_id} path parameter
+     * @param catalogName the {@code catalog_name} path parameter
+     * @param patchDataDockCatalogRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public DataDockCatalogInfo updateDataDockCatalog(
+            final UUID dataDockId,
+            final String catalogName,
+            final PatchDataDockCatalogRequest patchDataDockCatalogRequest,
+            final RequestOptions requestOptions) {
+        return exchangeUpdateDataDockCatalog(
+                        dataDockId, catalogName, patchDataDockCatalogRequest, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<DataDockCatalogInfo> exchangeUpdateDataDockCatalog(
+            final UUID dataDockId,
+            final String catalogName,
+            final PatchDataDockCatalogRequest patchDataDockCatalogRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(dataDockId, "data_dock_id");
+        Objects.requireNonNull(catalogName, "catalog_name");
+        Objects.requireNonNull(patchDataDockCatalogRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/data-docks")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "data_dock_id",
+                                        Utils.encodePathParam(
+                                                "data_dock_id", dataDockId, "simple", false)))
+                        .addPathSegments("catalogs")
+                        .addPathSegment(Utils.pathSegment("catalog_name", catalogName))
+                        .build();
+        return client.call("PATCH", url)
+                .json(patchDataDockCatalogRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
+                .options(requestOptions)
+                .returning(DataDockCatalogInfo.class);
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -274,6 +336,42 @@ public final class SuperCatalogHandlers {
                 final RequestOptions requestOptions) {
             return SuperCatalogHandlers.this
                     .exchangeDeleteDataDockCatalog(dataDockId, catalogName, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}}.
+         *
+         * @param dataDockId the {@code data_dock_id} path parameter
+         * @param catalogName the {@code catalog_name} path parameter
+         * @param patchDataDockCatalogRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<DataDockCatalogInfo> updateDataDockCatalog(
+                final UUID dataDockId,
+                final String catalogName,
+                final PatchDataDockCatalogRequest patchDataDockCatalogRequest) {
+            return updateDataDockCatalog(
+                    dataDockId, catalogName, patchDataDockCatalogRequest, RequestOptions.none());
+        }
+
+        /**
+         * {@code PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}}.
+         *
+         * @param dataDockId the {@code data_dock_id} path parameter
+         * @param catalogName the {@code catalog_name} path parameter
+         * @param patchDataDockCatalogRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<DataDockCatalogInfo> updateDataDockCatalog(
+                final UUID dataDockId,
+                final String catalogName,
+                final PatchDataDockCatalogRequest patchDataDockCatalogRequest,
+                final RequestOptions requestOptions) {
+            return SuperCatalogHandlers.this
+                    .exchangeUpdateDataDockCatalog(
+                            dataDockId, catalogName, patchDataDockCatalogRequest, requestOptions)
                     .sendRaw();
         }
     }

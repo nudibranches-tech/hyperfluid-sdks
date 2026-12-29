@@ -24,10 +24,6 @@ import java.util.Optional;
  * and, merged per key on top of it, in the org's <code>custom_limits.storage_limits</code>. GiB
  * values, <code>-1</code> = unlimited.
  *
- * <p>Backend keys are backend ids (DNS-1123 labels). A key naming no backend of this cluster is
- * inert: a plan is platform-wide. Product keys are the D5 product names; only [<code>
- * VolumeProduct::COUNTED</code>] products are accepted.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

@@ -155,8 +155,7 @@ public final class CreateComputeDockCrdRequestBody {
 
     /**
      * Whether to run <code>slurmdbd</code> accounting (<code>sacct</code> history). Off by default,
-     * and only honoured on a cluster whose operator is configured with an accounting database
-     * (ADR-0040).
+     * and only honoured where the platform has an accounting database.
      *
      * @return the value, empty when unset
      */
@@ -174,7 +173,7 @@ public final class CreateComputeDockCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only, not stored in the CRD).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -183,7 +182,7 @@ public final class CreateComputeDockCrdRequestBody {
     }
 
     /**
-     * When false, the operator suspends the cluster. Defaults to true.
+     * When false, the cluster is created suspended. Defaults to true.
      *
      * @return the value, empty when unset
      */
@@ -210,7 +209,7 @@ public final class CreateComputeDockCrdRequestBody {
     }
 
     /**
-     * RWX StorageClass for <code>/home</code>. Falls back to the operator default. Under the <code>
+     * RWX StorageClass for <code>/home</code>. Falls back to the platform default. Under the <code>
      * Enforced</code> volume catalogue the class must belong to a backend granted to the
      * environment (else 422); prefer <code>volume_backend</code>. Mutually exclusive with <code>
      * volume_backend</code>.
@@ -251,7 +250,7 @@ public final class CreateComputeDockCrdRequestBody {
 
     /**
      * Let jobs run inside their own OCI image via Pyxis/enroot (<code>srun --container-image=...
-     * </code>). Off by default (ADR-0041).
+     * </code>). Off by default.
      *
      * @return the value, empty when unset
      */
@@ -287,7 +286,7 @@ public final class CreateComputeDockCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only, not stored in the CRD).
+     * User-defined tags, under the platform tag rule.
      *
      * @return the value, empty when unset
      */
@@ -296,8 +295,7 @@ public final class CreateComputeDockCrdRequestBody {
     }
 
     /**
-     * Slinky image tag shared by all Slurm components. When omitted the operator uses its
-     * configured default.
+     * Slurm image tag shared by all components. When omitted, the platform uses its default.
      *
      * @return the value, empty when unset or null
      */
@@ -306,12 +304,12 @@ public final class CreateComputeDockCrdRequestBody {
     }
 
     /**
-     * Volume backend (a <code>VolumeBackend</code> id, from <code>
-     * GET /organizations/{id}/volume-backends?product=ComputeDockHome</code>) for <code>/home
-     * </code>, which needs <code>ReadWriteMany</code>. Absent, the platform resolves the default
-     * when the dock is reconciled and nothing is stored. Mutually exclusive with <code>
-     * home_storage_class</code>; <code>403</code> when the backend is not granted to the
-     * environment, <code>422</code> when it is not ready or is not <code>ReadWriteMany</code>.
+     * Volume backend (a <code>VolumeBackend</code> id, from <code>GET
+     * /organizations/{id}/volume-backends?product=ComputeDockHome</code>) for <code>/home</code>,
+     * which needs <code>ReadWriteMany</code>. Absent, the platform chooses the default. Mutually
+     * exclusive with <code>home_storage_class</code>; <code>403</code> when the backend is not
+     * granted to the environment, <code>422</code> when it is not ready or is not <code>
+     * ReadWriteMany</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -471,8 +469,7 @@ public final class CreateComputeDockCrdRequestBody {
 
         /**
          * Whether to run <code>slurmdbd</code> accounting (<code>sacct</code> history). Off by
-         * default, and only honoured on a cluster whose operator is configured with an accounting
-         * database (ADR-0040).
+         * default, and only honoured where the platform has an accounting database.
          *
          * @param accountingEnabled the value
          * @return this builder
@@ -494,7 +491,7 @@ public final class CreateComputeDockCrdRequestBody {
         }
 
         /**
-         * Optional description (DB-only, not stored in the CRD).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -505,7 +502,7 @@ public final class CreateComputeDockCrdRequestBody {
         }
 
         /**
-         * When false, the operator suspends the cluster. Defaults to true.
+         * When false, the cluster is created suspended. Defaults to true.
          *
          * @param enabled the value
          * @return this builder
@@ -539,7 +536,7 @@ public final class CreateComputeDockCrdRequestBody {
         }
 
         /**
-         * RWX StorageClass for <code>/home</code>. Falls back to the operator default. Under the
+         * RWX StorageClass for <code>/home</code>. Falls back to the platform default. Under the
          * <code>Enforced</code> volume catalogue the class must belong to a backend granted to the
          * environment (else 422); prefer <code>volume_backend</code>. Mutually exclusive with
          * <code>volume_backend</code>.
@@ -588,7 +585,7 @@ public final class CreateComputeDockCrdRequestBody {
 
         /**
          * Let jobs run inside their own OCI image via Pyxis/enroot (<code>
-         * srun --container-image=...</code>). Off by default (ADR-0041).
+         * srun --container-image=...</code>). Off by default.
          *
          * @param ociJobs the value
          * @return this builder
@@ -646,7 +643,7 @@ public final class CreateComputeDockCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only, not stored in the CRD).
+         * User-defined tags, under the platform tag rule.
          *
          * @param tags the value
          * @return this builder
@@ -671,8 +668,7 @@ public final class CreateComputeDockCrdRequestBody {
         }
 
         /**
-         * Slinky image tag shared by all Slurm components. When omitted the operator uses its
-         * configured default.
+         * Slurm image tag shared by all components. When omitted, the platform uses its default.
          *
          * @param version the value, null to send an explicit {@code null}
          * @return this builder
@@ -683,12 +679,12 @@ public final class CreateComputeDockCrdRequestBody {
         }
 
         /**
-         * Volume backend (a <code>VolumeBackend</code> id, from <code>
-         * GET /organizations/{id}/volume-backends?product=ComputeDockHome</code>) for <code>/home
-         * </code>, which needs <code>ReadWriteMany</code>. Absent, the platform resolves the
-         * default when the dock is reconciled and nothing is stored. Mutually exclusive with <code>
-         * home_storage_class</code>; <code>403</code> when the backend is not granted to the
-         * environment, <code>422</code> when it is not ready or is not <code>ReadWriteMany</code>.
+         * Volume backend (a <code>VolumeBackend</code> id, from <code>GET
+         * /organizations/{id}/volume-backends?product=ComputeDockHome</code>) for <code>/home
+         * </code>, which needs <code>ReadWriteMany</code>. Absent, the platform chooses the
+         * default. Mutually exclusive with <code>home_storage_class</code>; <code>403</code> when
+         * the backend is not granted to the environment, <code>422</code> when it is not ready or
+         * is not <code>ReadWriteMany</code>.
          *
          * @param volumeBackend the value, null to send an explicit {@code null}
          * @return this builder

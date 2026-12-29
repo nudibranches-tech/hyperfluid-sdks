@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * An ISO attached to a virtual machine as a CD-ROM (ADR-0079 D6).
+ * An ISO attached to a virtual machine as a CD-ROM.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

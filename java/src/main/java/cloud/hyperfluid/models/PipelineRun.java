@@ -177,16 +177,6 @@ public final class PipelineRun {
      * The run still says <code>Running</code> but stopped sending heartbeats long enough ago that
      * the console has given its in-flight references to someone else.
      *
-     * <p>Nothing ever flips such a row to a terminal status — a pod killed outright simply stops
-     * beating — so without this a dead run is indistinguishable from a working one. Computed on
-     * read, so it is true of rows written long before this field existed. Always <code>false</code>
-     * for a run that is not <code>Running</code>.
-     *
-     * <p>Optional on the wire: a client built from this spec must still be able to read a console
-     * that predates the field, which is the normal state during a rolling deploy, or whenever
-     * someone's CLI is newer than their cluster. Absent means "no opinion", which reads the same as
-     * <code>false</code>.
-     *
      * @return the value, empty when unset
      */
     public Optional<Boolean> heartbeatLost() {
@@ -231,8 +221,8 @@ public final class PipelineRun {
 
     /**
      * Name of the pod that executed the run, reported by the executor via the downward API. Scopes
-     * the run's log query to that pod's collected stream (ADR-0020); <code>None</code> falls back
-     * to the console-written stream.
+     * the run's log query to that pod's collected stream; absent falls back to the console-written
+     * stream.
      *
      * @return the value, empty when unset or null
      */
@@ -447,16 +437,6 @@ public final class PipelineRun {
          * The run still says <code>Running</code> but stopped sending heartbeats long enough ago
          * that the console has given its in-flight references to someone else.
          *
-         * <p>Nothing ever flips such a row to a terminal status — a pod killed outright simply
-         * stops beating — so without this a dead run is indistinguishable from a working one.
-         * Computed on read, so it is true of rows written long before this field existed. Always
-         * <code>false</code> for a run that is not <code>Running</code>.
-         *
-         * <p>Optional on the wire: a client built from this spec must still be able to read a
-         * console that predates the field, which is the normal state during a rolling deploy, or
-         * whenever someone's CLI is newer than their cluster. Absent means "no opinion", which
-         * reads the same as <code>false</code>.
-         *
          * @param heartbeatLost the value
          * @return this builder
          */
@@ -511,8 +491,8 @@ public final class PipelineRun {
 
         /**
          * Name of the pod that executed the run, reported by the executor via the downward API.
-         * Scopes the run's log query to that pod's collected stream (ADR-0020); <code>None</code>
-         * falls back to the console-written stream.
+         * Scopes the run's log query to that pod's collected stream; absent falls back to the
+         * console-written stream.
          *
          * @param podName the value, null to send an explicit {@code null}
          * @return this builder

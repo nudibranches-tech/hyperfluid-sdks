@@ -20,11 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Horizontal autoscaling of a ContainerApp, reconciled into a KEDA <code>ScaledObject</code>.
- *
- * <p>Every target is optional and resolved by the operator, never written here: an app that names
- * no metric scales on CPU at <code>DEFAULT_TARGET_CPU_UTILIZATION</code>, and <code>minReplicas: 0
- * </code> without an HTTP target scales on <code>DEFAULT_TARGET_HTTP_CONCURRENCY</code>.
+ * Horizontal autoscaling of a container app.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -35,6 +31,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class AutoscalingSpec {
+    @JsonProperty("kafka")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<KafkaLagTrigger> kafka = JsonField.missing();
+
     @JsonProperty("maxReplicas")
     private Integer maxReplicas;
 
@@ -63,6 +63,7 @@ public final class AutoscalingSpec {
     private AutoscalingSpec() {}
 
     private AutoscalingSpec(Builder builder) {
+        this.kafka = builder.kafka;
         this.maxReplicas = builder.maxReplicas;
         this.minReplicas = builder.minReplicas;
         this.scaleToZeroAfterSeconds = builder.scaleToZeroAfterSeconds;
@@ -88,6 +89,7 @@ public final class AutoscalingSpec {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.kafka = kafka;
         builder.maxReplicas = maxReplicas;
         builder.minReplicas = minReplicas;
         builder.scaleToZeroAfterSeconds = scaleToZeroAfterSeconds;
@@ -96,6 +98,15 @@ public final class AutoscalingSpec {
         builder.targetMemoryUtilization = targetMemoryUtilization;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code kafka} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<KafkaLagTrigger> kafka() {
+        return kafka.asOptional();
     }
 
     /**
@@ -109,8 +120,7 @@ public final class AutoscalingSpec {
 
     /**
      * Fewest replicas kept running. Absent means 1. <code>0</code> lets the app scale to zero when
-     * it receives no HTTP traffic: its routes then go through the KEDA HTTP interceptor, which
-     * holds the first request while a replica starts.
+     * it receives no HTTP traffic: the first request is then held while a replica starts.
      *
      * @return the value, empty when unset or null
      */
@@ -120,7 +130,7 @@ public final class AutoscalingSpec {
 
     /**
      * Seconds without traffic before an app with <code>minReplicas: 0</code> is scaled to zero.
-     * Absent means KEDA's default, 300.
+     * Absent means 300.
      *
      * @return the value, empty when unset or null
      */
@@ -139,8 +149,7 @@ public final class AutoscalingSpec {
     }
 
     /**
-     * Target concurrent HTTP requests per replica. Setting it routes the app's traffic through the
-     * KEDA HTTP interceptor, which counts them.
+     * Target concurrent HTTP requests per replica.
      *
      * @return the value, empty when unset or null
      */
@@ -186,7 +195,8 @@ public final class AutoscalingSpec {
             return false;
         }
         AutoscalingSpec that = (AutoscalingSpec) o;
-        return Objects.equals(maxReplicas, that.maxReplicas)
+        return Objects.equals(kafka, that.kafka)
+                && Objects.equals(maxReplicas, that.maxReplicas)
                 && Objects.equals(minReplicas, that.minReplicas)
                 && Objects.equals(scaleToZeroAfterSeconds, that.scaleToZeroAfterSeconds)
                 && Objects.equals(targetCpuUtilization, that.targetCpuUtilization)
@@ -198,6 +208,7 @@ public final class AutoscalingSpec {
     @Override
     public int hashCode() {
         return Objects.hash(
+                kafka,
                 maxReplicas,
                 minReplicas,
                 scaleToZeroAfterSeconds,
@@ -210,7 +221,9 @@ public final class AutoscalingSpec {
     @Override
     public String toString() {
         return "AutoscalingSpec{"
-                + "maxReplicas="
+                + "kafka="
+                + kafka
+                + ", maxReplicas="
                 + maxReplicas
                 + ", minReplicas="
                 + minReplicas
@@ -229,6 +242,7 @@ public final class AutoscalingSpec {
 
     /** Builds {@link AutoscalingSpec}. */
     public static final class Builder {
+        private JsonField<KafkaLagTrigger> kafka = JsonField.missing();
         private Integer maxReplicas;
         private JsonField<Integer> minReplicas = JsonField.missing();
         private JsonField<Integer> scaleToZeroAfterSeconds = JsonField.missing();
@@ -238,6 +252,17 @@ public final class AutoscalingSpec {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code kafka} property.
+         *
+         * @param kafka the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder kafka(KafkaLagTrigger kafka) {
+            this.kafka = JsonField.ofNullable(kafka);
+            return this;
+        }
 
         /**
          * Most replicas the autoscaler may run. The quota reserves this many.
@@ -252,8 +277,7 @@ public final class AutoscalingSpec {
 
         /**
          * Fewest replicas kept running. Absent means 1. <code>0</code> lets the app scale to zero
-         * when it receives no HTTP traffic: its routes then go through the KEDA HTTP interceptor,
-         * which holds the first request while a replica starts.
+         * when it receives no HTTP traffic: the first request is then held while a replica starts.
          *
          * @param minReplicas the value, null to send an explicit {@code null}
          * @return this builder
@@ -265,7 +289,7 @@ public final class AutoscalingSpec {
 
         /**
          * Seconds without traffic before an app with <code>minReplicas: 0</code> is scaled to zero.
-         * Absent means KEDA's default, 300.
+         * Absent means 300.
          *
          * @param scaleToZeroAfterSeconds the value, null to send an explicit {@code null}
          * @return this builder
@@ -288,8 +312,7 @@ public final class AutoscalingSpec {
         }
 
         /**
-         * Target concurrent HTTP requests per replica. Setting it routes the app's traffic through
-         * the KEDA HTTP interceptor, which counts them.
+         * Target concurrent HTTP requests per replica.
          *
          * @param targetHttpConcurrency the value, null to send an explicit {@code null}
          * @return this builder

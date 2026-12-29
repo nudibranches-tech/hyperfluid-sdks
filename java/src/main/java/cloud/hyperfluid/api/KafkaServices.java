@@ -6,12 +6,12 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateKafkaHfServiceRequest;
+import cloud.hyperfluid.models.KafkaClusterCaResponse;
 import cloud.hyperfluid.models.KafkaHfServiceResponse;
+import cloud.hyperfluid.models.KafkaHfServicesPage;
 import cloud.hyperfluid.models.KafkaMetadata;
+import cloud.hyperfluid.models.KafkaNodePoolMigrationResponse;
 import cloud.hyperfluid.models.UpdateKafkaHfServiceRequest;
-import cloud.hyperfluid.streaming.BinaryResponse;
-
-import com.fasterxml.jackson.core.type.TypeReference;
 
 import okhttp3.HttpUrl;
 
@@ -27,6 +27,8 @@ public final class KafkaServices {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final KafkaServicesRebalance rebalance;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -35,6 +37,8 @@ public final class KafkaServices {
     public KafkaServices(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.rebalance = new KafkaServicesRebalance(client);
     }
 
     /**
@@ -44,6 +48,15 @@ public final class KafkaServices {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code rebalance} operations.
+     *
+     * @return the operations
+     */
+    public KafkaServicesRebalance rebalance() {
+        return rebalance;
     }
 
     /**
@@ -125,7 +138,7 @@ public final class KafkaServices {
                                                 false)))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -178,34 +191,40 @@ public final class KafkaServices {
                         .build();
         return client.call("PATCH", url)
                 .json(updateKafkaHfServiceRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "403",
+                        "404",
+                        "409",
+                        "500",
+                        "503")
                 .options(requestOptions)
                 .returning(KafkaHfServiceResponse.class);
     }
 
     /**
-     * {@code GET /api/v1/kafka-services/{kafka_service_id}/last-bundle}.
+     * {@code GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca}.
      *
      * @param kafkaServiceId the {@code kafka_service_id} path parameter
-     * @return the response body, streamed as it arrives: close it
+     * @return the response body
      */
-    public BinaryResponse retrieveLastBundle(final UUID kafkaServiceId) {
-        return retrieveLastBundle(kafkaServiceId, RequestOptions.none());
+    public KafkaClusterCaResponse retrieveClusterCa(final UUID kafkaServiceId) {
+        return retrieveClusterCa(kafkaServiceId, RequestOptions.none());
     }
 
     /**
-     * {@code GET /api/v1/kafka-services/{kafka_service_id}/last-bundle}.
+     * {@code GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca}.
      *
      * @param kafkaServiceId the {@code kafka_service_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, streamed as it arrives: close it
+     * @return the response body
      */
-    public BinaryResponse retrieveLastBundle(
+    public KafkaClusterCaResponse retrieveClusterCa(
             final UUID kafkaServiceId, final RequestOptions requestOptions) {
-        return exchangeRetrieveLastBundle(kafkaServiceId, requestOptions).send();
+        return exchangeRetrieveClusterCa(kafkaServiceId, requestOptions).send();
     }
 
-    HyperfluidHttpClient.Exchange<BinaryResponse> exchangeRetrieveLastBundle(
+    HyperfluidHttpClient.Exchange<KafkaClusterCaResponse> exchangeRetrieveClusterCa(
             final UUID kafkaServiceId, final RequestOptions requestOptions) {
         Objects.requireNonNull(kafkaServiceId, "kafka_service_id");
         HttpUrl url =
@@ -219,31 +238,39 @@ public final class KafkaServices {
                                                 kafkaServiceId,
                                                 "simple",
                                                 false)))
-                        .addPathSegments("last-bundle")
+                        .addPathSegments("cluster-ca")
                         .build();
         return client.call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
-                .returningBinary();
+                .returning(KafkaClusterCaResponse.class);
     }
 
     /**
-     * {@code GET /api/v1/kafka-services/{kafka_service_id}/metadata}.
+     * The cluster's metadata as the console stored it. Superseded by the live broker routes (<code>
+     * GET .../broker</code>, <code>.../topics</code>, <code>.../consumer-groups</code>): the
+     * console no longer calls it.
      *
      * @param kafkaServiceId the {@code kafka_service_id} path parameter
      * @return the response body
+     * @deprecated the API deprecates this operation.
      */
+    @Deprecated
     public KafkaMetadata retrieveMetadata(final UUID kafkaServiceId) {
         return retrieveMetadata(kafkaServiceId, RequestOptions.none());
     }
 
     /**
-     * {@code GET /api/v1/kafka-services/{kafka_service_id}/metadata}.
+     * The cluster's metadata as the console stored it. Superseded by the live broker routes (<code>
+     * GET .../broker</code>, <code>.../topics</code>, <code>.../consumer-groups</code>): the
+     * console no longer calls it.
      *
      * @param kafkaServiceId the {@code kafka_service_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body
+     * @deprecated the API deprecates this operation.
      */
+    @Deprecated
     public KafkaMetadata retrieveMetadata(
             final UUID kafkaServiceId, final RequestOptions requestOptions) {
         return exchangeRetrieveMetadata(kafkaServiceId, requestOptions).send();
@@ -272,13 +299,57 @@ public final class KafkaServices {
     }
 
     /**
+     * {@code POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration}.
+     *
+     * @param kafkaServiceId the {@code kafka_service_id} path parameter
+     * @return the response body
+     */
+    public KafkaNodePoolMigrationResponse nodePoolMigration(final UUID kafkaServiceId) {
+        return nodePoolMigration(kafkaServiceId, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration}.
+     *
+     * @param kafkaServiceId the {@code kafka_service_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public KafkaNodePoolMigrationResponse nodePoolMigration(
+            final UUID kafkaServiceId, final RequestOptions requestOptions) {
+        return exchangeNodePoolMigration(kafkaServiceId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<KafkaNodePoolMigrationResponse> exchangeNodePoolMigration(
+            final UUID kafkaServiceId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(kafkaServiceId, "kafka_service_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/kafka-services")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "kafka_service_id",
+                                        Utils.encodePathParam(
+                                                "kafka_service_id",
+                                                kafkaServiceId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("node-pool-migration")
+                        .build();
+        return client.call("POST", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
+                .options(requestOptions)
+                .returning(KafkaNodePoolMigrationResponse.class);
+    }
+
+    /**
      * {@code GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services}.
      *
      * @param orgId the {@code org_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public List<KafkaHfServiceResponse> list(final UUID orgId, final UUID harborId) {
+    public KafkaServicesListPage list(final UUID orgId, final UUID harborId) {
         return list(orgId, harborId, KafkaServicesListOptions.none(), RequestOptions.none());
     }
 
@@ -288,9 +359,9 @@ public final class KafkaServices {
      * @param orgId the {@code org_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
      * @param options the optional parameters
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public List<KafkaHfServiceResponse> list(
+    public KafkaServicesListPage list(
             final UUID orgId, final UUID harborId, final KafkaServicesListOptions options) {
         return list(orgId, harborId, options, RequestOptions.none());
     }
@@ -301,9 +372,9 @@ public final class KafkaServices {
      * @param orgId the {@code org_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public List<KafkaHfServiceResponse> list(
+    public KafkaServicesListPage list(
             final UUID orgId, final UUID harborId, final RequestOptions requestOptions) {
         return list(orgId, harborId, KafkaServicesListOptions.none(), requestOptions);
     }
@@ -315,17 +386,22 @@ public final class KafkaServices {
      * @param harborId the {@code harbor_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public List<KafkaHfServiceResponse> list(
+    public KafkaServicesListPage list(
             final UUID orgId,
             final UUID harborId,
             final KafkaServicesListOptions options,
             final RequestOptions requestOptions) {
-        return exchangeList(orgId, harborId, options, requestOptions).send();
+        return pageOfList(
+                exchangeList(orgId, harborId, options, requestOptions).send(),
+                orgId,
+                harborId,
+                options,
+                requestOptions);
     }
 
-    HyperfluidHttpClient.Exchange<List<KafkaHfServiceResponse>> exchangeList(
+    HyperfluidHttpClient.Exchange<KafkaHfServicesPage> exchangeList(
             final UUID orgId,
             final UUID harborId,
             final KafkaServicesListOptions options,
@@ -347,18 +423,56 @@ public final class KafkaServices {
                                         Utils.encodePathParam(
                                                 "harbor_id", harborId, "simple", false)))
                         .addPathSegments("kafka-services");
-        Long value1 = options.limit().orElse(null);
+        Long value1 = options.page().orElse(null);
         if (value1 != null) {
-            url.addQueryParameter("limit", Utils.serializeQueryParam(value1));
+            url.addQueryParameter("page", Utils.serializeQueryParam(value1));
         }
-        Long value2 = options.offset().orElse(null);
+        Long value2 = options.limit().orElse(null);
         if (value2 != null) {
-            url.addQueryParameter("offset", Utils.serializeQueryParam(value2));
+            url.addQueryParameter("limit", Utils.serializeQueryParam(value2));
+        }
+        String value3 = options.search().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("search", value3);
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
-                .returning(new TypeReference<List<KafkaHfServiceResponse>>() {});
+                .returning(KafkaHfServicesPage.class);
+    }
+
+    private KafkaServicesListPage pageOfList(
+            KafkaHfServicesPage response,
+            final UUID orgId,
+            final UUID harborId,
+            final KafkaServicesListOptions options,
+            final RequestOptions requestOptions) {
+        List<KafkaHfServiceResponse> items = itemsOfList(response);
+        Long next = nextOfList(response, items, options.page().orElse(0L));
+        return new KafkaServicesListPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                list(
+                                        orgId,
+                                        harborId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
+    }
+
+    static List<KafkaHfServiceResponse> itemsOfList(KafkaHfServicesPage response) {
+        return Utils.optional(response.data()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfList(
+            KafkaHfServicesPage response, List<KafkaHfServiceResponse> items, Long current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        return current + 1;
     }
 
     /**
@@ -502,7 +616,7 @@ public final class KafkaServices {
                                                 false)))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -510,6 +624,15 @@ public final class KafkaServices {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code rebalance} operations.
+         *
+         * @return the operations
+         */
+        public KafkaServicesRebalance.WithRawResponse rebalance() {
+            return KafkaServices.this.rebalance.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/kafka-services/{kafka_service_id}}.
@@ -588,46 +711,54 @@ public final class KafkaServices {
         }
 
         /**
-         * {@code GET /api/v1/kafka-services/{kafka_service_id}/last-bundle}.
+         * {@code GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca}.
          *
          * @param kafkaServiceId the {@code kafka_service_id} path parameter
          * @return the status, headers and body
          */
-        public ApiResponse<BinaryResponse> retrieveLastBundle(final UUID kafkaServiceId) {
-            return retrieveLastBundle(kafkaServiceId, RequestOptions.none());
+        public ApiResponse<KafkaClusterCaResponse> retrieveClusterCa(final UUID kafkaServiceId) {
+            return retrieveClusterCa(kafkaServiceId, RequestOptions.none());
         }
 
         /**
-         * {@code GET /api/v1/kafka-services/{kafka_service_id}/last-bundle}.
+         * {@code GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca}.
          *
          * @param kafkaServiceId the {@code kafka_service_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<BinaryResponse> retrieveLastBundle(
+        public ApiResponse<KafkaClusterCaResponse> retrieveClusterCa(
                 final UUID kafkaServiceId, final RequestOptions requestOptions) {
             return KafkaServices.this
-                    .exchangeRetrieveLastBundle(kafkaServiceId, requestOptions)
+                    .exchangeRetrieveClusterCa(kafkaServiceId, requestOptions)
                     .sendRaw();
         }
 
         /**
-         * {@code GET /api/v1/kafka-services/{kafka_service_id}/metadata}.
+         * The cluster's metadata as the console stored it. Superseded by the live broker routes (
+         * <code>GET .../broker</code>, <code>.../topics</code>, <code>.../consumer-groups</code>):
+         * the console no longer calls it.
          *
          * @param kafkaServiceId the {@code kafka_service_id} path parameter
          * @return the status, headers and body
+         * @deprecated the API deprecates this operation.
          */
+        @Deprecated
         public ApiResponse<KafkaMetadata> retrieveMetadata(final UUID kafkaServiceId) {
             return retrieveMetadata(kafkaServiceId, RequestOptions.none());
         }
 
         /**
-         * {@code GET /api/v1/kafka-services/{kafka_service_id}/metadata}.
+         * The cluster's metadata as the console stored it. Superseded by the live broker routes (
+         * <code>GET .../broker</code>, <code>.../topics</code>, <code>.../consumer-groups</code>):
+         * the console no longer calls it.
          *
          * @param kafkaServiceId the {@code kafka_service_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
+         * @deprecated the API deprecates this operation.
          */
+        @Deprecated
         public ApiResponse<KafkaMetadata> retrieveMetadata(
                 final UUID kafkaServiceId, final RequestOptions requestOptions) {
             return KafkaServices.this
@@ -636,14 +767,38 @@ public final class KafkaServices {
         }
 
         /**
+         * {@code POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration}.
+         *
+         * @param kafkaServiceId the {@code kafka_service_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<KafkaNodePoolMigrationResponse> nodePoolMigration(
+                final UUID kafkaServiceId) {
+            return nodePoolMigration(kafkaServiceId, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration}.
+         *
+         * @param kafkaServiceId the {@code kafka_service_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<KafkaNodePoolMigrationResponse> nodePoolMigration(
+                final UUID kafkaServiceId, final RequestOptions requestOptions) {
+            return KafkaServices.this
+                    .exchangeNodePoolMigration(kafkaServiceId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
          * {@code GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services}.
          *
          * @param orgId the {@code org_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<List<KafkaHfServiceResponse>> list(
-                final UUID orgId, final UUID harborId) {
+        public ApiResponse<KafkaServicesListPage> list(final UUID orgId, final UUID harborId) {
             return list(orgId, harborId, KafkaServicesListOptions.none(), RequestOptions.none());
         }
 
@@ -653,9 +808,9 @@ public final class KafkaServices {
          * @param orgId the {@code org_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<List<KafkaHfServiceResponse>> list(
+        public ApiResponse<KafkaServicesListPage> list(
                 final UUID orgId, final UUID harborId, final KafkaServicesListOptions options) {
             return list(orgId, harborId, options, RequestOptions.none());
         }
@@ -666,9 +821,9 @@ public final class KafkaServices {
          * @param orgId the {@code org_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<List<KafkaHfServiceResponse>> list(
+        public ApiResponse<KafkaServicesListPage> list(
                 final UUID orgId, final UUID harborId, final RequestOptions requestOptions) {
             return list(orgId, harborId, KafkaServicesListOptions.none(), requestOptions);
         }
@@ -680,16 +835,19 @@ public final class KafkaServices {
          * @param harborId the {@code harbor_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<List<KafkaHfServiceResponse>> list(
+        public ApiResponse<KafkaServicesListPage> list(
                 final UUID orgId,
                 final UUID harborId,
                 final KafkaServicesListOptions options,
                 final RequestOptions requestOptions) {
-            return KafkaServices.this
-                    .exchangeList(orgId, harborId, options, requestOptions)
-                    .sendRaw();
+            ApiResponse<KafkaHfServicesPage> response =
+                    exchangeList(orgId, harborId, options, requestOptions).sendRaw();
+            return new ApiResponse<>(
+                    response.statusCode(),
+                    response.headers(),
+                    pageOfList(response.body(), orgId, harborId, options, requestOptions));
         }
 
         /**

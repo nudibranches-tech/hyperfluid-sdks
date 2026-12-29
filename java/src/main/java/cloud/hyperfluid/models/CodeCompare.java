@@ -108,8 +108,7 @@ public final class CodeCompare {
     }
 
     /**
-     * The commit compared from; <code>None</code> for a repository's first commit, which has no
-     * parent.
+     * The commit compared from; absent for a repository's first commit, which has no parent.
      *
      * @return the value, empty when unset or null
      */
@@ -252,8 +251,7 @@ public final class CodeCompare {
         }
 
         /**
-         * The commit compared from; <code>None</code> for a repository's first commit, which has no
-         * parent.
+         * The commit compared from; absent for a repository's first commit, which has no parent.
          *
          * @param base the value, null to send an explicit {@code null}
          * @return this builder

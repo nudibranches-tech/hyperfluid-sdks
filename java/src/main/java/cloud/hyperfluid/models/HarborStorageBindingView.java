@@ -139,8 +139,7 @@ public final class HarborStorageBindingView {
     }
 
     /**
-     * Full set of <code>.status.conditions</code> from the HarborStorageBinding CRD, surfaced to
-     * the UI so operators can see per-subsystem state (OrgStorageReady, TenantEnsured,
+     * Conditions of the environment's storage, one per part of it (OrgStorageReady, TenantEnsured,
      * OwnerUserEnsured, StsRoleReady, OwnerIamCapsRevoked).
      *
      * @return the value, empty when unset
@@ -240,9 +239,8 @@ public final class HarborStorageBindingView {
     }
 
     /**
-     * ARN of the per-Harbor STS IAM role registered in RGW. The console uses this to call <code>
-     * AssumeRoleWithWebIdentity</code> on behalf of users; surfacing it makes "is STS ready?"
-     * trivially diagnosable from the UI.
+     * ARN of the environment's STS role, the one to pass to <code>AssumeRoleWithWebIdentity</code>.
+     * Absent until the role is ready.
      *
      * @return the value, empty when unset or null
      */
@@ -404,9 +402,8 @@ public final class HarborStorageBindingView {
         private Builder() {}
 
         /**
-         * Full set of <code>.status.conditions</code> from the HarborStorageBinding CRD, surfaced
-         * to the UI so operators can see per-subsystem state (OrgStorageReady, TenantEnsured,
-         * OwnerUserEnsured, StsRoleReady, OwnerIamCapsRevoked).
+         * Conditions of the environment's storage, one per part of it (OrgStorageReady,
+         * TenantEnsured, OwnerUserEnsured, StsRoleReady, OwnerIamCapsRevoked).
          *
          * @param conditions the value
          * @return this builder
@@ -541,9 +538,8 @@ public final class HarborStorageBindingView {
         }
 
         /**
-         * ARN of the per-Harbor STS IAM role registered in RGW. The console uses this to call
-         * <code>AssumeRoleWithWebIdentity</code> on behalf of users; surfacing it makes "is STS
-         * ready?" trivially diagnosable from the UI.
+         * ARN of the environment's STS role, the one to pass to <code>AssumeRoleWithWebIdentity
+         * </code>. Absent until the role is ready.
          *
          * @param stsRoleArn the value, null to send an explicit {@code null}
          * @return this builder

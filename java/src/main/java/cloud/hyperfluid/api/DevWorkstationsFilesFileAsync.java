@@ -286,10 +286,8 @@ public final class DevWorkstationsFilesFileAsync {
     /**
      * Upload one file into a clone, streamed.
      *
-     * <p>Two execs, as a write is (a kube exec fed stdin drops its stdout when stdin closes): the
-     * body streams into a temp file whose sha256 is computed on the way, then a stdin-less exec
-     * verifies it, applies the same confinement and conflict rules as a create or a save, and moves
-     * it into place.
+     * <p>The upload is checked against its SHA-256, then moved into place under the same path and
+     * conflict rules as a create or a save.
      *
      * @param id the {@code id} path parameter
      * @param path the {@code path} required parameter
@@ -309,10 +307,8 @@ public final class DevWorkstationsFilesFileAsync {
     /**
      * Upload one file into a clone, streamed.
      *
-     * <p>Two execs, as a write is (a kube exec fed stdin drops its stdout when stdin closes): the
-     * body streams into a temp file whose sha256 is computed on the way, then a stdin-less exec
-     * verifies it, applies the same confinement and conflict rules as a create or a save, and moves
-     * it into place.
+     * <p>The upload is checked against its SHA-256, then moved into place under the same path and
+     * conflict rules as a create or a save.
      *
      * @param id the {@code id} path parameter
      * @param path the {@code path} required parameter
@@ -331,10 +327,8 @@ public final class DevWorkstationsFilesFileAsync {
     /**
      * Upload one file into a clone, streamed.
      *
-     * <p>Two execs, as a write is (a kube exec fed stdin drops its stdout when stdin closes): the
-     * body streams into a temp file whose sha256 is computed on the way, then a stdin-less exec
-     * verifies it, applies the same confinement and conflict rules as a create or a save, and moves
-     * it into place.
+     * <p>The upload is checked against its SHA-256, then moved into place under the same path and
+     * conflict rules as a create or a save.
      *
      * @param id the {@code id} path parameter
      * @param path the {@code path} required parameter
@@ -353,10 +347,8 @@ public final class DevWorkstationsFilesFileAsync {
     /**
      * Upload one file into a clone, streamed.
      *
-     * <p>Two execs, as a write is (a kube exec fed stdin drops its stdout when stdin closes): the
-     * body streams into a temp file whose sha256 is computed on the way, then a stdin-less exec
-     * verifies it, applies the same confinement and conflict rules as a create or a save, and moves
-     * it into place.
+     * <p>The upload is checked against its SHA-256, then moved into place under the same path and
+     * conflict rules as a create or a save.
      *
      * @param id the {@code id} path parameter
      * @param path the {@code path} required parameter
@@ -636,10 +628,8 @@ public final class DevWorkstationsFilesFileAsync {
         /**
          * Upload one file into a clone, streamed.
          *
-         * <p>Two execs, as a write is (a kube exec fed stdin drops its stdout when stdin closes):
-         * the body streams into a temp file whose sha256 is computed on the way, then a stdin-less
-         * exec verifies it, applies the same confinement and conflict rules as a create or a save,
-         * and moves it into place.
+         * <p>The upload is checked against its SHA-256, then moved into place under the same path
+         * and conflict rules as a create or a save.
          *
          * @param id the {@code id} path parameter
          * @param path the {@code path} required parameter
@@ -659,10 +649,8 @@ public final class DevWorkstationsFilesFileAsync {
         /**
          * Upload one file into a clone, streamed.
          *
-         * <p>Two execs, as a write is (a kube exec fed stdin drops its stdout when stdin closes):
-         * the body streams into a temp file whose sha256 is computed on the way, then a stdin-less
-         * exec verifies it, applies the same confinement and conflict rules as a create or a save,
-         * and moves it into place.
+         * <p>The upload is checked against its SHA-256, then moved into place under the same path
+         * and conflict rules as a create or a save.
          *
          * @param id the {@code id} path parameter
          * @param path the {@code path} required parameter
@@ -681,10 +669,8 @@ public final class DevWorkstationsFilesFileAsync {
         /**
          * Upload one file into a clone, streamed.
          *
-         * <p>Two execs, as a write is (a kube exec fed stdin drops its stdout when stdin closes):
-         * the body streams into a temp file whose sha256 is computed on the way, then a stdin-less
-         * exec verifies it, applies the same confinement and conflict rules as a create or a save,
-         * and moves it into place.
+         * <p>The upload is checked against its SHA-256, then moved into place under the same path
+         * and conflict rules as a create or a save.
          *
          * @param id the {@code id} path parameter
          * @param path the {@code path} required parameter
@@ -704,10 +690,8 @@ public final class DevWorkstationsFilesFileAsync {
         /**
          * Upload one file into a clone, streamed.
          *
-         * <p>Two execs, as a write is (a kube exec fed stdin drops its stdout when stdin closes):
-         * the body streams into a temp file whose sha256 is computed on the way, then a stdin-less
-         * exec verifies it, applies the same confinement and conflict rules as a create or a save,
-         * and moves it into place.
+         * <p>The upload is checked against its SHA-256, then moved into place under the same path
+         * and conflict rules as a create or a save.
          *
          * @param id the {@code id} path parameter
          * @param path the {@code path} required parameter

@@ -14,8 +14,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -29,12 +31,25 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class KafkaHfServiceResponse {
+    @JsonProperty("authorization")
+    private KafkaAuthorizationModeDto authorization;
+
     @JsonProperty("bootstrap_servers")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> bootstrapServers = JsonField.missing();
 
     @JsonProperty("broker_replicas")
     private Integer brokerReplicas;
+
+    @JsonProperty("bundle_stale")
+    private Boolean bundleStale;
+
+    @JsonProperty("cluster_ca_available")
+    private Boolean clusterCaAvailable;
+
+    @JsonProperty("consumer_lag_metrics")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> consumerLagMetrics = JsonField.missing();
 
     @JsonProperty("cpu_limit")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -47,6 +62,10 @@ public final class KafkaHfServiceResponse {
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
 
+    @JsonProperty("cruise_control")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> cruiseControl = JsonField.missing();
+
     @JsonProperty("description")
     private String description;
 
@@ -54,9 +73,28 @@ public final class KafkaHfServiceResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
+    @JsonProperty("egress_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
+
+    @JsonProperty("explicit_sizing")
+    private List<String> explicitSizing;
+
+    @JsonProperty("external_access_mode")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<KafkaExternalAccessModeDto> externalAccessMode = JsonField.missing();
+
     @JsonProperty("external_bootstrap_servers")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> externalBootstrapServers = JsonField.missing();
+
+    @JsonProperty("external_listener")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<KafkaExternalListenerDto> externalListener = JsonField.missing();
 
     @JsonProperty("harbor_id")
     private UUID harborId;
@@ -86,6 +124,13 @@ public final class KafkaHfServiceResponse {
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("node_pool_legacy")
+    private Boolean nodePoolLegacy;
+
+    @JsonProperty("node_pool_migration")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<KafkaNodePoolMigrationResponse> nodePoolMigration = JsonField.missing();
+
     @JsonProperty("opa_uri")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> opaUri = JsonField.missing();
@@ -104,6 +149,10 @@ public final class KafkaHfServiceResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> schemaRegistryUrl = JsonField.missing();
 
+    @JsonProperty("size")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<KafkaSizePresetDto> size = JsonField.missing();
+
     @JsonProperty("slug")
     private String slug;
 
@@ -112,6 +161,10 @@ public final class KafkaHfServiceResponse {
 
     @JsonProperty("storage_size_gb")
     private Integer storageSizeGb;
+
+    @JsonProperty("tiered_storage")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> tieredStorage = JsonField.missing();
 
     @JsonProperty("token_issuer_endpoint")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -125,14 +178,24 @@ public final class KafkaHfServiceResponse {
     private KafkaHfServiceResponse() {}
 
     private KafkaHfServiceResponse(Builder builder) {
+        this.authorization = builder.authorization;
         this.bootstrapServers = builder.bootstrapServers;
         this.brokerReplicas = builder.brokerReplicas;
+        this.bundleStale = builder.bundleStale;
+        this.clusterCaAvailable = builder.clusterCaAvailable;
+        this.consumerLagMetrics = builder.consumerLagMetrics;
         this.cpuLimit = builder.cpuLimit;
         this.cpuRequest = builder.cpuRequest;
         this.createdAt = builder.createdAt;
+        this.cruiseControl = builder.cruiseControl;
         this.description = builder.description;
         this.effectiveVolumeBackend = builder.effectiveVolumeBackend;
+        this.egress = builder.egress;
+        this.egressStatus = builder.egressStatus;
+        this.explicitSizing = Utils.copyList(builder.explicitSizing);
+        this.externalAccessMode = builder.externalAccessMode;
         this.externalBootstrapServers = builder.externalBootstrapServers;
+        this.externalListener = builder.externalListener;
         this.harborId = builder.harborId;
         this.id = builder.id;
         this.internalBootstrapServers = builder.internalBootstrapServers;
@@ -141,14 +204,18 @@ public final class KafkaHfServiceResponse {
         this.memoryRequest = builder.memoryRequest;
         this.minInsyncReplicas = builder.minInsyncReplicas;
         this.name = builder.name;
+        this.nodePoolLegacy = builder.nodePoolLegacy;
+        this.nodePoolMigration = builder.nodePoolMigration;
         this.opaUri = builder.opaUri;
         this.refreshedAt = builder.refreshedAt;
         this.replicationFactor = builder.replicationFactor;
         this.schemaRegistryEnabled = builder.schemaRegistryEnabled;
         this.schemaRegistryUrl = builder.schemaRegistryUrl;
+        this.size = builder.size;
         this.slug = builder.slug;
         this.status = builder.status;
         this.storageSizeGb = builder.storageSizeGb;
+        this.tieredStorage = builder.tieredStorage;
         this.tokenIssuerEndpoint = builder.tokenIssuerEndpoint;
         this.updatedAt = builder.updatedAt;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -170,14 +237,24 @@ public final class KafkaHfServiceResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.authorization = authorization;
         builder.bootstrapServers = bootstrapServers;
         builder.brokerReplicas = brokerReplicas;
+        builder.bundleStale = bundleStale;
+        builder.clusterCaAvailable = clusterCaAvailable;
+        builder.consumerLagMetrics = consumerLagMetrics;
         builder.cpuLimit = cpuLimit;
         builder.cpuRequest = cpuRequest;
         builder.createdAt = createdAt;
+        builder.cruiseControl = cruiseControl;
         builder.description = description;
         builder.effectiveVolumeBackend = effectiveVolumeBackend;
+        builder.egress = egress;
+        builder.egressStatus = egressStatus;
+        builder.explicitSizing = Utils.mutableList(explicitSizing);
+        builder.externalAccessMode = externalAccessMode;
         builder.externalBootstrapServers = externalBootstrapServers;
+        builder.externalListener = externalListener;
         builder.harborId = harborId;
         builder.id = id;
         builder.internalBootstrapServers = internalBootstrapServers;
@@ -186,18 +263,31 @@ public final class KafkaHfServiceResponse {
         builder.memoryRequest = memoryRequest;
         builder.minInsyncReplicas = minInsyncReplicas;
         builder.name = name;
+        builder.nodePoolLegacy = nodePoolLegacy;
+        builder.nodePoolMigration = nodePoolMigration;
         builder.opaUri = opaUri;
         builder.refreshedAt = refreshedAt;
         builder.replicationFactor = replicationFactor;
         builder.schemaRegistryEnabled = schemaRegistryEnabled;
         builder.schemaRegistryUrl = schemaRegistryUrl;
+        builder.size = size;
         builder.slug = slug;
         builder.status = status;
         builder.storageSizeGb = storageSizeGb;
+        builder.tieredStorage = tieredStorage;
         builder.tokenIssuerEndpoint = tokenIssuerEndpoint;
         builder.updatedAt = updatedAt;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code authorization} property.
+     *
+     * @return the value, never null
+     */
+    public KafkaAuthorizationModeDto authorization() {
+        return Utils.required(authorization, "authorization");
     }
 
     /**
@@ -210,12 +300,42 @@ public final class KafkaHfServiceResponse {
     }
 
     /**
-     * The {@code broker_replicas} property.
+     * The broker count the platform resolves for the cluster (the request's value, else the <code>
+     * size</code> preset's, else the legacy one).
      *
      * @return the value, never null
      */
     public Integer brokerReplicas() {
         return Utils.required(brokerReplicas, "broker_replicas");
+    }
+
+    /**
+     * The cluster has not refreshed its access rules for over 2 minutes; past 15 minutes it denies
+     * everything. Filled on the detail <code>GET</code> only; <code>false</code> on lists.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> bundleStale() {
+        return Optional.ofNullable(bundleStale);
+    }
+
+    /**
+     * Whether the cluster CA certificate is published (<code>GET .../cluster-ca</code> answers
+     * 200). Filled on the detail <code>GET</code> only; <code>false</code> on lists.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> clusterCaAvailable() {
+        return Optional.ofNullable(clusterCaAvailable);
+    }
+
+    /**
+     * The {@code consumer_lag_metrics} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> consumerLagMetrics() {
+        return consumerLagMetrics.asOptional();
     }
 
     /**
@@ -246,6 +366,15 @@ public final class KafkaHfServiceResponse {
     }
 
     /**
+     * The {@code cruise_control} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> cruiseControl() {
+        return cruiseControl.asOptional();
+    }
+
+    /**
      * The {@code description} property.
      *
      * @return the value, never null
@@ -264,12 +393,62 @@ public final class KafkaHfServiceResponse {
     }
 
     /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * The {@code egress_status} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egressStatus() {
+        return egressStatus.asOptional();
+    }
+
+    /**
+     * The sizing fields the cluster sets explicitly, on top of <code>size</code> (or without one):
+     * any of <code>broker_replicas</code>, <code>storage_size_gb</code>, <code>replication_factor
+     * </code>, <code>min_insync_replicas</code>, <code>cpu_request</code>, <code>cpu_limit</code>,
+     * <code>memory_request</code>, <code>memory_limit</code>. An override wins over the preset, so
+     * a cluster with <code>size</code> and a non-empty list is not the preset's size: the console
+     * shows it as custom. Choosing a preset clears them.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> explicitSizing() {
+        return Optional.ofNullable(explicitSizing);
+    }
+
+    /**
+     * The {@code external_access_mode} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<KafkaExternalAccessModeDto> externalAccessMode() {
+        return externalAccessMode.asOptional();
+    }
+
+    /**
      * The {@code external_bootstrap_servers} property.
      *
      * @return the value, empty when unset or null
      */
     public Optional<String> externalBootstrapServers() {
         return externalBootstrapServers.asOptional();
+    }
+
+    /**
+     * The {@code external_listener} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<KafkaExternalListenerDto> externalListener() {
+        return externalListener.asOptional();
     }
 
     /**
@@ -327,7 +506,7 @@ public final class KafkaHfServiceResponse {
     }
 
     /**
-     * The {@code min_insync_replicas} property.
+     * Resolved like <code>broker_replicas</code>.
      *
      * @return the value, never null
      */
@@ -342,6 +521,25 @@ public final class KafkaHfServiceResponse {
      */
     public String name() {
         return Utils.required(name, "name");
+    }
+
+    /**
+     * Whether the brokers still run on the legacy <code>brokers</code> node pool. Filled on the
+     * detail <code>GET</code> only; <code>false</code> on lists.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> nodePoolLegacy() {
+        return Optional.ofNullable(nodePoolLegacy);
+    }
+
+    /**
+     * The {@code node_pool_migration} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<KafkaNodePoolMigrationResponse> nodePoolMigration() {
+        return nodePoolMigration.asOptional();
     }
 
     /**
@@ -363,7 +561,7 @@ public final class KafkaHfServiceResponse {
     }
 
     /**
-     * The {@code replication_factor} property.
+     * Resolved like <code>broker_replicas</code>.
      *
      * @return the value, never null
      */
@@ -372,7 +570,7 @@ public final class KafkaHfServiceResponse {
     }
 
     /**
-     * The {@code schema_registry_enabled} property.
+     * Resolved like <code>broker_replicas</code> (absent: on).
      *
      * @return the value, never null
      */
@@ -387,6 +585,15 @@ public final class KafkaHfServiceResponse {
      */
     public Optional<String> schemaRegistryUrl() {
         return schemaRegistryUrl.asOptional();
+    }
+
+    /**
+     * The {@code size} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<KafkaSizePresetDto> size() {
+        return size.asOptional();
     }
 
     /**
@@ -408,12 +615,21 @@ public final class KafkaHfServiceResponse {
     }
 
     /**
-     * The {@code storage_size_gb} property.
+     * Resolved like <code>broker_replicas</code>.
      *
      * @return the value, never null
      */
     public Integer storageSizeGb() {
         return Utils.required(storageSizeGb, "storage_size_gb");
+    }
+
+    /**
+     * The {@code tiered_storage} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> tieredStorage() {
+        return tieredStorage.asOptional();
     }
 
     /**
@@ -462,14 +678,24 @@ public final class KafkaHfServiceResponse {
             return false;
         }
         KafkaHfServiceResponse that = (KafkaHfServiceResponse) o;
-        return Objects.equals(bootstrapServers, that.bootstrapServers)
+        return Objects.equals(authorization, that.authorization)
+                && Objects.equals(bootstrapServers, that.bootstrapServers)
                 && Objects.equals(brokerReplicas, that.brokerReplicas)
+                && Objects.equals(bundleStale, that.bundleStale)
+                && Objects.equals(clusterCaAvailable, that.clusterCaAvailable)
+                && Objects.equals(consumerLagMetrics, that.consumerLagMetrics)
                 && Objects.equals(cpuLimit, that.cpuLimit)
                 && Objects.equals(cpuRequest, that.cpuRequest)
                 && Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(cruiseControl, that.cruiseControl)
                 && Objects.equals(description, that.description)
                 && Objects.equals(effectiveVolumeBackend, that.effectiveVolumeBackend)
+                && Objects.equals(egress, that.egress)
+                && Objects.equals(egressStatus, that.egressStatus)
+                && Objects.equals(explicitSizing, that.explicitSizing)
+                && Objects.equals(externalAccessMode, that.externalAccessMode)
                 && Objects.equals(externalBootstrapServers, that.externalBootstrapServers)
+                && Objects.equals(externalListener, that.externalListener)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(id, that.id)
                 && Objects.equals(internalBootstrapServers, that.internalBootstrapServers)
@@ -478,14 +704,18 @@ public final class KafkaHfServiceResponse {
                 && Objects.equals(memoryRequest, that.memoryRequest)
                 && Objects.equals(minInsyncReplicas, that.minInsyncReplicas)
                 && Objects.equals(name, that.name)
+                && Objects.equals(nodePoolLegacy, that.nodePoolLegacy)
+                && Objects.equals(nodePoolMigration, that.nodePoolMigration)
                 && Objects.equals(opaUri, that.opaUri)
                 && Objects.equals(refreshedAt, that.refreshedAt)
                 && Objects.equals(replicationFactor, that.replicationFactor)
                 && Objects.equals(schemaRegistryEnabled, that.schemaRegistryEnabled)
                 && Objects.equals(schemaRegistryUrl, that.schemaRegistryUrl)
+                && Objects.equals(size, that.size)
                 && Objects.equals(slug, that.slug)
                 && Objects.equals(status, that.status)
                 && Objects.equals(storageSizeGb, that.storageSizeGb)
+                && Objects.equals(tieredStorage, that.tieredStorage)
                 && Objects.equals(tokenIssuerEndpoint, that.tokenIssuerEndpoint)
                 && Objects.equals(updatedAt, that.updatedAt)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -494,14 +724,24 @@ public final class KafkaHfServiceResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
+                authorization,
                 bootstrapServers,
                 brokerReplicas,
+                bundleStale,
+                clusterCaAvailable,
+                consumerLagMetrics,
                 cpuLimit,
                 cpuRequest,
                 createdAt,
+                cruiseControl,
                 description,
                 effectiveVolumeBackend,
+                egress,
+                egressStatus,
+                explicitSizing,
+                externalAccessMode,
                 externalBootstrapServers,
+                externalListener,
                 harborId,
                 id,
                 internalBootstrapServers,
@@ -510,14 +750,18 @@ public final class KafkaHfServiceResponse {
                 memoryRequest,
                 minInsyncReplicas,
                 name,
+                nodePoolLegacy,
+                nodePoolMigration,
                 opaUri,
                 refreshedAt,
                 replicationFactor,
                 schemaRegistryEnabled,
                 schemaRegistryUrl,
+                size,
                 slug,
                 status,
                 storageSizeGb,
+                tieredStorage,
                 tokenIssuerEndpoint,
                 updatedAt,
                 additionalProperties);
@@ -526,22 +770,42 @@ public final class KafkaHfServiceResponse {
     @Override
     public String toString() {
         return "KafkaHfServiceResponse{"
-                + "bootstrapServers="
+                + "authorization="
+                + authorization
+                + ", bootstrapServers="
                 + bootstrapServers
                 + ", brokerReplicas="
                 + brokerReplicas
+                + ", bundleStale="
+                + bundleStale
+                + ", clusterCaAvailable="
+                + clusterCaAvailable
+                + ", consumerLagMetrics="
+                + consumerLagMetrics
                 + ", cpuLimit="
                 + cpuLimit
                 + ", cpuRequest="
                 + cpuRequest
                 + ", createdAt="
                 + createdAt
+                + ", cruiseControl="
+                + cruiseControl
                 + ", description="
                 + description
                 + ", effectiveVolumeBackend="
                 + effectiveVolumeBackend
+                + ", egress="
+                + egress
+                + ", egressStatus="
+                + egressStatus
+                + ", explicitSizing="
+                + explicitSizing
+                + ", externalAccessMode="
+                + externalAccessMode
                 + ", externalBootstrapServers="
                 + externalBootstrapServers
+                + ", externalListener="
+                + externalListener
                 + ", harborId="
                 + harborId
                 + ", id="
@@ -558,6 +822,10 @@ public final class KafkaHfServiceResponse {
                 + minInsyncReplicas
                 + ", name="
                 + name
+                + ", nodePoolLegacy="
+                + nodePoolLegacy
+                + ", nodePoolMigration="
+                + nodePoolMigration
                 + ", opaUri="
                 + opaUri
                 + ", refreshedAt="
@@ -568,12 +836,16 @@ public final class KafkaHfServiceResponse {
                 + schemaRegistryEnabled
                 + ", schemaRegistryUrl="
                 + schemaRegistryUrl
+                + ", size="
+                + size
                 + ", slug="
                 + slug
                 + ", status="
                 + status
                 + ", storageSizeGb="
                 + storageSizeGb
+                + ", tieredStorage="
+                + tieredStorage
                 + ", tokenIssuerEndpoint="
                 + tokenIssuerEndpoint
                 + ", updatedAt="
@@ -585,14 +857,24 @@ public final class KafkaHfServiceResponse {
 
     /** Builds {@link KafkaHfServiceResponse}. */
     public static final class Builder {
+        private KafkaAuthorizationModeDto authorization;
         private JsonField<String> bootstrapServers = JsonField.missing();
         private Integer brokerReplicas;
+        private Boolean bundleStale;
+        private Boolean clusterCaAvailable;
+        private JsonField<Boolean> consumerLagMetrics = JsonField.missing();
         private JsonField<String> cpuLimit = JsonField.missing();
         private JsonField<String> cpuRequest = JsonField.missing();
         private OffsetDateTime createdAt;
+        private JsonField<Boolean> cruiseControl = JsonField.missing();
         private String description;
         private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
+        private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
+        private List<String> explicitSizing;
+        private JsonField<KafkaExternalAccessModeDto> externalAccessMode = JsonField.missing();
         private JsonField<String> externalBootstrapServers = JsonField.missing();
+        private JsonField<KafkaExternalListenerDto> externalListener = JsonField.missing();
         private UUID harborId;
         private UUID id;
         private JsonField<String> internalBootstrapServers = JsonField.missing();
@@ -601,19 +883,34 @@ public final class KafkaHfServiceResponse {
         private JsonField<String> memoryRequest = JsonField.missing();
         private Integer minInsyncReplicas;
         private String name;
+        private Boolean nodePoolLegacy;
+        private JsonField<KafkaNodePoolMigrationResponse> nodePoolMigration = JsonField.missing();
         private JsonField<String> opaUri = JsonField.missing();
         private JsonField<OffsetDateTime> refreshedAt = JsonField.missing();
         private Integer replicationFactor;
         private Boolean schemaRegistryEnabled;
         private JsonField<String> schemaRegistryUrl = JsonField.missing();
+        private JsonField<KafkaSizePresetDto> size = JsonField.missing();
         private String slug;
         private String status;
         private Integer storageSizeGb;
+        private JsonField<Boolean> tieredStorage = JsonField.missing();
         private JsonField<String> tokenIssuerEndpoint = JsonField.missing();
         private OffsetDateTime updatedAt;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code authorization} property.
+         *
+         * @param authorization the value
+         * @return this builder
+         */
+        public Builder authorization(KafkaAuthorizationModeDto authorization) {
+            this.authorization = authorization;
+            return this;
+        }
 
         /**
          * The {@code bootstrap_servers} property.
@@ -627,13 +924,50 @@ public final class KafkaHfServiceResponse {
         }
 
         /**
-         * The {@code broker_replicas} property.
+         * The broker count the platform resolves for the cluster (the request's value, else the
+         * <code>size</code> preset's, else the legacy one).
          *
          * @param brokerReplicas the value
          * @return this builder
          */
         public Builder brokerReplicas(Integer brokerReplicas) {
             this.brokerReplicas = brokerReplicas;
+            return this;
+        }
+
+        /**
+         * The cluster has not refreshed its access rules for over 2 minutes; past 15 minutes it
+         * denies everything. Filled on the detail <code>GET</code> only; <code>false</code> on
+         * lists.
+         *
+         * @param bundleStale the value
+         * @return this builder
+         */
+        public Builder bundleStale(Boolean bundleStale) {
+            this.bundleStale = bundleStale;
+            return this;
+        }
+
+        /**
+         * Whether the cluster CA certificate is published (<code>GET .../cluster-ca</code> answers
+         * 200). Filled on the detail <code>GET</code> only; <code>false</code> on lists.
+         *
+         * @param clusterCaAvailable the value
+         * @return this builder
+         */
+        public Builder clusterCaAvailable(Boolean clusterCaAvailable) {
+            this.clusterCaAvailable = clusterCaAvailable;
+            return this;
+        }
+
+        /**
+         * The {@code consumer_lag_metrics} property.
+         *
+         * @param consumerLagMetrics the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder consumerLagMetrics(Boolean consumerLagMetrics) {
+            this.consumerLagMetrics = JsonField.ofNullable(consumerLagMetrics);
             return this;
         }
 
@@ -671,6 +1005,17 @@ public final class KafkaHfServiceResponse {
         }
 
         /**
+         * The {@code cruise_control} property.
+         *
+         * @param cruiseControl the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cruiseControl(Boolean cruiseControl) {
+            this.cruiseControl = JsonField.ofNullable(cruiseControl);
+            return this;
+        }
+
+        /**
          * The {@code description} property.
          *
          * @param description the value
@@ -693,6 +1038,69 @@ public final class KafkaHfServiceResponse {
         }
 
         /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The {@code egress_status} property.
+         *
+         * @param egressStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egressStatus(WorkloadEgressStatus egressStatus) {
+            this.egressStatus = JsonField.ofNullable(egressStatus);
+            return this;
+        }
+
+        /**
+         * The sizing fields the cluster sets explicitly, on top of <code>size</code> (or without
+         * one): any of <code>broker_replicas</code>, <code>storage_size_gb</code>, <code>
+         * replication_factor</code>, <code>min_insync_replicas</code>, <code>cpu_request</code>,
+         * <code>cpu_limit</code>, <code>memory_request</code>, <code>memory_limit</code>. An
+         * override wins over the preset, so a cluster with <code>size</code> and a non-empty list
+         * is not the preset's size: the console shows it as custom. Choosing a preset clears them.
+         *
+         * @param explicitSizing the value
+         * @return this builder
+         */
+        public Builder explicitSizing(List<String> explicitSizing) {
+            this.explicitSizing = Utils.mutableList(explicitSizing);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code explicit_sizing}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addExplicitSizingItem(String item) {
+            if (this.explicitSizing == null) {
+                this.explicitSizing = new ArrayList<>();
+            }
+            this.explicitSizing.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code external_access_mode} property.
+         *
+         * @param externalAccessMode the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder externalAccessMode(KafkaExternalAccessModeDto externalAccessMode) {
+            this.externalAccessMode = JsonField.ofNullable(externalAccessMode);
+            return this;
+        }
+
+        /**
          * The {@code external_bootstrap_servers} property.
          *
          * @param externalBootstrapServers the value, null to send an explicit {@code null}
@@ -700,6 +1108,17 @@ public final class KafkaHfServiceResponse {
          */
         public Builder externalBootstrapServers(String externalBootstrapServers) {
             this.externalBootstrapServers = JsonField.ofNullable(externalBootstrapServers);
+            return this;
+        }
+
+        /**
+         * The {@code external_listener} property.
+         *
+         * @param externalListener the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder externalListener(KafkaExternalListenerDto externalListener) {
+            this.externalListener = JsonField.ofNullable(externalListener);
             return this;
         }
 
@@ -770,7 +1189,7 @@ public final class KafkaHfServiceResponse {
         }
 
         /**
-         * The {@code min_insync_replicas} property.
+         * Resolved like <code>broker_replicas</code>.
          *
          * @param minInsyncReplicas the value
          * @return this builder
@@ -788,6 +1207,29 @@ public final class KafkaHfServiceResponse {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * Whether the brokers still run on the legacy <code>brokers</code> node pool. Filled on the
+         * detail <code>GET</code> only; <code>false</code> on lists.
+         *
+         * @param nodePoolLegacy the value
+         * @return this builder
+         */
+        public Builder nodePoolLegacy(Boolean nodePoolLegacy) {
+            this.nodePoolLegacy = nodePoolLegacy;
+            return this;
+        }
+
+        /**
+         * The {@code node_pool_migration} property.
+         *
+         * @param nodePoolMigration the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder nodePoolMigration(KafkaNodePoolMigrationResponse nodePoolMigration) {
+            this.nodePoolMigration = JsonField.ofNullable(nodePoolMigration);
             return this;
         }
 
@@ -814,7 +1256,7 @@ public final class KafkaHfServiceResponse {
         }
 
         /**
-         * The {@code replication_factor} property.
+         * Resolved like <code>broker_replicas</code>.
          *
          * @param replicationFactor the value
          * @return this builder
@@ -825,7 +1267,7 @@ public final class KafkaHfServiceResponse {
         }
 
         /**
-         * The {@code schema_registry_enabled} property.
+         * Resolved like <code>broker_replicas</code> (absent: on).
          *
          * @param schemaRegistryEnabled the value
          * @return this builder
@@ -843,6 +1285,17 @@ public final class KafkaHfServiceResponse {
          */
         public Builder schemaRegistryUrl(String schemaRegistryUrl) {
             this.schemaRegistryUrl = JsonField.ofNullable(schemaRegistryUrl);
+            return this;
+        }
+
+        /**
+         * The {@code size} property.
+         *
+         * @param size the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder size(KafkaSizePresetDto size) {
+            this.size = JsonField.ofNullable(size);
             return this;
         }
 
@@ -869,13 +1322,24 @@ public final class KafkaHfServiceResponse {
         }
 
         /**
-         * The {@code storage_size_gb} property.
+         * Resolved like <code>broker_replicas</code>.
          *
          * @param storageSizeGb the value
          * @return this builder
          */
         public Builder storageSizeGb(Integer storageSizeGb) {
             this.storageSizeGb = storageSizeGb;
+            return this;
+        }
+
+        /**
+         * The {@code tiered_storage} property.
+         *
+         * @param tieredStorage the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder tieredStorage(Boolean tieredStorage) {
+            this.tieredStorage = JsonField.ofNullable(tieredStorage);
             return this;
         }
 
@@ -942,6 +1406,7 @@ public final class KafkaHfServiceResponse {
          * @throws IllegalStateException when a required property is not set
          */
         public KafkaHfServiceResponse build() {
+            Utils.checkRequired(authorization, "authorization");
             Utils.checkRequired(brokerReplicas, "broker_replicas");
             Utils.checkRequired(createdAt, "created_at");
             Utils.checkRequired(description, "description");

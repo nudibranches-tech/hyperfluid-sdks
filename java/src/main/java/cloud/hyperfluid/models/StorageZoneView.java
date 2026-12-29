@@ -199,9 +199,7 @@ public final class StorageZoneView {
     }
 
     /**
-     * External S3 endpoint of the zone's OrgStorage, once provisioned. s0's own external endpoint
-     * (ADR-0048 Amendment 1 / decommission PR 7, decision 7, 2026-09-30: RGW no longer has one at
-     * all).
+     * External S3 endpoint of the zone's OrgStorage, once provisioned.
      *
      * @return the value, empty when unset or null
      */
@@ -222,8 +220,8 @@ public final class StorageZoneView {
 
     /**
      * Always <code>true</code>: this listing already excludes every zone the organization's grant
-     * does not cover (ADR-0048 D4). Kept explicit so a client never has to infer "granted" from
-     * list membership alone.
+     * does not cover. Kept explicit so a client never has to infer "granted" from list membership
+     * alone.
      *
      * @return the value, never null
      */
@@ -262,8 +260,8 @@ public final class StorageZoneView {
 
     /**
      * The fixed prefix every bucket's S3 name gets on this zone, present only when its driver is
-     * <code>s3</code> (ADR-0048 D6): the console always prepends it, so the create form shows it as
-     * a non-editable part of the name instead of letting the tenant type a name the backend would
+     * <code>s3</code>: the console always prepends it, so the create form shows it as a
+     * non-editable part of the name instead of letting the tenant type a name the backend would
      * refuse.
      *
      * @return the value, empty when unset or null
@@ -274,8 +272,8 @@ public final class StorageZoneView {
 
     /**
      * The backend's free-form tier label (<code>standard</code>, <code>archive</code>, <code>
-     * nvme-hot</code>, ...), presentation only (ADR-0048 decision 43). Absent when the backend
-     * declares none: no default is resolved, and no tier is shown.
+     * nvme-hot</code>, ...), presentation only. Absent when the backend declares none: no default
+     * is resolved, and no tier is shown.
      *
      * @return the value, empty when unset or null
      */
@@ -489,9 +487,7 @@ public final class StorageZoneView {
         }
 
         /**
-         * External S3 endpoint of the zone's OrgStorage, once provisioned. s0's own external
-         * endpoint (ADR-0048 Amendment 1 / decommission PR 7, decision 7, 2026-09-30: RGW no longer
-         * has one at all).
+         * External S3 endpoint of the zone's OrgStorage, once provisioned.
          *
          * @param externalEndpoint the value, null to send an explicit {@code null}
          * @return this builder
@@ -516,8 +512,8 @@ public final class StorageZoneView {
 
         /**
          * Always <code>true</code>: this listing already excludes every zone the organization's
-         * grant does not cover (ADR-0048 D4). Kept explicit so a client never has to infer
-         * "granted" from list membership alone.
+         * grant does not cover. Kept explicit so a client never has to infer "granted" from list
+         * membership alone.
          *
          * @param granted the value
          * @return this builder
@@ -564,9 +560,9 @@ public final class StorageZoneView {
 
         /**
          * The fixed prefix every bucket's S3 name gets on this zone, present only when its driver
-         * is <code>s3</code> (ADR-0048 D6): the console always prepends it, so the create form
-         * shows it as a non-editable part of the name instead of letting the tenant type a name the
-         * backend would refuse.
+         * is <code>s3</code>: the console always prepends it, so the create form shows it as a
+         * non-editable part of the name instead of letting the tenant type a name the backend would
+         * refuse.
          *
          * @param s3NamePrefix the value, null to send an explicit {@code null}
          * @return this builder
@@ -578,8 +574,8 @@ public final class StorageZoneView {
 
         /**
          * The backend's free-form tier label (<code>standard</code>, <code>archive</code>, <code>
-         * nvme-hot</code>, ...), presentation only (ADR-0048 decision 43). Absent when the backend
-         * declares none: no default is resolved, and no tier is shown.
+         * nvme-hot</code>, ...), presentation only. Absent when the backend declares none: no
+         * default is resolved, and no tier is shown.
          *
          * @param tier the value, null to send an explicit {@code null}
          * @return this builder

@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -12,15 +13,16 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
- * Response for <code>GET /api/dev/workstations/{id}/egress</code> and the network PATCH.
+ * The egress lists attached to a workstation, and what is in force for them: mode, compliance and
+ * the status of each item. <code>status</code> is <code>null</code> until the lists are first
+ * applied.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -31,23 +33,21 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class DevWorkstationEgressResponse {
-    @JsonProperty("effective_fqdns")
-    private List<String> effectiveFqdns;
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
 
-    @JsonProperty("network")
-    private DevWorkstationNetworkResponse network;
-
-    @JsonProperty("pending")
-    private Boolean pending;
+    @JsonProperty("status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> status = JsonField.missing();
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private DevWorkstationEgressResponse() {}
 
     private DevWorkstationEgressResponse(Builder builder) {
-        this.effectiveFqdns = Utils.copyList(builder.effectiveFqdns);
-        this.network = builder.network;
-        this.pending = builder.pending;
+        this.egress = builder.egress;
+        this.status = builder.status;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -67,41 +67,28 @@ public final class DevWorkstationEgressResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
-        builder.effectiveFqdns = Utils.mutableList(effectiveFqdns);
-        builder.network = network;
-        builder.pending = pending;
+        builder.egress = egress;
+        builder.status = status;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * The FQDN allow-list the operator actually rendered into the <code>CiliumNetworkPolicy</code>
-     * on its most recent successful apply.
+     * The {@code egress} property.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public List<String> effectiveFqdns() {
-        return Utils.required(effectiveFqdns, "effective_fqdns");
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
-     * The {@code network} property.
+     * The {@code status} property.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public DevWorkstationNetworkResponse network() {
-        return Utils.required(network, "network");
-    }
-
-    /**
-     * <code>true</code> when the CR's <code>spec</code> has moved ahead of what the operator last
-     * observed (<code>status.egressObservedGeneration != metadata.generation</code>) — i.e. <code>
-     * effective_fqdns</code> may not reflect <code>network</code> yet.
-     *
-     * @return the value, never null
-     */
-    public Boolean pending() {
-        return Utils.required(pending, "pending");
+    public Optional<WorkloadEgressStatus> status() {
+        return status.asOptional();
     }
 
     /**
@@ -132,26 +119,23 @@ public final class DevWorkstationEgressResponse {
             return false;
         }
         DevWorkstationEgressResponse that = (DevWorkstationEgressResponse) o;
-        return Objects.equals(effectiveFqdns, that.effectiveFqdns)
-                && Objects.equals(network, that.network)
-                && Objects.equals(pending, that.pending)
+        return Objects.equals(egress, that.egress)
+                && Objects.equals(status, that.status)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(effectiveFqdns, network, pending, additionalProperties);
+        return Objects.hash(egress, status, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "DevWorkstationEgressResponse{"
-                + "effectiveFqdns="
-                + effectiveFqdns
-                + ", network="
-                + network
-                + ", pending="
-                + pending
+                + "egress="
+                + egress
+                + ", status="
+                + status
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -159,60 +143,31 @@ public final class DevWorkstationEgressResponse {
 
     /** Builds {@link DevWorkstationEgressResponse}. */
     public static final class Builder {
-        private List<String> effectiveFqdns;
-        private DevWorkstationNetworkResponse network;
-        private Boolean pending;
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
+        private JsonField<WorkloadEgressStatus> status = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * The FQDN allow-list the operator actually rendered into the <code>CiliumNetworkPolicy
-         * </code> on its most recent successful apply.
+         * The {@code egress} property.
          *
-         * @param effectiveFqdns the value
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder effectiveFqdns(List<String> effectiveFqdns) {
-            this.effectiveFqdns = Utils.mutableList(effectiveFqdns);
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
         /**
-         * Adds an item to {@code effective_fqdns}.
+         * The {@code status} property.
          *
-         * @param item the item
+         * @param status the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder addEffectiveFqdnsItem(String item) {
-            if (this.effectiveFqdns == null) {
-                this.effectiveFqdns = new ArrayList<>();
-            }
-            this.effectiveFqdns.add(item);
-            return this;
-        }
-
-        /**
-         * The {@code network} property.
-         *
-         * @param network the value
-         * @return this builder
-         */
-        public Builder network(DevWorkstationNetworkResponse network) {
-            this.network = network;
-            return this;
-        }
-
-        /**
-         * <code>true</code> when the CR's <code>spec</code> has moved ahead of what the operator
-         * last observed (<code>status.egressObservedGeneration != metadata.generation</code>) —
-         * i.e. <code>effective_fqdns</code> may not reflect <code>network</code> yet.
-         *
-         * @param pending the value
-         * @return this builder
-         */
-        public Builder pending(Boolean pending) {
-            this.pending = pending;
+        public Builder status(WorkloadEgressStatus status) {
+            this.status = JsonField.ofNullable(status);
             return this;
         }
 
@@ -257,9 +212,6 @@ public final class DevWorkstationEgressResponse {
          * @throws IllegalStateException when a required property is not set
          */
         public DevWorkstationEgressResponse build() {
-            Utils.checkRequired(effectiveFqdns, "effective_fqdns");
-            Utils.checkRequired(network, "network");
-            Utils.checkRequired(pending, "pending");
             return new DevWorkstationEgressResponse(this);
         }
     }

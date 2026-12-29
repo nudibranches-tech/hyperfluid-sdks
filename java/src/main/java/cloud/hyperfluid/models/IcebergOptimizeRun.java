@@ -239,7 +239,7 @@ public final class IcebergOptimizeRun {
     }
 
     /**
-     * Run-level outcome totals — see [<code>OptimizeRunMetrics</code>].
+     * Run-level outcome totals — see <code>OptimizeRunMetrics</code>.
      *
      * @return the value, empty when unset
      */
@@ -266,8 +266,8 @@ public final class IcebergOptimizeRun {
     }
 
     /**
-     * Pod that executed the run, as it reported itself. Scopes the log query; <code>None</code>
-     * means the run never got far enough to register.
+     * Pod that executed the run, as it reported itself. Scopes the log query; absent means the run
+     * never got far enough to register.
      *
      * @return the value, empty when unset or null
      */
@@ -294,7 +294,7 @@ public final class IcebergOptimizeRun {
     }
 
     /**
-     * Per-table results — see [<code>OptimizeTableResult</code>]. Always <code>null</code> in the
+     * Per-table results — see <code>OptimizeTableResult</code>. Always <code>null</code> in the
      * history list; read the run itself for it.
      *
      * @return the value, empty when unset
@@ -579,7 +579,7 @@ public final class IcebergOptimizeRun {
         }
 
         /**
-         * Run-level outcome totals — see [<code>OptimizeRunMetrics</code>].
+         * Run-level outcome totals — see <code>OptimizeRunMetrics</code>.
          *
          * @param metrics the value
          * @return this builder
@@ -612,8 +612,8 @@ public final class IcebergOptimizeRun {
         }
 
         /**
-         * Pod that executed the run, as it reported itself. Scopes the log query; <code>None</code>
-         * means the run never got far enough to register.
+         * Pod that executed the run, as it reported itself. Scopes the log query; absent means the
+         * run never got far enough to register.
          *
          * @param podName the value, null to send an explicit {@code null}
          * @return this builder
@@ -646,8 +646,8 @@ public final class IcebergOptimizeRun {
         }
 
         /**
-         * Per-table results — see [<code>OptimizeTableResult</code>]. Always <code>null</code> in
-         * the history list; read the run itself for it.
+         * Per-table results — see <code>OptimizeTableResult</code>. Always <code>null</code> in the
+         * history list; read the run itself for it.
          *
          * @param tableResults the value
          * @return this builder

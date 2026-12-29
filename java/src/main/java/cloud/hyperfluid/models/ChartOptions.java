@@ -132,7 +132,7 @@ public final class ChartOptions {
     }
 
     /**
-     * Target line drawn on cartesian charts (issue #2959).
+     * Target line drawn on cartesian charts.
      *
      * @return the value, empty when unset or null
      */
@@ -141,7 +141,7 @@ public final class ChartOptions {
     }
 
     /**
-     * Markdown body for a <code>text</code> widget (issue #2959).
+     * Markdown body for a <code>text</code> widget.
      *
      * @return the value, empty when unset or null
      */
@@ -150,7 +150,7 @@ public final class ChartOptions {
     }
 
     /**
-     * KPI thresholds for a <code>stat</code> widget, ascending by <code>at</code> (issue #2959).
+     * KPI thresholds for a <code>stat</code> widget, ascending by <code>at</code>.
      *
      * @return the value, empty when unset
      */
@@ -301,7 +301,7 @@ public final class ChartOptions {
         }
 
         /**
-         * Target line drawn on cartesian charts (issue #2959).
+         * Target line drawn on cartesian charts.
          *
          * @param target the value, null to send an explicit {@code null}
          * @return this builder
@@ -312,7 +312,7 @@ public final class ChartOptions {
         }
 
         /**
-         * Markdown body for a <code>text</code> widget (issue #2959).
+         * Markdown body for a <code>text</code> widget.
          *
          * @param text the value, null to send an explicit {@code null}
          * @return this builder
@@ -323,8 +323,7 @@ public final class ChartOptions {
         }
 
         /**
-         * KPI thresholds for a <code>stat</code> widget, ascending by <code>at</code> (issue
-         * #2959).
+         * KPI thresholds for a <code>stat</code> widget, ascending by <code>at</code>.
          *
          * @param thresholds the value
          * @return this builder

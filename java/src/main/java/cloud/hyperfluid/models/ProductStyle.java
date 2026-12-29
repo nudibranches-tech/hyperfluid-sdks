@@ -89,7 +89,7 @@ public final class ProductStyle {
     }
 
     /**
-     * The version whose <code>theme.css</code> is on <code>main</code>, byte for byte (D5).
+     * The version whose <code>theme.css</code> is on <code>main</code>, byte for byte.
      *
      * @return the value, empty when unset or null
      */
@@ -207,7 +207,7 @@ public final class ProductStyle {
         private Builder() {}
 
         /**
-         * The version whose <code>theme.css</code> is on <code>main</code>, byte for byte (D5).
+         * The version whose <code>theme.css</code> is on <code>main</code>, byte for byte.
          *
          * @param applied the value, null to send an explicit {@code null}
          * @return this builder

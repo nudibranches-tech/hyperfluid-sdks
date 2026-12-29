@@ -20,9 +20,9 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * One proposed [<code>LinkType</code>], with its endpoints named by <code>api_name</code> (not
- * <code>Uuid</code> — those don't exist yet) so it can only ever reference an object type present
- * in the same proposal.
+ * One proposed <code>LinkType</code>, with its endpoints named by <code>api_name</code> (not <code>
+ * Uuid</code> — those don't exist yet) so it can only ever reference an object type present in the
+ * same proposal.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -114,9 +114,8 @@ public final class ProposedLinkType {
     }
 
     /**
-     * One of [<code>LINK_CARDINALITIES</code>] — re-validated by both <code>
-     * OntologyCopilotService::generate</code> and <code>apply_proposal</code>; an invalid value is
-     * dropped, never trusted as-is.
+     * <code>one_to_one</code>, <code>one_to_many</code> or <code>many_to_many</code>. An invalid
+     * value is dropped.
      *
      * @return the value, never null
      */
@@ -281,9 +280,8 @@ public final class ProposedLinkType {
         }
 
         /**
-         * One of [<code>LINK_CARDINALITIES</code>] — re-validated by both <code>
-         * OntologyCopilotService::generate</code> and <code>apply_proposal</code>; an invalid value
-         * is dropped, never trusted as-is.
+         * <code>one_to_one</code>, <code>one_to_many</code> or <code>many_to_many</code>. An
+         * invalid value is dropped.
          *
          * @param cardinality the value
          * @return this builder

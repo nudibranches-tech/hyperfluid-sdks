@@ -116,7 +116,7 @@ public final class BuildDetail {
     }
 
     /**
-     * How many lines the kept log has; <code>None</code> when the console kept none.
+     * How many lines the kept log has; absent when the console kept none.
      *
      * @return the value, empty when unset or null
      */
@@ -265,7 +265,7 @@ public final class BuildDetail {
         }
 
         /**
-         * How many lines the kept log has; <code>None</code> when the console kept none.
+         * How many lines the kept log has; absent when the console kept none.
          *
          * @param logLines the value, null to send an explicit {@code null}
          * @return this builder

@@ -133,8 +133,7 @@ public final class BuildTest {
     }
 
     /**
-     * What the report printed about it (the traceback and assertion of a failure), cut to [<code>
-     * TEST_OUTPUT_MAX</code>].
+     * What the report printed about it (the traceback and assertion of a failure), cut to 8 KiB.
      *
      * @return the value, empty when unset or null
      */
@@ -285,8 +284,8 @@ public final class BuildTest {
         }
 
         /**
-         * What the report printed about it (the traceback and assertion of a failure), cut to [
-         * <code>TEST_OUTPUT_MAX</code>].
+         * What the report printed about it (the traceback and assertion of a failure), cut to 8
+         * KiB.
          *
          * @param output the value, null to send an explicit {@code null}
          * @return this builder

@@ -12,9 +12,6 @@ import java.util.Objects;
 /**
  * Outcome of the latest attempt to e-mail an invitation.
  *
- * <p>Records *our* attempt only: <code>sent</code> means the SMTP relay accepted the message, not
- * that it reached the mailbox (bounces are not tracked).
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

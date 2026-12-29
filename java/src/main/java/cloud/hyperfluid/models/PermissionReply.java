@@ -12,8 +12,7 @@ import java.util.Objects;
 /**
  * How the user answered an opencode permission prompt. Mirrors opencode's reply endpoint contract:
  * <code>once</code> allows this single invocation, <code>always</code> allows future invocations of
- * the same action, <code>reject</code> denies it. Invalid values are rejected at deserialize time
- * so the BFF never forwards garbage.
+ * the same action, <code>reject</code> denies it. Any other value is refused.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

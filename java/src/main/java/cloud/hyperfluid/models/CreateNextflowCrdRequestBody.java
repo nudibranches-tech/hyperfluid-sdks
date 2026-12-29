@@ -120,7 +120,7 @@ public final class CreateNextflowCrdRequestBody {
     }
 
     /**
-     * Harbor buckets the head may read and write (ADR-0050 §6).
+     * Harbor buckets the head may read and write.
      *
      * @return the value, empty when unset
      */
@@ -129,8 +129,7 @@ public final class CreateNextflowCrdRequestBody {
     }
 
     /**
-     * Nextflow configuration applied to every run of the environment. Capped at <code>
-     * validation::MAX_CONFIG_BYTES</code>.
+     * Nextflow configuration applied to every run of the environment. At most 64 KiB.
      *
      * @return the value, empty when unset
      */
@@ -139,7 +138,7 @@ public final class CreateNextflowCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only, not stored in the CRD).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -167,8 +166,7 @@ public final class CreateNextflowCrdRequestBody {
 
     /**
      * Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a
-     * hyphen. Also the environment's CR name, so it must compose into a task namespace under 63
-     * characters.
+     * hyphen.
      *
      * @return the value, never null
      */
@@ -177,9 +175,8 @@ public final class CreateNextflowCrdRequestBody {
     }
 
     /**
-     * Override the platform Nextflow runtime image. When omitted, the operator-default image is
-     * used. Replaces the platform image wholesale, including its launch wrapper and plugin
-     * allowlist.
+     * Override the platform Nextflow runtime image. When omitted, the platform's image is used.
+     * Replaces the platform image wholesale, including its launch wrapper and plugin allowlist.
      *
      * @return the value, empty when unset or null
      */
@@ -206,7 +203,7 @@ public final class CreateNextflowCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only, not stored in the CRD). At most 20, each at most 64 characters.
+     * User-defined tags, under the platform tag rule: at most 20, each 1 to 64 bytes.
      *
      * @return the value, empty when unset
      */
@@ -330,7 +327,7 @@ public final class CreateNextflowCrdRequestBody {
         private Builder() {}
 
         /**
-         * Harbor buckets the head may read and write (ADR-0050 §6).
+         * Harbor buckets the head may read and write.
          *
          * @param buckets the value
          * @return this builder
@@ -355,8 +352,7 @@ public final class CreateNextflowCrdRequestBody {
         }
 
         /**
-         * Nextflow configuration applied to every run of the environment. Capped at <code>
-         * validation::MAX_CONFIG_BYTES</code>.
+         * Nextflow configuration applied to every run of the environment. At most 64 KiB.
          *
          * @param config the value
          * @return this builder
@@ -367,7 +363,7 @@ public final class CreateNextflowCrdRequestBody {
         }
 
         /**
-         * Optional description (DB-only, not stored in the CRD).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -401,8 +397,7 @@ public final class CreateNextflowCrdRequestBody {
 
         /**
          * Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end
-         * with a hyphen. Also the environment's CR name, so it must compose into a task namespace
-         * under 63 characters.
+         * with a hyphen.
          *
          * @param name the value
          * @return this builder
@@ -413,9 +408,8 @@ public final class CreateNextflowCrdRequestBody {
         }
 
         /**
-         * Override the platform Nextflow runtime image. When omitted, the operator-default image is
-         * used. Replaces the platform image wholesale, including its launch wrapper and plugin
-         * allowlist.
+         * Override the platform Nextflow runtime image. When omitted, the platform's image is used.
+         * Replaces the platform image wholesale, including its launch wrapper and plugin allowlist.
          *
          * @param runtimeImage the value, null to send an explicit {@code null}
          * @return this builder
@@ -448,8 +442,7 @@ public final class CreateNextflowCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only, not stored in the CRD). At most 20, each at most 64
-         * characters.
+         * User-defined tags, under the platform tag rule: at most 20, each 1 to 64 bytes.
          *
          * @param tags the value
          * @return this builder

@@ -203,7 +203,7 @@ public final class WorkstationScmCredentialHealth {
     }
 
     /**
-     * The operator applied the last refresh request.
+     * The platform applied the last refresh request.
      *
      * @return the value, never null
      */
@@ -231,7 +231,7 @@ public final class WorkstationScmCredentialHealth {
     }
 
     /**
-     * The operator handled the last re-mint request (it may have failed: see <code>remint_error
+     * The platform handled the last re-mint request (it may have failed: see <code>remint_error
      * </code>).
      *
      * @return the value, never null
@@ -250,7 +250,7 @@ public final class WorkstationScmCredentialHealth {
     }
 
     /**
-     * The operator recreated the pod for the last restart request.
+     * The platform recreated the pod for the last restart request.
      *
      * @return the value, never null
      */
@@ -518,7 +518,7 @@ public final class WorkstationScmCredentialHealth {
         }
 
         /**
-         * The operator applied the last refresh request.
+         * The platform applied the last refresh request.
          *
          * @param refreshObserved the value
          * @return this builder
@@ -552,7 +552,7 @@ public final class WorkstationScmCredentialHealth {
         }
 
         /**
-         * The operator handled the last re-mint request (it may have failed: see <code>remint_error
+         * The platform handled the last re-mint request (it may have failed: see <code>remint_error
          * </code>).
          *
          * @param remintObserved the value
@@ -575,7 +575,7 @@ public final class WorkstationScmCredentialHealth {
         }
 
         /**
-         * The operator recreated the pod for the last restart request.
+         * The platform recreated the pod for the last restart request.
          *
          * @param restartObserved the value
          * @return this builder

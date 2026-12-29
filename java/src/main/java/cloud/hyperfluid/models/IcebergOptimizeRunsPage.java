@@ -22,9 +22,6 @@ import java.util.Objects;
 /**
  * One page of <code>GET /data-containers/{data_container_id}/optimize/history</code>.
  *
- * <p>Same pagination contract as <code>PipelinesPage</code> (<code>data</code>/<code>total</code>/
- * <code>page</code>/<code>limit</code>).
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

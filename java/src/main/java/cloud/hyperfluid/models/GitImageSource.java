@@ -22,9 +22,6 @@ import java.util.Optional;
 /**
  * A repository file (<code>hyperfluid.toml</code>) that declares the app's image.
  *
- * <p>Every optional field is a platform default when absent, resolved at reconcile and never
- * written into the spec.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

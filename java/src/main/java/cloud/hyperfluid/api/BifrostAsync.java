@@ -36,7 +36,7 @@ public final class BifrostAsync {
     }
 
     /**
-     * Handler to get the current Bifrost feature configuration
+     * The current Bifrost feature configuration
      *
      * @return the response body, once received
      */
@@ -45,7 +45,7 @@ public final class BifrostAsync {
     }
 
     /**
-     * Handler to get the current Bifrost feature configuration
+     * The current Bifrost feature configuration
      *
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
@@ -56,7 +56,7 @@ public final class BifrostAsync {
     }
 
     /**
-     * Handler to get Bifrost connection endpoints (REST / pgwire / GraphQL).
+     * The Bifrost connection endpoints (REST / pgwire / GraphQL).
      *
      * @return the response body, once received
      */
@@ -65,7 +65,7 @@ public final class BifrostAsync {
     }
 
     /**
-     * Handler to get Bifrost connection endpoints (REST / pgwire / GraphQL).
+     * The Bifrost connection endpoints (REST / pgwire / GraphQL).
      *
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
@@ -80,7 +80,7 @@ public final class BifrostAsync {
         private WithRawResponse() {}
 
         /**
-         * Handler to get the current Bifrost feature configuration
+         * The current Bifrost feature configuration
          *
          * @return the status, headers and body, once received
          */
@@ -89,7 +89,7 @@ public final class BifrostAsync {
         }
 
         /**
-         * Handler to get the current Bifrost feature configuration
+         * The current Bifrost feature configuration
          *
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
@@ -100,7 +100,7 @@ public final class BifrostAsync {
         }
 
         /**
-         * Handler to get Bifrost connection endpoints (REST / pgwire / GraphQL).
+         * The Bifrost connection endpoints (REST / pgwire / GraphQL).
          *
          * @return the status, headers and body, once received
          */
@@ -109,7 +109,7 @@ public final class BifrostAsync {
         }
 
         /**
-         * Handler to get Bifrost connection endpoints (REST / pgwire / GraphQL).
+         * The Bifrost connection endpoints (REST / pgwire / GraphQL).
          *
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received

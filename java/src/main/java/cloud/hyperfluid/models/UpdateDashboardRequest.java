@@ -101,8 +101,8 @@ public final class UpdateDashboardRequest {
     }
 
     /**
-     * Attach the dashboard to a Container App (issue #4727). Omit to leave unchanged; like the
-     * refresh interval, it cannot be cleared through this request.
+     * Attach the dashboard to a Container App. Omit to leave unchanged; like the refresh interval,
+     * it cannot be cleared through this request.
      *
      * @return the value, empty when unset or null
      */
@@ -129,8 +129,7 @@ public final class UpdateDashboardRequest {
     }
 
     /**
-     * Set to <code>Some(None)</code> semantics via a sentinel is avoided — send the new interval,
-     * or omit to leave unchanged (issue #2958).
+     * The new refresh interval; omit it to leave it unchanged. It cannot be cleared.
      *
      * @return the value, empty when unset or null
      */
@@ -148,7 +147,7 @@ public final class UpdateDashboardRequest {
     }
 
     /**
-     * Full replacement of the variable list when present (issue #2948).
+     * Full replacement of the variable list when present.
      *
      * @return the value, empty when unset or null
      */
@@ -253,8 +252,8 @@ public final class UpdateDashboardRequest {
         private Builder() {}
 
         /**
-         * Attach the dashboard to a Container App (issue #4727). Omit to leave unchanged; like the
-         * refresh interval, it cannot be cleared through this request.
+         * Attach the dashboard to a Container App. Omit to leave unchanged; like the refresh
+         * interval, it cannot be cleared through this request.
          *
          * @param containerAppId the value, null to send an explicit {@code null}
          * @return this builder
@@ -287,8 +286,7 @@ public final class UpdateDashboardRequest {
         }
 
         /**
-         * Set to <code>Some(None)</code> semantics via a sentinel is avoided — send the new
-         * interval, or omit to leave unchanged (issue #2958).
+         * The new refresh interval; omit it to leave it unchanged. It cannot be cleared.
          *
          * @param refreshIntervalSeconds the value, null to send an explicit {@code null}
          * @return this builder
@@ -310,7 +308,7 @@ public final class UpdateDashboardRequest {
         }
 
         /**
-         * Full replacement of the variable list when present (issue #2948).
+         * Full replacement of the variable list when present.
          *
          * @param variables the value, null to send an explicit {@code null}
          * @return this builder

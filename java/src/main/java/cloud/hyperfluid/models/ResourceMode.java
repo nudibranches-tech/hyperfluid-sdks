@@ -10,20 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Governs what happens with the CPU rightsizing recommendation (#3635) computed for this app every
- * 6h from its measured p95 CPU usage.
- *
- * <p>This is a display/action policy read by the console — the operator never reads it, and it
- * changes nothing about what gets rendered into the Deployment. <code>workload.resources</code>
- * (request/limit/entitlement) remains the only spec the scheduler and the operator act on.
- *
- * <p>- <code>Manual</code> — the recommendation is measured (see <code>
- * container_app_rightsizing_recommendations</code>) but never surfaced. - <code>Advisory</code>
- * (default) — the console shows a banner with the measured value and, for an under-sized app, a
- * one-click path to the next tier; the customer decides whether to apply it. - <code>Managed</code>
- * — reserved for #3637 (the platform applies the recommendation automatically). Not implemented
- * yet: the console currently treats <code>Managed</code> the same as <code>Manual</code> (no
- * surface) rather than pretending to manage something no job acts on.
+ * Governs what happens with the CPU rightsizing recommendation computed for this app every 6h from
+ * its measured p95 CPU usage.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

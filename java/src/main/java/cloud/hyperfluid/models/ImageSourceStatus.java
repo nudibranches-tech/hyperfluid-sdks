@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Current state of a Git image source. History lives in the console database, never here.
+ * Current state of a Git image source.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -207,8 +207,7 @@ public final class ImageSourceStatus {
     }
 
     /**
-     * <code>hyperfluid.nudibranches.tech/check-requested-at</code> annotation the operator last
-     * acted on.
+     * The last check request the platform handled.
      *
      * @return the value, empty when unset or null
      */
@@ -217,8 +216,7 @@ public final class ImageSourceStatus {
     }
 
     /**
-     * <code>hyperfluid.nudibranches.tech/sync-requested-at</code> annotation the operator last
-     * acted on.
+     * The last sync request the platform handled.
      *
      * @return the value, empty when unset or null
      */
@@ -471,8 +469,7 @@ public final class ImageSourceStatus {
         }
 
         /**
-         * <code>hyperfluid.nudibranches.tech/check-requested-at</code> annotation the operator last
-         * acted on.
+         * The last check request the platform handled.
          *
          * @param lastObservedCheckRequestedAt the value, null to send an explicit {@code null}
          * @return this builder
@@ -483,8 +480,7 @@ public final class ImageSourceStatus {
         }
 
         /**
-         * <code>hyperfluid.nudibranches.tech/sync-requested-at</code> annotation the operator last
-         * acted on.
+         * The last sync request the platform handled.
          *
          * @param lastObservedSyncRequestedAt the value, null to send an explicit {@code null}
          * @return this builder

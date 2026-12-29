@@ -24,9 +24,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * The requester gave access back (ADR-0077 cycle 2, B11): the writes of the request and of the
- * renewals chained to it were undone on the slot, and the renewals still waiting were cancelled in
- * the same transaction.
+ * The requester gave access back: the writes of the request and of the renewals chained to it were
+ * undone on the slot, and the renewals still waiting were cancelled in the same transaction.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

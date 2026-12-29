@@ -155,7 +155,7 @@ public final class UserPoolClientStatus {
     }
 
     /**
-     * The <code>ROTATE_SECRET_ANNOTATION</code> value the current secret answers.
+     * The last rotation request the current secret answers.
      *
      * @return the value, empty when unset or null
      */
@@ -332,7 +332,7 @@ public final class UserPoolClientStatus {
         }
 
         /**
-         * The <code>ROTATE_SECRET_ANNOTATION</code> value the current secret answers.
+         * The last rotation request the current secret answers.
          *
          * @param secretRotation the value, null to send an explicit {@code null}
          * @return this builder

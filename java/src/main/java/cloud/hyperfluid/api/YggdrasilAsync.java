@@ -191,11 +191,10 @@ public final class YggdrasilAsync {
 
     /**
      * One attempt to wake an app of the organization (a Preview's, or Staging's or Production's,
-     * which may run in another harbor) before it is opened: one request to the address the operator
-     * reported for it, which wakes a Preview asleep. <code>awake</code> once the app answers with
-     * something other than a 5xx; until then the page asks again, so a person never lands on the
-     * <code>502</code> a cold start may answer. Nothing is written: the request is the one a
-     * browser would send. The app is read as the caller may read it: one they may not read is
+     * which may run in another environment) before it is opened. <code>awake</code> once the app
+     * answers with something other than a 5xx; until then the page asks again, so a person never
+     * lands on the <code>502</code> a cold start may answer. Nothing is written: the request is the
+     * one a browser would send. The app is read as the caller may read it: one they may not read is
      * <code>unreadable</code>, never knocked on.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -210,11 +209,10 @@ public final class YggdrasilAsync {
 
     /**
      * One attempt to wake an app of the organization (a Preview's, or Staging's or Production's,
-     * which may run in another harbor) before it is opened: one request to the address the operator
-     * reported for it, which wakes a Preview asleep. <code>awake</code> once the app answers with
-     * something other than a 5xx; until then the page asks again, so a person never lands on the
-     * <code>502</code> a cold start may answer. Nothing is written: the request is the one a
-     * browser would send. The app is read as the caller may read it: one they may not read is
+     * which may run in another environment) before it is opened. <code>awake</code> once the app
+     * answers with something other than a 5xx; until then the page asks again, so a person never
+     * lands on the <code>502</code> a cold start may answer. Nothing is written: the request is the
+     * one a browser would send. The app is read as the caller may read it: one they may not read is
      * <code>unreadable</code>, never knocked on.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -613,12 +611,11 @@ public final class YggdrasilAsync {
 
         /**
          * One attempt to wake an app of the organization (a Preview's, or Staging's or
-         * Production's, which may run in another harbor) before it is opened: one request to the
-         * address the operator reported for it, which wakes a Preview asleep. <code>awake</code>
-         * once the app answers with something other than a 5xx; until then the page asks again, so
-         * a person never lands on the <code>502</code> a cold start may answer. Nothing is written:
-         * the request is the one a browser would send. The app is read as the caller may read it:
-         * one they may not read is <code>unreadable</code>, never knocked on.
+         * Production's, which may run in another environment) before it is opened. <code>awake
+         * </code> once the app answers with something other than a 5xx; until then the page asks
+         * again, so a person never lands on the <code>502</code> a cold start may answer. Nothing
+         * is written: the request is the one a browser would send. The app is read as the caller
+         * may read it: one they may not read is <code>unreadable</code>, never knocked on.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -632,12 +629,11 @@ public final class YggdrasilAsync {
 
         /**
          * One attempt to wake an app of the organization (a Preview's, or Staging's or
-         * Production's, which may run in another harbor) before it is opened: one request to the
-         * address the operator reported for it, which wakes a Preview asleep. <code>awake</code>
-         * once the app answers with something other than a 5xx; until then the page asks again, so
-         * a person never lands on the <code>502</code> a cold start may answer. Nothing is written:
-         * the request is the one a browser would send. The app is read as the caller may read it:
-         * one they may not read is <code>unreadable</code>, never knocked on.
+         * Production's, which may run in another environment) before it is opened. <code>awake
+         * </code> once the app answers with something other than a 5xx; until then the page asks
+         * again, so a person never lands on the <code>502</code> a cold start may answer. Nothing
+         * is written: the request is the one a browser would send. The app is read as the caller
+         * may read it: one they may not read is <code>unreadable</code>, never knocked on.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter

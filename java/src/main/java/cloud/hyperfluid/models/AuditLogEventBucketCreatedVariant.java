@@ -18,9 +18,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A bucket was created through the console's REST door or s0's delegated <code>CreateBucket</code>,
- * with the options it was created with (versioning, tag keys, lifecycle rule ids, Object Lock).
- * Written once the creation succeeded; never for one rolled back.
+ * A bucket was created, through the console or the S3 endpoint, with the options it was created
+ * with (versioning, tag keys, lifecycle rule ids, Object Lock). Written once the creation
+ * succeeded; never for one rolled back.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

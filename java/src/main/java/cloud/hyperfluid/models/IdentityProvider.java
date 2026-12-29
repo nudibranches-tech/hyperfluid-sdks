@@ -20,8 +20,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A brokered identity provider as returned to API callers. The client secret is deliberately absent
- * — it is write-only and lives only in Keycloak.
+ * A brokered identity provider as returned to API callers. The client secret is write-only and
+ * never returned.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -109,7 +109,7 @@ public final class IdentityProvider {
     }
 
     /**
-     * Stable identifier and Keycloak alias (e.g. <code>github</code>).
+     * Stable identifier of the provider (e.g. <code>github</code>).
      *
      * @return the value, never null
      */
@@ -288,7 +288,7 @@ public final class IdentityProvider {
         private Builder() {}
 
         /**
-         * Stable identifier and Keycloak alias (e.g. <code>github</code>).
+         * Stable identifier of the provider (e.g. <code>github</code>).
          *
          * @param alias the value
          * @return this builder

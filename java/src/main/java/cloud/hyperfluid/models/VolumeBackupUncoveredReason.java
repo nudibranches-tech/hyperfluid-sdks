@@ -11,7 +11,7 @@ import java.util.Objects;
 
 /**
  * Why a volume is not backed up, in the tenant's terms: every reason the platform has to fix is
- * <code>PausedByPlatform</code>, so no operator detail (classes, repositories) leaks.
+ * <code>PausedByPlatform</code>.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

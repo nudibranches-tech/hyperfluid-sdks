@@ -24,10 +24,6 @@ import java.util.Optional;
 /**
  * One selector, matching a query against a group.
  *
- * <p>Every criterion is optional and they combine with AND. A selector with no criterion at all
- * matches everything, which is what makes the catch-all work — and why a user-authored one would
- * swallow every selector after it.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

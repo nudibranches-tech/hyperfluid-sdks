@@ -35,26 +35,9 @@ public final class IcebergDeleteTableAsync {
     }
 
     /**
-     * Drops an Iceberg table and removes every trace of it the console owns: the Trino table
-     * itself, the declarative <code>TrinoTable</code> CRD (when the table was declared rather than
-     * ad-hoc) and the DB metadata row.
+     * Drops an Iceberg table and its declaration.
      *
-     * <p>Addressed by <code>(schema_name, table_name)</code> rather than a UUID because the list
-     * endpoint synthesizes rows for CRD-declared tables that have no DB row yet — those carry a nil
-     * id and would be undeletable by id.
-     *
-     * <p>The <code>DROP TABLE</code> runs first, as the user, so Trino/OPA enforce the caller's own
-     * privileges and a permission failure aborts before anything is unwound. The CRD is
-     * force-removed afterwards: its finalizer only drops the table when <code>reclaimPolicy: Delete
-     * </code>, and the table is already gone by then either way.
-     *
-     * <p>That ordering is deliberate but not atomic: if the CRD removal fails after the DROP
-     * succeeded, the declaration outlives the table and the operator's drift reconciler recreates
-     * it *empty* within one <code>DRIFT_CHECK_INTERVAL</code>. The error message says so, because
-     * the user has to delete the <code>TrinoTable</code> object to make it stick. The reverse order
-     * would be worse: a caller whom OPA then refuses would have stripped the declaration off a
-     * table that is still standing, turning a governed table into an unmanaged one without ever
-     * holding the privilege to drop it.
+     * <p>Runs with the caller's own privileges: a refused drop changes nothing.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param schemaName the {@code schema_name} path parameter
@@ -68,26 +51,9 @@ public final class IcebergDeleteTableAsync {
     }
 
     /**
-     * Drops an Iceberg table and removes every trace of it the console owns: the Trino table
-     * itself, the declarative <code>TrinoTable</code> CRD (when the table was declared rather than
-     * ad-hoc) and the DB metadata row.
+     * Drops an Iceberg table and its declaration.
      *
-     * <p>Addressed by <code>(schema_name, table_name)</code> rather than a UUID because the list
-     * endpoint synthesizes rows for CRD-declared tables that have no DB row yet — those carry a nil
-     * id and would be undeletable by id.
-     *
-     * <p>The <code>DROP TABLE</code> runs first, as the user, so Trino/OPA enforce the caller's own
-     * privileges and a permission failure aborts before anything is unwound. The CRD is
-     * force-removed afterwards: its finalizer only drops the table when <code>reclaimPolicy: Delete
-     * </code>, and the table is already gone by then either way.
-     *
-     * <p>That ordering is deliberate but not atomic: if the CRD removal fails after the DROP
-     * succeeded, the declaration outlives the table and the operator's drift reconciler recreates
-     * it *empty* within one <code>DRIFT_CHECK_INTERVAL</code>. The error message says so, because
-     * the user has to delete the <code>TrinoTable</code> object to make it stick. The reverse order
-     * would be worse: a caller whom OPA then refuses would have stripped the declaration off a
-     * table that is still standing, turning a governed table into an unmanaged one without ever
-     * holding the privilege to drop it.
+     * <p>Runs with the caller's own privileges: a refused drop changes nothing.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param schemaName the {@code schema_name} path parameter
@@ -110,26 +76,9 @@ public final class IcebergDeleteTableAsync {
         private WithRawResponse() {}
 
         /**
-         * Drops an Iceberg table and removes every trace of it the console owns: the Trino table
-         * itself, the declarative <code>TrinoTable</code> CRD (when the table was declared rather
-         * than ad-hoc) and the DB metadata row.
+         * Drops an Iceberg table and its declaration.
          *
-         * <p>Addressed by <code>(schema_name, table_name)</code> rather than a UUID because the
-         * list endpoint synthesizes rows for CRD-declared tables that have no DB row yet — those
-         * carry a nil id and would be undeletable by id.
-         *
-         * <p>The <code>DROP TABLE</code> runs first, as the user, so Trino/OPA enforce the caller's
-         * own privileges and a permission failure aborts before anything is unwound. The CRD is
-         * force-removed afterwards: its finalizer only drops the table when <code>
-         * reclaimPolicy: Delete</code>, and the table is already gone by then either way.
-         *
-         * <p>That ordering is deliberate but not atomic: if the CRD removal fails after the DROP
-         * succeeded, the declaration outlives the table and the operator's drift reconciler
-         * recreates it *empty* within one <code>DRIFT_CHECK_INTERVAL</code>. The error message says
-         * so, because the user has to delete the <code>TrinoTable</code> object to make it stick.
-         * The reverse order would be worse: a caller whom OPA then refuses would have stripped the
-         * declaration off a table that is still standing, turning a governed table into an
-         * unmanaged one without ever holding the privilege to drop it.
+         * <p>Runs with the caller's own privileges: a refused drop changes nothing.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param schemaName the {@code schema_name} path parameter
@@ -143,26 +92,9 @@ public final class IcebergDeleteTableAsync {
         }
 
         /**
-         * Drops an Iceberg table and removes every trace of it the console owns: the Trino table
-         * itself, the declarative <code>TrinoTable</code> CRD (when the table was declared rather
-         * than ad-hoc) and the DB metadata row.
+         * Drops an Iceberg table and its declaration.
          *
-         * <p>Addressed by <code>(schema_name, table_name)</code> rather than a UUID because the
-         * list endpoint synthesizes rows for CRD-declared tables that have no DB row yet — those
-         * carry a nil id and would be undeletable by id.
-         *
-         * <p>The <code>DROP TABLE</code> runs first, as the user, so Trino/OPA enforce the caller's
-         * own privileges and a permission failure aborts before anything is unwound. The CRD is
-         * force-removed afterwards: its finalizer only drops the table when <code>
-         * reclaimPolicy: Delete</code>, and the table is already gone by then either way.
-         *
-         * <p>That ordering is deliberate but not atomic: if the CRD removal fails after the DROP
-         * succeeded, the declaration outlives the table and the operator's drift reconciler
-         * recreates it *empty* within one <code>DRIFT_CHECK_INTERVAL</code>. The error message says
-         * so, because the user has to delete the <code>TrinoTable</code> object to make it stick.
-         * The reverse order would be worse: a caller whom OPA then refuses would have stripped the
-         * declaration off a table that is still standing, turning a governed table into an
-         * unmanaged one without ever holding the privilege to drop it.
+         * <p>Runs with the caller's own privileges: a refused drop changes nothing.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param schemaName the {@code schema_name} path parameter

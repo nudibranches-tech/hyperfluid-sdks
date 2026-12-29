@@ -43,7 +43,7 @@ public final class DashboardsListOptions {
     }
 
     /**
-     * Only dashboards attached to this Container App (issue #4727).
+     * Only dashboards attached to this Container App.
      *
      * @return the value, empty when unset
      */
@@ -80,7 +80,7 @@ public final class DashboardsListOptions {
         private Builder() {}
 
         /**
-         * Only dashboards attached to this Container App (issue #4727).
+         * Only dashboards attached to this Container App.
          *
          * @param containerAppId the value, null to leave it out
          * @return this builder

@@ -117,7 +117,7 @@ public final class InitContainerResponse {
     }
 
     /**
-     * <code>None</code> when this init container follows the app's own image.
+     * Absent when this init container follows the app's own image.
      *
      * @return the value, empty when unset or null
      */
@@ -298,7 +298,7 @@ public final class InitContainerResponse {
         }
 
         /**
-         * <code>None</code> when this init container follows the app's own image.
+         * Absent when this init container follows the app's own image.
          *
          * @param imageRepository the value, null to send an explicit {@code null}
          * @return this builder

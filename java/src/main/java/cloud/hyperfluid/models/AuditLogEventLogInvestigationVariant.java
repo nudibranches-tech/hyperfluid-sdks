@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A log investigation run was started, ended, deleted or purged, or called the model (ADR-0080).
- * Ids and counts only.
+ * A log investigation run was started, ended, deleted or purged, or called the model. Ids and
+ * counts only.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -22,12 +22,6 @@ import java.util.Optional;
 /**
  * Result of an interactive image-pull credential test.
  *
- * <p>The endpoint always returns <code>200 OK</code> on a completed test — <code>ok</code>
- * discriminates between a successful manifest probe and a structured registry-side failure.
- * Surfacing failures as part of a single response shape (rather than a 4xx with a different body)
- * keeps the generated OpenAPI client typed and lets the UI branch on <code>reason</code> without
- * piggy-backing on HTTP status codes.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

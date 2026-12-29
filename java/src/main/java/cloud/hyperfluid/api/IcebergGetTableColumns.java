@@ -43,10 +43,9 @@ public final class IcebergGetTableColumns {
     }
 
     /**
-     * Returns the live column definitions for a Trino table, formatted so the "Adopt as CRD" UI
-     * flow can prefill its editor and POST straight into the structured <code>create_table</code>
-     * endpoint. Lives separately from <code>get_tables</code> so the expensive per-column
-     * introspection isn't paid on every list refresh.
+     * Returns the live column definitions of a table.
+     *
+     * <p>The answer has the shape the create-table endpoint takes.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param schemaName the {@code schema_name} path parameter
@@ -60,10 +59,9 @@ public final class IcebergGetTableColumns {
     }
 
     /**
-     * Returns the live column definitions for a Trino table, formatted so the "Adopt as CRD" UI
-     * flow can prefill its editor and POST straight into the structured <code>create_table</code>
-     * endpoint. Lives separately from <code>get_tables</code> so the expensive per-column
-     * introspection isn't paid on every list refresh.
+     * Returns the live column definitions of a table.
+     *
+     * <p>The answer has the shape the create-table endpoint takes.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param schemaName the {@code schema_name} path parameter
@@ -118,10 +116,9 @@ public final class IcebergGetTableColumns {
         private WithRawResponse() {}
 
         /**
-         * Returns the live column definitions for a Trino table, formatted so the "Adopt as CRD" UI
-         * flow can prefill its editor and POST straight into the structured <code>create_table
-         * </code> endpoint. Lives separately from <code>get_tables</code> so the expensive
-         * per-column introspection isn't paid on every list refresh.
+         * Returns the live column definitions of a table.
+         *
+         * <p>The answer has the shape the create-table endpoint takes.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param schemaName the {@code schema_name} path parameter
@@ -138,10 +135,9 @@ public final class IcebergGetTableColumns {
         }
 
         /**
-         * Returns the live column definitions for a Trino table, formatted so the "Adopt as CRD" UI
-         * flow can prefill its editor and POST straight into the structured <code>create_table
-         * </code> endpoint. Lives separately from <code>get_tables</code> so the expensive
-         * per-column introspection isn't paid on every list refresh.
+         * Returns the live column definitions of a table.
+         *
+         * <p>The answer has the shape the create-table endpoint takes.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param schemaName the {@code schema_name} path parameter

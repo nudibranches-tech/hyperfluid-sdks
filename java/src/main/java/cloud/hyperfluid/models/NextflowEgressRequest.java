@@ -22,8 +22,8 @@ import java.util.Optional;
 
 /**
  * Egress an environment's head and tasks are granted **on top of** the fixed platform baseline
- * (DNS, the API server, the object store, the platform pipeline-source list). The baseline is not
- * editable and never appears here.
+ * (DNS, the API server, the object store): the egress lists of the environment to attach. No host
+ * is named here.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -37,16 +37,12 @@ public final class NextflowEgressRequest {
     @JsonProperty("allowlists")
     private List<String> allowlists;
 
-    @JsonProperty("fqdns")
-    private List<String> fqdns;
-
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private NextflowEgressRequest() {}
 
     private NextflowEgressRequest(Builder builder) {
         this.allowlists = Utils.copyList(builder.allowlists);
-        this.fqdns = Utils.copyList(builder.fqdns);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -67,28 +63,17 @@ public final class NextflowEgressRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.allowlists = Utils.mutableList(allowlists);
-        builder.fqdns = Utils.mutableList(fqdns);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * Names of the harbor's egress allow-lists to attach.
+     * Names of the environment's egress lists to attach.
      *
      * @return the value, empty when unset
      */
     public Optional<List<String>> allowlists() {
         return Optional.ofNullable(allowlists);
-    }
-
-    /**
-     * Public FQDNs the head and tasks may reach on 443 (<code>example.com</code>, <code>
-     * *.example.org</code>). No IP literals, no bare wildcards.
-     *
-     * @return the value, empty when unset
-     */
-    public Optional<List<String>> fqdns() {
-        return Optional.ofNullable(fqdns);
     }
 
     /**
@@ -120,13 +105,12 @@ public final class NextflowEgressRequest {
         }
         NextflowEgressRequest that = (NextflowEgressRequest) o;
         return Objects.equals(allowlists, that.allowlists)
-                && Objects.equals(fqdns, that.fqdns)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(allowlists, fqdns, additionalProperties);
+        return Objects.hash(allowlists, additionalProperties);
     }
 
     @Override
@@ -134,8 +118,6 @@ public final class NextflowEgressRequest {
         return "NextflowEgressRequest{"
                 + "allowlists="
                 + allowlists
-                + ", fqdns="
-                + fqdns
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -144,13 +126,12 @@ public final class NextflowEgressRequest {
     /** Builds {@link NextflowEgressRequest}. */
     public static final class Builder {
         private List<String> allowlists;
-        private List<String> fqdns;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * Names of the harbor's egress allow-lists to attach.
+         * Names of the environment's egress lists to attach.
          *
          * @param allowlists the value
          * @return this builder
@@ -171,32 +152,6 @@ public final class NextflowEgressRequest {
                 this.allowlists = new ArrayList<>();
             }
             this.allowlists.add(item);
-            return this;
-        }
-
-        /**
-         * Public FQDNs the head and tasks may reach on 443 (<code>example.com</code>, <code>
-         * *.example.org</code>). No IP literals, no bare wildcards.
-         *
-         * @param fqdns the value
-         * @return this builder
-         */
-        public Builder fqdns(List<String> fqdns) {
-            this.fqdns = Utils.mutableList(fqdns);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code fqdns}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addFqdnsItem(String item) {
-            if (this.fqdns == null) {
-                this.fqdns = new ArrayList<>();
-            }
-            this.fqdns.add(item);
             return this;
         }
 

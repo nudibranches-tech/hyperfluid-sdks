@@ -128,8 +128,8 @@ public final class RequirementsTally {
     }
 
     /**
-     * Examples with a passing test in the release's Build (W1-C binds tests to Examples; absent
-     * until then).
+     * Examples with a passing test in the release's Build. Absent when the tests are not tied to
+     * Examples.
      *
      * @return the value, empty when unset or null
      */
@@ -259,8 +259,8 @@ public final class RequirementsTally {
         }
 
         /**
-         * Examples with a passing test in the release's Build (W1-C binds tests to Examples; absent
-         * until then).
+         * Examples with a passing test in the release's Build. Absent when the tests are not tied
+         * to Examples.
          *
          * @param passingTests the value, null to send an explicit {@code null}
          * @return this builder

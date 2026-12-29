@@ -18,6 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -32,7 +33,8 @@ public final class ArchiveImportRequest {
     private JsonField<DedupingStrategy> dedupingStrategy = JsonField.missing();
 
     @JsonProperty("destination_bucket_name")
-    private String destinationBucketName;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> destinationBucketName = JsonField.missing();
 
     @JsonProperty("file_path")
     private String filePath;
@@ -40,6 +42,10 @@ public final class ArchiveImportRequest {
     @JsonProperty("prefix")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> prefix = JsonField.missing();
+
+    @JsonProperty("upload_operation_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> uploadOperationId = JsonField.missing();
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -50,6 +56,7 @@ public final class ArchiveImportRequest {
         this.destinationBucketName = builder.destinationBucketName;
         this.filePath = builder.filePath;
         this.prefix = builder.prefix;
+        this.uploadOperationId = builder.uploadOperationId;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -73,6 +80,7 @@ public final class ArchiveImportRequest {
         builder.destinationBucketName = destinationBucketName;
         builder.filePath = filePath;
         builder.prefix = prefix;
+        builder.uploadOperationId = uploadOperationId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -87,12 +95,12 @@ public final class ArchiveImportRequest {
     }
 
     /**
-     * Staging bucket the archive was uploaded to (from prepare).
+     * Staging bucket the archive was uploaded to (from prepare); absent for a transit upload.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String destinationBucketName() {
-        return Utils.required(destinationBucketName, "destination_bucket_name");
+    public Optional<String> destinationBucketName() {
+        return destinationBucketName.asOptional();
     }
 
     /**
@@ -111,6 +119,15 @@ public final class ArchiveImportRequest {
      */
     public Optional<String> prefix() {
         return prefix.asOptional();
+    }
+
+    /**
+     * The transit upload reservation prepare returned; required for transit.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> uploadOperationId() {
+        return uploadOperationId.asOptional();
     }
 
     /**
@@ -145,13 +162,19 @@ public final class ArchiveImportRequest {
                 && Objects.equals(destinationBucketName, that.destinationBucketName)
                 && Objects.equals(filePath, that.filePath)
                 && Objects.equals(prefix, that.prefix)
+                && Objects.equals(uploadOperationId, that.uploadOperationId)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                dedupingStrategy, destinationBucketName, filePath, prefix, additionalProperties);
+                dedupingStrategy,
+                destinationBucketName,
+                filePath,
+                prefix,
+                uploadOperationId,
+                additionalProperties);
     }
 
     @Override
@@ -165,6 +188,8 @@ public final class ArchiveImportRequest {
                 + filePath
                 + ", prefix="
                 + prefix
+                + ", uploadOperationId="
+                + uploadOperationId
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -173,9 +198,10 @@ public final class ArchiveImportRequest {
     /** Builds {@link ArchiveImportRequest}. */
     public static final class Builder {
         private JsonField<DedupingStrategy> dedupingStrategy = JsonField.missing();
-        private String destinationBucketName;
+        private JsonField<String> destinationBucketName = JsonField.missing();
         private String filePath;
         private JsonField<String> prefix = JsonField.missing();
+        private JsonField<UUID> uploadOperationId = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -192,13 +218,13 @@ public final class ArchiveImportRequest {
         }
 
         /**
-         * Staging bucket the archive was uploaded to (from prepare).
+         * Staging bucket the archive was uploaded to (from prepare); absent for a transit upload.
          *
-         * @param destinationBucketName the value
+         * @param destinationBucketName the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder destinationBucketName(String destinationBucketName) {
-            this.destinationBucketName = destinationBucketName;
+            this.destinationBucketName = JsonField.ofNullable(destinationBucketName);
             return this;
         }
 
@@ -221,6 +247,17 @@ public final class ArchiveImportRequest {
          */
         public Builder prefix(String prefix) {
             this.prefix = JsonField.ofNullable(prefix);
+            return this;
+        }
+
+        /**
+         * The transit upload reservation prepare returned; required for transit.
+         *
+         * @param uploadOperationId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder uploadOperationId(UUID uploadOperationId) {
+            this.uploadOperationId = JsonField.ofNullable(uploadOperationId);
             return this;
         }
 
@@ -265,7 +302,6 @@ public final class ArchiveImportRequest {
          * @throws IllegalStateException when a required property is not set
          */
         public ArchiveImportRequest build() {
-            Utils.checkRequired(destinationBucketName, "destination_bucket_name");
             Utils.checkRequired(filePath, "file_path");
             return new ArchiveImportRequest(this);
         }

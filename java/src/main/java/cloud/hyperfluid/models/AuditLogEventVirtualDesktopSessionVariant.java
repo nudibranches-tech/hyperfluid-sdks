@@ -18,9 +18,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A step of a virtual desktop session (ADR-0078): its authorization, its start and end on the
- * gateway, or a break-glass use of the VNC console of someone else's desktop. Never carries a
- * credential or a token.
+ * A step of a virtual desktop session: its authorization, its start and end on the gateway, or a
+ * break-glass use of the VNC console of someone else's desktop. Never carries a credential or a
+ * token.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

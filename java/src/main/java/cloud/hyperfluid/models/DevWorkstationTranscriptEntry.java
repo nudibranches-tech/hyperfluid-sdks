@@ -81,7 +81,7 @@ public final class DevWorkstationTranscriptEntry {
     }
 
     /**
-     * Keycloak subject of the person who did this.
+     * Identity subject of the person who did this.
      *
      * @return the value, never null
      */
@@ -183,7 +183,7 @@ public final class DevWorkstationTranscriptEntry {
         private Builder() {}
 
         /**
-         * Keycloak subject of the person who did this.
+         * Identity subject of the person who did this.
          *
          * @param actor the value
          * @return this builder

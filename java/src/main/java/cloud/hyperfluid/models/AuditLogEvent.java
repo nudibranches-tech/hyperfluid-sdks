@@ -127,6 +127,9 @@ import java.util.Objects;
     @JsonSubTypes.Type(
             value = AuditLogEvent.VirtualMachineChange.class,
             name = "virtual_machine_change"),
+    @JsonSubTypes.Type(value = AuditLogEvent.ArchiveTransfer.class, name = "archive_transfer"),
+    @JsonSubTypes.Type(value = AuditLogEvent.BucketObjectsCopy.class, name = "bucket_objects_copy"),
+    @JsonSubTypes.Type(value = AuditLogEvent.BucketObjectsMove.class, name = "bucket_objects_move"),
     @JsonSubTypes.Type(value = AuditLogEvent.PortForward.class, name = "port_forward"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.PlatformUplinkEvent.class,
@@ -134,6 +137,7 @@ import java.util.Objects;
     @JsonSubTypes.Type(
             value = AuditLogEvent.ServiceAccountCredentialsIssued.class,
             name = "service_account_credentials_issued"),
+    @JsonSubTypes.Type(value = AuditLogEvent.KafkaDataPlane.class, name = "kafka_data_plane"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.RedTeamRepositoryRegistered.class,
             name = "red_team_repository_registered"),
@@ -210,6 +214,21 @@ import java.util.Objects;
             name = "sftp_account_updated"),
     @JsonSubTypes.Type(value = AuditLogEvent.SftpKeyAdded.class, name = "sftp_key_added"),
     @JsonSubTypes.Type(value = AuditLogEvent.SftpKeyRevoked.class, name = "sftp_key_revoked"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ManagedPostgresqlIdentityLoginEnrolled.class,
+            name = "managed_postgresql_identity_login_enrolled"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ManagedPostgresqlIdentityLoginUnenrolled.class,
+            name = "managed_postgresql_identity_login_unenrolled"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ManagedPostgresqlIdentityRolePasswordCleared.class,
+            name = "managed_postgresql_identity_role_password_cleared"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ManagedPostgresqlTemporaryPasswordIssued.class,
+            name = "managed_postgresql_temporary_password_issued"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ManagedPostgresqlTemporaryPasswordRevoked.class,
+            name = "managed_postgresql_temporary_password_revoked"),
     @JsonSubTypes.Type(value = AuditLogEvent.YggdrasilProcess.class, name = "yggdrasil_process"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.VirtualDesktopSession.class,
@@ -217,6 +236,12 @@ import java.util.Objects;
     @JsonSubTypes.Type(
             value = AuditLogEvent.VirtualDesktopTransport.class,
             name = "virtual_desktop_transport"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.VirtualDesktopChannelRules.class,
+            name = "virtual_desktop_channel_rules"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.VirtualDesktopChannel.class,
+            name = "virtual_desktop_channel"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.AccessRequestCreated.class,
             name = "access_request_created"),
@@ -310,9 +335,38 @@ import java.util.Objects;
             value = AuditLogEvent.ArgocdApplicationDeleted.class,
             name = "argocd_application_deleted"),
     @JsonSubTypes.Type(value = AuditLogEvent.McpToolCall.class, name = "mcp_tool_call"),
+    @JsonSubTypes.Type(value = AuditLogEvent.McpGatewayCall.class, name = "mcp_gateway_call"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.FederationPeerCall.class,
+            name = "federation_peer_call"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.SecurityRuleChanged.class,
-            name = "security_rule_changed")
+            name = "security_rule_changed"),
+    @JsonSubTypes.Type(value = AuditLogEvent.CveRuleChanged.class, name = "cve_rule_changed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.WorkloadVulnerabilitiesExported.class,
+            name = "workload_vulnerabilities_exported"),
+    @JsonSubTypes.Type(value = AuditLogEvent.McpServerChanged.class, name = "mcp_server_changed"),
+    @JsonSubTypes.Type(value = AuditLogEvent.TagsRewrite.class, name = "tags_rewrite"),
+    @JsonSubTypes.Type(value = AuditLogEvent.EgressListChanged.class, name = "egress_list_changed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.EgressItemReviewed.class,
+            name = "egress_item_reviewed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.EgressOrganizationListChanged.class,
+            name = "egress_organization_list_changed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.EgressEnvironmentListChanged.class,
+            name = "egress_environment_list_changed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.EgressOfferAccepted.class,
+            name = "egress_offer_accepted"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.EgressEntryExpiring.class,
+            name = "egress_entry_expiring"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.EgressEntryExpired.class,
+            name = "egress_entry_expired")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -1110,6 +1164,72 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code archive_transfer} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isArchiveTransfer() {
+        return this instanceof ArchiveTransfer;
+    }
+
+    /**
+     * This value as the {@code archive_transfer} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ArchiveTransfer asArchiveTransfer() {
+        if (this instanceof ArchiveTransfer) {
+            return (ArchiveTransfer) this;
+        }
+        throw new IllegalStateException("not the archive_transfer variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code bucket_objects_copy} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isBucketObjectsCopy() {
+        return this instanceof BucketObjectsCopy;
+    }
+
+    /**
+     * This value as the {@code bucket_objects_copy} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final BucketObjectsCopy asBucketObjectsCopy() {
+        if (this instanceof BucketObjectsCopy) {
+            return (BucketObjectsCopy) this;
+        }
+        throw new IllegalStateException("not the bucket_objects_copy variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code bucket_objects_move} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isBucketObjectsMove() {
+        return this instanceof BucketObjectsMove;
+    }
+
+    /**
+     * This value as the {@code bucket_objects_move} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final BucketObjectsMove asBucketObjectsMove() {
+        if (this instanceof BucketObjectsMove) {
+            return (BucketObjectsMove) this;
+        }
+        throw new IllegalStateException("not the bucket_objects_move variant: " + type());
+    }
+
+    /**
      * Whether this is the {@code port_forward} variant.
      *
      * @return whether it is
@@ -1174,6 +1294,28 @@ public abstract class AuditLogEvent {
         }
         throw new IllegalStateException(
                 "not the service_account_credentials_issued variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code kafka_data_plane} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isKafkaDataPlane() {
+        return this instanceof KafkaDataPlane;
+    }
+
+    /**
+     * This value as the {@code kafka_data_plane} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final KafkaDataPlane asKafkaDataPlane() {
+        if (this instanceof KafkaDataPlane) {
+            return (KafkaDataPlane) this;
+        }
+        throw new IllegalStateException("not the kafka_data_plane variant: " + type());
     }
 
     /**
@@ -1801,6 +1943,125 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code managed_postgresql_identity_login_enrolled} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isManagedPostgresqlIdentityLoginEnrolled() {
+        return this instanceof ManagedPostgresqlIdentityLoginEnrolled;
+    }
+
+    /**
+     * This value as the {@code managed_postgresql_identity_login_enrolled} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ManagedPostgresqlIdentityLoginEnrolled asManagedPostgresqlIdentityLoginEnrolled() {
+        if (this instanceof ManagedPostgresqlIdentityLoginEnrolled) {
+            return (ManagedPostgresqlIdentityLoginEnrolled) this;
+        }
+        throw new IllegalStateException(
+                "not the managed_postgresql_identity_login_enrolled variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code managed_postgresql_identity_login_unenrolled} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isManagedPostgresqlIdentityLoginUnenrolled() {
+        return this instanceof ManagedPostgresqlIdentityLoginUnenrolled;
+    }
+
+    /**
+     * This value as the {@code managed_postgresql_identity_login_unenrolled} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ManagedPostgresqlIdentityLoginUnenrolled
+            asManagedPostgresqlIdentityLoginUnenrolled() {
+        if (this instanceof ManagedPostgresqlIdentityLoginUnenrolled) {
+            return (ManagedPostgresqlIdentityLoginUnenrolled) this;
+        }
+        throw new IllegalStateException(
+                "not the managed_postgresql_identity_login_unenrolled variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code managed_postgresql_identity_role_password_cleared} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isManagedPostgresqlIdentityRolePasswordCleared() {
+        return this instanceof ManagedPostgresqlIdentityRolePasswordCleared;
+    }
+
+    /**
+     * This value as the {@code managed_postgresql_identity_role_password_cleared} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ManagedPostgresqlIdentityRolePasswordCleared
+            asManagedPostgresqlIdentityRolePasswordCleared() {
+        if (this instanceof ManagedPostgresqlIdentityRolePasswordCleared) {
+            return (ManagedPostgresqlIdentityRolePasswordCleared) this;
+        }
+        throw new IllegalStateException(
+                "not the managed_postgresql_identity_role_password_cleared variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code managed_postgresql_temporary_password_issued} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isManagedPostgresqlTemporaryPasswordIssued() {
+        return this instanceof ManagedPostgresqlTemporaryPasswordIssued;
+    }
+
+    /**
+     * This value as the {@code managed_postgresql_temporary_password_issued} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ManagedPostgresqlTemporaryPasswordIssued
+            asManagedPostgresqlTemporaryPasswordIssued() {
+        if (this instanceof ManagedPostgresqlTemporaryPasswordIssued) {
+            return (ManagedPostgresqlTemporaryPasswordIssued) this;
+        }
+        throw new IllegalStateException(
+                "not the managed_postgresql_temporary_password_issued variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code managed_postgresql_temporary_password_revoked} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isManagedPostgresqlTemporaryPasswordRevoked() {
+        return this instanceof ManagedPostgresqlTemporaryPasswordRevoked;
+    }
+
+    /**
+     * This value as the {@code managed_postgresql_temporary_password_revoked} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ManagedPostgresqlTemporaryPasswordRevoked
+            asManagedPostgresqlTemporaryPasswordRevoked() {
+        if (this instanceof ManagedPostgresqlTemporaryPasswordRevoked) {
+            return (ManagedPostgresqlTemporaryPasswordRevoked) this;
+        }
+        throw new IllegalStateException(
+                "not the managed_postgresql_temporary_password_revoked variant: " + type());
+    }
+
+    /**
      * Whether this is the {@code yggdrasil_process} variant.
      *
      * @return whether it is
@@ -1864,6 +2125,50 @@ public abstract class AuditLogEvent {
             return (VirtualDesktopTransport) this;
         }
         throw new IllegalStateException("not the virtual_desktop_transport variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code virtual_desktop_channel_rules} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isVirtualDesktopChannelRules() {
+        return this instanceof VirtualDesktopChannelRules;
+    }
+
+    /**
+     * This value as the {@code virtual_desktop_channel_rules} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final VirtualDesktopChannelRules asVirtualDesktopChannelRules() {
+        if (this instanceof VirtualDesktopChannelRules) {
+            return (VirtualDesktopChannelRules) this;
+        }
+        throw new IllegalStateException("not the virtual_desktop_channel_rules variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code virtual_desktop_channel} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isVirtualDesktopChannel() {
+        return this instanceof VirtualDesktopChannel;
+    }
+
+    /**
+     * This value as the {@code virtual_desktop_channel} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final VirtualDesktopChannel asVirtualDesktopChannel() {
+        if (this instanceof VirtualDesktopChannel) {
+            return (VirtualDesktopChannel) this;
+        }
+        throw new IllegalStateException("not the virtual_desktop_channel variant: " + type());
     }
 
     /**
@@ -2599,6 +2904,50 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code mcp_gateway_call} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isMcpGatewayCall() {
+        return this instanceof McpGatewayCall;
+    }
+
+    /**
+     * This value as the {@code mcp_gateway_call} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final McpGatewayCall asMcpGatewayCall() {
+        if (this instanceof McpGatewayCall) {
+            return (McpGatewayCall) this;
+        }
+        throw new IllegalStateException("not the mcp_gateway_call variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code federation_peer_call} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isFederationPeerCall() {
+        return this instanceof FederationPeerCall;
+    }
+
+    /**
+     * This value as the {@code federation_peer_call} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final FederationPeerCall asFederationPeerCall() {
+        if (this instanceof FederationPeerCall) {
+            return (FederationPeerCall) this;
+        }
+        throw new IllegalStateException("not the federation_peer_call variant: " + type());
+    }
+
+    /**
      * Whether this is the {@code security_rule_changed} variant.
      *
      * @return whether it is
@@ -2618,6 +2967,251 @@ public abstract class AuditLogEvent {
             return (SecurityRuleChanged) this;
         }
         throw new IllegalStateException("not the security_rule_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code cve_rule_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isCveRuleChanged() {
+        return this instanceof CveRuleChanged;
+    }
+
+    /**
+     * This value as the {@code cve_rule_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final CveRuleChanged asCveRuleChanged() {
+        if (this instanceof CveRuleChanged) {
+            return (CveRuleChanged) this;
+        }
+        throw new IllegalStateException("not the cve_rule_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code workload_vulnerabilities_exported} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isWorkloadVulnerabilitiesExported() {
+        return this instanceof WorkloadVulnerabilitiesExported;
+    }
+
+    /**
+     * This value as the {@code workload_vulnerabilities_exported} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final WorkloadVulnerabilitiesExported asWorkloadVulnerabilitiesExported() {
+        if (this instanceof WorkloadVulnerabilitiesExported) {
+            return (WorkloadVulnerabilitiesExported) this;
+        }
+        throw new IllegalStateException(
+                "not the workload_vulnerabilities_exported variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code mcp_server_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isMcpServerChanged() {
+        return this instanceof McpServerChanged;
+    }
+
+    /**
+     * This value as the {@code mcp_server_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final McpServerChanged asMcpServerChanged() {
+        if (this instanceof McpServerChanged) {
+            return (McpServerChanged) this;
+        }
+        throw new IllegalStateException("not the mcp_server_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code tags_rewrite} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isTagsRewrite() {
+        return this instanceof TagsRewrite;
+    }
+
+    /**
+     * This value as the {@code tags_rewrite} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final TagsRewrite asTagsRewrite() {
+        if (this instanceof TagsRewrite) {
+            return (TagsRewrite) this;
+        }
+        throw new IllegalStateException("not the tags_rewrite variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code egress_list_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isEgressListChanged() {
+        return this instanceof EgressListChanged;
+    }
+
+    /**
+     * This value as the {@code egress_list_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final EgressListChanged asEgressListChanged() {
+        if (this instanceof EgressListChanged) {
+            return (EgressListChanged) this;
+        }
+        throw new IllegalStateException("not the egress_list_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code egress_item_reviewed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isEgressItemReviewed() {
+        return this instanceof EgressItemReviewed;
+    }
+
+    /**
+     * This value as the {@code egress_item_reviewed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final EgressItemReviewed asEgressItemReviewed() {
+        if (this instanceof EgressItemReviewed) {
+            return (EgressItemReviewed) this;
+        }
+        throw new IllegalStateException("not the egress_item_reviewed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code egress_organization_list_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isEgressOrganizationListChanged() {
+        return this instanceof EgressOrganizationListChanged;
+    }
+
+    /**
+     * This value as the {@code egress_organization_list_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final EgressOrganizationListChanged asEgressOrganizationListChanged() {
+        if (this instanceof EgressOrganizationListChanged) {
+            return (EgressOrganizationListChanged) this;
+        }
+        throw new IllegalStateException(
+                "not the egress_organization_list_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code egress_environment_list_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isEgressEnvironmentListChanged() {
+        return this instanceof EgressEnvironmentListChanged;
+    }
+
+    /**
+     * This value as the {@code egress_environment_list_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final EgressEnvironmentListChanged asEgressEnvironmentListChanged() {
+        if (this instanceof EgressEnvironmentListChanged) {
+            return (EgressEnvironmentListChanged) this;
+        }
+        throw new IllegalStateException(
+                "not the egress_environment_list_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code egress_offer_accepted} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isEgressOfferAccepted() {
+        return this instanceof EgressOfferAccepted;
+    }
+
+    /**
+     * This value as the {@code egress_offer_accepted} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final EgressOfferAccepted asEgressOfferAccepted() {
+        if (this instanceof EgressOfferAccepted) {
+            return (EgressOfferAccepted) this;
+        }
+        throw new IllegalStateException("not the egress_offer_accepted variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code egress_entry_expiring} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isEgressEntryExpiring() {
+        return this instanceof EgressEntryExpiring;
+    }
+
+    /**
+     * This value as the {@code egress_entry_expiring} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final EgressEntryExpiring asEgressEntryExpiring() {
+        if (this instanceof EgressEntryExpiring) {
+            return (EgressEntryExpiring) this;
+        }
+        throw new IllegalStateException("not the egress_entry_expiring variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code egress_entry_expired} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isEgressEntryExpired() {
+        return this instanceof EgressEntryExpired;
+    }
+
+    /**
+     * This value as the {@code egress_entry_expired} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final EgressEntryExpired asEgressEntryExpired() {
+        if (this instanceof EgressEntryExpired) {
+            return (EgressEntryExpired) this;
+        }
+        throw new IllegalStateException("not the egress_entry_expired variant: " + type());
     }
 
     /**
@@ -2943,6 +3537,30 @@ public abstract class AuditLogEvent {
         R visitVirtualMachineChange(AuditLogEventVirtualMachineChangeVariant value);
 
         /**
+         * Visits the {@code archive_transfer} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitArchiveTransfer(AuditLogEventArchiveTransferVariant value);
+
+        /**
+         * Visits the {@code bucket_objects_copy} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitBucketObjectsCopy(AuditLogEventBucketObjectsCopyVariant value);
+
+        /**
+         * Visits the {@code bucket_objects_move} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitBucketObjectsMove(AuditLogEventBucketObjectsMoveVariant value);
+
+        /**
          * Visits the {@code port_forward} variant.
          *
          * @param value the variant
@@ -2966,6 +3584,14 @@ public abstract class AuditLogEvent {
          */
         R visitServiceAccountCredentialsIssued(
                 AuditLogEventServiceAccountCredentialsIssuedVariant value);
+
+        /**
+         * Visits the {@code kafka_data_plane} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitKafkaDataPlane(AuditLogEventKafkaDataPlaneVariant value);
 
         /**
          * Visits the {@code red_team_repository_registered} variant.
@@ -3198,6 +3824,51 @@ public abstract class AuditLogEvent {
         R visitSftpKeyRevoked(AuditLogEventSftpKeyRevokedVariant value);
 
         /**
+         * Visits the {@code managed_postgresql_identity_login_enrolled} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitManagedPostgresqlIdentityLoginEnrolled(
+                AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant value);
+
+        /**
+         * Visits the {@code managed_postgresql_identity_login_unenrolled} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitManagedPostgresqlIdentityLoginUnenrolled(
+                AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant value);
+
+        /**
+         * Visits the {@code managed_postgresql_identity_role_password_cleared} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitManagedPostgresqlIdentityRolePasswordCleared(
+                AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant value);
+
+        /**
+         * Visits the {@code managed_postgresql_temporary_password_issued} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitManagedPostgresqlTemporaryPasswordIssued(
+                AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant value);
+
+        /**
+         * Visits the {@code managed_postgresql_temporary_password_revoked} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitManagedPostgresqlTemporaryPasswordRevoked(
+                AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant value);
+
+        /**
          * Visits the {@code yggdrasil_process} variant.
          *
          * @param value the variant
@@ -3220,6 +3891,22 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitVirtualDesktopTransport(AuditLogEventVirtualDesktopTransportVariant value);
+
+        /**
+         * Visits the {@code virtual_desktop_channel_rules} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitVirtualDesktopChannelRules(AuditLogEventVirtualDesktopChannelRulesVariant value);
+
+        /**
+         * Visits the {@code virtual_desktop_channel} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitVirtualDesktopChannel(AuditLogEventVirtualDesktopChannelVariant value);
 
         /**
          * Visits the {@code access_request_created} variant.
@@ -3490,12 +4177,118 @@ public abstract class AuditLogEvent {
         R visitMcpToolCall(AuditLogEventMcpToolCallVariant value);
 
         /**
+         * Visits the {@code mcp_gateway_call} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitMcpGatewayCall(AuditLogEventMcpGatewayCallVariant value);
+
+        /**
+         * Visits the {@code federation_peer_call} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitFederationPeerCall(AuditLogEventFederationPeerCallVariant value);
+
+        /**
          * Visits the {@code security_rule_changed} variant.
          *
          * @param value the variant
          * @return the result
          */
         R visitSecurityRuleChanged(AuditLogEventSecurityRuleChangedVariant value);
+
+        /**
+         * Visits the {@code cve_rule_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitCveRuleChanged(AuditLogEventCveRuleChangedVariant value);
+
+        /**
+         * Visits the {@code workload_vulnerabilities_exported} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitWorkloadVulnerabilitiesExported(
+                AuditLogEventWorkloadVulnerabilitiesExportedVariant value);
+
+        /**
+         * Visits the {@code mcp_server_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitMcpServerChanged(AuditLogEventMcpServerChangedVariant value);
+
+        /**
+         * Visits the {@code tags_rewrite} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitTagsRewrite(AuditLogEventTagsRewriteVariant value);
+
+        /**
+         * Visits the {@code egress_list_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitEgressListChanged(AuditLogEventEgressListChangedVariant value);
+
+        /**
+         * Visits the {@code egress_item_reviewed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitEgressItemReviewed(AuditLogEventEgressItemReviewedVariant value);
+
+        /**
+         * Visits the {@code egress_organization_list_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitEgressOrganizationListChanged(
+                AuditLogEventEgressOrganizationListChangedVariant value);
+
+        /**
+         * Visits the {@code egress_environment_list_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitEgressEnvironmentListChanged(AuditLogEventEgressEnvironmentListChangedVariant value);
+
+        /**
+         * Visits the {@code egress_offer_accepted} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitEgressOfferAccepted(AuditLogEventEgressOfferAcceptedVariant value);
+
+        /**
+         * Visits the {@code egress_entry_expiring} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitEgressEntryExpiring(AuditLogEventEgressEntryExpiringVariant value);
+
+        /**
+         * Visits the {@code egress_entry_expired} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitEgressEntryExpired(AuditLogEventEgressEntryExpiredVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -6031,6 +6824,219 @@ public abstract class AuditLogEvent {
         }
     }
 
+    /** The {@code archive_transfer} variant. */
+    @JsonTypeName("archive_transfer")
+    public static final class ArchiveTransfer extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventArchiveTransferVariant data;
+
+        private ArchiveTransfer() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ArchiveTransfer(AuditLogEventArchiveTransferVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ArchiveTransfer of(AuditLogEventArchiveTransferVariant data) {
+            return new ArchiveTransfer(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "archive_transfer";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventArchiveTransferVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ArchiveTransfer that = (ArchiveTransfer) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ArchiveTransfer{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitArchiveTransfer(data);
+        }
+    }
+
+    /** The {@code bucket_objects_copy} variant. */
+    @JsonTypeName("bucket_objects_copy")
+    public static final class BucketObjectsCopy extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventBucketObjectsCopyVariant data;
+
+        private BucketObjectsCopy() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public BucketObjectsCopy(AuditLogEventBucketObjectsCopyVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static BucketObjectsCopy of(AuditLogEventBucketObjectsCopyVariant data) {
+            return new BucketObjectsCopy(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "bucket_objects_copy";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventBucketObjectsCopyVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            BucketObjectsCopy that = (BucketObjectsCopy) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "BucketObjectsCopy{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitBucketObjectsCopy(data);
+        }
+    }
+
+    /** The {@code bucket_objects_move} variant. */
+    @JsonTypeName("bucket_objects_move")
+    public static final class BucketObjectsMove extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventBucketObjectsMoveVariant data;
+
+        private BucketObjectsMove() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public BucketObjectsMove(AuditLogEventBucketObjectsMoveVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static BucketObjectsMove of(AuditLogEventBucketObjectsMoveVariant data) {
+            return new BucketObjectsMove(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "bucket_objects_move";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventBucketObjectsMoveVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            BucketObjectsMove that = (BucketObjectsMove) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "BucketObjectsMove{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitBucketObjectsMove(data);
+        }
+    }
+
     /** The {@code port_forward} variant. */
     @JsonTypeName("port_forward")
     public static final class PortForward extends AuditLogEvent {
@@ -6243,6 +7249,77 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitServiceAccountCredentialsIssued(data);
+        }
+    }
+
+    /** The {@code kafka_data_plane} variant. */
+    @JsonTypeName("kafka_data_plane")
+    public static final class KafkaDataPlane extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventKafkaDataPlaneVariant data;
+
+        private KafkaDataPlane() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public KafkaDataPlane(AuditLogEventKafkaDataPlaneVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static KafkaDataPlane of(AuditLogEventKafkaDataPlaneVariant data) {
+            return new KafkaDataPlane(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "kafka_data_plane";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventKafkaDataPlaneVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            KafkaDataPlane that = (KafkaDataPlane) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "KafkaDataPlane{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitKafkaDataPlane(data);
         }
     }
 
@@ -8251,6 +9328,376 @@ public abstract class AuditLogEvent {
         }
     }
 
+    /** The {@code managed_postgresql_identity_login_enrolled} variant. */
+    @JsonTypeName("managed_postgresql_identity_login_enrolled")
+    public static final class ManagedPostgresqlIdentityLoginEnrolled extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant data;
+
+        private ManagedPostgresqlIdentityLoginEnrolled() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ManagedPostgresqlIdentityLoginEnrolled(
+                AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ManagedPostgresqlIdentityLoginEnrolled of(
+                AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant data) {
+            return new ManagedPostgresqlIdentityLoginEnrolled(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "managed_postgresql_identity_login_enrolled";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ManagedPostgresqlIdentityLoginEnrolled that =
+                    (ManagedPostgresqlIdentityLoginEnrolled) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ManagedPostgresqlIdentityLoginEnrolled{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitManagedPostgresqlIdentityLoginEnrolled(data);
+        }
+    }
+
+    /** The {@code managed_postgresql_identity_login_unenrolled} variant. */
+    @JsonTypeName("managed_postgresql_identity_login_unenrolled")
+    public static final class ManagedPostgresqlIdentityLoginUnenrolled extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant data;
+
+        private ManagedPostgresqlIdentityLoginUnenrolled() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ManagedPostgresqlIdentityLoginUnenrolled(
+                AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ManagedPostgresqlIdentityLoginUnenrolled of(
+                AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant data) {
+            return new ManagedPostgresqlIdentityLoginUnenrolled(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "managed_postgresql_identity_login_unenrolled";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ManagedPostgresqlIdentityLoginUnenrolled that =
+                    (ManagedPostgresqlIdentityLoginUnenrolled) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ManagedPostgresqlIdentityLoginUnenrolled{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitManagedPostgresqlIdentityLoginUnenrolled(data);
+        }
+    }
+
+    /** The {@code managed_postgresql_identity_role_password_cleared} variant. */
+    @JsonTypeName("managed_postgresql_identity_role_password_cleared")
+    public static final class ManagedPostgresqlIdentityRolePasswordCleared extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant data;
+
+        private ManagedPostgresqlIdentityRolePasswordCleared() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ManagedPostgresqlIdentityRolePasswordCleared(
+                AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ManagedPostgresqlIdentityRolePasswordCleared of(
+                AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant data) {
+            return new ManagedPostgresqlIdentityRolePasswordCleared(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "managed_postgresql_identity_role_password_cleared";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ManagedPostgresqlIdentityRolePasswordCleared that =
+                    (ManagedPostgresqlIdentityRolePasswordCleared) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ManagedPostgresqlIdentityRolePasswordCleared{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitManagedPostgresqlIdentityRolePasswordCleared(data);
+        }
+    }
+
+    /** The {@code managed_postgresql_temporary_password_issued} variant. */
+    @JsonTypeName("managed_postgresql_temporary_password_issued")
+    public static final class ManagedPostgresqlTemporaryPasswordIssued extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant data;
+
+        private ManagedPostgresqlTemporaryPasswordIssued() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ManagedPostgresqlTemporaryPasswordIssued(
+                AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ManagedPostgresqlTemporaryPasswordIssued of(
+                AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant data) {
+            return new ManagedPostgresqlTemporaryPasswordIssued(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "managed_postgresql_temporary_password_issued";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ManagedPostgresqlTemporaryPasswordIssued that =
+                    (ManagedPostgresqlTemporaryPasswordIssued) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ManagedPostgresqlTemporaryPasswordIssued{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitManagedPostgresqlTemporaryPasswordIssued(data);
+        }
+    }
+
+    /** The {@code managed_postgresql_temporary_password_revoked} variant. */
+    @JsonTypeName("managed_postgresql_temporary_password_revoked")
+    public static final class ManagedPostgresqlTemporaryPasswordRevoked extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant data;
+
+        private ManagedPostgresqlTemporaryPasswordRevoked() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ManagedPostgresqlTemporaryPasswordRevoked(
+                AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ManagedPostgresqlTemporaryPasswordRevoked of(
+                AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant data) {
+            return new ManagedPostgresqlTemporaryPasswordRevoked(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "managed_postgresql_temporary_password_revoked";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ManagedPostgresqlTemporaryPasswordRevoked that =
+                    (ManagedPostgresqlTemporaryPasswordRevoked) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ManagedPostgresqlTemporaryPasswordRevoked{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitManagedPostgresqlTemporaryPasswordRevoked(data);
+        }
+    }
+
     /** The {@code yggdrasil_process} variant. */
     @JsonTypeName("yggdrasil_process")
     public static final class YggdrasilProcess extends AuditLogEvent {
@@ -8461,6 +9908,149 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitVirtualDesktopTransport(data);
+        }
+    }
+
+    /** The {@code virtual_desktop_channel_rules} variant. */
+    @JsonTypeName("virtual_desktop_channel_rules")
+    public static final class VirtualDesktopChannelRules extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventVirtualDesktopChannelRulesVariant data;
+
+        private VirtualDesktopChannelRules() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public VirtualDesktopChannelRules(AuditLogEventVirtualDesktopChannelRulesVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static VirtualDesktopChannelRules of(
+                AuditLogEventVirtualDesktopChannelRulesVariant data) {
+            return new VirtualDesktopChannelRules(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "virtual_desktop_channel_rules";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventVirtualDesktopChannelRulesVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            VirtualDesktopChannelRules that = (VirtualDesktopChannelRules) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "VirtualDesktopChannelRules{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitVirtualDesktopChannelRules(data);
+        }
+    }
+
+    /** The {@code virtual_desktop_channel} variant. */
+    @JsonTypeName("virtual_desktop_channel")
+    public static final class VirtualDesktopChannel extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventVirtualDesktopChannelVariant data;
+
+        private VirtualDesktopChannel() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public VirtualDesktopChannel(AuditLogEventVirtualDesktopChannelVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static VirtualDesktopChannel of(AuditLogEventVirtualDesktopChannelVariant data) {
+            return new VirtualDesktopChannel(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "virtual_desktop_channel";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventVirtualDesktopChannelVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            VirtualDesktopChannel that = (VirtualDesktopChannel) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "VirtualDesktopChannel{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitVirtualDesktopChannel(data);
         }
     }
 
@@ -10820,6 +12410,148 @@ public abstract class AuditLogEvent {
         }
     }
 
+    /** The {@code mcp_gateway_call} variant. */
+    @JsonTypeName("mcp_gateway_call")
+    public static final class McpGatewayCall extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventMcpGatewayCallVariant data;
+
+        private McpGatewayCall() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public McpGatewayCall(AuditLogEventMcpGatewayCallVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static McpGatewayCall of(AuditLogEventMcpGatewayCallVariant data) {
+            return new McpGatewayCall(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "mcp_gateway_call";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventMcpGatewayCallVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            McpGatewayCall that = (McpGatewayCall) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "McpGatewayCall{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitMcpGatewayCall(data);
+        }
+    }
+
+    /** The {@code federation_peer_call} variant. */
+    @JsonTypeName("federation_peer_call")
+    public static final class FederationPeerCall extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventFederationPeerCallVariant data;
+
+        private FederationPeerCall() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public FederationPeerCall(AuditLogEventFederationPeerCallVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static FederationPeerCall of(AuditLogEventFederationPeerCallVariant data) {
+            return new FederationPeerCall(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "federation_peer_call";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventFederationPeerCallVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            FederationPeerCall that = (FederationPeerCall) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "FederationPeerCall{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitFederationPeerCall(data);
+        }
+    }
+
     /** The {@code security_rule_changed} variant. */
     @JsonTypeName("security_rule_changed")
     public static final class SecurityRuleChanged extends AuditLogEvent {
@@ -10888,6 +12620,792 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitSecurityRuleChanged(data);
+        }
+    }
+
+    /** The {@code cve_rule_changed} variant. */
+    @JsonTypeName("cve_rule_changed")
+    public static final class CveRuleChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventCveRuleChangedVariant data;
+
+        private CveRuleChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public CveRuleChanged(AuditLogEventCveRuleChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static CveRuleChanged of(AuditLogEventCveRuleChangedVariant data) {
+            return new CveRuleChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "cve_rule_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventCveRuleChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            CveRuleChanged that = (CveRuleChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "CveRuleChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitCveRuleChanged(data);
+        }
+    }
+
+    /** The {@code workload_vulnerabilities_exported} variant. */
+    @JsonTypeName("workload_vulnerabilities_exported")
+    public static final class WorkloadVulnerabilitiesExported extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventWorkloadVulnerabilitiesExportedVariant data;
+
+        private WorkloadVulnerabilitiesExported() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public WorkloadVulnerabilitiesExported(
+                AuditLogEventWorkloadVulnerabilitiesExportedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static WorkloadVulnerabilitiesExported of(
+                AuditLogEventWorkloadVulnerabilitiesExportedVariant data) {
+            return new WorkloadVulnerabilitiesExported(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "workload_vulnerabilities_exported";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventWorkloadVulnerabilitiesExportedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            WorkloadVulnerabilitiesExported that = (WorkloadVulnerabilitiesExported) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "WorkloadVulnerabilitiesExported{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitWorkloadVulnerabilitiesExported(data);
+        }
+    }
+
+    /** The {@code mcp_server_changed} variant. */
+    @JsonTypeName("mcp_server_changed")
+    public static final class McpServerChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventMcpServerChangedVariant data;
+
+        private McpServerChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public McpServerChanged(AuditLogEventMcpServerChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static McpServerChanged of(AuditLogEventMcpServerChangedVariant data) {
+            return new McpServerChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "mcp_server_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventMcpServerChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            McpServerChanged that = (McpServerChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "McpServerChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitMcpServerChanged(data);
+        }
+    }
+
+    /** The {@code tags_rewrite} variant. */
+    @JsonTypeName("tags_rewrite")
+    public static final class TagsRewrite extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventTagsRewriteVariant data;
+
+        private TagsRewrite() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public TagsRewrite(AuditLogEventTagsRewriteVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static TagsRewrite of(AuditLogEventTagsRewriteVariant data) {
+            return new TagsRewrite(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "tags_rewrite";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventTagsRewriteVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            TagsRewrite that = (TagsRewrite) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "TagsRewrite{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitTagsRewrite(data);
+        }
+    }
+
+    /** The {@code egress_list_changed} variant. */
+    @JsonTypeName("egress_list_changed")
+    public static final class EgressListChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventEgressListChangedVariant data;
+
+        private EgressListChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public EgressListChanged(AuditLogEventEgressListChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static EgressListChanged of(AuditLogEventEgressListChangedVariant data) {
+            return new EgressListChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "egress_list_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventEgressListChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            EgressListChanged that = (EgressListChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "EgressListChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitEgressListChanged(data);
+        }
+    }
+
+    /** The {@code egress_item_reviewed} variant. */
+    @JsonTypeName("egress_item_reviewed")
+    public static final class EgressItemReviewed extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventEgressItemReviewedVariant data;
+
+        private EgressItemReviewed() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public EgressItemReviewed(AuditLogEventEgressItemReviewedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static EgressItemReviewed of(AuditLogEventEgressItemReviewedVariant data) {
+            return new EgressItemReviewed(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "egress_item_reviewed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventEgressItemReviewedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            EgressItemReviewed that = (EgressItemReviewed) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "EgressItemReviewed{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitEgressItemReviewed(data);
+        }
+    }
+
+    /** The {@code egress_organization_list_changed} variant. */
+    @JsonTypeName("egress_organization_list_changed")
+    public static final class EgressOrganizationListChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventEgressOrganizationListChangedVariant data;
+
+        private EgressOrganizationListChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public EgressOrganizationListChanged(
+                AuditLogEventEgressOrganizationListChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static EgressOrganizationListChanged of(
+                AuditLogEventEgressOrganizationListChangedVariant data) {
+            return new EgressOrganizationListChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "egress_organization_list_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventEgressOrganizationListChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            EgressOrganizationListChanged that = (EgressOrganizationListChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "EgressOrganizationListChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitEgressOrganizationListChanged(data);
+        }
+    }
+
+    /** The {@code egress_environment_list_changed} variant. */
+    @JsonTypeName("egress_environment_list_changed")
+    public static final class EgressEnvironmentListChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventEgressEnvironmentListChangedVariant data;
+
+        private EgressEnvironmentListChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public EgressEnvironmentListChanged(AuditLogEventEgressEnvironmentListChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static EgressEnvironmentListChanged of(
+                AuditLogEventEgressEnvironmentListChangedVariant data) {
+            return new EgressEnvironmentListChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "egress_environment_list_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventEgressEnvironmentListChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            EgressEnvironmentListChanged that = (EgressEnvironmentListChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "EgressEnvironmentListChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitEgressEnvironmentListChanged(data);
+        }
+    }
+
+    /** The {@code egress_offer_accepted} variant. */
+    @JsonTypeName("egress_offer_accepted")
+    public static final class EgressOfferAccepted extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventEgressOfferAcceptedVariant data;
+
+        private EgressOfferAccepted() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public EgressOfferAccepted(AuditLogEventEgressOfferAcceptedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static EgressOfferAccepted of(AuditLogEventEgressOfferAcceptedVariant data) {
+            return new EgressOfferAccepted(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "egress_offer_accepted";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventEgressOfferAcceptedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            EgressOfferAccepted that = (EgressOfferAccepted) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "EgressOfferAccepted{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitEgressOfferAccepted(data);
+        }
+    }
+
+    /** The {@code egress_entry_expiring} variant. */
+    @JsonTypeName("egress_entry_expiring")
+    public static final class EgressEntryExpiring extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventEgressEntryExpiringVariant data;
+
+        private EgressEntryExpiring() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public EgressEntryExpiring(AuditLogEventEgressEntryExpiringVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static EgressEntryExpiring of(AuditLogEventEgressEntryExpiringVariant data) {
+            return new EgressEntryExpiring(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "egress_entry_expiring";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventEgressEntryExpiringVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            EgressEntryExpiring that = (EgressEntryExpiring) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "EgressEntryExpiring{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitEgressEntryExpiring(data);
+        }
+    }
+
+    /** The {@code egress_entry_expired} variant. */
+    @JsonTypeName("egress_entry_expired")
+    public static final class EgressEntryExpired extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventEgressEntryExpiredVariant data;
+
+        private EgressEntryExpired() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public EgressEntryExpired(AuditLogEventEgressEntryExpiredVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static EgressEntryExpired of(AuditLogEventEgressEntryExpiredVariant data) {
+            return new EgressEntryExpired(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "egress_entry_expired";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventEgressEntryExpiredVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            EgressEntryExpired that = (EgressEntryExpired) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "EgressEntryExpired{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitEgressEntryExpired(data);
         }
     }
 

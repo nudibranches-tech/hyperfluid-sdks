@@ -42,7 +42,7 @@ public final class PatchAirflowConnectionRequest {
 
     @JsonProperty("permission_level")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<PermissionLevel> permissionLevel = JsonField.missing();
+    private JsonField<AirflowConnectionPermissionLevel> permissionLevel = JsonField.missing();
 
     @JsonProperty("takeover_challenge")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -102,12 +102,8 @@ public final class PatchAirflowConnectionRequest {
     }
 
     /**
-     * Travels with <code>trino_ref</code>, never alone: a target edit replaces the whole payload
-     * (see the <code>PATCH</code> handler), so changing the catalog of a Trino connection names its
-     * dock again in the same request. The console form reads both back from the projection, so it
-     * always has them to send.
-     *
-     * <p>Same charset as the create body's, and checked for the same reason.
+     * Travels with <code>trino_ref</code>, never alone: an edit replaces the whole target, so
+     * changing the catalog of a Trino connection names its dock again in the same request.
      *
      * @return the value, empty when unset or null
      */
@@ -129,13 +125,12 @@ public final class PatchAirflowConnectionRequest {
      *
      * @return the value, empty when unset or null
      */
-    public Optional<PermissionLevel> permissionLevel() {
+    public Optional<AirflowConnectionPermissionLevel> permissionLevel() {
         return permissionLevel.asOptional();
     }
 
     /**
-     * A collision challenge copied from the current safe projection. The controller consumes it
-     * once after its own final observation.
+     * A collision challenge copied from the current safe projection, usable once.
      *
      * @return the value, empty when unset or null
      */
@@ -226,7 +221,7 @@ public final class PatchAirflowConnectionRequest {
         private JsonField<String> bucketRef = JsonField.missing();
         private JsonField<String> catalog = JsonField.missing();
         private JsonField<String> managedPostgresqlRef = JsonField.missing();
-        private JsonField<PermissionLevel> permissionLevel = JsonField.missing();
+        private JsonField<AirflowConnectionPermissionLevel> permissionLevel = JsonField.missing();
         private JsonField<UUID> takeoverChallenge = JsonField.missing();
         private JsonField<String> trinoRef = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -245,12 +240,8 @@ public final class PatchAirflowConnectionRequest {
         }
 
         /**
-         * Travels with <code>trino_ref</code>, never alone: a target edit replaces the whole
-         * payload (see the <code>PATCH</code> handler), so changing the catalog of a Trino
-         * connection names its dock again in the same request. The console form reads both back
-         * from the projection, so it always has them to send.
-         *
-         * <p>Same charset as the create body's, and checked for the same reason.
+         * Travels with <code>trino_ref</code>, never alone: an edit replaces the whole target, so
+         * changing the catalog of a Trino connection names its dock again in the same request.
          *
          * @param catalog the value, null to send an explicit {@code null}
          * @return this builder
@@ -277,14 +268,13 @@ public final class PatchAirflowConnectionRequest {
          * @param permissionLevel the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder permissionLevel(PermissionLevel permissionLevel) {
+        public Builder permissionLevel(AirflowConnectionPermissionLevel permissionLevel) {
             this.permissionLevel = JsonField.ofNullable(permissionLevel);
             return this;
         }
 
         /**
-         * A collision challenge copied from the current safe projection. The controller consumes it
-         * once after its own final observation.
+         * A collision challenge copied from the current safe projection, usable once.
          *
          * @param takeoverChallenge the value, null to send an explicit {@code null}
          * @return this builder

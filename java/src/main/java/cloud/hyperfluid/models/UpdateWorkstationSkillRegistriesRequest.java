@@ -66,7 +66,6 @@ public final class UpdateWorkstationSkillRegistriesRequest {
 
     /**
      * The complete new list — this is a replace, not a merge, so an empty list detaches everything.
-     * Capped at <code>MAX_SKILL_REGISTRIES_PER_WORKSTATION</code>.
      *
      * @return the value, never null
      */
@@ -130,7 +129,7 @@ public final class UpdateWorkstationSkillRegistriesRequest {
 
         /**
          * The complete new list — this is a replace, not a merge, so an empty list detaches
-         * everything. Capped at <code>MAX_SKILL_REGISTRIES_PER_WORKSTATION</code>.
+         * everything.
          *
          * @param skillRegistries the value
          * @return this builder

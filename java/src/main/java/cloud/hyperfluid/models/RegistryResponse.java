@@ -22,18 +22,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * The <code>registries</code> row returned by both the internal (operator) and external (UI)
- * registry routes. Defined once here to avoid the <code>RegistryResponse</code> / <code>
- * RegistryCrdResponse</code> split that previously existed across the bridge and external create
- * handlers — both structs had identical fields and identical <code>From&lt;domain::Registry&gt;
- * </code> impls. <code>is_ready</code> and <code>external_endpoint</code> are operator-synced
- * status fields (persisted via the internal <code>update_registry_status</code> endpoint). External
- * read handlers (list, get) serve these from the DB — never from the K8s API server (CLAUDE.md
- * operator architecture rule).
- *
- * <p>Referenced in both <code>InternalRegistriesApi</code> and <code>ExternalRegistriesApi</code>
- * OpenAPI component schemas; utoipa deduplicates by schema name so the single <code>
- * RegistryResponse</code> definition is emitted once in each generated spec.
+ * The environment's registry.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -133,9 +122,7 @@ public final class RegistryResponse {
     }
 
     /**
-     * The external registry host once the reconciler reconciles the Gateway/HTTPRoute — the per-org
-     * subdomain <code>&lt;org&gt;.rg.&lt;base-domain&gt;</code> (ADR-0014 §Scoping amendment).
-     * <code>None</code> until ready.
+     * The registry host, <code>&lt;org&gt;.rg.&lt;base-domain&gt;</code>. Absent until ready.
      *
      * @return the value, empty when unset or null
      */
@@ -144,7 +131,7 @@ public final class RegistryResponse {
     }
 
     /**
-     * Harbor that owns this registry (one-per-harbor, ADR-0014 §Scoping).
+     * Environment that owns this registry (one per environment).
      *
      * @return the value, never null
      */
@@ -162,7 +149,7 @@ public final class RegistryResponse {
     }
 
     /**
-     * <code>true</code> once the Registry reconciler stamps <code>Ready=True</code>.
+     * <code>true</code> once the registry can be used.
      *
      * @return the value, never null
      */
@@ -328,9 +315,7 @@ public final class RegistryResponse {
         }
 
         /**
-         * The external registry host once the reconciler reconciles the Gateway/HTTPRoute — the
-         * per-org subdomain <code>&lt;org&gt;.rg.&lt;base-domain&gt;</code> (ADR-0014 §Scoping
-         * amendment). <code>None</code> until ready.
+         * The registry host, <code>&lt;org&gt;.rg.&lt;base-domain&gt;</code>. Absent until ready.
          *
          * @param externalEndpoint the value, null to send an explicit {@code null}
          * @return this builder
@@ -341,7 +326,7 @@ public final class RegistryResponse {
         }
 
         /**
-         * Harbor that owns this registry (one-per-harbor, ADR-0014 §Scoping).
+         * Environment that owns this registry (one per environment).
          *
          * @param harborId the value
          * @return this builder
@@ -363,7 +348,7 @@ public final class RegistryResponse {
         }
 
         /**
-         * <code>true</code> once the Registry reconciler stamps <code>Ready=True</code>.
+         * <code>true</code> once the registry can be used.
          *
          * @param isReady the value
          * @return this builder

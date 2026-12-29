@@ -32,6 +32,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class PipelineMetadata {
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("enabled")
     private Boolean enabled;
 
@@ -63,6 +67,7 @@ public final class PipelineMetadata {
     private PipelineMetadata() {}
 
     private PipelineMetadata(Builder builder) {
+        this.egress = builder.egress;
         this.enabled = builder.enabled;
         this.harborId = builder.harborId;
         this.maxDurationMinutes = builder.maxDurationMinutes;
@@ -90,6 +95,7 @@ public final class PipelineMetadata {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.egress = egress;
         builder.enabled = enabled;
         builder.harborId = harborId;
         builder.maxDurationMinutes = maxDurationMinutes;
@@ -100,6 +106,15 @@ public final class PipelineMetadata {
         builder.triggerImmediateRun = triggerImmediateRun;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -123,10 +138,6 @@ public final class PipelineMetadata {
 
     /**
      * Wall-clock budget for one run, in minutes (1..=1440).
-     *
-     * <p>Omit it — the default — to let the run's budget follow its own cadence: three times the
-     * schedule's interval, clamped into 15 minutes ..= 6 hours. Set it for the run that genuinely
-     * needs longer than its cadence suggests, such as a bulk ingest on a tight polling schedule.
      *
      * @return the value, empty when unset or null
      */
@@ -153,7 +164,7 @@ public final class PipelineMetadata {
     }
 
     /**
-     * Organization slug (used for Keycloak realm)
+     * Organization slug.
      *
      * @return the value, never null
      */
@@ -162,11 +173,8 @@ public final class PipelineMetadata {
     }
 
     /**
-     * Cron expression (5-field) or "one_off" for a one-time run.
-     *
-     * <p>Omit it to get the pipeline type's own default cadence — every ten minutes for most, every
-     * six hours for the context enricher — which is the value each of them used to apply. Send
-     * <code>"one_off"</code> explicitly to ask for a single run.
+     * Cron expression (5-field), "one_off" for a one-time run, or "manual" for a pipeline that only
+     * runs when a run is asked for.
      *
      * @return the value, empty when unset or null
      */
@@ -212,7 +220,8 @@ public final class PipelineMetadata {
             return false;
         }
         PipelineMetadata that = (PipelineMetadata) o;
-        return Objects.equals(enabled, that.enabled)
+        return Objects.equals(egress, that.egress)
+                && Objects.equals(enabled, that.enabled)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(maxDurationMinutes, that.maxDurationMinutes)
                 && Objects.equals(name, that.name)
@@ -226,6 +235,7 @@ public final class PipelineMetadata {
     @Override
     public int hashCode() {
         return Objects.hash(
+                egress,
                 enabled,
                 harborId,
                 maxDurationMinutes,
@@ -240,7 +250,9 @@ public final class PipelineMetadata {
     @Override
     public String toString() {
         return "PipelineMetadata{"
-                + "enabled="
+                + "egress="
+                + egress
+                + ", enabled="
                 + enabled
                 + ", harborId="
                 + harborId
@@ -263,6 +275,7 @@ public final class PipelineMetadata {
 
     /** Builds {@link PipelineMetadata}. */
     public static final class Builder {
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private Boolean enabled;
         private UUID harborId;
         private JsonField<Integer> maxDurationMinutes = JsonField.missing();
@@ -274,6 +287,17 @@ public final class PipelineMetadata {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
 
         /**
          * Whether the pipeline is enabled. A disabled pipeline is created suspended and runs
@@ -300,11 +324,6 @@ public final class PipelineMetadata {
 
         /**
          * Wall-clock budget for one run, in minutes (1..=1440).
-         *
-         * <p>Omit it — the default — to let the run's budget follow its own cadence: three times
-         * the schedule's interval, clamped into 15 minutes ..= 6 hours. Set it for the run that
-         * genuinely needs longer than its cadence suggests, such as a bulk ingest on a tight
-         * polling schedule.
          *
          * @param maxDurationMinutes the value, null to send an explicit {@code null}
          * @return this builder
@@ -337,7 +356,7 @@ public final class PipelineMetadata {
         }
 
         /**
-         * Organization slug (used for Keycloak realm)
+         * Organization slug.
          *
          * @param organizationSlug the value
          * @return this builder
@@ -348,11 +367,8 @@ public final class PipelineMetadata {
         }
 
         /**
-         * Cron expression (5-field) or "one_off" for a one-time run.
-         *
-         * <p>Omit it to get the pipeline type's own default cadence — every ten minutes for most,
-         * every six hours for the context enricher — which is the value each of them used to apply.
-         * Send <code>"one_off"</code> explicitly to ask for a single run.
+         * Cron expression (5-field), "one_off" for a one-time run, or "manual" for a pipeline that
+         * only runs when a run is asked for.
          *
          * @param schedule the value, null to send an explicit {@code null}
          * @return this builder

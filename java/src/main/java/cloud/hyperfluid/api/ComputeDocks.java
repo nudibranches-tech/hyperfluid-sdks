@@ -365,7 +365,21 @@ public final class ComputeDocks {
      * @return the response body
      */
     public List<ComputeDockResponse> list(final UUID organizationId, final UUID harborId) {
-        return list(organizationId, harborId, RequestOptions.none());
+        return list(
+                organizationId, harborId, ComputeDocksListOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public List<ComputeDockResponse> list(
+            final UUID organizationId, final UUID harborId, final ComputeDocksListOptions options) {
+        return list(organizationId, harborId, options, RequestOptions.none());
     }
 
     /**
@@ -378,14 +392,35 @@ public final class ComputeDocks {
      */
     public List<ComputeDockResponse> list(
             final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
-        return exchangeList(organizationId, harborId, requestOptions).send();
+        return list(organizationId, harborId, ComputeDocksListOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<ComputeDockResponse> list(
+            final UUID organizationId,
+            final UUID harborId,
+            final ComputeDocksListOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeList(organizationId, harborId, options, requestOptions).send();
     }
 
     HyperfluidHttpClient.Exchange<List<ComputeDockResponse>> exchangeList(
-            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+            final UUID organizationId,
+            final UUID harborId,
+            final ComputeDocksListOptions options,
+            final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         Objects.requireNonNull(harborId, "harbor_id");
-        HttpUrl url =
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/organizations")
                         .addEncodedPathSegment(
@@ -402,9 +437,12 @@ public final class ComputeDocks {
                                         "harbor_id",
                                         Utils.encodePathParam(
                                                 "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("compute-docks")
-                        .build();
-        return client.call("GET", url)
+                        .addPathSegments("compute-docks");
+        String value1 = options.slug().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("slug", value1);
+        }
+        return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
                 .returning(new TypeReference<List<ComputeDockResponse>>() {});
@@ -671,7 +709,26 @@ public final class ComputeDocks {
          */
         public ApiResponse<List<ComputeDockResponse>> list(
                 final UUID organizationId, final UUID harborId) {
-            return list(organizationId, harborId, RequestOptions.none());
+            return list(
+                    organizationId,
+                    harborId,
+                    ComputeDocksListOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<ComputeDockResponse>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final ComputeDocksListOptions options) {
+            return list(organizationId, harborId, options, RequestOptions.none());
         }
 
         /**
@@ -686,8 +743,25 @@ public final class ComputeDocks {
                 final UUID organizationId,
                 final UUID harborId,
                 final RequestOptions requestOptions) {
+            return list(organizationId, harborId, ComputeDocksListOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<ComputeDockResponse>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final ComputeDocksListOptions options,
+                final RequestOptions requestOptions) {
             return ComputeDocks.this
-                    .exchangeList(organizationId, harborId, requestOptions)
+                    .exchangeList(organizationId, harborId, options, requestOptions)
                     .sendRaw();
         }
 

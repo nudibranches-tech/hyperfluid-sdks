@@ -145,7 +145,7 @@ public final class Home {
      * The caller may change the settings, is the only member of the organization, and the catalog
      * has no product yet: the New product form suggests the Solo preset. Never set once the preset
      * is Solo. The service leaves it unset: the route sets it, because it costs a read of the
-     * organization's members that [<code>Home::solo_candidate</code>] spares every other visit.
+     * organization's members that <code>solo_candidate</code> spares every other visit.
      *
      * @return the value, never null
      */
@@ -338,8 +338,8 @@ public final class Home {
          * The caller may change the settings, is the only member of the organization, and the
          * catalog has no product yet: the New product form suggests the Solo preset. Never set once
          * the preset is Solo. The service leaves it unset: the route sets it, because it costs a
-         * read of the organization's members that [<code>Home::solo_candidate</code>] spares every
-         * other visit.
+         * read of the organization's members that <code>solo_candidate</code> spares every other
+         * visit.
          *
          * @param suggestSolo the value
          * @return this builder

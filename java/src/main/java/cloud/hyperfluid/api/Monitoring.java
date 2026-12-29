@@ -5,6 +5,7 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
+import cloud.hyperfluid.models.FlinkComponent;
 import cloud.hyperfluid.models.LogLevel;
 import cloud.hyperfluid.models.LogStream;
 import cloud.hyperfluid.models.LogsInclude;
@@ -191,16 +192,314 @@ public final class Monitoring {
     }
 
     /**
+     * Get the historical logs of one Flink deployment, newest first.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @return the response body
+     */
+    public ResourceLogsResponse listFlinkDeploymentLogs(final UUID deploymentId) {
+        return listFlinkDeploymentLogs(
+                deploymentId,
+                MonitoringListFlinkDeploymentLogsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Get the historical logs of one Flink deployment, newest first.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public ResourceLogsResponse listFlinkDeploymentLogs(
+            final UUID deploymentId, final MonitoringListFlinkDeploymentLogsOptions options) {
+        return listFlinkDeploymentLogs(deploymentId, options, RequestOptions.none());
+    }
+
+    /**
+     * Get the historical logs of one Flink deployment, newest first.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ResourceLogsResponse listFlinkDeploymentLogs(
+            final UUID deploymentId, final RequestOptions requestOptions) {
+        return listFlinkDeploymentLogs(
+                deploymentId, MonitoringListFlinkDeploymentLogsOptions.none(), requestOptions);
+    }
+
+    /**
+     * Get the historical logs of one Flink deployment, newest first.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ResourceLogsResponse listFlinkDeploymentLogs(
+            final UUID deploymentId,
+            final MonitoringListFlinkDeploymentLogsOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListFlinkDeploymentLogs(deploymentId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<ResourceLogsResponse> exchangeListFlinkDeploymentLogs(
+            final UUID deploymentId,
+            final MonitoringListFlinkDeploymentLogsOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(deploymentId, "deployment_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/flink-deployments")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "deployment_id",
+                                        Utils.encodePathParam(
+                                                "deployment_id", deploymentId, "simple", false)))
+                        .addPathSegments("logs");
+        MetricsRange value1 = options.range().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("range", Utils.serializeQueryParam(value1));
+        }
+        String value2 = options.search().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("search", value2);
+        }
+        SearchMode value3 = options.searchMode().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("search_mode", Utils.serializeQueryParam(value3));
+        }
+        String value4 = options.pod().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("pod", value4);
+        }
+        String value5 = options.container().orElse(null);
+        if (value5 != null) {
+            url.addQueryParameter("container", value5);
+        }
+        LogStream value6 = options.stream().orElse(null);
+        if (value6 != null) {
+            url.addQueryParameter("stream", Utils.serializeQueryParam(value6));
+        }
+        LogLevel value7 = options.level().orElse(null);
+        if (value7 != null) {
+            url.addQueryParameter("level", Utils.serializeQueryParam(value7));
+        }
+        Long value8 = options.start().orElse(null);
+        if (value8 != null) {
+            url.addQueryParameter("start", Utils.serializeQueryParam(value8));
+        }
+        Long value9 = options.end().orElse(null);
+        if (value9 != null) {
+            url.addQueryParameter("end", Utils.serializeQueryParam(value9));
+        }
+        Integer value10 = options.limit().orElse(null);
+        if (value10 != null) {
+            url.addQueryParameter("limit", Utils.serializeQueryParam(value10));
+        }
+        LogsInclude value11 = options.include().orElse(null);
+        if (value11 != null) {
+            url.addQueryParameter("include", Utils.serializeQueryParam(value11));
+        }
+        FlinkComponent value12 = options.component().orElse(null);
+        if (value12 != null) {
+            url.addQueryParameter("component", Utils.serializeQueryParam(value12));
+        }
+        Integer value13 = options.tail().orElse(null);
+        if (value13 != null) {
+            url.addQueryParameter("tail", Utils.serializeQueryParam(value13));
+        }
+        return client.call("GET", url.build())
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "401",
+                        "403",
+                        "404",
+                        "503",
+                        "504")
+                .options(requestOptions)
+                .returning(ResourceLogsResponse.class);
+    }
+
+    /**
+     * Get the metrics of one Flink deployment.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @return the response body
+     */
+    public ResourceMetricsResponse listFlinkDeploymentMetrics(final UUID deploymentId) {
+        return listFlinkDeploymentMetrics(
+                deploymentId,
+                MonitoringListFlinkDeploymentMetricsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Get the metrics of one Flink deployment.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public ResourceMetricsResponse listFlinkDeploymentMetrics(
+            final UUID deploymentId, final MonitoringListFlinkDeploymentMetricsOptions options) {
+        return listFlinkDeploymentMetrics(deploymentId, options, RequestOptions.none());
+    }
+
+    /**
+     * Get the metrics of one Flink deployment.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ResourceMetricsResponse listFlinkDeploymentMetrics(
+            final UUID deploymentId, final RequestOptions requestOptions) {
+        return listFlinkDeploymentMetrics(
+                deploymentId, MonitoringListFlinkDeploymentMetricsOptions.none(), requestOptions);
+    }
+
+    /**
+     * Get the metrics of one Flink deployment.
+     *
+     * @param deploymentId the {@code deployment_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ResourceMetricsResponse listFlinkDeploymentMetrics(
+            final UUID deploymentId,
+            final MonitoringListFlinkDeploymentMetricsOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListFlinkDeploymentMetrics(deploymentId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<ResourceMetricsResponse> exchangeListFlinkDeploymentMetrics(
+            final UUID deploymentId,
+            final MonitoringListFlinkDeploymentMetricsOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(deploymentId, "deployment_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/flink-deployments")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "deployment_id",
+                                        Utils.encodePathParam(
+                                                "deployment_id", deploymentId, "simple", false)))
+                        .addPathSegments("metrics");
+        MetricsRange value1 = options.range().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("range", Utils.serializeQueryParam(value1));
+        }
+        OffsetDateTime value2 = options.from().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
+        }
+        OffsetDateTime value3 = options.to().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .options(requestOptions)
+                .returning(ResourceMetricsResponse.class);
+    }
+
+    /**
+     * Get the metrics of one Kafka replication.
+     *
+     * @param replicationId the {@code replication_id} path parameter
+     * @return the response body
+     */
+    public ResourceMetricsResponse listKafkaReplicationMetrics(final UUID replicationId) {
+        return listKafkaReplicationMetrics(
+                replicationId,
+                MonitoringListKafkaReplicationMetricsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Get the metrics of one Kafka replication.
+     *
+     * @param replicationId the {@code replication_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public ResourceMetricsResponse listKafkaReplicationMetrics(
+            final UUID replicationId, final MonitoringListKafkaReplicationMetricsOptions options) {
+        return listKafkaReplicationMetrics(replicationId, options, RequestOptions.none());
+    }
+
+    /**
+     * Get the metrics of one Kafka replication.
+     *
+     * @param replicationId the {@code replication_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ResourceMetricsResponse listKafkaReplicationMetrics(
+            final UUID replicationId, final RequestOptions requestOptions) {
+        return listKafkaReplicationMetrics(
+                replicationId, MonitoringListKafkaReplicationMetricsOptions.none(), requestOptions);
+    }
+
+    /**
+     * Get the metrics of one Kafka replication.
+     *
+     * @param replicationId the {@code replication_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ResourceMetricsResponse listKafkaReplicationMetrics(
+            final UUID replicationId,
+            final MonitoringListKafkaReplicationMetricsOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListKafkaReplicationMetrics(replicationId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<ResourceMetricsResponse> exchangeListKafkaReplicationMetrics(
+            final UUID replicationId,
+            final MonitoringListKafkaReplicationMetricsOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(replicationId, "replication_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/kafka-replications")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "replication_id",
+                                        Utils.encodePathParam(
+                                                "replication_id", replicationId, "simple", false)))
+                        .addPathSegments("metrics");
+        MetricsRange value1 = options.range().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("range", Utils.serializeQueryParam(value1));
+        }
+        OffsetDateTime value2 = options.from().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
+        }
+        OffsetDateTime value3 = options.to().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .options(requestOptions)
+                .returning(ResourceMetricsResponse.class);
+    }
+
+    /**
      * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
      *
-     * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-     * capability, and a dashboard showing only the router would describe the part that does the
-     * least. The series are named after the agent and its capabilities rather than after pods, so
-     * the legend reads like the Capabilities tab.
-     *
-     * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry the
-     * tool names, dispatch decisions and preamble fragments that are our machinery rather than
-     * anything the person who owns the agent can act on.
+     * <p>Covers the agent and each of its capabilities; every series is named after one of them.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param agentId the {@code agent_id} path parameter
@@ -218,14 +517,7 @@ public final class Monitoring {
     /**
      * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
      *
-     * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-     * capability, and a dashboard showing only the router would describe the part that does the
-     * least. The series are named after the agent and its capabilities rather than after pods, so
-     * the legend reads like the Capabilities tab.
-     *
-     * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry the
-     * tool names, dispatch decisions and preamble fragments that are our machinery rather than
-     * anything the person who owns the agent can act on.
+     * <p>Covers the agent and each of its capabilities; every series is named after one of them.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param agentId the {@code agent_id} path parameter
@@ -242,14 +534,7 @@ public final class Monitoring {
     /**
      * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
      *
-     * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-     * capability, and a dashboard showing only the router would describe the part that does the
-     * least. The series are named after the agent and its capabilities rather than after pods, so
-     * the legend reads like the Capabilities tab.
-     *
-     * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry the
-     * tool names, dispatch decisions and preamble fragments that are our machinery rather than
-     * anything the person who owns the agent can act on.
+     * <p>Covers the agent and each of its capabilities; every series is named after one of them.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param agentId the {@code agent_id} path parameter
@@ -268,14 +553,7 @@ public final class Monitoring {
     /**
      * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
      *
-     * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-     * capability, and a dashboard showing only the router would describe the part that does the
-     * least. The series are named after the agent and its capabilities rather than after pods, so
-     * the legend reads like the Capabilities tab.
-     *
-     * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry the
-     * tool names, dispatch decisions and preamble fragments that are our machinery rather than
-     * anything the person who owns the agent can act on.
+     * <p>Covers the agent and each of its capabilities; every series is named after one of them.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param agentId the {@code agent_id} path parameter
@@ -337,8 +615,7 @@ public final class Monitoring {
 
     /**
      * Get historical logs for an Airflow environment's component pods
-     * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope — see
-     * <code>MonitoringTarget::AirflowEnvironment</code>.
+     * (api-server/scheduler/dag-processor/triggerer/db-migrate).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -354,8 +631,7 @@ public final class Monitoring {
 
     /**
      * Get historical logs for an Airflow environment's component pods
-     * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope — see
-     * <code>MonitoringTarget::AirflowEnvironment</code>.
+     * (api-server/scheduler/dag-processor/triggerer/db-migrate).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -371,8 +647,7 @@ public final class Monitoring {
 
     /**
      * Get historical logs for an Airflow environment's component pods
-     * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope — see
-     * <code>MonitoringTarget::AirflowEnvironment</code>.
+     * (api-server/scheduler/dag-processor/triggerer/db-migrate).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -390,8 +665,7 @@ public final class Monitoring {
 
     /**
      * Get historical logs for an Airflow environment's component pods
-     * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope — see
-     * <code>MonitoringTarget::AirflowEnvironment</code>.
+     * (api-server/scheduler/dag-processor/triggerer/db-migrate).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param instanceId the {@code instance_id} path parameter
@@ -492,9 +766,7 @@ public final class Monitoring {
     /**
      * Get org-level logs across all of the organization's namespaces.
      *
-     * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs, but
-     * the org-wide view spans every namespace (including the CNPG pods) and is refused outright for
-     * non-editors instead of redacted.
+     * <p>For organization editors and admins only. Viewers read the logs of each resource instead.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the response body
@@ -506,9 +778,7 @@ public final class Monitoring {
     /**
      * Get org-level logs across all of the organization's namespaces.
      *
-     * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs, but
-     * the org-wide view spans every namespace (including the CNPG pods) and is refused outright for
-     * non-editors instead of redacted.
+     * <p>For organization editors and admins only. Viewers read the logs of each resource instead.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -522,9 +792,7 @@ public final class Monitoring {
     /**
      * Get org-level logs across all of the organization's namespaces.
      *
-     * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs, but
-     * the org-wide view spans every namespace (including the CNPG pods) and is refused outright for
-     * non-editors instead of redacted.
+     * <p>For organization editors and admins only. Viewers read the logs of each resource instead.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -538,9 +806,7 @@ public final class Monitoring {
     /**
      * Get org-level logs across all of the organization's namespaces.
      *
-     * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs, but
-     * the org-wide view spans every namespace (including the CNPG pods) and is refused outright for
-     * non-editors instead of redacted.
+     * <p>For organization editors and admins only. Viewers read the logs of each resource instead.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -632,9 +898,7 @@ public final class Monitoring {
      * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
      * already deleted) and its cleanup Job.
      *
-     * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers **200
-     * with an empty entry list**, so the Logs tab shows its empty state instead of an error while
-     * the run is queued.
+     * <p>A run that has not started yet answers **200 with an empty entry list**.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param nextflowId the {@code nextflow_id} path parameter
@@ -655,9 +919,7 @@ public final class Monitoring {
      * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
      * already deleted) and its cleanup Job.
      *
-     * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers **200
-     * with an empty entry list**, so the Logs tab shows its empty state instead of an error while
-     * the run is queued.
+     * <p>A run that has not started yet answers **200 with an empty entry list**.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param nextflowId the {@code nextflow_id} path parameter
@@ -678,9 +940,7 @@ public final class Monitoring {
      * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
      * already deleted) and its cleanup Job.
      *
-     * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers **200
-     * with an empty entry list**, so the Logs tab shows its empty state instead of an error while
-     * the run is queued.
+     * <p>A run that has not started yet answers **200 with an empty entry list**.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param nextflowId the {@code nextflow_id} path parameter
@@ -705,9 +965,7 @@ public final class Monitoring {
      * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
      * already deleted) and its cleanup Job.
      *
-     * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers **200
-     * with an empty entry list**, so the Logs tab shows its empty state instead of an error while
-     * the run is queued.
+     * <p>A run that has not started yet answers **200 with an empty entry list**.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param nextflowId the {@code nextflow_id} path parameter
@@ -912,8 +1170,8 @@ public final class Monitoring {
     /**
      * Get metrics for a scheduled query.
      *
-     * <p>One panel, the query's consecutive failed scheduled runs. A query without a live schedule
-     * answers 200 with an empty series: nothing pushes a streak for it.
+     * <p>One panel: the query's consecutive failed scheduled runs. A query without a live schedule
+     * answers 200 with an empty series.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param queryId the {@code query_id} path parameter
@@ -931,8 +1189,8 @@ public final class Monitoring {
     /**
      * Get metrics for a scheduled query.
      *
-     * <p>One panel, the query's consecutive failed scheduled runs. A query without a live schedule
-     * answers 200 with an empty series: nothing pushes a streak for it.
+     * <p>One panel: the query's consecutive failed scheduled runs. A query without a live schedule
+     * answers 200 with an empty series.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param queryId the {@code query_id} path parameter
@@ -949,8 +1207,8 @@ public final class Monitoring {
     /**
      * Get metrics for a scheduled query.
      *
-     * <p>One panel, the query's consecutive failed scheduled runs. A query without a live schedule
-     * answers 200 with an empty series: nothing pushes a streak for it.
+     * <p>One panel: the query's consecutive failed scheduled runs. A query without a live schedule
+     * answers 200 with an empty series.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param queryId the {@code query_id} path parameter
@@ -969,8 +1227,8 @@ public final class Monitoring {
     /**
      * Get metrics for a scheduled query.
      *
-     * <p>One panel, the query's consecutive failed scheduled runs. A query without a live schedule
-     * answers 200 with an empty series: nothing pushes a streak for it.
+     * <p>One panel: the query's consecutive failed scheduled runs. A query without a live schedule
+     * answers 200 with an empty series.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param queryId the {@code query_id} path parameter
@@ -1135,16 +1393,183 @@ public final class Monitoring {
         }
 
         /**
+         * Get the historical logs of one Flink deployment, newest first.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceLogsResponse> listFlinkDeploymentLogs(final UUID deploymentId) {
+            return listFlinkDeploymentLogs(
+                    deploymentId,
+                    MonitoringListFlinkDeploymentLogsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * Get the historical logs of one Flink deployment, newest first.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceLogsResponse> listFlinkDeploymentLogs(
+                final UUID deploymentId, final MonitoringListFlinkDeploymentLogsOptions options) {
+            return listFlinkDeploymentLogs(deploymentId, options, RequestOptions.none());
+        }
+
+        /**
+         * Get the historical logs of one Flink deployment, newest first.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceLogsResponse> listFlinkDeploymentLogs(
+                final UUID deploymentId, final RequestOptions requestOptions) {
+            return listFlinkDeploymentLogs(
+                    deploymentId, MonitoringListFlinkDeploymentLogsOptions.none(), requestOptions);
+        }
+
+        /**
+         * Get the historical logs of one Flink deployment, newest first.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceLogsResponse> listFlinkDeploymentLogs(
+                final UUID deploymentId,
+                final MonitoringListFlinkDeploymentLogsOptions options,
+                final RequestOptions requestOptions) {
+            return Monitoring.this
+                    .exchangeListFlinkDeploymentLogs(deploymentId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Get the metrics of one Flink deployment.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceMetricsResponse> listFlinkDeploymentMetrics(
+                final UUID deploymentId) {
+            return listFlinkDeploymentMetrics(
+                    deploymentId,
+                    MonitoringListFlinkDeploymentMetricsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * Get the metrics of one Flink deployment.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceMetricsResponse> listFlinkDeploymentMetrics(
+                final UUID deploymentId,
+                final MonitoringListFlinkDeploymentMetricsOptions options) {
+            return listFlinkDeploymentMetrics(deploymentId, options, RequestOptions.none());
+        }
+
+        /**
+         * Get the metrics of one Flink deployment.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceMetricsResponse> listFlinkDeploymentMetrics(
+                final UUID deploymentId, final RequestOptions requestOptions) {
+            return listFlinkDeploymentMetrics(
+                    deploymentId,
+                    MonitoringListFlinkDeploymentMetricsOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * Get the metrics of one Flink deployment.
+         *
+         * @param deploymentId the {@code deployment_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceMetricsResponse> listFlinkDeploymentMetrics(
+                final UUID deploymentId,
+                final MonitoringListFlinkDeploymentMetricsOptions options,
+                final RequestOptions requestOptions) {
+            return Monitoring.this
+                    .exchangeListFlinkDeploymentMetrics(deploymentId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Get the metrics of one Kafka replication.
+         *
+         * @param replicationId the {@code replication_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceMetricsResponse> listKafkaReplicationMetrics(
+                final UUID replicationId) {
+            return listKafkaReplicationMetrics(
+                    replicationId,
+                    MonitoringListKafkaReplicationMetricsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * Get the metrics of one Kafka replication.
+         *
+         * @param replicationId the {@code replication_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceMetricsResponse> listKafkaReplicationMetrics(
+                final UUID replicationId,
+                final MonitoringListKafkaReplicationMetricsOptions options) {
+            return listKafkaReplicationMetrics(replicationId, options, RequestOptions.none());
+        }
+
+        /**
+         * Get the metrics of one Kafka replication.
+         *
+         * @param replicationId the {@code replication_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceMetricsResponse> listKafkaReplicationMetrics(
+                final UUID replicationId, final RequestOptions requestOptions) {
+            return listKafkaReplicationMetrics(
+                    replicationId,
+                    MonitoringListKafkaReplicationMetricsOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * Get the metrics of one Kafka replication.
+         *
+         * @param replicationId the {@code replication_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResourceMetricsResponse> listKafkaReplicationMetrics(
+                final UUID replicationId,
+                final MonitoringListKafkaReplicationMetricsOptions options,
+                final RequestOptions requestOptions) {
+            return Monitoring.this
+                    .exchangeListKafkaReplicationMetrics(replicationId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
          * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
          *
-         * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-         * capability, and a dashboard showing only the router would describe the part that does the
-         * least. The series are named after the agent and its capabilities rather than after pods,
-         * so the legend reads like the Capabilities tab.
-         *
-         * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry
-         * the tool names, dispatch decisions and preamble fragments that are our machinery rather
-         * than anything the person who owns the agent can act on.
+         * <p>Covers the agent and each of its capabilities; every series is named after one of
+         * them.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param agentId the {@code agent_id} path parameter
@@ -1162,14 +1587,8 @@ public final class Monitoring {
         /**
          * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
          *
-         * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-         * capability, and a dashboard showing only the router would describe the part that does the
-         * least. The series are named after the agent and its capabilities rather than after pods,
-         * so the legend reads like the Capabilities tab.
-         *
-         * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry
-         * the tool names, dispatch decisions and preamble fragments that are our machinery rather
-         * than anything the person who owns the agent can act on.
+         * <p>Covers the agent and each of its capabilities; every series is named after one of
+         * them.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param agentId the {@code agent_id} path parameter
@@ -1186,14 +1605,8 @@ public final class Monitoring {
         /**
          * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
          *
-         * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-         * capability, and a dashboard showing only the router would describe the part that does the
-         * least. The series are named after the agent and its capabilities rather than after pods,
-         * so the legend reads like the Capabilities tab.
-         *
-         * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry
-         * the tool names, dispatch decisions and preamble fragments that are our machinery rather
-         * than anything the person who owns the agent can act on.
+         * <p>Covers the agent and each of its capabilities; every series is named after one of
+         * them.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param agentId the {@code agent_id} path parameter
@@ -1214,14 +1627,8 @@ public final class Monitoring {
         /**
          * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
          *
-         * <p>One target covering several pods on purpose: an agent is a routing pod plus one per
-         * capability, and a dashboard showing only the router would describe the part that does the
-         * least. The series are named after the agent and its capabilities rather than after pods,
-         * so the legend reads like the Capabilities tab.
-         *
-         * <p>There is deliberately no matching <code>/logs</code> route: an agent's log lines carry
-         * the tool names, dispatch decisions and preamble fragments that are our machinery rather
-         * than anything the person who owns the agent can act on.
+         * <p>Covers the agent and each of its capabilities; every series is named after one of
+         * them.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param agentId the {@code agent_id} path parameter
@@ -1241,8 +1648,7 @@ public final class Monitoring {
 
         /**
          * Get historical logs for an Airflow environment's component pods
-         * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope —
-         * see <code>MonitoringTarget::AirflowEnvironment</code>.
+         * (api-server/scheduler/dag-processor/triggerer/db-migrate).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -1259,8 +1665,7 @@ public final class Monitoring {
 
         /**
          * Get historical logs for an Airflow environment's component pods
-         * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope —
-         * see <code>MonitoringTarget::AirflowEnvironment</code>.
+         * (api-server/scheduler/dag-processor/triggerer/db-migrate).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -1276,8 +1681,7 @@ public final class Monitoring {
 
         /**
          * Get historical logs for an Airflow environment's component pods
-         * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope —
-         * see <code>MonitoringTarget::AirflowEnvironment</code>.
+         * (api-server/scheduler/dag-processor/triggerer/db-migrate).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -1297,8 +1701,7 @@ public final class Monitoring {
 
         /**
          * Get historical logs for an Airflow environment's component pods
-         * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are out of scope —
-         * see <code>MonitoringTarget::AirflowEnvironment</code>.
+         * (api-server/scheduler/dag-processor/triggerer/db-migrate).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param instanceId the {@code instance_id} path parameter
@@ -1319,9 +1722,8 @@ public final class Monitoring {
         /**
          * Get org-level logs across all of the organization's namespaces.
          *
-         * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs,
-         * but the org-wide view spans every namespace (including the CNPG pods) and is refused
-         * outright for non-editors instead of redacted.
+         * <p>For organization editors and admins only. Viewers read the logs of each resource
+         * instead.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body
@@ -1334,9 +1736,8 @@ public final class Monitoring {
         /**
          * Get org-level logs across all of the organization's namespaces.
          *
-         * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs,
-         * but the org-wide view spans every namespace (including the CNPG pods) and is refused
-         * outright for non-editors instead of redacted.
+         * <p>For organization editors and admins only. Viewers read the logs of each resource
+         * instead.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -1350,9 +1751,8 @@ public final class Monitoring {
         /**
          * Get org-level logs across all of the organization's namespaces.
          *
-         * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs,
-         * but the org-wide view spans every namespace (including the CNPG pods) and is refused
-         * outright for non-editors instead of redacted.
+         * <p>For organization editors and admins only. Viewers read the logs of each resource
+         * instead.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -1366,9 +1766,8 @@ public final class Monitoring {
         /**
          * Get org-level logs across all of the organization's namespaces.
          *
-         * <p>Restricted to organization editors/admins: viewers keep the per-resource logs tabs,
-         * but the org-wide view spans every namespace (including the CNPG pods) and is refused
-         * outright for non-editors instead of redacted.
+         * <p>For organization editors and admins only. Viewers read the logs of each resource
+         * instead.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -1388,9 +1787,7 @@ public final class Monitoring {
          * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
          * already deleted) and its cleanup Job.
          *
-         * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers
-         * **200 with an empty entry list**, so the Logs tab shows its empty state instead of an
-         * error while the run is queued.
+         * <p>A run that has not started yet answers **200 with an empty entry list**.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param nextflowId the {@code nextflow_id} path parameter
@@ -1411,9 +1808,7 @@ public final class Monitoring {
          * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
          * already deleted) and its cleanup Job.
          *
-         * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers
-         * **200 with an empty entry list**, so the Logs tab shows its empty state instead of an
-         * error while the run is queued.
+         * <p>A run that has not started yet answers **200 with an empty entry list**.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param nextflowId the {@code nextflow_id} path parameter
@@ -1434,9 +1829,7 @@ public final class Monitoring {
          * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
          * already deleted) and its cleanup Job.
          *
-         * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers
-         * **200 with an empty entry list**, so the Logs tab shows its empty state instead of an
-         * error while the run is queued.
+         * <p>A run that has not started yet answers **200 with an empty entry list**.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param nextflowId the {@code nextflow_id} path parameter
@@ -1461,9 +1854,7 @@ public final class Monitoring {
          * Get the logs of one Nextflow run: its head, its task pods (including the ones Nextflow
          * already deleted) and its cleanup Job.
          *
-         * <p>A run whose head has not been scheduled yet (no task namespace on its CR) answers
-         * **200 with an empty entry list**, so the Logs tab shows its empty state instead of an
-         * error while the run is queued.
+         * <p>A run that has not started yet answers **200 with an empty entry list**.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param nextflowId the {@code nextflow_id} path parameter
@@ -1542,8 +1933,8 @@ public final class Monitoring {
         /**
          * Get metrics for a scheduled query.
          *
-         * <p>One panel, the query's consecutive failed scheduled runs. A query without a live
-         * schedule answers 200 with an empty series: nothing pushes a streak for it.
+         * <p>One panel: the query's consecutive failed scheduled runs. A query without a live
+         * schedule answers 200 with an empty series.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param queryId the {@code query_id} path parameter
@@ -1561,8 +1952,8 @@ public final class Monitoring {
         /**
          * Get metrics for a scheduled query.
          *
-         * <p>One panel, the query's consecutive failed scheduled runs. A query without a live
-         * schedule answers 200 with an empty series: nothing pushes a streak for it.
+         * <p>One panel: the query's consecutive failed scheduled runs. A query without a live
+         * schedule answers 200 with an empty series.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param queryId the {@code query_id} path parameter
@@ -1580,8 +1971,8 @@ public final class Monitoring {
         /**
          * Get metrics for a scheduled query.
          *
-         * <p>One panel, the query's consecutive failed scheduled runs. A query without a live
-         * schedule answers 200 with an empty series: nothing pushes a streak for it.
+         * <p>One panel: the query's consecutive failed scheduled runs. A query without a live
+         * schedule answers 200 with an empty series.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param queryId the {@code query_id} path parameter
@@ -1602,8 +1993,8 @@ public final class Monitoring {
         /**
          * Get metrics for a scheduled query.
          *
-         * <p>One panel, the query's consecutive failed scheduled runs. A query without a live
-         * schedule answers 200 with an empty series: nothing pushes a streak for it.
+         * <p>One panel: the query's consecutive failed scheduled runs. A query without a live
+         * schedule answers 200 with an empty series.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param queryId the {@code query_id} path parameter

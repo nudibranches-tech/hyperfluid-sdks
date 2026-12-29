@@ -98,8 +98,8 @@ public final class SpecRole {
     }
 
     /**
-     * <code>desktop</code>, <code>tablet</code>, <code>phone</code>. None written reads desktop and
-     * tablet; that default is never written into the file.
+     * <code>desktop</code>, <code>tablet</code>, <code>phone</code>. When none is written, the
+     * Screen has desktop and tablet; that default is never written into the file.
      *
      * @return the value, empty when unset
      */
@@ -230,8 +230,8 @@ public final class SpecRole {
         }
 
         /**
-         * <code>desktop</code>, <code>tablet</code>, <code>phone</code>. None written reads desktop
-         * and tablet; that default is never written into the file.
+         * <code>desktop</code>, <code>tablet</code>, <code>phone</code>. When none is written, the
+         * Screen has desktop and tablet; that default is never written into the file.
          *
          * @param devices the value
          * @return this builder

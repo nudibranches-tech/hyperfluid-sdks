@@ -12,10 +12,6 @@ import java.util.Objects;
 /**
  * How a Trino catalog is surfaced through Bifrost and the unified catalog.
  *
- * <p>No <code>catalog_exposures</code> row for a catalog is equivalent to [<code>ExposureMode::All
- * </code>] — the historical "everything is visible" behavior — so only catalogs that opt into
- * curation pay the lookup.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

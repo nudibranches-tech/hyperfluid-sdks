@@ -24,10 +24,6 @@ import java.util.UUID;
 /**
  * One ticket as the tenant sees it.
  *
- * <p>Carries no <code>assigned_admin_sub</code>: which member of the platform team owns a ticket is
- * internal routing, and a customer learning the team's structure from a ticket payload is a detail
- * nobody asked to publish. The display name on a reply is all the attribution the thread needs.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -64,6 +60,10 @@ public final class SupportTicketResponse {
     @JsonProperty("last_activity_at")
     private OffsetDateTime lastActivityAt;
 
+    @JsonProperty("locale")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> locale = JsonField.missing();
+
     @JsonProperty("organization_id")
     private UUID organizationId;
 
@@ -80,6 +80,10 @@ public final class SupportTicketResponse {
     @JsonProperty("resource_kind")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> resourceKind = JsonField.missing();
+
+    @JsonProperty("route")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> route = JsonField.missing();
 
     @JsonProperty("status")
     private TicketStatus status;
@@ -103,11 +107,13 @@ public final class SupportTicketResponse {
         this.hyperfluidVersion = builder.hyperfluidVersion;
         this.id = builder.id;
         this.lastActivityAt = builder.lastActivityAt;
+        this.locale = builder.locale;
         this.organizationId = builder.organizationId;
         this.priority = builder.priority;
         this.reference = builder.reference;
         this.resourceId = builder.resourceId;
         this.resourceKind = builder.resourceKind;
+        this.route = builder.route;
         this.status = builder.status;
         this.subject = builder.subject;
         this.updatedAt = builder.updatedAt;
@@ -138,11 +144,13 @@ public final class SupportTicketResponse {
         builder.hyperfluidVersion = hyperfluidVersion;
         builder.id = id;
         builder.lastActivityAt = lastActivityAt;
+        builder.locale = locale;
         builder.organizationId = organizationId;
         builder.priority = priority;
         builder.reference = reference;
         builder.resourceId = resourceId;
         builder.resourceKind = resourceKind;
+        builder.route = route;
         builder.status = status;
         builder.subject = subject;
         builder.updatedAt = updatedAt;
@@ -223,6 +231,15 @@ public final class SupportTicketResponse {
     }
 
     /**
+     * The {@code locale} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> locale() {
+        return locale.asOptional();
+    }
+
+    /**
      * The {@code organization_id} property.
      *
      * @return the value, never null
@@ -265,6 +282,15 @@ public final class SupportTicketResponse {
      */
     public Optional<String> resourceKind() {
         return resourceKind.asOptional();
+    }
+
+    /**
+     * The {@code route} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> route() {
+        return route.asOptional();
     }
 
     /**
@@ -330,11 +356,13 @@ public final class SupportTicketResponse {
                 && Objects.equals(hyperfluidVersion, that.hyperfluidVersion)
                 && Objects.equals(id, that.id)
                 && Objects.equals(lastActivityAt, that.lastActivityAt)
+                && Objects.equals(locale, that.locale)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(priority, that.priority)
                 && Objects.equals(reference, that.reference)
                 && Objects.equals(resourceId, that.resourceId)
                 && Objects.equals(resourceKind, that.resourceKind)
+                && Objects.equals(route, that.route)
                 && Objects.equals(status, that.status)
                 && Objects.equals(subject, that.subject)
                 && Objects.equals(updatedAt, that.updatedAt)
@@ -352,11 +380,13 @@ public final class SupportTicketResponse {
                 hyperfluidVersion,
                 id,
                 lastActivityAt,
+                locale,
                 organizationId,
                 priority,
                 reference,
                 resourceId,
                 resourceKind,
+                route,
                 status,
                 subject,
                 updatedAt,
@@ -382,6 +412,8 @@ public final class SupportTicketResponse {
                 + id
                 + ", lastActivityAt="
                 + lastActivityAt
+                + ", locale="
+                + locale
                 + ", organizationId="
                 + organizationId
                 + ", priority="
@@ -392,6 +424,8 @@ public final class SupportTicketResponse {
                 + resourceId
                 + ", resourceKind="
                 + resourceKind
+                + ", route="
+                + route
                 + ", status="
                 + status
                 + ", subject="
@@ -413,11 +447,13 @@ public final class SupportTicketResponse {
         private JsonField<String> hyperfluidVersion = JsonField.missing();
         private UUID id;
         private OffsetDateTime lastActivityAt;
+        private JsonField<String> locale = JsonField.missing();
         private UUID organizationId;
         private TicketPriority priority;
         private String reference;
         private JsonField<String> resourceId = JsonField.missing();
         private JsonField<String> resourceKind = JsonField.missing();
+        private JsonField<String> route = JsonField.missing();
         private TicketStatus status;
         private String subject;
         private OffsetDateTime updatedAt;
@@ -514,6 +550,17 @@ public final class SupportTicketResponse {
         }
 
         /**
+         * The {@code locale} property.
+         *
+         * @param locale the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder locale(String locale) {
+            this.locale = JsonField.ofNullable(locale);
+            return this;
+        }
+
+        /**
          * The {@code organization_id} property.
          *
          * @param organizationId the value
@@ -565,6 +612,17 @@ public final class SupportTicketResponse {
          */
         public Builder resourceKind(String resourceKind) {
             this.resourceKind = JsonField.ofNullable(resourceKind);
+            return this;
+        }
+
+        /**
+         * The {@code route} property.
+         *
+         * @param route the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder route(String route) {
+            this.route = JsonField.ofNullable(route);
             return this;
         }
 

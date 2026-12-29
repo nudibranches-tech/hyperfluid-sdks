@@ -107,7 +107,7 @@ public final class CreateServiceLinkRequestBody {
     }
 
     /**
-     * Specific target ports to open. Empty ⇒ the operator resolves the default (a ContainerApp's
+     * Specific target ports to open. Empty ⇒ the platform resolves the default (a ContainerApp's
      * primary port, or a fixed-port kind's known port).
      *
      * @return the value, empty when unset
@@ -233,7 +233,7 @@ public final class CreateServiceLinkRequestBody {
         }
 
         /**
-         * Specific target ports to open. Empty ⇒ the operator resolves the default (a
+         * Specific target ports to open. Empty ⇒ the platform resolves the default (a
          * ContainerApp's primary port, or a fixed-port kind's known port).
          *
          * @param targetPorts the value

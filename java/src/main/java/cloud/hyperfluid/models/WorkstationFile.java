@@ -87,7 +87,7 @@ public final class WorkstationFile {
     }
 
     /**
-     * Basename, e.g. <code>main.rs</code>.
+     * Basename, e.g. <code>main.ts</code>.
      *
      * @return the value, never null
      */
@@ -96,7 +96,7 @@ public final class WorkstationFile {
     }
 
     /**
-     * Repo-relative path, e.g. <code>src/main.rs</code>.
+     * Repo-relative path, e.g. <code>src/main.ts</code>.
      *
      * @return the value, never null
      */
@@ -180,7 +180,7 @@ public final class WorkstationFile {
         }
 
         /**
-         * Basename, e.g. <code>main.rs</code>.
+         * Basename, e.g. <code>main.ts</code>.
          *
          * @param name the value
          * @return this builder
@@ -191,7 +191,7 @@ public final class WorkstationFile {
         }
 
         /**
-         * Repo-relative path, e.g. <code>src/main.rs</code>.
+         * Repo-relative path, e.g. <code>src/main.ts</code>.
          *
          * @param path the value
          * @return this builder

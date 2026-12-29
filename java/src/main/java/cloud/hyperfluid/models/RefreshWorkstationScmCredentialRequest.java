@@ -61,7 +61,7 @@ public final class RefreshWorkstationScmCredentialRequest {
 
     /**
      * Mint a new Forgejo token instead of re-applying the stored one. Minted credentials only; the
-     * previous token stays valid (#3603).
+     * previous token stays valid.
      *
      * @return the value, empty when unset
      */
@@ -125,7 +125,7 @@ public final class RefreshWorkstationScmCredentialRequest {
 
         /**
          * Mint a new Forgejo token instead of re-applying the stored one. Minted credentials only;
-         * the previous token stays valid (#3603).
+         * the previous token stays valid.
          *
          * @param remint the value
          * @return this builder
