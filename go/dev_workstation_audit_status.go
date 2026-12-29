@@ -22,7 +22,7 @@ type DevWorkstationAuditStatus struct {
 	// Is anything at all being recorded on this workstation?
 	Recording bool `json:"recording"`
 
-	// Days a record is kept. `None` when nothing is being recorded.
+	// Days a record is kept. Absent when nothing is being recorded.
 	RetentionDays *int32 `json:"retention_days,omitempty"`
 
 	// Command lines submitted in a terminal are recorded.

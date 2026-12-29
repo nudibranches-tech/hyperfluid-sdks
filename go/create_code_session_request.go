@@ -9,8 +9,6 @@ type CreateCodeSessionRequest struct {
 	// opencode agent (`build`, `plan`…).
 	Agent *string `json:"agent,omitempty"`
 
-	Attachments []MessageAttachment `json:"attachments,omitzero"`
-
 	// One of the model's `efforts`.
 	Effort *string `json:"effort,omitempty"`
 
@@ -25,8 +23,14 @@ type CreateCodeSessionRequest struct {
 	Profile *string `json:"profile,omitempty"`
 
 	// The first prompt; it also names the session and its working branch.
-	// Empty with `handoff`, which brings its own.
+	// Empty with `handoff`, which brings its own, or with `prompt_follows`.
 	Prompt *string `json:"prompt,omitempty"`
+
+	// The first prompt carries files, which can only be uploaded to a session
+	// that exists: `prompt` still names the session, but is not queued or
+	// recorded here, and the caller sends it (with the files' references) to
+	// the new session once they are uploaded.
+	PromptFollows *bool `json:"prompt_follows,omitempty"`
 
 	// At most 10, on any hosts; empty = a scratch sandbox with an empty
 	// workspace. The first is the primary one.
@@ -49,7 +53,7 @@ func (v *CreateCodeSessionRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "agent", "attachments", "effort", "handoff", "model", "permission_mode", "profile", "prompt", "repositories", "visibility")
+	v.ExtraFields = extraFields(fields, "agent", "effort", "handoff", "model", "permission_mode", "profile", "prompt", "prompt_follows", "repositories", "visibility")
 	return nil
 }
 

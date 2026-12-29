@@ -9,19 +9,30 @@ import (
 	"github.com/google/uuid"
 )
 
+// HfRabbitMqsListOptions carries the optional query and header parameters of
+// [HfRabbitMqs.List]. Leave a field nil to omit it.
+type HfRabbitMqsListOptions struct {
+	// Keep only the resource with this exact slug (case-sensitive). Absent:
+	// no slug filter.
+	Slug *string
+}
+
 // HfRabbitMqs groups the hf rabbit mqs operations of the Hyperfluid API.
 type HfRabbitMqs struct {
 	client *Client
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs.
-func (a *HfRabbitMqs) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) ([]HfRabbitMqResponse, error) {
+func (a *HfRabbitMqs) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *HfRabbitMqsListOptions, opts ...RequestOption) ([]HfRabbitMqResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Slug != nil {
+		req.SetQueryParam("slug", *options.Slug)
 	}
 	var out []HfRabbitMqResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -116,7 +127,7 @@ func (a *HfRabbitMqs) UpdateCrd(ctx context.Context, organizationID uuid.UUID, r
 //
 // Rotate the broker's admin password.
 //
-// The request is asynchronous: the operator changes the password on the
+// The request is asynchronous: the platform changes the password on the
 // running broker, then updates the connection secrets in place. The broker
 // stays available; clients holding the old password must reconnect with the
 // new one.

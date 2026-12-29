@@ -119,7 +119,7 @@ func (a *VolumeBackups) List(ctx context.Context, organizationID uuid.UUID, harb
 
 // Create sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-backups.
 //
-// Back up a volume now. `202`: the operator takes the point; poll it until it is no longer
+// Back up a volume now. `202`: the platform takes the point; poll it until it is no longer
 // `in_flight`. `409` while a point of the volume is in flight or the volume is not backed up.
 // A workstation's volume needs its owner, or `volume_backup:manage_workspaces` (audited).
 func (a *VolumeBackups) Create(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, createVolumeBackupRequest CreateVolumeBackupRequest, opts ...RequestOption) (*VolumeBackupResponse, error) {
@@ -188,7 +188,7 @@ func (a *VolumeBackups) ListOrganizationHarborVolumeRestores(ctx context.Context
 
 // CreateOrganizationHarborVolumeRestore sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-restores.
 //
-// Restores a restore point. `202`: the operator does the work; poll the restore until it is
+// Restores a restore point. `202`: the platform does the work; poll the restore until it is
 // no longer `in_flight`.
 //
 // `InPlace` replaces the volume of the stopped app the point was taken from (`409` while it
@@ -246,7 +246,7 @@ func (a *VolumeBackups) RetrieveOrganizationHarborVolumeRestore(ctx context.Cont
 //
 // Releases the hold of a failed restore: "start with an empty volume". Only a restore that
 // failed after the old volume was deleted, and kept the volume held, can be released (`409`
-// otherwise); the operator then lets the app create the volume empty. The release is audited.
+// otherwise); the platform then lets the app create the volume empty. The release is audited.
 func (a *VolumeBackups) DeleteOrganizationHarborVolumeRestore(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, name string, opts ...RequestOption) error {
 	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-restores/{name}", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

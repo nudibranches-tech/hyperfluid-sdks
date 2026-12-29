@@ -5,8 +5,8 @@ package hyperfluid
 // CatalogueMode is one of [AllCatalogueModeValues], or a value this SDK version
 // does not know.
 //
-// Whether the catalogue drives placement (ADR-0056 D8). One switch, from the
-// Helm value `volumeStorage.catalogue`, read by the operator, the console
+// Whether the catalogue drives placement. One switch, from the
+// Helm value `volumeStorage.catalogue`, read by the platform, the console
 // and the cockpit.
 type CatalogueMode string
 

@@ -10,13 +10,7 @@ import (
 
 // Harbor is the Harbor object of the Hyperfluid API.
 //
-// A harbor is a collection of [DataDocks]
-// Each harbor belongs to an [Org]
-// Each harbor has an owner who is a [User]
-//
-// [DataDocks]: super::datadock::Datadock
-// [Org]: super::org::Org
-// [User]: super::user::User
+// An environment: it groups data docks, belongs to an organization and has an owner.
 type Harbor struct {
 	ID uuid.UUID `json:"id"`
 

@@ -6,9 +6,6 @@ package hyperfluid
 // does not know.
 //
 // Outcome of the latest attempt to e-mail an invitation.
-//
-// Records *our* attempt only: `sent` means the SMTP relay accepted the
-// message, not that it reached the mailbox (bounces are not tracked).
 type InvitationEmailStatus string
 
 // Known values of InvitationEmailStatus.

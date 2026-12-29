@@ -2,20 +2,28 @@
 
 package hyperfluid
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	"github.com/google/uuid"
+)
 
 // ArchiveImportRequest is the ArchiveImportRequest object of the Hyperfluid API.
 type ArchiveImportRequest struct {
 	DedupingStrategy *DedupingStrategy `json:"deduping_strategy,omitempty"`
 
-	// Staging bucket the archive was uploaded to (from prepare).
-	DestinationBucketName string `json:"destination_bucket_name"`
+	// Staging bucket the archive was uploaded to (from prepare); absent for a
+	// transit upload.
+	DestinationBucketName *string `json:"destination_bucket_name,omitempty"`
 
 	// Full path to the uploaded archive (from the prepare response).
 	FilePath string `json:"file_path"`
 
 	// Optional prefix files are extracted under in the target bucket.
 	Prefix *string `json:"prefix,omitempty"`
+
+	// The transit upload reservation prepare returned; required for transit.
+	UploadOperationID *uuid.UUID `json:"upload_operation_id,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -28,11 +36,11 @@ func (v *ArchiveImportRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "ArchiveImportRequest", "destination_bucket_name", "file_path")
+	fields, err := objectFields(data, "ArchiveImportRequest", "file_path")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "deduping_strategy", "destination_bucket_name", "file_path", "prefix")
+	v.ExtraFields = extraFields(fields, "deduping_strategy", "destination_bucket_name", "file_path", "prefix", "upload_operation_id")
 	return nil
 }
 

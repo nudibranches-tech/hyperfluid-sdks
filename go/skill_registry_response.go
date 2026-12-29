@@ -25,19 +25,17 @@ type SkillRegistryResponse struct {
 
 	DisplayName *string `json:"display_name,omitempty"`
 
-	// `null` for a platform registry (no DB row; address it by `name`).
+	// `null` for a platform registry: address it by `name`.
 	ID *uuid.UUID `json:"id,omitempty"`
 
-	// Slug. Immutable once created: it is the CR name and the in-pod mount
-	// directory, so renaming would move every attached workstation's path.
+	// Slug. Immutable once created.
 	Name string `json:"name"`
 
 	// `true` for platform registries: they are installed by the chart and no
 	// console call can change them.
 	ReadOnly bool `json:"read_only"`
 
-	// Bumped on every mutation; stamped onto the projected CR so the operator
-	// can tell a real change from a re-apply.
+	// Raised on every change of the registry.
 	Revision int64 `json:"revision"`
 
 	// `REGISTRY.md` — registry-level instructions merged into the agent's

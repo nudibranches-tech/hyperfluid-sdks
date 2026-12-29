@@ -18,7 +18,7 @@ type CreateActionTypeRequest struct {
 
 	ObjectTypeID uuid.UUID `json:"object_type_id"`
 
-	// One of [`ACTION_OPERATIONS`] (validated by the service).
+	// `create`, `modify` or `delete`.
 	Operation string `json:"operation"`
 
 	Parameters []ActionParameter `json:"parameters,omitzero"`

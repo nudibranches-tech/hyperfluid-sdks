@@ -6,33 +6,26 @@ import "encoding/json"
 
 // AutoscalingSpec is the AutoscalingSpec object of the Hyperfluid API.
 //
-// Horizontal autoscaling of a ContainerApp, reconciled into a KEDA
-// `ScaledObject`.
-//
-// Every target is optional and resolved by the operator, never written here:
-// an app that names no metric scales on CPU at
-// `DEFAULT_TARGET_CPU_UTILIZATION`, and `minReplicas: 0` without an HTTP
-// target scales on `DEFAULT_TARGET_HTTP_CONCURRENCY`.
+// Horizontal autoscaling of a container app.
 type AutoscalingSpec struct {
+	Kafka *KafkaLagTrigger `json:"kafka,omitempty"`
+
 	// Most replicas the autoscaler may run. The quota reserves this many.
 	MaxReplicas int32 `json:"maxReplicas"`
 
-	// Fewest replicas kept running. Absent means 1. `0` lets the app scale to
-	// zero when it receives no HTTP traffic: its routes then go through the
-	// KEDA HTTP interceptor, which holds the first request while a replica
-	// starts.
+	// Fewest replicas kept running. Absent means 1. `0` lets the app scale to zero when it
+	// receives no HTTP traffic: the first request is then held while a replica starts.
 	MinReplicas *int32 `json:"minReplicas,omitempty"`
 
-	// Seconds without traffic before an app with `minReplicas: 0` is scaled to
-	// zero. Absent means KEDA's default, 300.
+	// Seconds without traffic before an app with `minReplicas: 0` is scaled to zero. Absent means
+	// 300.
 	ScaleToZeroAfterSeconds *int32 `json:"scaleToZeroAfterSeconds,omitempty"`
 
 	// Target average CPU use per replica, in percent of the vCPU sold to the
 	// app (`resources.entitlement.cpu`).
 	TargetCPUUtilization *int32 `json:"targetCpuUtilization,omitempty"`
 
-	// Target concurrent HTTP requests per replica. Setting it routes the
-	// app's traffic through the KEDA HTTP interceptor, which counts them.
+	// Target concurrent HTTP requests per replica.
 	TargetHTTPConcurrency *int32 `json:"targetHttpConcurrency,omitempty"`
 
 	// Target average memory use per replica, in percent of the memory sold to
@@ -54,7 +47,7 @@ func (v *AutoscalingSpec) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "maxReplicas", "minReplicas", "scaleToZeroAfterSeconds", "targetCpuUtilization", "targetHttpConcurrency", "targetMemoryUtilization")
+	v.ExtraFields = extraFields(fields, "kafka", "maxReplicas", "minReplicas", "scaleToZeroAfterSeconds", "targetCpuUtilization", "targetHttpConcurrency", "targetMemoryUtilization")
 	return nil
 }
 

@@ -6,9 +6,8 @@ import "encoding/json"
 
 // AuditLogEventSecurityRuleChangedVariant is the AuditLogEventSecurityRuleChangedVariant object of the Hyperfluid API.
 //
-// A member changed one of the organization's own security rules from the console (the
-// retention of deferred inference, ADR-0100). Written after the change, best-effort like
-// the other rows that follow a write already made. The actor is the request's `oauth_id`.
+// A member changed one of the organization's own security rules from the console. The actor is
+// the request's `oauth_id`.
 type AuditLogEventSecurityRuleChangedVariant struct {
 	Data SecurityRuleChangedLog `json:"data"`
 

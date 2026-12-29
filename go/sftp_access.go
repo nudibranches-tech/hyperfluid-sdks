@@ -5,8 +5,7 @@ package hyperfluid
 // SftpAccess is one of [AllSftpAccessValues], or a value this SDK version
 // does not know.
 //
-// What an account's login may do in its home. Stored as text, and mapped to
-// bucket grants by the extension (`hf_console_sftp::domain::access_grants`).
+// What an account's login may do in its home.
 type SftpAccess string
 
 // Known values of SftpAccess.

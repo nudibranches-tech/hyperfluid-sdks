@@ -9,11 +9,6 @@ import "encoding/json"
 // Discriminated union for pipeline *config update* requests: one variant per
 // pipeline shape, plus `schedule` for the edit every pipeline accepts.
 //
-// A body states the settings the pipeline should end up with, not a patch.
-// The exceptions are credentials (left blank, a stored one is kept) and
-// `schedule` (omitted, the current one is kept). Name and environment never
-// change, nor does the one-off/recurring kind of the schedule.
-//
 // When [UpdatePipelineConfigRequest.IsKnown] reports true, exactly one variant pointer is
 // set, matching Type. A variant added to the API after this SDK
 // version was released still decodes without error, but with every variant

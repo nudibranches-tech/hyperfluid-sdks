@@ -6,12 +6,7 @@ import "encoding/json"
 
 // PatchModelServingRequest is the PatchModelServingRequest object of the Hyperfluid API.
 type PatchModelServingRequest struct {
-	// Start (`true`) or stop (`false`) the workload (#3712).
-	//
-	// Stopping releases the GPUs and keeps the resource listed, inspectable
-	// and deletable. Starting re-runs the FULL admission preflight — a
-	// workload the platform stopped for going over budget cannot be started
-	// back into that state by flipping a flag.
+	// Start (`true`) or stop (`false`) the workload.
 	Enabled *Nullable[bool] `json:"enabled,omitempty"`
 
 	// Target replica count for scaling

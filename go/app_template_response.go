@@ -14,6 +14,9 @@ type AppTemplateResponse struct {
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
+	// Retired version: existing instances keep it, new ones are refused.
+	Deprecated *bool `json:"deprecated,omitempty"`
+
 	Description *string `json:"description,omitempty"`
 
 	DisplayName *string `json:"display_name,omitempty"`
@@ -57,7 +60,7 @@ func (v *AppTemplateResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "description", "display_name", "icon", "id", "license", "maintainer", "name", "singleton", "source_url", "spec", "tags", "updated_at", "version")
+	v.ExtraFields = extraFields(fields, "created_at", "deprecated", "description", "display_name", "icon", "id", "license", "maintainer", "name", "singleton", "source_url", "spec", "tags", "updated_at", "version")
 	return nil
 }
 

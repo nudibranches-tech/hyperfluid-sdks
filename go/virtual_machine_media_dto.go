@@ -6,7 +6,7 @@ import "encoding/json"
 
 // VirtualMachineMediaDto is the VirtualMachineMediaDto object of the Hyperfluid API.
 //
-// An ISO attached to a virtual machine as a CD-ROM (ADR-0079 D6).
+// An ISO attached to a virtual machine as a CD-ROM.
 type VirtualMachineMediaDto struct {
 	// Object key of the ISO in that source.
 	ImageKey string `json:"image_key"`

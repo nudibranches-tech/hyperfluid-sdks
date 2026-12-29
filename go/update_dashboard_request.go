@@ -10,7 +10,7 @@ import (
 
 // UpdateDashboardRequest is the UpdateDashboardRequest object of the Hyperfluid API.
 type UpdateDashboardRequest struct {
-	// Attach the dashboard to a Container App (issue #4727). Omit to leave
+	// Attach the dashboard to a Container App. Omit to leave
 	// unchanged; like the refresh interval, it cannot be cleared through this
 	// request.
 	ContainerAppID *uuid.UUID `json:"container_app_id,omitempty"`
@@ -19,13 +19,12 @@ type UpdateDashboardRequest struct {
 
 	Name *string `json:"name,omitempty"`
 
-	// Set to `Some(None)` semantics via a sentinel is avoided — send the new
-	// interval, or omit to leave unchanged (issue #2958).
+	// The new refresh interval; omit it to leave it unchanged. It cannot be cleared.
 	RefreshIntervalSeconds *int32 `json:"refresh_interval_seconds,omitempty"`
 
 	Status *DashboardStatus `json:"status,omitempty"`
 
-	// Full replacement of the variable list when present (issue #2948).
+	// Full replacement of the variable list when present.
 	Variables []DashboardVariable `json:"variables,omitzero"`
 
 	// Full replacement of the widget list when present (the spec is one

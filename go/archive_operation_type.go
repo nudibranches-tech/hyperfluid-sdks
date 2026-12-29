@@ -12,12 +12,16 @@ type ArchiveOperationType string
 const (
 	ArchiveOperationTypeImport ArchiveOperationType = "import"
 	ArchiveOperationTypeExport ArchiveOperationType = "export"
+	ArchiveOperationTypeCopy   ArchiveOperationType = "copy"
+	ArchiveOperationTypeMove   ArchiveOperationType = "move"
 )
 
 // AllArchiveOperationTypeValues lists every ArchiveOperationType value known to this SDK version.
 var AllArchiveOperationTypeValues = []ArchiveOperationType{
 	ArchiveOperationTypeImport,
 	ArchiveOperationTypeExport,
+	ArchiveOperationTypeCopy,
+	ArchiveOperationTypeMove,
 }
 
 // String returns the wire representation of the value.

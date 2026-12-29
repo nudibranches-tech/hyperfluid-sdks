@@ -38,7 +38,7 @@ type IcebergOptimizeRun struct {
 	// history list; read the run itself for it.
 	LogOutput *string `json:"log_output,omitempty"`
 
-	// Run-level outcome totals — see [`OptimizeRunMetrics`].
+	// Run-level outcome totals — see `OptimizeRunMetrics`.
 	Metrics json.RawMessage `json:"metrics,omitempty"`
 
 	Namespace *string `json:"namespace,omitempty"`
@@ -46,7 +46,7 @@ type IcebergOptimizeRun struct {
 	OptimizeConfigID uuid.UUID `json:"optimize_config_id"`
 
 	// Pod that executed the run, as it reported itself. Scopes the log query;
-	// `None` means the run never got far enough to register.
+	// absent means the run never got far enough to register.
 	PodName *string `json:"pod_name,omitempty"`
 
 	// RFC 3339 timestamp.
@@ -54,7 +54,7 @@ type IcebergOptimizeRun struct {
 
 	Status string `json:"status"`
 
-	// Per-table results — see [`OptimizeTableResult`]. Always `null` in the
+	// Per-table results — see `OptimizeTableResult`. Always `null` in the
 	// history list; read the run itself for it.
 	TableResults json.RawMessage `json:"table_results,omitempty"`
 

@@ -14,7 +14,7 @@ func TestAuditLogs_GetAuditLogHandler(t *testing.T) {
 }
 
 func TestAuditLogs_RetrieveFreshness(t *testing.T) {
-	client, requests := mock(200, "application/json", `{}`)
+	client, requests := mock(200, "application/json", `{"collection_enabled":false}`)
 	call(t, client.AuditLogs().RetrieveFreshness, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/audit-log/freshness")
 }

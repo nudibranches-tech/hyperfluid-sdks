@@ -6,10 +6,9 @@ import "encoding/json"
 
 // PendingQuestion is the PendingQuestion object of the Hyperfluid API.
 //
-// One opencode question request that is CURRENTLY pending (awaiting the
-// user's answers), normalized like `PendingPermission`. The list endpoint
-// returns ALL pending requests across ALL sessions of the workstation so the
-// browser can reconcile prompts it never saw on the socket.
+// One opencode question request that is CURRENTLY pending (awaiting the user's answers),
+// normalized like `PendingPermission`. The list returns every pending request of the workstation,
+// across all its sessions.
 type PendingQuestion struct {
 	// The asking tool call's id (`call_...`); matches the message part's
 	// `call_id` so the UI can render the prompt inline in the thread.

@@ -13,7 +13,7 @@ import (
 // Audit payload for a Matrix re-login request on an AI agent. The actor is the
 // enclosing request's `oauth_id`.
 type AiAgentMatrixReloginRequestedLog struct {
-	// The agent's object name (`AiAgent` CR).
+	// The agent's name.
 	Agent string `json:"agent"`
 
 	AiAgentID uuid.UUID `json:"ai_agent_id"`

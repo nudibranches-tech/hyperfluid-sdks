@@ -6,8 +6,8 @@ import "encoding/json"
 
 // DevWorkstationEgressFlowsResponse is the DevWorkstationEgressFlowsResponse object of the Hyperfluid API.
 //
-// Aggregated egress flows for a workstation pod. Best-effort: Hubble
-// Relay's ring buffer, not a complete historical record — see the module doc.
+// Aggregated egress flows for a workstation pod. Best-effort: recent flows only, not a complete
+// historical record.
 type DevWorkstationEgressFlowsResponse struct {
 	Flows RequiredSlice[EgressFlowSummaryDto] `json:"flows"`
 

@@ -9,10 +9,6 @@ package hyperfluid
 // by the key proxy, or a model the organization serves on Hyperfluid, reached
 // through its LLM gateway with a key minted for the run. The kind is
 // declared, never sniffed from the value.
-//
-// The two Anthropic kinds served the retired `claudeCode` engine. Like it,
-// they are read and never written: settings naming one are refused, and a
-// CR or a row an earlier release stored still parses.
 type HelmConversionInferenceKeyKind string
 
 // Known values of HelmConversionInferenceKeyKind.

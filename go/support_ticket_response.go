@@ -12,11 +12,6 @@ import (
 // SupportTicketResponse is the SupportTicketResponse object of the Hyperfluid API.
 //
 // One ticket as the tenant sees it.
-//
-// Carries no `assigned_admin_sub`: which member of the platform team owns a
-// ticket is internal routing, and a customer learning the team's structure
-// from a ticket payload is a detail nobody asked to publish. The display name
-// on a reply is all the attribution the thread needs.
 type SupportTicketResponse struct {
 	Category TicketCategory `json:"category"`
 
@@ -36,6 +31,8 @@ type SupportTicketResponse struct {
 	// RFC 3339 timestamp.
 	LastActivityAt time.Time `json:"last_activity_at"`
 
+	Locale *string `json:"locale,omitempty"`
+
 	OrganizationID uuid.UUID `json:"organization_id"`
 
 	Priority TicketPriority `json:"priority"`
@@ -46,6 +43,8 @@ type SupportTicketResponse struct {
 	ResourceID *string `json:"resource_id,omitempty"`
 
 	ResourceKind *string `json:"resource_kind,omitempty"`
+
+	Route *string `json:"route,omitempty"`
 
 	Status TicketStatus `json:"status"`
 
@@ -69,7 +68,7 @@ func (v *SupportTicketResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "category", "created_at", "created_by_display", "created_by_user_id", "harbor_id", "hyperfluid_version", "id", "last_activity_at", "organization_id", "priority", "reference", "resource_id", "resource_kind", "status", "subject", "updated_at")
+	v.ExtraFields = extraFields(fields, "category", "created_at", "created_by_display", "created_by_user_id", "harbor_id", "hyperfluid_version", "id", "last_activity_at", "locale", "organization_id", "priority", "reference", "resource_id", "resource_kind", "route", "status", "subject", "updated_at")
 	return nil
 }
 

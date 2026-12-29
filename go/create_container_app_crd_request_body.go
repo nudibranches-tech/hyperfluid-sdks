@@ -17,7 +17,7 @@ type CreateContainerAppCrdRequestBody struct {
 	Autoscaling *AutoscalingSpec `json:"autoscaling,omitempty"`
 
 	// Env vars resolved from a bucket of the organization (endpoint, name,
-	// credentials…). See [`BucketRefInput`].
+	// credentials…). See `BucketRefInput`.
 	BucketRefs []BucketRefInput `json:"bucket_refs,omitzero"`
 
 	// Entrypoint of the main container. Empty (or omitted) keeps the image's
@@ -27,7 +27,7 @@ type CreateContainerAppCrdRequestBody struct {
 	CronJob *CronJobInput `json:"cron_job,omitempty"`
 
 	// Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
-	// `DomainVerification` for the operator to provision a route + cert; otherwise
+	// `DomainVerification` for the platform to provision a route + cert; otherwise
 	// the per-domain status sits in `PendingVerification` until the user completes
 	// ownership verification.
 	CustomDomains []CustomDomainInput `json:"custom_domains,omitzero"`
@@ -38,13 +38,15 @@ type CreateContainerAppCrdRequestBody struct {
 	// same as leaving it out.
 	Description *string `json:"description,omitempty"`
 
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
 	Enabled bool `json:"enabled"`
 
 	Env []EnvVarInput `json:"env,omitzero"`
 
 	// Whether to create internet-facing routes (platform host route and custom-domain
 	// routes) for this app. Defaults to `false` — new apps are private by default.
-	// When `false`, the operator keeps the ClusterIP Service so the app is still
+	// When `false`, the platform keeps the ClusterIP Service so the app is still
 	// reachable in-cluster. Set to `true` to opt into a public endpoint explicitly.
 	ExposeToInternet *bool `json:"expose_to_internet,omitempty"`
 
@@ -89,13 +91,12 @@ type CreateContainerAppCrdRequestBody struct {
 
 	Network *ContainerAppNetworkInput `json:"network,omitempty"`
 
-	// Persistent volumes attached to the container. Each entry is reconciled
-	// into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
+	// Persistent volumes attached to the container. Capped at 8
 	// entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
 	// immutable after creation in v1 — volume expansion is not yet supported.
 	Persistence []PersistenceInput `json:"persistence,omitzero"`
 
-	// The placement group to run in (ADR-0070), `shared-pool` included: id
+	// The placement group to run in, `shared-pool` included: id
 	// from `GET .../placement-groups?product=ContainerApp`. Absent takes the
 	// defaults, resolved by the platform when the app is created and never
 	// written into the app. A group that does not exist or that the
@@ -105,10 +106,10 @@ type CreateContainerAppCrdRequestBody struct {
 	PlacementGroup *string `json:"placement_group,omitempty"`
 
 	// Deprecated — use `ports`. With `ports` omitted, it becomes the
-	// app's single `http` port; it is never written to the CR itself.
+	// app's single `http` port; it is never stored on the app itself.
 	Port *int32 `json:"port,omitempty"`
 
-	// Port forwarding (ADR-0062): `true` lets principals holding
+	// Port forwarding: `true` lets principals holding
 	// `container_app:port_forward` on this app open tunnels to its TCP ports
 	// with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep
 	// it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
@@ -139,7 +140,8 @@ type CreateContainerAppCrdRequestBody struct {
 	// already a valid slug is used as is.
 	Slug *string `json:"slug,omitempty"`
 
-	// Tags shown on the app: at most 20, none blank, each at most 64 characters.
+	// Tags shown on the app, under the platform tag rule: at most 20, none
+	// blank, each at most 64 bytes, none reserved for the platform.
 	Tags []string `json:"tags,omitzero"`
 
 	VolumeBackup *VolumeBackupInput `json:"volume_backup,omitempty"`
@@ -159,7 +161,7 @@ func (v *CreateContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "bucket_refs", "command", "cron_job", "custom_domains", "custom_resources", "description", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "name", "network", "persistence", "placement_group", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs", "slug", "tags", "volume_backup")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "bucket_refs", "command", "cron_job", "custom_domains", "custom_resources", "description", "egress", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "name", "network", "persistence", "placement_group", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs", "slug", "tags", "volume_backup")
 	return nil
 }
 

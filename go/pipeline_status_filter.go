@@ -5,8 +5,7 @@ package hyperfluid
 // PipelineStatusFilter is one of [AllPipelineStatusFilterValues], or a value this SDK version
 // does not know.
 //
-// Server-side status filter for `GET .../pipelines`, over the `suspended`
-// column (persisted from the CRD — see the `pipelines.suspended` migration).
+// Status filter for `GET .../pipelines`.
 type PipelineStatusFilter string
 
 // Known values of PipelineStatusFilter.

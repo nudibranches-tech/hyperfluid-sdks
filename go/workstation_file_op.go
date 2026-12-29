@@ -5,7 +5,7 @@ package hyperfluid
 // WorkstationFileOp is one of [AllWorkstationFileOpValues], or a value this SDK version
 // does not know.
 //
-// Which IDE file operation a [`WorkstationFileAccessLog`] records.
+// Which IDE file operation a `WorkstationFileAccessLog` records.
 type WorkstationFileOp string
 
 // Known values of WorkstationFileOp.

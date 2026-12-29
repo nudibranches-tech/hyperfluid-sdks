@@ -16,19 +16,16 @@ type DataDockSearchRequest struct {
 	// Text columns the index is built over.
 	Columns RequiredSlice[string] `json:"columns"`
 
+	// Optional conditions on columns of the table, at most 20. A result meets
+	// all of them.
+	Filters []DataDockSearchFilter `json:"filters,omitzero"`
+
 	// Final number of results (default 20, max 100).
 	Limit *int32 `json:"limit,omitempty"`
 
 	// Optional byte budget for the returned records. Whole records are dropped from
 	// the tail of the ranking until the set fits, while `total` keeps reporting how
 	// many matched — so a caller can tell a bounded set from an exhausted one.
-	//
-	// Why a byte budget as well as `limit`: rows have no fixed size, so a count
-	// cannot express "fit in what I can read". A dozen hits are a few kilobytes on a
-	// corpus of notes and 60 KB on a corpus of PDFs. The budget belongs to the
-	// consumer — how much context it has — rather than to the data (#3234).
-	//
-	// Omit it for the previous behaviour: unbounded, however large the documents are.
 	MaxBytes *int64 `json:"max_bytes,omitempty"`
 
 	// Text to search for; used for both keyword (BM25) and semantic legs.
@@ -36,7 +33,7 @@ type DataDockSearchRequest struct {
 
 	// Columns each returned record carries; defaults to `columns`. List what a
 	// reader needs beside the searched text, such as a document name or an id.
-	// A row's `rls_labels` are never returned (#3788).
+	// A row's `rls_labels` are never returned.
 	ReturnColumns []string `json:"return_columns,omitzero"`
 
 	// Schema containing the table.
@@ -60,7 +57,7 @@ func (v *DataDockSearchRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "catalog", "columns", "limit", "max_bytes", "query", "return_columns", "schema", "table")
+	v.ExtraFields = extraFields(fields, "catalog", "columns", "filters", "limit", "max_bytes", "query", "return_columns", "schema", "table")
 	return nil
 }
 

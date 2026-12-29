@@ -5,7 +5,7 @@ package hyperfluid
 // ReleaseMode is one of [AllReleaseModeValues], or a value this SDK version
 // does not know.
 //
-// How releases are cut for a product (ADR-0060 D13.5).
+// How releases are cut for a product.
 type ReleaseMode string
 
 // Known values of ReleaseMode.

@@ -7,14 +7,19 @@ import "encoding/json"
 // ArchiveExportRequest is the ArchiveExportRequest object of the Hyperfluid API.
 type ArchiveExportRequest struct {
 	// Staging bucket the exported archive is written to (same Harbor).
-	DestinationBucketName string `json:"destination_bucket_name"`
+	// Absent: the environment's transit space.
+	DestinationBucketName *string `json:"destination_bucket_name,omitempty"`
 
-	DestinationFileName string `json:"destination_file_name"`
+	// Defaults to `<bucket_name>.zip`.
+	DestinationFileName *string `json:"destination_file_name,omitempty"`
 
+	// Path within an explicit staging bucket. Refused with transit.
 	DestinationFilePath *string `json:"destination_file_path,omitempty"`
 
 	// Prefix filtering which objects are included in the archive.
 	Prefix *string `json:"prefix,omitempty"`
+
+	Selection *ArchiveSelection `json:"selection,omitempty"`
 
 	// Whether to strip the prefix from paths inside the archive.
 	StripPrefix *bool `json:"strip_prefix,omitempty"`
@@ -30,11 +35,11 @@ func (v *ArchiveExportRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "ArchiveExportRequest", "destination_bucket_name", "destination_file_name")
+	fields, err := objectFields(data, "ArchiveExportRequest")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "destination_bucket_name", "destination_file_name", "destination_file_path", "prefix", "strip_prefix")
+	v.ExtraFields = extraFields(fields, "destination_bucket_name", "destination_file_name", "destination_file_path", "prefix", "selection", "strip_prefix")
 	return nil
 }
 

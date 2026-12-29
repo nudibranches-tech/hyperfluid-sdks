@@ -6,7 +6,7 @@ import "encoding/json"
 
 // RedTeamRunProgressResponse is the RedTeamRunProgressResponse object of the Hyperfluid API.
 //
-// Live progress, read from the CR's status while the run is active.
+// Live progress, while the run is active.
 type RedTeamRunProgressResponse struct {
 	AgentsSpent int32 `json:"agents_spent"`
 

@@ -10,8 +10,8 @@ import "encoding/json"
 // `DevWorkstation.spec` is snake_case `skill_registries`; this is one element
 // of it.
 type SkillRegistryRefDto struct {
-	// Registry name (the CR name, and the directory it is mounted at inside the
-	// pod: `/run/skills/<name>`).
+	// Registry name, and the directory it is mounted at inside the workstation:
+	// `/run/skills/<name>`.
 	Name string `json:"name"`
 
 	Scope *SkillRegistryScopeDto `json:"scope,omitempty"`

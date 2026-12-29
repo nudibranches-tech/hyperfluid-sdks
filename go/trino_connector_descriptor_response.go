@@ -25,19 +25,11 @@ type TrinoConnectorDescriptorResponse struct {
 	// JSON Schema of the credential bundle, in the shape the console's
 	// existing schema-driven form renderer consumes: `{properties, required}`
 	// with `title`, `description`, `default` and `format` per property.
-	//
-	// `format: "password"` marks a value that must be entered masked and
-	// never rendered back; `format: "textarea"` a multi-line one.
 	ParamsSchema json.RawMessage `json:"params_schema"`
 
 	// Whether this connector can also be backed by a Hyperfluid-managed
 	// instance instead of user-supplied credentials. True only for
 	// `postgresql` today (the DBaaS viewer-user path).
-	//
-	// The console offers a managed/external choice from this, rather than
-	// from a hardcoded `kind === "Postgresql"`: with the literal, the next
-	// connector added by epic #3559 would open on a "Managed instance" tab
-	// that renders nothing.
 	SupportsManagedCredentials bool `json:"supports_managed_credentials"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

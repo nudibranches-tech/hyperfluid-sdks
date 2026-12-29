@@ -5,8 +5,7 @@ package hyperfluid
 // RuntimeAlertPriority is one of [AllRuntimeAlertPriorityValues], or a value this SDK version
 // does not know.
 //
-// Falco's `priority` field, ordered most to least severe — the same order
-// syslog/RFC 5424 uses, which is what Falco itself follows.
+// Priority of a runtime alert, from the most to the least severe.
 type RuntimeAlertPriority string
 
 // Known values of RuntimeAlertPriority.

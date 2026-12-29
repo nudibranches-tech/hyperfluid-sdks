@@ -6,7 +6,7 @@ import "encoding/json"
 
 // AuditLogEventNetworkEdgeCutVariant is the AuditLogEventNetworkEdgeCutVariant object of the Hyperfluid API.
 //
-// A principal cut an edge of the network map (#5723): the declaration that
+// A principal cut an edge of the network map: the declaration that
 // allowed the path now revokes it.
 type AuditLogEventNetworkEdgeCutVariant struct {
 	Data NetworkEdgeAuditLog `json:"data"`

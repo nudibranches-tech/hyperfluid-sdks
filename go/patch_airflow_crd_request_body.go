@@ -10,7 +10,7 @@ type PatchAirflowCrdRequestBody struct {
 	// clears them. Platform-owned keys are refused with a 400 listing them.
 	Config *Nullable[map[string]string] `json:"config,omitempty"`
 
-	// Optional description (DB-only, not stored in the CRD).
+	// Optional description.
 	Description *Nullable[string] `json:"description,omitempty"`
 
 	Egress *Nullable[AirflowEgressRequest] `json:"egress,omitempty"`
@@ -31,7 +31,7 @@ type PatchAirflowCrdRequestBody struct {
 	// Sleep mode: scale all components to 0.
 	SleepMode *Nullable[bool] `json:"sleep_mode,omitempty"`
 
-	// User-defined tags (DB-only, not stored in the CRD).
+	// User-defined tags.
 	Tags *Nullable[[]string] `json:"tags,omitempty"`
 
 	// Replace the task namespace's `count/pods` ceiling. Omitted = unchanged;

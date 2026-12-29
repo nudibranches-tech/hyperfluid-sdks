@@ -6,27 +6,24 @@ import "encoding/json"
 
 // AirflowCrdSpecResponse is the AirflowCrdSpecResponse object of the Hyperfluid API.
 //
-// The live `Airflow` CRD spec (source of truth in K8s), including fields the
-// DB does not cache (`sleep_mode`, the raw `dag_source` reference, egress,
-// config overrides, task quota) plus the operator-owned `status`.
+// The live configuration of an Airflow environment, with its runtime `status`.
 type AirflowCrdSpecResponse struct {
-	// `airflow.cfg` overrides (`section.key` → value); `None` = none set.
+	// `airflow.cfg` overrides (`section.key` → value); absent = none set.
 	Config map[string]string `json:"config,omitzero"`
 
 	CPULimit *string `json:"cpu_limit,omitempty"`
 
 	CPURequest *string `json:"cpu_request,omitempty"`
 
-	// User-supplied bucket reference from `dag_source`, if any. `None` means
-	// either "not yet resolved" or "controller-provisioned" — the resolved
-	// name is available on the instance's `dag_bucket` (DB-cached status).
+	// User-supplied bucket reference from `dag_source`, if any. Absent when the platform created
+	// the bucket itself, or has not resolved it yet: the resolved name is in the instance's
+	// `dag_bucket`.
 	DagBucketRef *string `json:"dag_bucket_ref,omitempty"`
 
 	Egress *AirflowEgressRequest `json:"egress,omitempty"`
 
-	// The CR's `metadata.generation` this spec was read at. Send it back as
-	// `egress_generation` on an egress `PATCH` to have it refused with a
-	// `409` if the spec changed in between (C30).
+	// Generation of the spec this response was read at. Send it back as `egress_generation` on an
+	// egress `PATCH` to have it refused with a `409` if the spec changed in between.
 	Generation *int64 `json:"generation,omitempty"`
 
 	MemoryLimit *string `json:"memory_limit,omitempty"`
@@ -41,7 +38,7 @@ type AirflowCrdSpecResponse struct {
 
 	Status AirflowCrdStatusResponse `json:"status"`
 
-	// `count/pods` ceiling of the task namespace; `None` = platform default.
+	// `count/pods` ceiling of the task namespace; absent = platform default.
 	TaskQuotaMaxPods *int32 `json:"task_quota_max_pods,omitempty"`
 
 	TriggererEnabled bool `json:"triggerer_enabled"`

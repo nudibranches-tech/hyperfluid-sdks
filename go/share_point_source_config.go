@@ -7,27 +7,11 @@ import "encoding/json"
 // SharePointSourceConfig is the SharePointSourceConfig object of the Hyperfluid API.
 //
 // SharePoint source configuration.
-//
-// The connector authenticates as an Entra ID (Azure AD) application, not as
-// a user: the client-credentials grant against the tenant's token endpoint,
-// exchanged for a Microsoft Graph token. That is the only shape that survives
-// an unattended nightly run, since it involves no refresh token to expire and
-// no user whose password rotation stops the pipeline.
-//
-// The app registration needs the `Sites.Read.All` application permission with
-// tenant admin consent — or, better scoped, `Sites.Selected` plus a per-site
-// grant on just the libraries being ingested.
 type SharePointSourceConfig struct {
 	// Application (client) ID of the app registration.
 	ClientID string `json:"client_id"`
 
 	// The application's client secret, as a literal.
-	//
-	// Optional, and mutually exclusive with `client_secret_secret`: exactly one
-	// of the two is required. Present at all only so a caller with no secret
-	// manager entry can still create a connector; the reference form is the one
-	// the console sends, and the only one that keeps the credential out of the
-	// pipeline document.
 	ClientSecret *string `json:"client_secret,omitempty"`
 
 	ClientSecretSecret *SecretRef `json:"client_secret_secret,omitempty"`
@@ -42,10 +26,6 @@ type SharePointSourceConfig struct {
 
 	// The site to read, as its browser URL:
 	// `https://contoso.sharepoint.com/sites/Documents`.
-	//
-	// Taken as a URL rather than a Graph site id because the URL is what a user
-	// can copy out of their address bar, and the id is what no one can find.
-	// The connector resolves one to the other at run time.
 	SiteURL string `json:"site_url"`
 
 	// Entra ID tenant, as a GUID or a verified domain (`contoso.onmicrosoft.com`).

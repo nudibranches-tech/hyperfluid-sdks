@@ -6,10 +6,12 @@ import "encoding/json"
 
 // GithubRunnerStatusResponse is the GithubRunnerStatusResponse object of the Hyperfluid API.
 //
-// Lifecycle status of the pool, derived from the CR `.status` subresource.
+// Lifecycle status of the pool.
 type GithubRunnerStatusResponse struct {
 	// Total live runner pods (idle + busy).
 	CurrentRunners int32 `json:"current_runners"`
+
+	Egress *WorkloadEgressStatus `json:"egress,omitempty"`
 
 	// Runners in a failed state.
 	FailedRunners int32 `json:"failed_runners"`
@@ -20,21 +22,14 @@ type GithubRunnerStatusResponse struct {
 	// Runners still starting up.
 	PendingRunners int32 `json:"pending_runners"`
 
-	// `"Pending"`, `"Provisioning"`, `"Running"`, `"Failed"`; `null` before
-	// the operator acts on the CR.
-	//
-	// Also `"Terminating"` — not a CR phase, but derived from
-	// `metadata.deletionTimestamp`: a deleted pool stays listable until the
-	// operator's finalizer releases, and reporting the phase it had before the
-	// delete would render it as a healthy pool.
+	// `"Pending"`, `"Provisioning"`, `"Running"`, `"Failed"`; `null` until the platform has
+	// reported it.
 	Phase *string `json:"phase,omitempty"`
 
-	// The scale-set name this pool is registered under with GitHub — the
-	// exact value a workflow must put in `runs-on:`. Either the pool's
-	// `runs_on` or, when that is unset, the name the operator derives (it is
-	// namespace-scoped, so two harbors of one org can both run a pool called
-	// `ci`). Published by the operator, so it is `null` until it has
-	// reconciled the CR.
+	// The scale-set name this pool is registered under with GitHub — the exact value a workflow
+	// must put in `runs-on:`. Either the pool's `runs_on` or, when that is unset, the name the
+	// platform derives (it is namespace-scoped, so two harbors of one org can both run a pool
+	// called `ci`). `null` until the platform has published it.
 	RunnerScaleSetName *string `json:"runner_scale_set_name,omitempty"`
 
 	// Runners currently executing a job.
@@ -55,7 +50,7 @@ func (v *GithubRunnerStatusResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "current_runners", "failed_runners", "message", "pending_runners", "phase", "runner_scale_set_name", "running_runners")
+	v.ExtraFields = extraFields(fields, "current_runners", "egress", "failed_runners", "message", "pending_runners", "phase", "runner_scale_set_name", "running_runners")
 	return nil
 }
 

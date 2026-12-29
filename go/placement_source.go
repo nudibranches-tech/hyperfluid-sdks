@@ -5,7 +5,7 @@ package hyperfluid
 // PlacementSource is one of [AllPlacementSourceValues], or a value this SDK version
 // does not know.
 //
-// The level of the D5 chain that chose the group.
+// What chose the group: the workload's own spec, or one of the defaults.
 type PlacementSource string
 
 // Known values of PlacementSource.

@@ -24,8 +24,9 @@ type DirectAccessChangeResponse struct {
 	BypassedRule *ApprovalRuleKey `json:"bypassed_rule,omitempty"`
 
 	// `grant`, `revoke`, `role_bind`, `role_unbind`, `member_add`,
-	// `member_remove`, `role_widen`, `role_narrow`, `org_role_assign`,
-	// `invitation_role`, `deny_lifted`, `attribute_set` or `guardrail_removed`.
+	// `member_remove`, `org_member_remove`, `role_widen`, `role_narrow`,
+	// `org_role_assign`, `invitation_role`, `deny_lifted`, `attribute_set` or
+	// `guardrail_removed`.
 	Change string `json:"change"`
 
 	// RFC 3339 timestamp.

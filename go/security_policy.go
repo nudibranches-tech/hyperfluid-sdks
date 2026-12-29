@@ -6,82 +6,72 @@ package hyperfluid
 // does not know.
 //
 // Security rules the platform sets for an organization.
-//
-// Unlike an [`OrgFeature`]
-// (a sellable entitlement under a Helm kill switch, with plan defaults), a
-// security policy is posture: it tightens or relaxes how a product behaves,
-// is set by platform admins only, and resolves as
-// `org override ?? platform default ?? built-in default` for an
-// [`Organization`]-scoped rule, or
-// `platform default ?? built-in default` for a
-// [`Platform`]-scoped one. A `Bool` rule is then
-// folded with what it [`requires`] and with whether
-// its path is [available]: it is effective only
-// when all of them allow it.
-//
-// [`OrgFeature`]: crate::domain::feature_flags::models::OrgFeature
-// [`Organization`]: SecurityPolicyScope::Organization
-// [`Platform`]: SecurityPolicyScope::Platform
-// [`requires`]: SecurityPolicy::requires
-// [available]: SecurityPolicy::is_available
 type SecurityPolicy string
 
 // Known values of SecurityPolicy.
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	SecurityPolicyContainerAppsGitAutoSync            SecurityPolicy = "container_apps_git_auto_sync"
-	SecurityPolicyContainerAppsCommandOverride        SecurityPolicy = "container_apps_command_override"
-	SecurityPolicyInvitationLinks                     SecurityPolicy = "invitation_links"
-	SecurityPolicyDevWorkstationsServiceLinkConsumer  SecurityPolicy = "dev_workstations_service_link_consumer"
-	SecurityPolicyPortForward                         SecurityPolicy = "port_forward"
-	SecurityPolicyVirtualMachinesPortForward          SecurityPolicy = "virtual_machines_port_forward"
-	SecurityPolicyVirtualMachinesUDPUnderStrictMesh   SecurityPolicy = "virtual_machines_udp_under_strict_mesh"
-	SecurityPolicyContainerAppsPortForward            SecurityPolicy = "container_apps_port_forward"
-	SecurityPolicyManagedPostgresqlPortForward        SecurityPolicy = "managed_postgresql_port_forward"
-	SecurityPolicyKeyValueCachesPortForward           SecurityPolicy = "key_value_caches_port_forward"
-	SecurityPolicyRedTeamAllowedModels                SecurityPolicy = "red_team_allowed_models"
-	SecurityPolicyVirtualDesktopsClipboard            SecurityPolicy = "virtual_desktops_clipboard"
-	SecurityPolicyVirtualDesktopsFileTransfer         SecurityPolicy = "virtual_desktops_file_transfer"
-	SecurityPolicyVirtualDesktopsRecordingRequired    SecurityPolicy = "virtual_desktops_recording_required"
-	SecurityPolicyRedTeamMaxProfile                   SecurityPolicy = "red_team_max_profile"
-	SecurityPolicyRedTeamBranchRuns                   SecurityPolicy = "red_team_branch_runs"
-	SecurityPolicyRedTeamScheduledRuns                SecurityPolicy = "red_team_scheduled_runs"
-	SecurityPolicyRedTeamServiceAccountRuns           SecurityPolicy = "red_team_service_account_runs"
-	SecurityPolicyRedTeamPublicRepositories           SecurityPolicy = "red_team_public_repositories"
-	SecurityPolicyRedTeamFindingsExport               SecurityPolicy = "red_team_findings_export"
-	SecurityPolicyRedTeamFixHandoff                   SecurityPolicy = "red_team_fix_handoff"
-	SecurityPolicyVolumeBackupsRequired               SecurityPolicy = "volume_backups_required"
-	SecurityPolicyHelmConversionExternalEngine        SecurityPolicy = "helm_conversion_external_engine"
-	SecurityPolicyHelmConversionPullRequests          SecurityPolicy = "helm_conversion_pull_requests"
-	SecurityPolicyCodeExternalModelProviders          SecurityPolicy = "code_external_model_providers"
-	SecurityPolicyCodeSessionRetentionDays            SecurityPolicy = "code_session_retention_days"
-	SecurityPolicyAccessRequestsMinSensitiveApprovers SecurityPolicy = "access_requests_min_sensitive_approvers"
-	SecurityPolicyAccessRequestsApproverNames         SecurityPolicy = "access_requests_approver_names"
-	SecurityPolicyAccessRequestsMaxDurationHours      SecurityPolicy = "access_requests_max_duration_hours"
-	SecurityPolicyAccessRequestsPermanent             SecurityPolicy = "access_requests_permanent"
-	SecurityPolicyDirectAccessUnderDualApproval       SecurityPolicy = "direct_access_under_dual_approval"
-	SecurityPolicyEnvironmentDirectory                SecurityPolicy = "environment_directory"
-	SecurityPolicyMcpAccess                           SecurityPolicy = "mcp_access"
-	SecurityPolicyMcpWriteTools                       SecurityPolicy = "mcp_write_tools"
-	SecurityPolicyMcpHostedAgents                     SecurityPolicy = "mcp_hosted_agents"
-	SecurityPolicyDatabasesInternetExposure           SecurityPolicy = "databases_internet_exposure"
-	SecurityPolicySignedImagesOnly                    SecurityPolicy = "signed_images_only"
-	SecurityPolicyCrdDocs                             SecurityPolicy = "crd_docs"
-	SecurityPolicyLogInvestigationAgent               SecurityPolicy = "log_investigation_agent"
-	SecurityPolicyAllowedImages                       SecurityPolicy = "allowed_images"
-	SecurityPolicyAllowedImagesOrgAdditions           SecurityPolicy = "allowed_images_org_additions"
-	SecurityPolicyUserPoolsOpenSignUp                 SecurityPolicy = "user_pools_open_sign_up"
-	SecurityPolicyUserPoolsWithoutMfa                 SecurityPolicy = "user_pools_without_mfa"
-	SecurityPolicyUserPoolsSocialConnections          SecurityPolicy = "user_pools_social_connections"
-	SecurityPolicyUserPoolsOrganizationConnections    SecurityPolicy = "user_pools_organization_connections"
-	SecurityPolicyHfctlDeviceLogin                    SecurityPolicy = "hfctl_device_login"
-	SecurityPolicyAirflowCustomEgress                 SecurityPolicy = "airflow_custom_egress"
-	SecurityPolicyInferenceOverflowFederation         SecurityPolicy = "inference_overflow_federation"
-	SecurityPolicyInferenceOverflowExternal           SecurityPolicy = "inference_overflow_external"
-	SecurityPolicyInferenceRequiredCertifications     SecurityPolicy = "inference_required_certifications"
-	SecurityPolicyInferenceClientTags                 SecurityPolicy = "inference_client_tags"
-	SecurityPolicyLlmAsyncRetentionHours              SecurityPolicy = "llm_async_retention_hours"
+	SecurityPolicyContainerAppsGitAutoSync                     SecurityPolicy = "container_apps_git_auto_sync"
+	SecurityPolicyContainerAppsCommandOverride                 SecurityPolicy = "container_apps_command_override"
+	SecurityPolicyInvitationLinks                              SecurityPolicy = "invitation_links"
+	SecurityPolicyDevWorkstationsServiceLinkConsumer           SecurityPolicy = "dev_workstations_service_link_consumer"
+	SecurityPolicyPortForward                                  SecurityPolicy = "port_forward"
+	SecurityPolicyVirtualMachinesPortForward                   SecurityPolicy = "virtual_machines_port_forward"
+	SecurityPolicyVirtualMachinesUDPUnderStrictMesh            SecurityPolicy = "virtual_machines_udp_under_strict_mesh"
+	SecurityPolicyContainerAppsPortForward                     SecurityPolicy = "container_apps_port_forward"
+	SecurityPolicyManagedPostgresqlPortForward                 SecurityPolicy = "managed_postgresql_port_forward"
+	SecurityPolicyKeyValueCachesPortForward                    SecurityPolicy = "key_value_caches_port_forward"
+	SecurityPolicyRedTeamAllowedModels                         SecurityPolicy = "red_team_allowed_models"
+	SecurityPolicyVirtualDesktopsClipboard                     SecurityPolicy = "virtual_desktops_clipboard"
+	SecurityPolicyVirtualDesktopsFileTransfer                  SecurityPolicy = "virtual_desktops_file_transfer"
+	SecurityPolicyVirtualDesktopsAudio                         SecurityPolicy = "virtual_desktops_audio"
+	SecurityPolicyVirtualDesktopsMicrophone                    SecurityPolicy = "virtual_desktops_microphone"
+	SecurityPolicyVirtualDesktopsDisplayResize                 SecurityPolicy = "virtual_desktops_display_resize"
+	SecurityPolicyVirtualDesktopsDrive                         SecurityPolicy = "virtual_desktops_drive"
+	SecurityPolicyVirtualDesktopsRecordingRequired             SecurityPolicy = "virtual_desktops_recording_required"
+	SecurityPolicyRedTeamMaxProfile                            SecurityPolicy = "red_team_max_profile"
+	SecurityPolicyRedTeamBranchRuns                            SecurityPolicy = "red_team_branch_runs"
+	SecurityPolicyRedTeamScheduledRuns                         SecurityPolicy = "red_team_scheduled_runs"
+	SecurityPolicyRedTeamServiceAccountRuns                    SecurityPolicy = "red_team_service_account_runs"
+	SecurityPolicyRedTeamPublicRepositories                    SecurityPolicy = "red_team_public_repositories"
+	SecurityPolicyRedTeamFindingsExport                        SecurityPolicy = "red_team_findings_export"
+	SecurityPolicyRedTeamFixHandoff                            SecurityPolicy = "red_team_fix_handoff"
+	SecurityPolicyVolumeBackupsRequired                        SecurityPolicy = "volume_backups_required"
+	SecurityPolicyHelmConversionExternalEngine                 SecurityPolicy = "helm_conversion_external_engine"
+	SecurityPolicyHelmConversionPullRequests                   SecurityPolicy = "helm_conversion_pull_requests"
+	SecurityPolicyCodeExternalModelProviders                   SecurityPolicy = "code_external_model_providers"
+	SecurityPolicyCodeSessionRetentionDays                     SecurityPolicy = "code_session_retention_days"
+	SecurityPolicyAccessRequestsMinSensitiveApprovers          SecurityPolicy = "access_requests_min_sensitive_approvers"
+	SecurityPolicyAccessRequestsApproverNames                  SecurityPolicy = "access_requests_approver_names"
+	SecurityPolicyAccessRequestsMaxDurationHours               SecurityPolicy = "access_requests_max_duration_hours"
+	SecurityPolicyAccessRequestsPermanent                      SecurityPolicy = "access_requests_permanent"
+	SecurityPolicyDirectAccessUnderDualApproval                SecurityPolicy = "direct_access_under_dual_approval"
+	SecurityPolicyEnvironmentDirectory                         SecurityPolicy = "environment_directory"
+	SecurityPolicyMcpAccess                                    SecurityPolicy = "mcp_access"
+	SecurityPolicyMcpWriteTools                                SecurityPolicy = "mcp_write_tools"
+	SecurityPolicyMcpHostedAgents                              SecurityPolicy = "mcp_hosted_agents"
+	SecurityPolicyDatabasesInternetExposure                    SecurityPolicy = "databases_internet_exposure"
+	SecurityPolicySignedImagesOnly                             SecurityPolicy = "signed_images_only"
+	SecurityPolicyCrdDocs                                      SecurityPolicy = "crd_docs"
+	SecurityPolicyLogInvestigationAgent                        SecurityPolicy = "log_investigation_agent"
+	SecurityPolicyAllowedImages                                SecurityPolicy = "allowed_images"
+	SecurityPolicyAllowedImagesOrgAdditions                    SecurityPolicy = "allowed_images_org_additions"
+	SecurityPolicyUserPoolsOpenSignUp                          SecurityPolicy = "user_pools_open_sign_up"
+	SecurityPolicyUserPoolsWithoutMfa                          SecurityPolicy = "user_pools_without_mfa"
+	SecurityPolicyUserPoolsSocialConnections                   SecurityPolicy = "user_pools_social_connections"
+	SecurityPolicyUserPoolsOrganizationConnections             SecurityPolicy = "user_pools_organization_connections"
+	SecurityPolicyHfctlDeviceLogin                             SecurityPolicy = "hfctl_device_login"
+	SecurityPolicyManagedPostgresqlIdentityLogin               SecurityPolicy = "managed_postgresql_identity_login"
+	SecurityPolicyManagedPostgresqlTemporaryPasswordMaxMinutes SecurityPolicy = "managed_postgresql_temporary_password_max_minutes"
+	SecurityPolicyInferenceOverflowFederation                  SecurityPolicy = "inference_overflow_federation"
+	SecurityPolicyInferenceOverflowExternal                    SecurityPolicy = "inference_overflow_external"
+	SecurityPolicyInferenceRequiredCertifications              SecurityPolicy = "inference_required_certifications"
+	SecurityPolicyInferenceClientTags                          SecurityPolicy = "inference_client_tags"
+	SecurityPolicyLlmAsyncRetentionHours                       SecurityPolicy = "llm_async_retention_hours"
+	SecurityPolicyKafkaExternalAccess                          SecurityPolicy = "kafka_external_access"
+	SecurityPolicyStreamConnectExternalEndpoints               SecurityPolicy = "stream_connect_external_endpoints"
+	SecurityPolicyMcpGatewayWriteTools                         SecurityPolicy = "mcp_gateway_write_tools"
 )
 
 // AllSecurityPolicyValues lists every SecurityPolicy value known to this SDK version.
@@ -99,6 +89,10 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyRedTeamAllowedModels,
 	SecurityPolicyVirtualDesktopsClipboard,
 	SecurityPolicyVirtualDesktopsFileTransfer,
+	SecurityPolicyVirtualDesktopsAudio,
+	SecurityPolicyVirtualDesktopsMicrophone,
+	SecurityPolicyVirtualDesktopsDisplayResize,
+	SecurityPolicyVirtualDesktopsDrive,
 	SecurityPolicyVirtualDesktopsRecordingRequired,
 	SecurityPolicyRedTeamMaxProfile,
 	SecurityPolicyRedTeamBranchRuns,
@@ -132,12 +126,16 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyUserPoolsSocialConnections,
 	SecurityPolicyUserPoolsOrganizationConnections,
 	SecurityPolicyHfctlDeviceLogin,
-	SecurityPolicyAirflowCustomEgress,
+	SecurityPolicyManagedPostgresqlIdentityLogin,
+	SecurityPolicyManagedPostgresqlTemporaryPasswordMaxMinutes,
 	SecurityPolicyInferenceOverflowFederation,
 	SecurityPolicyInferenceOverflowExternal,
 	SecurityPolicyInferenceRequiredCertifications,
 	SecurityPolicyInferenceClientTags,
 	SecurityPolicyLlmAsyncRetentionHours,
+	SecurityPolicyKafkaExternalAccess,
+	SecurityPolicyStreamConnectExternalEndpoints,
+	SecurityPolicyMcpGatewayWriteTools,
 }
 
 // String returns the wire representation of the value.

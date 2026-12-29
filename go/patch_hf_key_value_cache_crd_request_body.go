@@ -6,8 +6,10 @@ import "encoding/json"
 
 // PatchHfKeyValueCacheCrdRequestBody is the PatchHfKeyValueCacheCrdRequestBody object of the Hyperfluid API.
 type PatchHfKeyValueCacheCrdRequestBody struct {
-	// Optional description (DB-only, not in CRD).
+	// Optional description.
 	Description *Nullable[string] `json:"description,omitempty"`
+
+	Egress *Nullable[WorkloadEgress] `json:"egress,omitempty"`
 
 	// Valkey container image.
 	Image *Nullable[string] `json:"image,omitempty"`
@@ -18,7 +20,7 @@ type PatchHfKeyValueCacheCrdRequestBody struct {
 	// Valkey eviction policy.
 	MaxmemoryPolicy *Nullable[string] `json:"maxmemory_policy,omitempty"`
 
-	// Port forwarding (ADR-0062). `Some(v)` sets `spec.portForward` to `v`
+	// Port forwarding. `v` sets `spec.portForward` to `v`
 	// (`false` is written, not dropped); absent leaves it as it is. `true` is
 	// refused with 403 `PORT_FORWARD_DISABLED` while the platform
 	// administrator keeps the `key_value_caches_port_forward` rule off.
@@ -26,7 +28,7 @@ type PatchHfKeyValueCacheCrdRequestBody struct {
 
 	Resources *Nullable[ResourceRequirementsSpec] `json:"resources,omitempty"`
 
-	// User-defined tags (DB-only, not in CRD).
+	// User-defined tags.
 	Tags *Nullable[[]string] `json:"tags,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -44,7 +46,7 @@ func (v *PatchHfKeyValueCacheCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "image", "maxmemory", "maxmemory_policy", "port_forward", "resources", "tags")
+	v.ExtraFields = extraFields(fields, "description", "egress", "image", "maxmemory", "maxmemory_policy", "port_forward", "resources", "tags")
 	return nil
 }
 

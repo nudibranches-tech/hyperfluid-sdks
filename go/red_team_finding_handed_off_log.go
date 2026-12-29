@@ -11,7 +11,7 @@ import (
 // RedTeamFindingHandedOffLog is the RedTeamFindingHandedOffLog object of the Hyperfluid API.
 //
 // Audit payload for a Red Team finding handed to a coding agent in the
-// caller's workstation (ADR-0066 S10). Ids only: never the finding's text,
+// caller's workstation. Ids only: never the finding's text,
 // never the prompt. The actor is the enclosing request's `oauth_id`.
 type RedTeamFindingHandedOffLog struct {
 	// The Code session started from the finding.

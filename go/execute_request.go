@@ -18,6 +18,10 @@ type ExecuteRequest struct {
 	// the run while it executes. Generated server-side when absent.
 	QueryID *uuid.UUID `json:"query_id,omitempty"`
 
+	// Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`,
+	// `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then.
+	ReadOnly *bool `json:"read_only,omitempty"`
+
 	SQL string `json:"sql"`
 
 	// Seconds before the statement is cancelled. Must sit inside the range
@@ -40,7 +44,7 @@ func (v *ExecuteRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "data_dock_id", "limit", "query_id", "sql", "timeout_seconds")
+	v.ExtraFields = extraFields(fields, "data_dock_id", "limit", "query_id", "read_only", "sql", "timeout_seconds")
 	return nil
 }
 

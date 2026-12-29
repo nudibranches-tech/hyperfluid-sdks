@@ -10,19 +10,19 @@ import (
 import "github.com/google/uuid"
 
 func TestForgejoRunners_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"allowlists":["sample"],"extra_egress_fqdns":["sample"],"flavor":{"kind":"s"},"harbor_id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","replicas":2147483647,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"effective_egress_fqdns":["sample"],"registered":true,"unresolved_allowlists":["sample"]}}]`)
+	client, requests := mock(200, "application/json", `[{"flavor":{"kind":"s"},"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","replicas":-2147483648,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"registered":true}}]`)
 	call(t, client.ForgejoRunners().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/forgejo-runners")
 }
 
 func TestForgejoRunners_Create(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"allowlists":["sample"],"extra_egress_fqdns":["sample"],"flavor":{"kind":"s"},"harbor_id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","replicas":2147483647,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"effective_egress_fqdns":["sample"],"registered":true,"unresolved_allowlists":["sample"]}}`)
+	client, requests := mock(200, "application/json", `{"flavor":{"kind":"s"},"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","replicas":-2147483648,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"registered":true}}`)
 	call(t, client.ForgejoRunners().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateForgejoRunnerRequest](t, `{"name":"sample"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/forgejo-runners")
 }
 
 func TestForgejoRunners_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"allowlists":["sample"],"extra_egress_fqdns":["sample"],"flavor":{"kind":"s"},"harbor_id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","replicas":2147483647,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"effective_egress_fqdns":["sample"],"registered":true,"unresolved_allowlists":["sample"]}}`)
+	client, requests := mock(200, "application/json", `{"flavor":{"kind":"s"},"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","replicas":-2147483648,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"registered":true}}`)
 	call(t, client.ForgejoRunners().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "name")
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/forgejo-runners/name")
 }
@@ -34,7 +34,7 @@ func TestForgejoRunners_Delete(t *testing.T) {
 }
 
 func TestForgejoRunners_Update(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"allowlists":["sample"],"extra_egress_fqdns":["sample"],"flavor":{"kind":"s"},"harbor_id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","replicas":2147483647,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"effective_egress_fqdns":["sample"],"registered":true,"unresolved_allowlists":["sample"]}}`)
+	client, requests := mock(200, "application/json", `{"flavor":{"kind":"s"},"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","replicas":-2147483648,"resources":{"dind_cpu":"sample","dind_memory":"sample","disk":"sample","runner_cpu":"sample","runner_memory":"sample"},"status":{"registered":true}}`)
 	call(t, client.ForgejoRunners().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "name", decode[hyperfluid.UpdateForgejoRunnerRequest](t, `{}`))
 	expect(t, requests, "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/forgejo-runners/name")
 }

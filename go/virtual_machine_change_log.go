@@ -10,7 +10,7 @@ import (
 
 // VirtualMachineChangeLog is the VirtualMachineChangeLog object of the Hyperfluid API.
 //
-// A change of a VM's configuration made through the console (ADR-0079).
+// A change of a VM's configuration made through the console.
 type VirtualMachineChangeLog struct {
 	Action VirtualMachineChangeAction `json:"action"`
 
@@ -19,7 +19,8 @@ type VirtualMachineChangeLog struct {
 
 	After json.RawMessage `json:"after,omitempty"`
 
-	// The staged fields before the write (`{cpu, memory, disk}`, `{media, bootOrder, bootDisk}`).
+	// The changed fields before the write (`{cpu, memory, disk}`, `{media, bootOrder, bootDisk}`,
+	// `{clipboard, fileTransfer}` with `null` for a flag that was absent).
 	Before json.RawMessage `json:"before,omitempty"`
 
 	HarborID uuid.UUID `json:"harbor_id"`

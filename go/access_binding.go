@@ -50,7 +50,7 @@ type AccessBinding struct {
 	PrincipalType string `json:"principal_type"`
 
 	// Attached-tier anchor: the concrete resource id when bound from the
-	// resource itself (survives a slug rename). `None` = pattern-tier.
+	// resource itself (survives a slug rename). Absent = pattern-tier.
 	ResourceUUID *uuid.UUID `json:"resource_uuid,omitempty"`
 
 	// Set when the binding confers a whole role bundle; `role_name` is its label.
@@ -61,7 +61,7 @@ type AccessBinding struct {
 	// The resource path the binding is scoped to (matches the query `scope_path`).
 	ScopePath *string `json:"scope_path,omitempty"`
 
-	// The access request (ADR-0077) that produced the binding, if any.
+	// The access request that produced the binding, if any.
 	SourceRequestID *uuid.UUID `json:"source_request_id,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

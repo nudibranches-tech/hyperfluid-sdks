@@ -57,11 +57,7 @@ func (a *Ontology) Apply(ctx context.Context, organizationID uuid.UUID, applyOnt
 
 // Assistant sends POST /api/v1/orgs/{organization_id}/ontology/assistant.
 //
-// Natural-language Q&A over the org's semantic model. Grounds the LLM on the
-// ontology DEFINITIONS only (object types, properties, links, actions — pure
-// console-DB metadata, no Trino), so it answers "how do X and Y relate?" /
-// "what can I do to Z?" and returns validated `api_name` pointers the UI turns
-// into one-click chips. Invented suggestions are dropped server-side.
+// Natural-language Q&A over the org's semantic model. Invented suggestions are dropped server-side.
 func (a *Ontology) Assistant(ctx context.Context, organizationID uuid.UUID, assistantRequest AssistantRequest, opts ...RequestOption) (*AssistantAnswer, error) {
 	req := newRequest(http.MethodPost, "/api/v1/orgs/{organization_id}/ontology/assistant", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

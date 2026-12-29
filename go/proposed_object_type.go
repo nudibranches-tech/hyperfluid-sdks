@@ -6,7 +6,7 @@ import "encoding/json"
 
 // ProposedObjectType is the ProposedObjectType object of the Hyperfluid API.
 //
-// One proposed [`ObjectType`], ungrounded (no `id`/`organization_id` — those
+// One proposed `ObjectType`, ungrounded (no `id`/`organization_id` — those
 // only exist once `apply_proposal` persists it).
 type ProposedObjectType struct {
 	APIName string `json:"api_name"`

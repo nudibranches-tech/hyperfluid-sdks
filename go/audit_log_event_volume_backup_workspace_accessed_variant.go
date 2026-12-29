@@ -7,7 +7,7 @@ import "encoding/json"
 // AuditLogEventVolumeBackupWorkspaceAccessedVariant is the AuditLogEventVolumeBackupWorkspaceAccessedVariant object of the Hyperfluid API.
 //
 // A principal reached the restore points of another user's workstation through
-// `volume_backup:manage_workspaces` (ADR-0063 D11). Recorded on every such use.
+// `volume_backup:manage_workspaces`. Recorded on every such use.
 type AuditLogEventVolumeBackupWorkspaceAccessedVariant struct {
 	Data VolumeBackupWorkspaceAccessedLog `json:"data"`
 

@@ -6,7 +6,7 @@ import "encoding/json"
 
 // NextflowHeadRequest is the NextflowHeadRequest object of the Hyperfluid API.
 //
-// Head pod sizing. `None` fields resolve to the platform default.
+// Head pod sizing. Absent fields resolve to the platform default.
 type NextflowHeadRequest struct {
 	CPU *string `json:"cpu,omitempty"`
 

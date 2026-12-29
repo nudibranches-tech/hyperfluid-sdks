@@ -22,7 +22,7 @@ type UserPoolClientStatus struct {
 	// `issuer` (Confidential and Machine only).
 	SecretName *string `json:"secretName,omitempty"`
 
-	// The `ROTATE_SECRET_ANNOTATION` value the current secret answers.
+	// The last rotation request the current secret answers.
 	SecretRotation *string `json:"secretRotation,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

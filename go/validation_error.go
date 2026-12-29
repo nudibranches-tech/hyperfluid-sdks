@@ -7,7 +7,7 @@ import "encoding/json"
 // ValidationError is the ValidationError object of the Hyperfluid API.
 //
 // One line-level error of a rejected batch (at most `VALIDATION_ERRORS_MAX`). `line` is 0-based;
-// `None` for a file-level error.
+// absent for a file-level error.
 type ValidationError struct {
 	Code string `json:"code"`
 

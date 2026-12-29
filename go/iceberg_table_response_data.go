@@ -11,9 +11,7 @@ import (
 
 // IcebergTableResponseData is the IcebergTableResponseData object of the Hyperfluid API.
 type IcebergTableResponseData struct {
-	// Metadata annotations copied from the CRD when `source = Crd`. The UI
-	// surfaces well-known keys (e.g. `hyperfluid.nudibranches.tech/source`,
-	// `hyperfluid.nudibranches.tech/pipeline`) as coloured badges.
+	// Annotations of the table when `source = Crd`.
 	Annotations RequiredMap[string] `json:"annotations"`
 
 	// RFC 3339 timestamp.

@@ -61,3 +61,22 @@ func (a *SuperCatalogHandlers) DeleteDataDockCatalog(ctx context.Context, dataDo
 	}
 	return a.client.execute(ctx, req, nil)
 }
+
+// UpdateDataDockCatalog sends PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}.
+func (a *SuperCatalogHandlers) UpdateDataDockCatalog(ctx context.Context, dataDockID uuid.UUID, catalogName string, patchDataDockCatalogRequest PatchDataDockCatalogRequest, opts ...RequestOption) (*DataDockCatalogInfo, error) {
+	req := newRequest(http.MethodPatch, "/api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}", opts)
+	req.SetStyledPathParam("data_dock_id", dataDockID, "simple", false)
+	req.SetPathParam("catalog_name", catalogName)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(patchDataDockCatalogRequest)
+	var out DataDockCatalogInfo
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}

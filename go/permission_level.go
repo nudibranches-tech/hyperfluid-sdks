@@ -14,12 +14,14 @@ type PermissionLevel string
 const (
 	PermissionLevelViewer PermissionLevel = "viewer"
 	PermissionLevelEditor PermissionLevel = "editor"
+	PermissionLevelWriter PermissionLevel = "writer"
 )
 
 // AllPermissionLevelValues lists every PermissionLevel value known to this SDK version.
 var AllPermissionLevelValues = []PermissionLevel{
 	PermissionLevelViewer,
 	PermissionLevelEditor,
+	PermissionLevelWriter,
 }
 
 // String returns the wire representation of the value.

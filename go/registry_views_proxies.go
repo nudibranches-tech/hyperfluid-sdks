@@ -14,7 +14,8 @@ type RegistryViewsProxies struct {
 	client *Client
 }
 
-// List the harbor's registry proxies with their state. Member role.
+// List the harbor's registry proxies with their state. Requires `registry:read`
+// on the harbor.
 func (a *RegistryViewsProxies) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) (*RegistryProxiesResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -33,8 +34,9 @@ func (a *RegistryViewsProxies) List(ctx context.Context, organizationID uuid.UUI
 
 // Create sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies.
 //
-// Declare a registry proxy: writes the `RegistryProxy` CR, which the operator
-// reconciles. Editor role.
+// Declare a registry proxy. Requires `registry:manage` on the environment.
+//
+// Returns as soon as the proxy is declared; it is set up in the background.
 func (a *RegistryViewsProxies) Create(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, createRegistryProxyRequestBody CreateRegistryProxyRequestBody, opts ...RequestOption) (*RegistryProxyResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -56,9 +58,9 @@ func (a *RegistryViewsProxies) Create(ctx context.Context, organizationID uuid.U
 
 // Delete sends DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}.
 //
-// Remove a registry proxy: deletes the CR, the operator's children go with it.
-// What it cached is no longer reachable: its tags leave the admission index,
-// the traceability record stays until the registry is deleted. Editor role.
+// Remove a registry proxy. What it cached is no longer reachable; its
+// traceability record stays until the registry is deleted. Requires
+// `registry:manage` on the environment.
 func (a *RegistryViewsProxies) Delete(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, upstream string, opts ...RequestOption) error {
 	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -72,10 +74,33 @@ func (a *RegistryViewsProxies) Delete(ctx context.Context, organizationID uuid.U
 	return a.client.execute(ctx, req, nil)
 }
 
+// Update sends PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}.
+//
+// Edit a registry proxy: replaces the egress lists attached to it. Requires the editor role.
+func (a *RegistryViewsProxies) Update(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, upstream string, patchRegistryProxyRequestBody PatchRegistryProxyRequestBody, opts ...RequestOption) (*RegistryProxyResponse, error) {
+	req := newRequest(http.MethodPatch, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("upstream", upstream)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(patchRegistryProxyRequestBody)
+	var out RegistryProxyResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListImages sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}/images.
 //
 // The images a proxy cached, most recently synced first, with their upstream
-// reference, digest, sync times and scan state. Member role.
+// reference, digest, sync times and scan state. Requires `registry:read` on the
+// harbor.
 func (a *RegistryViewsProxies) ListImages(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, upstream string, opts ...RequestOption) (*RegistryProxyImagesResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}/images", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

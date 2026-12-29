@@ -8,7 +8,7 @@ import "encoding/json"
 //
 // The transport of a desktop.
 type VirtualDesktopTransportResponse struct {
-	// The operator's `DesktopReady` is `True`: a Bluewarp session can reach
+	// The platform's `DesktopReady` is `True`: a Bluewarp session can reach
 	// the desktop.
 	BluewarpReady bool `json:"bluewarp_ready"`
 

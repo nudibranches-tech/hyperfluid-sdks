@@ -7,7 +7,7 @@ import "encoding/json"
 // AuditLogEventWorkstationTerminalCommandVariant is the AuditLogEventWorkstationTerminalCommandVariant object of the Hyperfluid API.
 //
 // A command line submitted in a dev workstation terminal. Same audience
-// and same exclusion as [`Self::WorkstationAgentRequest`].
+// and same exclusion as `WorkstationAgentRequest`.
 type AuditLogEventWorkstationTerminalCommandVariant struct {
 	Data WorkstationTerminalCommandLog `json:"data"`
 

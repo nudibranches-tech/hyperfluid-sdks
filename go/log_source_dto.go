@@ -7,7 +7,7 @@ import "encoding/json"
 // LogSourceDto is the LogSourceDto object of the Hyperfluid API.
 //
 // A (pod, container) log source in scope, with a hit count — powers the logs
-// explorer's source dropdown (ADR-0020). Independent of the active
+// explorer's source dropdown. Independent of the active
 // search/level/source filters so the dropdown stays stable.
 type LogSourceDto struct {
 	Container *string `json:"container,omitempty"`

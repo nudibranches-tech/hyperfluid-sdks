@@ -12,9 +12,8 @@ type WorkloadPlacementView struct {
 
 	Pending *WorkloadPlacementGroupRef `json:"pending,omitempty"`
 
-	// The organization may no longer aim at the current group (its grant
-	// was revoked, D4). The workload keeps running and healing; a new
-	// workload cannot be placed there.
+	// The organization may no longer place workloads on the current group. The workload keeps
+	// running and healing; a new workload cannot be placed there.
 	Revoked bool `json:"revoked"`
 
 	Spread *WorkloadSpreadView `json:"spread,omitempty"`

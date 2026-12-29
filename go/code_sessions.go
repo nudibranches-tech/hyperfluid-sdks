@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"context"
+	"io"
 	"net/http"
 
 	"github.com/google/uuid"
@@ -35,6 +36,14 @@ type CodeSessionsRetrieveNetworkOptions struct {
 	SinceSecs *int64
 }
 
+// CodeSessionsRetrieveShellOutputOptions carries the optional query and header parameters of
+// [CodeSessions.RetrieveShellOutput]. Leave a field nil to omit it.
+type CodeSessionsRetrieveShellOutputOptions struct {
+	// Read what was printed since: the `cursor` of the previous read. Absent =
+	// from the start.
+	Cursor *int64
+}
+
 // CodeSessions groups the code sessions operations of the Hyperfluid API.
 type CodeSessions struct {
 	client *Client
@@ -43,6 +52,11 @@ type CodeSessions struct {
 // AccessAsks returns the access asks API.
 func (a *CodeSessions) AccessAsks() *CodeSessionsAccessAsks {
 	return &CodeSessionsAccessAsks{client: a.client}
+}
+
+// Background returns the background API.
+func (a *CodeSessions) Background() *CodeSessionsBackground {
+	return &CodeSessionsBackground{client: a.client}
 }
 
 // ByName returns the by name API.
@@ -73,6 +87,11 @@ func (a *CodeSessions) Questions() *CodeSessionsQuestions {
 // Queue returns the queue API.
 func (a *CodeSessions) Queue() *CodeSessionsQueue {
 	return &CodeSessionsQueue{client: a.client}
+}
+
+// Subagents returns the subagents API.
+func (a *CodeSessions) Subagents() *CodeSessionsSubagents {
+	return &CodeSessionsSubagents{client: a.client}
 }
 
 // CodeListOrganizationSessions sends GET /api/v1/organizations/{organization_id}/code/sessions.
@@ -210,6 +229,37 @@ func (a *CodeSessions) ListAgents(ctx context.Context, organizationID uuid.UUID,
 		return nil, err
 	}
 	return out, nil
+}
+
+// CreateAttachment sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments.
+//
+// Upload one file into the session's sandbox, to refer to it in a prompt.
+//
+// The request wakes a sleeping sandbox and waits up to two minutes for it to
+// accept prompts; a sandbox still not ready is a 409 `SESSION_NOT_READY`,
+// answered before the body is read, and the browser sends the file again.
+func (a *CodeSessions) CreateAttachment(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, name string, body io.Reader, opts ...RequestOption) (*AttachmentRef, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetStyledPathParam("session_id", sessionID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"408": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"413": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
+	}
+	req.SetQueryParam("name", name)
+	req.SetUploadBody(body, "application/octet-stream")
+	var out AttachmentRef
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // ListChanges sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/changes.
@@ -411,6 +461,29 @@ func (a *CodeSessions) Retry(ctx context.Context, organizationID uuid.UUID, harb
 		"409": errorSchema[APIErrorBody],
 	}
 	var out CodeSessionResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetrieveShellOutput sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output.
+func (a *CodeSessions) RetrieveShellOutput(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, commandID string, options *CodeSessionsRetrieveShellOutputOptions, opts ...RequestOption) (*CodeCommandOutput, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetStyledPathParam("session_id", sessionID, "simple", false)
+	req.SetPathParam("command_id", commandID)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Cursor != nil {
+		req.SetQueryParam("cursor", formatInt(*options.Cursor))
+	}
+	var out CodeCommandOutput
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

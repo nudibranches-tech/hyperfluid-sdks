@@ -33,9 +33,11 @@ type UpdateAPIKeyRequest struct {
 	// state: `null` reads as omitted.
 	OffPeakOnly *Nullable[bool] `json:"off_peak_only,omitempty"`
 
-	// The models the key may call, replacing the whole list: `model:*` or
-	// `model:<name>`. A key cannot have none: `null` and an empty list are
-	// refused (400). Refused for a managed key (409), like `name`.
+	// What the key may call, replacing the whole list: `model:*` or
+	// `model:<name>` for models, `mcp:<server>` or `mcp:<server>/<tool>` for
+	// tool servers. A key cannot have none: `null` and an empty list are
+	// refused (400). Every tool server named needs `mcp_server:invoke` on it
+	// (403 without it). Refused for a managed key (409), like `name`.
 	Scopes *Nullable[[]string] `json:"scopes,omitempty"`
 
 	// Tokens this organization key may count per 2h slot, stored as the

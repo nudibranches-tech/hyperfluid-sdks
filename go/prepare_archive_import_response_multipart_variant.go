@@ -2,13 +2,19 @@
 
 package hyperfluid
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	"github.com/google/uuid"
+)
 
 // PrepareArchiveImportResponseMultipartVariant is the PrepareArchiveImportResponseMultipartVariant object of the Hyperfluid API.
 //
 // Multipart upload for large files.
 type PrepareArchiveImportResponseMultipartVariant struct {
-	Bucket string `json:"bucket"`
+	// The explicit staging bucket; absent for a transit upload, in which
+	// case complete and abort omit it too.
+	Bucket *string `json:"bucket,omitempty"`
 
 	FilePath string `json:"file_path"`
 
@@ -19,6 +25,9 @@ type PrepareArchiveImportResponseMultipartVariant struct {
 	PartURLs RequiredSlice[MultipartPartURL] `json:"part_urls"`
 
 	UploadID string `json:"upload_id"`
+
+	// The transit upload reservation `archive-import` names.
+	UploadOperationID *uuid.UUID `json:"upload_operation_id,omitempty"`
 
 	// Encodes as "multipart" when left empty.
 	UploadType string `json:"upload_type"`
@@ -34,11 +43,11 @@ func (v *PrepareArchiveImportResponseMultipartVariant) UnmarshalJSON(data []byte
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "PrepareArchiveImportResponseMultipartVariant", "bucket", "file_path", "key", "part_size", "part_urls", "upload_id")
+	fields, err := objectFields(data, "PrepareArchiveImportResponseMultipartVariant", "file_path", "key", "part_size", "part_urls", "upload_id")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bucket", "file_path", "key", "part_size", "part_urls", "upload_id", "upload_type")
+	v.ExtraFields = extraFields(fields, "bucket", "file_path", "key", "part_size", "part_urls", "upload_id", "upload_operation_id", "upload_type")
 	return nil
 }
 

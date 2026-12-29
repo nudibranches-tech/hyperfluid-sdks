@@ -6,7 +6,8 @@ import "encoding/json"
 
 // AbortMultipartUploadRequest is the AbortMultipartUploadRequest object of the Hyperfluid API.
 type AbortMultipartUploadRequest struct {
-	Bucket string `json:"bucket"`
+	// Staging bucket (same Harbor) holding the parts; absent for transit.
+	Bucket *string `json:"bucket,omitempty"`
 
 	Key string `json:"key"`
 
@@ -23,7 +24,7 @@ func (v *AbortMultipartUploadRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "AbortMultipartUploadRequest", "bucket", "key", "upload_id")
+	fields, err := objectFields(data, "AbortMultipartUploadRequest", "key", "upload_id")
 	if err != nil {
 		return err
 	}

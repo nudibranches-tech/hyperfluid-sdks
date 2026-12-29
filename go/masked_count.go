@@ -6,8 +6,7 @@ import "encoding/json"
 
 // MaskedCount is the MaskedCount object of the Hyperfluid API.
 //
-// What was masked before the text left the platform, per secret kind
-// (`SecretKind::as_str`).
+// What was masked before the text left the platform, per kind of secret.
 type MaskedCount struct {
 	ByKind RequiredMap[int32] `json:"by_kind"`
 

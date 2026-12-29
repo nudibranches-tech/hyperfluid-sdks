@@ -6,10 +6,9 @@ import "encoding/json"
 
 // AuditLogEventBucketCreatedVariant is the AuditLogEventBucketCreatedVariant object of the Hyperfluid API.
 //
-// A bucket was created through the console's REST door or s0's
-// delegated `CreateBucket`, with the options it was created with
-// (versioning, tag keys, lifecycle rule ids, Object Lock). Written once
-// the creation succeeded; never for one rolled back.
+// A bucket was created, through the console or the S3 endpoint, with the options it was
+// created with (versioning, tag keys, lifecycle rule ids, Object Lock). Written once the
+// creation succeeded; never for one rolled back.
 type AuditLogEventBucketCreatedVariant struct {
 	Data BucketCreatedLog `json:"data"`
 

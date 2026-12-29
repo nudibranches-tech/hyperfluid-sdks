@@ -6,8 +6,8 @@ import "encoding/json"
 
 // CheckImageSourceResponse is the CheckImageSourceResponse object of the Hyperfluid API.
 type CheckImageSourceResponse struct {
-	// The `hyperfluid.nudibranches.tech/check-requested-at` annotation
-	// written on the ContainerApp.
+	// Identifies the check request, compared with `lastObservedCheckRequestedAt` to know that it
+	// was handled.
 	RequestedAt string `json:"requested_at"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

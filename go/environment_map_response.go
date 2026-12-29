@@ -7,7 +7,8 @@ import "encoding/json"
 // EnvironmentMapResponse is the EnvironmentMapResponse object of the Hyperfluid API.
 //
 // The whole environment map for a harbor: nodes (services) + edges (links),
-// built from a single SQL query.
+// built from a single SQL query. Only the services the caller may read are
+// listed, and only the links with an end among them.
 type EnvironmentMapResponse struct {
 	Links RequiredSlice[ServiceLinkResponse] `json:"links"`
 

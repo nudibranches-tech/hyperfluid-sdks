@@ -12,7 +12,7 @@ import (
 // DashboardsListOptions carries the optional query and header parameters of
 // [Dashboards.List]. Leave a field nil to omit it.
 type DashboardsListOptions struct {
-	// Only dashboards attached to this Container App (issue #4727).
+	// Only dashboards attached to this Container App.
 	ContainerAppID *uuid.UUID
 }
 

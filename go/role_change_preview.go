@@ -6,8 +6,7 @@ import "encoding/json"
 
 // RoleChangePreview is the RoleChangePreview object of the Hyperfluid API.
 //
-// What an edit of a role's permission bundle would do (ADR-0077 cycle 2,
-// D-C2-15).
+// What an edit of a role's permission bundle would do.
 type RoleChangePreview struct {
 	// The role holds no sensitive permission today and would after the edit.
 	BecomesSensitive bool `json:"becomes_sensitive"`

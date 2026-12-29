@@ -6,7 +6,7 @@ import "encoding/json"
 
 // PlacementDefaults is the PlacementDefaults object of the Hyperfluid API.
 //
-// The defaults an organization has set (D5), per product and level.
+// The defaults an organization has set, per product and level.
 type PlacementDefaults struct {
 	// Sorted by product, organization level first, then harbor.
 	Items RequiredSlice[PlacementDefaultItem] `json:"items"`

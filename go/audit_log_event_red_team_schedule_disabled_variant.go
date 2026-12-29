@@ -7,7 +7,7 @@ import "encoding/json"
 // AuditLogEventRedTeamScheduleDisabledVariant is the AuditLogEventRedTeamScheduleDisabledVariant object of the Hyperfluid API.
 //
 // A Red Team schedule was disabled because its owner no longer holds
-// `red_team:manage` on its environment (ADR-0066 D8, LIF-7).
+// `red_team:manage` on its environment.
 type AuditLogEventRedTeamScheduleDisabledVariant struct {
 	Data RedTeamScheduleDisabledLog `json:"data"`
 

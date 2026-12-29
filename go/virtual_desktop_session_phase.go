@@ -5,7 +5,7 @@ package hyperfluid
 // VirtualDesktopSessionPhase is one of [AllVirtualDesktopSessionPhaseValues], or a value this SDK version
 // does not know.
 //
-// Which step of a virtual desktop session a [`VirtualDesktopSessionLog`]
+// Which step of a virtual desktop session a `VirtualDesktopSessionLog`
 // records.
 type VirtualDesktopSessionPhase string
 

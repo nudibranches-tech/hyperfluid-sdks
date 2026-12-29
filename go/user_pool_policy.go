@@ -6,7 +6,7 @@ import "encoding/json"
 
 // UserPoolPolicy is the UserPoolPolicy object of the Hyperfluid API.
 type UserPoolPolicy struct {
-	// `OrgFeature::UserPoolsEnabled`, deployment kill switch included.
+	// Whether user pools are available to the organization.
 	Enabled bool `json:"enabled"`
 
 	OpenSignUp bool `json:"open_sign_up"`

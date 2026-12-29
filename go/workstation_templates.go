@@ -66,7 +66,7 @@ func (a *WorkstationTemplates) ListVettedBases(ctx context.Context, opts ...Requ
 
 // Retrieve sends GET /api/workstation-templates/{name}.
 //
-// Get a single workstation template by its CRD name.
+// Get a workstation template by name.
 func (a *WorkstationTemplates) Retrieve(ctx context.Context, name string, opts ...RequestOption) (*WorkstationTemplateResponse, error) {
 	req := newRequest(http.MethodGet, "/api/workstation-templates/{name}", opts)
 	req.SetPathParam("name", name)

@@ -68,6 +68,8 @@ type PatchContainerAppCrdRequestBody struct {
 
 	CustomResources *Nullable[CustomResourceInput] `json:"custom_resources,omitempty"`
 
+	Egress *Nullable[WorkloadEgress] `json:"egress,omitempty"`
+
 	// Stop (`false`) or start (`true`) the application. `false` scales the
 	// workload to zero while keeping `replicas` in the spec; `true` runs that
 	// count again. Starting an app whose `replicas` is 0 (scaled down by hand)
@@ -123,28 +125,16 @@ type PatchContainerAppCrdRequestBody struct {
 	// Persistent volumes attached to the container. PATCH semantics: `null`
 	// (omit) leaves existing entries alone; an empty array removes every
 	// entry from the spec; a non-empty array replaces the full list.
-	//
-	// Note: removing an entry does NOT delete the underlying PVC. The
-	// operator surfaces `PersistenceReady=False` (`OrphanPersistenceVolumes`)
-	// listing the now-unreferenced PVCs and leaves them intact so data is
-	// never lost by accident. The only way to release the volumes is to
-	// delete the `ContainerApp` itself, at which point owner-reference GC
-	// releases the underlying PVs per the StorageClass `reclaimPolicy`.
-	//
-	// `size` and `storageClass` are immutable per entry —
-	// the operator surfaces `PersistenceReady=False` (`ImmutablePersistenceChanged`)
-	// and refuses to apply the workload until the change is reverted. Adding
-	// or removing entries is allowed (subject to the orphan behavior above).
 	Persistence *Nullable[[]PersistenceInput] `json:"persistence,omitempty"`
 
 	Placement *Nullable[PlacementEditDto] `json:"placement,omitempty"`
 
 	// Deprecated — use `ports`. On an app without `ports` it becomes the
 	// app's single `http` port; once the app has `ports` it is ignored. It is
-	// never written to the CR itself.
+	// never stored on the app itself.
 	Port *Nullable[int32] `json:"port,omitempty"`
 
-	// Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this
+	// Turn port forwarding on (`true`) or off (`false`) for this
 	// app: while on, principals holding `container_app:port_forward` on it can
 	// open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`.
 	// Omit to leave it unchanged. `true` is refused with 403
@@ -189,7 +179,7 @@ func (v *PatchContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "auth", "autoscaling", "bucket_refs", "clear_auth", "clear_autoscaling", "clear_cron_job", "clear_health_check", "clear_metrics", "command", "confirm_volume_deletion", "cron_job", "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "network", "persistence", "placement", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs", "volume_backup")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "auth", "autoscaling", "bucket_refs", "clear_auth", "clear_autoscaling", "clear_cron_job", "clear_health_check", "clear_metrics", "command", "confirm_volume_deletion", "cron_job", "custom_domains", "custom_resources", "egress", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "network", "persistence", "placement", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs", "volume_backup")
 	return nil
 }
 

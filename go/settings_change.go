@@ -8,7 +8,7 @@ import "encoding/json"
 //
 // One field a save changed: `model`, from `claude-sonnet-4-5` to `claude-sonnet-5-5`.
 type SettingsChange struct {
-	// A key of [`rule`].
+	// A key of `rule`.
 	Field string `json:"field"`
 
 	From *string `json:"from,omitempty"`

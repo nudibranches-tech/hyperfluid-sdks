@@ -6,33 +6,13 @@ import "encoding/json"
 
 // AirflowCrdStatusResponse is the AirflowCrdStatusResponse object of the Hyperfluid API.
 //
-// Operator-owned runtime state read straight off the `Airflow` CR status —
-// the fields the console DB does not cache (task namespace, network mode,
-// public host) travel through here.
+// Runtime state of an Airflow environment: its task namespace, its network mode, its public host.
 type AirflowCrdStatusResponse struct {
 	DagBucket *string `json:"dag_bucket,omitempty"`
 
 	DagsRefresh *DagsRefreshResponse `json:"dags_refresh,omitempty"`
 
-	// The network paths of the environment's custom egress hosts, as the
-	// operator last rendered them (`status.externalEgress`). Empty when there
-	// is none.
-	//
-	// Not `required` in the schema: a client generated from this spec must
-	// still decode the body of a console that predates the field. Absent
-	// means empty.
-	ExternalEgress []ExternalEgressPathResponse `json:"external_egress,omitzero"`
-
-	// Whether `external_egress` was planned from the spec as it is now (C31):
-	// `false` only for an environment with host entries (in the spec or
-	// published) whose `status.externalEgressGeneration` is absent or differs
-	// from `metadata.generation`. While `false`, every spec entry reads
-	// pending, and a published entry the spec no longer carries may still be
-	// open (an operator that does not plan host entries, or has not yet).
-	//
-	// Not `required` in the schema, like `external_egress`; absent means
-	// current.
-	ExternalEgressCurrent *bool `json:"external_egress_current,omitempty"`
+	Egress *WorkloadEgressStatus `json:"egress,omitempty"`
 
 	Message *string `json:"message,omitempty"`
 
@@ -48,22 +28,13 @@ type AirflowCrdStatusResponse struct {
 
 	ServiceAccount *string `json:"service_account,omitempty"`
 
-	// `status.observedGeneration == metadata.generation`. Without it a spec
-	// the operator has not looked at yet and one it has looked at and cannot
-	// satisfy render identically, and a `waitReady`-style poller cannot tell
-	// a pre-patch read of `phase`/`message` from a converged one — mirrors
-	// `AirflowConnectionResponse::spec_observed` for the same reason.
+	// `status.observedGeneration == metadata.generation`.
 	SpecObserved bool `json:"spec_observed"`
 
 	// Dedicated namespace the environment's task pods run in.
 	TaskNamespace *string `json:"task_namespace,omitempty"`
 
 	UIPermissions *AirflowUIPermissionsResponse `json:"ui_permissions,omitempty"`
-
-	// Names from `egress.allowlists` the operator's last reconcile could not
-	// resolve to an `EgressAllowlist` of this Harbor. Empty is the healthy
-	// case; a name here reaches the task policy as nothing at all.
-	UnresolvedAllowlists RequiredSlice[string] `json:"unresolved_allowlists"`
 
 	// Public https URL of the UI; absent until the route is actually serving.
 	WebURL *string `json:"web_url,omitempty"`
@@ -79,11 +50,11 @@ func (v *AirflowCrdStatusResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "AirflowCrdStatusResponse", "phase", "spec_observed", "unresolved_allowlists")
+	fields, err := objectFields(data, "AirflowCrdStatusResponse", "phase", "spec_observed")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "dag_bucket", "dags_refresh", "external_egress", "external_egress_current", "message", "network_mode", "phase", "public_host", "service_account", "spec_observed", "task_namespace", "ui_permissions", "unresolved_allowlists", "web_url")
+	v.ExtraFields = extraFields(fields, "dag_bucket", "dags_refresh", "egress", "message", "network_mode", "phase", "public_host", "service_account", "spec_observed", "task_namespace", "ui_permissions", "web_url")
 	return nil
 }
 

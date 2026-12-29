@@ -9,8 +9,7 @@ import "encoding/json"
 // Replace a workstation's attached registries.
 type UpdateWorkstationSkillRegistriesRequest struct {
 	// The complete new list — this is a replace, not a merge, so an empty list
-	// detaches everything. Capped at
-	// `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
+	// detaches everything.
 	SkillRegistries RequiredSlice[SkillRegistryRefDto] `json:"skill_registries"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

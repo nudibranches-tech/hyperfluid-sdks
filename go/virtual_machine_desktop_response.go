@@ -10,17 +10,31 @@ import (
 
 // VirtualMachineDesktopResponse is the VirtualMachineDesktopResponse object of the Hyperfluid API.
 //
-// The desktop block of a virtual machine response (ADR-0078).
+// The desktop block of a virtual machine response.
 type VirtualMachineDesktopResponse struct {
+	// The desktop was created asking for the clipboard. It does not say what a
+	// session gets: the organization's channel rule decides, and
+	// `clipboard_opted_out` turns it off on this desktop.
 	Clipboard bool `json:"clipboard"`
 
+	// The clipboard is off on this desktop for good, whatever its
+	// organization allows. `false`: the desktop follows its
+	// organization's channel rule.
+	ClipboardOptedOut *bool `json:"clipboard_opted_out,omitempty"`
+
+	// The same for file transfer; see `file_transfer_opted_out`.
 	FileTransfer bool `json:"file_transfer"`
+
+	// File transfer and the shared folder are off on this desktop for good,
+	// whatever its organization allows. `false`: the desktop
+	// follows its organization's channel rule.
+	FileTransferOptedOut *bool `json:"file_transfer_opted_out,omitempty"`
 
 	// The guest account the owner logs into.
 	GuestUsername string `json:"guest_username"`
 
 	// That condition's reason while it is not `True`; absent when ready or
-	// when the operator has not reported the condition yet.
+	// when the platform has not reported the condition yet.
 	NotReadyReason *string `json:"not_ready_reason,omitempty"`
 
 	// Whether the owner is still a member of the organization. A desktop whose
@@ -50,7 +64,7 @@ func (v *VirtualMachineDesktopResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "clipboard", "file_transfer", "guest_username", "not_ready_reason", "owner_is_member", "owner_user_id", "ready")
+	v.ExtraFields = extraFields(fields, "clipboard", "clipboard_opted_out", "file_transfer", "file_transfer_opted_out", "guest_username", "not_ready_reason", "owner_is_member", "owner_user_id", "ready")
 	return nil
 }
 

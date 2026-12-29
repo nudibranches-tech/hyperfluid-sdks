@@ -5,7 +5,7 @@ package hyperfluid
 // BifrostProtocol is one of [AllBifrostProtocolValues], or a value this SDK version
 // does not know.
 //
-// Bifrost protocol path (ADR-0022 event contract `protocol` field).
+// Bifrost protocol path.
 type BifrostProtocol string
 
 // Known values of BifrostProtocol.

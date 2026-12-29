@@ -14,17 +14,43 @@ type BucketArchiveOperation struct {
 	// The bucket the operation acts on: export source / import target.
 	BucketName string `json:"bucket_name"`
 
+	// The source bytes the running attempt has read.
+	BytesDone int64 `json:"bytes_done"`
+
+	// The source bytes the running attempt will read, once its listing is done.
+	BytesTotal *int64 `json:"bytes_total,omitempty"`
+
+	// RFC 3339 timestamp.
+	CompletedAt *time.Time `json:"completed_at,omitempty"`
+
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
 	DedupingStrategy *DedupingStrategy `json:"deduping_strategy,omitempty"`
 
 	// The staging bucket holding the archive object: export destination / import source.
+	// For a copy or a move, the bucket the objects are written into.
 	DestinationBucketName string `json:"destination_bucket_name"`
+
+	// Whether the archive object lives in the environment's transit bucket.
+	DestinationIsTransit bool `json:"destination_is_transit"`
+
+	// Stable machine-readable failure code, for clients to translate. On a
+	// `completed` export it is a warning about the archive, which can be
+	// downloaded: files were deleted meanwhile and are not in it, or it is
+	// too large to be imported back. On a `completed` move, originals were
+	// not deleted; on a `completed` copy or move, selected objects were
+	// deleted before they were copied.
+	ErrorCode *string `json:"error_code,omitempty"`
 
 	ErrorMessage *string `json:"error_message,omitempty"`
 
-	// The name of the archive file
+	// When a transit export's download window closes.
+	// RFC 3339 timestamp.
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// The name of the archive file; `copy` or `move` for a copy or a move,
+	// which has none
 	FileName string `json:"file_name"`
 
 	// The path of the archive file
@@ -40,6 +66,12 @@ type BucketArchiveOperation struct {
 
 	ID uuid.UUID `json:"id"`
 
+	// The objects the running attempt has written.
+	ObjectsDone int64 `json:"objects_done"`
+
+	// The objects the running attempt will write, once its listing is done.
+	ObjectsTotal *int64 `json:"objects_total,omitempty"`
+
 	OperationType ArchiveOperationType `json:"operation_type"`
 
 	OrganizationID uuid.UUID `json:"organization_id"`
@@ -48,10 +80,14 @@ type BucketArchiveOperation struct {
 	// If the operation is an export, the prefix to filter which files to include in the export (only files matching this prefix will be exported)
 	Prefix *string `json:"prefix,omitempty"`
 
+	Selection *ArchiveSelection `json:"selection,omitempty"`
+
 	Status ArchiveOperationStatus `json:"status"`
 
 	// Whether to strip the prefix from file paths when creating the archive (export only)
 	StripPrefix bool `json:"strip_prefix"`
+
+	Transfer *BucketTransfer `json:"transfer,omitempty"`
 
 	// RFC 3339 timestamp.
 	UpdatedAt time.Time `json:"updated_at"`
@@ -67,11 +103,11 @@ func (v *BucketArchiveOperation) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "BucketArchiveOperation", "bucket_name", "created_at", "destination_bucket_name", "file_name", "file_type", "harbor_id", "id", "operation_type", "organization_id", "status", "strip_prefix", "updated_at")
+	fields, err := objectFields(data, "BucketArchiveOperation", "bucket_name", "bytes_done", "created_at", "destination_bucket_name", "destination_is_transit", "file_name", "file_type", "harbor_id", "id", "objects_done", "operation_type", "organization_id", "status", "strip_prefix", "updated_at")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bucket_name", "created_at", "deduping_strategy", "destination_bucket_name", "error_message", "file_name", "file_path", "file_size", "file_type", "harbor_id", "id", "operation_type", "organization_id", "prefix", "status", "strip_prefix", "updated_at")
+	v.ExtraFields = extraFields(fields, "bucket_name", "bytes_done", "bytes_total", "completed_at", "created_at", "deduping_strategy", "destination_bucket_name", "destination_is_transit", "error_code", "error_message", "expires_at", "file_name", "file_path", "file_size", "file_type", "harbor_id", "id", "objects_done", "objects_total", "operation_type", "organization_id", "prefix", "selection", "status", "strip_prefix", "transfer", "updated_at")
 	return nil
 }
 

@@ -6,7 +6,7 @@ import "encoding/json"
 
 // AuditLogEventRedTeamRepositoryRegisteredVariant is the AuditLogEventRedTeamRepositoryRegisteredVariant object of the Hyperfluid API.
 //
-// A repository was registered for Red Team audits (ADR-0066), with the
+// A repository was registered for Red Team audits, with the
 // registrant's attestation that the organization may audit it. Ids and
 // the tracked ref only.
 type AuditLogEventRedTeamRepositoryRegisteredVariant struct {

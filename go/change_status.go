@@ -5,7 +5,7 @@ package hyperfluid
 // ChangeStatus is one of [AllChangeStatusValues], or a value this SDK version
 // does not know.
 //
-// Where a Change stands (ADR-0060 D13.2). The UI words are Draft, In review, Applied, Closed.
+// Where a Change stands. The UI words are Draft, In review, Applied, Closed.
 type ChangeStatus string
 
 // Known values of ChangeStatus.

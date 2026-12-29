@@ -12,7 +12,7 @@ type AccountCredential struct {
 	// RFC 3339 timestamp.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
-	// Keycloak credential id, the argument of its `delete_credential` action.
+	// Id of the credential, the argument of the `delete_credential` account action.
 	ID string `json:"id"`
 
 	Label *string `json:"label,omitempty"`

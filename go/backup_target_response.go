@@ -13,6 +13,10 @@ import (
 type BackupTargetResponse struct {
 	AccessKeySecretName *string `json:"access_key_secret_name,omitempty"`
 
+	// The bucket an `internal` target was created with (`source.bucket_name`).
+	// `null` for any other source, or when `source_type` is.
+	BucketName *string `json:"bucket_name,omitempty"`
+
 	Conditions json.RawMessage `json:"conditions,omitempty"`
 
 	// RFC 3339 timestamp.
@@ -47,6 +51,8 @@ type BackupTargetResponse struct {
 
 	Slug string `json:"slug"`
 
+	SourceType *BackupTargetSourceType `json:"source_type,omitempty"`
+
 	Tags RequiredSlice[string] `json:"tags"`
 
 	// RFC 3339 timestamp.
@@ -67,7 +73,7 @@ func (v *BackupTargetResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "access_key_secret_name", "conditions", "created_at", "description", "destination_path", "endpoint_url", "harbor_id", "id", "insecure", "name", "organization_id", "phase", "required_retention_days", "retention_days", "secret_access_key_secret_name", "slug", "tags", "updated_at")
+	v.ExtraFields = extraFields(fields, "access_key_secret_name", "bucket_name", "conditions", "created_at", "description", "destination_path", "endpoint_url", "harbor_id", "id", "insecure", "name", "organization_id", "phase", "required_retention_days", "retention_days", "secret_access_key_secret_name", "slug", "source_type", "tags", "updated_at")
 	return nil
 }
 

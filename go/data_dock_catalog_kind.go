@@ -6,33 +6,30 @@ package hyperfluid
 // does not know.
 //
 // Connector kind — the non-blocking management-UI-facing catalog variants.
-//
-// A `Postgresql` catalog takes exactly one credential source:
-//
-//   - `managed_postgresql_user_id` — a Hyperfluid-managed database. Only a
-//     synced, read-only (`viewer`) user may back it, the same contract the
-//     legacy `POST /data-containers/postgresql` endpoint enforces (see
-//     `resolve_viewer_backed_secret`).
-//   - `connection_secret_name` — a database Hyperfluid does not operate,
-//     reached with a credential bundle the user supplied.
-//
-// Every other bundle-configured connector takes `connection_secret_name`
-// only. In every case the CR carries a secret *reference*; the operator
-// resolves live credentials at reconcile time.
 type DataDockCatalogKind string
 
 // Known values of DataDockCatalogKind.
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	DataDockCatalogKindIceberg    DataDockCatalogKind = "Iceberg"
-	DataDockCatalogKindClickhouse DataDockCatalogKind = "Clickhouse"
-	DataDockCatalogKindMariadb    DataDockCatalogKind = "Mariadb"
-	DataDockCatalogKindMysql      DataDockCatalogKind = "Mysql"
-	DataDockCatalogKindPostgresql DataDockCatalogKind = "Postgresql"
-	DataDockCatalogKindTpch       DataDockCatalogKind = "Tpch"
-	DataDockCatalogKindTpcds      DataDockCatalogKind = "Tpcds"
-	DataDockCatalogKindFaker      DataDockCatalogKind = "Faker"
+	DataDockCatalogKindIceberg       DataDockCatalogKind = "Iceberg"
+	DataDockCatalogKindClickhouse    DataDockCatalogKind = "Clickhouse"
+	DataDockCatalogKindMariadb       DataDockCatalogKind = "Mariadb"
+	DataDockCatalogKindMysql         DataDockCatalogKind = "Mysql"
+	DataDockCatalogKindPostgresql    DataDockCatalogKind = "Postgresql"
+	DataDockCatalogKindSqlserver     DataDockCatalogKind = "Sqlserver"
+	DataDockCatalogKindSinglestore   DataDockCatalogKind = "Singlestore"
+	DataDockCatalogKindOpensearch    DataDockCatalogKind = "Opensearch"
+	DataDockCatalogKindCassandra     DataDockCatalogKind = "Cassandra"
+	DataDockCatalogKindBigquery      DataDockCatalogKind = "Bigquery"
+	DataDockCatalogKindRedshift      DataDockCatalogKind = "Redshift"
+	DataDockCatalogKindExasol        DataDockCatalogKind = "Exasol"
+	DataDockCatalogKindDruid         DataDockCatalogKind = "Druid"
+	DataDockCatalogKindElasticsearch DataDockCatalogKind = "Elasticsearch"
+	DataDockCatalogKindMongodb       DataDockCatalogKind = "Mongodb"
+	DataDockCatalogKindTpch          DataDockCatalogKind = "Tpch"
+	DataDockCatalogKindTpcds         DataDockCatalogKind = "Tpcds"
+	DataDockCatalogKindFaker         DataDockCatalogKind = "Faker"
 )
 
 // AllDataDockCatalogKindValues lists every DataDockCatalogKind value known to this SDK version.
@@ -42,6 +39,16 @@ var AllDataDockCatalogKindValues = []DataDockCatalogKind{
 	DataDockCatalogKindMariadb,
 	DataDockCatalogKindMysql,
 	DataDockCatalogKindPostgresql,
+	DataDockCatalogKindSqlserver,
+	DataDockCatalogKindSinglestore,
+	DataDockCatalogKindOpensearch,
+	DataDockCatalogKindCassandra,
+	DataDockCatalogKindBigquery,
+	DataDockCatalogKindRedshift,
+	DataDockCatalogKindExasol,
+	DataDockCatalogKindDruid,
+	DataDockCatalogKindElasticsearch,
+	DataDockCatalogKindMongodb,
 	DataDockCatalogKindTpch,
 	DataDockCatalogKindTpcds,
 	DataDockCatalogKindFaker,

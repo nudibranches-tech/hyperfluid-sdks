@@ -10,7 +10,7 @@ import (
 import "github.com/google/uuid"
 
 func TestSuperSearchHandlers_SearchDataDock(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"results":[{"record":{"key":"value","count":3,"ratio":0.5,"flags":[true,false],"nested":{"ok":true}},"score":-2.25,"sources":["sample"]}],"took_ms":9007199254740993,"total":-9007199254740993}`)
+	client, requests := mock(200, "application/json", `{"results":[{"record":{"key":"value","count":3,"ratio":0.5,"flags":[true,false],"nested":{"ok":true}},"score":-2.25,"sources":["sample"]}],"took_ms":-9007199254740993,"total":9007199254740993}`)
 	call(t, client.SuperSearchHandlers().SearchDataDock, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.DataDockSearchRequest](t, `{"catalog":"sample","columns":["sample"],"query":"sample","schema":"sample","table":"sample"}`))
 	expect(t, requests, "POST /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/search")
 }

@@ -7,9 +7,7 @@ import "encoding/json"
 // AuditLogEventObjectStorageReplicatedVariant is the AuditLogEventObjectStorageReplicatedVariant object of the Hyperfluid API.
 //
 // The Replication Manager read one bucket and copied it to the platform
-// backup target (ADR-0047 D6). Its identity reads every tenant's data, so
-// each run is recorded per bucket, reported by the operator once the run
-// ends; s0 records the reads themselves.
+// backup target.
 type AuditLogEventObjectStorageReplicatedVariant struct {
 	Data ObjectStorageReplicatedLog `json:"data"`
 

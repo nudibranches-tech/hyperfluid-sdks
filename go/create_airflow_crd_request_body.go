@@ -13,11 +13,11 @@ type CreateAirflowCrdRequestBody struct {
 	Config map[string]string `json:"config,omitzero"`
 
 	// Name of an existing bucket (in the Harbor namespace) to use for DAG
-	// delivery. When omitted, the operator provisions a dedicated HFBucket
-	// `{name}-airflow` (ADR-0021 §1).
+	// delivery. When omitted, the platform provisions a dedicated HFBucket
+	// `{name}-airflow`.
 	DagBucketRef *string `json:"dag_bucket_ref,omitempty"`
 
-	// Optional description (DB-only, not stored in the CRD).
+	// Optional description.
 	Description *string `json:"description,omitempty"`
 
 	Egress *AirflowEgressRequest `json:"egress,omitempty"`
@@ -27,27 +27,24 @@ type CreateAirflowCrdRequestBody struct {
 
 	NodeTier *AirflowNodeTier `json:"node_tier,omitempty"`
 
-	// Name of an existing `ManagedPostgreSQL` (in the Harbor namespace) to host
-	// Airflow's metadata DB. When omitted, the operator provisions a dedicated
-	// `ManagedPostgreSQL`.
+	// Name of an existing managed PostgreSQL of the environment to host Airflow's
+	// metadata database. When omitted, a dedicated one is provisioned.
 	PostgresRef *string `json:"postgres_ref,omitempty"`
 
-	// Override the platform Airflow runtime image. When omitted, the
-	// operator-default image is used.
+	// Override the platform Airflow runtime image. When omitted, the platform's image is used.
 	RuntimeImage *string `json:"runtime_image,omitempty"`
 
 	// Sleep mode: scale all components to 0 (schedules stop firing).
 	SleepMode *bool `json:"sleep_mode,omitempty"`
 
-	// User-defined tags (DB-only, not stored in the CRD).
+	// User-defined tags.
 	Tags []string `json:"tags,omitzero"`
 
 	// `count/pods` ceiling for the environment's task namespace. Omitted or
 	// `0` leaves the platform default in charge (nothing is persisted).
 	TaskQuotaMaxPods *int32 `json:"task_quota_max_pods,omitempty"`
 
-	// Deferrable-operator (triggerer) support. Defaults to enabled
-	// (ADR-0019 §2).
+	// Deferrable-operator (triggerer) support. Defaults to enabled.
 	TriggererEnabled *bool `json:"triggerer_enabled,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

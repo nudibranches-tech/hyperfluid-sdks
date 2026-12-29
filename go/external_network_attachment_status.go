@@ -7,9 +7,10 @@ import "encoding/json"
 // ExternalNetworkAttachmentStatus is the ExternalNetworkAttachmentStatus object of the Hyperfluid API.
 //
 // Observed state of one attachment (`status.externalNetworks[]`), written by
-// the operator only.
+// the platform only.
 type ExternalNetworkAttachmentStatus struct {
-	// `Attached`, with the reasons of `conditions::reasons`.
+	// `Attached`: whether the app is attached to the network. Its reason says why it is not, such
+	// as `NetworkNotFound`, `EnvironmentNotAllowed`, `DestinationNotOffered` or `RangeExhausted`.
 	Conditions []map[string]json.RawMessage `json:"conditions,omitzero"`
 
 	Network string `json:"network"`

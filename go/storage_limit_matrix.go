@@ -27,7 +27,7 @@ type StorageLimitMatrix struct {
 	Products RequiredSlice[VolumeProduct] `json:"products"`
 
 	// GiB of volumes whose backend is not resolved yet (a legacy class, or a
-	// row the operator has not registered). They count in every level that
+	// row the platform has not registered). They count in every level that
 	// names no backend.
 	UnplacedGib int64 `json:"unplaced_gib"`
 

@@ -10,7 +10,7 @@ import (
 import "github.com/google/uuid"
 
 func TestManagedPostgreSqLsManagedPostgresqlsCrd_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"enable_superuser_access":true,"engine":"sample","expose_to_internet":true,"has_backup":false,"has_backup_target":true,"has_pooler":false,"instances":2147483647,"platform_placed":false,"storage_size":"sample","version":"sample"}`)
+	client, requests := mock(200, "application/json", `{"enable_superuser_access":true,"engine":"sample","expose_to_internet":true,"has_backup":false,"has_backup_target":true,"has_pooler":false,"instances":-2147483648,"platform_placed":true,"storage_size":"sample","version":"sample"}`)
 	call(t, client.ManagedPostgreSqLs().ManagedPostgresqls().Crd().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresqls/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
 }

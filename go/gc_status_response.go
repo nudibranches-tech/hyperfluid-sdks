@@ -8,8 +8,8 @@ import "encoding/json"
 //
 // GC schedule and last-run status for a harbor's registry.
 type GcStatusResponse struct {
-	// Result of the most-recent GC job: `"WaitingForBackup"`, `"Running"`,
-	// `"Succeeded"`, or `"Failed"`. `null` until the first GC run is recorded.
+	// Result of the most-recent GC job: `"WaitingForBackup"`,
+	// `"WaitingForReadOnly"`, `"Running"`, `"Succeeded"`, or `"Failed"`. `null` until the first GC run is recorded.
 	LastGcResult *string `json:"last_gc_result,omitempty"`
 
 	// RFC3339 timestamp of the most-recent GC job's completion (or creation
@@ -17,7 +17,7 @@ type GcStatusResponse struct {
 	LastGcTime *string `json:"last_gc_time,omitempty"`
 
 	// Active cron schedule (5-field). Falls back to `"0 3 * * *"` when not
-	// set on the spec — matches the operator default.
+	// set on the spec — matches the platform default.
 	Schedule string `json:"schedule"`
 
 	// Whether the daily GC CronJob is suspended. `false` when not set on the spec.

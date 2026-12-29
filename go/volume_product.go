@@ -5,8 +5,7 @@ package hyperfluid
 // VolumeProduct is one of [AllVolumeProductValues], or a value this SDK version
 // does not know.
 //
-// A product whose volumes the catalogue places. The wire form is the variant
-// name (PascalCase, no `rename_all`).
+// A product whose volumes the catalogue places.
 type VolumeProduct string
 
 // Known values of VolumeProduct.

@@ -7,7 +7,7 @@ import "encoding/json"
 // ReleaseRootDiskResponse is the ReleaseRootDiskResponse object of the Hyperfluid API.
 type ReleaseRootDiskResponse struct {
 	// The volume that now holds the root disk. It becomes `Available` once
-	// the operator has handed the disk over (seconds after the write).
+	// the platform has handed the disk over (seconds after the write).
 	VolumeName string `json:"volume_name"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

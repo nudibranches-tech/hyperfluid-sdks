@@ -68,11 +68,7 @@ func (a *DevWorkstationsAgentChatFiles) List(ctx context.Context, id uuid.UUID, 
 // query's characters in order (`git ls-files -co --exclude-standard`, so
 // `.gitignore` is honoured).
 //
-// The browser ranks the listing it already holds and calls this only for a
-// root whose listing came back truncated (D10.4). The query is data: it is
-// turned into a case-insensitive subsequence pattern here, every character
-// escaped, so nothing the user types is ever a regex. The permit, the origin
-// check and the hardened git are the listing's.
+// The query is plain text matched case-insensitively, never a pattern.
 func (a *DevWorkstationsAgentChatFiles) Find(ctx context.Context, id uuid.UUID, q string, options *DevWorkstationsAgentChatFilesFindOptions, opts ...RequestOption) (*WorkstationFileFindResponse, error) {
 	req := newRequest(http.MethodGet, "/api/dev/workstations/{id}/agent/files/find", opts)
 	req.SetStyledPathParam("id", id, "simple", false)

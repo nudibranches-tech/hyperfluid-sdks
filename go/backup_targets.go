@@ -9,6 +9,14 @@ import (
 	"github.com/google/uuid"
 )
 
+// BackupTargetsListOptions carries the optional query and header parameters of
+// [BackupTargets.List]. Leave a field nil to omit it.
+type BackupTargetsListOptions struct {
+	// Keep only the resource with this exact slug (case-sensitive). Absent:
+	// no slug filter.
+	Slug *string
+}
+
 // BackupTargets groups the backup targets operations of the Hyperfluid API.
 type BackupTargets struct {
 	client *Client
@@ -94,13 +102,16 @@ func (a *BackupTargets) ListVolumePoints(ctx context.Context, organizationID uui
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets.
-func (a *BackupTargets) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) ([]BackupTargetResponse, error) {
+func (a *BackupTargets) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *BackupTargetsListOptions, opts ...RequestOption) ([]BackupTargetResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Slug != nil {
+		req.SetQueryParam("slug", *options.Slug)
 	}
 	var out []BackupTargetResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

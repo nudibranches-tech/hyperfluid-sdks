@@ -25,7 +25,7 @@ type WorkstationScmCredentialHealth struct {
 	// `github` | `gitlab` | `forgejo`.
 	Provider string `json:"provider"`
 
-	// The operator applied the last refresh request.
+	// The platform applied the last refresh request.
 	RefreshObserved bool `json:"refresh_observed"`
 
 	// RFC 3339 timestamp.
@@ -35,7 +35,7 @@ type WorkstationScmCredentialHealth struct {
 	// The workstation keeps the token it had.
 	RemintError *string `json:"remint_error,omitempty"`
 
-	// The operator handled the last re-mint request (it may have failed: see
+	// The platform handled the last re-mint request (it may have failed: see
 	// `remint_error`).
 	RemintObserved bool `json:"remint_observed"`
 
@@ -43,7 +43,7 @@ type WorkstationScmCredentialHealth struct {
 	// RFC 3339 timestamp.
 	RemintRequestedAt *time.Time `json:"remint_requested_at,omitempty"`
 
-	// The operator recreated the pod for the last restart request.
+	// The platform recreated the pod for the last restart request.
 	RestartObserved bool `json:"restart_observed"`
 
 	// When the last pod restart ("Restart to apply") was requested.

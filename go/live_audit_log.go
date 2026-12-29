@@ -12,7 +12,7 @@ import (
 // The live tail: raw, per-decision rows not yet compacted into the durable log.
 type LiveAuditLog struct {
 	// The durable log's watermark; rows start one rollup overlap before it, so the newest few
-	// minutes of the durable log also appear here. `None` when no rollup has run yet, in which
+	// minutes of the durable log also appear here. Absent when no rollup has run yet, in which
 	// case the tail is bounded to the last hour instead.
 	// RFC 3339 timestamp.
 	CompleteAsOf *time.Time `json:"complete_as_of,omitempty"`

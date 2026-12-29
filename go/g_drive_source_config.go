@@ -12,11 +12,6 @@ type GDriveSourceConfig struct {
 	Prefix *string `json:"prefix,omitempty"`
 
 	// The service account's PEM-encoded private key, as a literal.
-	//
-	// Optional since #4002: a caller may send `private_key_secret` instead, and
-	// exactly one of the two is required. It stays a plain string so every
-	// client written before the secret form keeps working unchanged — and it
-	// remains the only form an already-created pipeline has.
 	PrivateKey *string `json:"private_key,omitempty"`
 
 	PrivateKeySecret *SecretRef `json:"private_key_secret,omitempty"`

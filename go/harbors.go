@@ -181,8 +181,7 @@ func (a *Harbors) RetrieveNetworkIsolation(ctx context.Context, organizationID u
 //
 // Switch a harbor between `lenient` and `strict` east-west isolation.
 //
-// Writes `spec.networkIsolation` on the Harbor CR; the operator re-renders
-// the network policies of the harbor's workloads on its next reconcile.
+// The network policies of the environment's workloads follow shortly after.
 func (a *Harbors) UpdateNetworkIsolation(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, setHarborNetworkIsolationRequest SetHarborNetworkIsolationRequest, opts ...RequestOption) (*HarborNetworkIsolationResponse, error) {
 	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

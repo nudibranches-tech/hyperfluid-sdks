@@ -87,12 +87,20 @@ type AuditLogEvent struct {
 	VolumeLifecycle *AuditLogEventVolumeLifecycleVariant `json:"-"`
 	// VirtualMachineChange is set when Type is AuditLogEventVirtualMachineChange.
 	VirtualMachineChange *AuditLogEventVirtualMachineChangeVariant `json:"-"`
+	// ArchiveTransfer is set when Type is AuditLogEventArchiveTransfer.
+	ArchiveTransfer *AuditLogEventArchiveTransferVariant `json:"-"`
+	// BucketObjectsCopy is set when Type is AuditLogEventBucketObjectsCopy.
+	BucketObjectsCopy *AuditLogEventBucketObjectsCopyVariant `json:"-"`
+	// BucketObjectsMove is set when Type is AuditLogEventBucketObjectsMove.
+	BucketObjectsMove *AuditLogEventBucketObjectsMoveVariant `json:"-"`
 	// PortForward is set when Type is AuditLogEventPortForward.
 	PortForward *AuditLogEventPortForwardVariant `json:"-"`
 	// PlatformUplinkEvent is set when Type is AuditLogEventPlatformUplinkEvent.
 	PlatformUplinkEvent *AuditLogEventPlatformUplinkEventVariant `json:"-"`
 	// ServiceAccountCredentialsIssued is set when Type is AuditLogEventServiceAccountCredentialsIssued.
 	ServiceAccountCredentialsIssued *AuditLogEventServiceAccountCredentialsIssuedVariant `json:"-"`
+	// KafkaDataPlane is set when Type is AuditLogEventKafkaDataPlane.
+	KafkaDataPlane *AuditLogEventKafkaDataPlaneVariant `json:"-"`
 	// RedTeamRepositoryRegistered is set when Type is AuditLogEventRedTeamRepositoryRegistered.
 	RedTeamRepositoryRegistered *AuditLogEventRedTeamRepositoryRegisteredVariant `json:"-"`
 	// RedTeamRunRequested is set when Type is AuditLogEventRedTeamRunRequested.
@@ -149,12 +157,26 @@ type AuditLogEvent struct {
 	SftpKeyAdded *AuditLogEventSftpKeyAddedVariant `json:"-"`
 	// SftpKeyRevoked is set when Type is AuditLogEventSftpKeyRevoked.
 	SftpKeyRevoked *AuditLogEventSftpKeyRevokedVariant `json:"-"`
+	// ManagedPostgresqlIdentityLoginEnrolled is set when Type is AuditLogEventManagedPostgresqlIdentityLoginEnrolled.
+	ManagedPostgresqlIdentityLoginEnrolled *AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant `json:"-"`
+	// ManagedPostgresqlIdentityLoginUnenrolled is set when Type is AuditLogEventManagedPostgresqlIdentityLoginUnenrolled.
+	ManagedPostgresqlIdentityLoginUnenrolled *AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant `json:"-"`
+	// ManagedPostgresqlIdentityRolePasswordCleared is set when Type is AuditLogEventManagedPostgresqlIdentityRolePasswordCleared.
+	ManagedPostgresqlIdentityRolePasswordCleared *AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant `json:"-"`
+	// ManagedPostgresqlTemporaryPasswordIssued is set when Type is AuditLogEventManagedPostgresqlTemporaryPasswordIssued.
+	ManagedPostgresqlTemporaryPasswordIssued *AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant `json:"-"`
+	// ManagedPostgresqlTemporaryPasswordRevoked is set when Type is AuditLogEventManagedPostgresqlTemporaryPasswordRevoked.
+	ManagedPostgresqlTemporaryPasswordRevoked *AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant `json:"-"`
 	// YggdrasilProcess is set when Type is AuditLogEventYggdrasilProcess.
 	YggdrasilProcess *AuditLogEventYggdrasilProcessVariant `json:"-"`
 	// VirtualDesktopSession is set when Type is AuditLogEventVirtualDesktopSession.
 	VirtualDesktopSession *AuditLogEventVirtualDesktopSessionVariant `json:"-"`
 	// VirtualDesktopTransport is set when Type is AuditLogEventVirtualDesktopTransport.
 	VirtualDesktopTransport *AuditLogEventVirtualDesktopTransportVariant `json:"-"`
+	// VirtualDesktopChannelRules is set when Type is AuditLogEventVirtualDesktopChannelRules.
+	VirtualDesktopChannelRules *AuditLogEventVirtualDesktopChannelRulesVariant `json:"-"`
+	// VirtualDesktopChannel is set when Type is AuditLogEventVirtualDesktopChannel.
+	VirtualDesktopChannel *AuditLogEventVirtualDesktopChannelVariant `json:"-"`
 	// AccessRequestCreated is set when Type is AuditLogEventAccessRequestCreated.
 	AccessRequestCreated *AuditLogEventAccessRequestCreatedVariant `json:"-"`
 	// AccessRequestApproved is set when Type is AuditLogEventAccessRequestApproved.
@@ -221,8 +243,34 @@ type AuditLogEvent struct {
 	ArgocdApplicationDeleted *AuditLogEventArgocdApplicationDeletedVariant `json:"-"`
 	// McpToolCall is set when Type is AuditLogEventMcpToolCall.
 	McpToolCall *AuditLogEventMcpToolCallVariant `json:"-"`
+	// McpGatewayCall is set when Type is AuditLogEventMcpGatewayCall.
+	McpGatewayCall *AuditLogEventMcpGatewayCallVariant `json:"-"`
+	// FederationPeerCall is set when Type is AuditLogEventFederationPeerCall.
+	FederationPeerCall *AuditLogEventFederationPeerCallVariant `json:"-"`
 	// SecurityRuleChanged is set when Type is AuditLogEventSecurityRuleChanged.
 	SecurityRuleChanged *AuditLogEventSecurityRuleChangedVariant `json:"-"`
+	// CveRuleChanged is set when Type is AuditLogEventCveRuleChanged.
+	CveRuleChanged *AuditLogEventCveRuleChangedVariant `json:"-"`
+	// WorkloadVulnerabilitiesExported is set when Type is AuditLogEventWorkloadVulnerabilitiesExported.
+	WorkloadVulnerabilitiesExported *AuditLogEventWorkloadVulnerabilitiesExportedVariant `json:"-"`
+	// McpServerChanged is set when Type is AuditLogEventMcpServerChanged.
+	McpServerChanged *AuditLogEventMcpServerChangedVariant `json:"-"`
+	// TagsRewrite is set when Type is AuditLogEventTagsRewrite.
+	TagsRewrite *AuditLogEventTagsRewriteVariant `json:"-"`
+	// EgressListChanged is set when Type is AuditLogEventEgressListChanged.
+	EgressListChanged *AuditLogEventEgressListChangedVariant `json:"-"`
+	// EgressItemReviewed is set when Type is AuditLogEventEgressItemReviewed.
+	EgressItemReviewed *AuditLogEventEgressItemReviewedVariant `json:"-"`
+	// EgressOrganizationListChanged is set when Type is AuditLogEventEgressOrganizationListChanged.
+	EgressOrganizationListChanged *AuditLogEventEgressOrganizationListChangedVariant `json:"-"`
+	// EgressEnvironmentListChanged is set when Type is AuditLogEventEgressEnvironmentListChanged.
+	EgressEnvironmentListChanged *AuditLogEventEgressEnvironmentListChangedVariant `json:"-"`
+	// EgressOfferAccepted is set when Type is AuditLogEventEgressOfferAccepted.
+	EgressOfferAccepted *AuditLogEventEgressOfferAcceptedVariant `json:"-"`
+	// EgressEntryExpiring is set when Type is AuditLogEventEgressEntryExpiring.
+	EgressEntryExpiring *AuditLogEventEgressEntryExpiringVariant `json:"-"`
+	// EgressEntryExpired is set when Type is AuditLogEventEgressEntryExpired.
+	EgressEntryExpired *AuditLogEventEgressEntryExpiredVariant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -237,109 +285,133 @@ type AuditLogEventDiscriminator string
 
 // Discriminator values for AuditLogEvent.
 const (
-	AuditLogEventDataDockOpaEvaluation              AuditLogEventDiscriminator = "data_dock_opa_evaluation"
-	AuditLogEventSecurityDecision                   AuditLogEventDiscriminator = "security_decision"
-	AuditLogEventConsoleAuthzDecision               AuditLogEventDiscriminator = "console_authz_decision"
-	AuditLogEventS3GatewayDecision                  AuditLogEventDiscriminator = "s3_gateway_decision"
-	AuditLogEventS3GatewaySessionIssued             AuditLogEventDiscriminator = "s3_gateway_session_issued"
-	AuditLogEventS3GatewayGateDenied                AuditLogEventDiscriminator = "s3_gateway_gate_denied"
-	AuditLogEventS3GatewayAccessSummary             AuditLogEventDiscriminator = "s3_gateway_access_summary"
-	AuditLogEventS3GatewayDelegated                 AuditLogEventDiscriminator = "s3_gateway_delegated"
-	AuditLogEventSftpSession                        AuditLogEventDiscriminator = "sftp_session"
-	AuditLogEventAuthzOrganizationPolicyRevoked     AuditLogEventDiscriminator = "authz_organization_policy_revoked"
-	AuditLogEventAuthzBreakGlassUsed                AuditLogEventDiscriminator = "authz_break_glass_used"
-	AuditLogEventPlatformAdminAction                AuditLogEventDiscriminator = "platform_admin_action"
-	AuditLogEventRuntimeSecurityAlert               AuditLogEventDiscriminator = "runtime_security_alert"
-	AuditLogEventTrinoQueryCompleted                AuditLogEventDiscriminator = "trino_query_completed"
-	AuditLogEventWorkstationAgentRequest            AuditLogEventDiscriminator = "workstation_agent_request"
-	AuditLogEventWorkstationTerminalCommand         AuditLogEventDiscriminator = "workstation_terminal_command"
-	AuditLogEventWorkstationPreviewSession          AuditLogEventDiscriminator = "workstation_preview_session"
-	AuditLogEventWorkstationFileAccess              AuditLogEventDiscriminator = "workstation_file_access"
-	AuditLogEventManagedPostgresqlImportCreated     AuditLogEventDiscriminator = "managed_postgresql_import_created"
-	AuditLogEventVirtualMachineConsoleSession       AuditLogEventDiscriminator = "virtual_machine_console_session"
-	AuditLogEventContainerAppImageSynced            AuditLogEventDiscriminator = "container_app_image_synced"
-	AuditLogEventObjectStorageOwnerKeyRevealed      AuditLogEventDiscriminator = "object_storage_owner_key_revealed"
-	AuditLogEventObjectStorageUsageCollected        AuditLogEventDiscriminator = "object_storage_usage_collected"
-	AuditLogEventObjectStorageReplicated            AuditLogEventDiscriminator = "object_storage_replicated"
-	AuditLogEventScmCredentialChanged               AuditLogEventDiscriminator = "scm_credential_changed"
-	AuditLogEventAiAgentMatrixReloginRequested      AuditLogEventDiscriminator = "ai_agent_matrix_relogin_requested"
-	AuditLogEventMatrixBotReloginRequested          AuditLogEventDiscriminator = "matrix_bot_relogin_requested"
-	AuditLogEventVolumeBackupWorkspaceAccessed      AuditLogEventDiscriminator = "volume_backup_workspace_accessed"
-	AuditLogEventVolumeBackupAction                 AuditLogEventDiscriminator = "volume_backup_action"
-	AuditLogEventServiceLinkCreated                 AuditLogEventDiscriminator = "service_link_created"
-	AuditLogEventServiceLinkDeleted                 AuditLogEventDiscriminator = "service_link_deleted"
-	AuditLogEventNetworkEdgeCut                     AuditLogEventDiscriminator = "network_edge_cut"
-	AuditLogEventNetworkEdgeRestored                AuditLogEventDiscriminator = "network_edge_restored"
-	AuditLogEventVolumeLifecycle                    AuditLogEventDiscriminator = "volume_lifecycle"
-	AuditLogEventVirtualMachineChange               AuditLogEventDiscriminator = "virtual_machine_change"
-	AuditLogEventPortForward                        AuditLogEventDiscriminator = "port_forward"
-	AuditLogEventPlatformUplinkEvent                AuditLogEventDiscriminator = "platform_uplink_event"
-	AuditLogEventServiceAccountCredentialsIssued    AuditLogEventDiscriminator = "service_account_credentials_issued"
-	AuditLogEventRedTeamRepositoryRegistered        AuditLogEventDiscriminator = "red_team_repository_registered"
-	AuditLogEventRedTeamRunRequested                AuditLogEventDiscriminator = "red_team_run_requested"
-	AuditLogEventRedTeamRunCancelled                AuditLogEventDiscriminator = "red_team_run_cancelled"
-	AuditLogEventRedTeamFindingTriaged              AuditLogEventDiscriminator = "red_team_finding_triaged"
-	AuditLogEventRedTeamFindingsExported            AuditLogEventDiscriminator = "red_team_findings_exported"
-	AuditLogEventRedTeamFindingHandedOff            AuditLogEventDiscriminator = "red_team_finding_handed_off"
-	AuditLogEventRedTeamSettingsChanged             AuditLogEventDiscriminator = "red_team_settings_changed"
-	AuditLogEventRedTeamScheduleDisabled            AuditLogEventDiscriminator = "red_team_schedule_disabled"
-	AuditLogEventManifestsApplied                   AuditLogEventDiscriminator = "manifests_applied"
-	AuditLogEventHelmConversionRepositoryRegistered AuditLogEventDiscriminator = "helm_conversion_repository_registered"
-	AuditLogEventHelmConversionRepositoryDeleted    AuditLogEventDiscriminator = "helm_conversion_repository_deleted"
-	AuditLogEventHelmConversionPullRequestsConsent  AuditLogEventDiscriminator = "helm_conversion_pull_requests_consent"
-	AuditLogEventHelmConversionSettingsUpdated      AuditLogEventDiscriminator = "helm_conversion_settings_updated"
-	AuditLogEventHelmConversionRunStarted           AuditLogEventDiscriminator = "helm_conversion_run_started"
-	AuditLogEventHelmConversionRunCancelled         AuditLogEventDiscriminator = "helm_conversion_run_cancelled"
-	AuditLogEventHelmConversionDeliveryAttempted    AuditLogEventDiscriminator = "helm_conversion_delivery_attempted"
-	AuditLogEventHelmConversionBranchPushed         AuditLogEventDiscriminator = "helm_conversion_branch_pushed"
-	AuditLogEventHelmConversionPullRequestOpened    AuditLogEventDiscriminator = "helm_conversion_pull_request_opened"
-	AuditLogEventHelmConversionDeliveryFailed       AuditLogEventDiscriminator = "helm_conversion_delivery_failed"
-	AuditLogEventBucketCreated                      AuditLogEventDiscriminator = "bucket_created"
-	AuditLogEventBucketObjectLockUpdated            AuditLogEventDiscriminator = "bucket_object_lock_updated"
-	AuditLogEventBucketLifecycleUpdated             AuditLogEventDiscriminator = "bucket_lifecycle_updated"
-	AuditLogEventSftpExposureChanged                AuditLogEventDiscriminator = "sftp_exposure_changed"
-	AuditLogEventSftpAccountCreated                 AuditLogEventDiscriminator = "sftp_account_created"
-	AuditLogEventSftpAccountDeleted                 AuditLogEventDiscriminator = "sftp_account_deleted"
-	AuditLogEventSftpAccountUpdated                 AuditLogEventDiscriminator = "sftp_account_updated"
-	AuditLogEventSftpKeyAdded                       AuditLogEventDiscriminator = "sftp_key_added"
-	AuditLogEventSftpKeyRevoked                     AuditLogEventDiscriminator = "sftp_key_revoked"
-	AuditLogEventYggdrasilProcess                   AuditLogEventDiscriminator = "yggdrasil_process"
-	AuditLogEventVirtualDesktopSession              AuditLogEventDiscriminator = "virtual_desktop_session"
-	AuditLogEventVirtualDesktopTransport            AuditLogEventDiscriminator = "virtual_desktop_transport"
-	AuditLogEventAccessRequestCreated               AuditLogEventDiscriminator = "access_request_created"
-	AuditLogEventAccessRequestApproved              AuditLogEventDiscriminator = "access_request_approved"
-	AuditLogEventAccessRequestApprovalInvalidated   AuditLogEventDiscriminator = "access_request_approval_invalidated"
-	AuditLogEventAccessRequestNarrowed              AuditLogEventDiscriminator = "access_request_narrowed"
-	AuditLogEventAccessRequestRejected              AuditLogEventDiscriminator = "access_request_rejected"
-	AuditLogEventAccessRequestCancelled             AuditLogEventDiscriminator = "access_request_cancelled"
-	AuditLogEventAccessRequestReplaced              AuditLogEventDiscriminator = "access_request_replaced"
-	AuditLogEventAccessRelinquished                 AuditLogEventDiscriminator = "access_relinquished"
-	AuditLogEventAccessRequestExpired               AuditLogEventDiscriminator = "access_request_expired"
-	AuditLogEventAccessRequestApplied               AuditLogEventDiscriminator = "access_request_applied"
-	AuditLogEventAccessRequestApplyFailed           AuditLogEventDiscriminator = "access_request_apply_failed"
-	AuditLogEventAccessRequestRetried               AuditLogEventDiscriminator = "access_request_retried"
-	AuditLogEventAccessRequestEscalated             AuditLogEventDiscriminator = "access_request_escalated"
-	AuditLogEventAccessRequestPlatformApproved      AuditLogEventDiscriminator = "access_request_platform_approved"
-	AuditLogEventQuotaTemporaryRaiseReverted        AuditLogEventDiscriminator = "quota_temporary_raise_reverted"
-	AuditLogEventApprovalRuleChanged                AuditLogEventDiscriminator = "approval_rule_changed"
-	AuditLogEventTemporaryGrantExpired              AuditLogEventDiscriminator = "temporary_grant_expired"
-	AuditLogEventDirectAccessChangeBypassedRule     AuditLogEventDiscriminator = "direct_access_change_bypassed_rule"
-	AuditLogEventDirectAccessChanged                AuditLogEventDiscriminator = "direct_access_changed"
-	AuditLogEventDirectAccessChangeAcknowledged     AuditLogEventDiscriminator = "direct_access_change_acknowledged"
-	AuditLogEventServiceAccountSponsorChanged       AuditLogEventDiscriminator = "service_account_sponsor_changed"
-	AuditLogEventServiceAccountSponsorLost          AuditLogEventDiscriminator = "service_account_sponsor_lost"
-	AuditLogEventSponsoredAccessRemoved             AuditLogEventDiscriminator = "sponsored_access_removed"
-	AuditLogEventEnvironmentClassified              AuditLogEventDiscriminator = "environment_classified"
-	AuditLogEventLogInvestigation                   AuditLogEventDiscriminator = "log_investigation"
-	AuditLogEventCodeSessionAction                  AuditLogEventDiscriminator = "code_session_action"
-	AuditLogEventArgocdConnectionChanged            AuditLogEventDiscriminator = "argocd_connection_changed"
-	AuditLogEventArgocdSyncRequested                AuditLogEventDiscriminator = "argocd_sync_requested"
-	AuditLogEventArgocdAutoSyncPaused               AuditLogEventDiscriminator = "argocd_auto_sync_paused"
-	AuditLogEventArgocdAutoSyncResumed              AuditLogEventDiscriminator = "argocd_auto_sync_resumed"
-	AuditLogEventArgocdRevisionChanged              AuditLogEventDiscriminator = "argocd_revision_changed"
-	AuditLogEventArgocdApplicationDeleted           AuditLogEventDiscriminator = "argocd_application_deleted"
-	AuditLogEventMcpToolCall                        AuditLogEventDiscriminator = "mcp_tool_call"
-	AuditLogEventSecurityRuleChanged                AuditLogEventDiscriminator = "security_rule_changed"
+	AuditLogEventDataDockOpaEvaluation                        AuditLogEventDiscriminator = "data_dock_opa_evaluation"
+	AuditLogEventSecurityDecision                             AuditLogEventDiscriminator = "security_decision"
+	AuditLogEventConsoleAuthzDecision                         AuditLogEventDiscriminator = "console_authz_decision"
+	AuditLogEventS3GatewayDecision                            AuditLogEventDiscriminator = "s3_gateway_decision"
+	AuditLogEventS3GatewaySessionIssued                       AuditLogEventDiscriminator = "s3_gateway_session_issued"
+	AuditLogEventS3GatewayGateDenied                          AuditLogEventDiscriminator = "s3_gateway_gate_denied"
+	AuditLogEventS3GatewayAccessSummary                       AuditLogEventDiscriminator = "s3_gateway_access_summary"
+	AuditLogEventS3GatewayDelegated                           AuditLogEventDiscriminator = "s3_gateway_delegated"
+	AuditLogEventSftpSession                                  AuditLogEventDiscriminator = "sftp_session"
+	AuditLogEventAuthzOrganizationPolicyRevoked               AuditLogEventDiscriminator = "authz_organization_policy_revoked"
+	AuditLogEventAuthzBreakGlassUsed                          AuditLogEventDiscriminator = "authz_break_glass_used"
+	AuditLogEventPlatformAdminAction                          AuditLogEventDiscriminator = "platform_admin_action"
+	AuditLogEventRuntimeSecurityAlert                         AuditLogEventDiscriminator = "runtime_security_alert"
+	AuditLogEventTrinoQueryCompleted                          AuditLogEventDiscriminator = "trino_query_completed"
+	AuditLogEventWorkstationAgentRequest                      AuditLogEventDiscriminator = "workstation_agent_request"
+	AuditLogEventWorkstationTerminalCommand                   AuditLogEventDiscriminator = "workstation_terminal_command"
+	AuditLogEventWorkstationPreviewSession                    AuditLogEventDiscriminator = "workstation_preview_session"
+	AuditLogEventWorkstationFileAccess                        AuditLogEventDiscriminator = "workstation_file_access"
+	AuditLogEventManagedPostgresqlImportCreated               AuditLogEventDiscriminator = "managed_postgresql_import_created"
+	AuditLogEventVirtualMachineConsoleSession                 AuditLogEventDiscriminator = "virtual_machine_console_session"
+	AuditLogEventContainerAppImageSynced                      AuditLogEventDiscriminator = "container_app_image_synced"
+	AuditLogEventObjectStorageOwnerKeyRevealed                AuditLogEventDiscriminator = "object_storage_owner_key_revealed"
+	AuditLogEventObjectStorageUsageCollected                  AuditLogEventDiscriminator = "object_storage_usage_collected"
+	AuditLogEventObjectStorageReplicated                      AuditLogEventDiscriminator = "object_storage_replicated"
+	AuditLogEventScmCredentialChanged                         AuditLogEventDiscriminator = "scm_credential_changed"
+	AuditLogEventAiAgentMatrixReloginRequested                AuditLogEventDiscriminator = "ai_agent_matrix_relogin_requested"
+	AuditLogEventMatrixBotReloginRequested                    AuditLogEventDiscriminator = "matrix_bot_relogin_requested"
+	AuditLogEventVolumeBackupWorkspaceAccessed                AuditLogEventDiscriminator = "volume_backup_workspace_accessed"
+	AuditLogEventVolumeBackupAction                           AuditLogEventDiscriminator = "volume_backup_action"
+	AuditLogEventServiceLinkCreated                           AuditLogEventDiscriminator = "service_link_created"
+	AuditLogEventServiceLinkDeleted                           AuditLogEventDiscriminator = "service_link_deleted"
+	AuditLogEventNetworkEdgeCut                               AuditLogEventDiscriminator = "network_edge_cut"
+	AuditLogEventNetworkEdgeRestored                          AuditLogEventDiscriminator = "network_edge_restored"
+	AuditLogEventVolumeLifecycle                              AuditLogEventDiscriminator = "volume_lifecycle"
+	AuditLogEventVirtualMachineChange                         AuditLogEventDiscriminator = "virtual_machine_change"
+	AuditLogEventArchiveTransfer                              AuditLogEventDiscriminator = "archive_transfer"
+	AuditLogEventBucketObjectsCopy                            AuditLogEventDiscriminator = "bucket_objects_copy"
+	AuditLogEventBucketObjectsMove                            AuditLogEventDiscriminator = "bucket_objects_move"
+	AuditLogEventPortForward                                  AuditLogEventDiscriminator = "port_forward"
+	AuditLogEventPlatformUplinkEvent                          AuditLogEventDiscriminator = "platform_uplink_event"
+	AuditLogEventServiceAccountCredentialsIssued              AuditLogEventDiscriminator = "service_account_credentials_issued"
+	AuditLogEventKafkaDataPlane                               AuditLogEventDiscriminator = "kafka_data_plane"
+	AuditLogEventRedTeamRepositoryRegistered                  AuditLogEventDiscriminator = "red_team_repository_registered"
+	AuditLogEventRedTeamRunRequested                          AuditLogEventDiscriminator = "red_team_run_requested"
+	AuditLogEventRedTeamRunCancelled                          AuditLogEventDiscriminator = "red_team_run_cancelled"
+	AuditLogEventRedTeamFindingTriaged                        AuditLogEventDiscriminator = "red_team_finding_triaged"
+	AuditLogEventRedTeamFindingsExported                      AuditLogEventDiscriminator = "red_team_findings_exported"
+	AuditLogEventRedTeamFindingHandedOff                      AuditLogEventDiscriminator = "red_team_finding_handed_off"
+	AuditLogEventRedTeamSettingsChanged                       AuditLogEventDiscriminator = "red_team_settings_changed"
+	AuditLogEventRedTeamScheduleDisabled                      AuditLogEventDiscriminator = "red_team_schedule_disabled"
+	AuditLogEventManifestsApplied                             AuditLogEventDiscriminator = "manifests_applied"
+	AuditLogEventHelmConversionRepositoryRegistered           AuditLogEventDiscriminator = "helm_conversion_repository_registered"
+	AuditLogEventHelmConversionRepositoryDeleted              AuditLogEventDiscriminator = "helm_conversion_repository_deleted"
+	AuditLogEventHelmConversionPullRequestsConsent            AuditLogEventDiscriminator = "helm_conversion_pull_requests_consent"
+	AuditLogEventHelmConversionSettingsUpdated                AuditLogEventDiscriminator = "helm_conversion_settings_updated"
+	AuditLogEventHelmConversionRunStarted                     AuditLogEventDiscriminator = "helm_conversion_run_started"
+	AuditLogEventHelmConversionRunCancelled                   AuditLogEventDiscriminator = "helm_conversion_run_cancelled"
+	AuditLogEventHelmConversionDeliveryAttempted              AuditLogEventDiscriminator = "helm_conversion_delivery_attempted"
+	AuditLogEventHelmConversionBranchPushed                   AuditLogEventDiscriminator = "helm_conversion_branch_pushed"
+	AuditLogEventHelmConversionPullRequestOpened              AuditLogEventDiscriminator = "helm_conversion_pull_request_opened"
+	AuditLogEventHelmConversionDeliveryFailed                 AuditLogEventDiscriminator = "helm_conversion_delivery_failed"
+	AuditLogEventBucketCreated                                AuditLogEventDiscriminator = "bucket_created"
+	AuditLogEventBucketObjectLockUpdated                      AuditLogEventDiscriminator = "bucket_object_lock_updated"
+	AuditLogEventBucketLifecycleUpdated                       AuditLogEventDiscriminator = "bucket_lifecycle_updated"
+	AuditLogEventSftpExposureChanged                          AuditLogEventDiscriminator = "sftp_exposure_changed"
+	AuditLogEventSftpAccountCreated                           AuditLogEventDiscriminator = "sftp_account_created"
+	AuditLogEventSftpAccountDeleted                           AuditLogEventDiscriminator = "sftp_account_deleted"
+	AuditLogEventSftpAccountUpdated                           AuditLogEventDiscriminator = "sftp_account_updated"
+	AuditLogEventSftpKeyAdded                                 AuditLogEventDiscriminator = "sftp_key_added"
+	AuditLogEventSftpKeyRevoked                               AuditLogEventDiscriminator = "sftp_key_revoked"
+	AuditLogEventManagedPostgresqlIdentityLoginEnrolled       AuditLogEventDiscriminator = "managed_postgresql_identity_login_enrolled"
+	AuditLogEventManagedPostgresqlIdentityLoginUnenrolled     AuditLogEventDiscriminator = "managed_postgresql_identity_login_unenrolled"
+	AuditLogEventManagedPostgresqlIdentityRolePasswordCleared AuditLogEventDiscriminator = "managed_postgresql_identity_role_password_cleared"
+	AuditLogEventManagedPostgresqlTemporaryPasswordIssued     AuditLogEventDiscriminator = "managed_postgresql_temporary_password_issued"
+	AuditLogEventManagedPostgresqlTemporaryPasswordRevoked    AuditLogEventDiscriminator = "managed_postgresql_temporary_password_revoked"
+	AuditLogEventYggdrasilProcess                             AuditLogEventDiscriminator = "yggdrasil_process"
+	AuditLogEventVirtualDesktopSession                        AuditLogEventDiscriminator = "virtual_desktop_session"
+	AuditLogEventVirtualDesktopTransport                      AuditLogEventDiscriminator = "virtual_desktop_transport"
+	AuditLogEventVirtualDesktopChannelRules                   AuditLogEventDiscriminator = "virtual_desktop_channel_rules"
+	AuditLogEventVirtualDesktopChannel                        AuditLogEventDiscriminator = "virtual_desktop_channel"
+	AuditLogEventAccessRequestCreated                         AuditLogEventDiscriminator = "access_request_created"
+	AuditLogEventAccessRequestApproved                        AuditLogEventDiscriminator = "access_request_approved"
+	AuditLogEventAccessRequestApprovalInvalidated             AuditLogEventDiscriminator = "access_request_approval_invalidated"
+	AuditLogEventAccessRequestNarrowed                        AuditLogEventDiscriminator = "access_request_narrowed"
+	AuditLogEventAccessRequestRejected                        AuditLogEventDiscriminator = "access_request_rejected"
+	AuditLogEventAccessRequestCancelled                       AuditLogEventDiscriminator = "access_request_cancelled"
+	AuditLogEventAccessRequestReplaced                        AuditLogEventDiscriminator = "access_request_replaced"
+	AuditLogEventAccessRelinquished                           AuditLogEventDiscriminator = "access_relinquished"
+	AuditLogEventAccessRequestExpired                         AuditLogEventDiscriminator = "access_request_expired"
+	AuditLogEventAccessRequestApplied                         AuditLogEventDiscriminator = "access_request_applied"
+	AuditLogEventAccessRequestApplyFailed                     AuditLogEventDiscriminator = "access_request_apply_failed"
+	AuditLogEventAccessRequestRetried                         AuditLogEventDiscriminator = "access_request_retried"
+	AuditLogEventAccessRequestEscalated                       AuditLogEventDiscriminator = "access_request_escalated"
+	AuditLogEventAccessRequestPlatformApproved                AuditLogEventDiscriminator = "access_request_platform_approved"
+	AuditLogEventQuotaTemporaryRaiseReverted                  AuditLogEventDiscriminator = "quota_temporary_raise_reverted"
+	AuditLogEventApprovalRuleChanged                          AuditLogEventDiscriminator = "approval_rule_changed"
+	AuditLogEventTemporaryGrantExpired                        AuditLogEventDiscriminator = "temporary_grant_expired"
+	AuditLogEventDirectAccessChangeBypassedRule               AuditLogEventDiscriminator = "direct_access_change_bypassed_rule"
+	AuditLogEventDirectAccessChanged                          AuditLogEventDiscriminator = "direct_access_changed"
+	AuditLogEventDirectAccessChangeAcknowledged               AuditLogEventDiscriminator = "direct_access_change_acknowledged"
+	AuditLogEventServiceAccountSponsorChanged                 AuditLogEventDiscriminator = "service_account_sponsor_changed"
+	AuditLogEventServiceAccountSponsorLost                    AuditLogEventDiscriminator = "service_account_sponsor_lost"
+	AuditLogEventSponsoredAccessRemoved                       AuditLogEventDiscriminator = "sponsored_access_removed"
+	AuditLogEventEnvironmentClassified                        AuditLogEventDiscriminator = "environment_classified"
+	AuditLogEventLogInvestigation                             AuditLogEventDiscriminator = "log_investigation"
+	AuditLogEventCodeSessionAction                            AuditLogEventDiscriminator = "code_session_action"
+	AuditLogEventArgocdConnectionChanged                      AuditLogEventDiscriminator = "argocd_connection_changed"
+	AuditLogEventArgocdSyncRequested                          AuditLogEventDiscriminator = "argocd_sync_requested"
+	AuditLogEventArgocdAutoSyncPaused                         AuditLogEventDiscriminator = "argocd_auto_sync_paused"
+	AuditLogEventArgocdAutoSyncResumed                        AuditLogEventDiscriminator = "argocd_auto_sync_resumed"
+	AuditLogEventArgocdRevisionChanged                        AuditLogEventDiscriminator = "argocd_revision_changed"
+	AuditLogEventArgocdApplicationDeleted                     AuditLogEventDiscriminator = "argocd_application_deleted"
+	AuditLogEventMcpToolCall                                  AuditLogEventDiscriminator = "mcp_tool_call"
+	AuditLogEventMcpGatewayCall                               AuditLogEventDiscriminator = "mcp_gateway_call"
+	AuditLogEventFederationPeerCall                           AuditLogEventDiscriminator = "federation_peer_call"
+	AuditLogEventSecurityRuleChanged                          AuditLogEventDiscriminator = "security_rule_changed"
+	AuditLogEventCveRuleChanged                               AuditLogEventDiscriminator = "cve_rule_changed"
+	AuditLogEventWorkloadVulnerabilitiesExported              AuditLogEventDiscriminator = "workload_vulnerabilities_exported"
+	AuditLogEventMcpServerChanged                             AuditLogEventDiscriminator = "mcp_server_changed"
+	AuditLogEventTagsRewrite                                  AuditLogEventDiscriminator = "tags_rewrite"
+	AuditLogEventEgressListChanged                            AuditLogEventDiscriminator = "egress_list_changed"
+	AuditLogEventEgressItemReviewed                           AuditLogEventDiscriminator = "egress_item_reviewed"
+	AuditLogEventEgressOrganizationListChanged                AuditLogEventDiscriminator = "egress_organization_list_changed"
+	AuditLogEventEgressEnvironmentListChanged                 AuditLogEventDiscriminator = "egress_environment_list_changed"
+	AuditLogEventEgressOfferAccepted                          AuditLogEventDiscriminator = "egress_offer_accepted"
+	AuditLogEventEgressEntryExpiring                          AuditLogEventDiscriminator = "egress_entry_expiring"
+	AuditLogEventEgressEntryExpired                           AuditLogEventDiscriminator = "egress_entry_expired"
 )
 
 // NewAuditLogEventDataDockOpaEvaluation builds a AuditLogEvent holding the data_dock_opa_evaluation variant.
@@ -517,6 +589,21 @@ func NewAuditLogEventVirtualMachineChange(value AuditLogEventVirtualMachineChang
 	return AuditLogEvent{Type: AuditLogEventVirtualMachineChange, VirtualMachineChange: &value}
 }
 
+// NewAuditLogEventArchiveTransfer builds a AuditLogEvent holding the archive_transfer variant.
+func NewAuditLogEventArchiveTransfer(value AuditLogEventArchiveTransferVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventArchiveTransfer, ArchiveTransfer: &value}
+}
+
+// NewAuditLogEventBucketObjectsCopy builds a AuditLogEvent holding the bucket_objects_copy variant.
+func NewAuditLogEventBucketObjectsCopy(value AuditLogEventBucketObjectsCopyVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventBucketObjectsCopy, BucketObjectsCopy: &value}
+}
+
+// NewAuditLogEventBucketObjectsMove builds a AuditLogEvent holding the bucket_objects_move variant.
+func NewAuditLogEventBucketObjectsMove(value AuditLogEventBucketObjectsMoveVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventBucketObjectsMove, BucketObjectsMove: &value}
+}
+
 // NewAuditLogEventPortForward builds a AuditLogEvent holding the port_forward variant.
 func NewAuditLogEventPortForward(value AuditLogEventPortForwardVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventPortForward, PortForward: &value}
@@ -530,6 +617,11 @@ func NewAuditLogEventPlatformUplinkEvent(value AuditLogEventPlatformUplinkEventV
 // NewAuditLogEventServiceAccountCredentialsIssued builds a AuditLogEvent holding the service_account_credentials_issued variant.
 func NewAuditLogEventServiceAccountCredentialsIssued(value AuditLogEventServiceAccountCredentialsIssuedVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventServiceAccountCredentialsIssued, ServiceAccountCredentialsIssued: &value}
+}
+
+// NewAuditLogEventKafkaDataPlane builds a AuditLogEvent holding the kafka_data_plane variant.
+func NewAuditLogEventKafkaDataPlane(value AuditLogEventKafkaDataPlaneVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventKafkaDataPlane, KafkaDataPlane: &value}
 }
 
 // NewAuditLogEventRedTeamRepositoryRegistered builds a AuditLogEvent holding the red_team_repository_registered variant.
@@ -672,6 +764,31 @@ func NewAuditLogEventSftpKeyRevoked(value AuditLogEventSftpKeyRevokedVariant) Au
 	return AuditLogEvent{Type: AuditLogEventSftpKeyRevoked, SftpKeyRevoked: &value}
 }
 
+// NewAuditLogEventManagedPostgresqlIdentityLoginEnrolled builds a AuditLogEvent holding the managed_postgresql_identity_login_enrolled variant.
+func NewAuditLogEventManagedPostgresqlIdentityLoginEnrolled(value AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventManagedPostgresqlIdentityLoginEnrolled, ManagedPostgresqlIdentityLoginEnrolled: &value}
+}
+
+// NewAuditLogEventManagedPostgresqlIdentityLoginUnenrolled builds a AuditLogEvent holding the managed_postgresql_identity_login_unenrolled variant.
+func NewAuditLogEventManagedPostgresqlIdentityLoginUnenrolled(value AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventManagedPostgresqlIdentityLoginUnenrolled, ManagedPostgresqlIdentityLoginUnenrolled: &value}
+}
+
+// NewAuditLogEventManagedPostgresqlIdentityRolePasswordCleared builds a AuditLogEvent holding the managed_postgresql_identity_role_password_cleared variant.
+func NewAuditLogEventManagedPostgresqlIdentityRolePasswordCleared(value AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventManagedPostgresqlIdentityRolePasswordCleared, ManagedPostgresqlIdentityRolePasswordCleared: &value}
+}
+
+// NewAuditLogEventManagedPostgresqlTemporaryPasswordIssued builds a AuditLogEvent holding the managed_postgresql_temporary_password_issued variant.
+func NewAuditLogEventManagedPostgresqlTemporaryPasswordIssued(value AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventManagedPostgresqlTemporaryPasswordIssued, ManagedPostgresqlTemporaryPasswordIssued: &value}
+}
+
+// NewAuditLogEventManagedPostgresqlTemporaryPasswordRevoked builds a AuditLogEvent holding the managed_postgresql_temporary_password_revoked variant.
+func NewAuditLogEventManagedPostgresqlTemporaryPasswordRevoked(value AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventManagedPostgresqlTemporaryPasswordRevoked, ManagedPostgresqlTemporaryPasswordRevoked: &value}
+}
+
 // NewAuditLogEventYggdrasilProcess builds a AuditLogEvent holding the yggdrasil_process variant.
 func NewAuditLogEventYggdrasilProcess(value AuditLogEventYggdrasilProcessVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventYggdrasilProcess, YggdrasilProcess: &value}
@@ -685,6 +802,16 @@ func NewAuditLogEventVirtualDesktopSession(value AuditLogEventVirtualDesktopSess
 // NewAuditLogEventVirtualDesktopTransport builds a AuditLogEvent holding the virtual_desktop_transport variant.
 func NewAuditLogEventVirtualDesktopTransport(value AuditLogEventVirtualDesktopTransportVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventVirtualDesktopTransport, VirtualDesktopTransport: &value}
+}
+
+// NewAuditLogEventVirtualDesktopChannelRules builds a AuditLogEvent holding the virtual_desktop_channel_rules variant.
+func NewAuditLogEventVirtualDesktopChannelRules(value AuditLogEventVirtualDesktopChannelRulesVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventVirtualDesktopChannelRules, VirtualDesktopChannelRules: &value}
+}
+
+// NewAuditLogEventVirtualDesktopChannel builds a AuditLogEvent holding the virtual_desktop_channel variant.
+func NewAuditLogEventVirtualDesktopChannel(value AuditLogEventVirtualDesktopChannelVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventVirtualDesktopChannel, VirtualDesktopChannel: &value}
 }
 
 // NewAuditLogEventAccessRequestCreated builds a AuditLogEvent holding the access_request_created variant.
@@ -852,9 +979,74 @@ func NewAuditLogEventMcpToolCall(value AuditLogEventMcpToolCallVariant) AuditLog
 	return AuditLogEvent{Type: AuditLogEventMcpToolCall, McpToolCall: &value}
 }
 
+// NewAuditLogEventMcpGatewayCall builds a AuditLogEvent holding the mcp_gateway_call variant.
+func NewAuditLogEventMcpGatewayCall(value AuditLogEventMcpGatewayCallVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventMcpGatewayCall, McpGatewayCall: &value}
+}
+
+// NewAuditLogEventFederationPeerCall builds a AuditLogEvent holding the federation_peer_call variant.
+func NewAuditLogEventFederationPeerCall(value AuditLogEventFederationPeerCallVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventFederationPeerCall, FederationPeerCall: &value}
+}
+
 // NewAuditLogEventSecurityRuleChanged builds a AuditLogEvent holding the security_rule_changed variant.
 func NewAuditLogEventSecurityRuleChanged(value AuditLogEventSecurityRuleChangedVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventSecurityRuleChanged, SecurityRuleChanged: &value}
+}
+
+// NewAuditLogEventCveRuleChanged builds a AuditLogEvent holding the cve_rule_changed variant.
+func NewAuditLogEventCveRuleChanged(value AuditLogEventCveRuleChangedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventCveRuleChanged, CveRuleChanged: &value}
+}
+
+// NewAuditLogEventWorkloadVulnerabilitiesExported builds a AuditLogEvent holding the workload_vulnerabilities_exported variant.
+func NewAuditLogEventWorkloadVulnerabilitiesExported(value AuditLogEventWorkloadVulnerabilitiesExportedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventWorkloadVulnerabilitiesExported, WorkloadVulnerabilitiesExported: &value}
+}
+
+// NewAuditLogEventMcpServerChanged builds a AuditLogEvent holding the mcp_server_changed variant.
+func NewAuditLogEventMcpServerChanged(value AuditLogEventMcpServerChangedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventMcpServerChanged, McpServerChanged: &value}
+}
+
+// NewAuditLogEventTagsRewrite builds a AuditLogEvent holding the tags_rewrite variant.
+func NewAuditLogEventTagsRewrite(value AuditLogEventTagsRewriteVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventTagsRewrite, TagsRewrite: &value}
+}
+
+// NewAuditLogEventEgressListChanged builds a AuditLogEvent holding the egress_list_changed variant.
+func NewAuditLogEventEgressListChanged(value AuditLogEventEgressListChangedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventEgressListChanged, EgressListChanged: &value}
+}
+
+// NewAuditLogEventEgressItemReviewed builds a AuditLogEvent holding the egress_item_reviewed variant.
+func NewAuditLogEventEgressItemReviewed(value AuditLogEventEgressItemReviewedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventEgressItemReviewed, EgressItemReviewed: &value}
+}
+
+// NewAuditLogEventEgressOrganizationListChanged builds a AuditLogEvent holding the egress_organization_list_changed variant.
+func NewAuditLogEventEgressOrganizationListChanged(value AuditLogEventEgressOrganizationListChangedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventEgressOrganizationListChanged, EgressOrganizationListChanged: &value}
+}
+
+// NewAuditLogEventEgressEnvironmentListChanged builds a AuditLogEvent holding the egress_environment_list_changed variant.
+func NewAuditLogEventEgressEnvironmentListChanged(value AuditLogEventEgressEnvironmentListChangedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventEgressEnvironmentListChanged, EgressEnvironmentListChanged: &value}
+}
+
+// NewAuditLogEventEgressOfferAccepted builds a AuditLogEvent holding the egress_offer_accepted variant.
+func NewAuditLogEventEgressOfferAccepted(value AuditLogEventEgressOfferAcceptedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventEgressOfferAccepted, EgressOfferAccepted: &value}
+}
+
+// NewAuditLogEventEgressEntryExpiring builds a AuditLogEvent holding the egress_entry_expiring variant.
+func NewAuditLogEventEgressEntryExpiring(value AuditLogEventEgressEntryExpiringVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventEgressEntryExpiring, EgressEntryExpiring: &value}
+}
+
+// NewAuditLogEventEgressEntryExpired builds a AuditLogEvent holding the egress_entry_expired variant.
+func NewAuditLogEventEgressEntryExpired(value AuditLogEventEgressEntryExpiredVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventEgressEntryExpired, EgressEntryExpired: &value}
 }
 
 // IsKnown reports whether Type is one of the variants this SDK version
@@ -863,7 +1055,7 @@ func NewAuditLogEventSecurityRuleChanged(value AuditLogEventSecurityRuleChangedV
 // [AuditLogEvent.Raw].
 func (u AuditLogEvent) IsKnown() bool {
 	switch u.Type {
-	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventS3GatewayDelegated, AuditLogEventSftpSession, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventWorkstationFileAccess, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated, AuditLogEventScmCredentialChanged, AuditLogEventAiAgentMatrixReloginRequested, AuditLogEventMatrixBotReloginRequested, AuditLogEventVolumeBackupWorkspaceAccessed, AuditLogEventVolumeBackupAction, AuditLogEventServiceLinkCreated, AuditLogEventServiceLinkDeleted, AuditLogEventNetworkEdgeCut, AuditLogEventNetworkEdgeRestored, AuditLogEventVolumeLifecycle, AuditLogEventVirtualMachineChange, AuditLogEventPortForward, AuditLogEventPlatformUplinkEvent, AuditLogEventServiceAccountCredentialsIssued, AuditLogEventRedTeamRepositoryRegistered, AuditLogEventRedTeamRunRequested, AuditLogEventRedTeamRunCancelled, AuditLogEventRedTeamFindingTriaged, AuditLogEventRedTeamFindingsExported, AuditLogEventRedTeamFindingHandedOff, AuditLogEventRedTeamSettingsChanged, AuditLogEventRedTeamScheduleDisabled, AuditLogEventManifestsApplied, AuditLogEventHelmConversionRepositoryRegistered, AuditLogEventHelmConversionRepositoryDeleted, AuditLogEventHelmConversionPullRequestsConsent, AuditLogEventHelmConversionSettingsUpdated, AuditLogEventHelmConversionRunStarted, AuditLogEventHelmConversionRunCancelled, AuditLogEventHelmConversionDeliveryAttempted, AuditLogEventHelmConversionBranchPushed, AuditLogEventHelmConversionPullRequestOpened, AuditLogEventHelmConversionDeliveryFailed, AuditLogEventBucketCreated, AuditLogEventBucketObjectLockUpdated, AuditLogEventBucketLifecycleUpdated, AuditLogEventSftpExposureChanged, AuditLogEventSftpAccountCreated, AuditLogEventSftpAccountDeleted, AuditLogEventSftpAccountUpdated, AuditLogEventSftpKeyAdded, AuditLogEventSftpKeyRevoked, AuditLogEventYggdrasilProcess, AuditLogEventVirtualDesktopSession, AuditLogEventVirtualDesktopTransport, AuditLogEventAccessRequestCreated, AuditLogEventAccessRequestApproved, AuditLogEventAccessRequestApprovalInvalidated, AuditLogEventAccessRequestNarrowed, AuditLogEventAccessRequestRejected, AuditLogEventAccessRequestCancelled, AuditLogEventAccessRequestReplaced, AuditLogEventAccessRelinquished, AuditLogEventAccessRequestExpired, AuditLogEventAccessRequestApplied, AuditLogEventAccessRequestApplyFailed, AuditLogEventAccessRequestRetried, AuditLogEventAccessRequestEscalated, AuditLogEventAccessRequestPlatformApproved, AuditLogEventQuotaTemporaryRaiseReverted, AuditLogEventApprovalRuleChanged, AuditLogEventTemporaryGrantExpired, AuditLogEventDirectAccessChangeBypassedRule, AuditLogEventDirectAccessChanged, AuditLogEventDirectAccessChangeAcknowledged, AuditLogEventServiceAccountSponsorChanged, AuditLogEventServiceAccountSponsorLost, AuditLogEventSponsoredAccessRemoved, AuditLogEventEnvironmentClassified, AuditLogEventLogInvestigation, AuditLogEventCodeSessionAction, AuditLogEventArgocdConnectionChanged, AuditLogEventArgocdSyncRequested, AuditLogEventArgocdAutoSyncPaused, AuditLogEventArgocdAutoSyncResumed, AuditLogEventArgocdRevisionChanged, AuditLogEventArgocdApplicationDeleted, AuditLogEventMcpToolCall, AuditLogEventSecurityRuleChanged:
+	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventS3GatewayDelegated, AuditLogEventSftpSession, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventWorkstationFileAccess, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated, AuditLogEventScmCredentialChanged, AuditLogEventAiAgentMatrixReloginRequested, AuditLogEventMatrixBotReloginRequested, AuditLogEventVolumeBackupWorkspaceAccessed, AuditLogEventVolumeBackupAction, AuditLogEventServiceLinkCreated, AuditLogEventServiceLinkDeleted, AuditLogEventNetworkEdgeCut, AuditLogEventNetworkEdgeRestored, AuditLogEventVolumeLifecycle, AuditLogEventVirtualMachineChange, AuditLogEventArchiveTransfer, AuditLogEventBucketObjectsCopy, AuditLogEventBucketObjectsMove, AuditLogEventPortForward, AuditLogEventPlatformUplinkEvent, AuditLogEventServiceAccountCredentialsIssued, AuditLogEventKafkaDataPlane, AuditLogEventRedTeamRepositoryRegistered, AuditLogEventRedTeamRunRequested, AuditLogEventRedTeamRunCancelled, AuditLogEventRedTeamFindingTriaged, AuditLogEventRedTeamFindingsExported, AuditLogEventRedTeamFindingHandedOff, AuditLogEventRedTeamSettingsChanged, AuditLogEventRedTeamScheduleDisabled, AuditLogEventManifestsApplied, AuditLogEventHelmConversionRepositoryRegistered, AuditLogEventHelmConversionRepositoryDeleted, AuditLogEventHelmConversionPullRequestsConsent, AuditLogEventHelmConversionSettingsUpdated, AuditLogEventHelmConversionRunStarted, AuditLogEventHelmConversionRunCancelled, AuditLogEventHelmConversionDeliveryAttempted, AuditLogEventHelmConversionBranchPushed, AuditLogEventHelmConversionPullRequestOpened, AuditLogEventHelmConversionDeliveryFailed, AuditLogEventBucketCreated, AuditLogEventBucketObjectLockUpdated, AuditLogEventBucketLifecycleUpdated, AuditLogEventSftpExposureChanged, AuditLogEventSftpAccountCreated, AuditLogEventSftpAccountDeleted, AuditLogEventSftpAccountUpdated, AuditLogEventSftpKeyAdded, AuditLogEventSftpKeyRevoked, AuditLogEventManagedPostgresqlIdentityLoginEnrolled, AuditLogEventManagedPostgresqlIdentityLoginUnenrolled, AuditLogEventManagedPostgresqlIdentityRolePasswordCleared, AuditLogEventManagedPostgresqlTemporaryPasswordIssued, AuditLogEventManagedPostgresqlTemporaryPasswordRevoked, AuditLogEventYggdrasilProcess, AuditLogEventVirtualDesktopSession, AuditLogEventVirtualDesktopTransport, AuditLogEventVirtualDesktopChannelRules, AuditLogEventVirtualDesktopChannel, AuditLogEventAccessRequestCreated, AuditLogEventAccessRequestApproved, AuditLogEventAccessRequestApprovalInvalidated, AuditLogEventAccessRequestNarrowed, AuditLogEventAccessRequestRejected, AuditLogEventAccessRequestCancelled, AuditLogEventAccessRequestReplaced, AuditLogEventAccessRelinquished, AuditLogEventAccessRequestExpired, AuditLogEventAccessRequestApplied, AuditLogEventAccessRequestApplyFailed, AuditLogEventAccessRequestRetried, AuditLogEventAccessRequestEscalated, AuditLogEventAccessRequestPlatformApproved, AuditLogEventQuotaTemporaryRaiseReverted, AuditLogEventApprovalRuleChanged, AuditLogEventTemporaryGrantExpired, AuditLogEventDirectAccessChangeBypassedRule, AuditLogEventDirectAccessChanged, AuditLogEventDirectAccessChangeAcknowledged, AuditLogEventServiceAccountSponsorChanged, AuditLogEventServiceAccountSponsorLost, AuditLogEventSponsoredAccessRemoved, AuditLogEventEnvironmentClassified, AuditLogEventLogInvestigation, AuditLogEventCodeSessionAction, AuditLogEventArgocdConnectionChanged, AuditLogEventArgocdSyncRequested, AuditLogEventArgocdAutoSyncPaused, AuditLogEventArgocdAutoSyncResumed, AuditLogEventArgocdRevisionChanged, AuditLogEventArgocdApplicationDeleted, AuditLogEventMcpToolCall, AuditLogEventMcpGatewayCall, AuditLogEventFederationPeerCall, AuditLogEventSecurityRuleChanged, AuditLogEventCveRuleChanged, AuditLogEventWorkloadVulnerabilitiesExported, AuditLogEventMcpServerChanged, AuditLogEventTagsRewrite, AuditLogEventEgressListChanged, AuditLogEventEgressItemReviewed, AuditLogEventEgressOrganizationListChanged, AuditLogEventEgressEnvironmentListChanged, AuditLogEventEgressOfferAccepted, AuditLogEventEgressEntryExpiring, AuditLogEventEgressEntryExpired:
 		return true
 	}
 	return false
@@ -1057,6 +1249,21 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "virtual_machine_change", u.VirtualMachineChange)
+	case AuditLogEventArchiveTransfer:
+		if u.ArchiveTransfer == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "archive_transfer", u.ArchiveTransfer)
+	case AuditLogEventBucketObjectsCopy:
+		if u.BucketObjectsCopy == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "bucket_objects_copy", u.BucketObjectsCopy)
+	case AuditLogEventBucketObjectsMove:
+		if u.BucketObjectsMove == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "bucket_objects_move", u.BucketObjectsMove)
 	case AuditLogEventPortForward:
 		if u.PortForward == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -1072,6 +1279,11 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "service_account_credentials_issued", u.ServiceAccountCredentialsIssued)
+	case AuditLogEventKafkaDataPlane:
+		if u.KafkaDataPlane == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "kafka_data_plane", u.KafkaDataPlane)
 	case AuditLogEventRedTeamRepositoryRegistered:
 		if u.RedTeamRepositoryRegistered == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -1212,6 +1424,31 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "sftp_key_revoked", u.SftpKeyRevoked)
+	case AuditLogEventManagedPostgresqlIdentityLoginEnrolled:
+		if u.ManagedPostgresqlIdentityLoginEnrolled == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "managed_postgresql_identity_login_enrolled", u.ManagedPostgresqlIdentityLoginEnrolled)
+	case AuditLogEventManagedPostgresqlIdentityLoginUnenrolled:
+		if u.ManagedPostgresqlIdentityLoginUnenrolled == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "managed_postgresql_identity_login_unenrolled", u.ManagedPostgresqlIdentityLoginUnenrolled)
+	case AuditLogEventManagedPostgresqlIdentityRolePasswordCleared:
+		if u.ManagedPostgresqlIdentityRolePasswordCleared == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "managed_postgresql_identity_role_password_cleared", u.ManagedPostgresqlIdentityRolePasswordCleared)
+	case AuditLogEventManagedPostgresqlTemporaryPasswordIssued:
+		if u.ManagedPostgresqlTemporaryPasswordIssued == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "managed_postgresql_temporary_password_issued", u.ManagedPostgresqlTemporaryPasswordIssued)
+	case AuditLogEventManagedPostgresqlTemporaryPasswordRevoked:
+		if u.ManagedPostgresqlTemporaryPasswordRevoked == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "managed_postgresql_temporary_password_revoked", u.ManagedPostgresqlTemporaryPasswordRevoked)
 	case AuditLogEventYggdrasilProcess:
 		if u.YggdrasilProcess == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -1227,6 +1464,16 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "virtual_desktop_transport", u.VirtualDesktopTransport)
+	case AuditLogEventVirtualDesktopChannelRules:
+		if u.VirtualDesktopChannelRules == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "virtual_desktop_channel_rules", u.VirtualDesktopChannelRules)
+	case AuditLogEventVirtualDesktopChannel:
+		if u.VirtualDesktopChannel == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "virtual_desktop_channel", u.VirtualDesktopChannel)
 	case AuditLogEventAccessRequestCreated:
 		if u.AccessRequestCreated == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -1392,11 +1639,76 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "mcp_tool_call", u.McpToolCall)
+	case AuditLogEventMcpGatewayCall:
+		if u.McpGatewayCall == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "mcp_gateway_call", u.McpGatewayCall)
+	case AuditLogEventFederationPeerCall:
+		if u.FederationPeerCall == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "federation_peer_call", u.FederationPeerCall)
 	case AuditLogEventSecurityRuleChanged:
 		if u.SecurityRuleChanged == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "security_rule_changed", u.SecurityRuleChanged)
+	case AuditLogEventCveRuleChanged:
+		if u.CveRuleChanged == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "cve_rule_changed", u.CveRuleChanged)
+	case AuditLogEventWorkloadVulnerabilitiesExported:
+		if u.WorkloadVulnerabilitiesExported == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "workload_vulnerabilities_exported", u.WorkloadVulnerabilitiesExported)
+	case AuditLogEventMcpServerChanged:
+		if u.McpServerChanged == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "mcp_server_changed", u.McpServerChanged)
+	case AuditLogEventTagsRewrite:
+		if u.TagsRewrite == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "tags_rewrite", u.TagsRewrite)
+	case AuditLogEventEgressListChanged:
+		if u.EgressListChanged == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "egress_list_changed", u.EgressListChanged)
+	case AuditLogEventEgressItemReviewed:
+		if u.EgressItemReviewed == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "egress_item_reviewed", u.EgressItemReviewed)
+	case AuditLogEventEgressOrganizationListChanged:
+		if u.EgressOrganizationListChanged == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "egress_organization_list_changed", u.EgressOrganizationListChanged)
+	case AuditLogEventEgressEnvironmentListChanged:
+		if u.EgressEnvironmentListChanged == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "egress_environment_list_changed", u.EgressEnvironmentListChanged)
+	case AuditLogEventEgressOfferAccepted:
+		if u.EgressOfferAccepted == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "egress_offer_accepted", u.EgressOfferAccepted)
+	case AuditLogEventEgressEntryExpiring:
+		if u.EgressEntryExpiring == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "egress_entry_expiring", u.EgressEntryExpiring)
+	case AuditLogEventEgressEntryExpired:
+		if u.EgressEntryExpired == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "egress_entry_expired", u.EgressEntryExpired)
 	}
 
 	if len(u.raw) > 0 {
@@ -1529,6 +1841,15 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventVirtualMachineChange:
 		u.VirtualMachineChange = new(AuditLogEventVirtualMachineChangeVariant)
 		return json.Unmarshal(data, u.VirtualMachineChange)
+	case AuditLogEventArchiveTransfer:
+		u.ArchiveTransfer = new(AuditLogEventArchiveTransferVariant)
+		return json.Unmarshal(data, u.ArchiveTransfer)
+	case AuditLogEventBucketObjectsCopy:
+		u.BucketObjectsCopy = new(AuditLogEventBucketObjectsCopyVariant)
+		return json.Unmarshal(data, u.BucketObjectsCopy)
+	case AuditLogEventBucketObjectsMove:
+		u.BucketObjectsMove = new(AuditLogEventBucketObjectsMoveVariant)
+		return json.Unmarshal(data, u.BucketObjectsMove)
 	case AuditLogEventPortForward:
 		u.PortForward = new(AuditLogEventPortForwardVariant)
 		return json.Unmarshal(data, u.PortForward)
@@ -1538,6 +1859,9 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventServiceAccountCredentialsIssued:
 		u.ServiceAccountCredentialsIssued = new(AuditLogEventServiceAccountCredentialsIssuedVariant)
 		return json.Unmarshal(data, u.ServiceAccountCredentialsIssued)
+	case AuditLogEventKafkaDataPlane:
+		u.KafkaDataPlane = new(AuditLogEventKafkaDataPlaneVariant)
+		return json.Unmarshal(data, u.KafkaDataPlane)
 	case AuditLogEventRedTeamRepositoryRegistered:
 		u.RedTeamRepositoryRegistered = new(AuditLogEventRedTeamRepositoryRegisteredVariant)
 		return json.Unmarshal(data, u.RedTeamRepositoryRegistered)
@@ -1622,6 +1946,21 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventSftpKeyRevoked:
 		u.SftpKeyRevoked = new(AuditLogEventSftpKeyRevokedVariant)
 		return json.Unmarshal(data, u.SftpKeyRevoked)
+	case AuditLogEventManagedPostgresqlIdentityLoginEnrolled:
+		u.ManagedPostgresqlIdentityLoginEnrolled = new(AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant)
+		return json.Unmarshal(data, u.ManagedPostgresqlIdentityLoginEnrolled)
+	case AuditLogEventManagedPostgresqlIdentityLoginUnenrolled:
+		u.ManagedPostgresqlIdentityLoginUnenrolled = new(AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant)
+		return json.Unmarshal(data, u.ManagedPostgresqlIdentityLoginUnenrolled)
+	case AuditLogEventManagedPostgresqlIdentityRolePasswordCleared:
+		u.ManagedPostgresqlIdentityRolePasswordCleared = new(AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant)
+		return json.Unmarshal(data, u.ManagedPostgresqlIdentityRolePasswordCleared)
+	case AuditLogEventManagedPostgresqlTemporaryPasswordIssued:
+		u.ManagedPostgresqlTemporaryPasswordIssued = new(AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant)
+		return json.Unmarshal(data, u.ManagedPostgresqlTemporaryPasswordIssued)
+	case AuditLogEventManagedPostgresqlTemporaryPasswordRevoked:
+		u.ManagedPostgresqlTemporaryPasswordRevoked = new(AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant)
+		return json.Unmarshal(data, u.ManagedPostgresqlTemporaryPasswordRevoked)
 	case AuditLogEventYggdrasilProcess:
 		u.YggdrasilProcess = new(AuditLogEventYggdrasilProcessVariant)
 		return json.Unmarshal(data, u.YggdrasilProcess)
@@ -1631,6 +1970,12 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventVirtualDesktopTransport:
 		u.VirtualDesktopTransport = new(AuditLogEventVirtualDesktopTransportVariant)
 		return json.Unmarshal(data, u.VirtualDesktopTransport)
+	case AuditLogEventVirtualDesktopChannelRules:
+		u.VirtualDesktopChannelRules = new(AuditLogEventVirtualDesktopChannelRulesVariant)
+		return json.Unmarshal(data, u.VirtualDesktopChannelRules)
+	case AuditLogEventVirtualDesktopChannel:
+		u.VirtualDesktopChannel = new(AuditLogEventVirtualDesktopChannelVariant)
+		return json.Unmarshal(data, u.VirtualDesktopChannel)
 	case AuditLogEventAccessRequestCreated:
 		u.AccessRequestCreated = new(AuditLogEventAccessRequestCreatedVariant)
 		return json.Unmarshal(data, u.AccessRequestCreated)
@@ -1730,9 +2075,48 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventMcpToolCall:
 		u.McpToolCall = new(AuditLogEventMcpToolCallVariant)
 		return json.Unmarshal(data, u.McpToolCall)
+	case AuditLogEventMcpGatewayCall:
+		u.McpGatewayCall = new(AuditLogEventMcpGatewayCallVariant)
+		return json.Unmarshal(data, u.McpGatewayCall)
+	case AuditLogEventFederationPeerCall:
+		u.FederationPeerCall = new(AuditLogEventFederationPeerCallVariant)
+		return json.Unmarshal(data, u.FederationPeerCall)
 	case AuditLogEventSecurityRuleChanged:
 		u.SecurityRuleChanged = new(AuditLogEventSecurityRuleChangedVariant)
 		return json.Unmarshal(data, u.SecurityRuleChanged)
+	case AuditLogEventCveRuleChanged:
+		u.CveRuleChanged = new(AuditLogEventCveRuleChangedVariant)
+		return json.Unmarshal(data, u.CveRuleChanged)
+	case AuditLogEventWorkloadVulnerabilitiesExported:
+		u.WorkloadVulnerabilitiesExported = new(AuditLogEventWorkloadVulnerabilitiesExportedVariant)
+		return json.Unmarshal(data, u.WorkloadVulnerabilitiesExported)
+	case AuditLogEventMcpServerChanged:
+		u.McpServerChanged = new(AuditLogEventMcpServerChangedVariant)
+		return json.Unmarshal(data, u.McpServerChanged)
+	case AuditLogEventTagsRewrite:
+		u.TagsRewrite = new(AuditLogEventTagsRewriteVariant)
+		return json.Unmarshal(data, u.TagsRewrite)
+	case AuditLogEventEgressListChanged:
+		u.EgressListChanged = new(AuditLogEventEgressListChangedVariant)
+		return json.Unmarshal(data, u.EgressListChanged)
+	case AuditLogEventEgressItemReviewed:
+		u.EgressItemReviewed = new(AuditLogEventEgressItemReviewedVariant)
+		return json.Unmarshal(data, u.EgressItemReviewed)
+	case AuditLogEventEgressOrganizationListChanged:
+		u.EgressOrganizationListChanged = new(AuditLogEventEgressOrganizationListChangedVariant)
+		return json.Unmarshal(data, u.EgressOrganizationListChanged)
+	case AuditLogEventEgressEnvironmentListChanged:
+		u.EgressEnvironmentListChanged = new(AuditLogEventEgressEnvironmentListChangedVariant)
+		return json.Unmarshal(data, u.EgressEnvironmentListChanged)
+	case AuditLogEventEgressOfferAccepted:
+		u.EgressOfferAccepted = new(AuditLogEventEgressOfferAcceptedVariant)
+		return json.Unmarshal(data, u.EgressOfferAccepted)
+	case AuditLogEventEgressEntryExpiring:
+		u.EgressEntryExpiring = new(AuditLogEventEgressEntryExpiringVariant)
+		return json.Unmarshal(data, u.EgressEntryExpiring)
+	case AuditLogEventEgressEntryExpired:
+		u.EgressEntryExpired = new(AuditLogEventEgressEntryExpiredVariant)
+		return json.Unmarshal(data, u.EgressEntryExpired)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

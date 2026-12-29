@@ -6,16 +6,10 @@ import "encoding/json"
 
 // AssistantRequest is the AssistantRequest object of the Hyperfluid API.
 //
-// A natural-language question about the org's ontology. The assistant is
-// grounded ONLY on the semantic definitions (object types, properties, links,
-// actions) — pure console-DB metadata, no Trino — so it can answer "how do
-// Patient and Encounter relate?" or "what can I do to an Encounter?" and point
-// the user at the right object type / action to open next. It resolves no
-// instances itself; navigating to real rows stays the (JWT-governed) instance
-// layer's job.
+// A natural-language question about the org's ontology.
 type AssistantRequest struct {
-	// Model override, same contract as [`GenerateOntologyRequest::model`];
-	// `None` uses the deployment's configured copilot model.
+	// Model override, same contract as `model`;
+	// absent uses the deployment's configured copilot model.
 	Model *string `json:"model,omitempty"`
 
 	Question string `json:"question"`

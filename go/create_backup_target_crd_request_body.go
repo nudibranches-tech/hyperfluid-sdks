@@ -6,7 +6,7 @@ import "encoding/json"
 
 // CreateBackupTargetCrdRequestBody is the CreateBackupTargetCrdRequestBody object of the Hyperfluid API.
 type CreateBackupTargetCrdRequestBody struct {
-	// Optional description (DB-only, not stored in CRD)
+	// Optional description
 	Description *string `json:"description,omitempty"`
 
 	// Skip TLS certificate verification when probing the S3 endpoint.
@@ -24,7 +24,7 @@ type CreateBackupTargetCrdRequestBody struct {
 
 	Source BackupTargetSourceRequest `json:"source"`
 
-	// User-defined tags (DB-only, not stored in CRD)
+	// User-defined tags
 	Tags []string `json:"tags,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

@@ -10,8 +10,7 @@ import (
 
 // MatrixBotReloginRequestedLog is the MatrixBotReloginRequestedLog object of the Hyperfluid API.
 //
-// Audit payload for a Matrix re-login request on an organization's alert bot
-// (ADR-0069). The actor is the enclosing request's `oauth_id`.
+// Audit payload for a Matrix re-login request on an organization's alert bot. The actor is the enclosing request's `oauth_id`.
 type MatrixBotReloginRequestedLog struct {
 	// The bot's display name.
 	Bot string `json:"bot"`

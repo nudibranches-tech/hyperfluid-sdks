@@ -39,8 +39,7 @@ func (a *LlmCredits) Budgets() *LlmCreditsBudgets {
 //
 // What the organization holds.
 //
-// An organization that has never been granted anything gets a zero balance
-// rather than a 404: holding nothing is a state, not an absence.
+// An organization that was never granted credits gets a zero balance, not a 404.
 func (a *LlmCredits) ListOrganizationSapienceCredits(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*CreditBalance, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/credits", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

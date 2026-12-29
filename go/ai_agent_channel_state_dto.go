@@ -10,7 +10,7 @@ import (
 // AiAgentChannelStateDto is the AiAgentChannelStateDto object of the Hyperfluid API.
 //
 // One channel's state: `configured` is the block present AND its interface
-// listed; the rest is `status.channels.<channel>` as the operator stored it.
+// listed; the rest is `status.channels.<channel>` as the platform stored it.
 type AiAgentChannelStateDto struct {
 	Configured bool `json:"configured"`
 
@@ -27,11 +27,8 @@ type AiAgentChannelStateDto struct {
 
 	Phase *AiAgentChannelPhaseDto `json:"phase,omitempty"`
 
-	// The state below answers the agent's current spec: the operator has
-	// reconciled it, and the channel gateway runs the configuration rendered for
-	// it (or the operator decided this channel's state itself, e.g. refused it).
-	// Until then `phase` may describe the configuration from before the last
-	// write. Wait for this, then read `phase`.
+	// Whether the state below answers the agent's current spec. Until then `phase` may describe
+	// the configuration from before the last write. Wait for this, then read `phase`.
 	Settled bool `json:"settled"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

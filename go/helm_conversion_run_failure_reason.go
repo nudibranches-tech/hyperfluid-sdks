@@ -5,8 +5,7 @@ package hyperfluid
 // HelmConversionRunFailureReason is one of [AllHelmConversionRunFailureReasonValues], or a value this SDK version
 // does not know.
 //
-// Why a run ended `Failed` (§1.9). Stored on the console row as
-// `failure_reason`, and the key of the console's `failure.<reason>` copy.
+// Why a run ended `Failed`.
 type HelmConversionRunFailureReason string
 
 // Known values of HelmConversionRunFailureReason.

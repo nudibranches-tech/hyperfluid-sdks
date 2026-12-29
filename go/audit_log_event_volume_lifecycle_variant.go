@@ -7,7 +7,7 @@ import "encoding/json"
 // AuditLogEventVolumeLifecycleVariant is the AuditLogEventVolumeLifecycleVariant object of the Hyperfluid API.
 //
 // A tenant volume was created, resized, attached to or detached from a
-// virtual machine, or deleted (ADR-0060 D-K). The decision log records
+// virtual machine, or deleted. The decision log records
 // who called which route; this records what happened to the data.
 type AuditLogEventVolumeLifecycleVariant struct {
 	Data VolumeLifecycleLog `json:"data"`

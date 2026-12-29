@@ -5,7 +5,7 @@ package hyperfluid
 // ChangeKind is one of [AllChangeKindValues], or a value this SDK version
 // does not know.
 //
-// What a Change does (ADR-0060 D13.1): it sorts the release notes and the board; the gates are the
+// What a Change does: it sorts the release notes and the board; the gates are the
 // same for every kind.
 type ChangeKind string
 

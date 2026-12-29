@@ -6,8 +6,8 @@ import "encoding/json"
 
 // FileMountSourceInputSecretManagerVariant is the FileMountSourceInputSecretManagerVariant object of the Hyperfluid API.
 //
-// Reference to a platform secret by name. Resolved at reconcile time and
-// dropped at `mount_path` inside the container.
+// Reference to a platform secret by name. The secret is mounted at `mount_path` inside the
+// container.
 type FileMountSourceInputSecretManagerVariant struct {
 	SecretName string `json:"secret_name"`
 

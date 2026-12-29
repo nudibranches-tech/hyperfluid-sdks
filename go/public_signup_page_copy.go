@@ -10,9 +10,6 @@ import "encoding/json"
 // keyed by console namespace (`signup`, `invite`, `system`) and nested exactly
 // like the shipped locale files, so the SPA merges them in without mapping
 // anything itself.
-//
-// Only overridden keys appear. An empty `bundles` is the normal answer on a
-// deployment that never customised the copy.
 type PublicSignupPageCopy struct {
 	// `{ "signup": { "brand": { "tagline": "…" } } }`
 	Bundles RequiredMap[json.RawMessage] `json:"bundles"`

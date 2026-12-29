@@ -7,7 +7,7 @@ import "encoding/json"
 // AuditLogEventScmCredentialChangedVariant is the AuditLogEventScmCredentialChangedVariant object of the Hyperfluid API.
 //
 // The git credential of a dev workstation was rotated, re-picked,
-// refreshed or re-minted (ADR-0058 D10.10). Always recorded, workstation
+// refreshed or re-minted. Always recorded, workstation
 // audit mode or not: a credential change is a tenant-level security
 // event, unlike the workstation transcript events. Names secrets and
 // logins, never a token.

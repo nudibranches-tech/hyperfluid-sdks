@@ -5,7 +5,7 @@ package hyperfluid
 // PartStatus is one of [AllPartStatusValues], or a value this SDK version
 // does not know.
 //
-// What one part of a logs answer holds (ADR-0064 §4.1).
+// What one part of a logs answer holds.
 type PartStatus string
 
 // Known values of PartStatus.

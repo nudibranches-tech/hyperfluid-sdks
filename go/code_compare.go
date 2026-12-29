@@ -11,7 +11,7 @@ type CodeCompare struct {
 	// Commits of `head` that `base` lacks.
 	Ahead int32 `json:"ahead"`
 
-	// The commit compared from; `None` for a repository's first commit, which has no parent.
+	// The commit compared from; absent for a repository's first commit, which has no parent.
 	Base *string `json:"base,omitempty"`
 
 	// Commits of `base` that `head` lacks.

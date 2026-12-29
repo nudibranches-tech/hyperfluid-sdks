@@ -6,14 +6,13 @@ import "encoding/json"
 
 // CreateNextflowCrdRequestBody is the CreateNextflowCrdRequestBody object of the Hyperfluid API.
 type CreateNextflowCrdRequestBody struct {
-	// Harbor buckets the head may read and write (ADR-0050 §6).
+	// Harbor buckets the head may read and write.
 	Buckets []string `json:"buckets,omitzero"`
 
-	// Nextflow configuration applied to every run of the environment.
-	// Capped at `validation::MAX_CONFIG_BYTES`.
+	// Nextflow configuration applied to every run of the environment. At most 64 KiB.
 	Config *string `json:"config,omitempty"`
 
-	// Optional description (DB-only, not stored in the CRD).
+	// Optional description.
 	Description *string `json:"description,omitempty"`
 
 	Egress *NextflowEgressRequest `json:"egress,omitempty"`
@@ -21,21 +20,19 @@ type CreateNextflowCrdRequestBody struct {
 	Head *NextflowHeadRequest `json:"head,omitempty"`
 
 	// Must be a valid slug: lowercase letters, digits, and hyphens only;
-	// cannot start or end with a hyphen. Also the environment's CR name, so
-	// it must compose into a task namespace under 63 characters.
+	// cannot start or end with a hyphen.
 	Name string `json:"name"`
 
-	// Override the platform Nextflow runtime image. When omitted, the
-	// operator-default image is used. Replaces the platform image wholesale,
-	// including its launch wrapper and plugin allowlist.
+	// Override the platform Nextflow runtime image. When omitted, the platform's image is used.
+	// Replaces the platform image wholesale, including its launch wrapper and plugin allowlist.
 	RuntimeImage *string `json:"runtime_image,omitempty"`
 
 	Scm *NextflowScmRequest `json:"scm,omitempty"`
 
 	Storage *NextflowStorageRequest `json:"storage,omitempty"`
 
-	// User-defined tags (DB-only, not stored in the CRD). At most 20, each
-	// at most 64 characters.
+	// User-defined tags, under the platform
+	// tag rule: at most 20, each 1 to 64 bytes.
 	Tags []string `json:"tags,omitzero"`
 
 	TaskQuota *NextflowTaskQuotaRequest `json:"task_quota,omitempty"`

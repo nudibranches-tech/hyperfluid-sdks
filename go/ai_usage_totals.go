@@ -11,6 +11,12 @@ type AiUsageTotals struct {
 	// Organizations with at least one request in the window.
 	ActiveOrganizations int64 `json:"active_organizations"`
 
+	// Prompt tokens the engines served from their prefix cache,
+	// from `llm_gateway_cached_prompt_tokens`. `null` when the window has no
+	// such series (no engine reported), never `0`; `null` on the hourly
+	// source. Billing does not read it.
+	CachedInputTokens *int64 `json:"cached_input_tokens,omitempty"`
+
 	// The part of `error_count` the caller caused: a 4xx, a guardrail block
 	// included. `null` on the hourly source.
 	ClientErrorCount *int64 `json:"client_error_count,omitempty"`
@@ -58,7 +64,7 @@ func (v *AiUsageTotals) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "active_organizations", "client_error_count", "decisions", "error_count", "input_tokens", "latency_p50_ms", "latency_p95_ms", "output_tokens", "request_count", "server_error_count", "total_tokens", "ttft_p95_ms")
+	v.ExtraFields = extraFields(fields, "active_organizations", "cached_input_tokens", "client_error_count", "decisions", "error_count", "input_tokens", "latency_p50_ms", "latency_p95_ms", "output_tokens", "request_count", "server_error_count", "total_tokens", "ttft_p95_ms")
 	return nil
 }
 

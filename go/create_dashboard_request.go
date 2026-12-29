@@ -11,7 +11,7 @@ import (
 // CreateDashboardRequest is the CreateDashboardRequest object of the Hyperfluid API.
 type CreateDashboardRequest struct {
 	// Attach the dashboard to a Container App of the same organization and
-	// Harbor (issue #4727).
+	// Harbor.
 	ContainerAppID *uuid.UUID `json:"container_app_id,omitempty"`
 
 	Description *string `json:"description,omitempty"`

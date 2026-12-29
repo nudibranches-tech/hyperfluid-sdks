@@ -6,8 +6,7 @@ import "encoding/json"
 
 // UpdateServiceAccountCrdRequestBody is the UpdateServiceAccountCrdRequestBody object of the Hyperfluid API.
 //
-// Editable Keycloak-client settings. `client_id` is not among them — the CRD
-// marks it immutable, since changing it would re-point the account's grants.
+// The client settings that can be edited. `client_id` cannot change.
 type UpdateServiceAccountCrdRequestBody struct {
 	Description *string `json:"description,omitempty"`
 

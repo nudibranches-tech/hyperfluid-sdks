@@ -8,18 +8,6 @@ import "encoding/json"
 //
 // Copy pipeline destination configuration (S3 bucket).
 //
-// Symmetric with [`CopyS3SourceConfig`]. Two variants are accepted:
-//
-//   - `DataContainer` (legacy) — a `DataContainerBucket` UUID from Postgres.
-//     The DataDock that owns the container is resolved automatically, and the
-//     shared-RGW path is attempted first with a fallback to the legacy per-DataDock
-//     Vault credentials.
-//
-//   - `HarborBucket` (ADR-0008) — an `HFBucket` CRD name under a Harbor UUID.
-//     The bucket must exist and be Ready. No legacy fallback — if the Harbor
-//     has no `HarborStorageBinding` pointing at a Ready `OrgStorage`, the request
-//     fails immediately with a clear error.
-//
 // When [CopyDestinationConfig.IsKnown] reports true, exactly one variant pointer is
 // set, matching Type. A variant added to the API after this SDK
 // version was released still decodes without error, but with every variant

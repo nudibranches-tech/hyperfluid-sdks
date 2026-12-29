@@ -10,20 +10,14 @@ import (
 
 // ForgejoRunnerResponse is the ForgejoRunnerResponse object of the Hyperfluid API.
 //
-// Response DTO for a `ForgejoRunner` CR, including live status fields for
-// polling in the UI.
+// A Forgejo runner, with its live status.
 type ForgejoRunnerResponse struct {
-	// Names of the egress allow-lists attached to this runner.
-	Allowlists RequiredSlice[string] `json:"allowlists"`
-
-	// Extra egress FQDNs as stored on the CR, including the platform registry
-	// host the console injects at creation.
-	ExtraEgressFqdns RequiredSlice[string] `json:"extra_egress_fqdns"`
+	Egress *WorkloadEgress `json:"egress,omitempty"`
 
 	Flavor RunnerFlavorDto `json:"flavor"`
 
-	// `metadata.generation` of the CR; compare with
-	// `status.egress_observed_generation` to detect a pending network change.
+	// Generation of the runner's spec; compare it with `status.egress.observedGeneration` to
+	// detect a pending network change.
 	Generation *int64 `json:"generation,omitempty"`
 
 	// Owning harbor UUID (from `spec.harbor_id`).
@@ -32,7 +26,7 @@ type ForgejoRunnerResponse struct {
 	// Runner registration labels (from `spec.labels`).
 	Labels []string `json:"labels,omitzero"`
 
-	// CR `metadata.name`.
+	// Name of the runner.
 	Name string `json:"name"`
 
 	// Owning organization UUID (from `spec.organization_id`).
@@ -62,11 +56,11 @@ func (v *ForgejoRunnerResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "ForgejoRunnerResponse", "allowlists", "extra_egress_fqdns", "flavor", "harbor_id", "name", "organization_id", "replicas", "resources", "status")
+	fields, err := objectFields(data, "ForgejoRunnerResponse", "flavor", "harbor_id", "name", "organization_id", "replicas", "resources", "status")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "allowlists", "extra_egress_fqdns", "flavor", "generation", "harbor_id", "labels", "name", "organization_id", "registry_host", "replicas", "resources", "runner_image", "status")
+	v.ExtraFields = extraFields(fields, "egress", "flavor", "generation", "harbor_id", "labels", "name", "organization_id", "registry_host", "replicas", "resources", "runner_image", "status")
 	return nil
 }
 

@@ -205,6 +205,26 @@ func (a *VirtualMachineUsers) RetrieveOrganizationVirtualMachineUser(ctx context
 	return &out, nil
 }
 
+// UpdateOrganizationVirtualMachineUser sends PATCH /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}.
+func (a *VirtualMachineUsers) UpdateOrganizationVirtualMachineUser(ctx context.Context, organizationID uuid.UUID, vmID uuid.UUID, userID uuid.UUID, patchVirtualMachineUserRequestBody PatchVirtualMachineUserRequestBody, opts ...RequestOption) (*VirtualMachineUserResponse, error) {
+	req := newRequest(http.MethodPatch, "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("vm_id", vmID, "simple", false)
+	req.SetStyledPathParam("user_id", userID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(patchVirtualMachineUserRequestBody)
+	var out VirtualMachineUserResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // DeleteOrganizationVirtualMachineUserCrd sends DELETE /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd.
 func (a *VirtualMachineUsers) DeleteOrganizationVirtualMachineUserCrd(ctx context.Context, organizationID uuid.UUID, vmID uuid.UUID, userID uuid.UUID, opts ...RequestOption) error {
 	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd", opts)

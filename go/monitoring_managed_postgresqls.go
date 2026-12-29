@@ -15,9 +15,7 @@ import (
 type MonitoringManagedPostgresqlsListLogsOptions struct {
 	Range *MetricsRange
 
-	// Optional free-text search term, matched against the log message.
-	// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-	// raw query syntax. Interpreted according to `search_mode`.
+	// Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
 	Search *string
 
 	// How to interpret `search`: `text` (default, case-insensitive substring)
@@ -34,13 +32,10 @@ type MonitoringManagedPostgresqlsListLogsOptions struct {
 	// an exact `:=` filter.
 	Container *string
 
-	// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-	// `stream:="…"` LogsQL filter.
+	// Optional CRI stream filter (`stdout` | `stderr`).
 	Stream *LogStream
 
-	// Optional severity filter. Maps to a static case-insensitive
-	// prefix-token LogsQL clause over the unstructured message text
-	// (heuristic — see ADR-0020; false positives accepted).
+	// Optional severity filter.
 	Level *LogLevel
 
 	// Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -60,7 +55,7 @@ type MonitoringManagedPostgresqlsListLogsOptions struct {
 	// Which parts of the answer to compute: `all` (default), `entries` (one
 	// query; `sources` and `histogram` are empty and `skipped`) or `facets`
 	// (the two facet queries; `entries` is empty and `skipped`). The answer's
-	// `parts` field says what each part holds (ADR-0064 §4.1).
+	// `parts` field says what each part holds.
 	Include *LogsInclude
 }
 
@@ -87,8 +82,7 @@ type MonitoringManagedPostgresqls struct {
 //
 // Get historical logs for a managed PostgreSQL instance.
 //
-// Sensitive-line parity with the live SSE path: non-editor members get the
-// same `is_sensitive_postgres_log` redaction the streaming endpoint applies.
+// Sensitive lines are redacted for members who are not editors, as in the live stream.
 func (a *MonitoringManagedPostgresqls) ListLogs(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, options *MonitoringManagedPostgresqlsListLogsOptions, opts ...RequestOption) (*ResourceLogsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/logs", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

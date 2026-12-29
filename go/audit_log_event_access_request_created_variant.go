@@ -6,7 +6,7 @@ import "encoding/json"
 
 // AuditLogEventAccessRequestCreatedVariant is the AuditLogEventAccessRequestCreatedVariant object of the Hyperfluid API.
 //
-// A member opened an access request (ADR-0077).
+// A member opened an access request.
 type AuditLogEventAccessRequestCreatedVariant struct {
 	Data AccessRequestCreatedLog `json:"data"`
 

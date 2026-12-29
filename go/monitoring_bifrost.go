@@ -269,12 +269,6 @@ func (a *MonitoringBifrost) ListTimeseries(ctx context.Context, organizationID u
 //
 // Get Bifrost data-consumption top-N breakdown by table, principal,
 // protocol, or sensitivity tier.
-//
-// `dimension=tier` is NOT a LogsQL grouping (Bifrost events carry no
-// sensitivity tier — classification lives in Console/Vauban, not Bifrost):
-// this handler runs the `table` grouping and joins each table's tier from
-// `table_classifications_service` at read time (ADR-0022), bucketing any
-// table with no classification row as `"unclassified"` — never fabricated.
 func (a *MonitoringBifrost) RetrieveTop(ctx context.Context, organizationID uuid.UUID, dimension TopDimension, options *MonitoringBifrostRetrieveTopOptions, opts ...RequestOption) (*BifrostTopResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/bifrost/top", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

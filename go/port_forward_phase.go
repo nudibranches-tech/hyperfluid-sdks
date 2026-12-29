@@ -5,7 +5,7 @@ package hyperfluid
 // PortForwardPhase is one of [AllPortForwardPhaseValues], or a value this SDK version
 // does not know.
 //
-// Which moment of a port-forward session a [`PortForwardLog`] records.
+// Which moment of a port-forward session a `PortForwardLog` records.
 type PortForwardPhase string
 
 // Known values of PortForwardPhase.

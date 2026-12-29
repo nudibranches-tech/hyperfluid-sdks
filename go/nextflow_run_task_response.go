@@ -10,7 +10,7 @@ import (
 // NextflowRunTaskResponse is the NextflowRunTaskResponse object of the Hyperfluid API.
 //
 // One task pod of a `NextflowRun` - a pod `nf-k8s` created for one process
-// invocation, labelled with the run (ADR-0050 §3).
+// invocation, labelled with the run.
 type NextflowRunTaskResponse struct {
 	// Exit status of the task's container, once it has terminated.
 	ExitCode *int32 `json:"exit_code,omitempty"`
@@ -18,8 +18,8 @@ type NextflowRunTaskResponse struct {
 	// RFC 3339 timestamp.
 	FinishedAt *time.Time `json:"finished_at,omitempty"`
 
-	// Termination message, same fallback as `reason` (for `Unschedulable`,
-	// the scheduler's own message), capped at [`MAX_TASK_MESSAGE_BYTES`].
+	// Termination message, same fallback as `reason` (for `Unschedulable`, the scheduler's own
+	// message), at most 1024 bytes.
 	Message *string `json:"message,omitempty"`
 
 	Name string `json:"name"`

@@ -21,6 +21,7 @@ func (a *IcebergCreateTable) CreateDataContainerIcebergTable(ctx context.Context
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createIcebergTableMetadataRequest)

@@ -18,6 +18,14 @@ type ContainerAppsCheckCustomDomainAvailabilityOptions struct {
 	AppID *uuid.UUID
 }
 
+// ContainerAppsListOptions carries the optional query and header parameters of
+// [ContainerApps.List]. Leave a field nil to omit it.
+type ContainerAppsListOptions struct {
+	// Keep only the resource with this exact slug (case-sensitive). Absent:
+	// no slug filter.
+	Slug *string
+}
+
 // ContainerApps groups the container apps operations of the Hyperfluid API.
 type ContainerApps struct {
 	client *Client
@@ -133,13 +141,16 @@ func (a *ContainerApps) CheckCustomDomainAvailability(ctx context.Context, organ
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps.
-func (a *ContainerApps) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) ([]ContainerAppResponse, error) {
+func (a *ContainerApps) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *ContainerAppsListOptions, opts ...RequestOption) ([]ContainerAppResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Slug != nil {
+		req.SetQueryParam("slug", *options.Slug)
 	}
 	var out []ContainerAppResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

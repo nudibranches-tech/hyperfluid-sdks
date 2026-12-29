@@ -8,11 +8,11 @@ import "encoding/json"
 //
 // One placement a tenant may choose.
 type PlacementGroupOption struct {
-	// Written by the platform administrator, shown as is. `None` for the
+	// Written by the platform administrator, shown as is. Absent for the
 	// shared pool.
 	Description *string `json:"description,omitempty"`
 
-	// Written by the platform administrator. `None` for the shared pool,
+	// Written by the platform administrator. Absent for the shared pool,
 	// whose name the console takes from its translations.
 	DisplayName *string `json:"display_name,omitempty"`
 
@@ -24,11 +24,11 @@ type PlacementGroupOption struct {
 	// nothing. Always `false` without a product.
 	IsDefault bool `json:"is_default"`
 
-	// Machines a workload placed there can land on (overlapping and closed
-	// machines left out, D2, D14).
+	// Machines a workload placed there can land on. Machines shared with another group and closed
+	// machines are left out.
 	MachineCount int32 `json:"machine_count"`
 
-	// Whether this option is the built-in shared pool (D7).
+	// Whether this option is the built-in shared pool.
 	SharedPool bool `json:"shared_pool"`
 
 	// Distinct zones among those machines.

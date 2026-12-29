@@ -7,10 +7,8 @@ import "encoding/json"
 // CreateDataDockCatalogResponse is the CreateDataDockCatalogResponse object of the Hyperfluid API.
 //
 // Response for `POST /api/v1/data-docks/{data_dock_id}/catalogs`.
-//
-// Returned immediately after the `TrinoCatalog` CRD is applied.
 type CreateDataDockCatalogResponse struct {
-	// Name of the `TrinoCatalog` CR that was created.
+	// Name of the catalog that was created.
 	CatalogName string `json:"catalog_name"`
 
 	// Slug of the DataDock that owns the catalog.

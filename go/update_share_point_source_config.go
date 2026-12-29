@@ -6,7 +6,7 @@ import "encoding/json"
 
 // UpdateSharePointSourceConfig is the UpdateSharePointSourceConfig object of the Hyperfluid API.
 //
-// [`SharePointSourceConfig`], loosened for an update: the credential pair is
+// `SharePointSourceConfig`, loosened for an update: the credential pair is
 // optional (omit both to keep the existing one) instead of exactly one being
 // required.
 type UpdateSharePointSourceConfig struct {

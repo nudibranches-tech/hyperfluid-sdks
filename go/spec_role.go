@@ -11,8 +11,8 @@ type SpecRole struct {
 	// One to five short phrases.
 	ComesTo []string `json:"comes_to,omitzero"`
 
-	// `desktop`, `tablet`, `phone`. None written reads desktop and tablet; that default is never
-	// written into the file.
+	// `desktop`, `tablet`, `phone`. When none is written, the Screen has desktop and tablet; that
+	// default is never written into the file.
 	Devices []string `json:"devices,omitzero"`
 
 	// The directory group its people are in: informative until the template has sign-in.

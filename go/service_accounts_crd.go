@@ -34,11 +34,7 @@ func (a *ServiceAccountsCrd) Create(ctx context.Context, organizationID uuid.UUI
 
 // Retrieve sends GET /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}.
 //
-// Read the Keycloak-client settings of a service account.
-//
-// These live on the `ServiceAccount` CRD, not in the console database: the
-// database row holds identity and credential location, the CRD holds the
-// desired client configuration the operator reconciles into Keycloak.
+// Read the client settings of a service account.
 func (a *ServiceAccountsCrd) Retrieve(ctx context.Context, organizationID uuid.UUID, clientID string, opts ...RequestOption) (*ServiceAccountCrdConfig, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -89,15 +85,11 @@ func (a *ServiceAccountsCrd) Delete(ctx context.Context, organizationID uuid.UUI
 
 // RotateSecret sends POST /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}/rotate-secret.
 //
-// Request a new Keycloak client secret for a service account.
+// Request a new client secret for a service account.
 //
-// Records the request on the CRD and returns immediately — the operator does
-// the rotation and republishes the credentials to the secret store. Poll the
-// client configuration endpoint and wait for `secret_rotation_pending` to clear
-// before downloading the new credentials.
-//
-// The previous secret stops working as soon as the operator applies this, so
-// every consumer has to be handed the new one.
+// Returns immediately: poll the client configuration endpoint until
+// `secret_rotation_pending` clears, then download the new credentials. The
+// previous secret stops working as soon as the rotation is applied.
 func (a *ServiceAccountsCrd) RotateSecret(ctx context.Context, organizationID uuid.UUID, clientID string, opts ...RequestOption) (*ServiceAccountCrdConfig, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}/rotate-secret", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

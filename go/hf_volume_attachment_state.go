@@ -6,7 +6,7 @@ package hyperfluid
 // does not know.
 //
 // Whether the volume's holder owns the claim (`Claimed`) or is giving it up
-// (`Releasing`). The operator's open enum folds an unknown state into
+// (`Releasing`). The platform's open enum folds an unknown state into
 // `Releasing`: held, nothing granted, nothing rendered.
 type HfVolumeAttachmentState string
 

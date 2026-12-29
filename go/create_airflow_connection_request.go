@@ -11,27 +11,6 @@ type CreateAirflowConnectionRequest struct {
 
 	// The Trino catalog every session on the connection opens against.
 	// REQUIRED with `trino_ref`, and refused with either other target.
-	//
-	// The session default for unqualified table names, and not a scope:
-	// OPA decides every statement against the catalog of the table being
-	// touched, so a DAG that writes `other_catalog.schema.table` in full
-	// reaches it, bounded by the grants the environment's service account
-	// already holds. Two connections on one dock naming different catalogs
-	// therefore carry identical authority — this field is ergonomics, not
-	// isolation.
-	//
-	// Required rather than defaulted because `TrinoHook` falls back to
-	// `catalog="hive"`, which exists on no Hyperfluid dock: a row without one
-	// aims every query at something that is not there. The platform cannot
-	// pick for the user either — a dock carries as many catalogs as the harbor
-	// has data containers.
-	//
-	// The charset is the CRD's own (`^[A-Za-z0-9_-]{1,63}$`) because the value
-	// leaves as the `X-Trino-Catalog` header, and it is answered here with a
-	// `400` rather than deferred to the Kubernetes API server: a `catalog`
-	// the CEL rule refuses — `hive.default`, say, which is what a caller
-	// reaching for `catalog.schema` writes first — comes back as a field
-	// error naming the rule instead of an opaque failure.
 	Catalog *string `json:"catalog,omitempty"`
 
 	ConnID string `json:"conn_id"`
@@ -41,7 +20,7 @@ type CreateAirflowConnectionRequest struct {
 	// and which one it is decides the connection's type.
 	ManagedPostgresqlRef *string `json:"managed_postgresql_ref,omitempty"`
 
-	PermissionLevel *PermissionLevel `json:"permission_level,omitempty"`
+	PermissionLevel *AirflowConnectionPermissionLevel `json:"permission_level,omitempty"`
 
 	// Name of the Trino `DataDock` to connect to, for a Trino connection.
 	// Requires `catalog` beside it.

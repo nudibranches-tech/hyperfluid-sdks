@@ -14,10 +14,21 @@ type MessagePartToolVariant struct {
 	// inline in the thread.
 	CallID *string `json:"call_id,omitempty"`
 
-	// opencode part id (`prt_...`); see `Text::id`.
+	// The background command a shell call started, or was moved to while
+	// the agent waited for it. Such a call runs until the command ends.
+	CommandID *string `json:"command_id,omitempty"`
+
+	// How long it took, in milliseconds; absent while it runs and on
+	// engines that do not say.
+	DurationMs *int64 `json:"duration_ms,omitempty"`
+
+	// The exit code of a shell command, once it ended.
+	ExitCode *int64 `json:"exit_code,omitempty"`
+
+	// Id of the part (`prt_...`).
 	ID *string `json:"id,omitempty"`
 
-	// Tool input args, verbatim (e.g. `{ "filePath": "src/main.rs" }`).
+	// Tool input args, verbatim (e.g. `{ "filePath": "src/main.ts" }`).
 	Input RequiredMap[json.RawMessage] `json:"input"`
 
 	// Encodes as "tool" when left empty.
@@ -26,8 +37,21 @@ type MessagePartToolVariant struct {
 	// Tool output text, truncated to keep payloads sane.
 	Output string `json:"output"`
 
-	// pending | running | completed | error
+	// The command the agent waits for, on a shell call that runs in the
+	// foreground: what it has printed so far is read by that id.
+	ShellID *string `json:"shell_id,omitempty"`
+
+	// When a sub-agent or a background command was launched (RFC 3339);
+	// absent on other calls.
+	StartedAt *string `json:"started_at,omitempty"`
+
+	// pending | running | completed | error, or `cancelled` for a
+	// sub-agent or a background command stopped before it ended.
 	Status string `json:"status"`
+
+	// The agent session a sub-agent works in: its own conversation is
+	// read by that id. Such a call runs until the sub-agent reports back.
+	SubagentID *string `json:"subagent_id,omitempty"`
 
 	// One line saying what the call does (the command, the file, the
 	// pattern), for a row's label.
@@ -60,7 +84,7 @@ func (v *MessagePartToolVariant) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "call_id", "id", "input", "kind", "output", "status", "summary", "title", "tool", "tool_kind")
+	v.ExtraFields = extraFields(fields, "call_id", "command_id", "duration_ms", "exit_code", "id", "input", "kind", "output", "shell_id", "started_at", "status", "subagent_id", "summary", "title", "tool", "tool_kind")
 	return nil
 }
 

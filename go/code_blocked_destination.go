@@ -13,8 +13,7 @@ import (
 type CodeBlockedDestination struct {
 	Count int64 `json:"count"`
 
-	// A host name when DNS revealed it, else an address or a Cilium
-	// identity.
+	// A host name when DNS revealed it, else an address or a network identity.
 	Destination string `json:"destination"`
 
 	// RFC 3339 timestamp.

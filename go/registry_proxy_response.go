@@ -8,7 +8,11 @@ import "encoding/json"
 type RegistryProxyResponse struct {
 	CredentialsSecret *string `json:"credentials_secret,omitempty"`
 
-	// Why the proxy is not ready, or the last reconcile message.
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
+	EgressStatus *WorkloadEgressStatus `json:"egress_status,omitempty"`
+
+	// Why the proxy is not ready, or its last status message.
 	Message *string `json:"message,omitempty"`
 
 	Mirror *MirrorStateResponse `json:"mirror,omitempty"`
@@ -18,13 +22,13 @@ type RegistryProxyResponse struct {
 
 	OutboundProxyURL *string `json:"outbound_proxy_url,omitempty"`
 
-	// The reference prefix clients pull through, once reconciled:
+	// The reference prefix clients pull through, once the proxy is ready:
 	// `<org>.rg.<base>/<harbor>/proxy-<name>/`.
 	PullPrefix *string `json:"pull_prefix,omitempty"`
 
 	Ready bool `json:"ready"`
 
-	// Host the upstream's images are named with (`docker.io`), once reconciled.
+	// Host the upstream's images are named with (`docker.io`), once the proxy is ready.
 	ReferenceHost *string `json:"reference_host,omitempty"`
 
 	RemoteURL string `json:"remote_url"`
@@ -44,7 +48,7 @@ func (v *RegistryProxyResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "credentials_secret", "message", "mirror", "name", "outbound_proxy_url", "pull_prefix", "ready", "reference_host", "remote_url")
+	v.ExtraFields = extraFields(fields, "credentials_secret", "egress", "egress_status", "message", "mirror", "name", "outbound_proxy_url", "pull_prefix", "ready", "reference_host", "remote_url")
 	return nil
 }
 

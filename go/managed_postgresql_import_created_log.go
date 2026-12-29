@@ -12,9 +12,6 @@ import (
 //
 // Audit payload for an import started into a managed PostgreSQL instance.
 // The actor is the enclosing request's `oauth_id`.
-//
-// Identifies what was loaded and as whom; never the object's contents or a
-// presigned URL.
 type ManagedPostgresqlImportCreatedLog struct {
 	BucketName string `json:"bucket_name"`
 

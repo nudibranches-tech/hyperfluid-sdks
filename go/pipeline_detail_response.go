@@ -18,6 +18,10 @@ type PipelineDetailResponse struct {
 	// Used to construct the correct S3 browser path from a source-relative ref key.
 	DestinationPrefix *string `json:"destination_prefix,omitempty"`
 
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
+	EgressStatus *WorkloadEgressStatus `json:"egress_status,omitempty"`
+
 	Groups RequiredSlice[PipelineDetailGroup] `json:"groups"`
 
 	// The harbor the pipeline belongs to; the pipeline runs in that harbor's
@@ -54,7 +58,7 @@ func (v *PipelineDetailResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "destination_prefix", "groups", "harbor_id", "id", "name", "off_peak", "schedule", "status", "suspended", "type")
+	v.ExtraFields = extraFields(fields, "created_at", "destination_prefix", "egress", "egress_status", "groups", "harbor_id", "id", "name", "off_peak", "schedule", "status", "suspended", "type")
 	return nil
 }
 

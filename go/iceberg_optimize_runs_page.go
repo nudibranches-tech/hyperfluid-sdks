@@ -7,8 +7,6 @@ import "encoding/json"
 // IcebergOptimizeRunsPage is the IcebergOptimizeRunsPage object of the Hyperfluid API.
 //
 // One page of `GET /data-containers/{data_container_id}/optimize/history`.
-//
-// Same pagination contract as `PipelinesPage` (`data`/`total`/`page`/`limit`).
 type IcebergOptimizeRunsPage struct {
 	// Newest first. Each run comes without its heavy fields (`error_details`,
 	// `log_output` and `table_results` are `null`); the run's own route

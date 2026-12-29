@@ -37,6 +37,8 @@ const (
 	InventoryKindGithubRunner         InventoryKind = "github_runner"
 	InventoryKindForgejoRunner        InventoryKind = "forgejo_runner"
 	InventoryKindUserPool             InventoryKind = "user_pool"
+	InventoryKindFlinkDeployment      InventoryKind = "flink_deployment"
+	InventoryKindStreamConnector      InventoryKind = "stream_connector"
 )
 
 // AllInventoryKindValues lists every InventoryKind value known to this SDK version.
@@ -68,6 +70,8 @@ var AllInventoryKindValues = []InventoryKind{
 	InventoryKindGithubRunner,
 	InventoryKindForgejoRunner,
 	InventoryKindUserPool,
+	InventoryKindFlinkDeployment,
+	InventoryKindStreamConnector,
 }
 
 // String returns the wire representation of the value.

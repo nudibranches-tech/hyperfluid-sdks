@@ -170,9 +170,6 @@ type PetiteRequeteRetrieveTinyQueryRunOptions struct {
 // [PetiteRequete.RetrieveTinyQuerySchema]. Leave a field nil to omit it.
 type PetiteRequeteRetrieveTinyQuerySchemaOptions struct {
 	// Re-introspect the cluster instead of serving the cached schema.
-	//
-	// This is what the schema browser's refresh button sends. Absent or
-	// `false` is the normal path and answers from cache while it is warm.
 	Refresh *bool
 }
 
@@ -539,11 +536,7 @@ func (a *PetiteRequete) ListHarborTinyQueryQueriesTags(ctx context.Context, harb
 // trust boundary as the SQL editor and `execute_query_handler`). Unlike the
 // dashboards copilot, the result is not restricted to SELECT — Tiny Query is
 // a general SQL IDE — and it lands in the editor as a draft; running it is
-// still a separate, explicit action. One repair round if the generated SQL
-// fails schema validation (`TinyQueryService::validate_sql`, a
-// non-executing `EXPLAIN (TYPE VALIDATE)`), so a hallucinated table/column
-// name is corrected — or clearly still wrong — before the caller sees it,
-// rather than silently returned.
+// still a separate, explicit action.
 func (a *PetiteRequete) TinyQueryCopilotGenerate(ctx context.Context, sqlCopilotRequest SQLCopilotRequest, opts ...RequestOption) (*SQLCopilotResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/tiny-query/copilot/generate", opts)
 	req.errors = errorSchemas{
@@ -563,9 +556,8 @@ func (a *PetiteRequete) TinyQueryCopilotGenerate(ctx context.Context, sqlCopilot
 //
 // # Run a query and wait for its result
 //
-// The request stays silent for the whole run, so a gateway idle timeout
-// (300 s on Cilium) cuts off a longer one: start those with
-// `POST /api/v1/tiny-query/runs` and poll instead.
+// The answer comes only when the query ends, so a gateway may cut a query longer than 300 s: start
+// those with `POST /api/v1/tiny-query/runs` and poll instead.
 func (a *PetiteRequete) TinyQueryExecute(ctx context.Context, executeRequest ExecuteRequest, opts ...RequestOption) (*QueryResult, error) {
 	req := newRequest(http.MethodPost, "/api/v1/tiny-query/execute", opts)
 	req.errors = errorSchemas{

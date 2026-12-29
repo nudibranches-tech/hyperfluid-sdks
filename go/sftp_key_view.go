@@ -16,7 +16,7 @@ type SftpKeyView struct {
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
-	// `SHA256:…`, what `ssh-keygen -lf` prints and what s0 matches.
+	// `SHA256:…`, what `ssh-keygen -lf` prints.
 	Fingerprint string `json:"fingerprint"`
 
 	ID uuid.UUID `json:"id"`

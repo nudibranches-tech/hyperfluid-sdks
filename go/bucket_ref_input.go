@@ -6,13 +6,12 @@ import "encoding/json"
 
 // BucketRefInput is the BucketRefInput object of the Hyperfluid API.
 //
-// An env var whose value is one fact about an `HFBucket` of the app's
-// organization, resolved by the operator at reconcile time
-// (`valueFrom: {type: Bucket}`). The bucket must exist in the organization and
-// the caller must hold the bucket permissions the reference amounts to
-// (`bucket:read`, plus object read/write for the credential fields).
+// An env var whose value is one fact about a bucket of the app's organization, resolved when the
+// app is deployed (`valueFrom: {type: Bucket}`). The bucket must exist in the organization and the
+// caller must hold the bucket permissions the reference amounts to (`bucket:read`, plus object
+// read/write for the credential fields).
 type BucketRefInput struct {
-	// `HFBucket` CR name in the organization namespace.
+	// Name of the bucket in the organization.
 	BucketName string `json:"bucket_name"`
 
 	// Environment variable name (`[A-Za-z_][A-Za-z0-9_]*`).

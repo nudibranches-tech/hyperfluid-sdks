@@ -6,9 +6,7 @@ import "encoding/json"
 
 // ServiceAccountCrdConfig is the ServiceAccountCrdConfig object of the Hyperfluid API.
 //
-// Keycloak-client settings read back from the `ServiceAccount` CRD, for the
-// console's configuration screen. These live only on the CRD — the console
-// database row carries identity and credentials, not client settings.
+// Client settings of a service account.
 type ServiceAccountCrdConfig struct {
 	ClientID string `json:"client_id"`
 
@@ -22,7 +20,7 @@ type ServiceAccountCrdConfig struct {
 	// secret. Such an account has no downloadable credentials.
 	PublicClient bool `json:"public_client"`
 
-	// `true` once the operator has reconciled the spec into Keycloak.
+	// `true` once the platform has applied the settings.
 	Ready bool `json:"ready"`
 
 	RedirectURIs RequiredSlice[string] `json:"redirect_uris"`

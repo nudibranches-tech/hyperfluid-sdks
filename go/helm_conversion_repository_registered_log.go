@@ -10,7 +10,7 @@ import (
 
 // HelmConversionRepositoryRegisteredLog is the HelmConversionRepositoryRegisteredLog object of the Hyperfluid API.
 //
-// Audit payload for a Helm Conversion repository registration (ADR-0072).
+// Audit payload for a Helm Conversion repository registration.
 // The actor is the enclosing request's `oauth_id`.
 type HelmConversionRepositoryRegisteredLog struct {
 	CloneSecretID uuid.UUID `json:"clone_secret_id"`

@@ -10,7 +10,7 @@ type ContainerAppArgocdResponse struct {
 
 	State ContainerAppArgocdState `json:"state"`
 
-	// Read from the ContainerApp CR, with no call to Argo CD.
+	// Name of the Argo CD application that tracks this app. Absent when none does.
 	TrackedInstance *string `json:"tracked_instance,omitempty"`
 
 	UnresolvedReason *ArgocdUnresolvedReason `json:"unresolved_reason,omitempty"`

@@ -9,8 +9,8 @@ type UpdateIdentityProviderRequest struct {
 	// Required for `github`, `google` and `oidc`; must be absent for `saml`.
 	ClientID *string `json:"client_id,omitempty"`
 
-	// Optional on update — when omitted or empty, the secret already stored in
-	// Keycloak is left untouched.
+	// Optional on update: when omitted or empty, the stored secret is left
+	// untouched.
 	ClientSecret *string `json:"client_secret,omitempty"`
 
 	DisplayName string `json:"display_name"`

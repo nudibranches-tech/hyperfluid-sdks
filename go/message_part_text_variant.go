@@ -8,8 +8,7 @@ import "encoding/json"
 //
 // Prose (markdown).
 type MessagePartTextVariant struct {
-	// opencode part id (`prt_...`). Optional for back-compat: rows from an
-	// older BFF omit it and the reducer falls back to append-only ordering.
+	// opencode part id (`prt_...`).
 	ID *string `json:"id,omitempty"`
 
 	// Encodes as "text" when left empty.

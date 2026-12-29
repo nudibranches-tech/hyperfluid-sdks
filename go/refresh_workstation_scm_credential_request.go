@@ -7,7 +7,7 @@ import "encoding/json"
 // RefreshWorkstationScmCredentialRequest is the RefreshWorkstationScmCredentialRequest object of the Hyperfluid API.
 type RefreshWorkstationScmCredentialRequest struct {
 	// Mint a new Forgejo token instead of re-applying the stored one. Minted
-	// credentials only; the previous token stays valid (#3603).
+	// credentials only; the previous token stays valid.
 	Remint *bool `json:"remint,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

@@ -12,8 +12,12 @@ import (
 // How far the durable audit log has been rolled up. Platform-wide, not per org: the rollup
 // advances one watermark for every tenant.
 type AuditLogFreshness struct {
+	// `false` when this platform has no audit warehouse: every audit read is then empty because
+	// nothing is recorded, not because nothing happened.
+	CollectionEnabled bool `json:"collection_enabled"`
+
 	// Every decision ingested up to this instant has been rolled up into the durable log;
-	// `None` until the first rollup has run (or with no audit warehouse configured).
+	// absent until the first rollup has run (or with no audit warehouse configured).
 	// RFC 3339 timestamp.
 	CompleteAsOf *time.Time `json:"complete_as_of,omitempty"`
 
@@ -28,11 +32,11 @@ func (v *AuditLogFreshness) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "AuditLogFreshness")
+	fields, err := objectFields(data, "AuditLogFreshness", "collection_enabled")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "complete_as_of")
+	v.ExtraFields = extraFields(fields, "collection_enabled", "complete_as_of")
 	return nil
 }
 

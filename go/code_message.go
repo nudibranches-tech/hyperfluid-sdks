@@ -16,6 +16,9 @@ type CodeMessage struct {
 	// so a follow-up send can't briefly animate the PREVIOUS turn's message.
 	Completed bool `json:"completed"`
 
+	// ISO-8601 time the message was finished, once it is.
+	CompletedAt *string `json:"completed_at,omitempty"`
+
 	// Concatenated text of every `text` part, in order.
 	Content string `json:"content"`
 
@@ -34,6 +37,9 @@ type CodeMessage struct {
 
 	// Opencode message id (`msg_...`).
 	ID string `json:"id"`
+
+	// The user stopped the turn while this message was written.
+	Interrupted *bool `json:"interrupted,omitempty"`
 
 	// Ordered agentic parts: prose, reasoning, tool calls, patches.
 	Parts RequiredSlice[MessagePart] `json:"parts"`
@@ -64,7 +70,7 @@ func (v *CodeMessage) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "completed", "content", "cost", "created_at", "error", "id", "parts", "retry", "role", "session_id", "tokens", "author")
+	v.ExtraFields = extraFields(fields, "completed", "completed_at", "content", "cost", "created_at", "error", "id", "interrupted", "parts", "retry", "role", "session_id", "tokens", "author")
 	return nil
 }
 

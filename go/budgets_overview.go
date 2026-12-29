@@ -14,7 +14,7 @@ type BudgetsOverview struct {
 	// The class the organization gets on a model whose policy does not list it.
 	DefaultClass string `json:"default_class"`
 
-	// Month budgets are enforced (D7). Month limits are listed either way.
+	// Month budgets are enforced. Month limits are listed either way.
 	EnforceMonthly bool `json:"enforce_monthly"`
 
 	Models RequiredSlice[ModelServiceClass] `json:"models"`

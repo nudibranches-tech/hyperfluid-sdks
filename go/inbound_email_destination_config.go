@@ -8,13 +8,6 @@ import "encoding/json"
 //
 // S3 destination for an inbound email pipeline.
 //
-// Two variants are accepted:
-//
-// * `DataContainer` (legacy) — a `DataContainerBucket` UUID from Postgres.
-//
-//   - `HarborBucket` (ADR-0008) — an `HFBucket` CRD name under a Harbor UUID.
-//     The bucket must exist and be Ready. No legacy fallback.
-//
 // When [InboundEmailDestinationConfig.IsKnown] reports true, exactly one variant pointer is
 // set, matching Type. A variant added to the API after this SDK
 // version was released still decodes without error, but with every variant

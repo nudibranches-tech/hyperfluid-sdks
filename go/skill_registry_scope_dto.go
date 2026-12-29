@@ -5,9 +5,7 @@ package hyperfluid
 // SkillRegistryScopeDto is one of [AllSkillRegistryScopeDtoValues], or a value this SDK version
 // does not know.
 //
-// Where a registry comes from. Same two values as the CRD's
-// `WorkstationSkillRegistryScope`, re-declared here because the CRD type is a
-// `schemars` type and the API surface is a `utoipa` one.
+// Where a registry comes from.
 type SkillRegistryScopeDto string
 
 // Known values of SkillRegistryScopeDto.

@@ -8,7 +8,7 @@ import "encoding/json"
 //
 // Cluster GPU inventory + allocation for the AI Gateway Resources tab.
 type GpuResourcesResponse struct {
-	// Per-node inventory + allocation, one entry per `GpuNode` CR.
+	// Inventory and allocation, one entry per GPU node.
 	Nodes RequiredSlice[GpuNodeView] `json:"nodes"`
 
 	Summary GpuFleetSummary `json:"summary"`

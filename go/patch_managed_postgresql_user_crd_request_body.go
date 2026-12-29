@@ -6,12 +6,12 @@ import "encoding/json"
 
 // PatchManagedPostgresqlUserCrdRequestBody is the PatchManagedPostgresqlUserCrdRequestBody object of the Hyperfluid API.
 type PatchManagedPostgresqlUserCrdRequestBody struct {
-	// Optional description (DB-only).
+	// Optional description.
 	Description *Nullable[string] `json:"description,omitempty"`
 
 	PermissionLevel *Nullable[PermissionLevel] `json:"permission_level,omitempty"`
 
-	// User-defined tags (DB-only).
+	// User-defined tags.
 	Tags *Nullable[[]string] `json:"tags,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

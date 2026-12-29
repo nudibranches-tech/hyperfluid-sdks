@@ -25,14 +25,12 @@ type SharedModelResponse struct {
 	// Decision surfaces the serving declares (`systemone`, `chat-logprobs`,
 	// `score`); a decision flavor carries its active target's. Empty for a
 	// model that declares none — a generation model still answers decisions
-	// through `chat-logprobs` without declaring it. `serde(default)` so a
-	// gateway that predates decision models parses as "none declared".
+	// through `chat-logprobs` without declaring it.
 	DecisionSurfaces []DecisionSurface `json:"decision_surfaces,omitzero"`
 
 	// The effort that runs when a request names none, one of
 	// `reasoning_efforts`; a flavor carries its active target's. `null` when
-	// the model declares no default. `serde(default)` for a gateway that
-	// predates the field.
+	// the model declares no default.
 	DefaultReasoningEffort *string `json:"default_reasoning_effort,omitempty"`
 
 	// Endpoint URL
@@ -42,15 +40,18 @@ type SharedModelResponse struct {
 	// `replicas` for what the model occupies cluster-wide.
 	Gpu int32 `json:"gpu"`
 
+	// Input modalities the serving accepts (`text`, `image`, `audio`,
+	// `video`); a flavor carries its active target's. Empty = text only.
+	InputModalities []string `json:"input_modalities,omitzero"`
+
 	// `"model"` for a raw shared model, `"flavor"` for a platform-owned
-	// `ModelFlavor` binding (ADR-0032). Existing entries carry `kind:
-	// "model"` and `None` for the fields below, so this stays
+	// `ModelFlavor` binding. Existing entries carry `kind:
+	// "model"` and absent for the fields below, so this stays
 	// backward-compatible for callers that don't know about flavors yet.
 	Kind string `json:"kind"`
 
 	// Output limit the serving reports to clients (a flavor carries its
-	// active target's); `null` when unknown. `serde(default)` for a gateway
-	// that predates the field.
+	// active target's); `null` when unknown.
 	MaxOutputTokens *int32 `json:"max_output_tokens,omitempty"`
 
 	// Autoscaler ceiling (`spec.scaling.maxReplicas`, or a classic
@@ -75,13 +76,11 @@ type SharedModelResponse struct {
 	Protocol *ModelProtocol `json:"protocol,omitempty"`
 
 	// Quantization label of the served weights (`FP8`, `AWQ`, `Q4_K_M`…); a
-	// flavor carries its active target's. `null` when unknown. `serde(default)`
-	// for a gateway that predates the field.
+	// flavor carries its active target's. `null` when unknown.
 	Quantization *string `json:"quantization,omitempty"`
 
 	// Reasoning efforts the serving declares (a flavor carries its active
-	// target's); empty = no effort menu. `serde(default)` for a gateway that
-	// predates the field.
+	// target's); empty = no effort menu.
 	ReasoningEfforts []string `json:"reasoning_efforts,omitzero"`
 
 	ReasoningKind *ReasoningKind `json:"reasoning_kind,omitempty"`
@@ -94,21 +93,12 @@ type SharedModelResponse struct {
 	Replicas *int32 `json:"replicas,omitempty"`
 
 	// Inference engine (`vllm`, `sglang`, `tgi`, …), `external` for a model
-	// hosted off-cluster, or `unknown` when the serving's spec names none.
+	// hosted off-cluster, `declared` for a model only declared inference
+	// backends serve (federation on), `flavor` for a flavor row, or `unknown`
+	// when the serving's spec names none.
 	Runtime string `json:"runtime"`
 
 	// Whether the platform can actually serve traffic to this model.
-	//
-	// The default is `true`, NOT `serde`'s default for a `bool`. This struct
-	// also parses the gateway's catalog JSON, and during a rollout the
-	// gateway may still be a build that predates the field: defaulting to
-	// `false` there would mark every model unservable at once and empty every
-	// picker in the console. "Assume usable unless told otherwise" is the
-	// only safe direction for a compatibility default.
-	//
-	// This is a read-only response DTO, not a CRD spec — the platform rule
-	// against persisting a default into a `spec` does not apply: nothing here
-	// is ever written back to Kubernetes.
 	Servable *bool `json:"servable,omitempty"`
 
 	// Served model name (the OpenAI `model` id)
@@ -131,7 +121,7 @@ type SharedModelResponse struct {
 
 	// Stable machine code for why not (`unsupported_protocol` /
 	// `unknown_protocol`), `null` when `servable`. The console translates the
-	// code; the operator branches on it.
+	// code; the platform branches on it.
 	UnservableReason *string `json:"unservable_reason,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -149,7 +139,7 @@ func (v *SharedModelResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "active_model", "context_tokens", "cpu", "decision_price_micro_credits", "decision_surfaces", "default_reasoning_effort", "endpoint", "gpu", "kind", "max_output_tokens", "max_replicas", "memory", "model_type", "name", "phase", "protocol", "quantization", "reasoning_efforts", "reasoning_kind", "replicas", "runtime", "servable", "served_model_name", "tool_calling", "transcription_price_micro_credits_per_second", "unservable_detail", "unservable_reason")
+	v.ExtraFields = extraFields(fields, "active_model", "context_tokens", "cpu", "decision_price_micro_credits", "decision_surfaces", "default_reasoning_effort", "endpoint", "gpu", "input_modalities", "kind", "max_output_tokens", "max_replicas", "memory", "model_type", "name", "phase", "protocol", "quantization", "reasoning_efforts", "reasoning_kind", "replicas", "runtime", "servable", "served_model_name", "tool_calling", "transcription_price_micro_credits_per_second", "unservable_detail", "unservable_reason")
 	return nil
 }
 

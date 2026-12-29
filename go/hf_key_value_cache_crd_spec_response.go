@@ -6,17 +6,19 @@ import "encoding/json"
 
 // HfKeyValueCacheCrdSpecResponse is the HfKeyValueCacheCrdSpecResponse object of the Hyperfluid API.
 type HfKeyValueCacheCrdSpecResponse struct {
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
+	EgressStatus *WorkloadEgressStatus `json:"egress_status,omitempty"`
+
 	Image string `json:"image"`
 
 	Maxmemory *string `json:"maxmemory,omitempty"`
 
 	MaxmemoryPolicy *string `json:"maxmemory_policy,omitempty"`
 
-	// Whether port forwarding (`spec.portForward`, ADR-0062) is on for this
-	// cache: principals holding `hf_key_value_cache:port_forward` on it can
-	// open a tunnel to its port. Tunnels open only while the platform's rules
-	// allow them too (`port_forward_allowed`). Absent (an older console)
-	// reads as off.
+	// Whether port forwarding (`spec.portForward`) is on for this cache: principals holding
+	// `hf_key_value_cache:port_forward` on it can open a tunnel to its port. Tunnels open only
+	// while the platform's rules allow them too (`port_forward_allowed`). Absent reads as off.
 	PortForward *bool `json:"port_forward,omitempty"`
 
 	// Whether the platform allows port forwarding for this cache's
@@ -44,7 +46,7 @@ func (v *HfKeyValueCacheCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "image", "maxmemory", "maxmemory_policy", "port_forward", "port_forward_allowed", "resources")
+	v.ExtraFields = extraFields(fields, "egress", "egress_status", "image", "maxmemory", "maxmemory_policy", "port_forward", "port_forward_allowed", "resources")
 	return nil
 }
 

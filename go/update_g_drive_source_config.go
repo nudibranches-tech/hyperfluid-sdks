@@ -6,7 +6,7 @@ import "encoding/json"
 
 // UpdateGDriveSourceConfig is the UpdateGDriveSourceConfig object of the Hyperfluid API.
 //
-// [`GDriveSourceConfig`], loosened for an update: the credential pair is
+// `GDriveSourceConfig`, loosened for an update: the credential pair is
 // optional (omit both to keep the existing one) instead of exactly one being
 // required.
 type UpdateGDriveSourceConfig struct {

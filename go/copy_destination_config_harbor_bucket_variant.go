@@ -10,9 +10,9 @@ import (
 
 // CopyDestinationConfigHarborBucketVariant is the CopyDestinationConfigHarborBucketVariant object of the Hyperfluid API.
 //
-// ADR-0008 path: resolve via Harbor-scoped HFBucket CRD.
+// A bucket of the environment, by its name.
 type CopyDestinationConfigHarborBucketVariant struct {
-	// HFBucket CRD name (must be Ready)
+	// Name of the destination bucket (must be Ready)
 	BucketName string `json:"bucket_name"`
 
 	// Optional prefix path within the destination bucket

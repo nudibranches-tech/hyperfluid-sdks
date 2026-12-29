@@ -6,18 +6,12 @@ import "encoding/json"
 
 // DevWorkstationEgressResponse is the DevWorkstationEgressResponse object of the Hyperfluid API.
 //
-// Response for `GET /api/dev/workstations/{id}/egress` and the network PATCH.
+// The egress lists attached to a workstation, and what is in force for them: mode, compliance and
+// the status of each item. `status` is `null` until the lists are first applied.
 type DevWorkstationEgressResponse struct {
-	// The FQDN allow-list the operator actually rendered into the
-	// `CiliumNetworkPolicy` on its most recent successful apply.
-	EffectiveFqdns RequiredSlice[string] `json:"effective_fqdns"`
+	Egress *WorkloadEgress `json:"egress,omitempty"`
 
-	Network DevWorkstationNetworkResponse `json:"network"`
-
-	// `true` when the CR's `spec` has moved ahead of what the operator last
-	// observed (`status.egressObservedGeneration != metadata.generation`) —
-	// i.e. `effective_fqdns` may not reflect `network` yet.
-	Pending bool `json:"pending"`
+	Status *WorkloadEgressStatus `json:"status,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -30,11 +24,11 @@ func (v *DevWorkstationEgressResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "DevWorkstationEgressResponse", "effective_fqdns", "network", "pending")
+	fields, err := objectFields(data, "DevWorkstationEgressResponse")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "effective_fqdns", "network", "pending")
+	v.ExtraFields = extraFields(fields, "egress", "status")
 	return nil
 }
 

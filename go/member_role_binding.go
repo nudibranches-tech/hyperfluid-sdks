@@ -17,14 +17,14 @@ type MemberRoleBinding struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
 	// Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or
-	// `system`; `None` when unknown.
+	// `system`; absent when unknown.
 	CreatedBy *string `json:"created_by,omitempty"`
 
-	// When the binding ends; `None` lasts until revoked.
+	// When the binding ends; absent lasts until revoked.
 	// RFC 3339 timestamp.
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 
-	// The grant row; `None` for a `user_roles` membership that has no grant.
+	// The grant row; absent for a `user_roles` membership that has no grant.
 	GrantID *uuid.UUID `json:"grant_id,omitempty"`
 
 	Group *MemberRoleGroup `json:"group,omitempty"`

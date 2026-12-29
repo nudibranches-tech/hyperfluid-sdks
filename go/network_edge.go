@@ -11,8 +11,8 @@ import (
 
 // NetworkEdge is the NetworkEdge object of the Hyperfluid API.
 type NetworkEdge struct {
-	// `flow_count` over the edge's life, in seconds (at least 60). Hubble flow
-	// events, not connections: the weight of a line, never a rate "now".
+	// `flow_count` over the edge's life, in seconds (at least 60). It counts flow events, not
+	// connections: the weight of a line, never a rate "now".
 	AvgFlowsPerSec *float64 `json:"avg_flows_per_sec,omitempty"`
 
 	Class *EdgeClass `json:"class,omitempty"`
@@ -25,7 +25,7 @@ type NetworkEdge struct {
 
 	DeclaredBy *DeclaredBy `json:"declared_by,omitempty"`
 
-	// A [`NetworkNode::id`].
+	// A `id`.
 	Destination string `json:"destination"`
 
 	Direction NetworkDirection `json:"direction"`
@@ -57,15 +57,15 @@ type NetworkEdge struct {
 	Observed *bool `json:"observed,omitempty"`
 
 	// `class == platform` only: whether the platform component's role explains
-	// this flow. `None` for the other classes.
+	// this flow. Absent for the other classes.
 	PlatformExpected *bool `json:"platform_expected,omitempty"`
 
-	// The destination port; `None` for ICMP.
+	// The destination port; absent for ICMP.
 	Port *int32 `json:"port,omitempty"`
 
 	Protocol NetworkProtocol `json:"protocol"`
 
-	// A [`NetworkNode::id`].
+	// A `id`.
 	Source string `json:"source"`
 
 	Verdict NetworkVerdict `json:"verdict"`

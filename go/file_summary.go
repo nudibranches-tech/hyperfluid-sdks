@@ -14,7 +14,7 @@ type FileSummary struct {
 
 	Format IntakeFormat `json:"format"`
 
-	// Columns left out of `columns` (a sheet wider than [`COLUMNS_MAX`]).
+	// Columns left out of `columns` (a sheet wider than 40).
 	MoreColumns *int32 `json:"more_columns,omitempty"`
 
 	// Data rows, header excluded.

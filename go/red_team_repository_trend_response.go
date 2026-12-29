@@ -11,7 +11,7 @@ import (
 // RedTeamRepositoryTrendResponse is the RedTeamRepositoryTrendResponse object of the Hyperfluid API.
 //
 // A repository's history: its tracked runs that stored results, newest
-// first. Ad hoc runs never count (D9).
+// first. Ad hoc runs never count.
 type RedTeamRepositoryTrendResponse struct {
 	Points RequiredSlice[RedTeamTrendPoint] `json:"points"`
 

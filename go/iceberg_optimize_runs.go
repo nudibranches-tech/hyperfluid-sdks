@@ -14,9 +14,7 @@ import (
 type IcebergOptimizeRunsListLogsOptions struct {
 	Range *MetricsRange
 
-	// Optional free-text search term, matched against the log message.
-	// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-	// raw query syntax. Interpreted according to `search_mode`.
+	// Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
 	Search *string
 
 	// How to interpret `search`: `text` (default, case-insensitive substring)
@@ -33,13 +31,10 @@ type IcebergOptimizeRunsListLogsOptions struct {
 	// an exact `:=` filter.
 	Container *string
 
-	// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-	// `stream:="…"` LogsQL filter.
+	// Optional CRI stream filter (`stdout` | `stderr`).
 	Stream *LogStream
 
-	// Optional severity filter. Maps to a static case-insensitive
-	// prefix-token LogsQL clause over the unstructured message text
-	// (heuristic — see ADR-0020; false positives accepted).
+	// Optional severity filter.
 	Level *LogLevel
 
 	// Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -59,7 +54,7 @@ type IcebergOptimizeRunsListLogsOptions struct {
 	// Which parts of the answer to compute: `all` (default), `entries` (one
 	// query; `sources` and `histogram` are empty and `skipped`) or `facets`
 	// (the two facet queries; `entries` is empty and `skipped`). The answer's
-	// `parts` field says what each part holds (ADR-0064 §4.1).
+	// `parts` field says what each part holds.
 	Include *LogsInclude
 }
 
@@ -86,16 +81,10 @@ func (a *IcebergOptimizeRuns) Retrieve(ctx context.Context, dataContainerID uuid
 
 // ListLogs sends GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs.
 //
-// The logs of one maintenance run, read from the collected pod stream
-// (ADR-0020), newest first.
+// The logs of one maintenance run, read from the collected pod stream, newest first.
 //
-// A run is exactly one pod, whose name it recorded when it registered, so this
-// route resolves `run → pod` and hands off to `MonitoringService::resource_logs`
-// like every other `/logs` route. The `pod` query parameter is accepted (the
-// shared logs parameter set) but ignored — the run already pins one pod.
-//
-// The query window defaults to the run's own span, so no `range` or
-// `start`/`end` is needed to read an old run; supplying both overrides it.
+// The query window defaults to the run's own span. The `pod` query parameter is accepted but
+// ignored: a run is exactly one pod.
 func (a *IcebergOptimizeRuns) ListLogs(ctx context.Context, dataContainerID uuid.UUID, runID uuid.UUID, options *IcebergOptimizeRunsListLogsOptions, opts ...RequestOption) (*ResourceLogsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs", opts)
 	req.SetStyledPathParam("data_container_id", dataContainerID, "simple", false)

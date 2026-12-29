@@ -65,10 +65,8 @@ func (a *DevWorkstationsFiles) CreateFolder(ctx context.Context, id uuid.UUID, c
 //
 // Search the text of the files of one clone.
 //
-// One read-exec permit per workstation is held for the whole search; a
-// request waits up to 5 s for it before it is answered 429, so a fan-out over
-// several clones queues instead of failing. The clone must still be the
-// registered repository.
+// A request waits up to 5 s while another one reads the same workstation, then is
+// answered 429. The clone must still be a registered repository.
 func (a *DevWorkstationsFiles) SearchWorkstation(ctx context.Context, id uuid.UUID, q string, options *DevWorkstationsFilesSearchWorkstationOptions, opts ...RequestOption) (*WorkstationSearchResponse, error) {
 	req := newRequest(http.MethodGet, "/api/dev/workstations/{id}/agent/search", opts)
 	req.SetStyledPathParam("id", id, "simple", false)

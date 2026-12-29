@@ -6,7 +6,7 @@ resource. Each method also takes trailing `...RequestOption`s, such as `WithMaxR
 `WithTimeout`, `WithHeader` or `WithResponseInto`, for that call. Models and option structs are
 in the `hyperfluid` package.
 
-[Accept invitation](#accept-invitation) · [Access requests](#access-requests) · [Access requests access](#access-requests-access) · [Access requests access direct changes](#access-requests-access-direct-changes) · [Access requests approval rules](#access-requests-approval-rules) · [Access requests requests](#access-requests-requests) · [Account](#account) · [Agent verdicts](#agent-verdicts) · [Ai agents](#ai-agents) · [Ai agents channel limits](#ai-agents-channel-limits) · [Ai agents channels](#ai-agents-channels) · [Ai agents channels matrix](#ai-agents-channels-matrix) · [Ai agents channels slack](#ai-agents-channels-slack) · [Ai agents sessions](#ai-agents-sessions) · [Ai agents widget](#ai-agents-widget) · [Airflow connections](#airflow-connections) · [Airflow connections connections](#airflow-connections-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting matrix bots](#alerting-matrix-bots) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Argo cd](#argo-cd) · [Argo cd applications](#argo-cd-applications) · [Argo cd applications revisions](#argo-cd-applications-revisions) · [Argo cd connection](#argo-cd-connection) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Buckets objects versions](#buckets-objects-versions) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Code](#code) · [Code profiles](#code-profiles) · [Code sessions](#code-sessions) · [Code sessions access asks](#code-sessions-access-asks) · [Code sessions by name](#code-sessions-by-name) · [Code sessions files](#code-sessions-files) · [Code sessions messages](#code-sessions-messages) · [Code sessions permissions](#code-sessions-permissions) · [Code sessions questions](#code-sessions-questions) · [Code sessions queue](#code-sessions-queue) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create invitation link](#create-invitation-link) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decisions](#decisions) · [Decline invitation](#decline-invitation) · [Deferred inference](#deferred-inference) · [Deferred inference async files](#deferred-inference-async-files) · [Deferred inference async jobs](#deferred-inference-async-jobs) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat files](#dev-workstations-agent-chat-files) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress allowlists](#dev-workstations-egress-allowlists) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations files file](#dev-workstations-files-file) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations scm credential](#dev-workstations-scm-credential) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation access](#get-invitation-access) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Get signup page settings](#get-signup-page-settings) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Helm conversion](#helm-conversion) · [Helm conversion repositories](#helm-conversion-repositories) · [Helm conversion runs](#helm-conversion-runs) · [Helm conversion settings](#helm-conversion-settings) · [Hf key value caches](#hf-key-value-caches) · [Hf rabbit mqs](#hf-rabbit-mqs) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Image trust](#image-trust) · [Inventory](#inventory) · [Kafka services](#kafka-services) · [Kafka topics](#kafka-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Llm token budgets](#llm-token-budgets) · [Llm token budgets budgets](#llm-token-budgets-budgets) · [Llm token budgets budgets limits](#llm-token-budgets-budgets-limits) · [Log investigations](#log-investigations) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sq ls managed postgresqls crd](#managed-postgre-sq-ls-managed-postgresqls-crd) · [Managed postgre sq ls managed postgresqls extensions](#managed-postgre-sq-ls-managed-postgresqls-extensions) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql imports](#managed-postgresql-imports) · [Manifests](#manifests) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring hf rabbitmqs](#monitoring-hf-rabbitmqs) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Network map](#network-map) · [Network map edges](#network-map-edges) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Placement groups](#placement-groups) · [Placement groups defaults](#placement-groups-defaults) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Red team](#red-team) · [Red team findings](#red-team-findings) · [Red team repositories](#red-team-repositories) · [Red team runs](#red-team-runs) · [Red team runs coverage](#red-team-runs-coverage) · [Red team runs findings](#red-team-runs-findings) · [Red team schedules](#red-team-schedules) · [Red team settings](#red-team-settings) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Registry views proxies](#registry-views-proxies) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security](#security) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Sftp](#sftp) · [Shared models](#shared-models) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [Update invitation access](#update-invitation-access) · [User attributes](#user-attributes) · [User pools](#user-pools) · [User pools clients](#user-pools-clients) · [User pools organizations](#user-pools-organizations) · [User pools organizations invitations](#user-pools-organizations-invitations) · [User pools organizations members](#user-pools-organizations-members) · [User pools users](#user-pools-users) · [Verify signup request](#verify-signup-request) · [Virtual desktops](#virtual-desktops) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Virtual machines disks](#virtual-machines-disks) · [Volume backends](#volume-backends) · [Volume backups](#volume-backups) · [Volumes](#volumes) · [Workload security](#workload-security) · [Workload security cve policies](#workload-security-cve-policies) · [Workload security cve policies rules](#workload-security-cve-policies-rules) · [Workload security settings](#workload-security-settings) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates) · [Yggdrasil](#yggdrasil) · [Yggdrasil approval rules](#yggdrasil-approval-rules) · [Yggdrasil assist](#yggdrasil-assist) · [Yggdrasil builds](#yggdrasil-builds) · [Yggdrasil changes](#yggdrasil-changes) · [Yggdrasil changes build](#yggdrasil-changes-build) · [Yggdrasil changes describe](#yggdrasil-changes-describe) · [Yggdrasil changes instructions](#yggdrasil-changes-instructions) · [Yggdrasil changes plan](#yggdrasil-changes-plan) · [Yggdrasil changes proposal](#yggdrasil-changes-proposal) · [Yggdrasil drafts](#yggdrasil-drafts) · [Yggdrasil nodes](#yggdrasil-nodes) · [Yggdrasil products](#yggdrasil-products) · [Yggdrasil products code](#yggdrasil-products-code) · [Yggdrasil products design](#yggdrasil-products-design) · [Yggdrasil products environments](#yggdrasil-products-environments) · [Yggdrasil products releases](#yggdrasil-products-releases) · [Yggdrasil products style](#yggdrasil-products-style) · [Yggdrasil releases](#yggdrasil-releases) · [Yggdrasil runs](#yggdrasil-runs) · [Yggdrasil settings](#yggdrasil-settings) · [Yggdrasil style](#yggdrasil-style) · [Yggdrasil style versions](#yggdrasil-style-versions)
+[Accept invitation](#accept-invitation) · [Access requests](#access-requests) · [Access requests access](#access-requests-access) · [Access requests access direct changes](#access-requests-access-direct-changes) · [Access requests approval rules](#access-requests-approval-rules) · [Access requests requests](#access-requests-requests) · [Account](#account) · [Agent verdicts](#agent-verdicts) · [Ai agents](#ai-agents) · [Ai agents channel limits](#ai-agents-channel-limits) · [Ai agents channels](#ai-agents-channels) · [Ai agents channels matrix](#ai-agents-channels-matrix) · [Ai agents channels slack](#ai-agents-channels-slack) · [Ai agents sessions](#ai-agents-sessions) · [Ai agents widget](#ai-agents-widget) · [Airflow connections](#airflow-connections) · [Airflow connections connections](#airflow-connections-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rule templates](#alert-rule-templates) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting matrix bots](#alerting-matrix-bots) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Argo cd](#argo-cd) · [Argo cd applications](#argo-cd-applications) · [Argo cd applications revisions](#argo-cd-applications-revisions) · [Argo cd connection](#argo-cd-connection) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Buckets objects versions](#buckets-objects-versions) · [Buckets tags](#buckets-tags) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Code](#code) · [Code profiles](#code-profiles) · [Code sessions](#code-sessions) · [Code sessions access asks](#code-sessions-access-asks) · [Code sessions background](#code-sessions-background) · [Code sessions by name](#code-sessions-by-name) · [Code sessions files](#code-sessions-files) · [Code sessions messages](#code-sessions-messages) · [Code sessions permissions](#code-sessions-permissions) · [Code sessions questions](#code-sessions-questions) · [Code sessions queue](#code-sessions-queue) · [Code sessions subagents](#code-sessions-subagents) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create invitation link](#create-invitation-link) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decisions](#decisions) · [Decline invitation](#decline-invitation) · [Deferred inference](#deferred-inference) · [Deferred inference async files](#deferred-inference-async-files) · [Deferred inference async jobs](#deferred-inference-async-jobs) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat files](#dev-workstations-agent-chat-files) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations files file](#dev-workstations-files-file) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations scm credential](#dev-workstations-scm-credential) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Egress](#egress) · [Egress lists](#egress-lists) · [Egress lists items](#egress-lists-items) · [Egress reviews](#egress-reviews) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Flink artifacts](#flink-artifacts) · [Flink deployments](#flink-deployments) · [Flink jobs](#flink-jobs) · [Flink savepoints](#flink-savepoints) · [Flink sql](#flink-sql) · [Flink sql sessions](#flink-sql-sessions) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation access](#get-invitation-access) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Get signup page settings](#get-signup-page-settings) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Helm conversion](#helm-conversion) · [Helm conversion repositories](#helm-conversion-repositories) · [Helm conversion runs](#helm-conversion-runs) · [Helm conversion settings](#helm-conversion-settings) · [Hf key value caches](#hf-key-value-caches) · [Hf rabbit mqs](#hf-rabbit-mqs) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Image trust](#image-trust) · [Inventory](#inventory) · [Kafka accesses](#kafka-accesses) · [Kafka clients](#kafka-clients) · [Kafka clients secret](#kafka-clients-secret) · [Kafka consumer groups](#kafka-consumer-groups) · [Kafka messages](#kafka-messages) · [Kafka replication](#kafka-replication) · [Kafka schemas](#kafka-schemas) · [Kafka schemas schemas](#kafka-schemas-schemas) · [Kafka schemas schemas subjects](#kafka-schemas-schemas-subjects) · [Kafka services](#kafka-services) · [Kafka services rebalance](#kafka-services-rebalance) · [Kafka topics](#kafka-topics) · [Kafka topics live topics](#kafka-topics-live-topics) · [Kafka topics topics](#kafka-topics-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Llm token budgets](#llm-token-budgets) · [Llm token budgets budgets](#llm-token-budgets-budgets) · [Llm token budgets budgets limits](#llm-token-budgets-budgets-limits) · [Log investigations](#log-investigations) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sq ls managed postgresqls crd](#managed-postgre-sq-ls-managed-postgresqls-crd) · [Managed postgre sq ls managed postgresqls extensions](#managed-postgre-sq-ls-managed-postgresqls-extensions) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql identity login](#managed-postgresql-identity-login) · [Managed postgresql imports](#managed-postgresql-imports) · [Manifests](#manifests) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring hf rabbitmqs](#monitoring-hf-rabbitmqs) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Network map](#network-map) · [Network map edges](#network-map-edges) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Placement groups](#placement-groups) · [Placement groups defaults](#placement-groups-defaults) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Red team](#red-team) · [Red team findings](#red-team-findings) · [Red team repositories](#red-team-repositories) · [Red team runs](#red-team-runs) · [Red team runs coverage](#red-team-runs-coverage) · [Red team runs findings](#red-team-runs-findings) · [Red team schedules](#red-team-schedules) · [Red team settings](#red-team-settings) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Registry views proxies](#registry-views-proxies) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security](#security) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Security policies inference rules](#security-policies-inference-rules) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Sftp](#sftp) · [Shared models](#shared-models) · [Stream connectors](#stream-connectors) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Tags](#tags) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Tool servers](#tool-servers) · [Tool servers servers](#tool-servers-servers) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [Update invitation access](#update-invitation-access) · [User attributes](#user-attributes) · [User pools](#user-pools) · [User pools clients](#user-pools-clients) · [User pools organizations](#user-pools-organizations) · [User pools organizations invitations](#user-pools-organizations-invitations) · [User pools organizations members](#user-pools-organizations-members) · [User pools users](#user-pools-users) · [Verify signup request](#verify-signup-request) · [Virtual desktops](#virtual-desktops) · [Virtual desktops channel rules](#virtual-desktops-channel-rules) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Virtual machines disks](#virtual-machines-disks) · [Volume backends](#volume-backends) · [Volume backups](#volume-backups) · [Volumes](#volumes) · [Workload security](#workload-security) · [Workload security cve policies](#workload-security-cve-policies) · [Workload security cve policies rules](#workload-security-cve-policies-rules) · [Workload security settings](#workload-security-settings) · [Workload security vulnerabilities](#workload-security-vulnerabilities) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates) · [Yggdrasil](#yggdrasil) · [Yggdrasil approval rules](#yggdrasil-approval-rules) · [Yggdrasil assist](#yggdrasil-assist) · [Yggdrasil builds](#yggdrasil-builds) · [Yggdrasil changes](#yggdrasil-changes) · [Yggdrasil changes build](#yggdrasil-changes-build) · [Yggdrasil changes describe](#yggdrasil-changes-describe) · [Yggdrasil changes instructions](#yggdrasil-changes-instructions) · [Yggdrasil changes plan](#yggdrasil-changes-plan) · [Yggdrasil changes proposal](#yggdrasil-changes-proposal) · [Yggdrasil drafts](#yggdrasil-drafts) · [Yggdrasil nodes](#yggdrasil-nodes) · [Yggdrasil products](#yggdrasil-products) · [Yggdrasil products code](#yggdrasil-products-code) · [Yggdrasil products design](#yggdrasil-products-design) · [Yggdrasil products environments](#yggdrasil-products-environments) · [Yggdrasil products releases](#yggdrasil-products-releases) · [Yggdrasil products style](#yggdrasil-products-style) · [Yggdrasil releases](#yggdrasil-releases) · [Yggdrasil runs](#yggdrasil-runs) · [Yggdrasil settings](#yggdrasil-settings) · [Yggdrasil style](#yggdrasil-style) · [Yggdrasil style versions](#yggdrasil-style-versions)
 
 ## Accept invitation
 
@@ -87,6 +87,9 @@ in the `hyperfluid` package.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.Account().Retrieve(ctx) (*AccountOverview, error)` | `GET /api/v1/users/me/account` | [`AccountOverview`](account_overview.go) |
+| `client.Account().ListUsersConnectedApps(ctx) ([]ConnectedApp, error)` | `GET /api/v1/users/me/connected-apps` | [`ConnectedApp`](connected_app.go) list |
+| `client.Account().DisconnectMyApp(ctx, appID string) error` | `DELETE /api/v1/users/me/connected-apps/{app_id}` | nothing |
+| `client.Account().DeleteUserConnectedAppSession(ctx, appID string, sessionID string) error` | `DELETE /api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}` | nothing |
 | `client.Account().UnlinkMyIdentityProvider(ctx, alias string) error` | `DELETE /api/v1/users/me/identity-providers/{alias}` | nothing |
 | `client.Account().UpdateUsersProfile(ctx, updateAccountProfile UpdateAccountProfile) error` | `PUT /api/v1/users/me/profile` | nothing |
 | `client.Account().ListUsersSessions(ctx) ([]AccountSession, error)` | `GET /api/v1/users/me/sessions` | [`AccountSession`](account_session.go) list |
@@ -213,7 +216,7 @@ in the `hyperfluid` package.
 | `client.Airflows().RefreshDags(ctx, organizationID uuid.UUID, instanceID uuid.UUID) (*RefreshAirflowDagsResponse, error)` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh` | [`RefreshAirflowDagsResponse`](refresh_airflow_dags_response.go) |
 | `client.Airflows().ListLogs(ctx, organizationID uuid.UUID, instanceID uuid.UUID, options *AirflowsListLogsOptions) (*EventStream, error)` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs` | event stream |
 | `client.Airflows().Restart(ctx, organizationID uuid.UUID, instanceID uuid.UUID) error` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart` | nothing |
-| `client.Airflows().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]AirflowResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](airflow_response.go) list |
+| `client.Airflows().List(ctx, organizationID uuid.UUID, harborID uuid.UUID, options *AirflowsListOptions) ([]AirflowResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](airflow_response.go) list |
 | `client.Airflows().CreateCrd(ctx, organizationID uuid.UUID, harborID uuid.UUID, createAirflowCrdRequestBody CreateAirflowCrdRequestBody) (*AirflowResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows/crd` | [`AirflowResponse`](airflow_response.go) |
 
 ### Airflows pods
@@ -224,6 +227,15 @@ in the `hyperfluid` package.
 | --- | --- | --- |
 | `client.Airflows().Pods().List(ctx, organizationID uuid.UUID, instanceID uuid.UUID) ([]AirflowPodResponse, error)` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods` | [`AirflowPodResponse`](airflow_pod_response.go) list |
 | `client.Airflows().Pods().ListLogs(ctx, organizationID uuid.UUID, instanceID uuid.UUID, podName string, options *AirflowsPodsListLogsOptions) (*EventStream, error)` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs` | event stream |
+
+## Alert rule templates
+
+[`client.AlertRuleTemplates()`](alert_rule_templates.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.AlertRuleTemplates().List(ctx, organizationID uuid.UUID, options *AlertRuleTemplatesListOptions) (*AlertRuleTemplatesResponse, error)` | `GET /api/v1/organizations/{organization_id}/alert-rule-templates` | [`AlertRuleTemplatesResponse`](alert_rule_templates_response.go) |
+| `client.AlertRuleTemplates().Instantiate(ctx, organizationID uuid.UUID, templateID string, instantiateAlertRuleTemplateBody InstantiateAlertRuleTemplateBody) (*AlertRuleDto, error)` | `POST /api/v1/organizations/{organization_id}/alert-rule-templates/{template_id}/instantiate` | [`AlertRuleDto`](alert_rule_dto.go) |
 
 ## Alert rules
 
@@ -313,7 +325,7 @@ in the `hyperfluid` package.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.AppInstances().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]AppInstanceResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances` | [`AppInstanceResponse`](app_instance_response.go) list |
+| `client.AppInstances().List(ctx, organizationID uuid.UUID, harborID uuid.UUID, options *AppInstancesListOptions) ([]AppInstanceResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances` | [`AppInstanceResponse`](app_instance_response.go) list |
 | `client.AppInstances().CreateCrd(ctx, organizationID uuid.UUID, harborID uuid.UUID, createAppInstanceCrdRequestBody CreateAppInstanceCrdRequestBody) (*AppInstanceResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/crd` | [`AppInstanceResponse`](app_instance_response.go) |
 | `client.AppInstances().Retrieve(ctx, organizationID uuid.UUID, harborID uuid.UUID, slug string) (*AppInstanceResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}` | [`AppInstanceResponse`](app_instance_response.go) |
 | `client.AppInstances().Update(ctx, organizationID uuid.UUID, harborID uuid.UUID, slug string, patchAppInstanceRequestBody PatchAppInstanceRequestBody) (*AppInstanceResponse, error)` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}` | [`AppInstanceResponse`](app_instance_response.go) |
@@ -478,7 +490,7 @@ in the `hyperfluid` package.
 | `client.BackupTargets().DeleteCrd(ctx, organizationID uuid.UUID, backupTargetID uuid.UUID) error` | `DELETE /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd` | nothing |
 | `client.BackupTargets().UpdateCrd(ctx, organizationID uuid.UUID, backupTargetID uuid.UUID, patchBackupTargetCrdRequestBody PatchBackupTargetCrdRequestBody) error` | `PATCH /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd` | nothing |
 | `client.BackupTargets().ListVolumePoints(ctx, organizationID uuid.UUID, backupTargetID uuid.UUID) (*BackupTargetVolumePointsResponse, error)` | `GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points` | [`BackupTargetVolumePointsResponse`](backup_target_volume_points_response.go) |
-| `client.BackupTargets().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]BackupTargetResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets` | [`BackupTargetResponse`](backup_target_response.go) list |
+| `client.BackupTargets().List(ctx, organizationID uuid.UUID, harborID uuid.UUID, options *BackupTargetsListOptions) ([]BackupTargetResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets` | [`BackupTargetResponse`](backup_target_response.go) list |
 | `client.BackupTargets().CreateCrd(ctx, organizationID uuid.UUID, harborID uuid.UUID, createBackupTargetCrdRequestBody CreateBackupTargetCrdRequestBody) (*BackupTargetResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets/crd` | [`BackupTargetResponse`](backup_target_response.go) |
 
 ## Bifrost
@@ -499,20 +511,23 @@ in the `hyperfluid` package.
 | `client.Buckets().List(ctx, harborID uuid.UUID, options *BucketsListOptions) ([]HfBucketView, error)` | `GET /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](hf_bucket_view.go) list |
 | `client.Buckets().Create(ctx, harborID uuid.UUID, createHfBucketRequest CreateHfBucketRequest) (*HfBucketView, error)` | `POST /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](hf_bucket_view.go) |
 | `client.Buckets().Retrieve(ctx, harborID uuid.UUID, bucketName string) (*HfBucketDetail, error)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketDetail`](hf_bucket_detail.go) |
-| `client.Buckets().Delete(ctx, harborID uuid.UUID, bucketName string) error` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | nothing |
+| `client.Buckets().Delete(ctx, harborID uuid.UUID, bucketName string, options *BucketsDeleteOptions) error` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | nothing |
 | `client.Buckets().Update(ctx, harborID uuid.UUID, bucketName string, patchHfBucketRequest PatchHfBucketRequest) (*HfBucketView, error)` | `PATCH /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketView`](hf_bucket_view.go) |
 | `client.Buckets().ArchiveExport(ctx, harborID uuid.UUID, bucketName string, archiveExportRequest ArchiveExportRequest) (*BucketArchiveOperation, error)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-export` | [`BucketArchiveOperation`](bucket_archive_operation.go) |
 | `client.Buckets().ArchiveImport(ctx, harborID uuid.UUID, bucketName string, archiveImportRequest ArchiveImportRequest) (*BucketArchiveOperation, error)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import` | [`BucketArchiveOperation`](bucket_archive_operation.go) |
 | `client.Buckets().ArchiveImportAbortMultipart(ctx, harborID uuid.UUID, bucketName string, abortMultipartUploadRequest AbortMultipartUploadRequest) error` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/abort-multipart` | nothing |
 | `client.Buckets().ArchiveImportCompleteMultipart(ctx, harborID uuid.UUID, bucketName string, completeMultipartUploadRequest CompleteMultipartUploadRequest) error` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/complete-multipart` | nothing |
+| `client.Buckets().ArchiveImportPartURLs(ctx, harborID uuid.UUID, bucketName string, signArchivePartURLsRequest SignArchivePartURLsRequest) (*ArchivePartURLs, error)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/part-urls` | [`ArchivePartURLs`](archive_part_urls.go) |
 | `client.Buckets().ArchiveImportPrepare(ctx, harborID uuid.UUID, bucketName string, prepareArchiveImportRequest PrepareArchiveImportRequest) (*PrepareArchiveImportResponse, error)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare` | [`PrepareArchiveImportResponse`](prepare_archive_import_response.go) |
+| `client.Buckets().DeleteArchiveImportUpload(ctx, harborID uuid.UUID, bucketName string, uploadOperationID uuid.UUID) error` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/uploads/{upload_operation_id}` | nothing |
+| `client.Buckets().ArchiveTransit(ctx, harborID uuid.UUID, bucketName string) (*ArchiveTransitInfo, error)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit` | [`ArchiveTransitInfo`](archive_transit_info.go) |
 | `client.Buckets().ListCredentials(ctx, harborID uuid.UUID, bucketName string) (*BucketCredentials, error)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials` | [`BucketCredentials`](bucket_credentials.go) |
 | `client.Buckets().RetrieveLifecycle(ctx, harborID uuid.UUID, bucketName string) (*BucketLifecycleResponse, error)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](bucket_lifecycle_response.go) |
 | `client.Buckets().UpdateLifecycle(ctx, harborID uuid.UUID, bucketName string, setBucketLifecycleRequest SetBucketLifecycleRequest) (*BucketLifecycleResponse, error)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](bucket_lifecycle_response.go) |
 | `client.Buckets().DeleteLifecycle(ctx, harborID uuid.UUID, bucketName string) (*BucketLifecycleResponse, error)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](bucket_lifecycle_response.go) |
 | `client.Buckets().RetrieveObjectLock(ctx, harborID uuid.UUID, bucketName string) (*BucketObjectLockResponse, error)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock` | [`BucketObjectLockResponse`](bucket_object_lock_response.go) |
 | `client.Buckets().UpdateObjectLock(ctx, harborID uuid.UUID, bucketName string, setBucketObjectLockRequest SetBucketObjectLockRequest) (*BucketObjectLockResponse, error)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock` | [`BucketObjectLockResponse`](bucket_object_lock_response.go) |
-| `client.Buckets().DeleteTags(ctx, harborID uuid.UUID, bucketName string) error` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | nothing |
+| `client.Buckets().CreateObjectTransfer(ctx, harborID uuid.UUID, bucketName string, transferObjectsRequest TransferObjectsRequest) (*BucketArchiveOperation, error)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers` | [`BucketArchiveOperation`](bucket_archive_operation.go) |
 | `client.Buckets().RetrieveVersioning(ctx, harborID uuid.UUID, bucketName string) (*BucketVersioningResponse, error)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning` | [`BucketVersioningResponse`](bucket_versioning_response.go) |
 | `client.Buckets().UpdateVersioning(ctx, harborID uuid.UUID, bucketName string, setBucketVersioningRequest SetBucketVersioningRequest) (*BucketVersioningResponse, error)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning` | [`BucketVersioningResponse`](bucket_versioning_response.go) |
 
@@ -534,6 +549,7 @@ in the `hyperfluid` package.
 | --- | --- | --- |
 | `client.Buckets().Objects().List(ctx, harborID uuid.UUID, bucketName string, options *BucketsObjectsListOptions) (*BucketObjectListing, error)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | [`BucketObjectListing`](bucket_object_listing.go) |
 | `client.Buckets().Objects().Delete(ctx, harborID uuid.UUID, bucketName string, key string) error` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | nothing |
+| `client.Buckets().Objects().ListDetails(ctx, harborID uuid.UUID, bucketName string, key string) (*BucketObjectDetails, error)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details` | [`BucketObjectDetails`](bucket_object_details.go) |
 | `client.Buckets().Objects().Download(ctx, harborID uuid.UUID, bucketName string, key string, options *BucketsObjectsDownloadOptions) (*BinaryResponse, error)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download` | streamed bytes |
 | `client.Buckets().Objects().DeletePrefix(ctx, harborID uuid.UUID, bucketName string, prefix string) (*DeletePrefixResult, error)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/prefix` | [`DeletePrefixResult`](delete_prefix_result.go) |
 | `client.Buckets().Objects().Upload(ctx, harborID uuid.UUID, bucketName string, key string, body io.Reader) error` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload` | nothing |
@@ -547,6 +563,15 @@ in the `hyperfluid` package.
 | `client.Buckets().Objects().Versions().List(ctx, harborID uuid.UUID, bucketName string, options *BucketsObjectsVersionsListOptions) (*BucketObjectVersionListing, error)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions` | [`BucketObjectVersionListing`](bucket_object_version_listing.go) |
 | `client.Buckets().Objects().Versions().Delete(ctx, harborID uuid.UUID, bucketName string, key string, versionID string) error` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions` | nothing |
 | `client.Buckets().Objects().Versions().Restore(ctx, harborID uuid.UUID, bucketName string, key string, versionID string) error` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions/restore` | nothing |
+
+### Buckets tags
+
+[`client.Buckets().Tags()`](buckets_tags.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.Buckets().Tags().Update(ctx, harborID uuid.UUID, bucketName string, setBucketTagsRequest SetBucketTagsRequest) (*BucketTagsView, error)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | [`BucketTagsView`](bucket_tags_view.go) |
+| `client.Buckets().Tags().Delete(ctx, harborID uuid.UUID, bucketName string) error` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | nothing |
 
 ## Changelogs
 
@@ -614,6 +639,7 @@ in the `hyperfluid` package.
 | `client.Code().Sessions().Update(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, updateCodeSessionRequest UpdateCodeSessionRequest) (*CodeSessionResponse, error)` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}` | [`CodeSessionResponse`](code_session_response.go) |
 | `client.Code().Sessions().Abort(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID) (*CodeAbortResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/abort` | [`CodeAbortResponse`](code_abort_response.go) |
 | `client.Code().Sessions().ListAgents(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID) ([]AgentMode, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/agents` | [`AgentMode`](agent_mode.go) list |
+| `client.Code().Sessions().CreateAttachment(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, name string, body io.Reader) (*AttachmentRef, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments` | [`AttachmentRef`](attachment_ref.go) |
 | `client.Code().Sessions().ListChanges(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, options *CodeSessionsListChangesOptions) (*CodeChanges, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/changes` | [`CodeChanges`](code_changes.go) |
 | `client.Code().Sessions().ListCommands(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID) ([]CodeSlashCommand, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/commands` | [`CodeSlashCommand`](code_slash_command.go) list |
 | `client.Code().Sessions().Compact(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID) error` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/compact` | nothing |
@@ -625,6 +651,7 @@ in the `hyperfluid` package.
 | `client.Code().Sessions().PullRequest(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, codePullRequestRequest CodePullRequestRequest) (*CodePullRequestResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/pull-request` | [`CodePullRequestResponse`](code_pull_request_response.go) |
 | `client.Code().Sessions().ListResources(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID) (*CodeSessionResources, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources` | [`CodeSessionResources`](code_session_resources.go) |
 | `client.Code().Sessions().Retry(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID) (*CodeSessionResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry` | [`CodeSessionResponse`](code_session_response.go) |
+| `client.Code().Sessions().RetrieveShellOutput(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, commandID string, options *CodeSessionsRetrieveShellOutputOptions) (*CodeCommandOutput, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output` | [`CodeCommandOutput`](code_command_output.go) |
 
 #### Code sessions access asks
 
@@ -637,6 +664,15 @@ in the `hyperfluid` package.
 | `client.Code().Sessions().AccessAsks().Acknowledge(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, acknowledgeCodeAccessAsksRequest AcknowledgeCodeAccessAsksRequest) error` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/acknowledge` | nothing |
 | `client.Code().Sessions().AccessAsks().Approve(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, askID uuid.UUID, approveCodeAccessAskRequest ApproveCodeAccessAskRequest) (*CodeAccessAsk, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/approve` | [`CodeAccessAsk`](code_access_ask.go) |
 | `client.Code().Sessions().AccessAsks().Deny(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, askID uuid.UUID, denyCodeAccessAskRequest DenyCodeAccessAskRequest) (*CodeAccessAsk, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/deny` | [`CodeAccessAsk`](code_access_ask.go) |
+
+#### Code sessions background
+
+[`client.Code().Sessions().Background()`](code_sessions_background.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.Code().Sessions().Background().Create(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID) error` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/background` | nothing |
+| `client.Code().Sessions().Background().Abort(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, commandID string) error` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/background/{command_id}/abort` | nothing |
 
 #### Code sessions by name
 
@@ -697,6 +733,15 @@ in the `hyperfluid` package.
 | `client.Code().Sessions().Queue().Next(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, queueID uuid.UUID) error` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/next` | nothing |
 | `client.Code().Sessions().Queue().Steer(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, queueID uuid.UUID) error` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/steer` | nothing |
 
+#### Code sessions subagents
+
+[`client.Code().Sessions().Subagents()`](code_sessions_subagents.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.Code().Sessions().Subagents().Abort(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, subagentID string) error` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/subagents/{subagent_id}/abort` | nothing |
+| `client.Code().Sessions().Subagents().ListMessages(ctx, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, subagentID string) ([]CodeMessage, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/subagents/{subagent_id}/messages` | [`CodeMessage`](code_message.go) list |
+
 ## Compute docks
 
 [`client.ComputeDocks()`](compute_docks.go)
@@ -708,7 +753,7 @@ in the `hyperfluid` package.
 | `client.ComputeDocks().RetrieveCrd(ctx, organizationID uuid.UUID, instanceID uuid.UUID) (*ComputeDockCrdSpecResponse, error)` | `GET /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | [`ComputeDockCrdSpecResponse`](compute_dock_crd_spec_response.go) |
 | `client.ComputeDocks().DeleteCrd(ctx, organizationID uuid.UUID, instanceID uuid.UUID) error` | `DELETE /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | nothing |
 | `client.ComputeDocks().UpdateCrd(ctx, organizationID uuid.UUID, instanceID uuid.UUID, patchComputeDockCrdRequestBody PatchComputeDockCrdRequestBody) (*PatchComputeDockCrdResponse, error)` | `PATCH /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | [`PatchComputeDockCrdResponse`](patch_compute_dock_crd_response.go) |
-| `client.ComputeDocks().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]ComputeDockResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks` | [`ComputeDockResponse`](compute_dock_response.go) list |
+| `client.ComputeDocks().List(ctx, organizationID uuid.UUID, harborID uuid.UUID, options *ComputeDocksListOptions) ([]ComputeDockResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks` | [`ComputeDockResponse`](compute_dock_response.go) list |
 | `client.ComputeDocks().CreateCrd(ctx, organizationID uuid.UUID, harborID uuid.UUID, createComputeDockCrdRequestBody CreateComputeDockCrdRequestBody) (*ComputeDockResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks/crd` | [`ComputeDockResponse`](compute_dock_response.go) |
 
 ## Console config
@@ -731,7 +776,7 @@ in the `hyperfluid` package.
 | `client.ContainerApps().Update(ctx, organizationID uuid.UUID, appID uuid.UUID, patchContainerAppRequestBody PatchContainerAppRequestBody) (*ContainerAppResponse, error)` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}` | [`ContainerAppResponse`](container_app_response.go) |
 | `client.ContainerApps().ListLogs(ctx, organizationID uuid.UUID, appID uuid.UUID) (*EventStream, error)` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs` | event stream |
 | `client.ContainerApps().CheckCustomDomainAvailability(ctx, organizationID uuid.UUID, fqdn string, options *ContainerAppsCheckCustomDomainAvailabilityOptions) (*CustomDomainAvailabilityResponse, error)` | `GET /api/v1/organizations/{organization_id}/custom-domains/availability` | [`CustomDomainAvailabilityResponse`](custom_domain_availability_response.go) |
-| `client.ContainerApps().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]ContainerAppResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](container_app_response.go) list |
+| `client.ContainerApps().List(ctx, organizationID uuid.UUID, harborID uuid.UUID, options *ContainerAppsListOptions) ([]ContainerAppResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](container_app_response.go) list |
 | `client.ContainerApps().RetrievePlatformURL(ctx, organizationID uuid.UUID, harborID uuid.UUID, name string) (*ContainerAppPlatformURLResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformURLResponse`](container_app_platform_url_response.go) |
 | `client.ContainerApps().TestImagePull(ctx, organizationID uuid.UUID, harborID uuid.UUID, testImagePullRequestBody TestImagePullRequestBody) (*TestImagePullResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](test_image_pull_response.go) |
 | `client.ContainerApps().ListOrgHarborExternalNetworks(ctx, organizationID uuid.UUID, harborID uuid.UUID) (*ListExternalNetworksResponse, error)` | `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks` | [`ListExternalNetworksResponse`](list_external_networks_response.go) |
@@ -1059,18 +1104,6 @@ in the `hyperfluid` package.
 | `client.DevWorkstationsAudit().RetrieveDevWorkstationAudit(ctx, id uuid.UUID) (*DevWorkstationAuditStatus, error)` | `GET /api/dev/workstations/{id}/audit` | [`DevWorkstationAuditStatus`](dev_workstation_audit_status.go) |
 | `client.DevWorkstationsAudit().ListDevWorkstationAuditTranscript(ctx, id uuid.UUID, options *DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions) ([]DevWorkstationTranscriptEntry, error)` | `GET /api/dev/workstations/{id}/audit/transcript` | [`DevWorkstationTranscriptEntry`](dev_workstation_transcript_entry.go) list |
 
-## Dev workstations egress allowlists
-
-[`client.DevWorkstationsEgressAllowlists()`](dev_workstations_egress_allowlists.go)
-
-| Method | Request | Returns |
-| --- | --- | --- |
-| `client.DevWorkstationsEgressAllowlists().ListDevHarborEgressAllowlists(ctx, harborID uuid.UUID) ([]EgressAllowlistResponse, error)` | `GET /api/dev/harbors/{harbor_id}/egress-allowlists` | [`EgressAllowlistResponse`](egress_allowlist_response.go) list |
-| `client.DevWorkstationsEgressAllowlists().CreateDevHarborEgressAllowlist(ctx, harborID uuid.UUID, createOrUpdateEgressAllowlistRequest CreateOrUpdateEgressAllowlistRequest) (*EgressAllowlistResponse, error)` | `POST /api/dev/harbors/{harbor_id}/egress-allowlists` | [`EgressAllowlistResponse`](egress_allowlist_response.go) |
-| `client.DevWorkstationsEgressAllowlists().RetrieveDevHarborEgressAllowlist(ctx, harborID uuid.UUID, name string) (*EgressAllowlistResponse, error)` | `GET /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | [`EgressAllowlistResponse`](egress_allowlist_response.go) |
-| `client.DevWorkstationsEgressAllowlists().UpdateDevHarborEgressAllowlist(ctx, harborID uuid.UUID, name string, createOrUpdateEgressAllowlistRequest CreateOrUpdateEgressAllowlistRequest) (*EgressAllowlistResponse, error)` | `PUT /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | [`EgressAllowlistResponse`](egress_allowlist_response.go) |
-| `client.DevWorkstationsEgressAllowlists().DeleteDevHarborEgressAllowlist(ctx, harborID uuid.UUID, name string) error` | `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | nothing |
-
 ## Dev workstations egress flows
 
 [`client.DevWorkstationsEgressFlows()`](dev_workstations_egress_flows.go)
@@ -1218,6 +1251,55 @@ in the `hyperfluid` package.
 | `client.DomainVerifications().RotateTokenOrganizationDomain(ctx, organizationID uuid.UUID, id uuid.UUID) (*DomainVerificationResponse, error)` | `POST /api/v1/organizations/{organization_id}/domains/{id}/rotate-token` | [`DomainVerificationResponse`](domain_verification_response.go) |
 | `client.DomainVerifications().VerifyNowOrganizationDomain(ctx, organizationID uuid.UUID, id uuid.UUID) (*DomainVerificationResponse, error)` | `POST /api/v1/organizations/{organization_id}/domains/{id}/verify-now` | [`DomainVerificationResponse`](domain_verification_response.go) |
 
+## Egress
+
+[`client.Egress()`](egress.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.Egress().GetOrganizationEgress(ctx, organizationID uuid.UUID) (*OrganizationEgressResponse, error)` | `GET /api/v1/organizations/{organization_id}/egress` | [`OrganizationEgressResponse`](organization_egress_response.go) |
+| `client.Egress().SetOrganizationEgress(ctx, organizationID uuid.UUID, setOrganizationEgressRequest SetOrganizationEgressRequest) (*OrganizationEgressResponse, error)` | `PUT /api/v1/organizations/{organization_id}/egress` | [`OrganizationEgressResponse`](organization_egress_response.go) |
+| `client.Egress().RetrieveExplain(ctx, organizationID uuid.UUID, options *EgressRetrieveExplainOptions) (*ExplainEgressResponse, error)` | `GET /api/v1/organizations/{organization_id}/egress/explain` | [`ExplainEgressResponse`](explain_egress_response.go) |
+| `client.Egress().RetrieveMode(ctx, organizationID uuid.UUID) (*EgressModeResponse, error)` | `GET /api/v1/organizations/{organization_id}/egress/mode` | [`EgressModeResponse`](egress_mode_response.go) |
+| `client.Egress().AcceptOffer(ctx, organizationID uuid.UUID, platformRule string, acceptEgressOfferRequest AcceptEgressOfferRequest) (*OrganizationEgressResponse, error)` | `POST /api/v1/organizations/{organization_id}/egress/offers/{platform_rule}/accept` | [`OrganizationEgressResponse`](organization_egress_response.go) |
+| `client.Egress().GetHarborEgress(ctx, organizationID uuid.UUID, harborID uuid.UUID) (*HarborEgressResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress` | [`HarborEgressResponse`](harbor_egress_response.go) |
+| `client.Egress().SetHarborEgress(ctx, organizationID uuid.UUID, harborID uuid.UUID, setHarborEgressRequest SetHarborEgressRequest) (*HarborEgressResponse, error)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress` | [`HarborEgressResponse`](harbor_egress_response.go) |
+| `client.Egress().ListDropped(ctx, organizationID uuid.UUID, harborID uuid.UUID, options *EgressListDroppedOptions) ([]DroppedDestinationDto, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/dropped` | [`DroppedDestinationDto`](dropped_destination_dto.go) list |
+| `client.Egress().ListManagers(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]EgressManagerDto, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/managers` | [`EgressManagerDto`](egress_manager_dto.go) list |
+
+### Egress lists
+
+[`client.Egress().Lists()`](egress_lists.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.Egress().Lists().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]EgressListDto, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists` | [`EgressListDto`](egress_list_dto.go) list |
+| `client.Egress().Lists().Create(ctx, organizationID uuid.UUID, harborID uuid.UUID, createEgressListRequest CreateEgressListRequest) (*EgressListDto, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists` | [`EgressListDto`](egress_list_dto.go) |
+| `client.Egress().Lists().Retrieve(ctx, organizationID uuid.UUID, harborID uuid.UUID, listName string) (*EgressListDto, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | [`EgressListDto`](egress_list_dto.go) |
+| `client.Egress().Lists().Update(ctx, organizationID uuid.UUID, harborID uuid.UUID, listName string, updateEgressListRequest UpdateEgressListRequest) (*EgressListDto, error)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | [`EgressListDto`](egress_list_dto.go) |
+| `client.Egress().Lists().Delete(ctx, organizationID uuid.UUID, harborID uuid.UUID, listName string) error` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | nothing |
+| `client.Egress().Lists().RetrieveImpact(ctx, organizationID uuid.UUID, harborID uuid.UUID, listName string) (*EgressListImpactResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/impact` | [`EgressListImpactResponse`](egress_list_impact_response.go) |
+
+#### Egress lists items
+
+[`client.Egress().Lists().Items()`](egress_lists_items.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.Egress().Lists().Items().Create(ctx, organizationID uuid.UUID, harborID uuid.UUID, listName string, addEgressItemRequest AddEgressItemRequest) (*EgressItemDto, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/items` | [`EgressItemDto`](egress_item_dto.go) |
+| `client.Egress().Lists().Items().Delete(ctx, organizationID uuid.UUID, harborID uuid.UUID, listName string, itemKey string) error` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/items/{item_key}` | nothing |
+
+### Egress reviews
+
+[`client.Egress().Reviews()`](egress_reviews.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.Egress().Reviews().List(ctx, organizationID uuid.UUID, options *EgressReviewsListOptions) ([]EgressReviewItemDto, error)` | `GET /api/v1/organizations/{organization_id}/egress/reviews` | [`EgressReviewItemDto`](egress_review_item_dto.go) list |
+| `client.Egress().Reviews().Accept(ctx, organizationID uuid.UUID, harborID uuid.UUID, listName string, itemKey string, acceptEgressItemRequest AcceptEgressItemRequest) (*EgressItemDto, error)` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/accept` | [`EgressItemDto`](egress_item_dto.go) |
+| `client.Egress().Reviews().Escalate(ctx, organizationID uuid.UUID, harborID uuid.UUID, listName string, itemKey string, escalateEgressItemRequest EscalateEgressItemRequest) (*EgressItemDto, error)` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/escalate` | [`EgressItemDto`](egress_item_dto.go) |
+| `client.Egress().Reviews().Refuse(ctx, organizationID uuid.UUID, harborID uuid.UUID, listName string, itemKey string, refuseEgressItemRequest RefuseEgressItemRequest) (*EgressItemDto, error)` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/refuse` | [`EgressItemDto`](egress_item_dto.go) |
+
 ## Faker create schema
 
 [`client.FakerCreateSchema()`](faker_create_schema.go)
@@ -1313,6 +1395,73 @@ in the `hyperfluid` package.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.FakerUpdateTable().UpdateDataContainerFakerTable(ctx, dataContainerID uuid.UUID, tableID uuid.UUID, updateFakerTableRequest UpdateFakerTableRequest) (*FakerTableOverview, error)` | `PUT /api/v1/data-containers/faker/{data_container_id}/tables/{table_id}` | [`FakerTableOverview`](faker_table_overview.go) |
+
+## Flink artifacts
+
+[`client.FlinkArtifacts()`](flink_artifacts.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.FlinkArtifacts().Delete(ctx, artifactID uuid.UUID) error` | `DELETE /api/v1/flink-artifacts/{artifact_id}` | nothing |
+| `client.FlinkArtifacts().List(ctx, orgID uuid.UUID, harborID uuid.UUID, options *FlinkArtifactsListOptions) (*FlinkArtifactsListPage, error)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-artifacts` | [`FlinkArtifactsPage`](flink_artifacts_page.go) page of [`FlinkArtifactResponse`](flink_artifact_response.go) |
+| `client.FlinkArtifacts().ListAutoPaging(ctx, orgID uuid.UUID, harborID uuid.UUID, options *FlinkArtifactsListOptions) *AutoPager[FlinkArtifactResponse]` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-artifacts` | every [`FlinkArtifactResponse`](flink_artifact_response.go) |
+| `client.FlinkArtifacts().Upload(ctx, orgID uuid.UUID, harborID uuid.UUID, body FlinkArtifactsUploadBody) (*FlinkArtifactResponse, error)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-artifacts` | [`FlinkArtifactResponse`](flink_artifact_response.go) |
+
+## Flink deployments
+
+[`client.FlinkDeployments()`](flink_deployments.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.FlinkDeployments().Retrieve(ctx, deploymentID uuid.UUID) (*FlinkHfDeploymentResponse, error)` | `GET /api/v1/flink-deployments/{deployment_id}` | [`FlinkHfDeploymentResponse`](flink_hf_deployment_response.go) |
+| `client.FlinkDeployments().Delete(ctx, deploymentID uuid.UUID) error` | `DELETE /api/v1/flink-deployments/{deployment_id}` | nothing |
+| `client.FlinkDeployments().Update(ctx, deploymentID uuid.UUID, updateFlinkHfDeploymentRequest UpdateFlinkHfDeploymentRequest) (*FlinkHfDeploymentResponse, error)` | `PATCH /api/v1/flink-deployments/{deployment_id}` | [`FlinkHfDeploymentResponse`](flink_hf_deployment_response.go) |
+| `client.FlinkDeployments().CreateAction(ctx, deploymentID uuid.UUID, flinkDeploymentActionRequest FlinkDeploymentActionRequest) (*FlinkHfDeploymentResponse, error)` | `POST /api/v1/flink-deployments/{deployment_id}/actions` | [`FlinkHfDeploymentResponse`](flink_hf_deployment_response.go) |
+| `client.FlinkDeployments().List(ctx, orgID uuid.UUID, harborID uuid.UUID, options *FlinkDeploymentsListOptions) (*FlinkDeploymentsListPage, error)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-deployments` | [`FlinkHfDeploymentsPage`](flink_hf_deployments_page.go) page of [`FlinkHfDeploymentResponse`](flink_hf_deployment_response.go) |
+| `client.FlinkDeployments().ListAutoPaging(ctx, orgID uuid.UUID, harborID uuid.UUID, options *FlinkDeploymentsListOptions) *AutoPager[FlinkHfDeploymentResponse]` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-deployments` | every [`FlinkHfDeploymentResponse`](flink_hf_deployment_response.go) |
+| `client.FlinkDeployments().Create(ctx, orgID uuid.UUID, harborID uuid.UUID, createFlinkHfDeploymentRequest CreateFlinkHfDeploymentRequest) (*FlinkHfDeploymentResponse, error)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-deployments` | [`FlinkHfDeploymentResponse`](flink_hf_deployment_response.go) |
+
+## Flink jobs
+
+[`client.FlinkJobs()`](flink_jobs.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.FlinkJobs().RetrieveFlinkDeploymentJob(ctx, deploymentID uuid.UUID) (*FlinkJobResponse, error)` | `GET /api/v1/flink-deployments/{deployment_id}/job` | [`FlinkJobResponse`](flink_job_response.go) |
+| `client.FlinkJobs().ListFlinkDeploymentJobCheckpoints(ctx, deploymentID uuid.UUID) (*FlinkCheckpointsResponse, error)` | `GET /api/v1/flink-deployments/{deployment_id}/job/checkpoints` | [`FlinkCheckpointsResponse`](flink_checkpoints_response.go) |
+| `client.FlinkJobs().RetrieveFlinkDeploymentJobGraph(ctx, deploymentID uuid.UUID) (*FlinkJobGraph, error)` | `GET /api/v1/flink-deployments/{deployment_id}/job/graph` | [`FlinkJobGraph`](flink_job_graph.go) |
+
+## Flink savepoints
+
+[`client.FlinkSavepoints()`](flink_savepoints.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.FlinkSavepoints().RestoreFlinkDeployment(ctx, deploymentID uuid.UUID, restoreFlinkHfDeploymentRequest RestoreFlinkHfDeploymentRequest) (*FlinkHfDeploymentResponse, error)` | `POST /api/v1/flink-deployments/{deployment_id}/restore` | [`FlinkHfDeploymentResponse`](flink_hf_deployment_response.go) |
+| `client.FlinkSavepoints().ListFlinkDeploymentSavepoints(ctx, deploymentID uuid.UUID, options *FlinkSavepointsListFlinkDeploymentSavepointsOptions) (*FlinkSavepointsListFlinkDeploymentSavepointsPage, error)` | `GET /api/v1/flink-deployments/{deployment_id}/savepoints` | [`FlinkHfSavepointsPage`](flink_hf_savepoints_page.go) page of [`FlinkHfSavepointResponse`](flink_hf_savepoint_response.go) |
+| `client.FlinkSavepoints().ListFlinkDeploymentSavepointsAutoPaging(ctx, deploymentID uuid.UUID, options *FlinkSavepointsListFlinkDeploymentSavepointsOptions) *AutoPager[FlinkHfSavepointResponse]` | `GET /api/v1/flink-deployments/{deployment_id}/savepoints` | every [`FlinkHfSavepointResponse`](flink_hf_savepoint_response.go) |
+| `client.FlinkSavepoints().CreateFlinkDeploymentSavepoint(ctx, deploymentID uuid.UUID, triggerFlinkHfSavepointRequest TriggerFlinkHfSavepointRequest) (*FlinkHfSavepointResponse, error)` | `POST /api/v1/flink-deployments/{deployment_id}/savepoints` | [`FlinkHfSavepointResponse`](flink_hf_savepoint_response.go) |
+| `client.FlinkSavepoints().Delete(ctx, savepointID uuid.UUID) error` | `DELETE /api/v1/flink-savepoints/{savepoint_id}` | nothing |
+
+## Flink sql
+
+[`client.FlinkSQL()`](flink_sql.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.FlinkSQL().ListFlinkDeploymentSQLCatalogs(ctx, deploymentID uuid.UUID) (*FlinkSQLCatalogsResponse, error)` | `GET /api/v1/flink-deployments/{deployment_id}/sql/catalogs` | [`FlinkSQLCatalogsResponse`](flink_sql_catalogs_response.go) |
+| `client.FlinkSQL().SQLDeployFlinkDeployment(ctx, deploymentID uuid.UUID, deployFlinkSQLJobRequest DeployFlinkSQLJobRequest) (*FlinkHfDeploymentResponse, error)` | `POST /api/v1/flink-deployments/{deployment_id}/sql/deploy` | [`FlinkHfDeploymentResponse`](flink_hf_deployment_response.go) |
+
+### Flink sql sessions
+
+[`client.FlinkSQL().Sessions()`](flink_sql_sessions.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.FlinkSQL().Sessions().Create(ctx, deploymentID uuid.UUID) (*OpenFlinkSQLSessionResponse, error)` | `POST /api/v1/flink-deployments/{deployment_id}/sql/sessions` | [`OpenFlinkSQLSessionResponse`](open_flink_sql_session_response.go) |
+| `client.FlinkSQL().Sessions().Close(ctx, deploymentID uuid.UUID, sessionID uuid.UUID) error` | `DELETE /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}` | nothing |
+| `client.FlinkSQL().Sessions().ListOperationResults(ctx, deploymentID uuid.UUID, sessionID uuid.UUID, operationID uuid.UUID, options *FlinkSQLSessionsListOperationResultsOptions) (*FlinkSQLResultsResponse, error)` | `GET /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}/operations/{operation_id}/results` | [`FlinkSQLResultsResponse`](flink_sql_results_response.go) |
+| `client.FlinkSQL().Sessions().CreateStatement(ctx, deploymentID uuid.UUID, sessionID uuid.UUID, executeFlinkSQLStatementRequest ExecuteFlinkSQLStatementRequest) (*ExecuteFlinkSQLStatementResponse, error)` | `POST /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}/statements` | [`ExecuteFlinkSQLStatementResponse`](execute_flink_sql_statement_response.go) |
 
 ## Forgejo runners
 
@@ -1464,7 +1613,7 @@ in the `hyperfluid` package.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.HfKeyValueCaches().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]HfKeyValueCacheResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](hf_key_value_cache_response.go) list |
+| `client.HfKeyValueCaches().List(ctx, organizationID uuid.UUID, harborID uuid.UUID, options *HfKeyValueCachesListOptions) ([]HfKeyValueCacheResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](hf_key_value_cache_response.go) list |
 | `client.HfKeyValueCaches().CreateCrd(ctx, organizationID uuid.UUID, harborID uuid.UUID, createHfKeyValueCacheCrdRequestBody CreateHfKeyValueCacheCrdRequestBody) (*HfKeyValueCacheResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](hf_key_value_cache_response.go) |
 | `client.HfKeyValueCaches().Retrieve(ctx, organizationID uuid.UUID, cacheID uuid.UUID) (*HfKeyValueCacheResponse, error)` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}` | [`HfKeyValueCacheResponse`](hf_key_value_cache_response.go) |
 | `client.HfKeyValueCaches().RetrieveCrd(ctx, organizationID uuid.UUID, cacheID uuid.UUID) (*HfKeyValueCacheCrdSpecResponse, error)` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | [`HfKeyValueCacheCrdSpecResponse`](hf_key_value_cache_crd_spec_response.go) |
@@ -1477,7 +1626,7 @@ in the `hyperfluid` package.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.HfRabbitMqs().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]HfRabbitMqResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs` | [`HfRabbitMqResponse`](hf_rabbit_mq_response.go) list |
+| `client.HfRabbitMqs().List(ctx, organizationID uuid.UUID, harborID uuid.UUID, options *HfRabbitMqsListOptions) ([]HfRabbitMqResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs` | [`HfRabbitMqResponse`](hf_rabbit_mq_response.go) list |
 | `client.HfRabbitMqs().CreateCrd(ctx, organizationID uuid.UUID, harborID uuid.UUID, createHfRabbitMqCrdRequestBody CreateHfRabbitMqCrdRequestBody) (*HfRabbitMqResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs/crd` | [`HfRabbitMqResponse`](hf_rabbit_mq_response.go) |
 | `client.HfRabbitMqs().Retrieve(ctx, organizationID uuid.UUID, rabbitmqID uuid.UUID) (*HfRabbitMqResponse, error)` | `GET /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}` | [`HfRabbitMqResponse`](hf_rabbit_mq_response.go) |
 | `client.HfRabbitMqs().RetrieveCrd(ctx, organizationID uuid.UUID, rabbitmqID uuid.UUID) (*HfRabbitMqCrdSpecResponse, error)` | `GET /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/crd` | [`HfRabbitMqCrdSpecResponse`](hf_rabbit_mq_crd_spec_response.go) |
@@ -1491,7 +1640,7 @@ in the `hyperfluid` package.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.IcebergCreateIcebergDataContainer().CreateIcebergDataContainer(ctx, createIcebergDataContainerRequestBody CreateIcebergDataContainerRequestBody) (*DataContainerOverview, error)` | `POST /api/v1/data-containers/iceberg` | [`DataContainerOverview`](data_container_overview.go) |
+| `client.IcebergCreateIcebergDataContainer().CreateIcebergDataContainer(ctx, createIcebergDataContainerRequestBody CreateIcebergDataContainerRequestBody) (*DataContainerOverview, error)` (deprecated) | `POST /api/v1/data-containers/iceberg` | [`DataContainerOverview`](data_container_overview.go) |
 
 ## Iceberg create schema
 
@@ -1628,6 +1777,105 @@ in the `hyperfluid` package.
 | `client.Inventory().RetrieveOrganizationOverview(ctx, organizationID uuid.UUID, options *InventoryRetrieveOrganizationOverviewOptions) (*OrgHomeResponse, error)` | `GET /api/v1/organizations/{organization_id}/overview` | [`OrgHomeResponse`](org_home_response.go) |
 | `client.Inventory().ListOrganizationResources(ctx, organizationID uuid.UUID, options *InventoryListOrganizationResourcesOptions) (*OrgResourcesResponse, error)` | `GET /api/v1/organizations/{organization_id}/resources` | [`OrgResourcesResponse`](org_resources_response.go) |
 
+## Kafka accesses
+
+[`client.KafkaAccesses()`](kafka_accesses.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.KafkaAccesses().Retrieve(ctx, accessID uuid.UUID) (*KafkaHfAccessResponse, error)` | `GET /api/v1/kafka-accesses/{access_id}` | [`KafkaHfAccessResponse`](kafka_hf_access_response.go) |
+| `client.KafkaAccesses().Delete(ctx, accessID uuid.UUID) error` | `DELETE /api/v1/kafka-accesses/{access_id}` | nothing |
+| `client.KafkaAccesses().Update(ctx, accessID uuid.UUID, updateKafkaHfAccessRequest UpdateKafkaHfAccessRequest) (*KafkaHfAccessResponse, error)` | `PATCH /api/v1/kafka-accesses/{access_id}` | [`KafkaHfAccessResponse`](kafka_hf_access_response.go) |
+| `client.KafkaAccesses().ListKafkaServiceAccesses(ctx, kafkaServiceID uuid.UUID, options *KafkaAccessesListKafkaServiceAccessesOptions) (*KafkaAccessesListKafkaServiceAccessesPage, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/accesses` | [`KafkaHfAccessesPage`](kafka_hf_accesses_page.go) page of [`KafkaHfAccessResponse`](kafka_hf_access_response.go) |
+| `client.KafkaAccesses().ListKafkaServiceAccessesAutoPaging(ctx, kafkaServiceID uuid.UUID, options *KafkaAccessesListKafkaServiceAccessesOptions) *AutoPager[KafkaHfAccessResponse]` | `GET /api/v1/kafka-services/{kafka_service_id}/accesses` | every [`KafkaHfAccessResponse`](kafka_hf_access_response.go) |
+| `client.KafkaAccesses().CreateKafkaServiceAccess(ctx, kafkaServiceID uuid.UUID, createKafkaHfAccessRequest CreateKafkaHfAccessRequest) (*KafkaHfAccessResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/accesses` | [`KafkaHfAccessResponse`](kafka_hf_access_response.go) |
+
+## Kafka clients
+
+[`client.KafkaClients()`](kafka_clients.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.KafkaClients().Retrieve(ctx, clientID uuid.UUID) (*KafkaHfClientResponse, error)` | `GET /api/v1/kafka-clients/{client_id}` | [`KafkaHfClientResponse`](kafka_hf_client_response.go) |
+| `client.KafkaClients().Delete(ctx, clientID uuid.UUID) error` | `DELETE /api/v1/kafka-clients/{client_id}` | nothing |
+| `client.KafkaClients().Update(ctx, clientID uuid.UUID, updateKafkaHfClientRequest UpdateKafkaHfClientRequest) (*KafkaHfClientResponse, error)` | `PATCH /api/v1/kafka-clients/{client_id}` | [`KafkaHfClientResponse`](kafka_hf_client_response.go) |
+| `client.KafkaClients().RetrieveConnectionInfo(ctx, clientID uuid.UUID) (*KafkaClientConnectionInfo, error)` | `GET /api/v1/kafka-clients/{client_id}/connection-info` | [`KafkaClientConnectionInfo`](kafka_client_connection_info.go) |
+| `client.KafkaClients().ListKafkaServiceClients(ctx, kafkaServiceID uuid.UUID, options *KafkaClientsListKafkaServiceClientsOptions) (*KafkaClientsListKafkaServiceClientsPage, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/clients` | [`KafkaHfClientsPage`](kafka_hf_clients_page.go) page of [`KafkaHfClientResponse`](kafka_hf_client_response.go) |
+| `client.KafkaClients().ListKafkaServiceClientsAutoPaging(ctx, kafkaServiceID uuid.UUID, options *KafkaClientsListKafkaServiceClientsOptions) *AutoPager[KafkaHfClientResponse]` | `GET /api/v1/kafka-services/{kafka_service_id}/clients` | every [`KafkaHfClientResponse`](kafka_hf_client_response.go) |
+| `client.KafkaClients().CreateKafkaServiceClient(ctx, kafkaServiceID uuid.UUID, createKafkaHfClientRequest CreateKafkaHfClientRequest) (*KafkaHfClientResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/clients` | [`KafkaHfClientResponse`](kafka_hf_client_response.go) |
+
+### Kafka clients secret
+
+[`client.KafkaClients().Secret()`](kafka_clients_secret.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.KafkaClients().Secret().Reveal(ctx, clientID uuid.UUID) (*KafkaHfClientSecretResponse, error)` | `POST /api/v1/kafka-clients/{client_id}/secret/reveal` | [`KafkaHfClientSecretResponse`](kafka_hf_client_secret_response.go) |
+| `client.KafkaClients().Secret().Rotate(ctx, clientID uuid.UUID) error` | `POST /api/v1/kafka-clients/{client_id}/secret/rotate` | nothing |
+
+## Kafka consumer groups
+
+[`client.KafkaConsumerGroups()`](kafka_consumer_groups.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.KafkaConsumerGroups().ListKafkaServiceConsumerGroups(ctx, kafkaServiceID uuid.UUID, options *KafkaConsumerGroupsListKafkaServiceConsumerGroupsOptions) (*KafkaConsumerGroupsListKafkaServiceConsumerGroupsPage, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/consumer-groups` | [`KafkaConsumerGroupsPage`](kafka_consumer_groups_page.go) page of [`KafkaConsumerGroupSummary`](kafka_consumer_group_summary.go) |
+| `client.KafkaConsumerGroups().ListKafkaServiceConsumerGroupsAutoPaging(ctx, kafkaServiceID uuid.UUID, options *KafkaConsumerGroupsListKafkaServiceConsumerGroupsOptions) *AutoPager[KafkaConsumerGroupSummary]` | `GET /api/v1/kafka-services/{kafka_service_id}/consumer-groups` | every [`KafkaConsumerGroupSummary`](kafka_consumer_group_summary.go) |
+| `client.KafkaConsumerGroups().RetrieveKafkaServiceConsumerGroup(ctx, kafkaServiceID uuid.UUID, groupID string) (*KafkaConsumerGroupDetail, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}` | [`KafkaConsumerGroupDetail`](kafka_consumer_group_detail.go) |
+| `client.KafkaConsumerGroups().DeleteKafkaServiceConsumerGroup(ctx, kafkaServiceID uuid.UUID, groupID string) error` | `DELETE /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}` | nothing |
+| `client.KafkaConsumerGroups().OffsetsResetKafkaServiceConsumerGroup(ctx, kafkaServiceID uuid.UUID, groupID string, resetKafkaConsumerGroupOffsetsRequest ResetKafkaConsumerGroupOffsetsRequest) (*ResetKafkaConsumerGroupOffsetsResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}/offsets/reset` | [`ResetKafkaConsumerGroupOffsetsResponse`](reset_kafka_consumer_group_offsets_response.go) |
+
+## Kafka messages
+
+[`client.KafkaMessages()`](kafka_messages.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.KafkaMessages().ListKafkaServiceLiveTopicMessages(ctx, kafkaServiceID uuid.UUID, topicName string, from KafkaReadFrom, options *KafkaMessagesListKafkaServiceLiveTopicMessagesOptions) (*KafkaMessagesListKafkaServiceLiveTopicMessagesPage, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/messages` | [`KafkaMessagesPage`](kafka_messages_page.go) page of [`KafkaMessage`](kafka_message.go) |
+| `client.KafkaMessages().ListKafkaServiceLiveTopicMessagesAutoPaging(ctx, kafkaServiceID uuid.UUID, topicName string, from KafkaReadFrom, options *KafkaMessagesListKafkaServiceLiveTopicMessagesOptions) *AutoPager[KafkaMessage]` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/messages` | every [`KafkaMessage`](kafka_message.go) |
+| `client.KafkaMessages().CreateKafkaServiceLiveTopicMessage(ctx, kafkaServiceID uuid.UUID, topicName string, produceKafkaMessageRequest ProduceKafkaMessageRequest) (*ProduceKafkaMessageResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/messages` | [`ProduceKafkaMessageResponse`](produce_kafka_message_response.go) |
+
+## Kafka replication
+
+[`client.KafkaReplication()`](kafka_replication.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.KafkaReplication().Retrieve(ctx, replicationID uuid.UUID) (*KafkaHfReplicationResponse, error)` | `GET /api/v1/kafka-replications/{replication_id}` | [`KafkaHfReplicationResponse`](kafka_hf_replication_response.go) |
+| `client.KafkaReplication().Delete(ctx, replicationID uuid.UUID) error` | `DELETE /api/v1/kafka-replications/{replication_id}` | nothing |
+| `client.KafkaReplication().Update(ctx, replicationID uuid.UUID, updateKafkaHfReplicationRequest UpdateKafkaHfReplicationRequest) (*KafkaHfReplicationResponse, error)` | `PATCH /api/v1/kafka-replications/{replication_id}` | [`KafkaHfReplicationResponse`](kafka_hf_replication_response.go) |
+| `client.KafkaReplication().List(ctx, orgID uuid.UUID, harborID uuid.UUID, options *KafkaReplicationListOptions) (*KafkaReplicationListPage, error)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-replications` | [`KafkaHfReplicationsPage`](kafka_hf_replications_page.go) page of [`KafkaHfReplicationResponse`](kafka_hf_replication_response.go) |
+| `client.KafkaReplication().ListAutoPaging(ctx, orgID uuid.UUID, harborID uuid.UUID, options *KafkaReplicationListOptions) *AutoPager[KafkaHfReplicationResponse]` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-replications` | every [`KafkaHfReplicationResponse`](kafka_hf_replication_response.go) |
+| `client.KafkaReplication().Create(ctx, orgID uuid.UUID, harborID uuid.UUID, createKafkaHfReplicationRequest CreateKafkaHfReplicationRequest) (*KafkaHfReplicationResponse, error)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-replications` | [`KafkaHfReplicationResponse`](kafka_hf_replication_response.go) |
+
+## Kafka schemas
+
+[`client.KafkaSchemas()`](kafka_schemas.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.KafkaSchemas().ListKafkaServiceLiveTopicSchemas(ctx, kafkaServiceID uuid.UUID, topicName string) (*KafkaTopicSchemasResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/schemas` | [`KafkaTopicSchemasResponse`](kafka_topic_schemas_response.go) |
+
+### Kafka schemas schemas
+
+[`client.KafkaSchemas().Schemas()`](kafka_schemas_schemas.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Kafka schemas schemas subjects
+
+[`client.KafkaSchemas().Schemas().Subjects()`](kafka_schemas_schemas_subjects.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.KafkaSchemas().Schemas().Subjects().List(ctx, kafkaServiceID uuid.UUID) (*KafkaSchemaSubjectsResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects` | [`KafkaSchemaSubjectsResponse`](kafka_schema_subjects_response.go) |
+| `client.KafkaSchemas().Schemas().Subjects().UpdateCompatibility(ctx, kafkaServiceID uuid.UUID, subject string, setKafkaSchemaCompatibilityRequest SetKafkaSchemaCompatibilityRequest) (*KafkaSchemaCompatibilityResponse, error)` | `PUT /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/compatibility` | [`KafkaSchemaCompatibilityResponse`](kafka_schema_compatibility_response.go) |
+| `client.KafkaSchemas().Schemas().Subjects().CheckKafkaCompatibility(ctx, kafkaServiceID uuid.UUID, subject string, checkKafkaSchemaCompatibilityRequest CheckKafkaSchemaCompatibilityRequest) (*KafkaSchemaCompatibilityCheckResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/compatibility-check` | [`KafkaSchemaCompatibilityCheckResponse`](kafka_schema_compatibility_check_response.go) |
+| `client.KafkaSchemas().Schemas().Subjects().ListVersions(ctx, kafkaServiceID uuid.UUID, subject string) (*KafkaSchemaVersionsResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions` | [`KafkaSchemaVersionsResponse`](kafka_schema_versions_response.go) |
+| `client.KafkaSchemas().Schemas().Subjects().CreateVersion(ctx, kafkaServiceID uuid.UUID, subject string, registerKafkaSchemaRequest RegisterKafkaSchemaRequest) (*RegisterKafkaSchemaResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions` | [`RegisterKafkaSchemaResponse`](register_kafka_schema_response.go) |
+| `client.KafkaSchemas().Schemas().Subjects().RetrieveVersion(ctx, kafkaServiceID uuid.UUID, subject string, version string) (*KafkaSchemaResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions/{version}` | [`KafkaSchemaResponse`](kafka_schema_response.go) |
+
 ## Kafka services
 
 [`client.KafkaServices()`](kafka_services.go)
@@ -1637,11 +1885,23 @@ in the `hyperfluid` package.
 | `client.KafkaServices().Retrieve(ctx, kafkaServiceID uuid.UUID) (*KafkaHfServiceResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}` | [`KafkaHfServiceResponse`](kafka_hf_service_response.go) |
 | `client.KafkaServices().DeleteKafkaHfService(ctx, kafkaServiceID uuid.UUID) error` | `DELETE /api/v1/kafka-services/{kafka_service_id}` | nothing |
 | `client.KafkaServices().Update(ctx, kafkaServiceID uuid.UUID, updateKafkaHfServiceRequest UpdateKafkaHfServiceRequest) (*KafkaHfServiceResponse, error)` | `PATCH /api/v1/kafka-services/{kafka_service_id}` | [`KafkaHfServiceResponse`](kafka_hf_service_response.go) |
-| `client.KafkaServices().RetrieveLastBundle(ctx, kafkaServiceID uuid.UUID) (*BinaryResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/last-bundle` | streamed bytes |
-| `client.KafkaServices().RetrieveMetadata(ctx, kafkaServiceID uuid.UUID) (*KafkaMetadata, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/metadata` | [`KafkaMetadata`](kafka_metadata.go) |
-| `client.KafkaServices().List(ctx, orgID uuid.UUID, harborID uuid.UUID, options *KafkaServicesListOptions) ([]KafkaHfServiceResponse, error)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServiceResponse`](kafka_hf_service_response.go) list |
+| `client.KafkaServices().RetrieveClusterCa(ctx, kafkaServiceID uuid.UUID) (*KafkaClusterCaResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca` | [`KafkaClusterCaResponse`](kafka_cluster_ca_response.go) |
+| `client.KafkaServices().RetrieveMetadata(ctx, kafkaServiceID uuid.UUID) (*KafkaMetadata, error)` (deprecated) | `GET /api/v1/kafka-services/{kafka_service_id}/metadata` | [`KafkaMetadata`](kafka_metadata.go) |
+| `client.KafkaServices().NodePoolMigration(ctx, kafkaServiceID uuid.UUID) (*KafkaNodePoolMigrationResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration` | [`KafkaNodePoolMigrationResponse`](kafka_node_pool_migration_response.go) |
+| `client.KafkaServices().List(ctx, orgID uuid.UUID, harborID uuid.UUID, options *KafkaServicesListOptions) (*KafkaServicesListPage, error)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServicesPage`](kafka_hf_services_page.go) page of [`KafkaHfServiceResponse`](kafka_hf_service_response.go) |
+| `client.KafkaServices().ListAutoPaging(ctx, orgID uuid.UUID, harborID uuid.UUID, options *KafkaServicesListOptions) *AutoPager[KafkaHfServiceResponse]` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | every [`KafkaHfServiceResponse`](kafka_hf_service_response.go) |
 | `client.KafkaServices().Create(ctx, orgID uuid.UUID, harborID uuid.UUID, createKafkaHfServiceRequest CreateKafkaHfServiceRequest) (*KafkaHfServiceResponse, error)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServiceResponse`](kafka_hf_service_response.go) |
 | `client.KafkaServices().DeleteKafkaHfServiceByHarbor(ctx, orgID uuid.UUID, harborID uuid.UUID, kafkaServiceID uuid.UUID) error` | `DELETE /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services/{kafka_service_id}` | nothing |
+
+### Kafka services rebalance
+
+[`client.KafkaServices().Rebalance()`](kafka_services_rebalance.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.KafkaServices().Rebalance().Retrieve(ctx, kafkaServiceID uuid.UUID) (*KafkaRebalanceResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/rebalance` | [`KafkaRebalanceResponse`](kafka_rebalance_response.go) |
+| `client.KafkaServices().Rebalance().Create(ctx, kafkaServiceID uuid.UUID) (*KafkaRebalanceResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/rebalance` | [`KafkaRebalanceResponse`](kafka_rebalance_response.go) |
+| `client.KafkaServices().Rebalance().Approve(ctx, kafkaServiceID uuid.UUID, approveKafkaRebalanceRequest ApproveKafkaRebalanceRequest) (*KafkaRebalanceResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/rebalance/approve` | [`KafkaRebalanceResponse`](kafka_rebalance_response.go) |
 
 ## Kafka topics
 
@@ -1649,11 +1909,30 @@ in the `hyperfluid` package.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.KafkaTopics().ListKafkaServiceTopics(ctx, kafkaServiceID uuid.UUID, options *KafkaTopicsListKafkaServiceTopicsOptions) ([]KafkaHfTopicResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](kafka_hf_topic_response.go) list |
-| `client.KafkaTopics().CreateKafkaServiceTopic(ctx, kafkaServiceID uuid.UUID, createKafkaHfTopicRequest CreateKafkaHfTopicRequest) (*KafkaHfTopicResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](kafka_hf_topic_response.go) |
-| `client.KafkaTopics().RetrieveKafkaServiceTopic(ctx, kafkaServiceID uuid.UUID, topicID uuid.UUID) (*KafkaHfTopicResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](kafka_hf_topic_response.go) |
-| `client.KafkaTopics().DeleteKafkaServiceTopic(ctx, kafkaServiceID uuid.UUID, topicID uuid.UUID) error` | `DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | nothing |
-| `client.KafkaTopics().UpdateKafkaServiceTopic(ctx, kafkaServiceID uuid.UUID, topicID uuid.UUID, updateKafkaHfTopicRequest UpdateKafkaHfTopicRequest) (*KafkaHfTopicResponse, error)` | `PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](kafka_hf_topic_response.go) |
+| `client.KafkaTopics().RetrieveKafkaServiceBroker(ctx, kafkaServiceID uuid.UUID) (*KafkaBrokerOverview, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/broker` | [`KafkaBrokerOverview`](kafka_broker_overview.go) |
+
+### Kafka topics live topics
+
+[`client.KafkaTopics().LiveTopics()`](kafka_topics_live_topics.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.KafkaTopics().LiveTopics().List(ctx, kafkaServiceID uuid.UUID, options *KafkaTopicsLiveTopicsListOptions) (*KafkaTopicsLiveTopicsListPage, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics` | [`KafkaLiveTopicsPage`](kafka_live_topics_page.go) page of [`KafkaLiveTopic`](kafka_live_topic.go) |
+| `client.KafkaTopics().LiveTopics().ListAutoPaging(ctx, kafkaServiceID uuid.UUID, options *KafkaTopicsLiveTopicsListOptions) *AutoPager[KafkaLiveTopic]` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics` | every [`KafkaLiveTopic`](kafka_live_topic.go) |
+| `client.KafkaTopics().LiveTopics().Adopt(ctx, kafkaServiceID uuid.UUID, topicName string) (*KafkaHfTopicResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/adopt` | [`KafkaHfTopicResponse`](kafka_hf_topic_response.go) |
+| `client.KafkaTopics().LiveTopics().ListConfigs(ctx, kafkaServiceID uuid.UUID, topicName string) (*KafkaTopicConfigsResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/configs` | [`KafkaTopicConfigsResponse`](kafka_topic_configs_response.go) |
+
+### Kafka topics topics
+
+[`client.KafkaTopics().Topics()`](kafka_topics_topics.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.KafkaTopics().Topics().List(ctx, kafkaServiceID uuid.UUID, options *KafkaTopicsTopicsListOptions) ([]KafkaHfTopicResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](kafka_hf_topic_response.go) list |
+| `client.KafkaTopics().Topics().Create(ctx, kafkaServiceID uuid.UUID, createKafkaHfTopicRequest CreateKafkaHfTopicRequest) (*KafkaHfTopicResponse, error)` | `POST /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](kafka_hf_topic_response.go) |
+| `client.KafkaTopics().Topics().Retrieve(ctx, kafkaServiceID uuid.UUID, topicID uuid.UUID) (*KafkaHfTopicResponse, error)` | `GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](kafka_hf_topic_response.go) |
+| `client.KafkaTopics().Topics().Delete(ctx, kafkaServiceID uuid.UUID, topicID uuid.UUID) error` | `DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | nothing |
+| `client.KafkaTopics().Topics().Update(ctx, kafkaServiceID uuid.UUID, topicID uuid.UUID, updateKafkaHfTopicRequest UpdateKafkaHfTopicRequest) (*KafkaHfTopicResponse, error)` | `PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](kafka_hf_topic_response.go) |
 
 ## List identity providers
 
@@ -1756,7 +2035,7 @@ in the `hyperfluid` package.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.ManagedPostgreSqLs().Harbors().ManagedPostgresqls().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]ManagedPostgresqlResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](managed_postgresql_response.go) list |
+| `client.ManagedPostgreSqLs().Harbors().ManagedPostgresqls().List(ctx, organizationID uuid.UUID, harborID uuid.UUID, options *ManagedPostgreSqLsHarborsManagedPostgresqlsListOptions) ([]ManagedPostgresqlResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](managed_postgresql_response.go) list |
 | `client.ManagedPostgreSqLs().Harbors().ManagedPostgresqls().CreateCrd(ctx, organizationID uuid.UUID, harborID uuid.UUID, createManagedPostgresqlCrdRequestBody CreateManagedPostgresqlCrdRequestBody) (*ManagedPostgresqlResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](managed_postgresql_response.go) |
 
 ### Managed postgre sq ls managed postgresqls
@@ -1814,6 +2093,18 @@ in the `hyperfluid` package.
 | `client.ManagedPostgresqlBackups().ListOrganizationManagedPostgresqlBackupsAutoPaging(ctx, organizationID uuid.UUID, managedPostgresqlID uuid.UUID, options *ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions) *AutoPager[ManagedPostgresqlBackupResponse]` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups` | every [`ManagedPostgresqlBackupResponse`](managed_postgresql_backup_response.go) |
 | `client.ManagedPostgresqlBackups().CreateCrd(ctx, organizationID uuid.UUID, managedPostgresqlID uuid.UUID, createManagedPostgresqlBackupCrdRequestBody CreateManagedPostgresqlBackupCrdRequestBody) (*ManagedPostgresqlBackupResponse, error)` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd` | [`ManagedPostgresqlBackupResponse`](managed_postgresql_backup_response.go) |
 
+## Managed postgresql identity login
+
+[`client.ManagedPostgresqlIdentityLogin()`](managed_postgresql_identity_login.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ManagedPostgresqlIdentityLogin().RetrieveOrganizationManagedPostgresqlIdentityLogin(ctx, organizationID uuid.UUID, instanceID uuid.UUID) (*IdentityLoginInfo, error)` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login` | [`IdentityLoginInfo`](identity_login_info.go) |
+| `client.ManagedPostgresqlIdentityLogin().UpdateOrganizationManagedPostgresqlIdentityLoginEnrollment(ctx, organizationID uuid.UUID, instanceID uuid.UUID, enrollIdentityLoginRequest EnrollIdentityLoginRequest) (*IdentityLoginInfo, error)` | `PUT /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/enrollment` | [`IdentityLoginInfo`](identity_login_info.go) |
+| `client.ManagedPostgresqlIdentityLogin().DeleteOrganizationManagedPostgresqlIdentityLoginEnrollment(ctx, organizationID uuid.UUID, instanceID uuid.UUID) error` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/enrollment` | nothing |
+| `client.ManagedPostgresqlIdentityLogin().UpdateOrganizationManagedPostgresqlIdentityLoginPassword(ctx, organizationID uuid.UUID, instanceID uuid.UUID, issueTemporaryPasswordRequest IssueTemporaryPasswordRequest) (*IdentityLoginInfo, error)` | `PUT /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/password` | [`IdentityLoginInfo`](identity_login_info.go) |
+| `client.ManagedPostgresqlIdentityLogin().RevokeManagedPostgresqlTemporaryPassword(ctx, organizationID uuid.UUID, instanceID uuid.UUID, options *ManagedPostgresqlIdentityLoginRevokeManagedPostgresqlTemporaryPasswordOptions) error` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/password` | nothing |
+
 ## Managed postgresql imports
 
 [`client.ManagedPostgresqlImports()`](managed_postgresql_imports.go)
@@ -1868,6 +2159,9 @@ in the `hyperfluid` package.
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `client.Monitoring().ListFlinkDeploymentLogs(ctx, deploymentID uuid.UUID, options *MonitoringListFlinkDeploymentLogsOptions) (*ResourceLogsResponse, error)` | `GET /api/v1/flink-deployments/{deployment_id}/logs` | [`ResourceLogsResponse`](resource_logs_response.go) |
+| `client.Monitoring().ListFlinkDeploymentMetrics(ctx, deploymentID uuid.UUID, options *MonitoringListFlinkDeploymentMetricsOptions) (*ResourceMetricsResponse, error)` | `GET /api/v1/flink-deployments/{deployment_id}/metrics` | [`ResourceMetricsResponse`](resource_metrics_response.go) |
+| `client.Monitoring().ListKafkaReplicationMetrics(ctx, replicationID uuid.UUID, options *MonitoringListKafkaReplicationMetricsOptions) (*ResourceMetricsResponse, error)` | `GET /api/v1/kafka-replications/{replication_id}/metrics` | [`ResourceMetricsResponse`](resource_metrics_response.go) |
 | `client.Monitoring().ListAiAgentMetrics(ctx, organizationID uuid.UUID, agentID uuid.UUID, options *MonitoringListAiAgentMetricsOptions) (*ResourceMetricsResponse, error)` | `GET /api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics` | [`ResourceMetricsResponse`](resource_metrics_response.go) |
 | `client.Monitoring().ListAirflowLogs(ctx, organizationID uuid.UUID, instanceID uuid.UUID, options *MonitoringListAirflowLogsOptions) (*ResourceLogsResponse, error)` | `GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs` | [`ResourceLogsResponse`](resource_logs_response.go) |
 | `client.Monitoring().ListLogs(ctx, organizationID uuid.UUID, options *MonitoringListLogsOptions) (*ResourceLogsResponse, error)` | `GET /api/v1/organizations/{organization_id}/monitoring/logs` | [`ResourceLogsResponse`](resource_logs_response.go) |
@@ -2023,7 +2317,7 @@ in the `hyperfluid` package.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.Nextflow().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) ([]NextflowResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows` | [`NextflowResponse`](nextflow_response.go) list |
+| `client.Nextflow().List(ctx, organizationID uuid.UUID, harborID uuid.UUID, options *NextflowListOptions) ([]NextflowResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows` | [`NextflowResponse`](nextflow_response.go) list |
 | `client.Nextflow().CreateCrd(ctx, organizationID uuid.UUID, harborID uuid.UUID, createNextflowCrdRequestBody CreateNextflowCrdRequestBody) (*NextflowResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/crd` | [`NextflowResponse`](nextflow_response.go) |
 | `client.Nextflow().ListDefaults(ctx, organizationID uuid.UUID, harborID uuid.UUID) (*NextflowDefaultsResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/defaults` | [`NextflowDefaultsResponse`](nextflow_defaults_response.go) |
 | `client.Nextflow().Retrieve(ctx, organizationID uuid.UUID, nextflowID uuid.UUID) (*NextflowResponse, error)` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}` | [`NextflowResponse`](nextflow_response.go) |
@@ -2241,6 +2535,7 @@ in the `hyperfluid` package.
 | `client.Pipelines().Update(ctx, organizationID uuid.UUID, pipelineID uuid.UUID, updatePipelineRequest UpdatePipelineRequest) error` | `PATCH /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | nothing |
 | `client.Pipelines().RetrieveConfig(ctx, organizationID uuid.UUID, pipelineID uuid.UUID) (*PipelineEditableConfig, error)` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config` | [`PipelineEditableConfig`](pipeline_editable_config.go) |
 | `client.Pipelines().UpdateConfig(ctx, organizationID uuid.UUID, pipelineID uuid.UUID, updatePipelineConfigRequest UpdatePipelineConfigRequest) error` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config` | nothing |
+| `client.Pipelines().UpdateEgress(ctx, organizationID uuid.UUID, pipelineID uuid.UUID, setPipelineEgressRequest SetPipelineEgressRequest) error` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress` | nothing |
 | `client.Pipelines().UpdateOffPeak(ctx, organizationID uuid.UUID, pipelineID uuid.UUID, setPipelineOffPeakRequest SetPipelineOffPeakRequest) error` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak` | nothing |
 | `client.Pipelines().RefreshCredentials(ctx, organizationID uuid.UUID, pipelineID uuid.UUID) (*RefreshCredentialsSummary, error)` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials` | [`RefreshCredentialsSummary`](refresh_credentials_summary.go) |
 | `client.Pipelines().CountPipelineRefs(ctx, organizationID uuid.UUID, pipelineID uuid.UUID, options *PipelinesCountPipelineRefsOptions) (string, error)` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refs` | text |
@@ -2295,7 +2590,7 @@ in the `hyperfluid` package.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.PostgresqlCreatePostgresqlDataContainer().CreatePostgresqlDataContainer(ctx, createPostgresqlDataContainerRequestBody CreatePostgresqlDataContainerRequestBody) (*DataContainerOverview, error)` | `POST /api/v1/data-containers/postgresql` | [`DataContainerOverview`](data_container_overview.go) |
+| `client.PostgresqlCreatePostgresqlDataContainer().CreatePostgresqlDataContainer(ctx, createPostgresqlDataContainerRequestBody CreatePostgresqlDataContainerRequestBody) (*DataContainerOverview, error)` (deprecated) | `POST /api/v1/data-containers/postgresql` | [`DataContainerOverview`](data_container_overview.go) |
 
 ## Postgresql get postgresql data container
 
@@ -2478,6 +2773,7 @@ in the `hyperfluid` package.
 | `client.RegistryViews().Proxies().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) (*RegistryProxiesResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies` | [`RegistryProxiesResponse`](registry_proxies_response.go) |
 | `client.RegistryViews().Proxies().Create(ctx, organizationID uuid.UUID, harborID uuid.UUID, createRegistryProxyRequestBody CreateRegistryProxyRequestBody) (*RegistryProxyResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies` | [`RegistryProxyResponse`](registry_proxy_response.go) |
 | `client.RegistryViews().Proxies().Delete(ctx, organizationID uuid.UUID, harborID uuid.UUID, upstream string) error` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}` | nothing |
+| `client.RegistryViews().Proxies().Update(ctx, organizationID uuid.UUID, harborID uuid.UUID, upstream string, patchRegistryProxyRequestBody PatchRegistryProxyRequestBody) (*RegistryProxyResponse, error)` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}` | [`RegistryProxyResponse`](registry_proxy_response.go) |
 | `client.RegistryViews().Proxies().ListImages(ctx, organizationID uuid.UUID, harborID uuid.UUID, upstream string) (*RegistryProxyImagesResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}/images` | [`RegistryProxyImagesResponse`](registry_proxy_images_response.go) |
 
 ## Resend invitation
@@ -2586,6 +2882,15 @@ in the `hyperfluid` package.
 | --- | --- | --- |
 | `client.SecurityPolicies().List(ctx, organizationID uuid.UUID) (*OrgSecurityPoliciesResponse, error)` | `GET /api/v1/orgs/{organization_id}/security-policies` | [`OrgSecurityPoliciesResponse`](org_security_policies_response.go) |
 
+### Security policies inference rules
+
+[`client.SecurityPolicies().InferenceRules()`](security_policies_inference_rules.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.SecurityPolicies().InferenceRules().Retrieve(ctx, organizationID uuid.UUID) (*InferenceRulesView, error)` | `GET /api/v1/orgs/{organization_id}/security-policies/inference-rules` | [`InferenceRulesView`](inference_rules_view.go) |
+| `client.SecurityPolicies().InferenceRules().Update(ctx, organizationID uuid.UUID, setInferenceRulesBody SetInferenceRulesBody) (*InferenceRulesView, error)` | `PUT /api/v1/orgs/{organization_id}/security-policies/inference-rules` | [`InferenceRulesView`](inference_rules_view.go) |
+
 ## Service accounts
 
 [`client.ServiceAccounts()`](service_accounts.go)
@@ -2657,6 +2962,21 @@ in the `hyperfluid` package.
 | `client.SharedModels().List(ctx) ([]SharedModelResponse, error)` | `GET /api/v1/shared-models` | [`SharedModelResponse`](shared_model_response.go) list |
 | `client.SharedModels().Retrieve(ctx, name string) (*SharedModelResponse, error)` | `GET /api/v1/shared-models/{name}` | [`SharedModelResponse`](shared_model_response.go) |
 
+## Stream connectors
+
+[`client.StreamConnectors()`](stream_connectors.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.StreamConnectors().List(ctx, orgID uuid.UUID, harborID uuid.UUID, options *StreamConnectorsListOptions) (*StreamConnectorsListPage, error)` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/stream-connectors` | [`StreamConnectorsPage`](stream_connectors_page.go) page of [`StreamConnectorResponse`](stream_connector_response.go) |
+| `client.StreamConnectors().ListAutoPaging(ctx, orgID uuid.UUID, harborID uuid.UUID, options *StreamConnectorsListOptions) *AutoPager[StreamConnectorResponse]` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/stream-connectors` | every [`StreamConnectorResponse`](stream_connector_response.go) |
+| `client.StreamConnectors().Create(ctx, orgID uuid.UUID, harborID uuid.UUID, createStreamConnectorRequest CreateStreamConnectorRequest) (*StreamConnectorResponse, error)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/stream-connectors` | [`StreamConnectorResponse`](stream_connector_response.go) |
+| `client.StreamConnectors().ListCatalog(ctx, orgID uuid.UUID) ([]StreamConnectorKindResponse, error)` | `GET /api/v1/organizations/{org_id}/stream-connectors/catalog` | [`StreamConnectorKindResponse`](stream_connector_kind_response.go) list |
+| `client.StreamConnectors().Retrieve(ctx, connectorID uuid.UUID) (*StreamConnectorResponse, error)` | `GET /api/v1/stream-connectors/{connector_id}` | [`StreamConnectorResponse`](stream_connector_response.go) |
+| `client.StreamConnectors().Delete(ctx, connectorID uuid.UUID) error` | `DELETE /api/v1/stream-connectors/{connector_id}` | nothing |
+| `client.StreamConnectors().Update(ctx, connectorID uuid.UUID, updateStreamConnectorRequest UpdateStreamConnectorRequest) (*StreamConnectorResponse, error)` | `PATCH /api/v1/stream-connectors/{connector_id}` | [`StreamConnectorResponse`](stream_connector_response.go) |
+| `client.StreamConnectors().CreateAction(ctx, connectorID uuid.UUID, streamConnectorActionRequest StreamConnectorActionRequest) (*StreamConnectorResponse, error)` | `POST /api/v1/stream-connectors/{connector_id}/actions` | [`StreamConnectorResponse`](stream_connector_response.go) |
+
 ## Super catalog exposure handlers
 
 [`client.SuperCatalogExposureHandlers()`](super_catalog_exposure_handlers.go)
@@ -2675,6 +2995,7 @@ in the `hyperfluid` package.
 | `client.SuperCatalogHandlers().ListDataDockCatalogs(ctx, dataDockID uuid.UUID) ([]DataDockCatalogInfo, error)` | `GET /api/v1/data-docks/{data_dock_id}/catalogs` | [`DataDockCatalogInfo`](data_dock_catalog_info.go) list |
 | `client.SuperCatalogHandlers().CreateDataDockCatalog(ctx, dataDockID uuid.UUID, createDataDockCatalogRequest CreateDataDockCatalogRequest) (*CreateDataDockCatalogResponse, error)` | `POST /api/v1/data-docks/{data_dock_id}/catalogs` | [`CreateDataDockCatalogResponse`](create_data_dock_catalog_response.go) |
 | `client.SuperCatalogHandlers().DeleteDataDockCatalog(ctx, dataDockID uuid.UUID, catalogName string) error` | `DELETE /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | nothing |
+| `client.SuperCatalogHandlers().UpdateDataDockCatalog(ctx, dataDockID uuid.UUID, catalogName string, patchDataDockCatalogRequest PatchDataDockCatalogRequest) (*DataDockCatalogInfo, error)` | `PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | [`DataDockCatalogInfo`](data_dock_catalog_info.go) |
 
 ## Super data access handlers
 
@@ -2759,6 +3080,17 @@ in the `hyperfluid` package.
 | `client.TableClassifications().Delete(ctx, organizationID uuid.UUID, classificationID uuid.UUID) error` | `DELETE /api/v1/orgs/{organization_id}/table-classifications/{classification_id}` | nothing |
 | `client.TableClassifications().Update(ctx, organizationID uuid.UUID, classificationID uuid.UUID, updateTableClassificationBody UpdateTableClassificationBody) (*TableClassificationResponse, error)` | `PATCH /api/v1/orgs/{organization_id}/table-classifications/{classification_id}` | [`TableClassificationResponse`](table_classification_response.go) |
 
+## Tags
+
+[`client.Tags()`](tags.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.Tags().List(ctx, organizationID uuid.UUID, options *TagsListOptions) (*OrgTagsResponse, error)` | `GET /api/v1/organizations/{organization_id}/tags` | [`OrgTagsResponse`](org_tags_response.go) |
+| `client.Tags().ListResources(ctx, organizationID uuid.UUID, options *TagsListResourcesOptions) (*TagsListResourcesPage, error)` | `GET /api/v1/organizations/{organization_id}/tags/resources` | [`TaggedResourcesResponse`](tagged_resources_response.go) page of [`TaggedResource`](tagged_resource.go) |
+| `client.Tags().ListResourcesAutoPaging(ctx, organizationID uuid.UUID, options *TagsListResourcesOptions) *AutoPager[TaggedResource]` | `GET /api/v1/organizations/{organization_id}/tags/resources` | every [`TaggedResource`](tagged_resource.go) |
+| `client.Tags().Rewrite(ctx, organizationID uuid.UUID, tagRewriteRequest TagRewriteRequest) (*TagRewriteResponse, error)` | `POST /api/v1/organizations/{organization_id}/tags/rewrite` | [`TagRewriteResponse`](tag_rewrite_response.go) |
+
 ## Terraform registry
 
 [`client.TerraformRegistry()`](terraform_registry.go)
@@ -2790,6 +3122,32 @@ in the `hyperfluid` package.
 | --- | --- | --- |
 | `client.TokenUsage().Timeseries().ListByModel(ctx, organizationID uuid.UUID, options *TokenUsageTimeseriesListByModelOptions) ([]ModelUsageTimePoint, error)` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model` | [`ModelUsageTimePoint`](model_usage_time_point.go) list |
 | `client.TokenUsage().Timeseries().ListByPrincipal(ctx, organizationID uuid.UUID, options *TokenUsageTimeseriesListByPrincipalOptions) ([]PrincipalUsageTimePoint, error)` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal` | [`PrincipalUsageTimePoint`](principal_usage_time_point.go) list |
+
+## Tool servers
+
+[`client.ToolServers()`](tool_servers.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ToolServers().RetrieveOrganizationMcpGatewayUsage(ctx, organizationID uuid.UUID, options *ToolServersRetrieveOrganizationMcpGatewayUsageOptions) (*McpUsageView, error)` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/usage` | [`McpUsageView`](mcp_usage_view.go) |
+
+### Tool servers servers
+
+[`client.ToolServers().Servers()`](tool_servers_servers.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ToolServers().Servers().List(ctx, organizationID uuid.UUID) (*McpServersView, error)` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers` | [`McpServersView`](mcp_servers_view.go) |
+| `client.ToolServers().Servers().EnableMcp(ctx, organizationID uuid.UUID, enableMcpServerBody EnableMcpServerBody) (*McpServerDetail, error)` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers` | [`McpServerDetail`](mcp_server_detail.go) |
+| `client.ToolServers().Servers().Retrieve(ctx, organizationID uuid.UUID, name string) (*McpServerDetail, error)` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | [`McpServerDetail`](mcp_server_detail.go) |
+| `client.ToolServers().Servers().Update(ctx, organizationID uuid.UUID, name string, updateMcpServerBody UpdateMcpServerBody) (*McpServerDetail, error)` | `PUT /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | [`McpServerDetail`](mcp_server_detail.go) |
+| `client.ToolServers().Servers().Delete(ctx, organizationID uuid.UUID, name string) error` | `DELETE /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | nothing |
+| `client.ToolServers().Servers().ListCalls(ctx, organizationID uuid.UUID, name string, options *ToolServersServersListCallsOptions) (*ToolServersServersListCallsPage, error)` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/calls` | [`McpServerCallsView`](mcp_server_calls_view.go) page of [`McpServerCall`](mcp_server_call.go) |
+| `client.ToolServers().Servers().ListCallsAutoPaging(ctx, organizationID uuid.UUID, name string, options *ToolServersServersListCallsOptions) *AutoPager[McpServerCall]` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/calls` | every [`McpServerCall`](mcp_server_call.go) |
+| `client.ToolServers().Servers().UpdateCredential(ctx, organizationID uuid.UUID, name string, setMcpCredentialBody SetMcpCredentialBody) (*McpServerDetail, error)` | `PUT /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/credential` | [`McpServerDetail`](mcp_server_detail.go) |
+| `client.ToolServers().Servers().DeleteCredential(ctx, organizationID uuid.UUID, name string) (*McpServerDetail, error)` | `DELETE /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/credential` | [`McpServerDetail`](mcp_server_detail.go) |
+| `client.ToolServers().Servers().Resume(ctx, organizationID uuid.UUID, name string) (*McpServerDetail, error)` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/resume` | [`McpServerDetail`](mcp_server_detail.go) |
+| `client.ToolServers().Servers().Suspend(ctx, organizationID uuid.UUID, name string) (*McpServerDetail, error)` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/suspend` | [`McpServerDetail`](mcp_server_detail.go) |
 
 ## Trino connectors
 
@@ -2920,6 +3278,16 @@ in the `hyperfluid` package.
 | `client.VirtualDesktops().List(ctx, organizationID uuid.UUID, harborID uuid.UUID) (*ListMyVirtualDesktopsResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops` | [`ListMyVirtualDesktopsResponse`](list_my_virtual_desktops_response.go) |
 | `client.VirtualDesktops().CreateOrganizationVirtualMachineBluewarpSession(ctx, organizationID uuid.UUID, instanceID uuid.UUID, openVirtualDesktopBluewarpSessionBody OpenVirtualDesktopBluewarpSessionBody) (*OpenVirtualDesktopBluewarpSessionResponse, error)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions` | [`OpenVirtualDesktopBluewarpSessionResponse`](open_virtual_desktop_bluewarp_session_response.go) |
 | `client.VirtualDesktops().RenewOrganizationVirtualMachineBluewarpSession(ctx, organizationID uuid.UUID, instanceID uuid.UUID, sessionID uuid.UUID) (*RenewVirtualDesktopBluewarpSessionResponse, error)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions/{session_id}/renew` | [`RenewVirtualDesktopBluewarpSessionResponse`](renew_virtual_desktop_bluewarp_session_response.go) |
+| `client.VirtualDesktops().UpdateOrganizationVirtualMachineDesktopChannels(ctx, organizationID uuid.UUID, instanceID uuid.UUID, optOutOfDesktopChannelsBody OptOutOfDesktopChannelsBody) (*VirtualMachineDesktopResponse, error)` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop/channels` | [`VirtualMachineDesktopResponse`](virtual_machine_desktop_response.go) |
+
+### Virtual desktops channel rules
+
+[`client.VirtualDesktops().ChannelRules()`](virtual_desktops_channel_rules.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.VirtualDesktops().ChannelRules().List(ctx, organizationID uuid.UUID) (*VirtualDesktopChannelRulesResponse, error)` | `GET /api/v1/orgs/{organization_id}/virtual-desktops/channel-rules` | [`VirtualDesktopChannelRulesResponse`](virtual_desktop_channel_rules_response.go) |
+| `client.VirtualDesktops().ChannelRules().Update(ctx, organizationID uuid.UUID, putVirtualDesktopChannelRulesBody PutVirtualDesktopChannelRulesBody) (*VirtualDesktopChannelRulesResponse, error)` | `PUT /api/v1/orgs/{organization_id}/virtual-desktops/channel-rules` | [`VirtualDesktopChannelRulesResponse`](virtual_desktop_channel_rules_response.go) |
 
 ## Virtual machine users
 
@@ -2932,6 +3300,7 @@ in the `hyperfluid` package.
 | `client.VirtualMachineUsers().CreateCrd(ctx, organizationID uuid.UUID, vmID uuid.UUID, createVirtualMachineUserCrdRequestBody CreateVirtualMachineUserCrdRequestBody) (*VirtualMachineUserResponse, error)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/crd` | [`VirtualMachineUserResponse`](virtual_machine_user_response.go) |
 | `client.VirtualMachineUsers().ListOrganizationVirtualMachineUsersTags(ctx, organizationID uuid.UUID, vmID uuid.UUID) (*TagOptions, error)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags` | [`TagOptions`](tag_options.go) |
 | `client.VirtualMachineUsers().RetrieveOrganizationVirtualMachineUser(ctx, organizationID uuid.UUID, vmID uuid.UUID, userID uuid.UUID) (*VirtualMachineUserResponse, error)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](virtual_machine_user_response.go) |
+| `client.VirtualMachineUsers().UpdateOrganizationVirtualMachineUser(ctx, organizationID uuid.UUID, vmID uuid.UUID, userID uuid.UUID, patchVirtualMachineUserRequestBody PatchVirtualMachineUserRequestBody) (*VirtualMachineUserResponse, error)` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](virtual_machine_user_response.go) |
 | `client.VirtualMachineUsers().DeleteOrganizationVirtualMachineUserCrd(ctx, organizationID uuid.UUID, vmID uuid.UUID, userID uuid.UUID) error` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd` | nothing |
 
 ## Virtual machines
@@ -3044,6 +3413,16 @@ in the `hyperfluid` package.
 | --- | --- | --- |
 | `client.WorkloadSecurity().Settings().List(ctx, organizationID uuid.UUID) (*OrgWorkloadScanSettingsResponse, error)` | `GET /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](org_workload_scan_settings_response.go) |
 | `client.WorkloadSecurity().Settings().Update(ctx, organizationID uuid.UUID, setOrgSettingsBody SetOrgSettingsBody) (*OrgWorkloadScanSettingsResponse, error)` | `PUT /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](org_workload_scan_settings_response.go) |
+
+### Workload security vulnerabilities
+
+[`client.WorkloadSecurity().Vulnerabilities()`](workload_security_vulnerabilities.go)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.WorkloadSecurity().Vulnerabilities().ExportHarborVulnerabilities(ctx, organizationID uuid.UUID, harborID uuid.UUID, options *WorkloadSecurityVulnerabilitiesExportHarborVulnerabilitiesOptions) (*VulnerabilityExport, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](vulnerability_export.go) |
+| `client.WorkloadSecurity().Vulnerabilities().ExportSelectedVulnerabilities(ctx, organizationID uuid.UUID, harborID uuid.UUID, vulnerabilityExportRequest VulnerabilityExportRequest) (*VulnerabilityExport, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](vulnerability_export.go) |
+| `client.WorkloadSecurity().Vulnerabilities().ExportOrgVulnerabilities(ctx, organizationID uuid.UUID, options *WorkloadSecurityVulnerabilitiesExportOrgVulnerabilitiesOptions) (*VulnerabilityExport, error)` | `GET /api/v1/organizations/{organization_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](vulnerability_export.go) |
 
 ### Workload security workloads
 

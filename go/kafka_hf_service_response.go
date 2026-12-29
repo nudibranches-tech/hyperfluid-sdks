@@ -11,9 +11,23 @@ import (
 
 // KafkaHfServiceResponse is the KafkaHFServiceResponse object of the Hyperfluid API.
 type KafkaHfServiceResponse struct {
+	Authorization KafkaAuthorizationModeDto `json:"authorization"`
+
 	BootstrapServers *string `json:"bootstrap_servers,omitempty"`
 
+	// The broker count the platform resolves for the cluster (the request's value, else the
+	// `size` preset's, else the legacy one).
 	BrokerReplicas int32 `json:"broker_replicas"`
+
+	// The cluster has not refreshed its access rules for over 2 minutes; past 15 minutes it denies
+	// everything. Filled on the detail `GET` only; `false` on lists.
+	BundleStale *bool `json:"bundle_stale,omitempty"`
+
+	// Whether the cluster CA certificate is published (`GET .../cluster-ca` answers 200).
+	// Filled on the detail `GET` only; `false` on lists.
+	ClusterCaAvailable *bool `json:"cluster_ca_available,omitempty"`
+
+	ConsumerLagMetrics *bool `json:"consumer_lag_metrics,omitempty"`
 
 	CPULimit *string `json:"cpu_limit,omitempty"`
 
@@ -22,11 +36,28 @@ type KafkaHfServiceResponse struct {
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
+	CruiseControl *bool `json:"cruise_control,omitempty"`
+
 	Description string `json:"description"`
 
 	EffectiveVolumeBackend *EffectiveVolumeBackend `json:"effective_volume_backend,omitempty"`
 
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
+	EgressStatus *WorkloadEgressStatus `json:"egress_status,omitempty"`
+
+	// The sizing fields the cluster sets explicitly, on top of `size` (or without one): any of
+	// `broker_replicas`, `storage_size_gb`, `replication_factor`, `min_insync_replicas`,
+	// `cpu_request`, `cpu_limit`, `memory_request`, `memory_limit`. An override wins over the
+	// preset, so a cluster with `size` and a non-empty list is not the preset's size: the
+	// console shows it as custom. Choosing a preset clears them.
+	ExplicitSizing []string `json:"explicit_sizing,omitzero"`
+
+	ExternalAccessMode *KafkaExternalAccessModeDto `json:"external_access_mode,omitempty"`
+
 	ExternalBootstrapServers *string `json:"external_bootstrap_servers,omitempty"`
+
+	ExternalListener *KafkaExternalListenerDto `json:"external_listener,omitempty"`
 
 	HarborID uuid.UUID `json:"harbor_id"`
 
@@ -40,26 +71,40 @@ type KafkaHfServiceResponse struct {
 
 	MemoryRequest *string `json:"memory_request,omitempty"`
 
+	// Resolved like `broker_replicas`.
 	MinInsyncReplicas int32 `json:"min_insync_replicas"`
 
 	Name string `json:"name"`
+
+	// Whether the brokers still run on the legacy `brokers` node pool. Filled on the detail
+	// `GET` only; `false` on lists.
+	NodePoolLegacy *bool `json:"node_pool_legacy,omitempty"`
+
+	NodePoolMigration *KafkaNodePoolMigrationResponse `json:"node_pool_migration,omitempty"`
 
 	OpaURI *string `json:"opa_uri,omitempty"`
 
 	// RFC 3339 timestamp.
 	RefreshedAt *time.Time `json:"refreshed_at,omitempty"`
 
+	// Resolved like `broker_replicas`.
 	ReplicationFactor int32 `json:"replication_factor"`
 
+	// Resolved like `broker_replicas` (absent: on).
 	SchemaRegistryEnabled bool `json:"schema_registry_enabled"`
 
 	SchemaRegistryURL *string `json:"schema_registry_url,omitempty"`
+
+	Size *KafkaSizePresetDto `json:"size,omitempty"`
 
 	Slug string `json:"slug"`
 
 	Status string `json:"status"`
 
+	// Resolved like `broker_replicas`.
 	StorageSizeGb int32 `json:"storage_size_gb"`
+
+	TieredStorage *bool `json:"tiered_storage,omitempty"`
 
 	TokenIssuerEndpoint *string `json:"token_issuer_endpoint,omitempty"`
 
@@ -77,11 +122,11 @@ func (v *KafkaHfServiceResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "KafkaHfServiceResponse", "broker_replicas", "created_at", "description", "harbor_id", "id", "min_insync_replicas", "name", "replication_factor", "schema_registry_enabled", "slug", "status", "storage_size_gb", "updated_at")
+	fields, err := objectFields(data, "KafkaHfServiceResponse", "authorization", "broker_replicas", "created_at", "description", "harbor_id", "id", "min_insync_replicas", "name", "replication_factor", "schema_registry_enabled", "slug", "status", "storage_size_gb", "updated_at")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bootstrap_servers", "broker_replicas", "cpu_limit", "cpu_request", "created_at", "description", "effective_volume_backend", "external_bootstrap_servers", "harbor_id", "id", "internal_bootstrap_servers", "keycloak_client_id", "memory_limit", "memory_request", "min_insync_replicas", "name", "opa_uri", "refreshed_at", "replication_factor", "schema_registry_enabled", "schema_registry_url", "slug", "status", "storage_size_gb", "token_issuer_endpoint", "updated_at")
+	v.ExtraFields = extraFields(fields, "authorization", "bootstrap_servers", "broker_replicas", "bundle_stale", "cluster_ca_available", "consumer_lag_metrics", "cpu_limit", "cpu_request", "created_at", "cruise_control", "description", "effective_volume_backend", "egress", "egress_status", "explicit_sizing", "external_access_mode", "external_bootstrap_servers", "external_listener", "harbor_id", "id", "internal_bootstrap_servers", "keycloak_client_id", "memory_limit", "memory_request", "min_insync_replicas", "name", "node_pool_legacy", "node_pool_migration", "opa_uri", "refreshed_at", "replication_factor", "schema_registry_enabled", "schema_registry_url", "size", "slug", "status", "storage_size_gb", "tiered_storage", "token_issuer_endpoint", "updated_at")
 	return nil
 }
 

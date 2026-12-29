@@ -11,7 +11,7 @@ type CreateSkillRequest struct {
 	// Markdown body, without YAML front matter.
 	Content string `json:"content"`
 
-	// One-line summary. The operator puts it in the rendered front matter, so
+	// One-line summary. The platform puts it in the rendered front matter, so
 	// it is what an agent reads when deciding whether to load the skill.
 	Description *string `json:"description,omitempty"`
 

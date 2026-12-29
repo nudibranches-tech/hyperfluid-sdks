@@ -7,9 +7,6 @@ import "encoding/json"
 // CreateGithubConnectionRequest is the CreateGithubConnectionRequest object of the Hyperfluid API.
 //
 // Request body for creating a `GithubConnection`.
-//
-// Not `Serialize` for the same reason as [`GithubConnectionCredentialDto`]:
-// it carries one.
 type CreateGithubConnectionRequest struct {
 	// GitHub base URL. Defaults to `https://github.com`; set for GHES.
 	BaseURL *string `json:"base_url,omitempty"`

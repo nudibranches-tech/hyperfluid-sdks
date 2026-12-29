@@ -7,19 +7,6 @@ import "encoding/json"
 // UpdateGithubRunnerRequest is the UpdateGithubRunnerRequest object of the Hyperfluid API.
 //
 // Request body for editing a `GithubRunner` pool in place.
-//
-// Every field is optional and absent means unchanged — this is a partial
-// update, applied to the live CR spec as a JSON merge patch, not a replace.
-// A field that is present is validated exactly as it would be on create, and
-// the *merged* result is re-checked against every create-time rule (sizing
-// ceiling, `min <= max`, image shape, FQDN sanitation, connection exists).
-//
-// [`scope`] is accepted only so a scope change can be refused
-// with an explanation: the scope is what the runner scale set is registered
-// under on GitHub, and moving it means deregistering and re-registering —
-// delete and recreate the pool instead.
-//
-// [`scope`]: Self::scope
 type UpdateGithubRunnerRequest struct {
 	// Move the pool to a different `GithubConnection` — the leaf name, same
 	// value `CreateGithubRunnerRequest.connection` takes. Used to swap in a
@@ -27,20 +14,14 @@ type UpdateGithubRunnerRequest struct {
 	// connection must point at the same GitHub host as the current one.
 	Connection *Nullable[string] `json:"connection,omitempty"`
 
-	EgressMode *Nullable[GithubRunnerEgressModeDto] `json:"egress_mode,omitempty"`
-
-	// Replacement egress allow-list (it replaces the previous one wholesale,
-	// it is not merged entry by entry). Send `[]` to keep only the built-in
-	// GitHub Actions preset. Entries are `host` (443/TCP) or `host:port`.
-	ExtraEgressFqdns *Nullable[[]string] `json:"extra_egress_fqdns,omitempty"`
+	Egress *Nullable[WorkloadEgress] `json:"egress,omitempty"`
 
 	Flavor *Nullable[RunnerFlavorDto] `json:"flavor,omitempty"`
 
 	// New concurrency ceiling. Live resize, same as `min_runners`.
 	MaxRunners *Nullable[int32] `json:"max_runners,omitempty"`
 
-	// New warm-runner floor. Live resize — ARC changes the target without
-	// recreating pods.
+	// New warm-runner floor. Applied without recreating pods.
 	MinRunners *Nullable[int32] `json:"min_runners,omitempty"`
 
 	// New GitHub runner group (org scope only). Send `""` to fall back to
@@ -53,18 +34,6 @@ type UpdateGithubRunnerRequest struct {
 
 	// New `runs-on:` name. Send `""` to go back to the name Hyperfluid
 	// derives from the pool name.
-	//
-	// Unlike every other field here this one is not transparent to
-	// running workflows: the scale set is deregistered and registered again
-	// under the new name, so a workflow still saying `runs-on: <old name>`
-	// queues until it is edited.
-	//
-	// It is also the only edit with downtime. GitHub will not move a
-	// registration's runner label in place, so the `AutoscalingRunnerSet` is
-	// deleted and re-applied (under its unchanged Kubernetes name). ARC
-	// drains in-flight runners first — no job is killed — but the pool
-	// accepts nothing until the new registration is live. `status.message`
-	// names the old value to keep using meanwhile.
 	RunsOn *Nullable[string] `json:"runs_on,omitempty"`
 
 	Scope *Nullable[GithubRunnerScope] `json:"scope,omitempty"`
@@ -84,7 +53,7 @@ func (v *UpdateGithubRunnerRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "connection", "egress_mode", "extra_egress_fqdns", "flavor", "max_runners", "min_runners", "runner_group", "runner_image", "runs_on", "scope")
+	v.ExtraFields = extraFields(fields, "connection", "egress", "flavor", "max_runners", "min_runners", "runner_group", "runner_image", "runs_on", "scope")
 	return nil
 }
 

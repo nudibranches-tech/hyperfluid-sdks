@@ -13,7 +13,7 @@ import (
 //
 // One ceiling.
 type SpendBudget struct {
-	// `None` for the organization-wide ceiling.
+	// Absent for the organization-wide ceiling.
 	APIKeyID *uuid.UUID `json:"api_key_id,omitempty"`
 
 	// RFC 3339 timestamp.

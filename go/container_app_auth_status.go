@@ -6,10 +6,9 @@ import "encoding/json"
 
 // ContainerAppAuthStatus is the ContainerAppAuthStatus object of the Hyperfluid API.
 //
-// Records the OIDC client the operator provisioned for a container app.
+// Records the OIDC client the platform provisioned for a container app.
 type ContainerAppAuthStatus struct {
-	// `client_id` of the Keycloak client this app uses: `ca_<harbor>_<app>`, or a
-	// recorded `ca-<app>`, kept while no older app of another harbor records it.
+	// `client_id` of the OIDC client this app signs users in with.
 	ClientID string `json:"clientId"`
 
 	// Organization realm the client lives in, or the pool id when the app
@@ -17,8 +16,7 @@ type ContainerAppAuthStatus struct {
 	Realm string `json:"realm"`
 
 	// The `UserPool` the app signs in through; absent for the organization
-	// realm. Its client is the app's owned `UserPoolClient`, not a Keycloak
-	// client of the platform.
+	// realm.
 	UserPool *string `json:"userPool,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

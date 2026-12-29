@@ -29,10 +29,58 @@ func (a *Account) Retrieve(ctx context.Context, opts ...RequestOption) (*Account
 	return &out, nil
 }
 
+// ListUsersConnectedApps sends GET /api/v1/users/me/connected-apps.
+//
+// List the apps signed in as the caller or approved by them: `hfctl` and AI agents.
+func (a *Account) ListUsersConnectedApps(ctx context.Context, opts ...RequestOption) ([]ConnectedApp, error) {
+	req := newRequest(http.MethodGet, "/api/v1/users/me/connected-apps", opts)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	var out []ConnectedApp
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DisconnectMyApp sends DELETE /api/v1/users/me/connected-apps/{app_id}.
+//
+// Disconnect an app everywhere it is signed in as the caller. Browsers stay
+// signed in, and the app has to be approved again at its next sign-in.
+func (a *Account) DisconnectMyApp(ctx context.Context, appID string, opts ...RequestOption) error {
+	req := newRequest(http.MethodDelete, "/api/v1/users/me/connected-apps/{app_id}", opts)
+	req.SetPathParam("app_id", appID)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	return a.client.execute(ctx, req, nil)
+}
+
+// DeleteUserConnectedAppSession sends DELETE /api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}.
+//
+// Sign an app out of one of the caller's sessions, unless something else is
+// signed in through that session.
+func (a *Account) DeleteUserConnectedAppSession(ctx context.Context, appID string, sessionID string, opts ...RequestOption) error {
+	req := newRequest(http.MethodDelete, "/api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}", opts)
+	req.SetPathParam("app_id", appID)
+	req.SetPathParam("session_id", sessionID)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	return a.client.execute(ctx, req, nil)
+}
+
 // UnlinkMyIdentityProvider sends DELETE /api/v1/users/me/identity-providers/{alias}.
 //
-// Unlink one of the caller's identity providers. Linking goes through Keycloak's
-// `idp_link` action, which signs the user in at the provider.
+// Unlink one of the caller's identity providers.
 func (a *Account) UnlinkMyIdentityProvider(ctx context.Context, alias string, opts ...RequestOption) error {
 	req := newRequest(http.MethodDelete, "/api/v1/users/me/identity-providers/{alias}", opts)
 	req.SetPathParam("alias", alias)

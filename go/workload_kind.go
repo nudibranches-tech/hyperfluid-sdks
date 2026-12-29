@@ -5,14 +5,8 @@ package hyperfluid
 // WorkloadKind is one of [AllWorkloadKindValues], or a value this SDK version
 // does not know.
 //
-// What kind of workload a container belongs to, as the operator's inventory
-// classifies it (label-first, then ownerRef-chain — see
-// `hf_bin_operator::domain::workload_inventory::owner`, P2a). Serialized
-// verbatim (no `rename_all`) so the wire string is the bare Rust variant
-// name, matching `ServiceLinkKind`'s own convention — the overlapping
-// variants (`ContainerApp`, `Pipeline`, `Airflow`, `Trino`, `Kafka`,
-// `ManagedPostgreSQL`, `HfKeyValueCache`) must read identically in the
-// environment-map and the workload-security views for the same resource.
+// What kind of workload a container belongs to. A product has the same name here as in the
+// environment map.
 type WorkloadKind string
 
 // Known values of WorkloadKind.

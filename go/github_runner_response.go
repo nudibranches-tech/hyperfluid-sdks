@@ -10,24 +10,12 @@ import (
 
 // GithubRunnerResponse is the GithubRunnerResponse object of the Hyperfluid API.
 //
-// Response DTO for a `GithubRunner` pool CR, including live status for
-// polling in the UI.
+// A pool of GitHub runners, with its live status.
 type GithubRunnerResponse struct {
 	// Leaf name of the `GithubConnection` backing this pool.
 	Connection string `json:"connection"`
 
-	EgressMode GithubRunnerEgressModeDto `json:"egress_mode"`
-
-	// Destinations allowed for this pool ON TOP of the mandatory GitHub
-	// Actions / registry preset every runner gets — the user-editable half of
-	// the pool's egress policy.
-	//
-	// Returned so a client can APPEND to it. Without it the only safe edit is
-	// to replace the whole list, which means the user has to retype every
-	// entry to add one — and makes the "allow this blocked destination"
-	// action on the pool's network tab impossible to write correctly.
-	// `null` when the pool has no extras, which is how it is stored.
-	ExtraEgressFqdns []string `json:"extra_egress_fqdns,omitzero"`
+	Egress *WorkloadEgress `json:"egress,omitempty"`
 
 	Flavor RunnerFlavorDto `json:"flavor"`
 
@@ -41,8 +29,8 @@ type GithubRunnerResponse struct {
 
 	MinRunners int32 `json:"min_runners"`
 
-	// CR `metadata.name`. The `runs-on:` target is
-	// `status.runner_scale_set_name`, which the operator derives from this.
+	// Name of the pool. The `runs-on:` target is `status.runner_scale_set_name`, which the
+	// platform derives from this.
 	Name string `json:"name"`
 
 	OrganizationID uuid.UUID `json:"organization_id"`
@@ -73,11 +61,11 @@ func (v *GithubRunnerResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "GithubRunnerResponse", "connection", "egress_mode", "flavor", "github_config_url", "harbor_id", "max_runners", "min_runners", "name", "organization_id", "resources", "status")
+	fields, err := objectFields(data, "GithubRunnerResponse", "connection", "flavor", "github_config_url", "harbor_id", "max_runners", "min_runners", "name", "organization_id", "resources", "status")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "connection", "egress_mode", "extra_egress_fqdns", "flavor", "github_config_url", "harbor_id", "max_runners", "min_runners", "name", "organization_id", "resources", "runner_group", "runner_image", "runs_on", "status")
+	v.ExtraFields = extraFields(fields, "connection", "egress", "flavor", "github_config_url", "harbor_id", "max_runners", "min_runners", "name", "organization_id", "resources", "runner_group", "runner_image", "runs_on", "status")
 	return nil
 }
 

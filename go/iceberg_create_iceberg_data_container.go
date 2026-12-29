@@ -13,6 +13,13 @@ type IcebergCreateIcebergDataContainer struct {
 }
 
 // CreateIcebergDataContainer sends POST /api/v1/data-containers/iceberg.
+//
+// Create an Iceberg data container, and wait for its catalog to be ready.
+//
+// Deprecated: `POST /api/v1/data-docks/{data_dock_id}/catalogs` declares the
+// same catalog without blocking.
+//
+// Deprecated: this operation is deprecated in the Hyperfluid API.
 func (a *IcebergCreateIcebergDataContainer) CreateIcebergDataContainer(ctx context.Context, createIcebergDataContainerRequestBody CreateIcebergDataContainerRequestBody, opts ...RequestOption) (*DataContainerOverview, error) {
 	req := newRequest(http.MethodPost, "/api/v1/data-containers/iceberg", opts)
 	req.errors = errorSchemas{

@@ -12,7 +12,7 @@ import (
 //
 // GDrive: download files from GDrive and load into S3
 type CreatePipelineRequestV2gDriveVariant struct {
-	// HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+	// Name of the destination bucket (must be Ready). Exactly one of `bucket_name` and
 	// `external_destination` is required.
 	BucketName *string `json:"bucket_name,omitempty"`
 

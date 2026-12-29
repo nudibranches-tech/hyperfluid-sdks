@@ -24,7 +24,7 @@ type VolumeBackendView struct {
 	// The backend is the `default` below.
 	IsDefault bool `json:"is_default"`
 
-	// The operator declared the backend `Ready`. A backend that is not is
+	// The platform declared the backend `Ready`. A backend that is not is
 	// listed, but a create naming it is refused.
 	Ready bool `json:"ready"`
 

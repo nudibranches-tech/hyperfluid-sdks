@@ -9,19 +9,30 @@ import (
 	"github.com/google/uuid"
 )
 
+// AppInstancesListOptions carries the optional query and header parameters of
+// [AppInstances.List]. Leave a field nil to omit it.
+type AppInstancesListOptions struct {
+	// Keep only the resource with this exact slug (case-sensitive). Absent:
+	// no slug filter.
+	Slug *string
+}
+
 // AppInstances groups the app instances operations of the Hyperfluid API.
 type AppInstances struct {
 	client *Client
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances.
-func (a *AppInstances) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) ([]AppInstanceResponse, error) {
+func (a *AppInstances) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *AppInstancesListOptions, opts ...RequestOption) ([]AppInstanceResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Slug != nil {
+		req.SetQueryParam("slug", *options.Slug)
 	}
 	var out []AppInstanceResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

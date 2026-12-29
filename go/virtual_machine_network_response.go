@@ -16,7 +16,7 @@ type VirtualMachineNetworkResponse struct {
 	Ports RequiredSlice[VirtualMachinePortDto] `json:"ports"`
 
 	// In-cluster DNS name of the Service, stable across restarts. Absent until
-	// the operator has reported it.
+	// the platform has reported it.
 	ServiceHost *string `json:"service_host,omitempty"`
 
 	// Name of the ClusterIP Service in front of the VM (`vm-<name>`); absent

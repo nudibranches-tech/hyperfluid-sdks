@@ -7,11 +7,11 @@ import "encoding/json"
 // BucketRefSpecResponse is the BucketRefSpecResponse object of the Hyperfluid API.
 //
 // An env var whose value is one fact about an `HFBucket` of the harbor,
-// resolved by the operator (`valueFrom.bucket`). Listed apart from
+// resolved by the platform (`valueFrom.bucket`). Listed apart from
 // `secret_refs` so the UI never renders it as a secret-manager entry with an
 // empty name.
 type BucketRefSpecResponse struct {
-	// `HFBucket` CR name in the harbor's org namespace.
+	// Name of the bucket in the environment's organization.
 	BucketName string `json:"bucket_name"`
 
 	EnvVarName string `json:"env_var_name"`

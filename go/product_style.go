@@ -8,7 +8,7 @@ import "encoding/json"
 //
 // Where a product stands against the catalog Style, read from its `main`.
 type ProductStyle struct {
-	// The version whose `theme.css` is on `main`, byte for byte (D5).
+	// The version whose `theme.css` is on `main`, byte for byte.
 	Applied *int32 `json:"applied,omitempty"`
 
 	// The newest published version.

@@ -15,6 +15,8 @@ type StartHelmConversionRunRequest struct {
 	// The chart's directory, repository-relative; `.` is the root.
 	ChartPath string `json:"chart_path"`
 
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
 	Engine HelmConversionEngine `json:"engine"`
 
 	// What is converted, never what is pushed. Absent: the repository's
@@ -41,7 +43,7 @@ func (v *StartHelmConversionRunRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "chart_path", "engine", "ref", "repository_id", "values_file")
+	v.ExtraFields = extraFields(fields, "chart_path", "egress", "engine", "ref", "repository_id", "values_file")
 	return nil
 }
 

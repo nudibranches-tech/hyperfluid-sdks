@@ -31,8 +31,8 @@ type SamlSettings struct {
 
 	SingleSignOnServiceURL string `json:"single_sign_on_service_url"`
 
-	// Entity ID presented to the provider. Absent means the organization realm's
-	// issuer URL (`<keycloak>/realms/<organization>`).
+	// Entity ID presented to the provider. Absent means the issuer URL of the organization's
+	// realm.
 	SpEntityID *string `json:"sp_entity_id,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

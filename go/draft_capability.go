@@ -27,7 +27,7 @@ type DraftCapability struct {
 
 	Rules []YggRule `json:"rules,omitzero"`
 
-	// The pages of the feature, with their states (ADR-0060 D14).
+	// The pages of the feature, with their states.
 	Screens []Screen `json:"screens,omitzero"`
 
 	Slug string `json:"slug"`

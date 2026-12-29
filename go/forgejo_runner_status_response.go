@@ -8,33 +8,21 @@ import "encoding/json"
 //
 // Lifecycle status of the Forgejo runner, derived from `ForgejoRunnerStatus`.
 type ForgejoRunnerStatusResponse struct {
-	// Every FQDN the runner's network policy currently allows: registry
-	// hosts, extra FQDNs and the resolved allow-lists.
-	EffectiveEgressFqdns RequiredSlice[string] `json:"effective_egress_fqdns"`
-
-	// CR generation the network policy was last rendered from.
-	EgressObservedGeneration *int64 `json:"egress_observed_generation,omitempty"`
+	Egress *WorkloadEgressStatus `json:"egress,omitempty"`
 
 	// Human-readable status message (last error or transition reason).
 	Message *string `json:"message,omitempty"`
 
-	// Name of the Pod currently managed by the operator.  `null` before the
+	// Name of the Pod currently managed by the platform.  `null` before the
 	// Pod is created or after it is deleted.
 	ObservedPod *string `json:"observed_pod,omitempty"`
 
-	// Current lifecycle phase string
-	// (`"Pending"`, `"Provisioning"`, `"Registering"`, `"Running"`, `"Failed"`).
-	// `null` before the operator acts on the CR.
+	// Current lifecycle phase string (`"Pending"`, `"Provisioning"`, `"Registering"`, `"Running"`,
+	// `"Failed"`). `null` until the platform has reported it.
 	Phase *string `json:"phase,omitempty"`
 
 	// Whether the runner has successfully registered with its Forgejo instance.
 	Registered bool `json:"registered"`
-
-	// Names from `allowlists` that could not be resolved on the most recent
-	// reconcile — a dangling reference (the `EgressAllowlist` was deleted or
-	// never existed in this harbor). Non-empty means the runner's egress
-	// policy is narrower than `allowlists` implies.
-	UnresolvedAllowlists RequiredSlice[string] `json:"unresolved_allowlists"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -47,11 +35,11 @@ func (v *ForgejoRunnerStatusResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "ForgejoRunnerStatusResponse", "effective_egress_fqdns", "registered", "unresolved_allowlists")
+	fields, err := objectFields(data, "ForgejoRunnerStatusResponse", "registered")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "effective_egress_fqdns", "egress_observed_generation", "message", "observed_pod", "phase", "registered", "unresolved_allowlists")
+	v.ExtraFields = extraFields(fields, "egress", "message", "observed_pod", "phase", "registered")
 	return nil
 }
 

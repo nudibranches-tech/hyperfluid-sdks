@@ -6,15 +6,10 @@ import "encoding/json"
 
 // UpdateForgejoRunnerRequest is the UpdateForgejoRunnerRequest object of the Hyperfluid API.
 //
-// Partial update of a `ForgejoRunner` CR. Every field is optional; an absent
-// field leaves the current value untouched.
+// Partial update of a Forgejo runner. Every field is optional; an absent field leaves the current
+// value untouched.
 type UpdateForgejoRunnerRequest struct {
-	// Replacement allow-list references. An empty list detaches them all.
-	Allowlists *Nullable[[]string] `json:"allowlists,omitempty"`
-
-	// Replacement extra egress FQDNs. The platform registry host the console
-	// injected at creation is always kept, so an empty list leaves only that.
-	ExtraEgressFqdns *Nullable[[]string] `json:"extra_egress_fqdns,omitempty"`
+	Egress *Nullable[WorkloadEgress] `json:"egress,omitempty"`
 
 	Flavor *Nullable[RunnerFlavorDto] `json:"flavor,omitempty"`
 
@@ -25,8 +20,7 @@ type UpdateForgejoRunnerRequest struct {
 	// New replica count; must be at least 1.
 	Replicas *Nullable[int32] `json:"replicas,omitempty"`
 
-	// Replacement runner image. An empty string returns the runner to the
-	// platform default, which is resolved at reconcile time.
+	// Replacement runner image. An empty string returns the runner to the platform default.
 	RunnerImage *Nullable[string] `json:"runner_image,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -44,7 +38,7 @@ func (v *UpdateForgejoRunnerRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "allowlists", "extra_egress_fqdns", "flavor", "labels", "replicas", "runner_image")
+	v.ExtraFields = extraFields(fields, "egress", "flavor", "labels", "replicas", "runner_image")
 	return nil
 }
 

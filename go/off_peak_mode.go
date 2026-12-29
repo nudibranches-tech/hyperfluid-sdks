@@ -5,7 +5,7 @@ package hyperfluid
 // OffPeakMode is one of [AllOffPeakModeValues], or a value this SDK version
 // does not know.
 //
-// How a pipeline relates to the platform's off-peak windows (ADR-0084 D17).
+// How a pipeline relates to the platform's off-peak windows.
 type OffPeakMode string
 
 // Known values of OffPeakMode.

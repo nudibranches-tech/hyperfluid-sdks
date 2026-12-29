@@ -10,9 +10,9 @@ import (
 
 // FileSorterSourceConfigHarborBucketVariant is the FileSorterSourceConfigHarborBucketVariant object of the Hyperfluid API.
 //
-// ADR-0008 path: resolve via Harbor-scoped HFBucket CRD.
+// A bucket of the environment, by its name.
 type FileSorterSourceConfigHarborBucketVariant struct {
-	// HFBucket CRD name (must be Ready)
+	// Name of the destination bucket (must be Ready)
 	BucketName string `json:"bucket_name"`
 
 	// Optional folder prefix within the bucket

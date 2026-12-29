@@ -10,7 +10,7 @@ import (
 
 // ActionResult is the ActionResult object of the Hyperfluid API.
 //
-// Result of executing an [`ActionType`] — the DML ran (and was audited via
+// Result of executing an `ActionType` — the DML ran (and was audited via
 // query history); this reports the outcome, not the affected rows.
 type ActionResult struct {
 	ActionTypeID uuid.UUID `json:"action_type_id"`

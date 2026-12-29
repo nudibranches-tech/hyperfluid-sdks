@@ -7,7 +7,7 @@ import "encoding/json"
 // SecurityRuleChangedLog is the SecurityRuleChangedLog object of the Hyperfluid API.
 //
 // Audit payload for a change of one of the organization's own security rules. Values are
-// written as text (`24`, `true`…) so the event enum keeps its `Eq` derive.
+// written as text (`24`, `true`…).
 type SecurityRuleChangedLog struct {
 	// The value that applied before the change (the organization's, the platform default or
 	// the built-in one).

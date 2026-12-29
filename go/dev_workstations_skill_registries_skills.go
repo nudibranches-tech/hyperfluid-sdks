@@ -17,7 +17,7 @@ type DevWorkstationsSkillRegistriesSkills struct {
 // Create sends POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills.
 //
 // Add a skill to a harbor registry. The body is markdown without front
-// matter — the operator composes it when rendering the file into the pod.
+// matter — the platform composes it when rendering the file into the pod.
 func (a *DevWorkstationsSkillRegistriesSkills) Create(ctx context.Context, harborID uuid.UUID, registryID uuid.UUID, createSkillRequest CreateSkillRequest, opts ...RequestOption) (*SkillResponse, error) {
 	req := newRequest(http.MethodPost, "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
@@ -37,8 +37,7 @@ func (a *DevWorkstationsSkillRegistriesSkills) Create(ctx context.Context, harbo
 	return &out, nil
 }
 
-// Delete a skill. The registry's revision is bumped and the CR re-applied, so
-// the skill stops reaching attached pods on the operator's next pass.
+// Delete a skill.
 func (a *DevWorkstationsSkillRegistriesSkills) Delete(ctx context.Context, harborID uuid.UUID, registryID uuid.UUID, skillID uuid.UUID, opts ...RequestOption) error {
 	req := newRequest(http.MethodDelete, "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)

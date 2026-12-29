@@ -14,7 +14,7 @@ import (
 type MatrixChannelDto struct {
 	BotID uuid.UUID `json:"bot_id"`
 
-	// The bot's display name, `None` for a bot that no longer exists.
+	// The bot's display name, absent for a bot that no longer exists.
 	BotName *string `json:"bot_name,omitempty"`
 
 	// The room id the alerts are posted to.

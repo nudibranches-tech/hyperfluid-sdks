@@ -28,6 +28,10 @@ type MessagePart struct {
 	Reasoning *MessagePartReasoningVariant `json:"-"`
 	// Tool is set when Kind is MessagePartTool.
 	Tool *MessagePartToolVariant `json:"-"`
+	// SubagentReport is set when Kind is MessagePartSubagentReport.
+	SubagentReport *MessagePartSubagentReportVariant `json:"-"`
+	// CommandReport is set when Kind is MessagePartCommandReport.
+	CommandReport *MessagePartCommandReportVariant `json:"-"`
 	// Patch is set when Kind is MessagePartPatch.
 	Patch *MessagePartPatchVariant `json:"-"`
 	// File is set when Kind is MessagePartFile.
@@ -46,11 +50,13 @@ type MessagePartKind string
 
 // Discriminator values for MessagePart.
 const (
-	MessagePartText      MessagePartKind = "text"
-	MessagePartReasoning MessagePartKind = "reasoning"
-	MessagePartTool      MessagePartKind = "tool"
-	MessagePartPatch     MessagePartKind = "patch"
-	MessagePartFile      MessagePartKind = "file"
+	MessagePartText           MessagePartKind = "text"
+	MessagePartReasoning      MessagePartKind = "reasoning"
+	MessagePartTool           MessagePartKind = "tool"
+	MessagePartSubagentReport MessagePartKind = "subagent_report"
+	MessagePartCommandReport  MessagePartKind = "command_report"
+	MessagePartPatch          MessagePartKind = "patch"
+	MessagePartFile           MessagePartKind = "file"
 )
 
 // NewMessagePartText builds a MessagePart holding the text variant.
@@ -66,6 +72,16 @@ func NewMessagePartReasoning(value MessagePartReasoningVariant) MessagePart {
 // NewMessagePartTool builds a MessagePart holding the tool variant.
 func NewMessagePartTool(value MessagePartToolVariant) MessagePart {
 	return MessagePart{Kind: MessagePartTool, Tool: &value}
+}
+
+// NewMessagePartSubagentReport builds a MessagePart holding the subagent_report variant.
+func NewMessagePartSubagentReport(value MessagePartSubagentReportVariant) MessagePart {
+	return MessagePart{Kind: MessagePartSubagentReport, SubagentReport: &value}
+}
+
+// NewMessagePartCommandReport builds a MessagePart holding the command_report variant.
+func NewMessagePartCommandReport(value MessagePartCommandReportVariant) MessagePart {
+	return MessagePart{Kind: MessagePartCommandReport, CommandReport: &value}
 }
 
 // NewMessagePartPatch builds a MessagePart holding the patch variant.
@@ -84,7 +100,7 @@ func NewMessagePartFile(value MessagePartFileVariant) MessagePart {
 // [MessagePart.Raw].
 func (u MessagePart) IsKnown() bool {
 	switch u.Kind {
-	case MessagePartText, MessagePartReasoning, MessagePartTool, MessagePartPatch, MessagePartFile:
+	case MessagePartText, MessagePartReasoning, MessagePartTool, MessagePartSubagentReport, MessagePartCommandReport, MessagePartPatch, MessagePartFile:
 		return true
 	}
 	return false
@@ -118,6 +134,16 @@ func (u MessagePart) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "MessagePart", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("kind", "tool", u.Tool)
+	case MessagePartSubagentReport:
+		if u.SubagentReport == nil {
+			return nil, &UnionError{Union: "MessagePart", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("kind", "subagent_report", u.SubagentReport)
+	case MessagePartCommandReport:
+		if u.CommandReport == nil {
+			return nil, &UnionError{Union: "MessagePart", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("kind", "command_report", u.CommandReport)
 	case MessagePartPatch:
 		if u.Patch == nil {
 			return nil, &UnionError{Union: "MessagePart", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
@@ -164,6 +190,12 @@ func (u *MessagePart) UnmarshalJSON(data []byte) error {
 	case MessagePartTool:
 		u.Tool = new(MessagePartToolVariant)
 		return json.Unmarshal(data, u.Tool)
+	case MessagePartSubagentReport:
+		u.SubagentReport = new(MessagePartSubagentReportVariant)
+		return json.Unmarshal(data, u.SubagentReport)
+	case MessagePartCommandReport:
+		u.CommandReport = new(MessagePartCommandReportVariant)
+		return json.Unmarshal(data, u.CommandReport)
 	case MessagePartPatch:
 		u.Patch = new(MessagePartPatchVariant)
 		return json.Unmarshal(data, u.Patch)

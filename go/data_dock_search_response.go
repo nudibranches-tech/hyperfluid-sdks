@@ -6,11 +6,26 @@ import "encoding/json"
 
 // DataDockSearchResponse is the DataDockSearchResponse object of the Hyperfluid API.
 type DataDockSearchResponse struct {
+	// Whether the full-text half of the search ran. When false, the results
+	// come from the vector half alone. Absent when the search backend is a
+	// version that does not report it.
+	FtsSucceeded *bool `json:"fts_succeeded,omitempty"`
+
 	Results RequiredSlice[DataDockSearchResultItem] `json:"results"`
 
 	TookMs int64 `json:"took_ms"`
 
 	Total int64 `json:"total"`
+
+	// Whether the query was matched on its spelling (character n-grams) instead
+	// of its meaning, because no embedding model is configured. Absent when the
+	// search backend is a version that does not report it.
+	VectorFallback *bool `json:"vector_fallback,omitempty"`
+
+	// Whether the vector half of the search ran. When false, the results come
+	// from the full-text half alone: nothing was matched by meaning. Absent
+	// when the search backend is a version that does not report it.
+	VectorSucceeded *bool `json:"vector_succeeded,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -27,7 +42,7 @@ func (v *DataDockSearchResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "results", "took_ms", "total")
+	v.ExtraFields = extraFields(fields, "fts_succeeded", "results", "took_ms", "total", "vector_fallback", "vector_succeeded")
 	return nil
 }
 

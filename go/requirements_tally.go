@@ -22,8 +22,8 @@ type RequirementsTally struct {
 
 	PassingOnStaging *int32 `json:"passing_on_staging,omitempty"`
 
-	// Examples with a passing test in the release's Build (W1-C binds tests to Examples; absent
-	// until then).
+	// Examples with a passing test in the release's Build. Absent when the tests are not tied to
+	// Examples.
 	PassingTests *int32 `json:"passing_tests,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

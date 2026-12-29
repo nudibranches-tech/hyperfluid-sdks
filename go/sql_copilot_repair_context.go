@@ -6,15 +6,13 @@ import "encoding/json"
 
 // SQLCopilotRepairContext is the SqlCopilotRepairContext object of the Hyperfluid API.
 //
-// Carries a previously-generated SQL statement back to the model along with
-// why it didn't validate, so the copilot can fix it instead of starting
-// over. Constructed by the handler (not the frontend) when a first
-// generation fails `TinyQueryService::validate_sql` — there is no
-// user-facing "fix it" trigger yet, unlike the dashboards copilot's repair
-// mode, but the shape mirrors it so one is a small addition later.
+// A SQL statement that failed and why, for the copilot to explain and fix
+// instead of starting over.
 type SQLCopilotRepairContext struct {
+	// The engine's error. Only its beginning is given to the model.
 	Error string `json:"error"`
 
+	// The statement that failed, at most 6000 characters.
 	SQL string `json:"sql"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

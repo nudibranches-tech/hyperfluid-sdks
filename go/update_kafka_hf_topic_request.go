@@ -11,10 +11,8 @@ type UpdateKafkaHfTopicRequest struct {
 
 	Partitions *Nullable[int32] `json:"partitions,omitempty"`
 
-	// Distinguish "field absent" (`None` = keep current value) from "field
-	// set to JSON `null`" (`Some(None)` = clear the override, reverting to
-	// inheriting the service's replication factor) — mirrors
-	// `UpdateKafkaHFServiceRequest`'s `cpu_request`/etc double-Option.
+	// Replication factor of the topic. Omit it to keep the current value; `null` clears it,
+	// and the topic follows the cluster's replication factor.
 	Replicas *Nullable[int32] `json:"replicas,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

@@ -8,10 +8,6 @@ import "encoding/json"
 //
 // Source for a file mount entry in the GET response.
 //
-// Mirrors `FileMountSource` in the CRD model but uses a strongly-typed
-// discriminated-union shape so the UI can branch on `type` without string
-// matching on optional fields.
-//
 // When [FileMountSourceResponse.IsKnown] reports true, exactly one variant pointer is
 // set, matching Type. A variant added to the API after this SDK
 // version was released still decodes without error, but with every variant

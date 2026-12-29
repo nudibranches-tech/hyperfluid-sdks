@@ -15,7 +15,7 @@ type PostMessageRequest struct {
 	// may be empty when at least one attachment is present.
 	Attachments []MessageAttachment `json:"attachments,omitzero"`
 
-	// Raw user content; the BFF wraps it in the opencode message envelope.
+	// The message, as the user wrote it.
 	Content string `json:"content"`
 
 	// Model to run this turn on, as "providerID/modelID" (e.g.

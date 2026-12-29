@@ -14,6 +14,11 @@ type SecurityPolicies struct {
 	client *Client
 }
 
+// InferenceRules returns the inference rules API.
+func (a *SecurityPolicies) InferenceRules() *SecurityPoliciesInferenceRules {
+	return &SecurityPoliciesInferenceRules{client: a.client}
+}
+
 // List sends GET /api/v1/orgs/{organization_id}/security-policies.
 //
 // Effective security policies for the organization.

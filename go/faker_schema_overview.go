@@ -11,6 +11,9 @@ import (
 
 // FakerSchemaOverview is the FakerSchemaOverview object of the Hyperfluid API.
 type FakerSchemaOverview struct {
+	// Annotations of the schema when `source = Crd`. Empty otherwise.
+	Annotations map[string]string `json:"annotations,omitzero"`
+
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
@@ -19,6 +22,8 @@ type FakerSchemaOverview struct {
 	ID uuid.UUID `json:"id"`
 
 	Name string `json:"name"`
+
+	Source *ResourceSource `json:"source,omitempty"`
 
 	// RFC 3339 timestamp.
 	UpdatedAt time.Time `json:"updated_at"`
@@ -38,7 +43,7 @@ func (v *FakerSchemaOverview) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "data_container_id", "id", "name", "updated_at")
+	v.ExtraFields = extraFields(fields, "annotations", "created_at", "data_container_id", "id", "name", "source", "updated_at")
 	return nil
 }
 

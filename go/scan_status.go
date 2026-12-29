@@ -5,8 +5,7 @@ package hyperfluid
 // ScanStatus is one of [AllScanStatusValues], or a value this SDK version
 // does not know.
 //
-// Lifecycle of an image scan row (DB `scan_status` ENUM). Mirrors the
-// `registry_role` mapping pattern (`sqlx::Type` + `#[sqlx(type_name = ...)]`).
+// Lifecycle of an image scan.
 type ScanStatus string
 
 // Known values of ScanStatus.

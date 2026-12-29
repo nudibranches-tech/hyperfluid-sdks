@@ -9,100 +9,34 @@ import (
 	"github.com/google/uuid"
 )
 
-// KafkaTopicsListKafkaServiceTopicsOptions carries the optional query and header parameters of
-// [KafkaTopics.ListKafkaServiceTopics]. Leave a field nil to omit it.
-type KafkaTopicsListKafkaServiceTopicsOptions struct {
-	Limit *int64
-
-	Offset *int64
-}
-
 // KafkaTopics groups the kafka topics operations of the Hyperfluid API.
 type KafkaTopics struct {
 	client *Client
 }
 
-// ListKafkaServiceTopics sends GET /api/v1/kafka-services/{kafka_service_id}/topics.
-func (a *KafkaTopics) ListKafkaServiceTopics(ctx context.Context, kafkaServiceID uuid.UUID, options *KafkaTopicsListKafkaServiceTopicsOptions, opts ...RequestOption) ([]KafkaHfTopicResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/kafka-services/{kafka_service_id}/topics", opts)
-	req.SetStyledPathParam("kafka_service_id", kafkaServiceID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Limit != nil {
-		req.SetQueryParam("limit", formatInt(*options.Limit))
-	}
-	if options != nil && options.Offset != nil {
-		req.SetQueryParam("offset", formatInt(*options.Offset))
-	}
-	var out []KafkaHfTopicResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
+// LiveTopics returns the live topics API.
+func (a *KafkaTopics) LiveTopics() *KafkaTopicsLiveTopics {
+	return &KafkaTopicsLiveTopics{client: a.client}
 }
 
-// CreateKafkaServiceTopic sends POST /api/v1/kafka-services/{kafka_service_id}/topics.
-func (a *KafkaTopics) CreateKafkaServiceTopic(ctx context.Context, kafkaServiceID uuid.UUID, createKafkaHfTopicRequest CreateKafkaHfTopicRequest, opts ...RequestOption) (*KafkaHfTopicResponse, error) {
-	req := newRequest(http.MethodPost, "/api/v1/kafka-services/{kafka_service_id}/topics", opts)
-	req.SetStyledPathParam("kafka_service_id", kafkaServiceID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(createKafkaHfTopicRequest)
-	var out KafkaHfTopicResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
+// Topics returns the topics API.
+func (a *KafkaTopics) Topics() *KafkaTopicsTopics {
+	return &KafkaTopicsTopics{client: a.client}
 }
 
-// RetrieveKafkaServiceTopic sends GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}.
-func (a *KafkaTopics) RetrieveKafkaServiceTopic(ctx context.Context, kafkaServiceID uuid.UUID, topicID uuid.UUID, opts ...RequestOption) (*KafkaHfTopicResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}", opts)
+// RetrieveKafkaServiceBroker sends GET /api/v1/kafka-services/{kafka_service_id}/broker.
+//
+// The cluster as the broker reports it. A broker that is stopped or sleeping answers 200 with
+// `reachability` set and the console's own counts.
+func (a *KafkaTopics) RetrieveKafkaServiceBroker(ctx context.Context, kafkaServiceID uuid.UUID, opts ...RequestOption) (*KafkaBrokerOverview, error) {
+	req := newRequest(http.MethodGet, "/api/v1/kafka-services/{kafka_service_id}/broker", opts)
 	req.SetStyledPathParam("kafka_service_id", kafkaServiceID, "simple", false)
-	req.SetStyledPathParam("topic_id", topicID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
-	var out KafkaHfTopicResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteKafkaServiceTopic sends DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}.
-func (a *KafkaTopics) DeleteKafkaServiceTopic(ctx context.Context, kafkaServiceID uuid.UUID, topicID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}", opts)
-	req.SetStyledPathParam("kafka_service_id", kafkaServiceID, "simple", false)
-	req.SetStyledPathParam("topic_id", topicID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
-// UpdateKafkaServiceTopic sends PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}.
-func (a *KafkaTopics) UpdateKafkaServiceTopic(ctx context.Context, kafkaServiceID uuid.UUID, topicID uuid.UUID, updateKafkaHfTopicRequest UpdateKafkaHfTopicRequest, opts ...RequestOption) (*KafkaHfTopicResponse, error) {
-	req := newRequest(http.MethodPatch, "/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}", opts)
-	req.SetStyledPathParam("kafka_service_id", kafkaServiceID, "simple", false)
-	req.SetStyledPathParam("topic_id", topicID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(updateKafkaHfTopicRequest)
-	var out KafkaHfTopicResponse
+	var out KafkaBrokerOverview
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

@@ -6,10 +6,10 @@ import "encoding/json"
 
 // IdentityProvider is the IdentityProvider object of the Hyperfluid API.
 //
-// A brokered identity provider as returned to API callers. The client secret
-// is deliberately absent — it is write-only and lives only in Keycloak.
+// A brokered identity provider as returned to API callers. The client secret is write-only and
+// never returned.
 type IdentityProvider struct {
-	// Stable identifier and Keycloak alias (e.g. `github`).
+	// Stable identifier of the provider (e.g. `github`).
 	Alias string `json:"alias"`
 
 	// OAuth client ID; absent for a SAML provider.

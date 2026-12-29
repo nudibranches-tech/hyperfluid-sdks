@@ -24,6 +24,11 @@ type PipelinesListOptions struct {
 	// every name.
 	Search *string
 
+	// Exact, case-sensitive match on the pipeline name. Pipelines of two
+	// harbors may share a name: add `harbor_id` to name one of them. Absent
+	// matches every name.
+	Name *string
+
 	// Filter by suspend state. Absent behaves like `all`.
 	Status *PipelineStatusFilter
 
@@ -122,6 +127,9 @@ func (a *Pipelines) fetchList(ctx context.Context, organizationID uuid.UUID, opt
 	}
 	if options != nil && options.Search != nil {
 		req.SetQueryParam("search", *options.Search)
+	}
+	if options != nil && options.Name != nil {
+		req.SetQueryParam("name", *options.Name)
 	}
 	if options != nil && options.Status != nil {
 		req.SetQueryParam("status", formatValue(*options.Status))
@@ -326,15 +334,34 @@ func (a *Pipelines) UpdateConfig(ctx context.Context, organizationID uuid.UUID, 
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(updatePipelineConfigRequest)
+	return a.client.execute(ctx, req, nil)
+}
+
+// UpdateEgress sends PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress.
+//
+// Replace the egress lists attached to a pipeline, of any type. Allowed while a run is in progress.
+func (a *Pipelines) UpdateEgress(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, setPipelineEgressRequest SetPipelineEgressRequest, opts ...RequestOption) error {
+	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(setPipelineEgressRequest)
 	return a.client.execute(ctx, req, nil)
 }
 
 // UpdateOffPeak sends PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak.
 //
 // Restrict a pipeline to the platform's off-peak windows, or lift the
-// restriction (ADR-0084 D17).
+// restriction.
 //
 // A separate route rather than a field of the pipeline PATCH: that body is
 // applied as stated, so an omitted field there means "automatic", and a
@@ -354,19 +381,11 @@ func (a *Pipelines) UpdateOffPeak(ctx context.Context, organizationID uuid.UUID,
 
 // RefreshCredentials sends POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials.
 //
-// Re-resolves S3 credentials for every S3 connection in the pipeline CRD and
-// patches the CRD `spec.pipelineConfig.raw`. Intended to be called after an
-// org has migrated off a legacy DataDock to the shared per-Org RGW (#2228) so
-// scheduled pipeline runs pick up the new credentials without operator
-// recreating the pipeline.
+// Refresh the S3 credentials of every S3 connection of a pipeline. `409` while
+// the pipeline has a run in progress.
 //
-// Returns:
-//   - `200` with the per-connection backing sources on success
-//   - `404` if neither the DB row nor the CRD for the pipeline exists
-//   - `409` if the pipeline currently has a run in `Running` status — swapping
-//     creds out from under a running task would corrupt the in-flight transfer
-//   - `409` if the pipeline's CR runs outside its environment's namespace, where
-//     no refresh can reach it; deleting the pipeline and creating it again can
+// Call it when the storage credentials of the organization changed, so that the scheduled runs use
+// the new ones.
 func (a *Pipelines) RefreshCredentials(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, opts ...RequestOption) (*RefreshCredentialsSummary, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -521,10 +540,6 @@ func (a *Pipelines) ListRefsList(ctx context.Context, options *PipelinesListRefs
 // the status it has and is NOT returned, so the reply is the rows actually created
 // and a `200 []` means every key was already there. This route cannot promote an
 // existing ref.
-//
-// On the external router the batch must name exactly one pipeline and must not be
-// empty — that is the resource the request is authorized against — and a body that
-// breaks either rule answers 422 without reaching the authorization decision.
 func (a *Pipelines) CreateManyRefs(ctx context.Context, createRefRequest []CreateRefRequest, opts ...RequestOption) ([]Ref, error) {
 	req := newRequest(http.MethodPost, "/api/v1/refs/many", opts)
 	req.errors = errorSchemas{
@@ -558,9 +573,7 @@ func (a *Pipelines) UpdateRef(ctx context.Context, key string, updateRefRequest 
 	return &out, nil
 }
 
-// Create sends POST /api/v2/pipelines.
-//
-// Creates a pipeline CRD using the new V2 API with discriminated union
+// Create a pipeline. The configuration is a union discriminated by pipeline type.
 func (a *Pipelines) Create(ctx context.Context, createPipelineRequestV2 CreatePipelineRequestV2, opts ...RequestOption) (*PipelineResponseData, error) {
 	req := newRequest(http.MethodPost, "/api/v2/pipelines", opts)
 	req.errors = errorSchemas{
@@ -570,6 +583,8 @@ func (a *Pipelines) Create(ctx context.Context, createPipelineRequestV2 CreatePi
 		"409": errorSchema[APIErrorBody],
 		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createPipelineRequestV2)
 	var out PipelineResponseData

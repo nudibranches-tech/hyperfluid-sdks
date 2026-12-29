@@ -9,8 +9,7 @@ import "encoding/json"
 // One capability, as a client lists it.
 type AiAgentCapabilityResponse struct {
 	// The word a user and the CLI use for it (`documents`, `platform-ops`), and the
-	// value to send as `speciality` when creating it. Named for what a user is
-	// choosing rather than for the CR field it lands in.
+	// value to send as `speciality` when creating it.
 	Capability string `json:"capability"`
 
 	// Whether a client should offer it pre-selected: an agent with no capability
@@ -22,7 +21,7 @@ type AiAgentCapabilityResponse struct {
 	Description string `json:"description"`
 
 	// What the capability is called, and what a correspondent sees when it answers
-	// their mail (#3479). Not translated, on purpose — a name that changed with the
+	// their mail. Not translated, on purpose — a name that changed with the
 	// locale of whoever created the agent would make that attribution unstable.
 	Name string `json:"name"`
 

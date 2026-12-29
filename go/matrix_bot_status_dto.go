@@ -9,7 +9,7 @@ import (
 
 // MatrixBotStatusDto is the MatrixBotStatusDto object of the Hyperfluid API.
 //
-// What the operator reports about the bot's notifier, read live from its custom resource.
+// What the platform reports about the bot's notifier, read live from its custom resource.
 type MatrixBotStatusDto struct {
 	// The Matrix device the bot lives on, once its first login completed.
 	DeviceID *string `json:"device_id,omitempty"`

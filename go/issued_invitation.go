@@ -28,7 +28,7 @@ type IssuedInvitation struct {
 	// Why the latest attempt failed, set only when `email_status` is `failed`.
 	EmailError *string `json:"email_error,omitempty"`
 
-	// When the invitation e-mail was last attempted, `None` before any attempt.
+	// When the invitation e-mail was last attempted, absent before any attempt.
 	// RFC 3339 timestamp.
 	EmailLastAttemptAt *time.Time `json:"email_last_attempt_at,omitempty"`
 
@@ -39,7 +39,7 @@ type IssuedInvitation struct {
 
 	ID uuid.UUID `json:"id"`
 
-	// `None` for invitations sent by the platform cockpit, whose admins are
+	// Absent for invitations sent by the platform cockpit, whose admins are
 	// not console users.
 	InvitedBy *uuid.UUID `json:"invited_by,omitempty"`
 

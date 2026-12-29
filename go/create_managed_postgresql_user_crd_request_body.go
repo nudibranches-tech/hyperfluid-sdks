@@ -6,18 +6,16 @@ import "encoding/json"
 
 // CreateManagedPostgresqlUserCrdRequestBody is the CreateManagedPostgresqlUserCrdRequestBody object of the Hyperfluid API.
 type CreateManagedPostgresqlUserCrdRequestBody struct {
-	// Optional description (DB-only).
+	// Optional description.
 	Description *string `json:"description,omitempty"`
 
 	PermissionLevel *PermissionLevel `json:"permission_level,omitempty"`
 
-	// User-defined tags (DB-only).
+	// User-defined tags.
 	Tags []string `json:"tags,omitzero"`
 
 	// Postgres role name. Lowercase letters, digits and underscores; must start
-	// with a letter or underscore. The CRD `metadata.name` is derived by
-	// replacing `_` with `-`, so the same identifier shows up in the UI, the
-	// Postgres cluster, and Kubernetes.
+	// with a letter or underscore.
 	Username string `json:"username"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

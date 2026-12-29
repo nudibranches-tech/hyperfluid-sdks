@@ -10,13 +10,7 @@ import (
 
 // UpdateObjectTypeRequest is the UpdateObjectTypeRequest object of the Hyperfluid API.
 //
-// `api_name` is deliberately absent — see [`ObjectType::api_name`].
-//
-// PATCH semantics are COALESCE-based: a field that is absent (or `null`) in
-// the request body is left unchanged, and a nullable column can therefore
-// NOT be cleared back to `NULL` via PATCH — grounding
-// (`data_dock_id`/`backing_*`/`primary_key_column`) is effectively one-way
-// for now (ungrounding would be delete+recreate).
+// Update of an object type. `api_name` cannot change.
 type UpdateObjectTypeRequest struct {
 	BackingCatalog *Nullable[string] `json:"backing_catalog,omitempty"`
 

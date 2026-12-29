@@ -10,9 +10,8 @@ import (
 
 // S3GatewayAccessSummaryLog is the S3GatewayAccessSummaryLog object of the Hyperfluid API.
 //
-// Allowed reads or lists of one platform service account, one session and one
-// operation on one bucket, that the S3 gateway folded into one record
-// (s0 ADR-011, hyperfluid ADR-0047 D6). It names the volume, not the objects.
+// Allowed reads or lists of one platform service account, one session and one operation on one
+// bucket, folded into one record. It names the volume, not the objects.
 type S3GatewayAccessSummaryLog struct {
 	// The access-key id the requests were signed with (never the secret).
 	AccessKeyID *string `json:"access_key_id,omitempty"`

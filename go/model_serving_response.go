@@ -8,23 +8,23 @@ import "encoding/json"
 type ModelServingResponse struct {
 	Config ModelConfig `json:"config"`
 
-	// The decision surfaces this serving exposes, as published by the
-	// operator (decision servings only; `None` otherwise).
+	// The decision surfaces this serving exposes (decision servings
+	// only; absent otherwise).
 	DecisionSurfaces []DecisionSurface `json:"decision_surfaces,omitzero"`
 
 	// Human-readable display name
 	DisplayName string `json:"display_name"`
 
-	// `false` when the workload has been stopped (#3712) — still listed,
+	// `false` when the workload has been stopped — still listed,
 	// still deletable, holding no GPU.
 	Enabled bool `json:"enabled"`
 
 	// OpenAI-compatible endpoint
 	Endpoint *string `json:"endpoint,omitempty"`
 
-	// The human sentence behind [`Self::phase`]. For an unschedulable pod
+	// The human sentence behind `phase`. For an unschedulable pod
 	// this is the SCHEDULER's own message, carried verbatim so the console
-	// can show it without kubectl (#3711).
+	// can show it without kubectl.
 	Message *string `json:"message,omitempty"`
 
 	// Model identifier
@@ -32,7 +32,7 @@ type ModelServingResponse struct {
 
 	ModelType ModelType `json:"model_type"`
 
-	// CRD resource name
+	// Name of the model serving.
 	Name string `json:"name"`
 
 	Phase *ModelServingPhase `json:"phase,omitempty"`
@@ -40,8 +40,8 @@ type ModelServingResponse struct {
 	// Ready replicas
 	ReadyReplicas int32 `json:"ready_replicas"`
 
-	// Machine-readable reason behind [`Self::phase`] — `Unschedulable`,
-	// `GpuBudgetExceeded`, `NotEntitled`… `None` while nothing is wrong.
+	// Machine-readable reason behind `phase` — `Unschedulable`,
+	// `GpuBudgetExceeded`, `NotEntitled`… absent while nothing is wrong.
 	Reason *string `json:"reason,omitempty"`
 
 	Resources ModelResources `json:"resources"`

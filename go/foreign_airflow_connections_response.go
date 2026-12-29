@@ -6,13 +6,13 @@ import "encoding/json"
 
 // ForeignAirflowConnectionsResponse is the ForeignAirflowConnectionsResponse object of the Hyperfluid API.
 type ForeignAirflowConnectionsResponse struct {
-	// When the operator last saw the inventory change (RFC 3339); absent
+	// When the platform last saw the inventory change (RFC 3339); absent
 	// until it has published one.
 	ChangedAt *string `json:"changed_at,omitempty"`
 
 	Connections RequiredSlice[ForeignAirflowConnectionResponse] `json:"connections"`
 
-	// The operator capped the inventory or stopped its listing early.
+	// The platform capped the inventory or stopped its listing early.
 	Truncated bool `json:"truncated"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

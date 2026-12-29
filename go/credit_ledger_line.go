@@ -13,13 +13,13 @@ import (
 //
 // One line of the statement.
 type CreditLedgerLine struct {
-	// Who authorised it. `None` for machine-written spend lines, which are
+	// Who authorised it. Absent for machine-written spend lines, which are
 	// attributed by principal instead.
 	Actor *string `json:"actor,omitempty"`
 
 	AmountMicroCredits int64 `json:"amount_micro_credits"`
 
-	// Seconds of audio a transcription debit paid for (ADR-0075). `None` on
+	// Seconds of audio a transcription debit paid for. Absent on
 	// every other line.
 	AudioSeconds *int64 `json:"audio_seconds,omitempty"`
 
@@ -31,7 +31,7 @@ type CreditLedgerLine struct {
 	CreatedAt time.Time `json:"created_at"`
 
 	// Decisions a decision-model debit paid for (decision-models.md
-	// section 7). `None` on every other line.
+	// section 7). Absent on every other line.
 	Decisions *int64 `json:"decisions,omitempty"`
 
 	ID uuid.UUID `json:"id"`

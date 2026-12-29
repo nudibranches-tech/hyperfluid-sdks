@@ -14,6 +14,11 @@ type VirtualDesktops struct {
 	client *Client
 }
 
+// ChannelRules returns the channel rules API.
+func (a *VirtualDesktops) ChannelRules() *VirtualDesktopsChannelRules {
+	return &VirtualDesktopsChannelRules{client: a.client}
+}
+
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops.
 //
 // The virtual desktops the caller owns in one environment, with whether each
@@ -38,12 +43,8 @@ func (a *VirtualDesktops) List(ctx context.Context, organizationID uuid.UUID, ha
 //
 // Opens a Bluewarp session on the caller's own desktop.
 //
-// Every check runs first, in ADR-0078's order with the Bluewarp steps
-// (build contract 1.9, ADR-0097). The session is written and its `Authorized` audit
-// row acknowledged, the relay ticket registered, and only then the
-// 60-second token signed. The token is bound to the key whose thumbprint the
-// body names and is verified by the desktop's host; there is no username and
-// no password. Never cached.
+// The token lasts 60 seconds. It is bound to the key whose thumbprint the body names and is
+// verified by the desktop's host; there is no username and no password. Never cached.
 func (a *VirtualDesktops) CreateOrganizationVirtualMachineBluewarpSession(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, openVirtualDesktopBluewarpSessionBody OpenVirtualDesktopBluewarpSessionBody, opts ...RequestOption) (*OpenVirtualDesktopBluewarpSessionResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -69,11 +70,9 @@ func (a *VirtualDesktops) CreateOrganizationVirtualMachineBluewarpSession(ctx co
 //
 // Renews the caller's running Bluewarp session.
 //
-// Re-runs the mint's checks (membership and permission by the route's
-// guards; feature, desktop, owner, transport, recording, quarantine here) and
-// signs a token with the same session, key, hard end and host, whose grants
-// can only narrow. A refusal answers its code and the host then ends the
-// session when its lease runs out. Never cached.
+// Runs the same checks as the creation of the session. The new token keeps the session,
+// its end and its host, and its rights can only narrow. A refusal answers its code, and
+// the session ends when its lease runs out.
 func (a *VirtualDesktops) RenewOrganizationVirtualMachineBluewarpSession(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, sessionID uuid.UUID, opts ...RequestOption) (*RenewVirtualDesktopBluewarpSessionResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions/{session_id}/renew", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -86,6 +85,38 @@ func (a *VirtualDesktops) RenewOrganizationVirtualMachineBluewarpSession(ctx con
 		"503": errorSchema[APIErrorBody],
 	}
 	var out RenewVirtualDesktopBluewarpSessionResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateOrganizationVirtualMachineDesktopChannels sends PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop/channels.
+//
+// Turns channels off on an existing desktop, for good.
+//
+// `{"clipboard": false}`, `{"file_transfer": false}` (which also turns the
+// shared folder off) or both. A desktop can only turn a channel off: nothing
+// turns it back on, whatever the organization's channel rule says. The
+// desktop does not restart; its next session gets the change, and a running
+// session at its next renewal, within about two minutes. Turning off what is
+// already off changes nothing and answers the same. Audited
+// (`virtual_machine_change`, action `desktop_channels_opted_out`) before it is
+// made.
+func (a *VirtualDesktops) UpdateOrganizationVirtualMachineDesktopChannels(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, optOutOfDesktopChannelsBody OptOutOfDesktopChannelsBody, opts ...RequestOption) (*VirtualMachineDesktopResponse, error) {
+	req := newRequest(http.MethodPatch, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop/channels", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(optOutOfDesktopChannelsBody)
+	var out VirtualMachineDesktopResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

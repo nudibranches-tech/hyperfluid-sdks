@@ -6,19 +6,13 @@ import "encoding/json"
 
 // CreateGithubRunnerRequest is the CreateGithubRunnerRequest object of the Hyperfluid API.
 //
-// Request body for creating a `GithubRunner` pool CR.
+// Request body for creating a pool of GitHub runners.
 type CreateGithubRunnerRequest struct {
 	// Name of the `GithubConnection` holding the credential (as returned by
 	// the connections API — the leaf name, not the full secret path).
 	Connection string `json:"connection"`
 
-	EgressMode *GithubRunnerEgressModeDto `json:"egress_mode,omitempty"`
-
-	// Extra destinations the pool's network policy allows egress to, beyond
-	// the built-in GitHub Actions preset. `host` opens 443/TCP; `host:port`
-	// opens that port instead (`deb.debian.org:80`,
-	// `registry.corp.example:5000`).
-	ExtraEgressFqdns []string `json:"extra_egress_fqdns,omitzero"`
+	Egress *WorkloadEgress `json:"egress,omitempty"`
 
 	Flavor *RunnerFlavorDto `json:"flavor,omitempty"`
 
@@ -30,7 +24,7 @@ type CreateGithubRunnerRequest struct {
 
 	// Pool name — must be a valid DNS-1123 label, at most 45 characters
 	// (GitHub's runner scale-set name limit). The value workflows put in
-	// `runs-on:` is the registered scale-set name the operator derives from
+	// `runs-on:` is the registered scale-set name the platform derives from
 	// it and reports back as `status.runner_scale_set_name`.
 	Name string `json:"name"`
 
@@ -44,12 +38,6 @@ type CreateGithubRunnerRequest struct {
 	// The name this pool registers under with GitHub — the value workflows
 	// put in `runs-on:`, and the only thing GitHub schedules a job on for a
 	// runner scale set.
-	//
-	// Absent (or empty) keeps the name Hyperfluid derives, `<name>-<digest>`,
-	// which is unique across the GitHub org by construction. Setting it
-	// trades that for a name you choose (`ubuntu-latest`,
-	// `hyperfluid-linux-l`, …); the request is rejected with a 409 if another
-	// pool on the same GitHub target and runner group already claims it.
 	RunsOn *string `json:"runs_on,omitempty"`
 
 	Scope GithubRunnerScope `json:"scope"`
@@ -69,7 +57,7 @@ func (v *CreateGithubRunnerRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "connection", "egress_mode", "extra_egress_fqdns", "flavor", "max_runners", "min_runners", "name", "runner_group", "runner_image", "runs_on", "scope")
+	v.ExtraFields = extraFields(fields, "connection", "egress", "flavor", "max_runners", "min_runners", "name", "runner_group", "runner_image", "runs_on", "scope")
 	return nil
 }
 

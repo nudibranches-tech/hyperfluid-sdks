@@ -12,9 +12,6 @@ import (
 // UpdatedInvitationAccess is the UpdatedInvitationAccess object of the Hyperfluid API.
 //
 // The answer of an edit of a pending invitation's access.
-//
-// `invite_url` is the new link of a `link` invitation whose token was rotated because the
-// edit widened it, and only when the editor may hand out every row of the result.
 type UpdatedInvitationAccess struct {
 	AccessMode *AccessMode `json:"access_mode,omitempty"`
 
@@ -30,7 +27,7 @@ type UpdatedInvitationAccess struct {
 	// Why the latest attempt failed, set only when `email_status` is `failed`.
 	EmailError *string `json:"email_error,omitempty"`
 
-	// When the invitation e-mail was last attempted, `None` before any attempt.
+	// When the invitation e-mail was last attempted, absent before any attempt.
 	// RFC 3339 timestamp.
 	EmailLastAttemptAt *time.Time `json:"email_last_attempt_at,omitempty"`
 
@@ -41,7 +38,7 @@ type UpdatedInvitationAccess struct {
 
 	ID uuid.UUID `json:"id"`
 
-	// `None` for invitations sent by the platform cockpit, whose admins are
+	// Absent for invitations sent by the platform cockpit, whose admins are
 	// not console users.
 	InvitedBy *uuid.UUID `json:"invited_by,omitempty"`
 

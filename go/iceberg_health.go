@@ -23,9 +23,7 @@ func (a *IcebergHealth) Scan() *IcebergHealthScanAPI {
 //
 // Every measured table in the catalog, graded, worst first.
 //
-// Returns an empty report rather than a 404 for a catalog nobody has scanned:
-// "no table has been measured yet" is a state the UI has a screen for, and it
-// is the state every catalog starts in.
+// A catalog that was never scanned returns an empty report, not a 404.
 func (a *IcebergHealth) CheckHealth(ctx context.Context, dataContainerID uuid.UUID, opts ...RequestOption) (*IcebergHealthReport, error) {
 	req := newRequest(http.MethodGet, "/api/v1/data-containers/{data_container_id}/health", opts)
 	req.SetStyledPathParam("data_container_id", dataContainerID, "simple", false)
@@ -44,8 +42,7 @@ func (a *IcebergHealth) CheckHealth(ctx context.Context, dataContainerID uuid.UU
 //
 // One table's layout and grade, for its detail page.
 //
-// `null` for a table nobody has measured — which is a different answer from
-// "this table is fine", and the page says so.
+// `null` for a table that has not been measured yet.
 //
 // It returns nil when the response has no body.
 func (a *IcebergHealth) RetrieveDataContainerHealthTable(ctx context.Context, dataContainerID uuid.UUID, schemaName string, tableName string, opts ...RequestOption) (*IcebergTableHealth, error) {

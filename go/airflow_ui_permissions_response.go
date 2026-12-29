@@ -6,12 +6,10 @@ import "encoding/json"
 
 // AirflowUIPermissionsResponse is the AirflowUiPermissionsResponse object of the Hyperfluid API.
 //
-// The last sync of IAM grants onto the environment's Keycloak roles. The
-// operator re-runs it on every reconcile (at least every 5 minutes), so a
-// grant change reaches Airflow within that delay.
+// The last sync of access grants onto the environment's Airflow roles. It runs again at least
+// every 5 minutes, so a grant change reaches Airflow within that delay.
 type AirflowUIPermissionsResponse struct {
-	// Revision of the grants now applied in Keycloak — equal to the
-	// `revision` of the internal `ui-permissions` read at that time.
+	// Revision of the grants Airflow now applies.
 	AppliedRevision *string `json:"applied_revision,omitempty"`
 
 	// Why the last sync failed; absent when it succeeded.

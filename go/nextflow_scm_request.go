@@ -6,11 +6,11 @@ import "encoding/json"
 
 // NextflowScmRequest is the NextflowScmRequest object of the Hyperfluid API.
 //
-// Private Git provider the head pulls pipelines from (ADR-0050 §7).
+// Private Git provider the head pulls pipelines from.
 type NextflowScmRequest struct {
 	Platform NextflowScmPlatform `json:"platform"`
 
-	// Base URL of a self-hosted server. `None` means the platform's public
+	// Base URL of a self-hosted server. Absent means the platform's public
 	// service.
 	Server *string `json:"server,omitempty"`
 

@@ -6,8 +6,8 @@ import "encoding/json"
 
 // AuditLogEventBucketObjectLockUpdatedVariant is the AuditLogEventBucketObjectLockUpdatedVariant object of the Hyperfluid API.
 //
-// A locked bucket's default retention was set, changed or cleared,
-// through the console or s0's delegated `PutObjectLockConfiguration`.
+// A locked bucket's default retention was set, changed or cleared, through the console or the
+// S3 endpoint.
 type AuditLogEventBucketObjectLockUpdatedVariant struct {
 	Data BucketObjectLockUpdatedLog `json:"data"`
 

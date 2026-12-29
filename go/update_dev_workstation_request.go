@@ -10,8 +10,8 @@ import (
 
 // UpdateDevWorkstationRequest is the UpdateDevWorkstationRequest object of the Hyperfluid API.
 //
-// Partial update of a workstation's inference settings. Every field is
-// optional; only present fields are applied to the CR `spec.inference`.
+// Partial update of a workstation's inference settings. Every field is optional; only present
+// fields are applied.
 type UpdateDevWorkstationRequest struct {
 	// Provider-qualified opencode model id to default to. When present (even
 	// empty), replaces the workstation's default model; an empty string clears

@@ -10,7 +10,7 @@ import (
 import "github.com/google/uuid"
 
 func TestRegistryViewsProxies_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"proxies":[{"name":"sample","ready":true,"remote_url":"sample"}]}`)
+	client, requests := mock(200, "application/json", `{"proxies":[{"name":"sample","ready":false,"remote_url":"sample"}]}`)
 	call(t, client.RegistryViews().Proxies().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies")
 }
@@ -25,6 +25,12 @@ func TestRegistryViewsProxies_Delete(t *testing.T) {
 	client, requests := mock(204, "", ``)
 	call(t, client.RegistryViews().Proxies().Delete, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "upstream")
 	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream")
+}
+
+func TestRegistryViewsProxies_Update(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"name":"sample","ready":false,"remote_url":"sample"}`)
+	call(t, client.RegistryViews().Proxies().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "upstream", decode[hyperfluid.PatchRegistryProxyRequestBody](t, `{}`))
+	expect(t, requests, "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/registry/proxies/upstream")
 }
 
 func TestRegistryViewsProxies_ListImages(t *testing.T) {

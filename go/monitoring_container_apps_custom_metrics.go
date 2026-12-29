@@ -33,9 +33,8 @@ type MonitoringContainerAppsCustomMetrics struct {
 //
 // List the metric names a container app exposes.
 //
-// Names come from the app's own `spec.metrics` endpoint, as collected by the
-// `tenant-apps` scrape job. Empty when the app declares no metrics endpoint or
-// has not been scraped in the window.
+// The names come from the metrics endpoint the app declares. Empty when it declares
+// none, or when nothing was collected in the window.
 func (a *MonitoringContainerAppsCustomMetrics) ListNames(ctx context.Context, organizationID uuid.UUID, appID uuid.UUID, options *MonitoringContainerAppsCustomMetricsListNamesOptions, opts ...RequestOption) (*CustomMetricNamesResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/names", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -65,10 +64,8 @@ func (a *MonitoringContainerAppsCustomMetrics) ListNames(ctx context.Context, or
 //
 // Run a PromQL query over a container app's own custom metrics.
 //
-// This is the one place a caller-written PromQL expression reaches the metrics
-// store (ADR-0051). It cannot read anything but this app's series: the store
-// applies `{job="tenant-apps",namespace=…,container_app=…}` to every selector
-// of the query. Malformed PromQL is a 400 carrying the store's message.
+// The query reads only this app's series. Malformed PromQL is a 400 that carries the
+// metrics store's message.
 func (a *MonitoringContainerAppsCustomMetrics) Query(ctx context.Context, organizationID uuid.UUID, appID uuid.UUID, customMetricsQueryRequest CustomMetricsQueryRequest, opts ...RequestOption) (*CustomMetricsQueryResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/query", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

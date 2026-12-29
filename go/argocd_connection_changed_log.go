@@ -18,7 +18,7 @@ type ArgocdConnectionChangedLog struct {
 
 	Action ArgocdConnectionAction `json:"action"`
 
-	// The caller's validated Keycloak subject.
+	// The caller's validated identity subject.
 	Actor uuid.UUID `json:"actor"`
 
 	OrganizationID uuid.UUID `json:"organization_id"`

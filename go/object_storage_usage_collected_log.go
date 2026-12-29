@@ -29,7 +29,7 @@ type ObjectStorageUsageCollectedLog struct {
 	// RFC 3339 timestamp.
 	FinishedAt time.Time `json:"finished_at"`
 
-	// Always [`OBJECT_STORAGE_USAGE_COLLECTOR_PRINCIPAL`].
+	// Always `object-storage-usage-collector`.
 	Principal string `json:"principal"`
 
 	// RFC 3339 timestamp.

@@ -10,7 +10,7 @@ import (
 import "github.com/google/uuid"
 
 func TestContainerAppsCrd_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"bucket_refs":[{"bucket_name":"sample","env_var_name":"sample","field":"bucket"}],"custom_domains":[{"fqdn":"sample","tls_mode":"sample"}],"enabled":false,"env":[{"name":"sample","value":"sample"}],"expose_to_internet":false,"file_mounts":[{"mount_path":"sample","source":{"type":"Inline","content":"sample"}}],"image_pull_secrets":["sample"],"image_repository":"sample","image_tag":"sample","persistence":[{"access":"perReplica","mount_path":"sample","name":"sample","size":"sample"}],"ports":[{"container_port":2147483647,"primary":true,"protocol":"TCP"}],"replicas":-123456789,"resource_mode":"manual","resource_version":"sample","secret_refs":[{"env_var_name":"sample","secret_name":"sample"}],"tag_is_floating":false}`)
+	client, requests := mock(200, "application/json", `{"bucket_refs":[{"bucket_name":"sample","env_var_name":"sample","field":"bucket"}],"custom_domains":[{"fqdn":"sample","tls_mode":"sample"}],"enabled":false,"env":[{"name":"sample","value":"sample"}],"expose_to_internet":true,"file_mounts":[{"mount_path":"sample","source":{"type":"Inline","content":"sample"}}],"image_pull_secrets":["sample"],"image_repository":"sample","image_tag":"sample","persistence":[{"access":"shared","mount_path":"sample","name":"sample","size":"sample"}],"ports":[{"container_port":-2147483648,"primary":true,"protocol":"TCP"}],"replicas":2147483647,"resource_mode":"managed","resource_version":"sample","secret_refs":[{"env_var_name":"sample","secret_name":"sample"}],"tag_is_floating":false}`)
 	call(t, client.ContainerApps().Crd().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
 }
@@ -35,6 +35,6 @@ func TestContainerAppsCrd_Restart(t *testing.T) {
 
 func TestContainerAppsCrd_Create(t *testing.T) {
 	client, requests := mock(204, "", ``)
-	call(t, client.ContainerApps().Crd().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateContainerAppCrdRequestBody](t, `{"enabled":true,"name":"sample"}`))
+	call(t, client.ContainerApps().Crd().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateContainerAppCrdRequestBody](t, `{"enabled":false,"name":"sample"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/crd")
 }

@@ -5,7 +5,7 @@ package hyperfluid
 // BudgetWindow is one of [AllBudgetWindowValues], or a value this SDK version
 // does not know.
 //
-// Which period a budget covers: one 2h slot, or the calendar month (D1).
+// Which period a budget covers: one 2h slot, or the calendar month.
 type BudgetWindow string
 
 // Known values of BudgetWindow.

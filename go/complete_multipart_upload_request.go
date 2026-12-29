@@ -6,8 +6,8 @@ import "encoding/json"
 
 // CompleteMultipartUploadRequest is the CompleteMultipartUploadRequest object of the Hyperfluid API.
 type CompleteMultipartUploadRequest struct {
-	// Staging bucket (same Harbor) holding the parts.
-	Bucket string `json:"bucket"`
+	// Staging bucket (same Harbor) holding the parts; absent for transit.
+	Bucket *string `json:"bucket,omitempty"`
 
 	Key string `json:"key"`
 
@@ -26,7 +26,7 @@ func (v *CompleteMultipartUploadRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "CompleteMultipartUploadRequest", "bucket", "key", "parts", "upload_id")
+	fields, err := objectFields(data, "CompleteMultipartUploadRequest", "key", "parts", "upload_id")
 	if err != nil {
 		return err
 	}

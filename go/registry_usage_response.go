@@ -6,36 +6,41 @@ import "encoding/json"
 
 // RegistryUsageResponse is the RegistryUsageResponse object of the Hyperfluid API.
 //
-// The per-harbor registry usage / quota read model (ADR-0014 #2303).
-//
-// Returns the exact per-harbor quota limit (from the Registry CR
-// `spec.storage_quota_gb`; `null` ⇒ inherits the org `OrgStorage` quota), plus
-// repository / tag counts and a best-effort size sum derived from the
-// manifests the caller can pull. Byte-level per-project usage accounting is
-// DEFERRED to #2300 (push-time blob accounting in the broker); until then
-// `byte_usage_pending = true` flags every size field as approximate and not
-// authoritative — the UI (#2307) must label it as such.
+// The per-harbor registry usage / quota read model.
 type RegistryUsageResponse struct {
 	// Best-effort total size in bytes (`Σ config + layers` over visible tags).
 	// Approximate — see `byte_usage_pending`.
 	ApproximateSizeBytes int64 `json:"approximate_size_bytes"`
 
-	// `true` in v1: byte-level usage is best-effort (summed from manifests the
-	// caller can see, blobs double-counted across projects à la Harbor) and
-	// authoritative per-project byte accounting is pending #2300. The UI
-	// must surface size as approximate while this is `true`.
+	// `true` while byte-level usage is approximate: it is summed from the manifests the caller can
+	// see, and a layer shared by two projects counts twice. Show the size as approximate while
+	// this is `true`.
 	ByteUsagePending bool `json:"byte_usage_pending"`
+
+	// The quota enforced on the registry's storage, in bytes, whether set on
+	// the registry or inherited. `null` when none is enforced, or when it
+	// could not be read.
+	EffectiveQuotaBytes *int64 `json:"effective_quota_bytes,omitempty"`
 
 	// Per-project rollup.
 	Projects RequiredSlice[RegistryProjectUsageResponse] `json:"projects"`
 
-	// Per-org storage quota in GB (exact, via the Ceph tenant `max_size`).
-	// `null` means the registry inherits the org's `OrgStorage` quota (the
-	// effective limit is resolved by the operator and not on the CR spec).
+	// The quota set on this registry, in GB. `null` means it inherits one:
+	// `effective_quota_bytes` says which quota applies either way.
 	QuotaLimitGb *int32 `json:"quota_limit_gb,omitempty"`
 
-	// Total repositories the caller can see (all projects, gated by org role).
+	// The quota is reached: pushes are refused until storage is freed or the
+	// quota is raised.
+	QuotaReached *bool `json:"quota_reached,omitempty"`
+
+	// Total repositories the caller can see (all projects of the environment).
 	RepositoryCount int64 `json:"repository_count"`
+
+	// What the registry's storage holds, in bytes, everything included (images
+	// deleted but not yet garbage-collected too). This is what the quota is
+	// checked against, measured every 15 minutes. `null` when there is no
+	// recent measure.
+	StorageUsedBytes *int64 `json:"storage_used_bytes,omitempty"`
 
 	// Total tags across those repositories.
 	TagCount int64 `json:"tag_count"`
@@ -55,7 +60,7 @@ func (v *RegistryUsageResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "approximate_size_bytes", "byte_usage_pending", "projects", "quota_limit_gb", "repository_count", "tag_count")
+	v.ExtraFields = extraFields(fields, "approximate_size_bytes", "byte_usage_pending", "effective_quota_bytes", "projects", "quota_limit_gb", "quota_reached", "repository_count", "storage_used_bytes", "tag_count")
 	return nil
 }
 

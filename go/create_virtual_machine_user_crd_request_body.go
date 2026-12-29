@@ -13,7 +13,7 @@ type CreateVirtualMachineUserCrdRequestBody struct {
 	// the account.
 	SSHPublicKeySecretName *string `json:"ssh_public_key_secret_name,omitempty"`
 
-	// User-defined tags (DB-only).
+	// User-defined tags, under the platform tag rule.
 	Tags []string `json:"tags,omitzero"`
 
 	// Guest OS account name. Lowercase letters, digits, hyphens, underscores.

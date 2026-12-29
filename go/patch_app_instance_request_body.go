@@ -6,13 +6,16 @@ import "encoding/json"
 
 // PatchAppInstanceRequestBody is the PatchAppInstanceRequestBody object of the Hyperfluid API.
 //
-// PATCH body for updating an app instance's DB-only metadata. Does NOT touch
-// the CRD — use `PATCH .../crd` for spec changes (parameters).
+// PATCH body for updating an app instance's display metadata. Use `PATCH .../crd` to change its
+// parameters.
 type PatchAppInstanceRequestBody struct {
 	// Optional free-text description. Pass `null` to clear an existing description.
 	Description *Nullable[string] `json:"description,omitempty"`
 
-	// Replacement tag list. Pass an empty array to clear all tags.
+	// Replacement tag list, under the platform tag rule: at most 20, none
+	// blank, each at most 64 bytes, none reserved for the platform. A tag
+	// already stored on the instance is accepted as it is. Pass an empty
+	// array to clear all tags.
 	Tags *Nullable[[]string] `json:"tags,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

@@ -6,8 +6,8 @@ import "encoding/json"
 
 // DeletePreviewResponse is the DeletePreviewResponse object of the Hyperfluid API.
 type DeletePreviewResponse struct {
-	// `true` when a matching Hyperfluid CRD was found. If `false`, the
-	// delete will go straight to DDL and no cascade concerns apply.
+	// `true` when the table or schema is declared on the platform. If `false`, the delete goes
+	// straight to Trino and nothing else is removed with it.
 	CrdPresent bool `json:"crd_present"`
 
 	// Resources that will also be affected. Empty for table deletes

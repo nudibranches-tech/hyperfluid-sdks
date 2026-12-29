@@ -13,9 +13,8 @@ import (
 type VirtualMachineResponse struct {
 	Applied *VirtualMachineAppliedDto `json:"applied,omitempty"`
 
-	// The volume the virtual machine asks to boot from instead of its root
-	// disk (`spec.bootDisk`, ADR-0079 D6), applied at the next restart. Set
-	// by the single-VM read only; absent means the root disk.
+	// The volume the virtual machine asks to boot from instead of its root disk (`spec.bootDisk`),
+	// applied at the next restart. Set by the single-VM read only; absent means the root disk.
 	BootDisk *string `json:"boot_disk,omitempty"`
 
 	// The boot order the virtual machine asks for (`spec.bootOrder`),
@@ -24,8 +23,8 @@ type VirtualMachineResponse struct {
 	BootOrder []string `json:"boot_order,omitzero"`
 
 	// Observed guest capabilities: which consoles are attached, whether the
-	// guest agent is connected, and the guest OS when it reports one. `None`
-	// until the operator has seen a `VirtualMachineInstance`.
+	// guest agent is connected, and the guest OS when it reports one. Absent
+	// until the platform has seen a `VirtualMachineInstance`.
 	Capabilities json.RawMessage `json:"capabilities,omitempty"`
 
 	Conditions json.RawMessage `json:"conditions,omitempty"`
@@ -41,9 +40,13 @@ type VirtualMachineResponse struct {
 
 	Disk string `json:"disk"`
 
-	// The volumes attached as extra disks, in the order the operator reports
+	// The volumes attached as extra disks, in the order the platform reports
 	// them. Always present: a VM with no data disk has an empty list.
 	Disks RequiredSlice[VirtualMachineDiskDto] `json:"disks"`
+
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
+	EgressStatus *WorkloadEgressStatus `json:"egress_status,omitempty"`
 
 	HarborID uuid.UUID `json:"harbor_id"`
 
@@ -82,10 +85,9 @@ type VirtualMachineResponse struct {
 
 	Placement *WorkloadPlacementView `json:"placement,omitempty"`
 
-	// Whether the owner turned port forwarding on for this VM
-	// (`spec.portForward`, ADR-0062), as the operator last reported it.
-	// Tunnels open only while the platform's rules allow them too. Absent
-	// (an older console) reads as off.
+	// Whether the owner turned port forwarding on for this VM (`spec.portForward`), as the
+	// platform last reported it. Tunnels open only while the platform's rules allow them too.
+	// Absent reads as off.
 	PortForward *bool `json:"port_forward,omitempty"`
 
 	// Whether the platform allows port forwarding for this VM's organization:
@@ -96,9 +98,8 @@ type VirtualMachineResponse struct {
 	// An older console does not send it.
 	PortForwardAllowed *bool `json:"port_forward_allowed,omitempty"`
 
-	// Whether the root disk was handed over to a volume
-	// (`spec.rootDisk.released`, ADR-0079 D7). Set by the single-VM read
-	// only; absent means the virtual machine still owns its root disk.
+	// Whether the root disk was handed over to a volume (`spec.rootDisk.released`). Set by the
+	// single-VM read only; absent means the virtual machine still owns its root disk.
 	RootDiskReleased *bool `json:"root_disk_released,omitempty"`
 
 	Running bool `json:"running"`
@@ -136,7 +137,7 @@ func (v *VirtualMachineResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "applied", "boot_disk", "boot_order", "capabilities", "conditions", "cpu", "created_at", "description", "desktop", "disk", "disks", "harbor_id", "id", "image_key", "image_source_ref", "import_progress", "install_media", "ip_address", "media", "memory", "name", "network", "organization_id", "pending_restart", "phase", "placement", "port_forward", "port_forward_allowed", "root_disk_released", "running", "slug", "tags", "updated_at", "user_data_secret_name", "vmi_name", "volume_backup_enabled", "volume_backup_target")
+	v.ExtraFields = extraFields(fields, "applied", "boot_disk", "boot_order", "capabilities", "conditions", "cpu", "created_at", "description", "desktop", "disk", "disks", "egress", "egress_status", "harbor_id", "id", "image_key", "image_source_ref", "import_progress", "install_media", "ip_address", "media", "memory", "name", "network", "organization_id", "pending_restart", "phase", "placement", "port_forward", "port_forward_allowed", "root_disk_released", "running", "slug", "tags", "updated_at", "user_data_secret_name", "vmi_name", "volume_backup_enabled", "volume_backup_target")
 	return nil
 }
 

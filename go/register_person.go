@@ -22,7 +22,7 @@ type RegisterPerson struct {
 	// register, so it is always shown here.
 	Email string `json:"email"`
 
-	// `None` once the account was deleted.
+	// Absent once the account was deleted.
 	UserID *uuid.UUID `json:"user_id,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

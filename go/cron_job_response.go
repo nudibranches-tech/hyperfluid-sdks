@@ -11,7 +11,7 @@ import "encoding/json"
 type CronJobResponse struct {
 	ActiveDeadlineSeconds *int32 `json:"active_deadline_seconds,omitempty"`
 
-	// Runs going right now. Absent until the operator has read the CronJob.
+	// Runs going right now. Absent until the platform has read the CronJob.
 	ActiveJobs *int32 `json:"active_jobs,omitempty"`
 
 	BackoffLimit *int32 `json:"backoff_limit,omitempty"`

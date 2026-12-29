@@ -24,7 +24,7 @@ type Grant struct {
 	CreatedAt time.Time `json:"created_at"`
 
 	// Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or
-	// `system`. `None` for a row that predates the column.
+	// `system`. Absent when it was not recorded.
 	CreatedBy *string `json:"created_by,omitempty"`
 
 	// `"allow"` | `"deny"`.
@@ -47,21 +47,18 @@ type Grant struct {
 	// `"user"` | `"service_account"`.
 	PrincipalType string `json:"principal_type"`
 
-	// Two-tier key. `Some` = ATTACHED tier: bound to one concrete resource by
-	// its immutable DB id, so it survives a slug rename and is cascade-GC'd by
-	// exact uuid match on that resource's delete (and `scope_path` is that
-	// resource's exact path, never a wildcard). `None` = PATTERN tier: keyed
-	// only by `scope_path`. Never enters the OPA projection — GC/identity only.
+	// Two-tier key. Present = ATTACHED tier: bound to one resource by its id, so it survives a
+	// rename. Absent = PATTERN tier: keyed only by `scope_path`.
 	ResourceUUID *uuid.UUID `json:"resource_uuid,omitempty"`
 
 	RoleID *uuid.UUID `json:"role_id,omitempty"`
 
 	// A path in the org's resource tree the grant is scoped to: exact, an
-	// ancestor folder (matches descendants), or a `*`-suffixed wildcard. `None`
-	// = org-wide. The enforcement key the OPA projection composes into an HRN.
+	// ancestor folder (matches descendants), or a `*`-suffixed wildcard. Absent
+	// = org-wide.
 	ScopePath *string `json:"scope_path,omitempty"`
 
-	// The access request (ADR-0077) that produced this grant, if any.
+	// The access request that produced this grant, if any.
 	SourceRequestID *uuid.UUID `json:"source_request_id,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

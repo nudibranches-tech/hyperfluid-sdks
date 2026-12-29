@@ -27,7 +27,7 @@ type BucketCreatedLog struct {
 
 	ObjectLockRetentionYears *int32 `json:"object_lock_retention_years,omitempty"`
 
-	// `console` (REST) or `s3` (s0's delegated `CreateBucket`).
+	// `console` (the console and its API) or `s3` (the S3 endpoint).
 	Origin string `json:"origin"`
 
 	QuotaGb *int32 `json:"quota_gb,omitempty"`

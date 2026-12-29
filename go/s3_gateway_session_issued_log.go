@@ -6,8 +6,7 @@ import "encoding/json"
 
 // S3GatewaySessionIssuedLog is the S3GatewaySessionIssuedLog object of the Hyperfluid API.
 //
-// Never add `SecretAccessKey` or `SessionToken` here — the same line
-// `outbound::sts_service::redact::SECRET_ELEMENTS` draws.
+// S3 session credentials were issued. The secret and the session token are never recorded.
 type S3GatewaySessionIssuedLog struct {
 	AccessKeyID string `json:"access_key_id"`
 
@@ -23,8 +22,7 @@ type S3GatewaySessionIssuedLog struct {
 	// filter (`event->'data'->>'resource_id'`) reaches this event.
 	ResourceID string `json:"resource_id"`
 
-	// The prefixed bundle subject key (`user:<oidc sub>` / `sa:<keycloak client id>`),
-	// as the gateway's decision records key it.
+	// The subject the session was issued to: `user:<oidc sub>` or `sa:<client id>`.
 	SubjectKey string `json:"subject_key"`
 
 	Tenant string `json:"tenant"`

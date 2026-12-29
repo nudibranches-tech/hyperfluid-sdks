@@ -6,7 +6,7 @@ import "encoding/json"
 
 // ReleaseNotes is the ReleaseNotes object of the Hyperfluid API.
 //
-// The notes of a release (ADR-0060 D13.5), drafted from the Spec deltas of the Changes it
+// The notes of a release, drafted from the Spec deltas of the Changes it
 // carries, never from commit messages; editable, outside `content_hash`.
 type ReleaseNotes struct {
 	// Items modified.
@@ -16,7 +16,7 @@ type ReleaseNotes struct {
 	Database string `json:"database"`
 
 	// What `describe` Changes wrote into the Spec of what was already built: never New, since
-	// users already had it (UX revision 9.8). Absent in notes kept before it existed.
+	// users already had it. Absent in notes kept before it existed.
 	Described []Line `json:"described,omitzero"`
 
 	// The Examples `fix` Changes made pass.

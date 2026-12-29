@@ -17,7 +17,7 @@ func TestSuperCatalogHandlers_ListDataDockCatalogs(t *testing.T) {
 
 func TestSuperCatalogHandlers_CreateDataDockCatalog(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"catalog_name":"sample","data_dock_slug":"sample"}`)
-	call(t, client.SuperCatalogHandlers().CreateDataDockCatalog, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateDataDockCatalogRequest](t, `{"kind":"Faker","name":"sample"}`))
+	call(t, client.SuperCatalogHandlers().CreateDataDockCatalog, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateDataDockCatalogRequest](t, `{"kind":"Tpcds","name":"sample"}`))
 	expect(t, requests, "POST /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs")
 }
 
@@ -25,4 +25,10 @@ func TestSuperCatalogHandlers_DeleteDataDockCatalog(t *testing.T) {
 	client, requests := mock(204, "", ``)
 	call(t, client.SuperCatalogHandlers().DeleteDataDockCatalog, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "catalog_name")
 	expect(t, requests, "DELETE /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs/catalog_name")
+}
+
+func TestSuperCatalogHandlers_UpdateDataDockCatalog(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"kind":"sample","name":"sample"}`)
+	call(t, client.SuperCatalogHandlers().UpdateDataDockCatalog, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "catalog_name", decode[hyperfluid.PatchDataDockCatalogRequest](t, `{}`))
+	expect(t, requests, "PATCH /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs/catalog_name")
 }

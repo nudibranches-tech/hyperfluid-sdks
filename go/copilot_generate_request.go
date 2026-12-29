@@ -16,10 +16,10 @@ type CopilotGenerateRequest struct {
 	DataDockID uuid.UUID `json:"data_dock_id"`
 
 	// Titles of widgets already on the dashboard, so the copilot avoids
-	// duplicates and builds complementary ones (issue #2955).
+	// duplicates and builds complementary ones.
 	ExistingWidgetTitles []string `json:"existing_widget_titles,omitzero"`
 
-	// Prior conversation turns for context (issue #2955). Bounded server-side.
+	// Prior conversation turns for context. Bounded server-side.
 	History []CopilotTurn `json:"history,omitzero"`
 
 	// Model override; defaults to the platform's generation model.

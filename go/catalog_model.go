@@ -10,12 +10,6 @@ import (
 // CatalogModel is the CatalogModel object of the Hyperfluid API.
 //
 // A model in the catalog, in our units.
-//
-// Token prices are micro-credits per million tokens; unit prices are
-// micro-credits per image / request / search. One credit is one US dollar of
-// upstream cost — see [`price`] for why none of this is a float.
-//
-// [`price`]: super::price
 type CatalogModel struct {
 	Available bool `json:"available"`
 

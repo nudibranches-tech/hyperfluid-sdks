@@ -5,7 +5,7 @@ package hyperfluid
 // RedTeamLineage is one of [AllRedTeamLineageValues], or a value this SDK version
 // does not know.
 //
-// Decided at admission and stored (D9).
+// Decided at admission and stored.
 type RedTeamLineage string
 
 // Known values of RedTeamLineage.

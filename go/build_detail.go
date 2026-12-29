@@ -17,7 +17,7 @@ type BuildDetail struct {
 	// The items the tests' names bind to.
 	Items RequiredSlice[TestedItem] `json:"items"`
 
-	// How many lines the kept log has; `None` when the console kept none.
+	// How many lines the kept log has; absent when the console kept none.
 	LogLines *int32 `json:"log_lines,omitempty"`
 
 	// The kept log's sections; empty when the console kept no log of this Build.

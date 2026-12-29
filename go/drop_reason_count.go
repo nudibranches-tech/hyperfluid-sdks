@@ -20,8 +20,8 @@ type DropReasonCount struct {
 	// The reason is a policy denial: the drop a missing link causes.
 	PolicyDenied bool `json:"policy_denied"`
 
-	// Cilium's own value; the UI translates the ones it knows and shows the
-	// raw value otherwise.
+	// The reason as the network layer names it. A client translates the ones it knows and shows
+	// the raw value otherwise.
 	Reason string `json:"reason"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

@@ -26,7 +26,7 @@ type Home struct {
 	// The caller may change the settings, is the only member of the organization, and the catalog
 	// has no product yet: the New product form suggests the Solo preset. Never set once the
 	// preset is Solo. The service leaves it unset: the route sets it, because it costs a read of
-	// the organization's members that [`Home::solo_candidate`] spares every other visit.
+	// the organization's members that `solo_candidate` spares every other visit.
 	SuggestSolo bool `json:"suggest_solo"`
 
 	Teams RequiredSlice[Team] `json:"teams"`

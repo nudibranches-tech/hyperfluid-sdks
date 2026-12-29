@@ -6,7 +6,7 @@ import "encoding/json"
 
 // AuditLogEventPortForwardVariant is the AuditLogEventPortForwardVariant object of the Hyperfluid API.
 //
-// A port-forward session (ADR-0062) was opened, is still open (a periodic
+// A port-forward session was opened, is still open (a periodic
 // `active` row with the bytes so far), or closed. Generic across the kinds
 // a tunnel can reach (`target_kind`); the console writes every row from
 // its session table, and a session whose relay vanished is closed `lost`.

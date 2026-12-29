@@ -5,7 +5,7 @@ package hyperfluid
 // VolumeLifecycleAction is one of [AllVolumeLifecycleActionValues], or a value this SDK version
 // does not know.
 //
-// What happened to a volume (ADR-0060 D-K).
+// What happened to a volume.
 type VolumeLifecycleAction string
 
 // Known values of VolumeLifecycleAction.

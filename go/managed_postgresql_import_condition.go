@@ -6,7 +6,7 @@ import "encoding/json"
 
 // ManagedPostgresqlImportCondition is the ManagedPostgresqlImportCondition object of the Hyperfluid API.
 //
-// Condition of the import CR, as the operator last wrote it.
+// Condition of the import, as the platform last reported it.
 type ManagedPostgresqlImportCondition struct {
 	Message string `json:"message"`
 

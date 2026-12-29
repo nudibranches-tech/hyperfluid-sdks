@@ -16,16 +16,6 @@ type TagResponse struct {
 	Digest string `json:"digest"`
 
 	// When the image was built — the `created` field of its config blob.
-	//
-	// Deliberately not called a push time: distribution's v2 API exposes no push
-	// timestamp at all (the tag list returns bare strings and a manifest read
-	// carries no `Last-Modified`), so this builder-stamped instant is the only
-	// time available without persisting registry notification events. For a
-	// CI-built image it tracks the push closely; a retagged or reproducibly
-	// built image can report something much older.
-	//
-	// `None` when the config blob could not be read (best-effort), when the
-	// builder omitted `created`, or when it stamped a zero/epoch sentinel.
 	// RFC 3339 timestamp.
 	ImageCreatedAt *time.Time `json:"image_created_at,omitempty"`
 

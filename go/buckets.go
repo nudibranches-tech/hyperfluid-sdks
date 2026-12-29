@@ -16,6 +16,16 @@ type BucketsListOptions struct {
 	Name *string
 }
 
+// BucketsDeleteOptions carries the optional query and header parameters of
+// [Buckets.Delete]. Leave a field nil to omit it.
+type BucketsDeleteOptions struct {
+	// Also delete everything the bucket holds: every object, previous
+	// version, delete marker and unfinished upload. Without it, the bucket is
+	// deleted only when it is empty. A bucket under Object Lock is never
+	// emptied, whatever this says.
+	DeleteContents *bool
+}
+
 // Buckets groups the buckets operations of the Hyperfluid API.
 type Buckets struct {
 	client *Client
@@ -29,6 +39,11 @@ func (a *Buckets) ArchiveOperations() *BucketsArchiveOperations {
 // Objects returns the objects API.
 func (a *Buckets) Objects() *BucketsObjects {
 	return &BucketsObjects{client: a.client}
+}
+
+// Tags returns the tags API.
+func (a *Buckets) Tags() *BucketsTags {
+	return &BucketsTags{client: a.client}
 }
 
 // List sends GET /api/v1/harbors/{harbor_id}/buckets.
@@ -85,7 +100,7 @@ func (a *Buckets) Retrieve(ctx context.Context, harborID uuid.UUID, bucketName s
 }
 
 // Delete sends DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}.
-func (a *Buckets) Delete(ctx context.Context, harborID uuid.UUID, bucketName string, opts ...RequestOption) error {
+func (a *Buckets) Delete(ctx context.Context, harborID uuid.UUID, bucketName string, options *BucketsDeleteOptions, opts ...RequestOption) error {
 	req := newRequest(http.MethodDelete, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.SetPathParam("bucket_name", bucketName)
@@ -95,6 +110,9 @@ func (a *Buckets) Delete(ctx context.Context, harborID uuid.UUID, bucketName str
 		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 		"503": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.DeleteContents != nil {
+		req.SetQueryParam("delete_contents", formatBool(*options.DeleteContents))
 	}
 	return a.client.execute(ctx, req, nil)
 }
@@ -126,6 +144,8 @@ func (a *Buckets) ArchiveExport(ctx context.Context, harborID uuid.UUID, bucketN
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(archiveExportRequest)
 	var out BucketArchiveOperation
@@ -144,6 +164,9 @@ func (a *Buckets) ArchiveImport(ctx context.Context, harborID uuid.UUID, bucketN
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"413": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(archiveImportRequest)
 	var out BucketArchiveOperation
@@ -174,9 +197,34 @@ func (a *Buckets) ArchiveImportCompleteMultipart(ctx context.Context, harborID u
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"413": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(completeMultipartUploadRequest)
 	return a.client.execute(ctx, req, nil)
+}
+
+// ArchiveImportPartURLs sends POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/part-urls.
+//
+// Sign parts of a transit upload again. A part URL lives 15
+// minutes, so an upload that lasts longer asks for the next ones as it goes:
+// the caller is authorized anew each time, on their own open reservation, and
+// every URL still signs the length the size declared at prepare gives it.
+func (a *Buckets) ArchiveImportPartURLs(ctx context.Context, harborID uuid.UUID, bucketName string, signArchivePartURLsRequest SignArchivePartURLsRequest, opts ...RequestOption) (*ArchivePartURLs, error) {
+	req := newRequest(http.MethodPost, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/part-urls", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(signArchivePartURLsRequest)
+	var out ArchivePartURLs
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // ArchiveImportPrepare sends POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare.
@@ -188,6 +236,9 @@ func (a *Buckets) ArchiveImportPrepare(ctx context.Context, harborID uuid.UUID, 
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"413": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(prepareArchiveImportRequest)
 	var out PrepareArchiveImportResponse
@@ -197,18 +248,46 @@ func (a *Buckets) ArchiveImportPrepare(ctx context.Context, harborID uuid.UUID, 
 	return &out, nil
 }
 
+// DeleteArchiveImportUpload sends DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/uploads/{upload_operation_id}.
+//
+// Release a transit upload reservation whose upload or import failed, by the
+// `upload_operation_id` prepare returned: the creator's slot is free at once
+// rather than two hours later, and what was uploaded is removed.
+func (a *Buckets) DeleteArchiveImportUpload(ctx context.Context, harborID uuid.UUID, bucketName string, uploadOperationID uuid.UUID, opts ...RequestOption) error {
+	req := newRequest(http.MethodDelete, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/uploads/{upload_operation_id}", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.SetStyledPathParam("upload_operation_id", uploadOperationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	return a.client.execute(ctx, req, nil)
+}
+
+// ArchiveTransit sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit.
+func (a *Buckets) ArchiveTransit(ctx context.Context, harborID uuid.UUID, bucketName string, opts ...RequestOption) (*ArchiveTransitInfo, error) {
+	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	var out ArchiveTransitInfo
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListCredentials sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials.
 //
-// Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned
-// identity (`PlatformS3Consumer::BucketCredentialsReveal`) holding the full
-// data-plane verb set on this ONE bucket, in place of the harbor-wide RGW
-// tenant-owner key this replaced. Requires `bucket:credentials_read` (Owner
-// tier) — deliberately stricter than `bucket:read`, which only gates
-// metadata.
+// Returns an S3 key that reads and writes this one bucket. Requires
+// `bucket:credentials_read` (Owner tier), not only `bucket:read`.
 //
-// Idempotent, like the static secret it replaces: the identity and its key
-// are ensured, not recreated, so a repeat call returns the SAME credential
-// until it is rotated or revoked.
+// Idempotent: a repeat call returns the same credential until it is rotated or
+// revoked.
 func (a *Buckets) ListCredentials(ctx context.Context, harborID uuid.UUID, bucketName string, opts ...RequestOption) (*BucketCredentials, error) {
 	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
@@ -328,23 +407,23 @@ func (a *Buckets) UpdateObjectLock(ctx context.Context, harborID uuid.UUID, buck
 	return &out, nil
 }
 
-// DeleteTags sends DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags.
-//
-// Removes the bucket's tags. With the zone's tagging available the tag set
-// is emptied; with it unavailable (a create-time tag set the zone refused)
-// the setting is removed altogether, so the bucket's other changes stop
-// waiting on it.
-func (a *Buckets) DeleteTags(ctx context.Context, harborID uuid.UUID, bucketName string, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags", opts)
+// CreateObjectTransfer sends POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers.
+func (a *Buckets) CreateObjectTransfer(ctx context.Context, harborID uuid.UUID, bucketName string, transferObjectsRequest TransferObjectsRequest, opts ...RequestOption) (*BucketArchiveOperation, error) {
+	req := newRequest(http.MethodPost, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.SetPathParam("bucket_name", bucketName)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"503": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
 	}
-	return a.client.execute(ctx, req, nil)
+	req.SetJSONBody(transferObjectsRequest)
+	var out BucketArchiveOperation
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // RetrieveVersioning sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning.

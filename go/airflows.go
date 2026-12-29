@@ -16,6 +16,14 @@ type AirflowsListLogsOptions struct {
 	TailLines *int64
 }
 
+// AirflowsListOptions carries the optional query and header parameters of
+// [Airflows.List]. Leave a field nil to omit it.
+type AirflowsListOptions struct {
+	// Keep only the resource with this exact slug (case-sensitive). Absent:
+	// no slug filter.
+	Slug *string
+}
+
 // Airflows groups the airflows operations of the Hyperfluid API.
 type Airflows struct {
 	client *Client
@@ -136,13 +144,16 @@ func (a *Airflows) Restart(ctx context.Context, organizationID uuid.UUID, instan
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows.
-func (a *Airflows) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) ([]AirflowResponse, error) {
+func (a *Airflows) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *AirflowsListOptions, opts ...RequestOption) ([]AirflowResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Slug != nil {
+		req.SetQueryParam("slug", *options.Slug)
 	}
 	var out []AirflowResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

@@ -28,7 +28,7 @@ type AgentVerdictDto struct {
 	// RFC 3339 timestamp.
 	LiftedAt *time.Time `json:"lifted_at,omitempty"`
 
-	// The Keycloak subject of the human who lifted it.
+	// The identity subject of the human who lifted it.
 	LiftedBy *string `json:"lifted_by,omitempty"`
 
 	// The name of the human who lifted it, when it can be resolved.

@@ -36,7 +36,7 @@ type ImageScanDetail struct {
 	// RFC 3339 timestamp.
 	ScannedAt *time.Time `json:"scanned_at,omitempty"`
 
-	// `trivy` | `grype` — the backend of the last scan (ADR-0055 §4).
+	// `trivy` | `grype` — the backend of the last scan.
 	Scanner *string `json:"scanner,omitempty"`
 
 	ScannerVersion *string `json:"scanner_version,omitempty"`

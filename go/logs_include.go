@@ -5,11 +5,7 @@ package hyperfluid
 // LogsInclude is one of [AllLogsIncludeValues], or a value this SDK version
 // does not know.
 //
-// Which parts of a logs answer the caller wants computed (ADR-0064 §4.1).
-//
-// `all` (default) is the historical behaviour: entries, sources and
-// histogram in one answer. `entries` sends one query, `facets` sends the two
-// facet queries and never the entries query.
+// Which parts of a logs answer the caller wants computed.
 type LogsInclude string
 
 // Known values of LogsInclude.

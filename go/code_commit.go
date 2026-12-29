@@ -13,7 +13,7 @@ import (
 //
 // One commit, with who wrote it and for whom.
 type CodeCommit struct {
-	// Lines it added and removed; `None` when the forge does not count them.
+	// Lines it added and removed; absent when the forge does not count them.
 	Additions *int32 `json:"additions,omitempty"`
 
 	AuthorEmail string `json:"author_email"`

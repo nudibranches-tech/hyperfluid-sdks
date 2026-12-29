@@ -12,11 +12,6 @@ import (
 // OrganizationInvitation is the OrganizationInvitation object of the Hyperfluid API.
 //
 // An invitation row as returned to API callers.
-//
-// The token itself is deliberately absent: only its SHA-256 hash is persisted
-// (`token_hash`), and the raw token only ever leaves the console once, by
-// email or in the response that generated a link. This keeps the
-// org-viewer-gated list endpoint from ever exposing a usable token.
 type OrganizationInvitation struct {
 	AccessMode *AccessMode `json:"access_mode,omitempty"`
 
@@ -32,7 +27,7 @@ type OrganizationInvitation struct {
 	// Why the latest attempt failed, set only when `email_status` is `failed`.
 	EmailError *string `json:"email_error,omitempty"`
 
-	// When the invitation e-mail was last attempted, `None` before any attempt.
+	// When the invitation e-mail was last attempted, absent before any attempt.
 	// RFC 3339 timestamp.
 	EmailLastAttemptAt *time.Time `json:"email_last_attempt_at,omitempty"`
 
@@ -43,7 +38,7 @@ type OrganizationInvitation struct {
 
 	ID uuid.UUID `json:"id"`
 
-	// `None` for invitations sent by the platform cockpit, whose admins are
+	// Absent for invitations sent by the platform cockpit, whose admins are
 	// not console users.
 	InvitedBy *uuid.UUID `json:"invited_by,omitempty"`
 

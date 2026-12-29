@@ -6,7 +6,7 @@ import "encoding/json"
 
 // UpdateInboundEmailSourceConfig is a tagged union discriminated by the transport field.
 //
-// [`InboundEmailSourceConfig`] for an edit.
+// `InboundEmailSourceConfig` for an edit.
 //
 // When [UpdateInboundEmailSourceConfig.IsKnown] reports true, exactly one variant pointer is
 // set, matching Transport. A variant added to the API after this SDK

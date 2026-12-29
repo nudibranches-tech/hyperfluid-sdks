@@ -6,19 +6,12 @@ import "encoding/json"
 
 // ComputeDockPartitionStatus is the ComputeDockPartitionStatus object of the Hyperfluid API.
 //
-// Live node counts for one partition, mirrored from the CRD status by the
-// operator. Deliberately typed rather than passed through as raw JSON: this is
-// the only per-partition readiness signal the console and `hfctl` have.
+// Live node counts for one partition.
 type ComputeDockPartitionStatus struct {
-	// Partition name, matching the dock's CRD spec.
+	// Partition name, as in the compute dock's spec.
 	Name string `json:"name"`
 
 	// Compute nodes currently `Ready`.
-	//
-	// The alias is load-bearing: the operator serialises the CRD's
-	// `PartitionStatus` into the jsonb column, and that type is camelCase. No
-	// `serde(default)` on purpose — a shape this can no longer read must
-	// surface as "no counts yet", never as a confident `0`.
 	ReadyNodes int32 `json:"ready_nodes"`
 
 	// Desired replicas for this partition.

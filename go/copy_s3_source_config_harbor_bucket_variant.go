@@ -10,9 +10,9 @@ import (
 
 // CopyS3SourceConfigHarborBucketVariant is the CopyS3SourceConfigHarborBucketVariant object of the Hyperfluid API.
 //
-// ADR-0008 path: resolve via Harbor-scoped HFBucket CRD.
+// A bucket of the environment, by its name.
 type CopyS3SourceConfigHarborBucketVariant struct {
-	// HFBucket CRD name (must be Ready)
+	// Name of the destination bucket (must be Ready)
 	BucketName string `json:"bucket_name"`
 
 	// Harbor UUID that owns the bucket

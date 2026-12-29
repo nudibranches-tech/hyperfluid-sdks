@@ -28,7 +28,7 @@ type CreateWorkstationTemplateRequest struct {
 	// Facet badge for catalog filtering (e.g. `"python"`, `"rust"`).
 	Language *string `json:"language,omitempty"`
 
-	// Desired CRD name (ASCII, slugified by the server). When absent, the
+	// Desired name (ASCII, slugified by the server). When absent, the
 	// server generates a name from `displayName`.
 	Name *string `json:"name,omitempty"`
 

@@ -29,6 +29,11 @@ type DirectAccessChangeBypassedRuleLog struct {
 
 	RuleKey string `json:"rule_key"`
 
+	// The change passed because no request for it could ever be decided: the
+	// organization had too few eligible approvers besides the actor. Absent when the organization lets such
+	// changes through and reports them (`allow_and_report`).
+	RuleUnsatisfiable *bool `json:"rule_unsatisfiable,omitempty"`
+
 	ScopePath *string `json:"scope_path,omitempty"`
 
 	TargetPrincipalID uuid.UUID `json:"target_principal_id"`
@@ -50,7 +55,7 @@ func (v *DirectAccessChangeBypassedRuleLog) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "actor_user_id", "grant_id", "organization_id", "permission_id", "required_approvals", "role_id", "rule_key", "scope_path", "target_principal_id", "target_principal_type")
+	v.ExtraFields = extraFields(fields, "actor_user_id", "grant_id", "organization_id", "permission_id", "required_approvals", "role_id", "rule_key", "rule_unsatisfiable", "scope_path", "target_principal_id", "target_principal_type")
 	return nil
 }
 

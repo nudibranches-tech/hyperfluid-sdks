@@ -34,10 +34,9 @@ func (a *LlmCreditsBudgets) List(ctx context.Context, organizationID uuid.UUID, 
 //
 // Set a ceiling on one API key.
 //
-// Refused when it exceeds the organization's own ceiling for the same window:
-// a key that could out-spend its organization would make the platform's
-// ceiling a suggestion. A ceiling the platform set on the key is not the
-// organization's to change: a higher one goes through an access request.
+// Refused when it exceeds the organization's own ceiling for the same window. A ceiling
+// the platform set on the key is not changed here: a higher one goes through an access
+// request.
 func (a *LlmCreditsBudgets) Update(ctx context.Context, organizationID uuid.UUID, setKeyBudgetBody SetKeyBudgetBody, opts ...RequestOption) (*SpendBudget, error) {
 	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/sapience/credits/budgets", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -57,8 +56,7 @@ func (a *LlmCreditsBudgets) Update(ctx context.Context, organizationID uuid.UUID
 //
 // Remove a ceiling.
 //
-// Only the organization's own rows: a platform-set ceiling bounds our
-// exposure and is not the tenant's to delete.
+// Only a ceiling the organization set can be removed, not one the platform set.
 func (a *LlmCreditsBudgets) Delete(ctx context.Context, organizationID uuid.UUID, budgetID uuid.UUID, opts ...RequestOption) error {
 	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/sapience/credits/budgets/{budget_id}", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

@@ -14,7 +14,7 @@ type DesignView struct {
 
 	DesignSystem *DesignSystemFact `json:"design_system,omitempty"`
 
-	// Pages the last crawl of the app found (Describe what's built); `None`: never crawled.
+	// Pages the last crawl of the app found (Describe what's built); absent: never crawled.
 	DiscoveredPages *int32 `json:"discovered_pages,omitempty"`
 
 	Features RequiredSlice[DesignFeature] `json:"features"`

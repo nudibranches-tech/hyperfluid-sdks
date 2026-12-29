@@ -16,10 +16,10 @@ type WorkstationFile struct {
 	// results.
 	IsDir *bool `json:"is_dir,omitempty"`
 
-	// Basename, e.g. `main.rs`.
+	// Basename, e.g. `main.ts`.
 	Name string `json:"name"`
 
-	// Repo-relative path, e.g. `src/main.rs`.
+	// Repo-relative path, e.g. `src/main.ts`.
 	Path string `json:"path"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

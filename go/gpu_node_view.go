@@ -18,7 +18,7 @@ type GpuNodeView struct {
 	Capacity int32 `json:"capacity"`
 
 	// Workloads consuming GPUs on this node, tenancy-redacted (see
-	// [`GpuConsumerView`]).
+	// `GpuConsumerView`).
 	Consumers RequiredSlice[GpuConsumerView] `json:"consumers"`
 
 	// Free GPUs (`allocatable − allocated`).
@@ -27,10 +27,10 @@ type GpuNodeView struct {
 	// GPU extended-resource key, e.g. "amd.com/gpu".
 	GpuResourceKey string `json:"gpu_resource_key"`
 
-	// When the operator last observed this node (RFC3339).
+	// When the platform last observed this node (RFC3339).
 	LastObserved *string `json:"last_observed,omitempty"`
 
-	// Node name (== `GpuNode` CR name).
+	// Name of the node.
 	NodeName string `json:"node_name"`
 
 	// GPU product model (from the `*.product-name` label).

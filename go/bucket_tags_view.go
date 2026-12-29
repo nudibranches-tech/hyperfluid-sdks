@@ -9,7 +9,7 @@ import "encoding/json"
 // A bucket's tags. `wanted` is never substituted for `applied`: a tag the
 // spec asks for and the backend does not hold yet is shown as such.
 type BucketTagsView struct {
-	// The tags the backend holds, as the operator last read them back, the
+	// The tags the backend holds, as the platform last read them back, the
 	// platform's ownership tag left out. Absent: not read back yet, or the
 	// backend cannot say.
 	Applied []BucketTagInput `json:"applied,omitzero"`

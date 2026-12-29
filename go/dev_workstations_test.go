@@ -40,13 +40,13 @@ func TestDevWorkstations_UpdateDevWorkstation(t *testing.T) {
 }
 
 func TestDevWorkstations_RetrieveDevWorkstationEgress(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"effective_fqdns":["sample"],"network":{"allowlists":["sample"],"egress_profile":"sample","extra_fqdns":["sample"],"llm_providers":["sample"]},"pending":false}`)
+	client, requests := mock(200, "application/json", `{}`)
 	call(t, client.DevWorkstations().RetrieveDevWorkstationEgress, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/egress")
 }
 
 func TestDevWorkstations_UpdateDevWorkstationNetwork(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"effective_fqdns":["sample"],"network":{"allowlists":["sample"],"egress_profile":"sample","extra_fqdns":["sample"],"llm_providers":["sample"]},"pending":false}`)
+	client, requests := mock(200, "application/json", `{}`)
 	call(t, client.DevWorkstations().UpdateDevWorkstationNetwork, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateDevWorkstationNetworkRequest](t, `{}`))
 	expect(t, requests, "PATCH /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/network")
 }

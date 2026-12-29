@@ -11,8 +11,8 @@ type CreateIdentityProviderRequest struct {
 	// Required for `github`, `google` and `oidc`; must be absent for `saml`.
 	ClientID *string `json:"client_id,omitempty"`
 
-	// Required for `github`, `google` and `oidc`; pushed to Keycloak and never
-	// stored console-side. Must be absent for `saml`.
+	// Required for `github`, `google` and `oidc`; never stored by the console.
+	// Must be absent for `saml`.
 	ClientSecret *string `json:"client_secret,omitempty"`
 
 	DisplayName string `json:"display_name"`

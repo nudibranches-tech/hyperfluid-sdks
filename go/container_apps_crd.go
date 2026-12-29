@@ -12,7 +12,7 @@ import (
 // ContainerAppsCrdDeleteOptions carries the optional query and header parameters of
 // [ContainerAppsCrd.Delete]. Leave a field nil to omit it.
 type ContainerAppsCrdDeleteOptions struct {
-	// Delete the app without taking the final restore point of its volumes (ADR-0063 D9).
+	// Delete the app without taking the final restore point of its volumes.
 	// The volumes are lost with the app. Audited. Defaults to `false`.
 	SkipFinalBackup *bool
 }

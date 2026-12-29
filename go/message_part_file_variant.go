@@ -29,6 +29,11 @@ type MessagePartFileVariant struct {
 	// MIME type as opencode recorded it (e.g. `image/png`).
 	Mime string `json:"mime"`
 
+	// Where the console wrote the file in the sandbox, for a file the
+	// turn's model could not read natively. Its content is then served
+	// from the sandbox while it runs.
+	Path *string `json:"path,omitempty"`
+
 	// Decoded size in bytes, when the content is embedded.
 	Size *int64 `json:"size,omitempty"`
 
@@ -47,7 +52,7 @@ func (v *MessagePartFileVariant) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "embedded", "filename", "id", "kind", "mime", "size")
+	v.ExtraFields = extraFields(fields, "embedded", "filename", "id", "kind", "mime", "path", "size")
 	return nil
 }
 

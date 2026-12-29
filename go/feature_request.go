@@ -6,7 +6,7 @@ import "encoding/json"
 
 // FeatureRequest is the FeatureRequest object of the Hyperfluid API.
 //
-// A product (an [`OrgFeature`]) the organization does not have yet.
+// A product (an `OrgFeature`) the organization does not have yet.
 type FeatureRequest struct {
 	Feature OrgFeature `json:"feature"`
 

@@ -7,11 +7,6 @@ import "encoding/json"
 // PrincipalUsageTimePoint is the PrincipalUsageTimePoint object of the Hyperfluid API.
 //
 // One point of the consumption-over-time series, for a single principal.
-//
-// Bucket geometry matches [`ModelUsageTimePoint`]. The principal fields carry
-// the same identity and name-resolution semantics as [`PrincipalUsage`]:
-// `name` is `None` for the unknown sentinel or a since-deleted principal, and
-// `key_prefix` is populated for API keys only.
 type PrincipalUsageTimePoint struct {
 	InputTokens int64 `json:"input_tokens"`
 

@@ -9,6 +9,14 @@ import (
 	"github.com/google/uuid"
 )
 
+// ComputeDocksListOptions carries the optional query and header parameters of
+// [ComputeDocks.List]. Leave a field nil to omit it.
+type ComputeDocksListOptions struct {
+	// Keep only the resource with this exact slug (case-sensitive). Absent:
+	// no slug filter.
+	Slug *string
+}
+
 // ComputeDocks groups the compute docks operations of the Hyperfluid API.
 type ComputeDocks struct {
 	client *Client
@@ -102,13 +110,16 @@ func (a *ComputeDocks) UpdateCrd(ctx context.Context, organizationID uuid.UUID, 
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks.
-func (a *ComputeDocks) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) ([]ComputeDockResponse, error) {
+func (a *ComputeDocks) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *ComputeDocksListOptions, opts ...RequestOption) ([]ComputeDockResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Slug != nil {
+		req.SetQueryParam("slug", *options.Slug)
 	}
 	var out []ComputeDockResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

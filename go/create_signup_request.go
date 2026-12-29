@@ -14,7 +14,7 @@ type CreateSignupRequest struct {
 
 // CreateSignupRequest sends POST /api/v1/signup-requests.
 //
-// Submit a public trial-signup request (ADR-0026 signup-v1). Sends a 6-digit
+// Submit a public trial-signup request. Sends a 6-digit
 // email verification code; the id returned here is used by
 // `/signup-requests/{id}/verify`.
 func (a *CreateSignupRequest) CreateSignupRequest(ctx context.Context, createSignupRequestBody CreateSignupRequestBody, opts ...RequestOption) (*CreateSignupRequestResponse, error) {

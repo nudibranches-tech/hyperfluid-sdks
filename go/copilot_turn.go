@@ -7,8 +7,7 @@ import "encoding/json"
 // CopilotTurn is the CopilotTurn object of the Hyperfluid API.
 //
 // One prior exchange, replayed to the model so iteration has context
-// ("add the same for 2025") without the client resending full widgets
-// (issue #2955).
+// ("add the same for 2025") without the client resending full widgets.
 type CopilotTurn struct {
 	Content string `json:"content"`
 

@@ -11,8 +11,7 @@ import (
 
 // IcebergSchemaMetadata is the IcebergSchemaMetadata object of the Hyperfluid API.
 type IcebergSchemaMetadata struct {
-	// Annotations mirrored from the `TrinoSchema` CRD metadata when
-	// `source = Crd`. Empty otherwise.
+	// Annotations of the schema when `source = Crd`. Empty otherwise.
 	Annotations map[string]string `json:"annotations,omitzero"`
 
 	CdcEnabled bool `json:"cdc_enabled"`

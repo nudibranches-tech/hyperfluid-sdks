@@ -13,7 +13,7 @@ type PatchOrgStorageRequest struct {
 	// until flipped back. Reads stay unaffected.
 	FreezeWrites *Nullable[bool] `json:"freeze_writes,omitempty"`
 
-	// RGW gateway replicas.
+	// Object storage gateway replicas.
 	RgwInstances *Nullable[int32] `json:"rgw_instances,omitempty"`
 
 	// Org-wide soft cap in GB. Advisory; sum-of-tenant quotas should fit.

@@ -6,7 +6,7 @@ import "encoding/json"
 
 // LogsPartsDto is the LogsPartsDto object of the Hyperfluid API.
 //
-// Which parts of a logs answer were computed (ADR-0064 §4.1). A part that is
+// Which parts of a logs answer were computed. A part that is
 // `skipped`, `failed`, `timeout` or `busy` is empty on purpose: the status is
 // what tells "nothing matched" from "not answered".
 type LogsPartsDto struct {

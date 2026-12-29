@@ -6,7 +6,7 @@ import "encoding/json"
 
 // ActionParameter is the ActionParameter object of the Hyperfluid API.
 //
-// One declared parameter of an [`ActionType`] — a named input mapped to a
+// One declared parameter of an `ActionType` — a named input mapped to a
 // backing column *through* a property of the target object type
 // (`property_api_name`), never a raw column. At execution the property
 // resolves to its `source_column` + `data_type`, and the caller-supplied

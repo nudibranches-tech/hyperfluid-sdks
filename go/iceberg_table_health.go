@@ -10,10 +10,6 @@ import (
 // IcebergTableHealth is the IcebergTableHealth object of the Hyperfluid API.
 //
 // One table, measured and graded.
-//
-// The raw measurement travels with the verdict on purpose: a badge nobody can
-// check is a badge nobody believes, and the numbers are what make "compact
-// this" an argument rather than an instruction.
 type IcebergTableHealth struct {
 	// Mean data file size — the number the compaction target is set against.
 	AvgDataFileBytes *int64 `json:"avg_data_file_bytes,omitempty"`
@@ -35,10 +31,6 @@ type IcebergTableHealth struct {
 	Findings RequiredSlice[TableHealthFinding] `json:"findings"`
 
 	// Whether the catalog's maintenance schedule would touch this table.
-	//
-	// A fragmented table its own schedule excludes is the finding nobody goes
-	// looking for: the maintenance page says everything succeeded, because
-	// everything it was allowed to touch did.
 	InMaintenanceScope bool `json:"in_maintenance_scope"`
 
 	// RFC 3339 timestamp.

@@ -7,7 +7,7 @@ import "encoding/json"
 // ItemDelta is the ItemDelta object of the Hyperfluid API.
 //
 // One item that differs between two Specs read from git: its hash before and after, which is what
-// approvals bind to (ADR-0060 D7). Edges are items.
+// approvals bind to. Edges are items.
 type ItemDelta struct {
 	AiDrafted *AiDrafted `json:"ai_drafted,omitempty"`
 

@@ -30,8 +30,7 @@ type CodeSessionSummary struct {
 	// The id of the session this one forks, while it is registered.
 	ForkedFrom *uuid.UUID `json:"forked_from,omitempty"`
 
-	// The console id. For an `unregistered` session, the CR's uid: no
-	// per-session route takes it.
+	// The console id. For an `unregistered` session, an id that no per-session route accepts.
 	ID uuid.UUID `json:"id"`
 
 	// The caller owns the session.
@@ -41,7 +40,7 @@ type CodeSessionSummary struct {
 	// RFC 3339 timestamp.
 	LastActivityAt time.Time `json:"last_activity_at"`
 
-	// The CR name (`cs-…`).
+	// The session's name (`cs-…`).
 	Name string `json:"name"`
 
 	Owner CodeOwnerDto `json:"owner"`

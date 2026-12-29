@@ -5,8 +5,7 @@ package hyperfluid
 // VerdictRule is one of [AllVerdictRuleValues], or a value this SDK version
 // does not know.
 //
-// The detector that produced a verdict. The wire names are the `rule` column
-// and what OPA reports in `agent_verdicts[<subject>].rule`.
+// The detector that produced a verdict.
 type VerdictRule string
 
 // Known values of VerdictRule.

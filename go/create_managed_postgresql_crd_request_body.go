@@ -28,10 +28,12 @@ type CreateManagedPostgresqlCrdRequestBody struct {
 	// Optional description for this database instance
 	Description *string `json:"description,omitempty"`
 
+	Egress *WorkloadEgress `json:"egress,omitempty"`
+
 	Engine *Engine `json:"engine,omitempty"`
 
-	// When true, the operator creates an external NodePort Service and publishes
-	// the endpoint. Defaults to false — clusters are private (in-cluster only)
+	// When true, the instance gets an external endpoint, published in its status.
+	// Defaults to false — clusters are private (in-cluster only)
 	// unless explicitly opted in.
 	ExposeToInternet *bool `json:"expose_to_internet,omitempty"`
 
@@ -47,7 +49,7 @@ type CreateManagedPostgresqlCrdRequestBody struct {
 
 	Pitr *PitrRequest `json:"pitr,omitempty"`
 
-	// The placement group to run in (ADR-0070), `shared-pool` included: id
+	// The placement group to run in, `shared-pool` included: id
 	// from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes
 	// the defaults, resolved by the platform when the database is created and
 	// never written into it. The instances and the connection pooler run
@@ -57,7 +59,7 @@ type CreateManagedPostgresqlCrdRequestBody struct {
 	// land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
 	PlacementGroup *string `json:"placement_group,omitempty"`
 
-	// ADR-0062: lets principals holding `managed_postgresql:port_forward` on
+	// Lets principals holding `managed_postgresql:port_forward` on
 	// this database open `hfctl port-forward` tunnels to its PostgreSQL port.
 	// Absent is off, and the field stays absent in the resource: it is never
 	// defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
@@ -76,13 +78,11 @@ type CreateManagedPostgresqlCrdRequestBody struct {
 	// PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
 	Version *string `json:"version,omitempty"`
 
-	// Volume backend (a `VolumeBackend` id, from
-	// `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`)
-	// to place the database volume on, WAL included. Absent, the platform
-	// resolves the default (environment, organization, then platform) when
-	// the database is reconciled, and nothing is stored in the resource; a
-	// restore does not inherit the source's backend. `403` when the backend
-	// is not granted to the environment, `422` when it is not ready.
+	// Volume backend (a `VolumeBackend` id, from `GET
+	// /organizations/{id}/volume-backends?product=ManagedPostgreSQL`) to place the database volume
+	// on, WAL included. Absent, the platform applies the default of the environment, else of the
+	// organization, else its own. A restore does not take the source's backend. `403` when the
+	// backend is not granted to the environment, `422` when it is not ready.
 	VolumeBackend *string `json:"volume_backend,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -100,7 +100,7 @@ func (v *CreateManagedPostgresqlCrdRequestBody) UnmarshalJSON(data []byte) error
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "database_name", "description", "engine", "expose_to_internet", "extensions", "name", "node_tier", "pitr", "placement_group", "port_forward", "restore", "storage_capacity", "tags", "version", "volume_backend")
+	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "database_name", "description", "egress", "engine", "expose_to_internet", "extensions", "name", "node_tier", "pitr", "placement_group", "port_forward", "restore", "storage_capacity", "tags", "version", "volume_backend")
 	return nil
 }
 

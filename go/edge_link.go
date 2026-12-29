@@ -16,15 +16,15 @@ type EdgeLink struct {
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
-	// `None` when an end of the link is hidden from the caller: the name would
+	// Absent when an end of the link is hidden from the caller: the name would
 	// spell it.
 	Name *string `json:"name,omitempty"`
 
-	// The `(port, protocol)` pairs the link opens; empty until the operator
+	// The `(port, protocol)` pairs the link opens; empty until the platform
 	// resolved them.
 	Ports RequiredSlice[LinkPort] `json:"ports"`
 
-	// The operator reports the link ready.
+	// The platform reports the link ready.
 	Ready bool `json:"ready"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

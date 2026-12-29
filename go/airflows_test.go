@@ -16,7 +16,7 @@ func TestAirflows_Retrieve(t *testing.T) {
 }
 
 func TestAirflows_RetrieveCrd(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"sleep_mode":false,"status":{"phase":"sample","spec_observed":true,"unresolved_allowlists":["sample"]},"triggerer_enabled":false}`)
+	client, requests := mock(200, "application/json", `{"sleep_mode":false,"status":{"phase":"sample","spec_observed":true},"triggerer_enabled":false}`)
 	call(t, client.Airflows().RetrieveCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
 }
@@ -53,7 +53,7 @@ func TestAirflows_Restart(t *testing.T) {
 
 func TestAirflows_List(t *testing.T) {
 	client, requests := mock(200, "application/json", `[{"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","slug":"sample","status":"sample","tags":["sample"],"triggerer_enabled":true,"updated_at":"2024-03-15T10:30:45.123+02:00"}]`)
-	call(t, client.Airflows().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	call(t, client.Airflows().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows")
 }
 

@@ -7,7 +7,7 @@ import "encoding/json"
 // ExtensionChain is the ExtensionChain object of the Hyperfluid API.
 //
 // How many times the slot was lengthened and for how long in all, inside the
-// window the extension cap counts (D-C2-8).
+// window the extension cap counts.
 type ExtensionChain struct {
 	Count int32 `json:"count"`
 

@@ -32,7 +32,7 @@ type IcebergHealthScan struct {
 
 	TablesScanned int32 `json:"tables_scanned"`
 
-	// `None` until the sweep has finished listing the catalog.
+	// Absent until the sweep has finished listing the catalog.
 	TablesTotal *int32 `json:"tables_total,omitempty"`
 
 	TriggeredBy *uuid.UUID `json:"triggered_by,omitempty"`

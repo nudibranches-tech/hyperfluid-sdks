@@ -6,8 +6,7 @@ import "encoding/json"
 
 // VirtualMachineAppliedDto is the VirtualMachineAppliedDto object of the Hyperfluid API.
 //
-// The configuration the guest booted with (ADR-0079 §C8), as the operator
-// mirrors it in the CR's `status.applied`.
+// The configuration the virtual machine booted with.
 type VirtualMachineAppliedDto struct {
 	// The volume the guest booted from instead of its root disk.
 	BootDisk *string `json:"boot_disk,omitempty"`

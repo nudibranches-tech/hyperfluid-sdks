@@ -10,7 +10,7 @@ import "encoding/json"
 type CodeRepositoryDto struct {
 	BaseRef *string `json:"base_ref,omitempty"`
 
-	// The working branch; absent until the operator generated it.
+	// The working branch; absent until the platform generated it.
 	Branch *string `json:"branch,omitempty"`
 
 	// The sandbox reported the clone on its working branch.

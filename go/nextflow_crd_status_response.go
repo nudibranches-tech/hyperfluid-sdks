@@ -6,10 +6,10 @@ import "encoding/json"
 
 // NextflowCrdStatusResponse is the NextflowCrdStatusResponse object of the Hyperfluid API.
 //
-// Operator-owned runtime state read straight off the `Nextflow` CR status -
-// the fields the console DB does not cache (granted buckets, unresolved
-// allowlists) travel through here.
+// Runtime state of a Nextflow environment: its granted buckets, its unresolved allowlists.
 type NextflowCrdStatusResponse struct {
+	Egress *WorkloadEgressStatus `json:"egress,omitempty"`
+
 	GrantedBuckets RequiredSlice[string] `json:"granted_buckets"`
 
 	Message *string `json:"message,omitempty"`
@@ -20,13 +20,11 @@ type NextflowCrdStatusResponse struct {
 	RuntimeImage *string `json:"runtime_image,omitempty"`
 
 	// `status.observedGeneration == metadata.generation`. Without it a spec
-	// the operator has not looked at yet and one it has looked at and cannot
+	// the platform has not looked at yet and one it has looked at and cannot
 	// satisfy render identically - mirrors `AirflowCrdStatusResponse`.
 	SpecObserved bool `json:"spec_observed"`
 
 	TaskNamespace *string `json:"task_namespace,omitempty"`
-
-	UnresolvedAllowlists RequiredSlice[string] `json:"unresolved_allowlists"`
 
 	WorkVolumeCapacity *string `json:"work_volume_capacity,omitempty"`
 
@@ -41,11 +39,11 @@ func (v *NextflowCrdStatusResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "NextflowCrdStatusResponse", "granted_buckets", "phase", "spec_observed", "unresolved_allowlists")
+	fields, err := objectFields(data, "NextflowCrdStatusResponse", "granted_buckets", "phase", "spec_observed")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "granted_buckets", "message", "phase", "runtime_image", "spec_observed", "task_namespace", "unresolved_allowlists", "work_volume_capacity")
+	v.ExtraFields = extraFields(fields, "egress", "granted_buckets", "message", "phase", "runtime_image", "spec_observed", "task_namespace", "work_volume_capacity")
 	return nil
 }
 

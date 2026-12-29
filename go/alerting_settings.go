@@ -12,7 +12,12 @@ import (
 // AlertingSettingsListOrganizationAlertingEventsOptions carries the optional query and header parameters of
 // [AlertingSettings.ListOrganizationAlertingEvents]. Leave a field nil to omit it.
 type AlertingSettingsListOrganizationAlertingEventsOptions struct {
+	// Page size, 50 by default and at most 500.
 	Limit *int64
+
+	// Id of the last event of the previous page: returns the events older
+	// than it. Omit for the newest ones.
+	Before *uuid.UUID
 }
 
 // AlertingSettings groups the alerting settings operations of the Hyperfluid API.
@@ -44,6 +49,9 @@ func (a *AlertingSettings) ListOrganizationAlertingEvents(ctx context.Context, o
 	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(*options.Limit))
+	}
+	if options != nil && options.Before != nil {
+		req.SetQueryParam("before", (*options.Before).String())
 	}
 	var out []AlertEventDto
 	if err := a.client.execute(ctx, req, &out); err != nil {
