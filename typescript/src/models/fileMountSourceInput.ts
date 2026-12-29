@@ -19,9 +19,7 @@ export interface FileMountSourceInputSecretManager
 
 /**
  * Source for a file mount, as accepted by the public API. Discriminated by
- * `type`. Maps to `FileMountSource` on the CRD side (which is flat with
- * optional per-variant fields, since the CRD schema generator can't yet
- * express tagged enums).
+ * `type`.
  */
 export type FileMountSourceInput =
   | FileMountSourceInputInline

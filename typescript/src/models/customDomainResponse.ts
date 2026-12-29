@@ -6,17 +6,17 @@ export interface CustomDomainResponse {
   /** Live TLS Secret backing the route (either user-provided or cert-manager-issued). */
   certificateSecretName?: string | null | undefined;
   fqdn: string;
-  /** Operator-supplied explanation for every non-`ready` state. */
+  /** Platform-supplied explanation for every non-`ready` state. */
   message?: string | null | undefined;
   /**
-   * Addresses this FQDN currently resolves to, as last observed by the operator.
+   * Addresses this FQDN currently resolves to, as last observed by the platform.
    * Populated when the entry is stuck in `pendingDns`.
    */
   observedAddresses?: string[] | undefined;
   /**
-   * Per-domain lifecycle from `status.customDomains[]`. One of
-   * `pendingVerification`, `conflict`, `pendingDns`, `provisioning`, `ready`,
-   * `error`. `None` until the operator has reconciled this entry.
+   * Per-domain lifecycle from `status.customDomains[]`. One of `pendingVerification`,
+   * `conflict`, `pendingDns`, `provisioning`, `ready`, `error`. Absent until the platform has
+   * handled this entry.
    */
   state?: string | null | undefined;
   /** IPv4 address the user must point this FQDN at with an `A` record. */

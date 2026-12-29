@@ -1,10 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-/**
- * No ownership markers at all — legacy CRD or created by a tool we
- * don't recognize.
- */
+/** Nothing says who created it. */
 export interface CrdOwnerUnknownVariant {
   kind: "unknown";
 }

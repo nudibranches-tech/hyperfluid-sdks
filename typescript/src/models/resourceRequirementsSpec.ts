@@ -2,14 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodePath } from "../decode.js";
 import { type ResourceSpec, ResourceSpecSerializer } from "./resourceSpec.js";
-/**
- * Resource requests and limits for the container.
- *
- * `limits.cpu` is intentionally omitted from most defaults: an unset CPU limit
- * avoids CPU throttling (the kernel CFS scheduler throttles containers that
- * hit their quota even when the node has spare capacity). Set it only when you
- * need hard isolation guarantees.
- */
+/** Resource requests and limits for the container. */
 export interface ResourceRequirementsSpec {
   limits?: ResourceSpec | null | undefined;
   requests?: ResourceSpec | null | undefined;

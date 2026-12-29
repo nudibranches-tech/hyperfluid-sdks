@@ -6,7 +6,7 @@ import { decodeList, decodeObject, decodeString } from "../decode.js";
  * enclosing request's `oauth_id`.
  */
 export interface AiAgentMatrixReloginRequestedLog {
-  /** The agent's object name (`AiAgent` CR). */
+  /** The agent's name. */
   agent: string;
   aiAgentId: string;
   /**

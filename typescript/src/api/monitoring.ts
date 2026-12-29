@@ -1,5 +1,6 @@
 // this file is @generated
 
+import type { FlinkComponent } from "../models/flinkComponent.js";
 import type { LogLevel } from "../models/logLevel.js";
 import type { LogStream } from "../models/logStream.js";
 import type { LogsInclude } from "../models/logsInclude.js";
@@ -32,6 +33,92 @@ import {
   type RequestOptions,
 } from "../request.js";
 
+/** The query and header parameters of `listFlinkDeploymentLogs`. */
+export interface MonitoringListFlinkDeploymentLogsOptions {
+  range?: MetricsRange | undefined;
+  /** Optional free-text search term, matched against the log message. Interpreted according to `search_mode`. */
+  search?: string | undefined;
+  /**
+   * How to interpret `search`: `text` (default, case-insensitive substring)
+   * or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
+   */
+  searchMode?: SearchMode | undefined;
+  /**
+   * Optional exact `kubernetes.pod_name` source filter (one entry from the
+   * `sources` facet). Validated as a plausible k8s name and embedded as an
+   * exact `:=` filter.
+   */
+  pod?: string | undefined;
+  /**
+   * Optional exact `kubernetes.container_name` source filter (one entry from
+   * the `sources` facet). Validated as a plausible k8s name and embedded as
+   * an exact `:=` filter.
+   */
+  container?: string | undefined;
+  /** Optional CRI stream filter (`stdout` | `stderr`). */
+  stream?: LogStream | undefined;
+  /** Optional severity filter. */
+  level?: LogLevel | undefined;
+  /**
+   * Optional custom window start (unix epoch SECONDS, 1970 to the year
+   * 3000). When BOTH `start` and `end` are provided they define the query
+   * window and `range` is ignored; otherwise `range` applies. The effective
+   * (possibly org-retention-clamped) window is echoed back in the response
+   * `start`/`end` fields.
+   */
+  start?: number | undefined;
+  /**
+   * Optional custom window end (unix epoch SECONDS). See `start`. The window
+   * is fitted: read up to now, to its newest 30 days, at least a minute.
+   */
+  end?: number | undefined;
+  /** Maximum number of entries to return (clamped to 1..=1000, default 500). */
+  limit?: number | undefined;
+  /**
+   * Which parts of the answer to compute: `all` (default), `entries` (one
+   * query; `sources` and `histogram` are empty and `skipped`) or `facets`
+   * (the two facet queries; `entries` is empty and `skipped`). The answer's
+   * `parts` field says what each part holds.
+   */
+  include?: LogsInclude | undefined;
+  /**
+   * Only the pods of this component: `jobmanager` or `taskmanager`. Omitted: every pod
+   * of the deployment.
+   */
+  component?: FlinkComponent | undefined;
+  /**
+   * The number of newest lines to return (clamped to 1..=1000). Takes the place of the
+   * shared `limit` when both are given and is the smaller of the two.
+   */
+  tail?: number | undefined;
+}
+
+/** The query and header parameters of `listFlinkDeploymentMetrics`. */
+export interface MonitoringListFlinkDeploymentMetricsOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
+  range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
+}
+
+/** The query and header parameters of `listKafkaReplicationMetrics`. */
+export interface MonitoringListKafkaReplicationMetricsOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
+  range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
+}
+
 /** The query and header parameters of `listAiAgentMetrics`. */
 export interface MonitoringListAiAgentMetricsOptions {
   /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
@@ -48,11 +135,7 @@ export interface MonitoringListAiAgentMetricsOptions {
 /** The query and header parameters of `listAirflowLogs`. */
 export interface MonitoringListAirflowLogsOptions {
   range?: MetricsRange | undefined;
-  /**
-   * Optional free-text search term, matched against the log message.
-   * Embedded as an escaped, case-insensitive LogsQL regex filter — never
-   * raw query syntax. Interpreted according to `search_mode`.
-   */
+  /** Optional free-text search term, matched against the log message. Interpreted according to `search_mode`. */
   search?: string | undefined;
   /**
    * How to interpret `search`: `text` (default, case-insensitive substring)
@@ -71,16 +154,9 @@ export interface MonitoringListAirflowLogsOptions {
    * an exact `:=` filter.
    */
   container?: string | undefined;
-  /**
-   * Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-   * `stream:="…"` LogsQL filter.
-   */
+  /** Optional CRI stream filter (`stdout` | `stderr`). */
   stream?: LogStream | undefined;
-  /**
-   * Optional severity filter. Maps to a static case-insensitive
-   * prefix-token LogsQL clause over the unstructured message text
-   * (heuristic — see ADR-0020; false positives accepted).
-   */
+  /** Optional severity filter. */
   level?: LogLevel | undefined;
   /**
    * Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -101,7 +177,7 @@ export interface MonitoringListAirflowLogsOptions {
    * Which parts of the answer to compute: `all` (default), `entries` (one
    * query; `sources` and `histogram` are empty and `skipped`) or `facets`
    * (the two facet queries; `entries` is empty and `skipped`). The answer's
-   * `parts` field says what each part holds (ADR-0064 §4.1).
+   * `parts` field says what each part holds.
    */
   include?: LogsInclude | undefined;
 }
@@ -109,11 +185,7 @@ export interface MonitoringListAirflowLogsOptions {
 /** The query and header parameters of `listLogs`. */
 export interface MonitoringListLogsOptions {
   range?: MetricsRange | undefined;
-  /**
-   * Optional free-text search term, matched against the log message.
-   * Embedded as an escaped, case-insensitive LogsQL regex filter — never
-   * raw query syntax. Interpreted according to `search_mode`.
-   */
+  /** Optional free-text search term, matched against the log message. Interpreted according to `search_mode`. */
   search?: string | undefined;
   /**
    * How to interpret `search`: `text` (default, case-insensitive substring)
@@ -132,16 +204,9 @@ export interface MonitoringListLogsOptions {
    * an exact `:=` filter.
    */
   container?: string | undefined;
-  /**
-   * Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-   * `stream:="…"` LogsQL filter.
-   */
+  /** Optional CRI stream filter (`stdout` | `stderr`). */
   stream?: LogStream | undefined;
-  /**
-   * Optional severity filter. Maps to a static case-insensitive
-   * prefix-token LogsQL clause over the unstructured message text
-   * (heuristic — see ADR-0020; false positives accepted).
-   */
+  /** Optional severity filter. */
   level?: LogLevel | undefined;
   /**
    * Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -162,7 +227,7 @@ export interface MonitoringListLogsOptions {
    * Which parts of the answer to compute: `all` (default), `entries` (one
    * query; `sources` and `histogram` are empty and `skipped`) or `facets`
    * (the two facet queries; `entries` is empty and `skipped`). The answer's
-   * `parts` field says what each part holds (ADR-0064 §4.1).
+   * `parts` field says what each part holds.
    */
   include?: LogsInclude | undefined;
 }
@@ -170,11 +235,7 @@ export interface MonitoringListLogsOptions {
 /** The query and header parameters of `listNextflowRunLogs`. */
 export interface MonitoringListNextflowRunLogsOptions {
   range?: MetricsRange | undefined;
-  /**
-   * Optional free-text search term, matched against the log message.
-   * Embedded as an escaped, case-insensitive LogsQL regex filter — never
-   * raw query syntax. Interpreted according to `search_mode`.
-   */
+  /** Optional free-text search term, matched against the log message. Interpreted according to `search_mode`. */
   search?: string | undefined;
   /**
    * How to interpret `search`: `text` (default, case-insensitive substring)
@@ -193,16 +254,9 @@ export interface MonitoringListNextflowRunLogsOptions {
    * an exact `:=` filter.
    */
   container?: string | undefined;
-  /**
-   * Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-   * `stream:="…"` LogsQL filter.
-   */
+  /** Optional CRI stream filter (`stdout` | `stderr`). */
   stream?: LogStream | undefined;
-  /**
-   * Optional severity filter. Maps to a static case-insensitive
-   * prefix-token LogsQL clause over the unstructured message text
-   * (heuristic — see ADR-0020; false positives accepted).
-   */
+  /** Optional severity filter. */
   level?: LogLevel | undefined;
   /**
    * Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -223,7 +277,7 @@ export interface MonitoringListNextflowRunLogsOptions {
    * Which parts of the answer to compute: `all` (default), `entries` (one
    * query; `sources` and `histogram` are empty and `skipped`) or `facets`
    * (the two facet queries; `entries` is empty and `skipped`). The answer's
-   * `parts` field says what each part holds (ADR-0064 §4.1).
+   * `parts` field says what each part holds.
    */
   include?: LogsInclude | undefined;
   /**
@@ -343,17 +397,87 @@ export class Monitoring {
     return this._modelServings;
   }
 
+  /** Get the historical logs of one Flink deployment, newest first. */
+  public listFlinkDeploymentLogs(
+    deploymentId: string,
+    options?: MonitoringListFlinkDeploymentLogsOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<ResourceLogsResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/flink-deployments/{deployment_id}/logs"
+    );
+
+    request.setStyledPathParam("deployment_id", deploymentId, "simple", false);
+    request.setQueryParam("range", options?.range);
+    request.setQueryParam("search", options?.search);
+    request.setQueryParam("search_mode", options?.searchMode);
+    request.setQueryParam("pod", options?.pod);
+    request.setQueryParam("container", options?.container);
+    request.setQueryParam("stream", options?.stream);
+    request.setQueryParam("level", options?.level);
+    request.setQueryParam("start", options?.start);
+    request.setQueryParam("end", options?.end);
+    request.setQueryParam("limit", options?.limit);
+    request.setQueryParam("include", options?.include);
+    request.setQueryParam("component", options?.component);
+    request.setQueryParam("tail", options?.tail);
+    return request.send(
+      this.requestCtx,
+      ResourceLogsResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** Get the metrics of one Flink deployment. */
+  public listFlinkDeploymentMetrics(
+    deploymentId: string,
+    options?: MonitoringListFlinkDeploymentMetricsOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<ResourceMetricsResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/flink-deployments/{deployment_id}/metrics"
+    );
+
+    request.setStyledPathParam("deployment_id", deploymentId, "simple", false);
+    request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
+    return request.send(
+      this.requestCtx,
+      ResourceMetricsResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** Get the metrics of one Kafka replication. */
+  public listKafkaReplicationMetrics(
+    replicationId: string,
+    options?: MonitoringListKafkaReplicationMetricsOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<ResourceMetricsResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/kafka-replications/{replication_id}/metrics"
+    );
+
+    request.setStyledPathParam("replication_id", replicationId, "simple", false);
+    request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
+    return request.send(
+      this.requestCtx,
+      ResourceMetricsResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
   /**
    * Get metrics for an AI agent — the routing pod and every capability it dispatches to.
    *
-   * One target covering several pods on purpose: an agent is a routing pod plus one per
-   * capability, and a dashboard showing only the router would describe the part that does
-   * the least. The series are named after the agent and its capabilities rather than after
-   * pods, so the legend reads like the Capabilities tab.
-   *
-   * There is deliberately no matching `/logs` route: an agent's log lines carry the tool
-   * names, dispatch decisions and preamble fragments that are our machinery rather than
-   * anything the person who owns the agent can act on.
+   * Covers the agent and each of its capabilities; every series is named after one of
+   * them.
    */
   public listAiAgentMetrics(
     organizationId: string,
@@ -380,8 +504,7 @@ export class Monitoring {
 
   /**
    * Get historical logs for an Airflow environment's component pods
-   * (api-server/scheduler/dag-processor/triggerer/db-migrate). Task pods are
-   * out of scope — see `MonitoringTarget::AirflowEnvironment`.
+   * (api-server/scheduler/dag-processor/triggerer/db-migrate).
    */
   public listAirflowLogs(
     organizationId: string,
@@ -417,9 +540,8 @@ export class Monitoring {
   /**
    * Get org-level logs across all of the organization's namespaces.
    *
-   * Restricted to organization editors/admins: viewers keep the per-resource
-   * logs tabs, but the org-wide view spans every namespace (including the CNPG
-   * pods) and is refused outright for non-editors instead of redacted.
+   * For organization editors and admins only. Viewers read the logs of each resource
+   * instead.
    */
   public listLogs(
     organizationId: string,
@@ -454,9 +576,7 @@ export class Monitoring {
    * Get the logs of one Nextflow run: its head, its task pods (including the
    * ones Nextflow already deleted) and its cleanup Job.
    *
-   * A run whose head has not been scheduled yet (no task namespace on its CR)
-   * answers **200 with an empty entry list**, so the Logs tab shows its empty
-   * state instead of an error while the run is queued.
+   * A run that has not started yet answers **200 with an empty entry list**.
    */
   public listNextflowRunLogs(
     organizationId: string,
@@ -517,9 +637,8 @@ export class Monitoring {
   /**
    * Get metrics for a scheduled query.
    *
-   * One panel, the query's consecutive failed scheduled runs. A query without
-   * a live schedule answers 200 with an empty series: nothing pushes a streak
-   * for it.
+   * One panel: the query's consecutive failed scheduled runs. A query without a live
+   * schedule answers 200 with an empty series.
    */
   public listScheduledQueryMetrics(
     organizationId: string,

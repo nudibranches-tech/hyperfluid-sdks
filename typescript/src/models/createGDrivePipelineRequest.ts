@@ -15,7 +15,7 @@ import { type PipelineMetadata, PipelineMetadataSerializer } from "./pipelineMet
 
 export interface CreateGDrivePipelineRequest {
   /**
-   * HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+   * Name of the destination bucket (must be Ready). Exactly one of `bucket_name` and
    * `external_destination` is required.
    */
   bucketName?: string | null | undefined;

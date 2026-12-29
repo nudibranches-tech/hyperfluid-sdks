@@ -12,16 +12,22 @@ import {
   type ResourceRequirementsSpec,
   ResourceRequirementsSpecSerializer,
 } from "./resourceRequirementsSpec.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+import {
+  type WorkloadEgressStatus,
+  WorkloadEgressStatusSerializer,
+} from "./workloadEgressStatus.js";
 
 export interface HfRabbitMqCrdSpecResponse {
+  egress?: WorkloadEgress | null | undefined;
+  egressStatus?: WorkloadEgressStatus | null | undefined;
   /**
-   * The image the broker runs: the operator's resolved image once it has
-   * reconciled, otherwise the pinned `spec.image`. Absent only before the
-   * first reconcile of a broker that pins none.
+   * The image the broker runs: the platform's image, or the pinned `spec.image` until the broker
+   * has started. Absent before that when no image is pinned.
    */
   image?: string | null | undefined;
   plugins: (RabbitMqPlugin | (string & {}))[];
-  /** Nodes that are ready, from the CR status. */
+  /** Nodes that are ready. */
   readyReplicas?: number | null | undefined;
   /** Pinned node count; absent when the broker tracks the platform default. */
   replicas?: number | null | undefined;
@@ -36,6 +42,8 @@ export const HfRabbitMqCrdSpecResponseSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "egress",
+        "egress_status",
         "image",
         "plugins",
         "ready_replicas",
@@ -43,6 +51,17 @@ export const HfRabbitMqCrdSpecResponseSerializer = {
         "resources",
         "storage",
       ]),
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
+      egressStatus:
+        json["egress_status"] != null
+          ? WorkloadEgressStatusSerializer.parse(
+              json["egress_status"],
+              decodePath(path, "egress_status")
+            )
+          : json["egress_status"],
       image:
         json["image"] != null
           ? decodeString(json["image"], path, "image")
@@ -79,6 +98,8 @@ export const HfRabbitMqCrdSpecResponseSerializer = {
   serialize(value: HfRabbitMqCrdSpecResponse): any {
     return {
       ...extraProperties(value, [
+        "egress",
+        "egressStatus",
         "image",
         "plugins",
         "readyReplicas",
@@ -86,6 +107,14 @@ export const HfRabbitMqCrdSpecResponseSerializer = {
         "resources",
         "storage",
       ]),
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
+      egress_status:
+        value.egressStatus != null
+          ? WorkloadEgressStatusSerializer.serialize(value.egressStatus)
+          : value.egressStatus,
       image: value.image,
       plugins: value.plugins.map((item: any) => RabbitMqPluginSerializer.serialize(item)),
       ready_replicas: value.readyReplicas,

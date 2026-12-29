@@ -4,7 +4,7 @@ import { decodeList, decodeObject, decodeString } from "../decode.js";
 /** A filesystem patch the agent applied; lists the changed files. */
 export interface MessagePartPatchVariant {
   files: string[];
-  /** opencode part id (`prt_...`); see `Text::id`. */
+  /** Id of the part (`prt_...`). */
   id?: string | null | undefined;
   kind: "patch";
 }

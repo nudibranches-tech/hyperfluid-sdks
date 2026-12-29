@@ -7,7 +7,7 @@ import {
 } from "./createDecisionScanPipelineRequest.js";
 /**
  * DecisionScan: label an Iceberg table's columns with a decision model and
- * raise its sensitivity level (#5186)
+ * raise its sensitivity level
  */
 export interface CreatePipelineRequestV2DecisionScanVariant
   extends CreateDecisionScanPipelineRequest {

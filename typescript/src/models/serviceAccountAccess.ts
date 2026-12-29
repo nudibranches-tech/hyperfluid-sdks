@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import { type AccessLine, AccessLineSerializer } from "./accessLine.js";
 import { type PersonRef, PersonRefSerializer } from "./personRef.js";
-/** The access of a service account (ADR-0077 cycle 2, B14). */
+/** The access of a service account. */
 export interface ServiceAccountAccess {
   /** Members who can use the account's credentials or change it. */
   canActAs: PersonRef[];

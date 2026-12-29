@@ -8,13 +8,7 @@ import { type WidgetLayout, WidgetLayoutSerializer } from "./widgetLayout.js";
  * markdown only, from none):
  * - SQL: `data_dock_id` + `sql`, run through Bifrost as the viewer;
  * - app metrics: `container_app_id` + `promql`, run against the app's own
- *   custom metrics through the tenant-scoped monitoring API (ADR-0051).
- *
- * The source is a set of optional fields rather than a tagged enum so every
- * widget already stored in `dashboards.widgets` (top-level `data_dock_id` and
- * `sql`) deserialises untouched, with no migration and no `#[serde(untagged)]`
- * fallback. [`DashboardWidget::source`] gives the typed view; `spec.rs`
- * enforces "exactly one source" on save.
+ *   custom metrics through the tenant-scoped monitoring API.
  */
 export interface DashboardWidget {
   chart: WidgetChart;

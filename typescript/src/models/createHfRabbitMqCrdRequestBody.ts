@@ -12,14 +12,15 @@ import {
   type ResourceRequirementsSpec,
   ResourceRequirementsSpecSerializer,
 } from "./resourceRequirementsSpec.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface CreateHfRabbitMqCrdRequestBody {
-  /** Optional description (DB-only). */
+  /** Optional description. */
   description?: string | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   /**
-   * RabbitMQ container image. Omit to track the platform default, which is
-   * resolved at reconcile time. Do NOT materialise it here, or the value is
-   * persisted into the CRD spec and frozen (see CLAUDE.md).
+   * RabbitMQ container image. Omit to use the platform's image, and to follow it when it
+   * changes.
    */
   image?: string | null | undefined;
   /**
@@ -30,8 +31,8 @@ export interface CreateHfRabbitMqCrdRequestBody {
   /** Optional plugins to enable, from the fixed allowlist. */
   plugins?: RabbitMqPlugin[] | null | undefined;
   /**
-   * Number of broker nodes: 1, 3 or 5. Omit to track the platform default,
-   * which is resolved at reconcile time (never materialised here).
+   * Number of broker nodes: 1, 3 or 5. Omit to use the platform default, and to follow it when
+   * it changes.
    */
   replicas?: number | null | undefined;
   resources?: ResourceRequirementsSpec | null | undefined;
@@ -40,7 +41,7 @@ export interface CreateHfRabbitMqCrdRequestBody {
    * to track the platform default.
    */
   storage?: string | null | undefined;
-  /** User-defined tags (DB-only). */
+  /** User-defined tags. */
   tags?: string[] | undefined;
 }
 
@@ -51,6 +52,7 @@ export const CreateHfRabbitMqCrdRequestBodySerializer = {
     return {
       ...extraProperties(json, [
         "description",
+        "egress",
         "image",
         "name",
         "plugins",
@@ -63,6 +65,10 @@ export const CreateHfRabbitMqCrdRequestBodySerializer = {
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       image:
         json["image"] != null
           ? decodeString(json["image"], path, "image")
@@ -106,6 +112,7 @@ export const CreateHfRabbitMqCrdRequestBodySerializer = {
     return {
       ...extraProperties(value, [
         "description",
+        "egress",
         "image",
         "name",
         "plugins",
@@ -115,6 +122,10 @@ export const CreateHfRabbitMqCrdRequestBodySerializer = {
         "tags",
       ]),
       description: value.description,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       image: value.image,
       name: value.name,
       plugins:

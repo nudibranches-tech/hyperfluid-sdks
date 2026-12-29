@@ -4,12 +4,12 @@ import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../dec
 /** One placement a tenant may choose. */
 export interface PlacementGroupOption {
   /**
-   * Written by the platform administrator, shown as is. `None` for the
+   * Written by the platform administrator, shown as is. Absent for the
    * shared pool.
    */
   description?: string | null | undefined;
   /**
-   * Written by the platform administrator. `None` for the shared pool,
+   * Written by the platform administrator. Absent for the shared pool,
    * whose name the console takes from its translations.
    */
   displayName?: string | null | undefined;
@@ -24,11 +24,11 @@ export interface PlacementGroupOption {
    */
   isDefault: boolean;
   /**
-   * Machines a workload placed there can land on (overlapping and closed
-   * machines left out, D2, D14).
+   * Machines a workload placed there can land on. Machines shared with another group and closed
+   * machines are left out.
    */
   machineCount: number;
-  /** Whether this option is the built-in shared pool (D7). */
+  /** Whether this option is the built-in shared pool. */
   sharedPool: boolean;
   /** Distinct zones among those machines. */
   zoneCount: number;

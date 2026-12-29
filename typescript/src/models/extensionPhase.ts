@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** Where an extension is, as the operator last observed it. */
+/** Where an extension is, as the platform last observed it. */
 export const ExtensionPhase = {
   Installing: "installing",
   Installed: "installed",

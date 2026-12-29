@@ -8,6 +8,7 @@ import {
   type AccountSession,
   AccountSessionSerializer,
 } from "../models/accountSession.js";
+import { type ConnectedApp, ConnectedAppSerializer } from "../models/connectedApp.js";
 import {
   type RevokeSessionsResponse,
   RevokeSessionsResponseSerializer,
@@ -38,10 +39,59 @@ export class Account {
     return request.send(this.requestCtx, AccountOverviewSerializer.parse, requestOptions);
   }
 
+  /** List the apps signed in as the caller or approved by them: `hfctl` and AI agents. */
+  public listUsersConnectedApps(
+    requestOptions?: RequestOptions
+  ): APIPromise<ConnectedApp[]> {
+    const request = new HyperfluidRequest("GET", "/api/v1/users/me/connected-apps");
+
+    return request.send(
+      this.requestCtx,
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ConnectedAppSerializer.parse(item, decodePath(p, i))
+        ),
+      requestOptions
+    );
+  }
+
   /**
-   * Unlink one of the caller's identity providers. Linking goes through Keycloak's
-   * `idp_link` action, which signs the user in at the provider.
+   * Disconnect an app everywhere it is signed in as the caller. Browsers stay
+   * signed in, and the app has to be approved again at its next sign-in.
    */
+  public disconnectMyApp(
+    appId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/users/me/connected-apps/{app_id}"
+    );
+
+    request.setPathParam("app_id", appId);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /**
+   * Sign an app out of one of the caller's sessions, unless something else is
+   * signed in through that session.
+   */
+  public deleteUserConnectedAppSession(
+    appId: string,
+    sessionId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}"
+    );
+
+    request.setPathParam("app_id", appId);
+    request.setPathParam("session_id", sessionId);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** Unlink one of the caller's identity providers. */
   public unlinkMyIdentityProvider(
     alias: string,
     requestOptions?: RequestOptions

@@ -8,7 +8,7 @@ export interface PrResponse {
   /**
    * PR number, parsed from the URL (`…/pull/{number}`, `…/pulls/{number}`, or
    * `…/-/merge_requests/{number}`, which on GitLab is the per-project `iid`).
-   * `None` when the forge answered with a URL in an unexpected shape.
+   * Absent when the forge answered with a URL in an unexpected shape.
    */
   number?: number | null | undefined;
   /**

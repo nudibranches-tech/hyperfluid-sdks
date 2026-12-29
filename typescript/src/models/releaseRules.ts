@@ -23,7 +23,7 @@ export interface ReleaseRules {
    * carries.
    */
   needed: NeededApproval[];
-  /** The organization's models could not be read (see [`RulesEvaluation::partial`]). */
+  /** The organization's models could not be read (see `partial`). */
   partial: boolean;
   /** The rules evaluated, at their versions. */
   rules: RuleRef[];

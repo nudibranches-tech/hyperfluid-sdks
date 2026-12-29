@@ -1,20 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * Security rules the platform sets for an organization.
- *
- * Unlike an [`OrgFeature`](crate::domain::feature_flags::models::OrgFeature)
- * (a sellable entitlement under a Helm kill switch, with plan defaults), a
- * security policy is posture: it tightens or relaxes how a product behaves,
- * is set by platform admins only, and resolves as
- * `org override ?? platform default ?? built-in default` for an
- * [`Organization`](SecurityPolicyScope::Organization)-scoped rule, or
- * `platform default ?? built-in default` for a
- * [`Platform`](SecurityPolicyScope::Platform)-scoped one. A `Bool` rule is then
- * folded with what it [`requires`](SecurityPolicy::requires) and with whether
- * its path is [available](SecurityPolicy::is_available): it is effective only
- * when all of them allow it.
- */
+/** Security rules the platform sets for an organization. */
 export const SecurityPolicy = {
   ContainerAppsGitAutoSync: "container_apps_git_auto_sync",
   ContainerAppsCommandOverride: "container_apps_command_override",
@@ -29,6 +15,10 @@ export const SecurityPolicy = {
   RedTeamAllowedModels: "red_team_allowed_models",
   VirtualDesktopsClipboard: "virtual_desktops_clipboard",
   VirtualDesktopsFileTransfer: "virtual_desktops_file_transfer",
+  VirtualDesktopsAudio: "virtual_desktops_audio",
+  VirtualDesktopsMicrophone: "virtual_desktops_microphone",
+  VirtualDesktopsDisplayResize: "virtual_desktops_display_resize",
+  VirtualDesktopsDrive: "virtual_desktops_drive",
   VirtualDesktopsRecordingRequired: "virtual_desktops_recording_required",
   RedTeamMaxProfile: "red_team_max_profile",
   RedTeamBranchRuns: "red_team_branch_runs",
@@ -62,12 +52,17 @@ export const SecurityPolicy = {
   UserPoolsSocialConnections: "user_pools_social_connections",
   UserPoolsOrganizationConnections: "user_pools_organization_connections",
   HfctlDeviceLogin: "hfctl_device_login",
-  AirflowCustomEgress: "airflow_custom_egress",
+  ManagedPostgresqlIdentityLogin: "managed_postgresql_identity_login",
+  ManagedPostgresqlTemporaryPasswordMaxMinutes:
+    "managed_postgresql_temporary_password_max_minutes",
   InferenceOverflowFederation: "inference_overflow_federation",
   InferenceOverflowExternal: "inference_overflow_external",
   InferenceRequiredCertifications: "inference_required_certifications",
   InferenceClientTags: "inference_client_tags",
   LlmAsyncRetentionHours: "llm_async_retention_hours",
+  KafkaExternalAccess: "kafka_external_access",
+  StreamConnectExternalEndpoints: "stream_connect_external_endpoints",
+  McpGatewayWriteTools: "mcp_gateway_write_tools",
 } as const;
 export type SecurityPolicy = (typeof SecurityPolicy)[keyof typeof SecurityPolicy];
 

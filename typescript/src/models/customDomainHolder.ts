@@ -3,12 +3,12 @@ import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /** Who holds an FQDN. Identity is filled in only for holders in the caller's own org. */
 export interface CustomDomainHolder {
-  /** Slug of the holding app. `None` for holders in another organization. */
+  /** Slug of the holding app. Absent for holders in another organization. */
   appSlug?: string | null | undefined;
-  /** Console id of the holding app. `None` for holders in another organization. */
+  /** Console id of the holding app. Absent for holders in another organization. */
   containerAppId?: string | null | undefined;
   /**
-   * Harbor the holding app lives in, needed to link to it. `None` for holders in
+   * Harbor the holding app lives in, needed to link to it. Absent for holders in
    * another organization.
    */
   harborSlug?: string | null | undefined;

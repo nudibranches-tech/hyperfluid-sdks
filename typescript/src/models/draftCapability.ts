@@ -28,7 +28,7 @@ export interface DraftCapability {
   needs?: Need[] | undefined;
   purpose?: string | undefined;
   rules?: YggRule[] | undefined;
-  /** The pages of the feature, with their states (ADR-0060 D14). */
+  /** The pages of the feature, with their states. */
   screens?: Screen[] | undefined;
   slug: string;
   /** The states the records of its entities go through, at most one per entity. */

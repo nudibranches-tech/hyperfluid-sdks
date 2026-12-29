@@ -10,7 +10,7 @@ export interface ScmPodCheck {
   repositories: ScmPodRepoCheck[];
   state: ScmPodState | (string & {});
   /**
-   * Whether the token in the pod is the stored one. `None` for a minted
+   * Whether the token in the pod is the stored one. Absent for a minted
    * token, or when the pod could not say.
    */
   tokenCurrent?: boolean | null | undefined;

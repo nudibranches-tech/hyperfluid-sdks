@@ -2,13 +2,18 @@
 import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodeString } from "../decode.js";
 /**
- * PATCH body for updating an app instance's DB-only metadata. Does NOT touch
- * the CRD — use `PATCH .../crd` for spec changes (parameters).
+ * PATCH body for updating an app instance's display metadata. Use `PATCH .../crd` to change its
+ * parameters.
  */
 export interface PatchAppInstanceRequestBody {
   /** Optional free-text description. Pass `null` to clear an existing description. */
   description?: string | null | undefined;
-  /** Replacement tag list. Pass an empty array to clear all tags. */
+  /**
+   * Replacement tag list, under the platform tag rule: at most 20, none
+   * blank, each at most 64 bytes, none reserved for the platform. A tag
+   * already stored on the instance is accepted as it is. Pass an empty
+   * array to clear all tags.
+   */
   tags?: string[] | null | undefined;
 }
 

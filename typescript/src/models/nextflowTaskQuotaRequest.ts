@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
- * Ceiling on the task namespace. `None` fields resolve to the platform
+ * Ceiling on the task namespace. Absent fields resolve to the platform
  * defaults.
  */
 export interface NextflowTaskQuotaRequest {

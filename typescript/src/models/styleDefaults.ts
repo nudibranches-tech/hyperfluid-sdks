@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeMap, decodeObject, decodeString } from "../decode.js";
-/** What the Yggdrasil UI ships, parsed from its `tokens.css` ([`values::StyleDefaults::shipped`]). */
+/** What the Yggdrasil UI ships, parsed from its `tokens.css` (`shipped`). */
 export interface StyleDefaults {
   colors: { [key: string]: string };
   densityPct: number;

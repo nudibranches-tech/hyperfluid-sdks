@@ -39,7 +39,7 @@ export interface AccessBinding {
   principalType: string;
   /**
    * Attached-tier anchor: the concrete resource id when bound from the
-   * resource itself (survives a slug rename). `None` = pattern-tier.
+   * resource itself (survives a slug rename). Absent = pattern-tier.
    */
   resourceUuid?: string | null | undefined;
   /** Set when the binding confers a whole role bundle; `role_name` is its label. */
@@ -47,7 +47,7 @@ export interface AccessBinding {
   roleName?: string | null | undefined;
   /** The resource path the binding is scoped to (matches the query `scope_path`). */
   scopePath?: string | null | undefined;
-  /** The access request (ADR-0077) that produced the binding, if any. */
+  /** The access request that produced the binding, if any. */
   sourceRequestId?: string | null | undefined;
 }
 

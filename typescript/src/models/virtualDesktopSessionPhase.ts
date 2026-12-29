@@ -1,7 +1,7 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * Which step of a virtual desktop session a [`VirtualDesktopSessionLog`]
+ * Which step of a virtual desktop session a `VirtualDesktopSessionLog`
  * records.
  */
 export const VirtualDesktopSessionPhase = {

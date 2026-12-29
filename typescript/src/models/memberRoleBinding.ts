@@ -14,12 +14,12 @@ export interface MemberRoleBinding {
   createdAt?: Date | null | undefined;
   /**
    * Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or
-   * `system`; `None` when unknown.
+   * `system`; absent when unknown.
    */
   createdBy?: string | null | undefined;
-  /** When the binding ends; `None` lasts until revoked. */
+  /** When the binding ends; absent lasts until revoked. */
   expiresAt?: Date | null | undefined;
-  /** The grant row; `None` for a `user_roles` membership that has no grant. */
+  /** The grant row; absent for a `user_roles` membership that has no grant. */
   grantId?: string | null | undefined;
   group?: MemberRoleGroup | null | undefined;
   /** The invitation that gave the binding, when one did. */

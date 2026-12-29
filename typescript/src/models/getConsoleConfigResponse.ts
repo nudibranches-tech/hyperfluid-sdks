@@ -26,24 +26,17 @@ export interface GetConsoleConfigResponse {
   appVersion: string;
   /**
    * Base domain under which ContainerApp workloads are served
-   * (e.g. `"apps.192.168.121.100.nip.io"` in dev). `None` when the platform
+   * (e.g. `"apps.example.com"`). Absent when the platform
    * has not configured a CaaS apps domain.
-   *
-   * Platform information only: a client cannot derive a ContainerApp URL
-   * from it, because the operator scopes the app's bare `network.host` label
-   * with the org and harbor per a platform-wide host naming mode the client
-   * never sees. The serving URL is `ContainerApp.status.endpoint`, or
-   * `status.customDomains[]` for a bring-your-own domain.
    */
   appsBaseDomain?: string | null | undefined;
   bifrostApiUrl: string;
   bifrostSqlEndpoint: string;
-  /** Available Ceph zones for DataDock creation. */
+  /** Storage zones a data dock can be created in. */
   cephZones: CephZoneResponse[];
   /**
-   * Keycloak client id `hfctl` signs a user in with (ADR-0082), in the
-   * organization's realm under `oidc_base_url`. Absent when the platform
-   * does not accept user login from the CLI.
+   * Client id `hfctl` signs a user in with, in the organization's realm under `oidc_base_url`.
+   * Absent when the platform does not accept user login from the CLI.
    */
   cliPublicClientId?: string | null | undefined;
   /** The base domain for the console (e.g., "localhost" for dev, "hyperfluid.app" for prod). */
@@ -77,7 +70,7 @@ export interface GetConsoleConfigResponse {
   previewHostSuffix?: string | null | undefined;
   sapienceApiUrl: string;
   /**
-   * Public base URL of the port-forward relay (ADR-0062), e.g.
+   * Public base URL of the port-forward relay, e.g.
    * `"https://console.example.com"`: `hfctl port-forward` opens
    * `<tunnel_base_url>/tunnel/v1/...` on it, as `wss://`. Absent when port
    * forwarding is unavailable (the body is then unchanged); a client
@@ -85,7 +78,7 @@ export interface GetConsoleConfigResponse {
    */
   tunnelBaseUrl?: string | null | undefined;
   /**
-   * The volume backup engine runs (ADR-0063): the console shows the environment's Backups
+   * The volume backup engine runs: the console shows the environment's Backups
    * page. Absent means `false`.
    */
   volumeBackupsEnabled?: boolean | undefined;

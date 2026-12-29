@@ -1,10 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-/**
- * Never add `SecretAccessKey` or `SessionToken` here — the same line
- * `outbound::sts_service::redact::SECRET_ELEMENTS` draws.
- */
+/** S3 session credentials were issued. The secret and the session token are never recorded. */
 export interface S3GatewaySessionIssuedLog {
   accessKeyId: string;
   endpoint: string;
@@ -17,10 +14,7 @@ export interface S3GatewaySessionIssuedLog {
    * filter (`event->'data'->>'resource_id'`) reaches this event.
    */
   resourceId: string;
-  /**
-   * The prefixed bundle subject key (`user:<oidc sub>` / `sa:<keycloak client id>`),
-   * as the gateway's decision records key it.
-   */
+  /** The subject the session was issued to: `user:<oidc sub>` or `sa:<client id>`. */
   subjectKey: string;
   tenant: string;
 }

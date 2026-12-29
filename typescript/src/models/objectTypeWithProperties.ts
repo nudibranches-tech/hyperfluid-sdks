@@ -7,7 +7,7 @@ import {
   PropertyDefinitionSerializer,
 } from "./propertyDefinition.js";
 /**
- * [`ObjectType`] plus its [`PropertyDefinition`]s — what `get_object_type`
+ * `ObjectType` plus its `PropertyDefinition`s — what `get_object_type`
  * returns, so a single call gets the whole shape of the type.
  */
 export interface ObjectTypeWithProperties {

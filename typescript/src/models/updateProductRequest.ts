@@ -10,7 +10,7 @@ export interface UpdateProductRequest {
   productionHarborId?: string | null | undefined;
   /**
    * Preview's harbor: only the catalog's own, the one every environment is in. Any other is
-   * refused with 409 `harbor_not_in_catalog` (ADR-0060 D12).
+   * refused with 409 `harbor_not_in_catalog`.
    */
   stagingHarborId?: string | null | undefined;
   stewardGroupId?: string | null | undefined;

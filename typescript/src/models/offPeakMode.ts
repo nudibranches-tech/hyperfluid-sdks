@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** How a pipeline relates to the platform's off-peak windows (ADR-0084 D17). */
+/** How a pipeline relates to the platform's off-peak windows. */
 export const OffPeakMode = {
   Only: "only",
 } as const;

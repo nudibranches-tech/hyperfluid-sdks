@@ -28,7 +28,7 @@ export interface DesignView {
   capture?: CaptureSummary | null | undefined;
   checks: DesignCheck[];
   designSystem?: DesignSystemFact | null | undefined;
-  /** Pages the last crawl of the app found (Describe what's built); `None`: never crawled. */
+  /** Pages the last crawl of the app found (Describe what's built); absent: never crawled. */
   discoveredPages?: number | null | undefined;
   features: DesignFeature[];
   /** What went wrong reading the Spec or `yggdrasil.yaml` at that commit. */

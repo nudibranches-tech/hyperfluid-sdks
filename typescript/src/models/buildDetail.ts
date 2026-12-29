@@ -20,7 +20,7 @@ export interface BuildDetail {
   issues: string[];
   /** The items the tests' names bind to. */
   items: TestedItem[];
-  /** How many lines the kept log has; `None` when the console kept none. */
+  /** How many lines the kept log has; absent when the console kept none. */
   logLines?: number | null | undefined;
   /** The kept log's sections; empty when the console kept no log of this Build. */
   logSections: LogSection[];

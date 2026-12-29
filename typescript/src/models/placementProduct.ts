@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * A product whose workloads are placed. The wire form is the variant name
- * (PascalCase, no `rename_all`), like `VolumeProduct`.
- */
+/** A product whose workloads are placed. */
 export const PlacementProduct = {
   VirtualMachine: "VirtualMachine",
   DevWorkstation: "DevWorkstation",

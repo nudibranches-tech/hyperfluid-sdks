@@ -23,34 +23,29 @@ import {
 } from "./nextflowTaskQuotaRequest.js";
 
 export interface CreateNextflowCrdRequestBody {
-  /** Harbor buckets the head may read and write (ADR-0050 §6). */
+  /** Harbor buckets the head may read and write. */
   buckets?: string[] | undefined;
-  /**
-   * Nextflow configuration applied to every run of the environment.
-   * Capped at `validation::MAX_CONFIG_BYTES`.
-   */
+  /** Nextflow configuration applied to every run of the environment. At most 64 KiB. */
   config?: string | undefined;
-  /** Optional description (DB-only, not stored in the CRD). */
+  /** Optional description. */
   description?: string | null | undefined;
   egress?: NextflowEgressRequest | null | undefined;
   head?: NextflowHeadRequest | null | undefined;
   /**
    * Must be a valid slug: lowercase letters, digits, and hyphens only;
-   * cannot start or end with a hyphen. Also the environment's CR name, so
-   * it must compose into a task namespace under 63 characters.
+   * cannot start or end with a hyphen.
    */
   name: string;
   /**
-   * Override the platform Nextflow runtime image. When omitted, the
-   * operator-default image is used. Replaces the platform image wholesale,
-   * including its launch wrapper and plugin allowlist.
+   * Override the platform Nextflow runtime image. When omitted, the platform's image is used.
+   * Replaces the platform image wholesale, including its launch wrapper and plugin allowlist.
    */
   runtimeImage?: string | null | undefined;
   scm?: NextflowScmRequest | null | undefined;
   storage?: NextflowStorageRequest | null | undefined;
   /**
-   * User-defined tags (DB-only, not stored in the CRD). At most 20, each
-   * at most 64 characters.
+   * User-defined tags, under the platform
+   * tag rule: at most 20, each 1 to 64 bytes.
    */
   tags?: string[] | undefined;
   taskQuota?: NextflowTaskQuotaRequest | null | undefined;

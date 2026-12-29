@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * Managed-mode mailbox phase (PRD-006 FR7), mirroring the owned
- * `MailAccount`'s status.
- */
+/** Phase of the agent's mailbox, in managed mode. */
 export const AiAgentMailboxPhaseDto = {
   Provisioning: "provisioning",
   Ready: "ready",

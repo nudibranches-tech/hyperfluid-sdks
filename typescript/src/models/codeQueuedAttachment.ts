@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-/** An attachment of a queued message: its type and name, never its bytes. */
+/** An attachment of a queued message: its type and name. */
 export interface CodeQueuedAttachment {
   filename?: string | null | undefined;
   mime: string;

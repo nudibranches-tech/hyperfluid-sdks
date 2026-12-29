@@ -14,10 +14,10 @@ export interface CopilotGenerateRequest {
   dataDockId: string;
   /**
    * Titles of widgets already on the dashboard, so the copilot avoids
-   * duplicates and builds complementary ones (issue #2955).
+   * duplicates and builds complementary ones.
    */
   existingWidgetTitles?: string[] | undefined;
-  /** Prior conversation turns for context (issue #2955). Bounded server-side. */
+  /** Prior conversation turns for context. Bounded server-side. */
   history?: CopilotTurn[] | undefined;
   /** Model override; defaults to the platform's generation model. */
   model?: string | null | undefined;

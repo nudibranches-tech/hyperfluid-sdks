@@ -1,24 +1,23 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
-import { type PermissionLevel, PermissionLevelSerializer } from "./permissionLevel.js";
+import {
+  type AirflowConnectionPermissionLevel,
+  AirflowConnectionPermissionLevelSerializer,
+} from "./airflowConnectionPermissionLevel.js";
 
 export interface PatchAirflowConnectionRequest {
   bucketRef?: string | null | undefined;
   /**
-   * Travels with `trino_ref`, never alone: a target edit replaces the whole
-   * payload (see the `PATCH` handler), so changing the catalog of a Trino
-   * connection names its dock again in the same request. The console form
-   * reads both back from the projection, so it always has them to send.
-   *
-   * Same charset as the create body's, and checked for the same reason.
+   * Travels with `trino_ref`, never alone: an edit replaces the whole target, so changing the
+   * catalog of a Trino connection names its dock again in the same request.
    */
   catalog?: string | null | undefined;
   managedPostgresqlRef?: string | null | undefined;
-  permissionLevel?: PermissionLevel | null | undefined;
+  permissionLevel?: AirflowConnectionPermissionLevel | null | undefined;
   /**
-   * A collision challenge copied from the current safe projection. The
-   * controller consumes it once after its own final observation.
+   * A collision challenge copied from the current safe projection,
+   * usable once.
    */
   takeoverChallenge?: string | null | undefined;
   trinoRef?: string | null | undefined;
@@ -51,7 +50,7 @@ export const PatchAirflowConnectionRequestSerializer = {
           : json["managed_postgresql_ref"],
       permissionLevel:
         json["permission_level"] != null
-          ? PermissionLevelSerializer.parse(
+          ? AirflowConnectionPermissionLevelSerializer.parse(
               json["permission_level"],
               decodePath(path, "permission_level")
             )
@@ -82,7 +81,7 @@ export const PatchAirflowConnectionRequestSerializer = {
       managed_postgresql_ref: value.managedPostgresqlRef,
       permission_level:
         value.permissionLevel != null
-          ? PermissionLevelSerializer.serialize(value.permissionLevel)
+          ? AirflowConnectionPermissionLevelSerializer.serialize(value.permissionLevel)
           : value.permissionLevel,
       takeover_challenge: value.takeoverChallenge,
       trino_ref: value.trinoRef,

@@ -5,7 +5,7 @@ import { type SftpZoneView, SftpZoneViewSerializer } from "./sftpZoneView.js";
 /** The organization's SFTP settings, one entry per storage zone. */
 export interface SftpSettingsView {
   /**
-   * Whether this platform has a public Gateway for SFTP (ADR-0067 D9).
+   * Whether this platform has a public Gateway for SFTP.
    * While false, endpoints are reachable from inside the platform only and
    * a move to `tcp_route` is refused; a zone already on `tcp_route` keeps
    * it, unpublished. It says the Gateway is configured, not that it works:

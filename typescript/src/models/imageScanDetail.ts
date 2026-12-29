@@ -39,7 +39,7 @@ export interface ImageScanDetail {
   runningIn: WorkloadRef[];
   scanState: ScanState | (string & {});
   scannedAt?: Date | null | undefined;
-  /** `trivy` | `grype` — the backend of the last scan (ADR-0055 §4). */
+  /** `trivy` | `grype` — the backend of the last scan. */
   scanner?: string | null | undefined;
   scannerVersion?: string | null | undefined;
   severityMax?: string | null | undefined;

@@ -7,6 +7,7 @@ import {
   TestS3ConnectionRequestSerializer,
   UpdatePipelineRequestSerializer,
   UpdatePipelineConfigRequestSerializer,
+  SetPipelineEgressRequestSerializer,
   SetPipelineOffPeakRequestSerializer,
   CountRefRequestSerializer,
   UpdateRefRequestSerializer,
@@ -18,7 +19,7 @@ test("pipelines.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"data":[{"created_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","org_id":"00000000-0000-0000-0000-000000000000","status":true,"suspended":true,"type":"sample"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}',
+    body: '{"data":[{"created_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","org_id":"00000000-0000-0000-0000-000000000000","status":true,"suspended":false,"type":"sample"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}',
   });
   await client.pipelines.list("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [
@@ -68,7 +69,7 @@ test("pipelines.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","groups":[{"fields":[{"copyable":false,"label":"sample","sensitive":false,"value":"sample"}],"title":"sample"}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","schedule":"sample","status":false,"suspended":true,"type":"sample"}',
+    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","groups":[{"fields":[{"copyable":false,"label":"sample","sensitive":true,"value":"sample"}],"title":"sample"}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","schedule":"sample","status":false,"suspended":true,"type":"sample"}',
   });
   await client.pipelines.retrieve(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -142,6 +143,22 @@ test("pipelines.update_config", async () => {
   );
   assert.deepEqual(requests, [
     "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/config",
+  ]);
+});
+
+test("pipelines.update_egress", async () => {
+  const { client, requests } = mock({
+    status: 204,
+    contentType: null,
+    body: "",
+  });
+  await client.pipelines.updateEgress(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    SetPipelineEgressRequestSerializer.parse(parseJson("{}"))
+  );
+  assert.deepEqual(requests, [
+    "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/egress",
   ]);
 });
 
@@ -277,7 +294,7 @@ test("pipelines.create", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","org_id":"00000000-0000-0000-0000-000000000000","status":true,"suspended":false,"type":"sample"}',
+    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","org_id":"00000000-0000-0000-0000-000000000000","status":false,"suspended":true,"type":"sample"}',
   });
   await client.pipelines.create(
     CreatePipelineRequestV2Serializer.parse(

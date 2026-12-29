@@ -1,11 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * Outcome of the latest attempt to e-mail an invitation.
- *
- * Records *our* attempt only: `sent` means the SMTP relay accepted the
- * message, not that it reached the mailbox (bounces are not tracked).
- */
+/** Outcome of the latest attempt to e-mail an invitation. */
 export const InvitationEmailStatus = {
   Pending: "pending",
   Sent: "sent",

@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type FindingBox, FindingBoxSerializer } from "./findingBox.js";
-/** One check's finding on one render (UX revision 9.5 "Checks"). */
+/** One check's finding on one render. */
 export interface RenderFinding {
   box?: FindingBox | null | undefined;
   /** `contrast`, `keyboard`, `tokens`, `translations`, `vocabulary`. */

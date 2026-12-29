@@ -5,12 +5,7 @@ import {
   type OrganizationInvitation,
   OrganizationInvitationSerializer,
 } from "./organizationInvitation.js";
-/**
- * The answer of an edit of a pending invitation's access.
- *
- * `invite_url` is the new link of a `link` invitation whose token was rotated because the
- * edit widened it, and only when the editor may hand out every row of the result.
- */
+/** The answer of an edit of a pending invitation's access. */
 export interface UpdatedInvitationAccess extends OrganizationInvitation {
   inviteUrl?: string | null | undefined;
   /** The token changed: a link shared before no longer works. */

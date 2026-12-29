@@ -8,10 +8,6 @@ import {
 /**
  * Audit payload for a change to a dev workstation's git credential. The actor
  * is the enclosing request's `oauth_id`.
- *
- * Never carries a token, a username or a base URL: only the ids of the
- * secrets involved and, when known, the forge logins, which are what a
- * reviewer needs to see that a credential moved to another identity.
  */
 export interface ScmCredentialChangedLog {
   action: ScmCredentialChangeAction | (string & {});

@@ -8,8 +8,8 @@ export interface S3SessionCredentials {
   expiresAt?: Date | null | undefined;
   internalEndpoint: string;
   /**
-   * SigV4 signs over the region: ours is the RGW zonegroup `api_name`
-   * (`default`), not `us-east-1`. Wrong value fails every signature check.
+   * Region to sign the requests for: `default`, not `us-east-1`. Wrong value fails every
+   * signature check.
    */
   region: string;
   secretAccessKey: string;

@@ -1,22 +1,11 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodeString } from "../decode.js";
-/**
- * Live node counts for one partition, mirrored from the CRD status by the
- * operator. Deliberately typed rather than passed through as raw JSON: this is
- * the only per-partition readiness signal the console and `hfctl` have.
- */
+/** Live node counts for one partition. */
 export interface ComputeDockPartitionStatus {
-  /** Partition name, matching the dock's CRD spec. */
+  /** Partition name, as in the compute dock's spec. */
   name: string;
-  /**
-   * Compute nodes currently `Ready`.
-   *
-   * The alias is load-bearing: the operator serialises the CRD's
-   * `PartitionStatus` into the jsonb column, and that type is camelCase. No
-   * `serde(default)` on purpose — a shape this can no longer read must
-   * surface as "no counts yet", never as a confident `0`.
-   */
+  /** Compute nodes currently `Ready`. */
   readyNodes: number;
   /** Desired replicas for this partition. */
   totalNodes: number;

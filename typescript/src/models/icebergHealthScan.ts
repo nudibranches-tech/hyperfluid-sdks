@@ -12,7 +12,7 @@ export interface IcebergHealthScan {
   status: string;
   tablesFailed: number;
   tablesScanned: number;
-  /** `None` until the sweep has finished listing the catalog. */
+  /** Absent until the sweep has finished listing the catalog. */
   tablesTotal?: number | null | undefined;
   triggeredBy?: string | null | undefined;
 }

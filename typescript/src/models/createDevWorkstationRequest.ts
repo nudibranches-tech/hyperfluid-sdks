@@ -15,6 +15,7 @@ import {
   type VolumeBackupInput,
   VolumeBackupInputSerializer,
 } from "./volumeBackupInput.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 import {
   type WorkstationRepositoryInput,
   WorkstationRepositoryInputSerializer,
@@ -27,17 +28,7 @@ export interface CreateDevWorkstationRequest {
    * primary: one SCM credential covers the whole workstation.
    */
   additionalRepositories?: WorkstationRepositoryInput[] | undefined;
-  /**
-   * Names of `EgressAllowlist` CRs (created via the harbor-scoped
-   * egress-allowlists API) this workstation may reach on top of
-   * `extra_fqdns`. Each must already exist in the harbor's workstation
-   * namespace.
-   */
-  allowlists?: string[] | undefined;
-  /** Egress allow-list profile: `default` | `restricted` | `extended`. */
-  egressProfile?: string | null | undefined;
-  /** Extra FQDNs this workstation may reach, on top of the profile. */
-  extraFqdns?: string[] | undefined;
+  egress?: WorkloadEgress | null | undefined;
   harborId: string;
   /**
    * Provider-qualified opencode model id the agent defaults to, e.g.
@@ -51,22 +42,10 @@ export interface CreateDevWorkstationRequest {
    * agent, Anthropic API). Omitted/empty falls back to `sapience`.
    */
   inferenceProvider?: string | null | undefined;
-  /**
-   * Managed external LLM providers the agent may reach (openrouter,
-   * anthropic, openai, gemini). Defaults to [openrouter] when omitted.
-   */
-  llmProviders?: string[] | null | undefined;
   name: string;
   /**
-   * OCI container runtime (Docker engine sidecar + Block-mode PVC store per
-   * ADR-0019, amended; requires the Kata runtime class). When enabled, the
-   * operator provisions a privileged dockerd sidecar whose privilege is
-   * confined to the workstation microVM.
-   *
-   * Omitted takes the platform default, which is ON wherever workstations run
-   * under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation
-   * out. A template that declares it needs the runtime turns containers on
-   * regardless, since its image and setup script assume an engine.
+   * Run a Docker engine in the workstation. Omitted takes the platform default;
+   * `false` opts this workstation out.
    */
   ociEnabled?: boolean | null | undefined;
   /**
@@ -99,7 +78,7 @@ export interface CreateDevWorkstationRequest {
   repoUrl: string;
   /**
    * A restore point (`GET /volume-backups`) of a workspace to start the new workstation's
-   * `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation
+   * `/workspace` volume from. The restore is started before the workstation
    * and holds the volume until it is done. The caller must own the point, or hold
    * `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409`
    * when the point is not complete.
@@ -109,32 +88,26 @@ export interface CreateDevWorkstationRequest {
    * Id of a Passe Partout secret of type `scm_credential` holding the git token.
    * Required for `github` and `gitlab`, where it also carries the instance URL
    * that identifies a self-managed GitLab; omit for an in-cluster `forgejo`
-   * workstation — the operator mints a token from the owner's OIDC identity
-   * (ADR-0016 phase 2).
+   * workstation — the platform mints a token from the owner's OIDC identity.
    */
   scmSecretId?: string | null | undefined;
   /**
    * Id of a Hyperfluid Service-Account to authenticate hfctl with inside the
-   * workstation pod. When set, the operator resolves the SA credentials and
+   * workstation pod. When set, the platform resolves the SA credentials and
    * mounts them at /run/secrets/hfctl/sa.json. Optional.
    */
   serviceAccountId?: string | null | undefined;
   /**
-   * Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped
+   * Skill registries to attach, by name + scope. Harbor-scoped
    * entries must already exist in this harbor; platform ones are the stock
    * registries the chart installs.
-   *
-   * Empty is the wire default. Attach-by-default (the wizard pre-checking the
-   * platform essentials registry and any `auto_attach` harbor registry) is
-   * console policy applied by the caller, never a default filled in here.
-   * Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
    */
   skillRegistries?: SkillRegistryRefDto[] | undefined;
   /**
-   * CRD name of a [`WorkstationTemplate`] to resolve as the workstation's
-   * environment (ADR-0015). When set, the template is resolved at create time
-   * and the resulting base image + setup script are embedded in the CR spec.
-   * When absent, the workstation uses the platform default base, no extra setup.
+   * Name of a workstation template to build the environment from. The template
+   * is read at creation: its base image and setup script are copied into the
+   * workstation. When absent, the workstation uses the platform default base, no
+   * extra setup.
    */
   templateRef?: string | null | undefined;
   /**
@@ -153,13 +126,10 @@ export const CreateDevWorkstationRequestSerializer = {
     return {
       ...extraProperties(json, [
         "additional_repositories",
-        "allowlists",
-        "egress_profile",
-        "extra_fqdns",
+        "egress",
         "harbor_id",
         "inference_model",
         "inference_provider",
-        "llm_providers",
         "name",
         "oci_enabled",
         "oci_store_size",
@@ -186,28 +156,10 @@ export const CreateDevWorkstationRequestSerializer = {
                 WorkstationRepositoryInputSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
-      allowlists:
-        json["allowlists"] != null
-          ? decodeList(
-              json["allowlists"],
-              path,
-              "allowlists",
-              (item: any, p: string, i: number) => decodeString(item, p, i)
-            )
-          : undefined,
-      egressProfile:
-        json["egress_profile"] != null
-          ? decodeString(json["egress_profile"], path, "egress_profile")
-          : json["egress_profile"],
-      extraFqdns:
-        json["extra_fqdns"] != null
-          ? decodeList(
-              json["extra_fqdns"],
-              path,
-              "extra_fqdns",
-              (item: any, p: string, i: number) => decodeString(item, p, i)
-            )
-          : undefined,
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       harborId: decodeString(json["harbor_id"], path, "harbor_id"),
       inferenceModel:
         json["inference_model"] != null
@@ -217,15 +169,6 @@ export const CreateDevWorkstationRequestSerializer = {
         json["inference_provider"] != null
           ? decodeString(json["inference_provider"], path, "inference_provider")
           : json["inference_provider"],
-      llmProviders:
-        json["llm_providers"] != null
-          ? decodeList(
-              json["llm_providers"],
-              path,
-              "llm_providers",
-              (item: any, p: string, i: number) => decodeString(item, p, i)
-            )
-          : json["llm_providers"],
       name: decodeString(json["name"], path, "name"),
       ociEnabled:
         json["oci_enabled"] != null
@@ -300,13 +243,10 @@ export const CreateDevWorkstationRequestSerializer = {
     return {
       ...extraProperties(value, [
         "additionalRepositories",
-        "allowlists",
-        "egressProfile",
-        "extraFqdns",
+        "egress",
         "harborId",
         "inferenceModel",
         "inferenceProvider",
-        "llmProviders",
         "name",
         "ociEnabled",
         "ociStoreSize",
@@ -329,13 +269,13 @@ export const CreateDevWorkstationRequestSerializer = {
               WorkstationRepositoryInputSerializer.serialize(item)
             )
           : undefined,
-      allowlists: value.allowlists,
-      egress_profile: value.egressProfile,
-      extra_fqdns: value.extraFqdns,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       harbor_id: value.harborId,
       inference_model: value.inferenceModel,
       inference_provider: value.inferenceProvider,
-      llm_providers: value.llmProviders,
       name: value.name,
       oci_enabled: value.ociEnabled,
       oci_store_size: value.ociStoreSize,

@@ -6,7 +6,7 @@ export interface CreateKafkaHfTopicRequest {
   config?: { [key: string]: string } | undefined;
   name: string;
   partitions?: number | undefined;
-  /** `None` = inherit the owning KafkaHFService's `replication_factor`. */
+  /** Absent = inherit the owning KafkaHFService's `replication_factor`. */
   replicas?: number | null | undefined;
 }
 

@@ -19,7 +19,7 @@ export interface CatalogItem {
   layout: string;
   name: string;
   /**
-   * Optional one-click scan prompt the dashboard layouts send. `None` for
+   * Optional one-click scan prompt the dashboard layouts send. Absent for
    * the built-ins (they use their own baked-in prompt).
    */
   scanPrompt?: string | null | undefined;

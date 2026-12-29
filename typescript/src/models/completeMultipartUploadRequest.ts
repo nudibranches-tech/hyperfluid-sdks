@@ -7,8 +7,8 @@ import {
 } from "./completedPartInfo.js";
 
 export interface CompleteMultipartUploadRequest {
-  /** Staging bucket (same Harbor) holding the parts. */
-  bucket: string;
+  /** Staging bucket (same Harbor) holding the parts; absent for transit. */
+  bucket?: string | null | undefined;
   key: string;
   parts: CompletedPartInfo[];
   uploadId: string;
@@ -20,7 +20,10 @@ export const CompleteMultipartUploadRequestSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, ["bucket", "key", "parts", "upload_id"]),
-      bucket: decodeString(json["bucket"], path, "bucket"),
+      bucket:
+        json["bucket"] != null
+          ? decodeString(json["bucket"], path, "bucket")
+          : json["bucket"],
       key: decodeString(json["key"], path, "key"),
       parts: decodeList(json["parts"], path, "parts", (item: any, p: string, i: number) =>
         CompletedPartInfoSerializer.parse(item, decodePath(p, i))

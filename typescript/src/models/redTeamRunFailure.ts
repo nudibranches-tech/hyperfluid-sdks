@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** Why a run failed: the operator's reason, or the console's own. */
+/** Why a run failed: the platform's reason, or the console's own. */
 export const RedTeamRunFailure = {
   InvalidRef: "invalid_ref",
   RepositoryRefused: "repository_refused",

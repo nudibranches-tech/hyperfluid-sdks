@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * The lifecycle of a scanned digest as the UI should read it — derived, not
- * stored (see [`crate::hf_console::domain::workload_security::risk::scan_state`]).
- */
+/** Where the scan of an image stands. */
 export const ScanState = {
   NeverScanned: "never_scanned",
   Queued: "queued",

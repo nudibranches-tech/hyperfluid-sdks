@@ -5,29 +5,43 @@ import {
   CreateKafkaHfServiceRequestSerializer,
 } from "../models/createKafkaHfServiceRequest.js";
 import {
+  type KafkaClusterCaResponse,
+  KafkaClusterCaResponseSerializer,
+} from "../models/kafkaClusterCaResponse.js";
+import {
   type KafkaHfServiceResponse,
   KafkaHfServiceResponseSerializer,
 } from "../models/kafkaHfServiceResponse.js";
+import {
+  type KafkaHfServicesPage,
+  KafkaHfServicesPageSerializer,
+} from "../models/kafkaHfServicesPage.js";
 import { type KafkaMetadata, KafkaMetadataSerializer } from "../models/kafkaMetadata.js";
+import {
+  type KafkaNodePoolMigrationResponse,
+  KafkaNodePoolMigrationResponseSerializer,
+} from "../models/kafkaNodePoolMigrationResponse.js";
 import {
   type UpdateKafkaHfServiceRequest,
   UpdateKafkaHfServiceRequestSerializer,
 } from "../models/updateKafkaHfServiceRequest.js";
-import { decodeList, decodePath } from "../decode.js";
+import { KafkaServicesRebalance } from "./kafkaServicesRebalance.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
   type RequestOptions,
 } from "../request.js";
-import type { BinaryResponse } from "../streaming.js";
 
 /** The query and header parameters of `list`. */
 export interface KafkaServicesListOptions {
-  /** Maximum results (default 100). */
+  /** Zero-based page (default 0). */
+  page?: number | undefined;
+  /** Page size, clamped to 1..=200 (default 50). */
   limit?: number | undefined;
-  /** Pagination offset (default 0). */
-  offset?: number | undefined;
+  /** Case-insensitive part of the name. */
+  search?: string | undefined;
 }
 
 /**
@@ -35,7 +49,14 @@ export interface KafkaServicesListOptions {
  * from `createHyperfluidContext(options)`, which bundles no other API.
  */
 export class KafkaServices {
+  private _rebalance?: KafkaServicesRebalance;
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The rebalance operations. */
+  public get rebalance(): KafkaServicesRebalance {
+    this._rebalance ??= new KafkaServicesRebalance(this.requestCtx);
+    return this._rebalance;
+  }
 
   /** `GET /api/v1/kafka-services/{kafka_service_id}`. */
   public retrieve(
@@ -91,21 +112,30 @@ export class KafkaServices {
     );
   }
 
-  /** `GET /api/v1/kafka-services/{kafka_service_id}/last-bundle`. */
-  public retrieveLastBundle(
+  /** `GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca`. */
+  public retrieveClusterCa(
     kafkaServiceId: string,
     requestOptions?: RequestOptions
-  ): APIPromise<BinaryResponse> {
+  ): APIPromise<KafkaClusterCaResponse> {
     const request = new HyperfluidRequest(
       "GET",
-      "/api/v1/kafka-services/{kafka_service_id}/last-bundle"
+      "/api/v1/kafka-services/{kafka_service_id}/cluster-ca"
     );
 
     request.setStyledPathParam("kafka_service_id", kafkaServiceId, "simple", false);
-    return request.sendBinary(this.requestCtx, requestOptions);
+    return request.send(
+      this.requestCtx,
+      KafkaClusterCaResponseSerializer.parse,
+      requestOptions
+    );
   }
 
-  /** `GET /api/v1/kafka-services/{kafka_service_id}/metadata`. */
+  /**
+   * The cluster's metadata as the console stored it. Superseded by the live broker routes
+   * (`GET .../broker`, `.../topics`, `.../consumer-groups`): the console no longer calls it.
+   *
+   * @deprecated
+   */
   public retrieveMetadata(
     kafkaServiceId: string,
     requestOptions?: RequestOptions
@@ -119,13 +149,55 @@ export class KafkaServices {
     return request.send(this.requestCtx, KafkaMetadataSerializer.parse, requestOptions);
   }
 
-  /** `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services`. */
+  /** `POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration`. */
+  public nodePoolMigration(
+    kafkaServiceId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<KafkaNodePoolMigrationResponse> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/kafka-services/{kafka_service_id}/node-pool-migration"
+    );
+
+    request.setStyledPathParam("kafka_service_id", kafkaServiceId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      KafkaNodePoolMigrationResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /**
+   * `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services`.
+   *
+   * Await it for the first page: the response body, its properties read on the page, with
+   * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
+   * over every item of every page, fetched on demand.
+   */
   public list(
     orgId: string,
     harborId: string,
     options?: KafkaServicesListOptions,
     requestOptions?: RequestOptions
-  ): APIPromise<KafkaHfServiceResponse[]> {
+  ): PagePromise<KafkaHfServicesPage, KafkaHfServiceResponse> {
+    return new PagePromise<KafkaHfServicesPage, KafkaHfServiceResponse>(
+      {
+        style: "page",
+        items: (page) => page.data,
+        firstPage: 0,
+        fetch: (page) =>
+          this.#list(orgId, harborId, { ...options, page: page }, requestOptions),
+      },
+      options?.page
+    );
+  }
+
+  #list(
+    orgId: string,
+    harborId: string,
+    options?: KafkaServicesListOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<KafkaHfServicesPage> {
     const request = new HyperfluidRequest(
       "GET",
       "/api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services"
@@ -133,14 +205,12 @@ export class KafkaServices {
 
     request.setStyledPathParam("org_id", orgId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("page", options?.page);
     request.setQueryParam("limit", options?.limit);
-    request.setQueryParam("offset", options?.offset);
+    request.setQueryParam("search", options?.search);
     return request.send(
       this.requestCtx,
-      (json: any) =>
-        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
-          KafkaHfServiceResponseSerializer.parse(item, decodePath(p, i))
-        ),
+      KafkaHfServicesPageSerializer.parse,
       requestOptions
     );
   }

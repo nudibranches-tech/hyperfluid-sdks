@@ -13,10 +13,13 @@ import {
 } from "./externalNetworkPodAddress.js";
 /**
  * Observed state of one attachment (`status.externalNetworks[]`), written by
- * the operator only.
+ * the platform only.
  */
 export interface ExternalNetworkAttachmentStatus {
-  /** `Attached`, with the reasons of `conditions::reasons`. */
+  /**
+   * `Attached`: whether the app is attached to the network. Its reason says why it is not, such
+   * as `NetworkNotFound`, `EnvironmentNotAllowed`, `DestinationNotOffered` or `RangeExhausted`.
+   */
   conditions?: { [key: string]: unknown }[] | null | undefined;
   network: string;
   /** Pods holding an address, as the agent's leases report. */

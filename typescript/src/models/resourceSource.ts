@@ -1,11 +1,8 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * Whether a schema / table was declared via a Hyperfluid CRD
- * (`TrinoSchema`, `TrinoTable`) or materialized ad-hoc through Trino DDL.
- *
- * Lives here (domain layer) rather than in the HTTP DTO layer because
- * both domain models and HTTP responses carry this label.
+ * Whether a schema or a table is declared on the platform (`Crd`) or was created directly in Trino
+ * (`Adhoc`).
  */
 export const ResourceSource = {
   Crd: "crd",

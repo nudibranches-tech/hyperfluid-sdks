@@ -5,7 +5,7 @@ import {
   type AccessRequestCreatedLog,
   AccessRequestCreatedLogSerializer,
 } from "./accessRequestCreatedLog.js";
-/** A member opened an access request (ADR-0077). */
+/** A member opened an access request. */
 export interface AuditLogEventAccessRequestCreatedVariant {
   data: AccessRequestCreatedLog;
   type: "access_request_created";

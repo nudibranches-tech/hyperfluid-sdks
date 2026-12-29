@@ -7,7 +7,7 @@ import {
   RequirementsTallySerializer,
 } from "./requirementsTally.js";
 /**
- * The notes of a release (ADR-0060 D13.5), drafted from the Spec deltas of the Changes it
+ * The notes of a release, drafted from the Spec deltas of the Changes it
  * carries, never from commit messages; editable, outside `content_hash`.
  */
 export interface ReleaseNotes {
@@ -17,7 +17,7 @@ export interface ReleaseNotes {
   database: string;
   /**
    * What `describe` Changes wrote into the Spec of what was already built: never New, since
-   * users already had it (UX revision 9.8). Absent in notes kept before it existed.
+   * users already had it. Absent in notes kept before it existed.
    */
   described?: Line[] | undefined;
   /** The Examples `fix` Changes made pass. */

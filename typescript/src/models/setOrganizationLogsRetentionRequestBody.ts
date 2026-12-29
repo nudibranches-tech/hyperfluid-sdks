@@ -2,8 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject } from "../decode.js";
 /**
- * Body to set an org's per-org logs retention (ADR-0020 query-time visibility
- * clamp). `null` clears the clamp (the org sees the full global window); a
+ * Body to set an org's per-org logs retention. `null` clears the clamp (the org sees the full global window); a
  * value must be within `1..=30` days.
  */
 export interface SetOrganizationLogsRetentionRequestBody {

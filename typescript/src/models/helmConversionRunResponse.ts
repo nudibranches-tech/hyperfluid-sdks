@@ -41,14 +41,17 @@ import {
 } from "./helmConversionValidationErrors.js";
 /**
  * A run, as the console reports it. Ids, enums, timestamps, counts and what
- * the operator reported; the ledger and the validation errors are the two
+ * the platform reported; the ledger and the validation errors are the two
  * pieces of text that came from the pod.
  */
 export interface HelmConversionRunResponse {
   branch: string;
   bundleAccepted: boolean;
   chartPath: string;
-  /** The bundle was converted against another CRD copy than this console's. */
+  /**
+   * The bundle was converted against another version of the platform's resource definitions than
+   * this console's.
+   */
   crdSkew?: boolean | null | undefined;
   createdAt: Date;
   deadlineAt: Date;
@@ -62,11 +65,11 @@ export interface HelmConversionRunResponse {
   ledger?: HelmConversionLedgerResponse | null | undefined;
   /** The model the environment chose, if it did. */
   model?: string | null | undefined;
-  /** The concrete model the operator resolved. */
+  /** The concrete model the platform resolved. */
   modelResolved?: string | null | undefined;
   organizationId: string;
   outputDir: string;
-  /** The operator's last reported phase. */
+  /** The platform's last reported phase. */
   phase?: string | null | undefined;
   ref: string;
   render?: HelmConversionRenderResponse | null | undefined;

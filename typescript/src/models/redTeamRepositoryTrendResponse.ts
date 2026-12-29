@@ -7,7 +7,7 @@ import {
 } from "./redTeamTrendPoint.js";
 /**
  * A repository's history: its tracked runs that stored results, newest
- * first. Ad hoc runs never count (D9).
+ * first. Ad hoc runs never count.
  */
 export interface RedTeamRepositoryTrendResponse {
   points: RedTeamTrendPoint[];

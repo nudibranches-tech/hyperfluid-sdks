@@ -63,6 +63,15 @@ export interface ContainerAppsCheckCustomDomainAvailabilityOptions {
   appId?: string | undefined;
 }
 
+/** The query and header parameters of `list`. */
+export interface ContainerAppsListOptions {
+  /**
+   * Keep only the resource with this exact slug (case-sensitive). Absent:
+   * no slug filter.
+   */
+  slug?: string | undefined;
+}
+
 /** The query and header parameters of `retrievePlatformUrl`. */
 export interface ContainerAppsRetrievePlatformUrlOptions {
   /** The app name (slug) as it would be submitted on create. */
@@ -208,6 +217,7 @@ export class ContainerApps {
   public list(
     organizationId: string,
     harborId: string,
+    options?: ContainerAppsListOptions,
     requestOptions?: RequestOptions
   ): APIPromise<ContainerAppResponse[]> {
     const request = new HyperfluidRequest(
@@ -217,6 +227,7 @@ export class ContainerApps {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("slug", options?.slug);
     return request.send(
       this.requestCtx,
       (json: any) =>

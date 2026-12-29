@@ -24,6 +24,15 @@ import {
   type RequestOptions,
 } from "../request.js";
 
+/** The query and header parameters of `list`. */
+export interface HfRabbitMqsListOptions {
+  /**
+   * Keep only the resource with this exact slug (case-sensitive). Absent:
+   * no slug filter.
+   */
+  slug?: string | undefined;
+}
+
 /**
  * The hf rabbit mqs operations, reached through the client's `hfRabbitMqs`, or on their own
  * from `createHyperfluidContext(options)`, which bundles no other API.
@@ -35,6 +44,7 @@ export class HfRabbitMqs {
   public list(
     organizationId: string,
     harborId: string,
+    options?: HfRabbitMqsListOptions,
     requestOptions?: RequestOptions
   ): APIPromise<HfRabbitMqResponse[]> {
     const request = new HyperfluidRequest(
@@ -44,6 +54,7 @@ export class HfRabbitMqs {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("slug", options?.slug);
     return request.send(
       this.requestCtx,
       (json: any) =>
@@ -157,7 +168,7 @@ export class HfRabbitMqs {
   /**
    * Rotate the broker's admin password.
    *
-   * The request is asynchronous: the operator changes the password on the
+   * The request is asynchronous: the platform changes the password on the
    * running broker, then updates the connection secrets in place. The broker
    * stays available; clients holding the old password must reconnect with the
    * new one.

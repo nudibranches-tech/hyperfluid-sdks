@@ -7,8 +7,6 @@ export interface ForgejoRepoEntry {
    * In-cluster git clone URL. Feed this directly to the workstation's
    * `repository.url` — it routes to the forge over the cluster network with
    * no external egress.
-   *
-   * Shape: `http://ca-{forge_container_app}.{forge_namespace}.svc.cluster.local:3000/{full_name}.git`
    */
   cloneUrl: string;
   /** Default branch — pre-fills the branch picker as a sensible starting point. */

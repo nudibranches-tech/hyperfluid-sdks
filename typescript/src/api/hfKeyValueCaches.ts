@@ -24,6 +24,15 @@ import {
   type RequestOptions,
 } from "../request.js";
 
+/** The query and header parameters of `list`. */
+export interface HfKeyValueCachesListOptions {
+  /**
+   * Keep only the resource with this exact slug (case-sensitive). Absent:
+   * no slug filter.
+   */
+  slug?: string | undefined;
+}
+
 /**
  * The hf key value caches operations, reached through the client's `hfKeyValueCaches`, or on their own
  * from `createHyperfluidContext(options)`, which bundles no other API.
@@ -35,6 +44,7 @@ export class HfKeyValueCaches {
   public list(
     organizationId: string,
     harborId: string,
+    options?: HfKeyValueCachesListOptions,
     requestOptions?: RequestOptions
   ): APIPromise<HfKeyValueCacheResponse[]> {
     const request = new HyperfluidRequest(
@@ -44,6 +54,7 @@ export class HfKeyValueCaches {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("slug", options?.slug);
     return request.send(
       this.requestCtx,
       (json: any) =>

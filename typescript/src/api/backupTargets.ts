@@ -28,6 +28,15 @@ import {
   type RequestOptions,
 } from "../request.js";
 
+/** The query and header parameters of `list`. */
+export interface BackupTargetsListOptions {
+  /**
+   * Keep only the resource with this exact slug (case-sensitive). Absent:
+   * no slug filter.
+   */
+  slug?: string | undefined;
+}
+
 /**
  * The backup targets operations, reached through the client's `backupTargets`, or on their own
  * from `createHyperfluidContext(options)`, which bundles no other API.
@@ -135,6 +144,7 @@ export class BackupTargets {
   public list(
     organizationId: string,
     harborId: string,
+    options?: BackupTargetsListOptions,
     requestOptions?: RequestOptions
   ): APIPromise<BackupTargetResponse[]> {
     const request = new HyperfluidRequest(
@@ -144,6 +154,7 @@ export class BackupTargets {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("slug", options?.slug);
     return request.send(
       this.requestCtx,
       (json: any) =>

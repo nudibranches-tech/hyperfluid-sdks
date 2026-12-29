@@ -13,9 +13,18 @@ import {
   OpenVirtualDesktopBluewarpSessionResponseSerializer,
 } from "../models/openVirtualDesktopBluewarpSessionResponse.js";
 import {
+  type OptOutOfDesktopChannelsBody,
+  OptOutOfDesktopChannelsBodySerializer,
+} from "../models/optOutOfDesktopChannelsBody.js";
+import {
   type RenewVirtualDesktopBluewarpSessionResponse,
   RenewVirtualDesktopBluewarpSessionResponseSerializer,
 } from "../models/renewVirtualDesktopBluewarpSessionResponse.js";
+import {
+  type VirtualMachineDesktopResponse,
+  VirtualMachineDesktopResponseSerializer,
+} from "../models/virtualMachineDesktopResponse.js";
+import { VirtualDesktopsChannelRules } from "./virtualDesktopsChannelRules.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -28,7 +37,14 @@ import {
  * from `createHyperfluidContext(options)`, which bundles no other API.
  */
 export class VirtualDesktops {
+  private _channelRules?: VirtualDesktopsChannelRules;
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The channel rules operations. */
+  public get channelRules(): VirtualDesktopsChannelRules {
+    this._channelRules ??= new VirtualDesktopsChannelRules(this.requestCtx);
+    return this._channelRules;
+  }
 
   /**
    * The virtual desktops the caller owns in one environment, with whether each
@@ -56,12 +72,8 @@ export class VirtualDesktops {
   /**
    * Opens a Bluewarp session on the caller's own desktop.
    *
-   * Every check runs first, in ADR-0078's order with the Bluewarp steps
-   * (build contract 1.9, ADR-0097). The session is written and its `Authorized` audit
-   * row acknowledged, the relay ticket registered, and only then the
-   * 60-second token signed. The token is bound to the key whose thumbprint the
-   * body names and is verified by the desktop's host; there is no username and
-   * no password. Never cached.
+   * The token lasts 60 seconds. It is bound to the key whose thumbprint the body names and is
+   * verified by the desktop's host; there is no username and no password. Never cached.
    */
   public createOrganizationVirtualMachineBluewarpSession(
     organizationId: string,
@@ -91,11 +103,9 @@ export class VirtualDesktops {
   /**
    * Renews the caller's running Bluewarp session.
    *
-   * Re-runs the mint's checks (membership and permission by the route's
-   * guards; feature, desktop, owner, transport, recording, quarantine here) and
-   * signs a token with the same session, key, hard end and host, whose grants
-   * can only narrow. A refusal answers its code and the host then ends the
-   * session when its lease runs out. Never cached.
+   * Runs the same checks as the creation of the session. The new token keeps the session,
+   * its end and its host, and its rights can only narrow. A refusal answers its code, and
+   * the session ends when its lease runs out.
    */
   public renewOrganizationVirtualMachineBluewarpSession(
     organizationId: string,
@@ -114,6 +124,41 @@ export class VirtualDesktops {
     return request.send(
       this.requestCtx,
       RenewVirtualDesktopBluewarpSessionResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /**
+   * Turns channels off on an existing desktop, for good.
+   *
+   * `{"clipboard": false}`, `{"file_transfer": false}` (which also turns the
+   * shared folder off) or both. A desktop can only turn a channel off: nothing
+   * turns it back on, whatever the organization's channel rule says. The
+   * desktop does not restart; its next session gets the change, and a running
+   * session at its next renewal, within about two minutes. Turning off what is
+   * already off changes nothing and answers the same. Audited
+   * (`virtual_machine_change`, action `desktop_channels_opted_out`) before it is
+   * made.
+   */
+  public updateOrganizationVirtualMachineDesktopChannels(
+    organizationId: string,
+    instanceId: string,
+    optOutOfDesktopChannelsBody: OptOutOfDesktopChannelsBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<VirtualMachineDesktopResponse> {
+    const request = new HyperfluidRequest(
+      "PATCH",
+      "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop/channels"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("instance_id", instanceId, "simple", false);
+    request.setBody(
+      OptOutOfDesktopChannelsBodySerializer.serialize(optOutOfDesktopChannelsBody)
+    );
+    return request.send(
+      this.requestCtx,
+      VirtualMachineDesktopResponseSerializer.parse,
       requestOptions
     );
   }

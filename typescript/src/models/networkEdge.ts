@@ -19,8 +19,8 @@ import { type NetworkVerdict, NetworkVerdictSerializer } from "./networkVerdict.
 
 export interface NetworkEdge {
   /**
-   * `flow_count` over the edge's life, in seconds (at least 60). Hubble flow
-   * events, not connections: the weight of a line, never a rate "now".
+   * `flow_count` over the edge's life, in seconds (at least 60). It counts flow events, not
+   * connections: the weight of a line, never a rate "now".
    */
   avgFlowsPerSec?: number | undefined;
   class?: (EdgeClass | (string & {})) | undefined;
@@ -31,7 +31,7 @@ export interface NetworkEdge {
    */
   cuttable: boolean;
   declaredBy?: DeclaredBy | null | undefined;
-  /** A [`NetworkNode::id`]. */
+  /** A `id`. */
   destination: string;
   direction: NetworkDirection | (string & {});
   /**
@@ -58,13 +58,13 @@ export interface NetworkEdge {
   observed?: boolean | undefined;
   /**
    * `class == platform` only: whether the platform component's role explains
-   * this flow. `None` for the other classes.
+   * this flow. Absent for the other classes.
    */
   platformExpected?: boolean | null | undefined;
-  /** The destination port; `None` for ICMP. */
+  /** The destination port; absent for ICMP. */
   port?: number | null | undefined;
   protocol: NetworkProtocol | (string & {});
-  /** A [`NetworkNode::id`]. */
+  /** A `id`. */
   source: string;
   verdict: NetworkVerdict | (string & {});
 }

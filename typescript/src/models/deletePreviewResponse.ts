@@ -16,8 +16,8 @@ import { type DeleteWarning, DeleteWarningSerializer } from "./deleteWarning.js"
 
 export interface DeletePreviewResponse {
   /**
-   * `true` when a matching Hyperfluid CRD was found. If `false`, the
-   * delete will go straight to DDL and no cascade concerns apply.
+   * `true` when the table or schema is declared on the platform. If `false`, the delete goes
+   * straight to Trino and nothing else is removed with it.
    */
   crdPresent: boolean;
   /**

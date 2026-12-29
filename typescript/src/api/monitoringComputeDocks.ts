@@ -23,11 +23,7 @@ import {
 /** The query and header parameters of `listLogs`. */
 export interface MonitoringComputeDocksListLogsOptions {
   range?: MetricsRange | undefined;
-  /**
-   * Optional free-text search term, matched against the log message.
-   * Embedded as an escaped, case-insensitive LogsQL regex filter — never
-   * raw query syntax. Interpreted according to `search_mode`.
-   */
+  /** Optional free-text search term, matched against the log message. Interpreted according to `search_mode`. */
   search?: string | undefined;
   /**
    * How to interpret `search`: `text` (default, case-insensitive substring)
@@ -46,16 +42,9 @@ export interface MonitoringComputeDocksListLogsOptions {
    * an exact `:=` filter.
    */
   container?: string | undefined;
-  /**
-   * Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-   * `stream:="…"` LogsQL filter.
-   */
+  /** Optional CRI stream filter (`stdout` | `stderr`). */
   stream?: LogStream | undefined;
-  /**
-   * Optional severity filter. Maps to a static case-insensitive
-   * prefix-token LogsQL clause over the unstructured message text
-   * (heuristic — see ADR-0020; false positives accepted).
-   */
+  /** Optional severity filter. */
   level?: LogLevel | undefined;
   /**
    * Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -76,7 +65,7 @@ export interface MonitoringComputeDocksListLogsOptions {
    * Which parts of the answer to compute: `all` (default), `entries` (one
    * query; `sources` and `histogram` are empty and `skipped`) or `facets`
    * (the two facet queries; `entries` is empty and `skipped`). The answer's
-   * `parts` field says what each part holds (ADR-0064 §4.1).
+   * `parts` field says what each part holds.
    */
   include?: LogsInclude | undefined;
 }
@@ -104,9 +93,7 @@ export class MonitoringComputeDocks {
   /**
    * Get historical logs for a Compute Dock (all its pods in the org namespace).
    *
-   * Ownership check is copied verbatim from the metrics twin; scoping filters by
-   * the harbor's workload namespace and the
-   * `hyperfluid.nudibranches.tech/compute-dock` pod label.
+   * Covers every pod of the compute dock.
    */
   public listLogs(
     organizationId: string,
@@ -142,9 +129,7 @@ export class MonitoringComputeDocks {
   /**
    * Get historical resource metrics for a Compute Dock.
    *
-   * A dock spans many pods (login, REST API, slurmctld, worker `slurmd`), all
-   * stamped with the `hyperfluid.nudibranches.tech/compute-dock` pod label; the
-   * PromQL panels join series against that label in the org namespace.
+   * Covers every pod of the compute dock: login, REST API, controller and workers.
    */
   public listMetrics(
     organizationId: string,

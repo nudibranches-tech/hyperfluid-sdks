@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeInteger, decodeObject } from "../decode.js";
 /**
  * What the deploy surface needs to decide whether to offer the form at all,
- * and how big a GPU count it may offer (#3710).
+ * and how big a GPU count it may offer.
  */
 export interface GpuAvailabilityResponse {
   /** Effective `max_gpus` for the org; `-1` = unlimited. */

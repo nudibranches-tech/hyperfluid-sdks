@@ -5,10 +5,12 @@ import {
   type HelmConversionEngine,
   HelmConversionEngineSerializer,
 } from "./helmConversionEngine.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 /** `POST /runs`. `model` is not on it: the environment's settings choose it. */
 export interface StartHelmConversionRunRequest {
   /** The chart's directory, repository-relative; `.` is the root. */
   chartPath: string;
+  egress?: WorkloadEgress | null | undefined;
   engine: HelmConversionEngine;
   /**
    * What is converted, never what is pushed. Absent: the repository's
@@ -27,12 +29,17 @@ export const StartHelmConversionRunRequestSerializer = {
     return {
       ...extraProperties(json, [
         "chart_path",
+        "egress",
         "engine",
         "ref",
         "repository_id",
         "values_file",
       ]),
       chartPath: decodeString(json["chart_path"], path, "chart_path"),
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       engine: HelmConversionEngineSerializer.parse(
         json["engine"],
         decodePath(path, "engine")
@@ -50,12 +57,17 @@ export const StartHelmConversionRunRequestSerializer = {
     return {
       ...extraProperties(value, [
         "chartPath",
+        "egress",
         "engine",
         "ref",
         "repositoryId",
         "valuesFile",
       ]),
       chart_path: value.chartPath,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       engine: HelmConversionEngineSerializer.serialize(value.engine),
       ref: value.ref,
       repository_id: value.repositoryId,

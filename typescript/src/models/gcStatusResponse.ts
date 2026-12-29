@@ -4,8 +4,8 @@ import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /** GC schedule and last-run status for a harbor's registry. */
 export interface GcStatusResponse {
   /**
-   * Result of the most-recent GC job: `"WaitingForBackup"`, `"Running"`,
-   * `"Succeeded"`, or `"Failed"`. `null` until the first GC run is recorded.
+   * Result of the most-recent GC job: `"WaitingForBackup"`,
+   * `"WaitingForReadOnly"`, `"Running"`, `"Succeeded"`, or `"Failed"`. `null` until the first GC run is recorded.
    */
   lastGcResult?: string | null | undefined;
   /**
@@ -15,7 +15,7 @@ export interface GcStatusResponse {
   lastGcTime?: string | null | undefined;
   /**
    * Active cron schedule (5-field). Falls back to `"0 3 * * *"` when not
-   * set on the spec — matches the operator default.
+   * set on the spec — matches the platform default.
    */
   schedule: string;
   /** Whether the daily GC CronJob is suspended. `false` when not set on the spec. */

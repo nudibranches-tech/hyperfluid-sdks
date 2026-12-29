@@ -8,7 +8,7 @@ import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
  */
 export interface LinkType {
   apiName: string;
-  /** One of [`LINK_CARDINALITIES`]. */
+  /** `one_to_one`, `one_to_many` or `many_to_many`. */
   cardinality: string;
   createdAt: Date;
   description?: string | null | undefined;

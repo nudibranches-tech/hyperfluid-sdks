@@ -229,8 +229,7 @@ export class Harbors {
   /**
    * Switch a harbor between `lenient` and `strict` east-west isolation.
    *
-   * Writes `spec.networkIsolation` on the Harbor CR; the operator re-renders
-   * the network policies of the harbor's workloads on its next reconcile.
+   * The network policies of the environment's workloads follow shortly after.
    */
   public updateNetworkIsolation(
     organizationId: string,

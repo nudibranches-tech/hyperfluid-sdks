@@ -5,8 +5,8 @@ import { type ManifestOutcome, ManifestOutcomeSerializer } from "./manifestOutco
 
 export interface ManifestResult {
   /**
-   * Why a document is refused: a lint rule (`HC001` to `HC011`), the create
-   * handler's own code, or a guard's (`forbidden`, `feature_disabled`).
+   * Why a document is refused: a lint rule (`HC001` to `HC011`), the code the resource's own
+   * create route answers, or an access refusal (`forbidden`, `feature_disabled`).
    */
   code?: string | null | undefined;
   /** The document's position among the non-empty documents, from 0. */

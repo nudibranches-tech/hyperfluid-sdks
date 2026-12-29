@@ -3,9 +3,8 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type DesktopTransport, DesktopTransportSerializer } from "./desktopTransport.js";
 /**
- * Audit payload for a change of a desktop's transport override (ADR-0094).
- * Read only since ADR-0097: nothing writes it any more.
- * `None` on either side is "follow the default".
+ * Audit payload for a change of a desktop's transport override.
+ * Absent on either side is "follow the default".
  */
 export interface VirtualDesktopTransportLog {
   from?: (DesktopTransport | (string & {})) | null | undefined;

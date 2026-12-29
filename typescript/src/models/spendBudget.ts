@@ -11,7 +11,7 @@ import { type BudgetAuthor, BudgetAuthorSerializer } from "./budgetAuthor.js";
 import { type SpendWindow, SpendWindowSerializer } from "./spendWindow.js";
 /** One ceiling. */
 export interface SpendBudget {
-  /** `None` for the organization-wide ceiling. */
+  /** Absent for the organization-wide ceiling. */
   apiKeyId?: string | null | undefined;
   createdAt: Date;
   id: string;

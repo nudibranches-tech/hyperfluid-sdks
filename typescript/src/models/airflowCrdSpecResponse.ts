@@ -16,27 +16,22 @@ import {
   type AirflowEgressRequest,
   AirflowEgressRequestSerializer,
 } from "./airflowEgressRequest.js";
-/**
- * The live `Airflow` CRD spec (source of truth in K8s), including fields the
- * DB does not cache (`sleep_mode`, the raw `dag_source` reference, egress,
- * config overrides, task quota) plus the operator-owned `status`.
- */
+/** The live configuration of an Airflow environment, with its runtime `status`. */
 export interface AirflowCrdSpecResponse {
-  /** `airflow.cfg` overrides (`section.key` → value); `None` = none set. */
+  /** `airflow.cfg` overrides (`section.key` → value); absent = none set. */
   config?: { [key: string]: string } | null | undefined;
   cpuLimit?: string | null | undefined;
   cpuRequest?: string | null | undefined;
   /**
-   * User-supplied bucket reference from `dag_source`, if any. `None` means
-   * either "not yet resolved" or "controller-provisioned" — the resolved
-   * name is available on the instance's `dag_bucket` (DB-cached status).
+   * User-supplied bucket reference from `dag_source`, if any. Absent when the platform created
+   * the bucket itself, or has not resolved it yet: the resolved name is in the instance's
+   * `dag_bucket`.
    */
   dagBucketRef?: string | null | undefined;
   egress?: AirflowEgressRequest | null | undefined;
   /**
-   * The CR's `metadata.generation` this spec was read at. Send it back as
-   * `egress_generation` on an egress `PATCH` to have it refused with a
-   * `409` if the spec changed in between (C30).
+   * Generation of the spec this response was read at. Send it back as `egress_generation` on an
+   * egress `PATCH` to have it refused with a `409` if the spec changed in between.
    */
   generation?: number | null | undefined;
   memoryLimit?: string | null | undefined;
@@ -45,7 +40,7 @@ export interface AirflowCrdSpecResponse {
   runtimeImage?: string | null | undefined;
   sleepMode: boolean;
   status: AirflowCrdStatusResponse;
-  /** `count/pods` ceiling of the task namespace; `None` = platform default. */
+  /** `count/pods` ceiling of the task namespace; absent = platform default. */
   taskQuotaMaxPods?: number | null | undefined;
   triggererEnabled: boolean;
 }

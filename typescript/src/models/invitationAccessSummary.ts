@@ -12,7 +12,7 @@ import { type SummaryRole, SummaryRoleSerializer } from "./summaryRole.js";
 /** What an invitation will give, for the list and the public preview. */
 export interface InvitationAccessSummary {
   groupCount: number;
-  /** Every group, by name: at most `MAX_GROUPS`. Empty on the public preview. */
+  /** Every group, by name: at most 20. Empty on the public preview. */
   groupNames?: string[] | undefined;
   mode: AccessMode | (string & {});
   roles: SummaryRole[];

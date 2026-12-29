@@ -5,12 +5,7 @@ import {
   type PipelineResponseData,
   PipelineResponseDataSerializer,
 } from "./pipelineResponseData.js";
-/**
- * One page of `GET /organizations/{organization_id}/pipelines`.
- *
- * Shape mirrors `ManagedPostgresqlBackupsPage` (`data`/`total`/`page`/`limit`) —
- * same pagination contract, different resource.
- */
+/** One page of `GET /organizations/{organization_id}/pipelines`. */
 export interface PipelinesPage {
   data: PipelineResponseData[];
   /** Page size actually served. */

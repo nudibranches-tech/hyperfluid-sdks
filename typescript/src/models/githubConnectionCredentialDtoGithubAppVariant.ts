@@ -8,16 +8,7 @@ import { decodeObject, decodeString } from "../decode.js";
 export interface GithubConnectionCredentialDtoGithubAppVariant {
   /** App id (or client id) as shown on the App's settings page. */
   appId: string;
-  /**
-   * **Optional.** The installation this connection is pinned to.
-   *
-   * Left out, Hyperfluid asks GitHub (`GET /app/installations`, signed
-   * with the key below) and fills it in — which is the whole point: the
-   * installation id is otherwise a number the user has to dig out of
-   * the tail of a `…/settings/installations/<id>` URL. It is only
-   * required when the App is installed on more than one account, and
-   * the 400 in that case names every candidate with its id.
-   */
+  /** **Optional.** The installation this connection is pinned to. */
   installationId?: string | null | undefined;
   kind: "github_app";
   /** PEM-encoded App private key. */

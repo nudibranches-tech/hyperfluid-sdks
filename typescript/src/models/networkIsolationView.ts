@@ -2,8 +2,7 @@
 import { decodeString } from "../decode.js";
 /**
  * East-west posture of a harbor, surfaced to the UI so the topology page can
- * frame ServiceLinks as enforced (`strict`) or additive (`lenient`). Mirrors
- * `HarborSpec::network_isolation` on the Harbor CRD.
+ * frame ServiceLinks as enforced (`strict`) or additive (`lenient`).
  */
 export const NetworkIsolationView = {
   Lenient: "lenient",

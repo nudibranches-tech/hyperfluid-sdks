@@ -1,7 +1,7 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * How strict spread is on this platform (D12). One setting for the whole
+ * How strict spread is on this platform. One setting for the whole
  * platform (chart `placement.spread`); the wire form is the variant name.
  */
 export const SpreadLevel = {

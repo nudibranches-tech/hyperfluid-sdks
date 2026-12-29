@@ -1,17 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeDateTime, decodeList, decodeObject, decodeString } from "../decode.js";
-/**
- * Summary returned by `PipelineCrdPublisher::refresh_pipeline_credentials`.
- * Lists which backing source supplied creds for each S3 connection that was
- * rewritten: always `s0`, the org's S3 gateway.
- */
+/** The S3 connections whose credentials were refreshed, with where each new credential came from. */
 export interface RefreshCredentialsSummary {
   pipelineId: string;
   refreshedAt: Date;
   /**
-   * Backing source per refreshed S3 connection: `"s0"`. Duplicates are kept
-   * so callers can see one entry per connection that was patched.
+   * Where the credentials of each refreshed S3 connection came from. Duplicates are kept so
+   * callers can see one entry per connection.
    */
   sources: string[];
 }

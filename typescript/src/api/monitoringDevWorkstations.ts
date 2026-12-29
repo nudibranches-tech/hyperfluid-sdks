@@ -27,11 +27,7 @@ import {
 /** The query and header parameters of `listLogs`. */
 export interface MonitoringDevWorkstationsListLogsOptions {
   range?: MetricsRange | undefined;
-  /**
-   * Optional free-text search term, matched against the log message.
-   * Embedded as an escaped, case-insensitive LogsQL regex filter — never
-   * raw query syntax. Interpreted according to `search_mode`.
-   */
+  /** Optional free-text search term, matched against the log message. Interpreted according to `search_mode`. */
   search?: string | undefined;
   /**
    * How to interpret `search`: `text` (default, case-insensitive substring)
@@ -50,16 +46,9 @@ export interface MonitoringDevWorkstationsListLogsOptions {
    * an exact `:=` filter.
    */
   container?: string | undefined;
-  /**
-   * Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-   * `stream:="…"` LogsQL filter.
-   */
+  /** Optional CRI stream filter (`stdout` | `stderr`). */
   stream?: LogStream | undefined;
-  /**
-   * Optional severity filter. Maps to a static case-insensitive
-   * prefix-token LogsQL clause over the unstructured message text
-   * (heuristic — see ADR-0020; false positives accepted).
-   */
+  /** Optional severity filter. */
   level?: LogLevel | undefined;
   /**
    * Optional custom window start (unix epoch SECONDS, 1970 to the year
@@ -80,7 +69,7 @@ export interface MonitoringDevWorkstationsListLogsOptions {
    * Which parts of the answer to compute: `all` (default), `entries` (one
    * query; `sources` and `histogram` are empty and `skipped`) or `facets`
    * (the two facet queries; `entries` is empty and `skipped`). The answer's
-   * `parts` field says what each part holds (ADR-0064 §4.1).
+   * `parts` field says what each part holds.
    */
   include?: LogsInclude | undefined;
 }
@@ -140,9 +129,8 @@ export class MonitoringDevWorkstations {
   /**
    * Get historical resource metrics for a dev workstation.
    *
-   * Distinct from the owner-only live `/api/dev/workstations/{id}/metrics`
-   * endpoint: this serves the same PromQL-backed panel set as every other
-   * monitoring resource, scoped to the workstation's single pod.
+   * Returns the same panels as the other monitoring resources. The owner's live view is
+   * `/api/dev/workstations/{id}/metrics`.
    */
   public listMetrics(
     organizationId: string,

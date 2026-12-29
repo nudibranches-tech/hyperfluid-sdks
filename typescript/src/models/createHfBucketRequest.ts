@@ -24,7 +24,7 @@ export interface CreateHfBucketRequest {
   lifecycle?: LifecycleRuleInput[] | null | undefined;
   /**
    * On an `s3`-driver zone this is the suffix only: the console prepends
-   * the organization's prefix (ADR-0048 D6) before anything is created.
+   * the organization's prefix before anything is created.
    */
   name: string;
   objectLock?: ObjectLockInput | null | undefined;
@@ -32,13 +32,13 @@ export interface CreateHfBucketRequest {
    * Per-bucket quota in GB, at least 1. Omit it to take the organization's
    * default per-bucket quota on the zone. A quota above the ceiling of the
    * organization's grant on the zone's backend is refused (403), never
-   * lowered (ADR-0048 D4).
+   * lowered.
    */
   quotaGb?: number | null | undefined;
   /**
-   * Data classification (ADR-0048 D3, decision 13). `High` is refused when
+   * Data classification. `High` is refused when
    * the zone's resolved backend perimeter is `Outside` the customer's
-   * certified perimeter. `None` means "unset / low default".
+   * certified perimeter. Absent means "unset / low default".
    */
   sensitivity?: string | null | undefined;
   /** Bucket tags. Omitted or empty writes nothing. Needs `bucket:update`. */

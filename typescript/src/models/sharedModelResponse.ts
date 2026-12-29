@@ -33,15 +33,13 @@ export interface SharedModelResponse {
    * Decision surfaces the serving declares (`systemone`, `chat-logprobs`,
    * `score`); a decision flavor carries its active target's. Empty for a
    * model that declares none — a generation model still answers decisions
-   * through `chat-logprobs` without declaring it. `serde(default)` so a
-   * gateway that predates decision models parses as "none declared".
+   * through `chat-logprobs` without declaring it.
    */
   decisionSurfaces?: (DecisionSurface | (string & {}))[] | undefined;
   /**
    * The effort that runs when a request names none, one of
    * `reasoning_efforts`; a flavor carries its active target's. `null` when
-   * the model declares no default. `serde(default)` for a gateway that
-   * predates the field.
+   * the model declares no default.
    */
   defaultReasoningEffort?: string | null | undefined;
   /** Endpoint URL */
@@ -52,16 +50,20 @@ export interface SharedModelResponse {
    */
   gpu: number;
   /**
+   * Input modalities the serving accepts (`text`, `image`, `audio`,
+   * `video`); a flavor carries its active target's. Empty = text only.
+   */
+  inputModalities?: string[] | undefined;
+  /**
    * `"model"` for a raw shared model, `"flavor"` for a platform-owned
-   * `ModelFlavor` binding (ADR-0032). Existing entries carry `kind:
-   * "model"` and `None` for the fields below, so this stays
+   * `ModelFlavor` binding. Existing entries carry `kind:
+   * "model"` and absent for the fields below, so this stays
    * backward-compatible for callers that don't know about flavors yet.
    */
   kind: string;
   /**
    * Output limit the serving reports to clients (a flavor carries its
-   * active target's); `null` when unknown. `serde(default)` for a gateway
-   * that predates the field.
+   * active target's); `null` when unknown.
    */
   maxOutputTokens?: number | null | undefined;
   /**
@@ -87,14 +89,12 @@ export interface SharedModelResponse {
   protocol?: (ModelProtocol | (string & {})) | undefined;
   /**
    * Quantization label of the served weights (`FP8`, `AWQ`, `Q4_K_M`…); a
-   * flavor carries its active target's. `null` when unknown. `serde(default)`
-   * for a gateway that predates the field.
+   * flavor carries its active target's. `null` when unknown.
    */
   quantization?: string | null | undefined;
   /**
    * Reasoning efforts the serving declares (a flavor carries its active
-   * target's); empty = no effort menu. `serde(default)` for a gateway that
-   * predates the field.
+   * target's); empty = no effort menu.
    */
   reasoningEfforts?: string[] | undefined;
   reasoningKind?: (ReasoningKind | (string & {})) | null | undefined;
@@ -108,23 +108,12 @@ export interface SharedModelResponse {
   replicas?: number | null | undefined;
   /**
    * Inference engine (`vllm`, `sglang`, `tgi`, …), `external` for a model
-   * hosted off-cluster, or `unknown` when the serving's spec names none.
+   * hosted off-cluster, `declared` for a model only declared inference
+   * backends serve (federation on), `flavor` for a flavor row, or `unknown`
+   * when the serving's spec names none.
    */
   runtime: string;
-  /**
-   * Whether the platform can actually serve traffic to this model.
-   *
-   * The default is `true`, NOT `serde`'s default for a `bool`. This struct
-   * also parses the gateway's catalog JSON, and during a rollout the
-   * gateway may still be a build that predates the field: defaulting to
-   * `false` there would mark every model unservable at once and empty every
-   * picker in the console. "Assume usable unless told otherwise" is the
-   * only safe direction for a compatibility default.
-   *
-   * This is a read-only response DTO, not a CRD spec — the platform rule
-   * against persisting a default into a `spec` does not apply: nothing here
-   * is ever written back to Kubernetes.
-   */
+  /** Whether the platform can actually serve traffic to this model. */
   servable?: boolean | undefined;
   /** Served model name (the OpenAI `model` id) */
   servedModelName?: string | null | undefined;
@@ -149,7 +138,7 @@ export interface SharedModelResponse {
   /**
    * Stable machine code for why not (`unsupported_protocol` /
    * `unknown_protocol`), `null` when `servable`. The console translates the
-   * code; the operator branches on it.
+   * code; the platform branches on it.
    */
   unservableReason?: string | null | undefined;
 }
@@ -168,6 +157,7 @@ export const SharedModelResponseSerializer = {
         "default_reasoning_effort",
         "endpoint",
         "gpu",
+        "input_modalities",
         "kind",
         "max_output_tokens",
         "max_replicas",
@@ -228,6 +218,15 @@ export const SharedModelResponseSerializer = {
           ? decodeString(json["endpoint"], path, "endpoint")
           : json["endpoint"],
       gpu: decodeInteger(json["gpu"], path, "gpu"),
+      inputModalities:
+        json["input_modalities"] != null
+          ? decodeList(
+              json["input_modalities"],
+              path,
+              "input_modalities",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
       kind: decodeString(json["kind"], path, "kind"),
       maxOutputTokens:
         json["max_output_tokens"] != null
@@ -312,6 +311,7 @@ export const SharedModelResponseSerializer = {
         "defaultReasoningEffort",
         "endpoint",
         "gpu",
+        "inputModalities",
         "kind",
         "maxOutputTokens",
         "maxReplicas",
@@ -345,6 +345,7 @@ export const SharedModelResponseSerializer = {
       default_reasoning_effort: value.defaultReasoningEffort,
       endpoint: value.endpoint,
       gpu: value.gpu,
+      input_modalities: value.inputModalities,
       kind: value.kind,
       max_output_tokens: value.maxOutputTokens,
       max_replicas: value.maxReplicas,

@@ -1,6 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
   decodeDateTime,
   decodeInteger,
   decodeObject,
@@ -24,7 +25,13 @@ export interface LlmAsyncFileView {
   createdAt: Date;
   deletedAt?: Date | null | undefined;
   expiresAt: Date;
+  /** Empty when `filename_sealed`. */
   filename: string;
+  /**
+   * The name is sealed (a file that requires `hds`): only the gateway can open it, so `filename`
+   * is empty and the console shows it as protected.
+   */
+  filenameSealed?: boolean | undefined;
   id: string;
   /** Output and error files: the batch that wrote them. */
   jobId?: string | null | undefined;
@@ -52,6 +59,7 @@ export const LlmAsyncFileViewSerializer = {
         "deleted_at",
         "expires_at",
         "filename",
+        "filename_sealed",
         "id",
         "job_id",
         "line_count",
@@ -76,6 +84,10 @@ export const LlmAsyncFileViewSerializer = {
           : json["deleted_at"],
       expiresAt: decodeDateTime(json["expires_at"], path, "expires_at"),
       filename: decodeString(json["filename"], path, "filename"),
+      filenameSealed:
+        json["filename_sealed"] != null
+          ? decodeBoolean(json["filename_sealed"], path, "filename_sealed")
+          : undefined,
       id: decodeString(json["id"], path, "id"),
       jobId:
         json["job_id"] != null
@@ -114,6 +126,7 @@ export const LlmAsyncFileViewSerializer = {
         "deletedAt",
         "expiresAt",
         "filename",
+        "filenameSealed",
         "id",
         "jobId",
         "lineCount",
@@ -132,6 +145,7 @@ export const LlmAsyncFileViewSerializer = {
       deleted_at: value.deletedAt,
       expires_at: value.expiresAt,
       filename: value.filename,
+      filename_sealed: value.filenameSealed,
       id: value.id,
       job_id: value.jobId,
       line_count: value.lineCount,

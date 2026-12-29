@@ -7,7 +7,7 @@ test("airflow_connections.list_organization_airflow_foreign_connections", async 
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"connections":[{"conn_id":"sample","conn_type":"sample","reachability":"disabled_by_rule"}],"truncated":false}',
+    body: '{"connections":[{"conn_id":"sample","conn_type":"sample","reachability":"unknown"}],"truncated":false}',
   });
   await client.airflowConnections.listOrganizationAirflowForeignConnections(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

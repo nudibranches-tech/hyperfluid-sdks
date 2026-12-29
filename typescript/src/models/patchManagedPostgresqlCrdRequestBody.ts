@@ -14,6 +14,7 @@ import { type Configuration, ConfigurationSerializer } from "./configuration.js"
 import { type NodeTier, NodeTierSerializer } from "./nodeTier.js";
 import { type PitrRequest, PitrRequestSerializer } from "./pitrRequest.js";
 import { type PlacementEditDto, PlacementEditDtoSerializer } from "./placementEditDto.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface PatchManagedPostgresqlCrdRequestBody {
   backupPlacement?: BackupPlacement | null | undefined;
@@ -22,25 +23,36 @@ export interface PatchManagedPostgresqlCrdRequestBody {
    * Attach a backup target (by id) to a database that has none yet, which
    * enables its backups. Refused with 409 once it archives somewhere: moving
    * it would strand its backups on the old target. Re-sending the current
-   * target is a no-op. `None` leaves the current target unchanged.
+   * target is a no-op. Absent leaves the current target unchanged.
    */
   backupTargetId?: string | null | undefined;
   configuration?: Configuration | null | undefined;
-  /** Optional description (DB-only, not stored in CRD) */
+  /** Optional description */
   description?: string | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   /**
    * When false, no external NodePort Service is created and no public endpoint
    * is published. Flippable after creation.
    */
   exposeToInternet?: boolean | null | undefined;
+  /**
+   * `true` lets the organization's members who hold
+   * `managed_postgresql:sql_read` or `managed_postgresql:sql_write` on this
+   * database sign in to it with their own account; `false` takes the field
+   * off the resource. Either way the instances restart one at a time.
+   * Absent leaves it unchanged. `true` needs PostgreSQL or PostGIS 18 and
+   * the organization's `managed_postgresql_identity_login` security rule;
+   * `false` is always accepted.
+   */
+  identityLogin?: boolean | null | undefined;
   nodeTier?: NodeTier | null | undefined;
   pitr?: PitrRequest | null | undefined;
   placement?: PlacementEditDto | null | undefined;
   /**
-   * ADR-0062: `true` lets principals holding
+   * `true` lets principals holding
    * `managed_postgresql:port_forward` on this database open
    * `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it
-   * off (written to the resource as `false`). `None` leaves it unchanged.
+   * off (written to the resource as `false`). Absent leaves it unchanged.
    * `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform
    * administrator keeps the `managed_postgresql_port_forward` security rule
    * off; `false` is always accepted.
@@ -48,7 +60,7 @@ export interface PatchManagedPostgresqlCrdRequestBody {
   portForward?: boolean | null | undefined;
   /** Storage capacity in GB (1-30) */
   storageCapacity?: number | null | undefined;
-  /** User-defined tags (DB-only, not stored in CRD) */
+  /** User-defined tags */
   tags?: string[] | null | undefined;
 }
 
@@ -63,7 +75,9 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
         "backup_target_id",
         "configuration",
         "description",
+        "egress",
         "expose_to_internet",
+        "identity_login",
         "node_tier",
         "pitr",
         "placement",
@@ -100,10 +114,18 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       exposeToInternet:
         json["expose_to_internet"] != null
           ? decodeBoolean(json["expose_to_internet"], path, "expose_to_internet")
           : json["expose_to_internet"],
+      identityLogin:
+        json["identity_login"] != null
+          ? decodeBoolean(json["identity_login"], path, "identity_login")
+          : json["identity_login"],
       nodeTier:
         json["node_tier"] != null
           ? NodeTierSerializer.parse(json["node_tier"], decodePath(path, "node_tier"))
@@ -144,7 +166,9 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
         "backupTargetId",
         "configuration",
         "description",
+        "egress",
         "exposeToInternet",
+        "identityLogin",
         "nodeTier",
         "pitr",
         "placement",
@@ -166,7 +190,12 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
           ? ConfigurationSerializer.serialize(value.configuration)
           : value.configuration,
       description: value.description,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       expose_to_internet: value.exposeToInternet,
+      identity_login: value.identityLogin,
       node_tier:
         value.nodeTier != null
           ? NodeTierSerializer.serialize(value.nodeTier)

@@ -1,6 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
   decodeDateTime,
   decodeInteger,
   decodeList,
@@ -44,6 +45,11 @@ export interface LlmAsyncJobView {
   kind: LlmAsyncJobKind | (string & {});
   /** The batch's `metadata`: at most 16 string pairs. */
   metadata?: { [key: string]: unknown } | null | undefined;
+  /**
+   * The metadata is sealed (a job that requires `hds`): only the gateway can open it, so
+   * `metadata` is absent and the console shows it as protected.
+   */
+  metadataSealed?: boolean | undefined;
   organizationId: string;
   outputFileId?: string | null | undefined;
   outputTokens: number;
@@ -97,6 +103,7 @@ export const LlmAsyncJobViewSerializer = {
         "input_tokens",
         "kind",
         "metadata",
+        "metadata_sealed",
         "organization_id",
         "output_file_id",
         "output_tokens",
@@ -170,6 +177,10 @@ export const LlmAsyncJobViewSerializer = {
         json["metadata"] != null
           ? decodeMap(json["metadata"], path, "metadata", (entry: any) => entry)
           : json["metadata"],
+      metadataSealed:
+        json["metadata_sealed"] != null
+          ? decodeBoolean(json["metadata_sealed"], path, "metadata_sealed")
+          : undefined,
       organizationId: decodeString(json["organization_id"], path, "organization_id"),
       outputFileId:
         json["output_file_id"] != null
@@ -244,6 +255,7 @@ export const LlmAsyncJobViewSerializer = {
         "inputTokens",
         "kind",
         "metadata",
+        "metadataSealed",
         "organizationId",
         "outputFileId",
         "outputTokens",
@@ -281,6 +293,7 @@ export const LlmAsyncJobViewSerializer = {
       input_tokens: value.inputTokens,
       kind: LlmAsyncJobKindSerializer.serialize(value.kind),
       metadata: value.metadata,
+      metadata_sealed: value.metadataSealed,
       organization_id: value.organizationId,
       output_file_id: value.outputFileId,
       output_tokens: value.outputTokens,

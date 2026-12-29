@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * A product whose volumes the catalogue places. The wire form is the variant
- * name (PascalCase, no `rename_all`).
- */
+/** A product whose volumes the catalogue places. */
 export const VolumeProduct = {
   ContainerApp: "ContainerApp",
   ContainerAppShared: "ContainerAppShared",

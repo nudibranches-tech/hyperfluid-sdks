@@ -22,7 +22,14 @@ import {
 export class IcebergCreateIcebergDataContainer {
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
-  /** `POST /api/v1/data-containers/iceberg`. */
+  /**
+   * Create an Iceberg data container, and wait for its catalog to be ready.
+   *
+   * Deprecated: `POST /api/v1/data-docks/{data_dock_id}/catalogs` declares the
+   * same catalog without blocking.
+   *
+   * @deprecated
+   */
   public createIcebergDataContainer(
     createIcebergDataContainerRequestBody: CreateIcebergDataContainerRequestBody,
     requestOptions?: RequestOptions

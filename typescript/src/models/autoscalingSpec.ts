@@ -1,28 +1,20 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeObject } from "../decode.js";
-/**
- * Horizontal autoscaling of a ContainerApp, reconciled into a KEDA
- * `ScaledObject`.
- *
- * Every target is optional and resolved by the operator, never written here:
- * an app that names no metric scales on CPU at
- * `DEFAULT_TARGET_CPU_UTILIZATION`, and `minReplicas: 0` without an HTTP
- * target scales on `DEFAULT_TARGET_HTTP_CONCURRENCY`.
- */
+import { decodeInteger, decodeObject, decodePath } from "../decode.js";
+import { type KafkaLagTrigger, KafkaLagTriggerSerializer } from "./kafkaLagTrigger.js";
+/** Horizontal autoscaling of a container app. */
 export interface AutoscalingSpec {
+  kafka?: KafkaLagTrigger | null | undefined;
   /** Most replicas the autoscaler may run. The quota reserves this many. */
   maxReplicas: number;
   /**
-   * Fewest replicas kept running. Absent means 1. `0` lets the app scale to
-   * zero when it receives no HTTP traffic: its routes then go through the
-   * KEDA HTTP interceptor, which holds the first request while a replica
-   * starts.
+   * Fewest replicas kept running. Absent means 1. `0` lets the app scale to zero when it
+   * receives no HTTP traffic: the first request is then held while a replica starts.
    */
   minReplicas?: number | null | undefined;
   /**
-   * Seconds without traffic before an app with `minReplicas: 0` is scaled to
-   * zero. Absent means KEDA's default, 300.
+   * Seconds without traffic before an app with `minReplicas: 0` is scaled to zero. Absent means
+   * 300.
    */
   scaleToZeroAfterSeconds?: number | null | undefined;
   /**
@@ -30,10 +22,7 @@ export interface AutoscalingSpec {
    * app (`resources.entitlement.cpu`).
    */
   targetCpuUtilization?: number | null | undefined;
-  /**
-   * Target concurrent HTTP requests per replica. Setting it routes the
-   * app's traffic through the KEDA HTTP interceptor, which counts them.
-   */
+  /** Target concurrent HTTP requests per replica. */
   targetHttpConcurrency?: number | null | undefined;
   /**
    * Target average memory use per replica, in percent of the memory sold to
@@ -48,6 +37,7 @@ export const AutoscalingSpecSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "kafka",
         "maxReplicas",
         "minReplicas",
         "scaleToZeroAfterSeconds",
@@ -55,6 +45,10 @@ export const AutoscalingSpecSerializer = {
         "targetHttpConcurrency",
         "targetMemoryUtilization",
       ]),
+      kafka:
+        json["kafka"] != null
+          ? KafkaLagTriggerSerializer.parse(json["kafka"], decodePath(path, "kafka"))
+          : json["kafka"],
       maxReplicas: decodeInteger(json["maxReplicas"], path, "maxReplicas"),
       minReplicas:
         json["minReplicas"] != null
@@ -90,6 +84,7 @@ export const AutoscalingSpecSerializer = {
   serialize(value: AutoscalingSpec): any {
     return {
       ...extraProperties(value, [
+        "kafka",
         "maxReplicas",
         "minReplicas",
         "scaleToZeroAfterSeconds",
@@ -97,6 +92,10 @@ export const AutoscalingSpecSerializer = {
         "targetHttpConcurrency",
         "targetMemoryUtilization",
       ]),
+      kafka:
+        value.kafka != null
+          ? KafkaLagTriggerSerializer.serialize(value.kafka)
+          : value.kafka,
       maxReplicas: value.maxReplicas,
       minReplicas: value.minReplicas,
       scaleToZeroAfterSeconds: value.scaleToZeroAfterSeconds,

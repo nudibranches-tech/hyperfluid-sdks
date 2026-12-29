@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** When a manual run of a pipeline starts (ADR-0084 D17). */
+/** When a manual run of a pipeline starts. */
 export const TriggerAt = {
   Now: "now",
   Offpeak: "offpeak",

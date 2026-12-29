@@ -1,10 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeList, decodeObject, decodeString } from "../decode.js";
-/**
- * Fleet-wide GPU aggregates — always visible to any authenticated org member
- * (shared physical infra, ADR-0023 §5).
- */
+/** GPU totals of the whole platform, visible to every member of an organization. */
 export interface GpuFleetSummary {
   /** GPUs currently claimed by scheduled workloads (Σ per-node `allocated`). */
   allocated: number;

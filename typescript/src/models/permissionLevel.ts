@@ -4,6 +4,7 @@ import { decodeString } from "../decode.js";
 export const PermissionLevel = {
   Viewer: "viewer",
   Editor: "editor",
+  Writer: "writer",
 } as const;
 export type PermissionLevel = (typeof PermissionLevel)[keyof typeof PermissionLevel];
 

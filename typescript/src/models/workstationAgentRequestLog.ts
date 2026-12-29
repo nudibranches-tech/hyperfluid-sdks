@@ -8,14 +8,7 @@ import {
   decodeString,
 } from "../decode.js";
 import { type AgentRequestKind, AgentRequestKindSerializer } from "./agentRequestKind.js";
-/**
- * Audit payload for a request made of the agent inside a dev workstation.
- *
- * The prompt is stored verbatim. Unlike terminal input there is no echo to
- * correlate and no password prompt to protect against: this text was typed
- * into a chat box and sent to a third-party model, so recording it discloses
- * nothing to the organization that the model provider was not already given.
- */
+/** Audit payload for a request made of the agent inside a dev workstation. */
 export interface WorkstationAgentRequestLog {
   /** opencode agent/mode the turn ran under (`build`, `plan`…). */
   agent?: string | null | undefined;
@@ -25,7 +18,7 @@ export interface WorkstationAgentRequestLog {
    * would dwarf everything else in the table.
    */
   attachmentCount: number;
-  /** What the user asked, truncated to [`MAX_RECORDED_PROMPT_CHARS`]. */
+  /** What the user asked, truncated to 8000 characters. */
   content: string;
   contentTruncated: boolean;
   kind: AgentRequestKind | (string & {});
@@ -37,7 +30,7 @@ export interface WorkstationAgentRequestLog {
    */
   resourceId: string;
   /**
-   * opencode session the turn belongs to. `None` for a request that is not
+   * opencode session the turn belongs to. Absent for a request that is not
    * session-scoped.
    */
   sessionId?: string | null | undefined;

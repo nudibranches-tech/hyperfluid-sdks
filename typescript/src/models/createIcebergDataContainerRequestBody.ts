@@ -5,9 +5,9 @@ import { decodeObject, decodeString } from "../decode.js";
 export interface CreateIcebergDataContainerRequestBody {
   dataDockId: string;
   /**
-   * Becomes the `metadata.name` of the `TrinoCatalog` CR and the Trino
-   * catalog name: lowercase letters, digits and `-`, starting and ending
-   * with a letter or digit (e.g. `open-data-catalog`).
+   * Name of the container and of its Trino catalog: lowercase letters, digits
+   * and `-`, starting and ending with a letter or digit (e.g.
+   * `open-data-catalog`).
    */
   name: string;
   s3Bucket: string;

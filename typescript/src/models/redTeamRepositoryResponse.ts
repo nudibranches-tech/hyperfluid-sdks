@@ -7,7 +7,7 @@ import {
 } from "./redTeamScmProvider.js";
 
 export interface RedTeamRepositoryResponse {
-  /** The run in flight on this repository, if any (one at a time, D7). */
+  /** The run in flight on this repository, if any (one at a time). */
   activeRunId?: string | null | undefined;
   attestedAt: Date;
   attestedBy: string;

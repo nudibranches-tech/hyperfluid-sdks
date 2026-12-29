@@ -19,7 +19,7 @@ export interface ArgocdConnectionChangedLog {
   /** Open pause and revision records the request closed as `abandoned`. */
   abandonedRecords: number;
   action: ArgocdConnectionAction | (string & {});
-  /** The caller's validated Keycloak subject. */
+  /** The caller's validated identity subject. */
   actor: string;
   organizationId: string;
   project: string;

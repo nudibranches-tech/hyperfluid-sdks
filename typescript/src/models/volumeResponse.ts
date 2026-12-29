@@ -22,14 +22,14 @@ export interface VolumeResponse {
   attachment?: VolumeAttachmentDto | null | undefined;
   /** Usable capacity of the claim in bytes, once the claim is bound. */
   capacityBytes?: number | null | undefined;
-  /** The conditions the operator last reported. */
+  /** The conditions the platform last reported. */
   conditions: unknown;
   createdAt: Date;
   description?: string | null | undefined;
   effectiveVolumeBackend?: EffectiveVolumeBackend | null | undefined;
   /**
    * Whether the volume's storage class can grow a bound claim. Absent
-   * until the operator has found out.
+   * until the platform has found out.
    */
   expandable?: boolean | null | undefined;
   harborId: string;

@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /**
- * Audit payload for a Red Team repository registration (ADR-0066). The actor
+ * Audit payload for a Red Team repository registration. The actor
  * is the enclosing request's `oauth_id`; ids and the tracked ref only.
  */
 export interface RedTeamRepositoryRegisteredLog {

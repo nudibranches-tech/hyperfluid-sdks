@@ -5,10 +5,10 @@ import {
   type FileMountSourceResponse,
   FileMountSourceResponseSerializer,
 } from "./fileMountSourceResponse.js";
-/** A single file-mount entry returned as part of the CRD GET response. */
+/** A file mounted in the app's container. */
 export interface FileMountResponse {
   /**
-   * Octal file mode, e.g. `"0644"`. `None` means the platform default will
+   * Octal file mode, e.g. `"0644"`. Absent means the platform default will
    * be used (`0644` for inline, `0400` for secret-backed).
    */
   mode?: string | null | undefined;

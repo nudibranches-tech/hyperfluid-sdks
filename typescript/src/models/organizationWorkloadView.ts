@@ -20,10 +20,8 @@ export interface OrganizationWorkloadView {
   pipeline: ScanPipelineHealth;
   posture: OrgPosture;
   /**
-   * Org/bucket-scoped: `%` of THIS view's own distinct digests currently
-   * `Fresh` under the org's effective interval (mirrors the platform-wide
-   * `WorkloadSecurityTiles::scanned_within_schedule_pct`, narrowed to this
-   * view).
+   * Percentage of the images in this view whose last scan is recent enough for the
+   * organization's scan interval.
    */
   scannedWithinSchedulePct: number;
   /**

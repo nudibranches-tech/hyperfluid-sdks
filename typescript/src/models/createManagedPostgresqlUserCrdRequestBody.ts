@@ -4,16 +4,14 @@ import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js
 import { type PermissionLevel, PermissionLevelSerializer } from "./permissionLevel.js";
 
 export interface CreateManagedPostgresqlUserCrdRequestBody {
-  /** Optional description (DB-only). */
+  /** Optional description. */
   description?: string | null | undefined;
   permissionLevel?: PermissionLevel | undefined;
-  /** User-defined tags (DB-only). */
+  /** User-defined tags. */
   tags?: string[] | undefined;
   /**
    * Postgres role name. Lowercase letters, digits and underscores; must start
-   * with a letter or underscore. The CRD `metadata.name` is derived by
-   * replacing `_` with `-`, so the same identifier shows up in the UI, the
-   * Postgres cluster, and Kubernetes.
+   * with a letter or underscore.
    */
   username: string;
 }

@@ -4,10 +4,7 @@ import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../de
 /** A destination the sandbox's egress policy refused. */
 export interface CodeBlockedDestination {
   count: number;
-  /**
-   * A host name when DNS revealed it, else an address or a Cilium
-   * identity.
-   */
+  /** A host name when DNS revealed it, else an address or a network identity. */
   destination: string;
   lastSeen: Date;
   port?: number | null | undefined;

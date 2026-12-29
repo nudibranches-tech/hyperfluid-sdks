@@ -6,8 +6,8 @@ import {
   ManifestsAppliedLogSerializer,
 } from "./manifestsAppliedLog.js";
 /**
- * A caller applied (or dry-ran) a set of manifests to an environment
- * (`manifests/apply`, ADR-0072). Counts only: never a document.
+ * A caller applied (or dry-ran) a set of manifests to an environment. Counts only: never a
+ * document.
  */
 export interface AuditLogEventManifestsAppliedVariant {
   data: ManifestsAppliedLog;

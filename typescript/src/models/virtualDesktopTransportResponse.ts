@@ -9,7 +9,7 @@ import { type DesktopTransport, DesktopTransportSerializer } from "./desktopTran
 /** The transport of a desktop. */
 export interface VirtualDesktopTransportResponse {
   /**
-   * The operator's `DesktopReady` is `True`: a Bluewarp session can reach
+   * The platform's `DesktopReady` is `True`: a Bluewarp session can reach
    * the desktop.
    */
   bluewarpReady: boolean;

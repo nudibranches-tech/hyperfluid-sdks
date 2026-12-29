@@ -5,10 +5,10 @@ import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../dec
 export interface PatchHfBucketRequest {
   /** Toggle write freeze. Reads stay unaffected. */
   freezeWrites?: boolean | null | undefined;
-  /** New per-bucket quota in GB. `Some(0)` clears the quota (admins only). */
+  /** New per-bucket quota in GB. `0` clears the quota (admins only). */
   quotaGb?: number | null | undefined;
   /**
-   * Raise or lower the data classification (ADR-0048 D3, decision 13).
+   * Raise or lower the data classification.
    * Raising to `High` is refused when the bucket's zone resolves to a
    * backend whose perimeter is `Outside` the customer's certified
    * perimeter.

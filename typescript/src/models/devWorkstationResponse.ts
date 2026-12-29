@@ -23,10 +23,8 @@ export interface DevWorkstationResponse {
   harborId: string;
   id: string;
   /**
-   * Inference provider from the live CR (`sapience` | `openrouter` |
-   * `claude`). Populated on the detail GET only (the CR read is per-resource);
-   * `null` in list responses. Drives provider-dependent UI such as the
-   * Agents tab surface (opencode chat vs Claude Code terminals).
+   * Inference provider of the workstation (`sapience` | `openrouter` | `claude`). Populated on
+   * the detail GET only; `null` in list responses.
    */
   inferenceProvider?: string | null | undefined;
   name: string;
@@ -55,8 +53,8 @@ export interface DevWorkstationResponse {
   scmSecretId?: string | null | undefined;
   status: DevWorkstationStatusResponse;
   /**
-   * Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the
-   * detail GET and the PATCH only; `null` in list responses.
+   * Whether the workspace is backed up. Populated on the detail GET and the PATCH only; `null`
+   * in list responses.
    */
   volumeBackupEnabled?: boolean | null | undefined;
   /**

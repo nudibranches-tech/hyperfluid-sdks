@@ -21,7 +21,7 @@ export interface ServiceLinkAuditLog {
   /**
    * The ports the link names, as the creator asked for them: port names
    * (`ssh`) for a virtual machine target, `<port>/<protocol>` pairs
-   * otherwise. Empty when the operator resolves the default.
+   * otherwise. Empty when the platform resolves the default.
    */
   ports: string[];
   /**

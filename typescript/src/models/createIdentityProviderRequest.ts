@@ -12,8 +12,8 @@ export interface CreateIdentityProviderRequest {
   /** Required for `github`, `google` and `oidc`; must be absent for `saml`. */
   clientId?: string | null | undefined;
   /**
-   * Required for `github`, `google` and `oidc`; pushed to Keycloak and never
-   * stored console-side. Must be absent for `saml`.
+   * Required for `github`, `google` and `oidc`; never stored by the console.
+   * Must be absent for `saml`.
    */
   clientSecret?: string | null | undefined;
   displayName: string;

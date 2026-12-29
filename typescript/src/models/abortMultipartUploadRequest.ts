@@ -3,7 +3,8 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 
 export interface AbortMultipartUploadRequest {
-  bucket: string;
+  /** Staging bucket (same Harbor) holding the parts; absent for transit. */
+  bucket?: string | null | undefined;
   key: string;
   uploadId: string;
 }
@@ -14,7 +15,10 @@ export const AbortMultipartUploadRequestSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, ["bucket", "key", "upload_id"]),
-      bucket: decodeString(json["bucket"], path, "bucket"),
+      bucket:
+        json["bucket"] != null
+          ? decodeString(json["bucket"], path, "bucket")
+          : json["bucket"],
       key: decodeString(json["key"], path, "key"),
       uploadId: decodeString(json["upload_id"], path, "upload_id"),
     };

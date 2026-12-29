@@ -17,9 +17,13 @@ export interface CreateSupportTicketRequest {
    */
   harborId?: string | null | undefined;
   hyperfluidVersion?: string | null | undefined;
+  /** Locale of the reporter's browser, as a language tag (`fr-FR`). */
+  locale?: string | null | undefined;
   priority?: TicketPriority | null | undefined;
   resourceId?: string | null | undefined;
   resourceKind?: string | null | undefined;
+  /** Path of the console page the reporter came from. */
+  route?: string | null | undefined;
   subject: string;
 }
 
@@ -33,9 +37,11 @@ export const CreateSupportTicketRequestSerializer = {
         "category",
         "harbor_id",
         "hyperfluid_version",
+        "locale",
         "priority",
         "resource_id",
         "resource_kind",
+        "route",
         "subject",
       ]),
       bodyMarkdown: decodeString(json["body_markdown"], path, "body_markdown"),
@@ -51,6 +57,10 @@ export const CreateSupportTicketRequestSerializer = {
         json["hyperfluid_version"] != null
           ? decodeString(json["hyperfluid_version"], path, "hyperfluid_version")
           : json["hyperfluid_version"],
+      locale:
+        json["locale"] != null
+          ? decodeString(json["locale"], path, "locale")
+          : json["locale"],
       priority:
         json["priority"] != null
           ? TicketPrioritySerializer.parse(json["priority"], decodePath(path, "priority"))
@@ -63,6 +73,10 @@ export const CreateSupportTicketRequestSerializer = {
         json["resource_kind"] != null
           ? decodeString(json["resource_kind"], path, "resource_kind")
           : json["resource_kind"],
+      route:
+        json["route"] != null
+          ? decodeString(json["route"], path, "route")
+          : json["route"],
       subject: decodeString(json["subject"], path, "subject"),
     };
   },
@@ -74,9 +88,11 @@ export const CreateSupportTicketRequestSerializer = {
         "category",
         "harborId",
         "hyperfluidVersion",
+        "locale",
         "priority",
         "resourceId",
         "resourceKind",
+        "route",
         "subject",
       ]),
       body_markdown: value.bodyMarkdown,
@@ -86,12 +102,14 @@ export const CreateSupportTicketRequestSerializer = {
           : value.category,
       harbor_id: value.harborId,
       hyperfluid_version: value.hyperfluidVersion,
+      locale: value.locale,
       priority:
         value.priority != null
           ? TicketPrioritySerializer.serialize(value.priority)
           : value.priority,
       resource_id: value.resourceId,
       resource_kind: value.resourceKind,
+      route: value.route,
       subject: value.subject,
     };
   },

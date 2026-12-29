@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject } from "../decode.js";
-/** Apply a published Style to a product: `None` is the latest version. */
+/** Apply a published Style to a product: absent is the latest version. */
 export interface ApplyStyle {
   version?: number | null | undefined;
 }

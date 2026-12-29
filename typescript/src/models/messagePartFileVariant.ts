@@ -22,6 +22,12 @@ export interface MessagePartFileVariant {
   kind: "file";
   /** MIME type as opencode recorded it (e.g. `image/png`). */
   mime: string;
+  /**
+   * Where the console wrote the file in the sandbox, for a file the
+   * turn's model could not read natively. Its content is then served
+   * from the sandbox while it runs.
+   */
+  path?: string | null | undefined;
   /** Decoded size in bytes, when the content is embedded. */
   size?: number | null | undefined;
 }
@@ -31,7 +37,15 @@ export const MessagePartFileVariantSerializer = {
   parse(json: any, path = "$"): MessagePartFileVariant {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["embedded", "filename", "id", "kind", "mime", "size"]),
+      ...extraProperties(json, [
+        "embedded",
+        "filename",
+        "id",
+        "kind",
+        "mime",
+        "path",
+        "size",
+      ]),
       embedded: decodeBoolean(json["embedded"], path, "embedded"),
       filename:
         json["filename"] != null
@@ -43,6 +57,8 @@ export const MessagePartFileVariantSerializer = {
           ? (decodeString(json["kind"], path, "kind") as "file")
           : "file",
       mime: decodeString(json["mime"], path, "mime"),
+      path:
+        json["path"] != null ? decodeString(json["path"], path, "path") : json["path"],
       size:
         json["size"] != null ? decodeInteger(json["size"], path, "size") : json["size"],
     };
@@ -50,12 +66,21 @@ export const MessagePartFileVariantSerializer = {
 
   serialize(value: MessagePartFileVariant): any {
     return {
-      ...extraProperties(value, ["embedded", "filename", "id", "kind", "mime", "size"]),
+      ...extraProperties(value, [
+        "embedded",
+        "filename",
+        "id",
+        "kind",
+        "mime",
+        "path",
+        "size",
+      ]),
       embedded: value.embedded,
       filename: value.filename,
       id: value.id,
       kind: value.kind ?? "file",
       mime: value.mime,
+      path: value.path,
       size: value.size,
     };
   },

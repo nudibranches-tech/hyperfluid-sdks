@@ -15,9 +15,8 @@ import {
 
 export interface NextflowResponse {
   /**
-   * Whether the environment may currently accept a new run: not in
-   * `Error` phase, and (when known - the CR is only read on the
-   * single-item paths, never per row on the list) not being deleted.
+   * Whether the environment may accept a new run: it is not in `Error` phase, and not being
+   * deleted. The list does not check the deletion.
    */
   acceptsRuns: boolean;
   createdAt: Date;

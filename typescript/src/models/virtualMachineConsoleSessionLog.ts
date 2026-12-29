@@ -8,10 +8,6 @@ import {
 /**
  * Audit payload for a browser console session on a virtual machine. The
  * actor is the enclosing request's `oauth_id`.
- *
- * The console carries keyboard-and-screen control of the guest, so the ledger
- * records who attached to which VM and for how long; the bytes relayed are
- * never captured.
  */
 export interface VirtualMachineConsoleSessionLog {
   /** `graphical` or `serial`. */

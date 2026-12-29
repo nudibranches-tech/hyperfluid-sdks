@@ -5,7 +5,7 @@ import { decodeBoolean, decodeObject } from "../decode.js";
 export interface RefreshWorkstationScmCredentialRequest {
   /**
    * Mint a new Forgejo token instead of re-applying the stored one. Minted
-   * credentials only; the previous token stays valid (#3603).
+   * credentials only; the previous token stays valid.
    */
   remint?: boolean | undefined;
 }

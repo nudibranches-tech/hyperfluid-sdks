@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeDateTime, decodeList, decodeObject, decodeString } from "../decode.js";
 /**
- * The requester gave access back (ADR-0077 cycle 2, B11): the writes of the
+ * The requester gave access back: the writes of the
  * request and of the renewals chained to it were undone on the slot, and the
  * renewals still waiting were cancelled in the same transaction.
  */

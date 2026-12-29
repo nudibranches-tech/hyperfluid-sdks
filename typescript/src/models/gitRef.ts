@@ -13,14 +13,7 @@ export interface GitRefTag extends GitRefTagVariant {
   type: "Tag";
 }
 
-/**
- * Which revision of the repository the file is read at.
- *
- * Serialized with a `type` discriminator (`{type: Branch, name}` /
- * `{type: Tag, pattern}`). Its CRD schema is written by hand: the one schemars
- * derives for a multi-variant tagged enum is a `oneOf` that kube cannot make
- * structural.
- */
+/** Which revision of the repository the file is read at. */
 export type GitRef = GitRefBranch | GitRefTag;
 
 /** Converts `GitRef` values from (`parse`) and to (`serialize`) their JSON form. */

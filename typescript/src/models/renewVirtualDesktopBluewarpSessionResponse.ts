@@ -8,11 +8,13 @@ import {
   decodeString,
 } from "../decode.js";
 import { type BluewarpGrant, BluewarpGrantSerializer } from "./bluewarpGrant.js";
+import { type ChannelsSummary, ChannelsSummarySerializer } from "./channelsSummary.js";
 /**
  * The answer of a renewal: a `use: renew` token with the same `sid`, `cnf`,
  * `send` and `hid`. `Debug` never prints the token.
  */
 export interface RenewVirtualDesktopBluewarpSessionResponse {
+  channels: ChannelsSummary;
   expiresAt: Date;
   grants: (BluewarpGrant | (string & {}))[];
   token: string;
@@ -23,7 +25,11 @@ export const RenewVirtualDesktopBluewarpSessionResponseSerializer = {
   parse(json: any, path = "$"): RenewVirtualDesktopBluewarpSessionResponse {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["expires_at", "grants", "token"]),
+      ...extraProperties(json, ["channels", "expires_at", "grants", "token"]),
+      channels: ChannelsSummarySerializer.parse(
+        json["channels"],
+        decodePath(path, "channels")
+      ),
       expiresAt: decodeDateTime(json["expires_at"], path, "expires_at"),
       grants: decodeList(
         json["grants"],
@@ -38,7 +44,8 @@ export const RenewVirtualDesktopBluewarpSessionResponseSerializer = {
 
   serialize(value: RenewVirtualDesktopBluewarpSessionResponse): any {
     return {
-      ...extraProperties(value, ["expiresAt", "grants", "token"]),
+      ...extraProperties(value, ["channels", "expiresAt", "grants", "token"]),
+      channels: ChannelsSummarySerializer.serialize(value.channels),
       expires_at: value.expiresAt,
       grants: value.grants.map((item: any) => BluewarpGrantSerializer.serialize(item)),
       token: value.token,

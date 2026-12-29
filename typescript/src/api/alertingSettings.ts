@@ -14,7 +14,13 @@ import {
 
 /** The query and header parameters of `listOrganizationAlertingEvents`. */
 export interface AlertingSettingsListOrganizationAlertingEventsOptions {
+  /** Page size, 50 by default and at most 500. */
   limit?: number | undefined;
+  /**
+   * Id of the last event of the previous page: returns the events older
+   * than it. Omit for the newest ones.
+   */
+  before?: string | undefined;
 }
 
 /**
@@ -58,6 +64,7 @@ export class AlertingSettings {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("limit", options?.limit);
+    request.setQueryParam("before", options?.before);
     return request.send(
       this.requestCtx,
       (json: any) =>

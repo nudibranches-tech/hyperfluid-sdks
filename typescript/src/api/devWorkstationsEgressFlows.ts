@@ -13,10 +13,7 @@ import {
 
 /** The query and header parameters of `listDevWorkstationEgressFlows`. */
 export interface DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions {
-  /**
-   * Lookback window in seconds. Default 900 (15 min), clamped to
-   * [`MAX_SINCE_SECS`].
-   */
+  /** Lookback window in seconds. Default 900 (15 min), at most 3600. */
   sinceSecs?: number | undefined;
   /** `all` (default) | `forwarded` | `dropped`. Any other value is a 400. */
   verdict?: string | undefined;

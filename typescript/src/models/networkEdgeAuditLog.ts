@@ -2,8 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
- * Audit payload for an edge of the network map that was cut or restored
- * (#5723), by an organization member from the console or a platform
+ * Audit payload for an edge of the network map that was cut or restored, by an organization member from the console or a platform
  * administrator from the cockpit.
  */
 export interface NetworkEdgeAuditLog {
@@ -26,7 +25,7 @@ export interface NetworkEdgeAuditLog {
   harborId: string;
   /** `organization` or `platform`: whose lock the cut is. */
   owner: string;
-  /** The destination port, `None` for a protocol without one. */
+  /** The destination port, absent for a protocol without one. */
   port?: number | null | undefined;
   protocol: string;
   /** Why, as the caller wrote it. */

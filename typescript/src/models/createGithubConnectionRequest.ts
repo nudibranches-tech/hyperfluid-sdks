@@ -5,12 +5,7 @@ import {
   type GithubConnectionCredentialDto,
   GithubConnectionCredentialDtoSerializer,
 } from "./githubConnectionCredentialDto.js";
-/**
- * Request body for creating a `GithubConnection`.
- *
- * Not `Serialize` for the same reason as [`GithubConnectionCredentialDto`]:
- * it carries one.
- */
+/** Request body for creating a `GithubConnection`. */
 export interface CreateGithubConnectionRequest {
   /** GitHub base URL. Defaults to `https://github.com`; set for GHES. */
   baseUrl?: string | null | undefined;

@@ -25,7 +25,7 @@ export class DevWorkstationsSkillRegistriesSkills {
 
   /**
    * Add a skill to a harbor registry. The body is markdown **without** front
-   * matter — the operator composes it when rendering the file into the pod.
+   * matter — the platform composes it when rendering the file into the pod.
    */
   public create(
     harborId: string,
@@ -44,10 +44,7 @@ export class DevWorkstationsSkillRegistriesSkills {
     return request.send(this.requestCtx, SkillResponseSerializer.parse, requestOptions);
   }
 
-  /**
-   * Delete a skill. The registry's revision is bumped and the CR re-applied, so
-   * the skill stops reaching attached pods on the operator's next pass.
-   */
+  /** Delete a skill. */
   public delete(
     harborId: string,
     registryId: string,

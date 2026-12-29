@@ -2,7 +2,7 @@
 import { decodeString } from "../decode.js";
 /**
  * What applying an approved permission or role request did to the access of
- * the requester (ADR-0077 cycle 2, B6). Stored in `requests.result` as
+ * the requester. Stored in `requests.result` as
  * `applied_effect`, so the response tells the truth instead of the console
  * recomputing it from the clock.
  */

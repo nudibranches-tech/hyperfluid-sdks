@@ -29,6 +29,15 @@ import {
   type RequestOptions,
 } from "../request.js";
 
+/** The query and header parameters of `list`. */
+export interface NextflowListOptions {
+  /**
+   * Keep only the resource with this exact slug (case-sensitive). Absent:
+   * no slug filter.
+   */
+  slug?: string | undefined;
+}
+
 /**
  * The nextflow operations, reached through the client's `nextflow`, or on their own
  * from `createHyperfluidContext(options)`, which bundles no other API.
@@ -47,6 +56,7 @@ export class Nextflow {
   public list(
     organizationId: string,
     harborId: string,
+    options?: NextflowListOptions,
     requestOptions?: RequestOptions
   ): APIPromise<NextflowResponse[]> {
     const request = new HyperfluidRequest(
@@ -56,6 +66,7 @@ export class Nextflow {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("slug", options?.slug);
     return request.send(
       this.requestCtx,
       (json: any) =>

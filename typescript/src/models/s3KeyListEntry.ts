@@ -48,7 +48,7 @@ export interface S3KeyListEntry {
   scopes: string[];
   /**
    * The backing service account's id, so the ledger can rotate the key (mint
-   * a successor for the same account). `None` when the key has outlived its
+   * a successor for the same account). Absent when the key has outlived its
    * account, in which case it can be revoked but not rotated.
    */
   serviceAccountId?: string | null | undefined;

@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** What one part of a logs answer holds (ADR-0064 §4.1). */
+/** What one part of a logs answer holds. */
 export const PartStatus = {
   Ok: "ok",
   Skipped: "skipped",

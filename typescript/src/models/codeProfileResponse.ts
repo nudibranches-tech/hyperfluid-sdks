@@ -8,7 +8,6 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
-import { type CodeNetworkDto, CodeNetworkDtoSerializer } from "./codeNetworkDto.js";
 import { type CodeOwnerDto, CodeOwnerDtoSerializer } from "./codeOwnerDto.js";
 import {
   type CodeProfileSharingDto,
@@ -28,6 +27,7 @@ import {
   type SkillRegistryRefDto,
   SkillRegistryRefDtoSerializer,
 } from "./skillRegistryRefDto.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface CodeProfileResponse {
   /** The caller may edit and delete it. Never for a managed profile. */
@@ -35,6 +35,7 @@ export interface CodeProfileResponse {
   description?: string | null | undefined;
   displayName: string;
   docker?: boolean | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   idleTimeoutMinutes?: number | null | undefined;
   /**
    * The platform feature that keeps this profile in sync itself. It is
@@ -43,7 +44,6 @@ export interface CodeProfileResponse {
    */
   managedBy?: string | null | undefined;
   name: string;
-  network: CodeNetworkDto;
   openrouterKey?: CodeSecretRefDto | null | undefined;
   owner?: CodeOwnerDto | null | undefined;
   secrets: CodeSecretVariableDto[];
@@ -70,10 +70,10 @@ export const CodeProfileResponseSerializer = {
         "description",
         "display_name",
         "docker",
+        "egress",
         "idle_timeout_minutes",
         "managed_by",
         "name",
-        "network",
         "openrouter_key",
         "owner",
         "secrets",
@@ -94,6 +94,10 @@ export const CodeProfileResponseSerializer = {
         json["docker"] != null
           ? decodeBoolean(json["docker"], path, "docker")
           : json["docker"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       idleTimeoutMinutes:
         json["idle_timeout_minutes"] != null
           ? decodeInteger(json["idle_timeout_minutes"], path, "idle_timeout_minutes")
@@ -103,10 +107,6 @@ export const CodeProfileResponseSerializer = {
           ? decodeString(json["managed_by"], path, "managed_by")
           : json["managed_by"],
       name: decodeString(json["name"], path, "name"),
-      network: CodeNetworkDtoSerializer.parse(
-        json["network"],
-        decodePath(path, "network")
-      ),
       openrouterKey:
         json["openrouter_key"] != null
           ? CodeSecretRefDtoSerializer.parse(
@@ -168,10 +168,10 @@ export const CodeProfileResponseSerializer = {
         "description",
         "displayName",
         "docker",
+        "egress",
         "idleTimeoutMinutes",
         "managedBy",
         "name",
-        "network",
         "openrouterKey",
         "owner",
         "secrets",
@@ -186,10 +186,13 @@ export const CodeProfileResponseSerializer = {
       description: value.description,
       display_name: value.displayName,
       docker: value.docker,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       idle_timeout_minutes: value.idleTimeoutMinutes,
       managed_by: value.managedBy,
       name: value.name,
-      network: CodeNetworkDtoSerializer.serialize(value.network),
       openrouter_key:
         value.openrouterKey != null
           ? CodeSecretRefDtoSerializer.serialize(value.openrouterKey)

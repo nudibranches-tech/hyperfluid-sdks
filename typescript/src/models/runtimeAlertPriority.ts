@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * Falco's `priority` field, ordered most to least severe — the same order
- * syslog/RFC 5424 uses, which is what Falco itself follows.
- */
+/** Priority of a runtime alert, from the most to the least severe. */
 export const RuntimeAlertPriority = {
   Emergency: "emergency",
   Alert: "alert",

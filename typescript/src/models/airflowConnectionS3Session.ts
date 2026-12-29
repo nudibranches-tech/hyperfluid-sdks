@@ -1,20 +1,14 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
-/**
- * A short-lived object-store credential for one bucket connection.
- *
- * `endpoint` is the IN-CLUSTER gateway address: a session authenticates at the
- * gateway that minted it and nowhere else, and the only caller of this route
- * runs inside the cluster.
- */
+/** A short-lived object-store credential for one bucket connection. */
 export interface AirflowConnectionS3Session {
   accessKeyId: string;
   endpoint: string;
   expiresAt?: Date | null | undefined;
   /**
-   * SigV4 signs over the region: ours is the RGW zonegroup `api_name`
-   * (`default`), not `us-east-1`.
+   * Region to sign the requests for: `default`, not `us-east-1`. Any other value fails the
+   * signature check.
    */
   region: string;
   secretAccessKey: string;

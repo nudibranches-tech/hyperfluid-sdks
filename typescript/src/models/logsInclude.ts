@@ -1,12 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * Which parts of a logs answer the caller wants computed (ADR-0064 §4.1).
- *
- * `all` (default) is the historical behaviour: entries, sources and
- * histogram in one answer. `entries` sends one query, `facets` sends the two
- * facet queries and never the entries query.
- */
+/** Which parts of a logs answer the caller wants computed. */
 export const LogsInclude = {
   All: "all",
   Entries: "entries",

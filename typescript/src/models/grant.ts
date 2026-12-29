@@ -14,7 +14,7 @@ export interface Grant {
   createdAt: Date;
   /**
    * Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or
-   * `system`. `None` for a row that predates the column.
+   * `system`. Absent when it was not recorded.
    */
   createdBy?: string | null | undefined;
   /** `"allow"` | `"deny"`. */
@@ -32,21 +32,18 @@ export interface Grant {
   /** `"user"` | `"service_account"`. */
   principalType: string;
   /**
-   * Two-tier key. `Some` = ATTACHED tier: bound to one concrete resource by
-   * its immutable DB id, so it survives a slug rename and is cascade-GC'd by
-   * exact uuid match on that resource's delete (and `scope_path` is that
-   * resource's exact path, never a wildcard). `None` = PATTERN tier: keyed
-   * only by `scope_path`. Never enters the OPA projection — GC/identity only.
+   * Two-tier key. Present = ATTACHED tier: bound to one resource by its id, so it survives a
+   * rename. Absent = PATTERN tier: keyed only by `scope_path`.
    */
   resourceUuid?: string | null | undefined;
   roleId?: string | null | undefined;
   /**
    * A path in the org's resource tree the grant is scoped to: exact, an
-   * ancestor folder (matches descendants), or a `*`-suffixed wildcard. `None`
-   * = org-wide. The enforcement key the OPA projection composes into an HRN.
+   * ancestor folder (matches descendants), or a `*`-suffixed wildcard. Absent
+   * = org-wide.
    */
   scopePath?: string | null | undefined;
-  /** The access request (ADR-0077) that produced this grant, if any. */
+  /** The access request that produced this grant, if any. */
   sourceRequestId?: string | null | undefined;
 }
 

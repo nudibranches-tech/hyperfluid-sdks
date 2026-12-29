@@ -4,7 +4,7 @@ import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js
 import { type DraftSpec, DraftSpecSerializer } from "./draftSpec.js";
 import { type NextVersion, NextVersionSerializer } from "./nextVersion.js";
 import { type ReleaseMode, ReleaseModeSerializer } from "./releaseMode.js";
-/** What a new product starts from (ADR-0060 D13.2, the v4 journey's New product). */
+/** What a new product starts from. */
 export interface NodeSeed {
   /**
    * The later versions the person chose not to build yet ("Choose a first version"): kept with

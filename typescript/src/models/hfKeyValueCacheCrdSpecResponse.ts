@@ -5,17 +5,22 @@ import {
   type ResourceRequirementsSpec,
   ResourceRequirementsSpecSerializer,
 } from "./resourceRequirementsSpec.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+import {
+  type WorkloadEgressStatus,
+  WorkloadEgressStatusSerializer,
+} from "./workloadEgressStatus.js";
 
 export interface HfKeyValueCacheCrdSpecResponse {
+  egress?: WorkloadEgress | null | undefined;
+  egressStatus?: WorkloadEgressStatus | null | undefined;
   image: string;
   maxmemory?: string | null | undefined;
   maxmemoryPolicy?: string | null | undefined;
   /**
-   * Whether port forwarding (`spec.portForward`, ADR-0062) is on for this
-   * cache: principals holding `hf_key_value_cache:port_forward` on it can
-   * open a tunnel to its port. Tunnels open only while the platform's rules
-   * allow them too (`port_forward_allowed`). Absent (an older console)
-   * reads as off.
+   * Whether port forwarding (`spec.portForward`) is on for this cache: principals holding
+   * `hf_key_value_cache:port_forward` on it can open a tunnel to its port. Tunnels open only
+   * while the platform's rules allow them too (`port_forward_allowed`). Absent reads as off.
    */
   portForward?: boolean | undefined;
   /**
@@ -36,6 +41,8 @@ export const HfKeyValueCacheCrdSpecResponseSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "egress",
+        "egress_status",
         "image",
         "maxmemory",
         "maxmemory_policy",
@@ -43,6 +50,17 @@ export const HfKeyValueCacheCrdSpecResponseSerializer = {
         "port_forward_allowed",
         "resources",
       ]),
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
+      egressStatus:
+        json["egress_status"] != null
+          ? WorkloadEgressStatusSerializer.parse(
+              json["egress_status"],
+              decodePath(path, "egress_status")
+            )
+          : json["egress_status"],
       image: decodeString(json["image"], path, "image"),
       maxmemory:
         json["maxmemory"] != null
@@ -73,6 +91,8 @@ export const HfKeyValueCacheCrdSpecResponseSerializer = {
   serialize(value: HfKeyValueCacheCrdSpecResponse): any {
     return {
       ...extraProperties(value, [
+        "egress",
+        "egressStatus",
         "image",
         "maxmemory",
         "maxmemoryPolicy",
@@ -80,6 +100,14 @@ export const HfKeyValueCacheCrdSpecResponseSerializer = {
         "portForwardAllowed",
         "resources",
       ]),
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
+      egress_status:
+        value.egressStatus != null
+          ? WorkloadEgressStatusSerializer.serialize(value.egressStatus)
+          : value.egressStatus,
       image: value.image,
       maxmemory: value.maxmemory,
       maxmemory_policy: value.maxmemoryPolicy,

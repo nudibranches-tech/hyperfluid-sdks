@@ -19,9 +19,9 @@ export interface AccessLine {
   /** The caller can ask for more time on this access. */
   canRenew: boolean;
   createdAt?: Date | null | undefined;
-  /** When the access ends; `None` lasts until revoked. */
+  /** When the access ends; absent lasts until revoked. */
   expiresAt?: Date | null | undefined;
-  /** The grant row; `None` for an organization role, which is not a grant. */
+  /** The grant row; absent for an organization role, which is not a grant. */
   grantId?: string | null | undefined;
   group?: GroupRef | null | undefined;
   origin: AccessOrigin;
@@ -31,7 +31,7 @@ export interface AccessLine {
   /** The resource a grant is pinned to. */
   resourceUuid?: string | null | undefined;
   role?: RoleRef | null | undefined;
-  /** `None` is organization-wide. */
+  /** Absent is organization-wide. */
   scopePath?: string | null | undefined;
   through: AccessThrough | (string & {});
 }

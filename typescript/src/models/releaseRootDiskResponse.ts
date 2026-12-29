@@ -5,7 +5,7 @@ import { decodeObject, decodeString } from "../decode.js";
 export interface ReleaseRootDiskResponse {
   /**
    * The volume that now holds the root disk. It becomes `Available` once
-   * the operator has handed the disk over (seconds after the write).
+   * the platform has handed the disk over (seconds after the write).
    */
   volumeName: string;
 }

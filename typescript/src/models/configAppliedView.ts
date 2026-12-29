@@ -7,10 +7,10 @@ import {
 } from "./configAppliedState.js";
 
 export interface ConfigAppliedView {
-  /** The operator's message, in its own words. */
+  /** The platform's message, in its own words. */
   message?: string | null | undefined;
   /**
-   * The operator's reason code (`CapabilityMissing`, `VersioningNotOpen`,
+   * The platform's reason code (`CapabilityMissing`, `VersioningNotOpen`,
    * `InvalidConfig`, `UnknownStorageClass`, `ObjectLockNotOpen`,
    * `ObjectLockNotEnabledAtCreation`, `<Kind>NotApplied`, `QuotaNotApplied`,
    * `BackendNotReady`...). Absent when nothing names one.

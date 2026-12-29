@@ -1,7 +1,7 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * A responsibility on a node (ADR-0060 D13.6). The defaults keep who answers today: the owner
+ * A responsibility on a node. The defaults keep who answers today: the owner
  * team holds every role but architect, which the steward team holds when there is one.
  */
 export const ProductRole = {

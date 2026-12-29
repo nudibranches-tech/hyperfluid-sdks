@@ -6,11 +6,7 @@ import {
   IcebergColumnDefinitionSerializer,
 } from "./icebergColumnDefinition.js";
 import { type MedallionTier, MedallionTierSerializer } from "./medallionTier.js";
-/**
- * Request to create an Iceberg table. The backend renders the DDL from
- * `columns`, saves the metadata and materializes the TrinoTable CRD from the
- * same input. `columns` is required: a request without it gets a 400.
- */
+/** Request to create an Iceberg table. `columns` is required: a request without it gets a 400. */
 export interface CreateIcebergTableMetadataRequest {
   columns?: IcebergColumnDefinition[] | null | undefined;
   /**
@@ -23,7 +19,13 @@ export interface CreateIcebergTableMetadataRequest {
   medallionTier?: MedallionTier | null | undefined;
   partitionBy?: string[] | null | undefined;
   primaryKey?: string[] | null | undefined;
+  /**
+   * The schema's `id` as listed. The nil id listed for a schema the console
+   * never registered is accepted along with `schema_name`.
+   */
   schemaId: string;
+  /** Required when `schema_id` is nil, ignored otherwise. */
+  schemaName?: string | null | undefined;
   sortOrder?: string[] | null | undefined;
   tableName: string;
   tableProperties?: unknown | null | undefined;
@@ -42,6 +44,7 @@ export const CreateIcebergTableMetadataRequestSerializer = {
         "partition_by",
         "primary_key",
         "schema_id",
+        "schema_name",
         "sort_order",
         "table_name",
         "table_properties",
@@ -87,6 +90,10 @@ export const CreateIcebergTableMetadataRequestSerializer = {
             )
           : json["primary_key"],
       schemaId: decodeString(json["schema_id"], path, "schema_id"),
+      schemaName:
+        json["schema_name"] != null
+          ? decodeString(json["schema_name"], path, "schema_name")
+          : json["schema_name"],
       sortOrder:
         json["sort_order"] != null
           ? decodeList(
@@ -111,6 +118,7 @@ export const CreateIcebergTableMetadataRequestSerializer = {
         "partitionBy",
         "primaryKey",
         "schemaId",
+        "schemaName",
         "sortOrder",
         "tableName",
         "tableProperties",
@@ -130,6 +138,7 @@ export const CreateIcebergTableMetadataRequestSerializer = {
       partition_by: value.partitionBy,
       primary_key: value.primaryKey,
       schema_id: value.schemaId,
+      schema_name: value.schemaName,
       sort_order: value.sortOrder,
       table_name: value.tableName,
       table_properties: value.tableProperties,

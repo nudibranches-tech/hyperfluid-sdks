@@ -20,10 +20,7 @@ export interface BuildTest {
   /** The line (from 1) of the Build's kept log that reports it. */
   logLine?: number | null | undefined;
   name: string;
-  /**
-   * What the report printed about it (the traceback and assertion of a failure), cut to
-   * [`TEST_OUTPUT_MAX`].
-   */
+  /** What the report printed about it (the traceback and assertion of a failure), cut to 8 KiB. */
   output?: string | null | undefined;
   state: BuildTestState | (string & {});
 }

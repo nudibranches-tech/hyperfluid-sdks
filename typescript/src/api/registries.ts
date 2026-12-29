@@ -19,11 +19,7 @@ import {
 export class Registries {
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
-  /**
-   * List the harbor's registries (zero or one in v1 — one-per-harbor). Reads
-   * from the console DB; status fields (`is_ready`, `external_endpoint`) are
-   * operator-synced via the internal `update_registry_status` endpoint.
-   */
+  /** List the harbor's registries (zero or one in v1 — one-per-harbor). */
   public list(
     organizationId: string,
     harborId: string,
@@ -47,23 +43,10 @@ export class Registries {
   }
 
   /**
-   * Create the harbor's single `Registry` CR and block on the CR↔DB bridge.
+   * Create the environment's registry. An environment has one: when it already
+   * exists, it is returned.
    *
-   * Lifecycle (mirrors `container_apps/create_crd.rs`):
-   * 1. resolve the org → slug (for the CR namespace `hf-<org-slug>`),
-   * 2. resolve the harbor → slug (for the CR name `<harbor-slug>-registry`),
-   * 3. validate the harbor belongs to the org,
-   * 4. validate the harbor slug / resulting CR name fits RFC1123 63 chars,
-   * 5. if the harbor already has a registry row, return it (one-per-harbor, idempotent),
-   * 6. build the `Registry` CR spec — `registry_base_domain` is templated from
-   *    the console's configured ingress base domain (`registry_base_domain`
-   *    config, falling back to `console_base_domain`), **never hardcoded**;
-   *    `bucket_prefix` uses the CRD's `registry/` default,
-   * 7. create the CR (the console never touches K8s infra — the operator
-   *    reconciles it),
-   * 8. `wait_for_registry_id` until the reconciler stamps the DB-row id; on
-   *    timeout, DELETE the CR so we don't leave an orphan,
-   * 9. fetch the row from the DB and return it.
+   * Waits until the registry is recorded. On a timeout nothing is kept.
    */
   public createCrd(
     organizationId: string,
@@ -84,12 +67,7 @@ export class Registries {
     );
   }
 
-  /**
-   * Delete the harbor's `Registry` CR. The operator's finalizer cascades the
-   * in-namespace children (Deployment/Service/route/ConfigMaps/creds Secret) and
-   * `registries` row CASCADEs away with the harbor-scoped FK; the harbor's Ceph
-   * RGW tenant + data are intentionally retained (the tenant outlives the registry).
-   */
+  /** Delete the environment's registry. Its images stay in object storage. */
   public deleteCrd(
     organizationId: string,
     harborId: string,
@@ -105,11 +83,7 @@ export class Registries {
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
-  /**
-   * Get the harbor's single registry. Reads from the console DB; status fields
-   * (`is_ready`, `external_endpoint`) are operator-synced via the internal
-   * `update_registry_status` endpoint.
-   */
+  /** Get the harbor's single registry. */
   public retrieve(
     organizationId: string,
     harborId: string,

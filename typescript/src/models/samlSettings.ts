@@ -21,8 +21,8 @@ export interface SamlSettings {
   singleLogoutServiceUrl?: string | null | undefined;
   singleSignOnServiceUrl: string;
   /**
-   * Entity ID presented to the provider. Absent means the organization realm's
-   * issuer URL (`<keycloak>/realms/<organization>`).
+   * Entity ID presented to the provider. Absent means the issuer URL of the organization's
+   * realm.
    */
   spEntityId?: string | null | undefined;
 }

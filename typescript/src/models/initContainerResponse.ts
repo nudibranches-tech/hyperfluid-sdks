@@ -5,7 +5,7 @@ import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode
 export interface InitContainerResponse {
   args: string[];
   command: string[];
-  /** `None` when this init container follows the app's own image. */
+  /** Absent when this init container follows the app's own image. */
   imageRepository?: string | null | undefined;
   imageTag?: string | null | undefined;
   inheritEnv: boolean;

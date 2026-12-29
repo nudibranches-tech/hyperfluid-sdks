@@ -1,6 +1,7 @@
 // this file is @generated
 
 import { type AgentMode, AgentModeSerializer } from "../models/agentMode.js";
+import { type AttachmentRef, AttachmentRefSerializer } from "../models/attachmentRef.js";
 import {
   type AuthorizePreviewResponse,
   AuthorizePreviewResponseSerializer,
@@ -10,6 +11,10 @@ import {
   CodeAbortResponseSerializer,
 } from "../models/codeAbortResponse.js";
 import { type CodeChanges, CodeChangesSerializer } from "../models/codeChanges.js";
+import {
+  type CodeCommandOutput,
+  CodeCommandOutputSerializer,
+} from "../models/codeCommandOutput.js";
 import {
   type CodeContextUsage,
   CodeContextUsageSerializer,
@@ -61,18 +66,21 @@ import {
 } from "../models/updateCodeSessionRequest.js";
 import { decodeList, decodePath } from "../decode.js";
 import { CodeSessionsAccessAsks } from "./codeSessionsAccessAsks.js";
+import { CodeSessionsBackground } from "./codeSessionsBackground.js";
 import { CodeSessionsByName } from "./codeSessionsByName.js";
 import { CodeSessionsFiles } from "./codeSessionsFiles.js";
 import { CodeSessionsMessages } from "./codeSessionsMessages.js";
 import { CodeSessionsPermissions } from "./codeSessionsPermissions.js";
 import { CodeSessionsQuestions } from "./codeSessionsQuestions.js";
 import { CodeSessionsQueue } from "./codeSessionsQueue.js";
+import { CodeSessionsSubagents } from "./codeSessionsSubagents.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
   type RequestOptions,
 } from "../request.js";
+import type { UploadBody } from "../streaming.js";
 
 /** The query and header parameters of `codeListOrganizationSessions`. */
 export interface CodeSessionsCodeListOrganizationSessionsOptions {
@@ -82,6 +90,16 @@ export interface CodeSessionsCodeListOrganizationSessionsOptions {
 /** The query and header parameters of `codeListSessions`. */
 export interface CodeSessionsCodeListSessionsOptions {
   scope?: CodeSessionScope | undefined;
+}
+
+/** The query and header parameters of `createAttachment`. */
+export interface CodeSessionsCreateAttachmentOptions {
+  /**
+   * The file's name as the user knows it. Cleaned of separators, control
+   * and invisible characters and leading dots; the response gives the name
+   * kept.
+   */
+  name: string;
 }
 
 /** The query and header parameters of `listChanges`. */
@@ -96,24 +114,41 @@ export interface CodeSessionsRetrieveNetworkOptions {
   sinceSecs?: number | undefined;
 }
 
+/** The query and header parameters of `retrieveShellOutput`. */
+export interface CodeSessionsRetrieveShellOutputOptions {
+  /**
+   * Read what was printed since: the `cursor` of the previous read. Absent =
+   * from the start.
+   */
+  cursor?: number | undefined;
+}
+
 /**
  * The code sessions operations, reached through the client's `code.sessions`, or on their own
  * from `createHyperfluidContext(options)`, which bundles no other API.
  */
 export class CodeSessions {
   private _accessAsks?: CodeSessionsAccessAsks;
+  private _background?: CodeSessionsBackground;
   private _byName?: CodeSessionsByName;
   private _files?: CodeSessionsFiles;
   private _messages?: CodeSessionsMessages;
   private _permissions?: CodeSessionsPermissions;
   private _questions?: CodeSessionsQuestions;
   private _queue?: CodeSessionsQueue;
+  private _subagents?: CodeSessionsSubagents;
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The access asks operations. */
   public get accessAsks(): CodeSessionsAccessAsks {
     this._accessAsks ??= new CodeSessionsAccessAsks(this.requestCtx);
     return this._accessAsks;
+  }
+
+  /** The background operations. */
+  public get background(): CodeSessionsBackground {
+    this._background ??= new CodeSessionsBackground(this.requestCtx);
+    return this._background;
   }
 
   /** The by name operations. */
@@ -150,6 +185,12 @@ export class CodeSessions {
   public get queue(): CodeSessionsQueue {
     this._queue ??= new CodeSessionsQueue(this.requestCtx);
     return this._queue;
+  }
+
+  /** The subagents operations. */
+  public get subagents(): CodeSessionsSubagents {
+    this._subagents ??= new CodeSessionsSubagents(this.requestCtx);
+    return this._subagents;
   }
 
   /** `GET /api/v1/organizations/{organization_id}/code/sessions`. */
@@ -335,6 +376,34 @@ export class CodeSessions {
         ),
       requestOptions
     );
+  }
+
+  /**
+   * Upload one file into the session's sandbox, to refer to it in a prompt.
+   *
+   * The request wakes a sleeping sandbox and waits up to two minutes for it to
+   * accept prompts; a sandbox still not ready is a 409 `SESSION_NOT_READY`,
+   * answered before the body is read, and the browser sends the file again.
+   */
+  public createAttachment(
+    organizationId: string,
+    harborId: string,
+    sessionId: string,
+    body: UploadBody,
+    options: CodeSessionsCreateAttachmentOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<AttachmentRef> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setStyledPathParam("session_id", sessionId, "simple", false);
+    request.setQueryParam("name", options.name);
+    request.setUploadBody(body);
+    return request.send(this.requestCtx, AttachmentRefSerializer.parse, requestOptions);
   }
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/changes`. */
@@ -580,6 +649,32 @@ export class CodeSessions {
     return request.send(
       this.requestCtx,
       CodeSessionResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output`. */
+  public retrieveShellOutput(
+    organizationId: string,
+    harborId: string,
+    sessionId: string,
+    commandId: string,
+    options?: CodeSessionsRetrieveShellOutputOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<CodeCommandOutput> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setStyledPathParam("session_id", sessionId, "simple", false);
+    request.setPathParam("command_id", commandId);
+    request.setQueryParam("cursor", options?.cursor);
+    return request.send(
+      this.requestCtx,
+      CodeCommandOutputSerializer.parse,
       requestOptions
     );
   }

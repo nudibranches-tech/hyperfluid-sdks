@@ -2,10 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeInteger, decodeObject, decodePath } from "../decode.js";
 import { type RoleHolders, RoleHoldersSerializer } from "./roleHolders.js";
-/**
- * What an edit of a role's permission bundle would do (ADR-0077 cycle 2,
- * D-C2-15).
- */
+/** What an edit of a role's permission bundle would do. */
 export interface RoleChangePreview {
   /** The role holds no sensitive permission today and would after the edit. */
   becomesSensitive: boolean;

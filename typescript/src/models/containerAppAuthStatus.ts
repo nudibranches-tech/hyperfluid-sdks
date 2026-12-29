@@ -1,12 +1,9 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-/** Records the OIDC client the operator provisioned for a container app. */
+/** Records the OIDC client the platform provisioned for a container app. */
 export interface ContainerAppAuthStatus {
-  /**
-   * `client_id` of the Keycloak client this app uses: `ca_<harbor>_<app>`, or a
-   * recorded `ca-<app>`, kept while no older app of another harbor records it.
-   */
+  /** `client_id` of the OIDC client this app signs users in with. */
   clientId: string;
   /**
    * Organization realm the client lives in, or the pool id when the app
@@ -15,8 +12,7 @@ export interface ContainerAppAuthStatus {
   realm: string;
   /**
    * The `UserPool` the app signs in through; absent for the organization
-   * realm. Its client is the app's owned `UserPoolClient`, not a Keycloak
-   * client of the platform.
+   * realm.
    */
   userPool?: string | null | undefined;
 }

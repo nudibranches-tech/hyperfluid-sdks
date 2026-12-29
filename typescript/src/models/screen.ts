@@ -8,10 +8,7 @@ import {
   decodeString,
 } from "../decode.js";
 import { type ScreenState, ScreenStateSerializer } from "./screenState.js";
-/**
- * A page of the product with its states (`s<n>`, shown S-n). The fields after `actions` came with
- * ADR-0060 D14: each is skipped when empty, so a v1 Screen keeps its hash and its approvals.
- */
+/** A page of the product with its states (`s<n>`, shown S-n). */
 export interface Screen {
   /** `create`, `update` or a transition of the entity. */
   actions?: string[] | undefined;

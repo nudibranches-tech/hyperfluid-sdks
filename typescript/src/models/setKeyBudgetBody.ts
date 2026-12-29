@@ -2,13 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SpendWindow, SpendWindowSerializer } from "./spendWindow.js";
-/**
- * Set one ceiling on one API key.
- *
- * Organization-wide ceilings are deliberately NOT settable here: they bound
- * the platform's exposure and are the cockpit's to set. An org admin
- * allocates inside what was sold.
- */
+/** Set one ceiling on one API key. */
 export interface SetKeyBudgetBody {
   apiKeyId: string;
   /** Whole credits, as a human types them. */

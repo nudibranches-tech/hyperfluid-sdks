@@ -13,6 +13,14 @@ import {
   ArchiveImportRequestSerializer,
 } from "../models/archiveImportRequest.js";
 import {
+  type ArchivePartUrls,
+  ArchivePartUrlsSerializer,
+} from "../models/archivePartUrls.js";
+import {
+  type ArchiveTransitInfo,
+  ArchiveTransitInfoSerializer,
+} from "../models/archiveTransitInfo.js";
+import {
   type BucketArchiveOperation,
   BucketArchiveOperationSerializer,
 } from "../models/bucketArchiveOperation.js";
@@ -69,9 +77,18 @@ import {
   type SetBucketVersioningRequest,
   SetBucketVersioningRequestSerializer,
 } from "../models/setBucketVersioningRequest.js";
+import {
+  type SignArchivePartUrlsRequest,
+  SignArchivePartUrlsRequestSerializer,
+} from "../models/signArchivePartUrlsRequest.js";
+import {
+  type TransferObjectsRequest,
+  TransferObjectsRequestSerializer,
+} from "../models/transferObjectsRequest.js";
 import { decodeList, decodePath } from "../decode.js";
 import { BucketsArchiveOperations } from "./bucketsArchiveOperations.js";
 import { BucketsObjects } from "./bucketsObjects.js";
+import { BucketsTags } from "./bucketsTags.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -85,6 +102,17 @@ export interface BucketsListOptions {
   name?: string | undefined;
 }
 
+/** The query and header parameters of `delete`. */
+export interface BucketsDeleteOptions {
+  /**
+   * Also delete everything the bucket holds: every object, previous
+   * version, delete marker and unfinished upload. Without it, the bucket is
+   * deleted only when it is empty. A bucket under Object Lock is never
+   * emptied, whatever this says.
+   */
+  deleteContents?: boolean | undefined;
+}
+
 /**
  * The buckets operations, reached through the client's `buckets`, or on their own
  * from `createHyperfluidContext(options)`, which bundles no other API.
@@ -92,6 +120,7 @@ export interface BucketsListOptions {
 export class Buckets {
   private _archiveOperations?: BucketsArchiveOperations;
   private _objects?: BucketsObjects;
+  private _tags?: BucketsTags;
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The archive operations operations. */
@@ -104,6 +133,12 @@ export class Buckets {
   public get objects(): BucketsObjects {
     this._objects ??= new BucketsObjects(this.requestCtx);
     return this._objects;
+  }
+
+  /** The tags operations. */
+  public get tags(): BucketsTags {
+    this._tags ??= new BucketsTags(this.requestCtx);
+    return this._tags;
   }
 
   /** `GET /api/v1/harbors/{harbor_id}/buckets`. */
@@ -159,6 +194,7 @@ export class Buckets {
   public delete(
     harborId: string,
     bucketName: string,
+    options?: BucketsDeleteOptions,
     requestOptions?: RequestOptions
   ): APIPromise<void> {
     const request = new HyperfluidRequest(
@@ -168,6 +204,7 @@ export class Buckets {
 
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     request.setPathParam("bucket_name", bucketName);
+    request.setQueryParam("delete_contents", options?.deleteContents);
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
@@ -273,6 +310,31 @@ export class Buckets {
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
+  /**
+   * Sign parts of a transit upload again. A part URL lives 15
+   * minutes, so an upload that lasts longer asks for the next ones as it goes:
+   * the caller is authorized anew each time, on their own open reservation, and
+   * every URL still signs the length the size declared at prepare gives it.
+   */
+  public archiveImportPartUrls(
+    harborId: string,
+    bucketName: string,
+    signArchivePartUrlsRequest: SignArchivePartUrlsRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<ArchivePartUrls> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/part-urls"
+    );
+
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setPathParam("bucket_name", bucketName);
+    request.setBody(
+      SignArchivePartUrlsRequestSerializer.serialize(signArchivePartUrlsRequest)
+    );
+    return request.send(this.requestCtx, ArchivePartUrlsSerializer.parse, requestOptions);
+  }
+
   /** `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare`. */
   public archiveImportPrepare(
     harborId: string,
@@ -298,16 +360,53 @@ export class Buckets {
   }
 
   /**
-   * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned
-   * identity (`PlatformS3Consumer::BucketCredentialsReveal`) holding the full
-   * data-plane verb set on this ONE bucket, in place of the harbor-wide RGW
-   * tenant-owner key this replaced. Requires `bucket:credentials_read` (Owner
-   * tier) — deliberately stricter than `bucket:read`, which only gates
-   * metadata.
+   * Release a transit upload reservation whose upload or import failed, by the
+   * `upload_operation_id` prepare returned: the creator's slot is free at once
+   * rather than two hours later, and what was uploaded is removed.
+   */
+  public deleteArchiveImportUpload(
+    harborId: string,
+    bucketName: string,
+    uploadOperationId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/uploads/{upload_operation_id}"
+    );
+
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setPathParam("bucket_name", bucketName);
+    request.setStyledPathParam("upload_operation_id", uploadOperationId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit`. */
+  public archiveTransit(
+    harborId: string,
+    bucketName: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<ArchiveTransitInfo> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit"
+    );
+
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setPathParam("bucket_name", bucketName);
+    return request.send(
+      this.requestCtx,
+      ArchiveTransitInfoSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /**
+   * Returns an S3 key that reads and writes this one bucket. Requires
+   * `bucket:credentials_read` (Owner tier), not only `bucket:read`.
    *
-   * Idempotent, like the static secret it replaces: the identity and its key
-   * are ensured, not recreated, so a repeat call returns the SAME credential
-   * until it is rotated or revoked.
+   * Idempotent: a repeat call returns the same credential until it is rotated or
+   * revoked.
    */
   public listCredentials(
     harborId: string,
@@ -449,25 +548,26 @@ export class Buckets {
     );
   }
 
-  /**
-   * Removes the bucket's tags. With the zone's tagging available the tag set
-   * is emptied; with it unavailable (a create-time tag set the zone refused)
-   * the setting is removed altogether, so the bucket's other changes stop
-   * waiting on it.
-   */
-  public deleteTags(
+  /** `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers`. */
+  public createObjectTransfer(
     harborId: string,
     bucketName: string,
+    transferObjectsRequest: TransferObjectsRequest,
     requestOptions?: RequestOptions
-  ): APIPromise<void> {
+  ): APIPromise<BucketArchiveOperation> {
     const request = new HyperfluidRequest(
-      "DELETE",
-      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags"
+      "POST",
+      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers"
     );
 
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     request.setPathParam("bucket_name", bucketName);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+    request.setBody(TransferObjectsRequestSerializer.serialize(transferObjectsRequest));
+    return request.send(
+      this.requestCtx,
+      BucketArchiveOperationSerializer.parse,
+      requestOptions
+    );
   }
 
   /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning`. */

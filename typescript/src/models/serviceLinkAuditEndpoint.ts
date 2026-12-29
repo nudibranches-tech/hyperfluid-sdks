@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
  * One end of an audited service link: the kind as its wire string, the name,
- * and the UID of the live object the console authorised (`None` for the kinds
+ * and the UID of the live object the console authorised (absent for the kinds
  * whose objects the console does not pin).
  */
 export interface ServiceLinkAuditEndpoint {

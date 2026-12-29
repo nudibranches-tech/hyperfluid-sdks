@@ -1,12 +1,13 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** What a principal did to a virtual machine's configuration (ADR-0079). */
+/** What a principal did to a virtual machine's configuration. */
 export const VirtualMachineChangeAction = {
   HardwareStaged: "hardware_staged",
   LayoutStaged: "layout_staged",
   RestartRequested: "restart_requested",
   PendingChangesDiscarded: "pending_changes_discarded",
   RootDiskReleased: "root_disk_released",
+  DesktopChannelsOptedOut: "desktop_channels_opted_out",
 } as const;
 export type VirtualMachineChangeAction =
   (typeof VirtualMachineChangeAction)[keyof typeof VirtualMachineChangeAction];

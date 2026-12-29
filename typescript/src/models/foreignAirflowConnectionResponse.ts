@@ -5,7 +5,7 @@ import {
   type ForeignConnectionReachability,
   ForeignConnectionReachabilitySerializer,
 } from "./foreignConnectionReachability.js";
-/** One foreign row: exactly what the operator publishes (D8), plus the verdict. */
+/** One foreign row: exactly what the platform publishes, plus the verdict. */
 export interface ForeignAirflowConnectionResponse {
   connId: string;
   connType: string;

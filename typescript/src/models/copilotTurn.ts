@@ -3,8 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
  * One prior exchange, replayed to the model so iteration has context
- * ("add the same for 2025") without the client resending full widgets
- * (issue #2955).
+ * ("add the same for 2025") without the client resending full widgets.
  */
 export interface CopilotTurn {
   content: string;

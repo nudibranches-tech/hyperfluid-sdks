@@ -19,7 +19,7 @@ import {
 export interface AuditLogPageListAuditLogItem {
   data: AuditLogPageListAuditLogItemDataItem[];
   hasMore: boolean;
-  /** Pass back as `cursor` for the next page; `None` on the last page. */
+  /** Pass back as `cursor` for the next page; absent on the last page. */
   nextCursor?: string | null | undefined;
   /**
    * Earliest instant the read covered: the caller's `from`, or the default window's start.

@@ -2,8 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeList, decodeObject, decodeString } from "../decode.js";
 /**
- * An approver approved a request for less than was asked (ADR-0077 cycle 2,
- * D-C2-3). The value now applied is the narrower one; the approvals given for
+ * An approver approved a request for less than was asked. The value now applied is the narrower one; the approvals given for
  * the wider ask stopped counting and moved to the record of invalidated
  * approvals, and the narrowing approver's is the first for the narrower value.
  * The approver's comment is free text and is not copied here.

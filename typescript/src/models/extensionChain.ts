@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject } from "../decode.js";
 /**
  * How many times the slot was lengthened and for how long in all, inside the
- * window the extension cap counts (D-C2-8).
+ * window the extension cap counts.
  */
 export interface ExtensionChain {
   count: number;

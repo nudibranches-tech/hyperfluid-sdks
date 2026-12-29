@@ -5,7 +5,7 @@ import { decodeObject, decodeString } from "../decode.js";
 export interface RestartVirtualMachineResponse {
   /**
    * The token written to `spec.restartRequest`. The restart is handled
-   * once the operator stamps it on the virtual machine it runs.
+   * once the platform stamps it on the virtual machine it runs.
    */
   restartRequest: string;
 }

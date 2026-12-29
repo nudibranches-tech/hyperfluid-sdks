@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * How a desktop is reached, or was: a new start is always Bluewarp
- * (ADR-0097).
- */
+/** How a desktop is reached, or was: a new start is always Bluewarp. */
 export const DesktopTransport = {
   Bluewarp: "bluewarp",
   Rdp: "rdp",

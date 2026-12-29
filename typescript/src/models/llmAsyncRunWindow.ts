@@ -1,6 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/** When a job's items may run: any time, or only inside the off-peak windows (ADR-0084). */
+/** When a job's items may run: any time, or only inside the off-peak windows. */
 export const LlmAsyncRunWindow = {
   Any: "any",
   OffPeak: "off_peak",

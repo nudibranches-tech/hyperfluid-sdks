@@ -25,7 +25,7 @@ export interface UserPoolClientStatus {
    * `issuer` (Confidential and Machine only).
    */
   secretName?: string | null | undefined;
-  /** The `ROTATE_SECRET_ANNOTATION` value the current secret answers. */
+  /** The last rotation request the current secret answers. */
   secretRotation?: string | null | undefined;
 }
 

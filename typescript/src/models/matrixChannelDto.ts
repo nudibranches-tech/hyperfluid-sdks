@@ -4,7 +4,7 @@ import { decodeObject, decodeString } from "../decode.js";
 /** The bot and room of a Matrix channel. */
 export interface MatrixChannelDto {
   botId: string;
-  /** The bot's display name, `None` for a bot that no longer exists. */
+  /** The bot's display name, absent for a bot that no longer exists. */
   botName?: string | null | undefined;
   /** The room id the alerts are posted to. */
   roomId: string;

@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * The detector that produced a verdict. The wire names are the `rule` column
- * and what OPA reports in `agent_verdicts[<subject>].rule`.
- */
+/** The detector that produced a verdict. */
 export const VerdictRule = {
   LoopingAgent: "looping_agent",
   CatalogueSweep: "catalogue_sweep",

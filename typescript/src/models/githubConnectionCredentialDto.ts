@@ -22,12 +22,6 @@ export interface GithubConnectionCredentialDtoGithubApp
  * Credential payload for a new `GithubConnection`. Stored as an org-scoped
  * user-secret in the platform secret store; never returned by any read
  * endpoint.
- *
- * Deliberately **not** `Serialize` (nothing serializes an inbound credential —
- * the stored document is built from the domain type) and its [`fmt::Debug`] is
- * hand-written to redact the secret material: a derived `Debug` puts the raw
- * PAT or App private key one `{:?}` — an axum rejection log, a `dbg!`, a
- * `tracing` field — away from the log pipeline.
  */
 export type GithubConnectionCredentialDto =
   | GithubConnectionCredentialDtoPat

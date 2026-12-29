@@ -17,6 +17,12 @@ export interface PoolUser {
   emailVerified: boolean;
   enabled: boolean;
   firstName?: string | null | undefined;
+  /**
+   * Whether the user has a password credential. Only set when a single
+   * user is read; absent from list results, which would need one extra
+   * call per user.
+   */
+  hasPassword?: boolean | null | undefined;
   id: string;
   lastName?: string | null | undefined;
 }
@@ -33,6 +39,7 @@ export const PoolUserSerializer = {
         "email_verified",
         "enabled",
         "first_name",
+        "has_password",
         "id",
         "last_name",
       ]),
@@ -56,6 +63,10 @@ export const PoolUserSerializer = {
         json["first_name"] != null
           ? decodeString(json["first_name"], path, "first_name")
           : json["first_name"],
+      hasPassword:
+        json["has_password"] != null
+          ? decodeBoolean(json["has_password"], path, "has_password")
+          : json["has_password"],
       id: decodeString(json["id"], path, "id"),
       lastName:
         json["last_name"] != null
@@ -73,6 +84,7 @@ export const PoolUserSerializer = {
         "emailVerified",
         "enabled",
         "firstName",
+        "hasPassword",
         "id",
         "lastName",
       ]),
@@ -82,6 +94,7 @@ export const PoolUserSerializer = {
       email_verified: value.emailVerified,
       enabled: value.enabled,
       first_name: value.firstName,
+      has_password: value.hasPassword,
       id: value.id,
       last_name: value.lastName,
     };

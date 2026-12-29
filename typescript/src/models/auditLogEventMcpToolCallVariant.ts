@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type McpToolCallLog, McpToolCallLogSerializer } from "./mcpToolCallLog.js";
-/** An agent called a tool on the organization's MCP server (ADR-0086). */
+/** An agent called a tool on the organization's MCP server. */
 export interface AuditLogEventMcpToolCallVariant {
   data: McpToolCallLog;
   type: "mcp_tool_call";

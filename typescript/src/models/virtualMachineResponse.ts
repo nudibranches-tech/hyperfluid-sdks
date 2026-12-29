@@ -30,6 +30,11 @@ import {
   type VirtualMachineNetworkResponse,
   VirtualMachineNetworkResponseSerializer,
 } from "./virtualMachineNetworkResponse.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
+import {
+  type WorkloadEgressStatus,
+  WorkloadEgressStatusSerializer,
+} from "./workloadEgressStatus.js";
 import {
   type WorkloadPlacementView,
   WorkloadPlacementViewSerializer,
@@ -38,9 +43,8 @@ import {
 export interface VirtualMachineResponse {
   applied?: VirtualMachineAppliedDto | null | undefined;
   /**
-   * The volume the virtual machine asks to boot from instead of its root
-   * disk (`spec.bootDisk`, ADR-0079 D6), applied at the next restart. Set
-   * by the single-VM read only; absent means the root disk.
+   * The volume the virtual machine asks to boot from instead of its root disk (`spec.bootDisk`),
+   * applied at the next restart. Set by the single-VM read only; absent means the root disk.
    */
   bootDisk?: string | null | undefined;
   /**
@@ -51,8 +55,8 @@ export interface VirtualMachineResponse {
   bootOrder?: string[] | null | undefined;
   /**
    * Observed guest capabilities: which consoles are attached, whether the
-   * guest agent is connected, and the guest OS when it reports one. `None`
-   * until the operator has seen a `VirtualMachineInstance`.
+   * guest agent is connected, and the guest OS when it reports one. Absent
+   * until the platform has seen a `VirtualMachineInstance`.
    */
   capabilities?: unknown | undefined;
   conditions?: unknown | undefined;
@@ -62,10 +66,12 @@ export interface VirtualMachineResponse {
   desktop?: VirtualMachineDesktopResponse | null | undefined;
   disk: string;
   /**
-   * The volumes attached as extra disks, in the order the operator reports
+   * The volumes attached as extra disks, in the order the platform reports
    * them. Always present: a VM with no data disk has an empty list.
    */
   disks: VirtualMachineDiskDto[];
+  egress?: WorkloadEgress | null | undefined;
+  egressStatus?: WorkloadEgressStatus | null | undefined;
   harborId: string;
   id: string;
   imageKey: string;
@@ -95,10 +101,9 @@ export interface VirtualMachineResponse {
   phase?: string | null | undefined;
   placement?: WorkloadPlacementView | null | undefined;
   /**
-   * Whether the owner turned port forwarding on for this VM
-   * (`spec.portForward`, ADR-0062), as the operator last reported it.
-   * Tunnels open only while the platform's rules allow them too. Absent
-   * (an older console) reads as off.
+   * Whether the owner turned port forwarding on for this VM (`spec.portForward`), as the
+   * platform last reported it. Tunnels open only while the platform's rules allow them too.
+   * Absent reads as off.
    */
   portForward?: boolean | undefined;
   /**
@@ -111,9 +116,8 @@ export interface VirtualMachineResponse {
    */
   portForwardAllowed?: boolean | undefined;
   /**
-   * Whether the root disk was handed over to a volume
-   * (`spec.rootDisk.released`, ADR-0079 D7). Set by the single-VM read
-   * only; absent means the virtual machine still owns its root disk.
+   * Whether the root disk was handed over to a volume (`spec.rootDisk.released`). Set by the
+   * single-VM read only; absent means the virtual machine still owns its root disk.
    */
   rootDiskReleased?: boolean | null | undefined;
   running: boolean;
@@ -148,6 +152,8 @@ export const VirtualMachineResponseSerializer = {
         "desktop",
         "disk",
         "disks",
+        "egress",
+        "egress_status",
         "harbor_id",
         "id",
         "image_key",
@@ -214,6 +220,17 @@ export const VirtualMachineResponseSerializer = {
       disks: decodeList(json["disks"], path, "disks", (item: any, p: string, i: number) =>
         VirtualMachineDiskDtoSerializer.parse(item, decodePath(p, i))
       ),
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
+      egressStatus:
+        json["egress_status"] != null
+          ? WorkloadEgressStatusSerializer.parse(
+              json["egress_status"],
+              decodePath(path, "egress_status")
+            )
+          : json["egress_status"],
       harborId: decodeString(json["harbor_id"], path, "harbor_id"),
       id: decodeString(json["id"], path, "id"),
       imageKey: decodeString(json["image_key"], path, "image_key"),
@@ -312,6 +329,8 @@ export const VirtualMachineResponseSerializer = {
         "desktop",
         "disk",
         "disks",
+        "egress",
+        "egressStatus",
         "harborId",
         "id",
         "imageKey",
@@ -358,6 +377,14 @@ export const VirtualMachineResponseSerializer = {
       disks: value.disks.map((item: any) =>
         VirtualMachineDiskDtoSerializer.serialize(item)
       ),
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
+      egress_status:
+        value.egressStatus != null
+          ? WorkloadEgressStatusSerializer.serialize(value.egressStatus)
+          : value.egressStatus,
       harbor_id: value.harborId,
       id: value.id,
       image_key: value.imageKey,

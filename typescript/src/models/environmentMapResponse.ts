@@ -11,7 +11,8 @@ import {
 } from "./serviceLinkResponse.js";
 /**
  * The whole environment map for a harbor: nodes (services) + edges (links),
- * built from a single SQL query.
+ * built from a single SQL query. Only the services the caller may read are
+ * listed, and only the links with an end among them.
  */
 export interface EnvironmentMapResponse {
   links: ServiceLinkResponse[];

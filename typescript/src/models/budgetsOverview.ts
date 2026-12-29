@@ -18,7 +18,7 @@ import { type ScopeBudget, ScopeBudgetSerializer } from "./scopeBudget.js";
 export interface BudgetsOverview {
   /** The class the organization gets on a model whose policy does not list it. */
   defaultClass: string;
-  /** Month budgets are enforced (D7). Month limits are listed either way. */
+  /** Month budgets are enforced. Month limits are listed either way. */
   enforceMonthly: boolean;
   models: ModelServiceClass[];
   /** First instant of the next calendar month. */

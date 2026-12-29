@@ -49,7 +49,7 @@ export interface InstructionEntry {
    */
   fromRun?: string | null | undefined;
   /**
-   * The kept instruction (W4-E1); absent for one given before instructions were kept, or for a
+   * The kept instruction; absent for one given before instructions were kept, or for a
    * run started without one.
    */
   id?: string | null | undefined;

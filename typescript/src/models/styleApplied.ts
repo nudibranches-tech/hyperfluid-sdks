@@ -13,7 +13,7 @@ import { type ChangeRef, ChangeRefSerializer } from "./changeRef.js";
  * of the same version (200, `created: false`).
  */
 export interface StyleApplied {
-  /** The Build queued for the Change's head; `None` for an open Change that already had one. */
+  /** The Build queued for the Change's head; absent for an open Change that already had one. */
   buildId?: string | null | undefined;
   change: ChangeRef;
   created: boolean;

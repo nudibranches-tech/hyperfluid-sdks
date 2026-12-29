@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
- * The environment's shared work volume (ADR-0050 §2). Omitted fields resolve
+ * The environment's shared work volume. Omitted fields resolve
  * to the platform defaults.
  */
 export interface NextflowStorageRequest {
@@ -17,13 +17,11 @@ export interface NextflowStorageRequest {
    */
   storageClassName?: string | null | undefined;
   /**
-   * Volume backend (a `VolumeBackend` id, from
-   * `GET /organizations/{id}/volume-backends?product=NextflowWork`) for the
-   * work volume, which needs `ReadWriteMany`. Omitted, the platform
-   * resolves the default at reconcile time and nothing is stored. Mutually
-   * exclusive with `storage_class_name`; `403` when the backend is not
-   * granted to the environment, `422` when it is not ready or is not
-   * `ReadWriteMany`. Never returned: reads show the effective backend.
+   * Volume backend (a `VolumeBackend` id, from `GET
+   * /organizations/{id}/volume-backends?product=NextflowWork`) for the work volume, which needs
+   * `ReadWriteMany`. Omitted, the platform chooses the default. Mutually exclusive with
+   * `storage_class_name`; `403` when the backend is not granted to the environment, `422` when
+   * it is not ready or is not `ReadWriteMany`. Never returned: reads show the effective backend.
    */
   volumeBackend?: string | null | undefined;
 }

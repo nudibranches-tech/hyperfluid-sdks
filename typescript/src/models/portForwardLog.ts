@@ -11,17 +11,13 @@ import {
   PortForwardPrincipalKindSerializer,
 } from "./portForwardPrincipalKind.js";
 /**
- * Audit payload for one row of a port-forward session (ADR-0062). The actor
- * is the enclosing request's `oauth_id` (the caller's Keycloak subject).
- *
- * The bytes relayed are never captured, only counted. `invocation_id` and
- * `user_agent` come from the client and are untrusted: grouping and display
- * only.
+ * Audit payload for one row of a port-forward session. The actor is the enclosing
+ * request's `oauth_id`.
  */
 export interface PortForwardLog {
   bytesFromGuest?: number | null | undefined;
   bytesToGuest?: number | null | undefined;
-  /** The service account's Keycloak client id, for a service account. */
+  /** The service account's client id, for a service account. */
   clientId?: string | null | undefined;
   containerPort: number;
   /** `active` (so far) and `closed`. */

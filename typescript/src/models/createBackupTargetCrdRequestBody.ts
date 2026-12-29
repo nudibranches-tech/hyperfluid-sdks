@@ -14,7 +14,7 @@ import {
 } from "./backupTargetSourceRequest.js";
 
 export interface CreateBackupTargetCrdRequestBody {
-  /** Optional description (DB-only, not stored in CRD) */
+  /** Optional description */
   description?: string | null | undefined;
   /**
    * Skip TLS certificate verification when probing the S3 endpoint.
@@ -31,7 +31,7 @@ export interface CreateBackupTargetCrdRequestBody {
    */
   retentionDays?: number | null | undefined;
   source: BackupTargetSourceRequest;
-  /** User-defined tags (DB-only, not stored in CRD) */
+  /** User-defined tags */
   tags?: string[] | undefined;
 }
 

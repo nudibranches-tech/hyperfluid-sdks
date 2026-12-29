@@ -1,22 +1,14 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeList, decodeObject, decodeString } from "../decode.js";
+import { decodeObject, decodePath } from "../decode.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 /**
- * Partial update of a workstation's egress network settings. Every field is
- * optional; only present fields are applied to the CR `spec.network`.
+ * Update of a workstation's egress settings: the egress lists of its
+ * environment attached to it. `egress` absent leaves them
+ * unchanged; present replaces them (an empty list detaches every list).
  */
 export interface UpdateDevWorkstationNetworkRequest {
-  /**
-   * Replaces the workstation's referenced `EgressAllowlist` names when
-   * present. Each must exist in the workstation's harbor namespace.
-   */
-  allowlists?: string[] | null | undefined;
-  /** Egress allow-list profile: `default` | `restricted` | `extended`. */
-  egressProfile?: string | null | undefined;
-  /** Replaces the workstation's extra FQDNs when present. */
-  extraFqdns?: string[] | null | undefined;
-  /** Replaces the workstation's selected managed LLM providers when present. */
-  llmProviders?: string[] | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
 }
 
 /** Converts `UpdateDevWorkstationNetworkRequest` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -24,58 +16,21 @@ export const UpdateDevWorkstationNetworkRequestSerializer = {
   parse(json: any, path = "$"): UpdateDevWorkstationNetworkRequest {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, [
-        "allowlists",
-        "egress_profile",
-        "extra_fqdns",
-        "llm_providers",
-      ]),
-      allowlists:
-        json["allowlists"] != null
-          ? decodeList(
-              json["allowlists"],
-              path,
-              "allowlists",
-              (item: any, p: string, i: number) => decodeString(item, p, i)
-            )
-          : json["allowlists"],
-      egressProfile:
-        json["egress_profile"] != null
-          ? decodeString(json["egress_profile"], path, "egress_profile")
-          : json["egress_profile"],
-      extraFqdns:
-        json["extra_fqdns"] != null
-          ? decodeList(
-              json["extra_fqdns"],
-              path,
-              "extra_fqdns",
-              (item: any, p: string, i: number) => decodeString(item, p, i)
-            )
-          : json["extra_fqdns"],
-      llmProviders:
-        json["llm_providers"] != null
-          ? decodeList(
-              json["llm_providers"],
-              path,
-              "llm_providers",
-              (item: any, p: string, i: number) => decodeString(item, p, i)
-            )
-          : json["llm_providers"],
+      ...extraProperties(json, ["egress"]),
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
     };
   },
 
   serialize(value: UpdateDevWorkstationNetworkRequest): any {
     return {
-      ...extraProperties(value, [
-        "allowlists",
-        "egressProfile",
-        "extraFqdns",
-        "llmProviders",
-      ]),
-      allowlists: value.allowlists,
-      egress_profile: value.egressProfile,
-      extra_fqdns: value.extraFqdns,
-      llm_providers: value.llmProviders,
+      ...extraProperties(value, ["egress"]),
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
     };
   },
 };

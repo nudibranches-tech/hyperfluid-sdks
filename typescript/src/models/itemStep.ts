@@ -11,7 +11,7 @@ import { type ChangeLine, ChangeLineSerializer } from "./changeLine.js";
 import { type DeltaOp, DeltaOpSerializer } from "./deltaOp.js";
 /**
  * One step of an item's history: the Spec version that added, rewrote or removed it, the Change
- * that made that version, who applied it and when (UX revision P1-2).
+ * that made that version, who applied it and when.
  */
 export interface ItemStep {
   at: Date;

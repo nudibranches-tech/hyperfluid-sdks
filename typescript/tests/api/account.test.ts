@@ -14,6 +14,38 @@ test("account.retrieve", async () => {
   assert.deepEqual(requests, ["GET /api/v1/users/me/account"]);
 });
 
+test("account.list_users_connected_apps", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '[{"id":"hfctl","sessions":[{"current":true,"id":"sample","last_access_at":"2023-12-31T23:59:59.999-05:30","started_at":"2023-12-31T23:59:59.999-05:30"}]}]',
+  });
+  await client.account.listUsersConnectedApps();
+  assert.deepEqual(requests, ["GET /api/v1/users/me/connected-apps"]);
+});
+
+test("account.disconnect_my_app", async () => {
+  const { client, requests } = mock({
+    status: 204,
+    contentType: null,
+    body: "",
+  });
+  await client.account.disconnectMyApp("app_id");
+  assert.deepEqual(requests, ["DELETE /api/v1/users/me/connected-apps/app_id"]);
+});
+
+test("account.delete_user_connected_app_session", async () => {
+  const { client, requests } = mock({
+    status: 204,
+    contentType: null,
+    body: "",
+  });
+  await client.account.deleteUserConnectedAppSession("app_id", "session_id");
+  assert.deepEqual(requests, [
+    "DELETE /api/v1/users/me/connected-apps/app_id/sessions/session_id",
+  ]);
+});
+
 test("account.unlink_my_identity_provider", async () => {
   const { client, requests } = mock({
     status: 204,

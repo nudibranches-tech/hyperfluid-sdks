@@ -18,7 +18,7 @@ export interface DevWorkstationAuditStatus {
   previewPosture: PreviewPosture | (string & {});
   /** Is anything at all being recorded on this workstation? */
   recording: boolean;
-  /** Days a record is kept. `None` when nothing is being recorded. */
+  /** Days a record is kept. Absent when nothing is being recorded. */
   retentionDays?: number | null | undefined;
   /** Command lines submitted in a terminal are recorded. */
   terminalCommandsRecorded: boolean;

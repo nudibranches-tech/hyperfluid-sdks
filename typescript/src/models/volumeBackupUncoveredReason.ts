@@ -2,7 +2,7 @@
 import { decodeString } from "../decode.js";
 /**
  * Why a volume is not backed up, in the tenant's terms: every reason the platform has to fix
- * is `PausedByPlatform`, so no operator detail (classes, repositories) leaks.
+ * is `PausedByPlatform`.
  */
 export const VolumeBackupUncoveredReason = {
   NotEnabled: "NotEnabled",

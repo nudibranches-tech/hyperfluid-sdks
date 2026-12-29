@@ -1,8 +1,9 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * A capability of a Bluewarp session. Increment 1 signs `view` and
- * `control`; the four channel grants are reserved and refused by the signer.
+ * A capability of a Bluewarp session (Bluewarp's grant names). `view`, `control` and the
+ * clipboard, file, `audio_out`, `audio_in`, `display_resize` and drive grants can be given; `usb`
+ * is listed and cannot be given yet.
  */
 export const BluewarpGrant = {
   View: "view",
@@ -11,6 +12,12 @@ export const BluewarpGrant = {
   ClipboardFromHost: "clipboard_from_host",
   FileToHost: "file_to_host",
   FileFromHost: "file_from_host",
+  AudioOut: "audio_out",
+  AudioIn: "audio_in",
+  DisplayResize: "display_resize",
+  DriveToHost: "drive_to_host",
+  DriveFromHost: "drive_from_host",
+  Usb: "usb",
 } as const;
 export type BluewarpGrant = (typeof BluewarpGrant)[keyof typeof BluewarpGrant];
 

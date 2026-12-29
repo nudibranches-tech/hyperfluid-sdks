@@ -26,19 +26,19 @@ export interface IcebergOptimizeRun {
    * history list; read the run itself for it.
    */
   logOutput?: string | null | undefined;
-  /** Run-level outcome totals — see [`OptimizeRunMetrics`]. */
+  /** Run-level outcome totals — see `OptimizeRunMetrics`. */
   metrics?: unknown | undefined;
   namespace?: string | null | undefined;
   optimizeConfigId: string;
   /**
    * Pod that executed the run, as it reported itself. Scopes the log query;
-   * `None` means the run never got far enough to register.
+   * absent means the run never got far enough to register.
    */
   podName?: string | null | undefined;
   startedAt: Date;
   status: string;
   /**
-   * Per-table results — see [`OptimizeTableResult`]. Always `null` in the
+   * Per-table results — see `OptimizeTableResult`. Always `null` in the
    * history list; read the run itself for it.
    */
   tableResults?: unknown | undefined;

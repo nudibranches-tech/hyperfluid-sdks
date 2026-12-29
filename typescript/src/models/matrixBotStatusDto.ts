@@ -10,7 +10,7 @@ import {
 } from "../decode.js";
 import { type MatrixBotPhase, MatrixBotPhaseSerializer } from "./matrixBotPhase.js";
 import { type MatrixBotRoomDto, MatrixBotRoomDtoSerializer } from "./matrixBotRoomDto.js";
-/** What the operator reports about the bot's notifier, read live from its custom resource. */
+/** What the platform reports about the bot's notifier, read live from its custom resource. */
 export interface MatrixBotStatusDto {
   /** The Matrix device the bot lives on, once its first login completed. */
   deviceId?: string | null | undefined;

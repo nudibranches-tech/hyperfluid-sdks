@@ -13,10 +13,7 @@ import { type RedTeamProfile, RedTeamProfileSerializer } from "./redTeamProfile.
  * attributed to them, and it stops when they lose `red_team:manage`.
  */
 export interface CreateRedTeamScheduleRequest {
-  /**
-   * Agent invocations per run. Absent: the profile's default, resolved
-   * when each run is reconciled.
-   */
+  /** Agent invocations per run. Absent: the profile's default. */
   budget?: number | null | undefined;
   /**
    * Five fields (minute hour day-of-month month day-of-week, Sunday 0) or
@@ -24,9 +21,8 @@ export interface CreateRedTeamScheduleRequest {
    */
   cron: string;
   /**
-   * The model each run requests, one the `red_team_allowed_models` rule
-   * lists (checked now and at every fire). Absent: the platform default,
-   * resolved when each run is reconciled.
+   * The model each run requests, one the `red_team_allowed_models` rule lists (checked now and
+   * at every fire). Absent: the platform default.
    */
   model?: string | null | undefined;
   profile: RedTeamProfile;

@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-/** Condition of the import CR, as the operator last wrote it. */
+/** Condition of the import, as the platform last reported it. */
 export interface ManagedPostgresqlImportCondition {
   message: string;
   reason: string;

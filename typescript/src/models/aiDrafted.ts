@@ -1,7 +1,7 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
 /**
- * An item the Builder drafted for a person's instruction (ADR-0060 D13.3): still `proposed` (it
+ * An item the Builder drafted for a person's instruction: still `proposed` (it
  * waits for the person in the Change's proposal and is not in the branch yet), or `kept` (the
  * person kept it as the Builder wrote it; the mark goes once anyone rewrites the item).
  */

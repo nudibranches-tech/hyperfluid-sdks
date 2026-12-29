@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
-/** Per-widget result of a dashboard health check (issue #2961). */
+/** Per-widget result of a dashboard health check. */
 export interface WidgetHealth {
   /** The Trino validation error when `ok` is false. */
   error?: string | null | undefined;

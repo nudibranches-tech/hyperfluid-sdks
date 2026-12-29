@@ -1,13 +1,9 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-/**
- * Response for `POST /api/v1/data-docks/{data_dock_id}/catalogs`.
- *
- * Returned immediately after the `TrinoCatalog` CRD is applied.
- */
+/** Response for `POST /api/v1/data-docks/{data_dock_id}/catalogs`. */
 export interface CreateDataDockCatalogResponse {
-  /** Name of the `TrinoCatalog` CR that was created. */
+  /** Name of the catalog that was created. */
   catalogName: string;
   /** Slug of the DataDock that owns the catalog. */
   dataDockSlug: string;

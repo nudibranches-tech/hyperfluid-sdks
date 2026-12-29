@@ -210,12 +210,6 @@ export class MonitoringBifrost {
   /**
    * Get Bifrost data-consumption top-N breakdown by table, principal,
    * protocol, or sensitivity tier.
-   *
-   * `dimension=tier` is NOT a LogsQL grouping (Bifrost events carry no
-   * sensitivity tier — classification lives in Console/Vauban, not Bifrost):
-   * this handler runs the `table` grouping and joins each table's tier from
-   * `table_classifications_service` at read time (ADR-0022), bucketing any
-   * table with no classification row as `"unclassified"` — never fabricated.
    */
   public retrieveTop(
     organizationId: string,

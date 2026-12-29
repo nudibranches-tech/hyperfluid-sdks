@@ -6,7 +6,7 @@ import {
   NetworkEdgeAuditLogSerializer,
 } from "./networkEdgeAuditLog.js";
 /**
- * A principal cut an edge of the network map (#5723): the declaration that
+ * A principal cut an edge of the network map: the declaration that
  * allowed the path now revokes it.
  */
 export interface AuditLogEventNetworkEdgeCutVariant {

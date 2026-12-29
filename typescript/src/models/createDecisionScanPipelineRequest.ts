@@ -32,7 +32,7 @@ export interface CreateDecisionScanPipelineRequest {
   sampleRows?: number | null | undefined;
   sensitivity?: DecideSensitivity | null | undefined;
   source: MetadataStorageConfig;
-  /** Per-model gateway URL, as in [`DecideStepConfig::url`]. */
+  /** Per-model gateway URL, as in `url`. */
   url: string;
 }
 

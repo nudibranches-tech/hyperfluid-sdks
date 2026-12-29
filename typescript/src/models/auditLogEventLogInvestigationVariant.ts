@@ -5,7 +5,7 @@ import {
   type LogInvestigationLog,
   LogInvestigationLogSerializer,
 } from "./logInvestigationLog.js";
-/** A log investigation run was started, ended, deleted or purged, or called the model (ADR-0080). Ids and counts only. */
+/** A log investigation run was started, ended, deleted or purged, or called the model. Ids and counts only. */
 export interface AuditLogEventLogInvestigationVariant {
   data: LogInvestigationLog;
   type: "log_investigation";

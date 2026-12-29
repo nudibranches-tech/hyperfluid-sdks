@@ -1,8 +1,16 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 /** Pipeline metadata configuration (common to all pipeline types) */
 export interface PipelineMetadata {
+  egress?: WorkloadEgress | null | undefined;
   /**
    * Whether the pipeline is enabled. A disabled pipeline is created
    * suspended and runs nothing until it is resumed.
@@ -13,28 +21,17 @@ export interface PipelineMetadata {
    * namespace.
    */
   harborId: string;
-  /**
-   * Wall-clock budget for one run, in minutes (1..=1440).
-   *
-   * Omit it — the default — to let the run's budget follow its own cadence:
-   * three times the schedule's interval, clamped into 15 minutes ..= 6 hours.
-   * Set it for the run that genuinely needs longer than its cadence suggests,
-   * such as a bulk ingest on a tight polling schedule.
-   */
+  /** Wall-clock budget for one run, in minutes (1..=1440). */
   maxDurationMinutes?: number | null | undefined;
   /** Pipeline name */
   name: string;
   /** Organization ID */
   organizationId: string;
-  /** Organization slug (used for Keycloak realm) */
+  /** Organization slug. */
   organizationSlug: string;
   /**
-   * Cron expression (5-field) or "one_off" for a one-time run.
-   *
-   * Omit it to get the pipeline type's own default cadence — every ten
-   * minutes for most, every six hours for the context enricher — which is
-   * the value each of them used to apply. Send `"one_off"` explicitly to ask
-   * for a single run.
+   * Cron expression (5-field), "one_off" for a one-time run, or "manual" for
+   * a pipeline that only runs when a run is asked for.
    */
   schedule?: string | null | undefined;
   /**
@@ -50,6 +47,7 @@ export const PipelineMetadataSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "egress",
         "enabled",
         "harbor_id",
         "max_duration_minutes",
@@ -59,6 +57,10 @@ export const PipelineMetadataSerializer = {
         "schedule",
         "trigger_immediate_run",
       ]),
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       enabled:
         json["enabled"] != null
           ? decodeBoolean(json["enabled"], path, "enabled")
@@ -89,6 +91,7 @@ export const PipelineMetadataSerializer = {
   serialize(value: PipelineMetadata): any {
     return {
       ...extraProperties(value, [
+        "egress",
         "enabled",
         "harborId",
         "maxDurationMinutes",
@@ -98,6 +101,10 @@ export const PipelineMetadataSerializer = {
         "schedule",
         "triggerImmediateRun",
       ]),
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       enabled: value.enabled,
       harbor_id: value.harborId,
       max_duration_minutes: value.maxDurationMinutes,

@@ -15,10 +15,7 @@ import {
 import { type ResourceSource, ResourceSourceSerializer } from "./resourceSource.js";
 
 export interface IcebergSchemaMetadata {
-  /**
-   * Annotations mirrored from the `TrinoSchema` CRD metadata when
-   * `source = Crd`. Empty otherwise.
-   */
+  /** Annotations of the schema when `source = Crd`. Empty otherwise. */
   annotations?: { [key: string]: string } | undefined;
   cdcEnabled: boolean;
   createdAt: Date;

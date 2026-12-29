@@ -8,7 +8,7 @@ test("code.profiles.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"can_edit":false,"display_name":"sample","name":"sample","network":{},"secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}]',
+    body: '[{"can_edit":false,"display_name":"sample","name":"sample","secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}]',
   });
   await client.code.profiles.list(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -23,13 +23,13 @@ test("code.profiles.create", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"can_edit":false,"display_name":"sample","name":"sample","network":{},"secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}',
+    body: '{"can_edit":false,"display_name":"sample","name":"sample","secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}',
   });
   await client.code.profiles.create(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     UpsertCodeProfileRequestSerializer.parse(
-      parseJson('{"display_name":"sample","network":{},"sharing":"personal"}')
+      parseJson('{"display_name":"sample","sharing":"personal"}')
     )
   );
   assert.deepEqual(requests, [
@@ -41,7 +41,7 @@ test("code.profiles.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"can_edit":false,"display_name":"sample","name":"sample","network":{},"secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}',
+    body: '{"can_edit":false,"display_name":"sample","name":"sample","secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}',
   });
   await client.code.profiles.retrieve(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -57,14 +57,14 @@ test("code.profiles.update", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"can_edit":false,"display_name":"sample","name":"sample","network":{},"secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}',
+    body: '{"can_edit":false,"display_name":"sample","name":"sample","secrets":[{"name":"sample","secret":{"name":"sample"}}],"sharing":"personal","variables":[{"name":"sample","value":"sample"}]}',
   });
   await client.code.profiles.update(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "name",
     UpsertCodeProfileRequestSerializer.parse(
-      parseJson('{"display_name":"sample","network":{},"sharing":"personal"}')
+      parseJson('{"display_name":"sample","sharing":"personal"}')
     )
   );
   assert.deepEqual(requests, [

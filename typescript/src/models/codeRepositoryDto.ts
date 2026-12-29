@@ -9,7 +9,7 @@ import { type CodeSecretRefDto, CodeSecretRefDtoSerializer } from "./codeSecretR
 /** One repository of a session, cloned into `/workspace/<name>`. */
 export interface CodeRepositoryDto {
   baseRef?: string | null | undefined;
-  /** The working branch; absent until the operator generated it. */
+  /** The working branch; absent until the platform generated it. */
   branch?: string | null | undefined;
   /** The sandbox reported the clone on its working branch. */
   cloned: boolean;

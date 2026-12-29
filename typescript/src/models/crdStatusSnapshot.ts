@@ -1,27 +1,15 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodeString } from "../decode.js";
-/**
- * Projection of a Hyperfluid CRD's `.status` subresource, suitable for
- * surfacing in list endpoints so the UI can render a live status badge
- * without having to call kube-apiserver itself.
- *
- * - For `TrinoSchema`: `phase` + `message` are populated; drift fields
- *   stay empty.
- * - For `TrinoTable`: all four fields are meaningful — `missing_columns`
- *   and `extra_columns` come from the reconciler's drift detection.
- */
+/** Live state of a table or a schema declared on the platform. */
 export interface CrdStatusSnapshot {
   /**
-   * Columns present in Trino but not declared in the CRD spec. The
-   * reconciler never drops these automatically. Empty for schemas.
+   * Columns present in Trino but not declared in the spec. They are never dropped automatically.
+   * Empty for schemas.
    */
   extraColumns?: string[] | undefined;
   message?: string | null | undefined;
-  /**
-   * Columns declared in the CRD spec but absent from the actual Trino
-   * table (subject to opt-in migration). Empty for schemas.
-   */
+  /** Columns declared in the spec but absent from the Trino table. Empty for schemas. */
   missingColumns?: string[] | undefined;
   /**
    * `Pending` / `Ready` / `Drifted` / `Failed` / `Terminating`.

@@ -24,7 +24,11 @@ export interface BucketsArchiveOperationsListOptions {
 
 /** The query and header parameters of `download`. */
 export interface BucketsArchiveOperationsDownloadOptions {
-  /** URL expiration in seconds (default 3600, max 86400). */
+  /**
+   * URL expiration in seconds. An explicit staging bucket: default 3600,
+   * max 86400. Transit: default 300, max 3600 and never past the export's
+   * expiry.
+   */
   expiresIn?: number | undefined;
 }
 

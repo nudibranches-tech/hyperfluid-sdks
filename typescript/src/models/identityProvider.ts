@@ -7,11 +7,11 @@ import {
 } from "./identityProviderKind.js";
 import { type SamlSettings, SamlSettingsSerializer } from "./samlSettings.js";
 /**
- * A brokered identity provider as returned to API callers. The client secret
- * is deliberately absent — it is write-only and lives only in Keycloak.
+ * A brokered identity provider as returned to API callers. The client secret is write-only and
+ * never returned.
  */
 export interface IdentityProvider {
-  /** Stable identifier and Keycloak alias (e.g. `github`). */
+  /** Stable identifier of the provider (e.g. `github`). */
   alias: string;
   /** OAuth client ID; absent for a SAML provider. */
   clientId?: string | null | undefined;

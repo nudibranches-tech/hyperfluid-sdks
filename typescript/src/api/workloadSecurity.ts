@@ -22,6 +22,7 @@ import { type RestartRow, RestartRowSerializer } from "../models/restartRow.js";
 import { decodeList, decodePath } from "../decode.js";
 import { WorkloadSecurityCvePolicies } from "./workloadSecurityCvePolicies.js";
 import { WorkloadSecuritySettings } from "./workloadSecuritySettings.js";
+import { WorkloadSecurityVulnerabilities } from "./workloadSecurityVulnerabilities.js";
 import { WorkloadSecurityWorkloads } from "./workloadSecurityWorkloads.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
@@ -42,6 +43,7 @@ export interface WorkloadSecurityListRestartsOptions {
 export class WorkloadSecurity {
   private _cvePolicies?: WorkloadSecurityCvePolicies;
   private _settings?: WorkloadSecuritySettings;
+  private _vulnerabilities?: WorkloadSecurityVulnerabilities;
   private _workloads?: WorkloadSecurityWorkloads;
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
@@ -57,6 +59,12 @@ export class WorkloadSecurity {
     return this._settings;
   }
 
+  /** The vulnerabilities operations. */
+  public get vulnerabilities(): WorkloadSecurityVulnerabilities {
+    this._vulnerabilities ??= new WorkloadSecurityVulnerabilities(this.requestCtx);
+    return this._vulnerabilities;
+  }
+
   /** The workloads operations. */
   public get workloads(): WorkloadSecurityWorkloads {
     this._workloads ??= new WorkloadSecurityWorkloads(this.requestCtx);
@@ -64,12 +72,8 @@ export class WorkloadSecurity {
   }
 
   /**
-   * The harbor-aggregate form of the per-workload observed-flow read
-   * (`reads::declared_network_and_observed`) — same Hubble/VictoriaMetrics
-   * PromQL shape (`flows::observed_flows_for_namespaces`, reusing
-   * `flows.rs`), summed across every namespace the harbor's workloads
-   * currently run in (normally one — ADR-0031), and the same `available:
-   * false` degradation when Hubble metrics are absent.
+   * The network flows observed for all the environment's workloads together.
+   * `available: false` when the flow metrics cannot be read.
    */
   public listFlows(
     organizationId: string,
@@ -110,20 +114,12 @@ export class WorkloadSecurity {
   }
 
   /**
-   * `restart_count`/`last_termination_*` come from the latest inventory
-   * snapshot; `restarts_1h`/`restarts_24h` are read from VictoriaMetrics
-   * (`increase(kube_pod_container_status_restarts_total{...}[window])`),
-   * namespace values gated through `PromIdent` (the same injection guard
-   * every other PromQL builder in this crate uses — see `flows.rs`'s module
-   * doc). `None` for both windows when VictoriaMetrics is unreachable or the
-   * metric is absent — degrades, never 500s.
+   * The restarts of the environment's workloads: their total, the last
+   * termination, and the count over the last hour and the last 24 hours. A window
+   * is null when its metrics cannot be read.
    *
-   * `?window=1h` or `?window=24h` runs only that one PromQL query, leaving the
-   * other window `None` in every row (one backend round trip instead of two).
-   * Any other value (including unset) keeps the original both-windows
-   * behaviour — `window` NEVER reaches the PromQL string itself (that stays a
-   * hardcoded `"1h"`/`"24h"` literal either way), only selects which of the
-   * two fixed queries to skip, so this cannot become an injection vector.
+   * `?window=1h` or `?window=24h` computes only that window and leaves the other
+   * null.
    */
   public listRestarts(
     organizationId: string,

@@ -4,6 +4,7 @@ import {
   type OrgSecurityPoliciesResponse,
   OrgSecurityPoliciesResponseSerializer,
 } from "../models/orgSecurityPoliciesResponse.js";
+import { SecurityPoliciesInferenceRules } from "./securityPoliciesInferenceRules.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -16,7 +17,14 @@ import {
  * from `createHyperfluidContext(options)`, which bundles no other API.
  */
 export class SecurityPolicies {
+  private _inferenceRules?: SecurityPoliciesInferenceRules;
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The inference rules operations. */
+  public get inferenceRules(): SecurityPoliciesInferenceRules {
+    this._inferenceRules ??= new SecurityPoliciesInferenceRules(this.requestCtx);
+    return this._inferenceRules;
+  }
 
   /** Effective security policies for the organization. */
   public list(

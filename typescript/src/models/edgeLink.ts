@@ -17,16 +17,16 @@ export interface EdgeLink {
    */
   createdAt: Date;
   /**
-   * `None` when an end of the link is hidden from the caller: the name would
+   * Absent when an end of the link is hidden from the caller: the name would
    * spell it.
    */
   name?: string | null | undefined;
   /**
-   * The `(port, protocol)` pairs the link opens; empty until the operator
+   * The `(port, protocol)` pairs the link opens; empty until the platform
    * resolved them.
    */
   ports: LinkPort[];
-  /** The operator reports the link ready. */
+  /** The platform reports the link ready. */
   ready: boolean;
 }
 

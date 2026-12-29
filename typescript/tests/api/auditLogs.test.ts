@@ -19,7 +19,7 @@ test("audit_logs.retrieve_freshness", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: "{}",
+    body: '{"collection_enabled":false}',
   });
   await client.auditLogs.retrieveFreshness("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [

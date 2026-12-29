@@ -12,14 +12,8 @@ import {
   SftpSessionEventKindSerializer,
 } from "./sftpSessionEventKind.js";
 /**
- * A connection-level event of the SFTP front: a login, a failed login, a ban, a
- * pre-auth refusal or a disconnect (s0 ADR-014 D13, `path = sftp/session`).
- *
- * `organization_id` is the organization whose **endpoint** received the
- * connection, read from the gateway-set label, never from `login` or `tenant`
- * (both are client claims on a failed login). `suppressed_since_last` is a
- * count of budgeted events s0 did not record: it is stored as is, never
- * multiplied into events.
+ * A connection event of the SFTP endpoint: a login, a failed login, a ban, a refusal before login
+ * or a disconnect.
  */
 export interface SftpSessionEventLog {
   allow: boolean;

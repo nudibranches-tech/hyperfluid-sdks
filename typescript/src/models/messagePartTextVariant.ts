@@ -3,10 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /** Prose (markdown). */
 export interface MessagePartTextVariant {
-  /**
-   * opencode part id (`prt_...`). Optional for back-compat: rows from an
-   * older BFF omit it and the reducer falls back to append-only ordering.
-   */
+  /** opencode part id (`prt_...`). */
   id?: string | null | undefined;
   kind: "text";
   text: string;

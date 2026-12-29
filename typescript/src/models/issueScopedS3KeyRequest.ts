@@ -15,11 +15,8 @@ export interface IssueScopedS3KeyRequest {
    */
   permissions: string[];
   /**
-   * The buckets (and, per bucket, optional prefixes within it) the key is
-   * confined to. At least one is required. Every bucket here is resolved
-   * under the SAME gateway target (see `issue_scoped_s3_key`'s doc comment)
-   * -- one zone, one Ceph tenant -- so they must all live in that one zone;
-   * the frontend enforces this by only offering same-zone buckets.
+   * The buckets (and, per bucket, optional prefixes within it) the key is confined to. At least
+   * one is required. Every bucket must be in the same storage zone.
    */
   scopes: ScopedBucketRequest[];
   zoneId?: string | null | undefined;

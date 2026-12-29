@@ -8,7 +8,7 @@ export interface AiAgentInferenceDto {
    * API key. Required when `provider` is `openrouter`.
    */
   apiKeySecretId?: string | null | undefined;
-  /** TEST-ONLY (#3021): OpenAI-compatible base URL for the `custom` provider. */
+  /** TEST-ONLY: OpenAI-compatible base URL for the `custom` provider. */
   endpointUrl?: string | null | undefined;
   /**
    * Model selection. For `sapience`: `sapience:shared/<name>` or

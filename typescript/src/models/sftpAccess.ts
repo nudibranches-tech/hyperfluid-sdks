@@ -1,9 +1,6 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-/**
- * What an account's login may do in its home. Stored as text, and mapped to
- * bucket grants by the extension (`hf_console_sftp::domain::access_grants`).
- */
+/** What an account's login may do in its home. */
 export const SftpAccess = {
   UploadOnly: "upload_only",
   ReadOnly: "read_only",

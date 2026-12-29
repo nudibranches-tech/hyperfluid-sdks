@@ -22,6 +22,7 @@ import {
   AiAgentInferenceDtoSerializer,
 } from "./aiAgentInferenceDto.js";
 import { type AiAgentMailDto, AiAgentMailDtoSerializer } from "./aiAgentMailDto.js";
+import { type WorkloadEgress, WorkloadEgressSerializer } from "./workloadEgress.js";
 
 export interface CreateAiAgentRequest {
   budgets?: AiAgentBudgetsDto | null | undefined;
@@ -32,6 +33,7 @@ export interface CreateAiAgentRequest {
   decisions?: AiAgentDecisionsDto | null | undefined;
   description?: string | null | undefined;
   desiredState?: AiAgentDesiredStateDto | null | undefined;
+  egress?: WorkloadEgress | null | undefined;
   /** Harbor (environment) the agent belongs to. Must be in the path org. */
   harborId: string;
   inference: AiAgentInferenceDto;
@@ -42,17 +44,10 @@ export interface CreateAiAgentRequest {
    * The user's own instructions for a CAPABILITY, layered on top of the catalogue
    * preamble in `system_prompt` — which, for a capability, is the console's rather
    * than the user's. Kept separate so the runtime composes the two in a fixed order
-   * and user text cannot contradict the tool subset the capability was given (#3477).
+   * and user text cannot contradict the tool subset the capability was given.
    */
   mission?: string | null | undefined;
-  /**
-   * Agent name (unique within the organization; slugified for the CR name).
-   *
-   * Optional for a CAPABILITY: a request naming `subagent_of` and a `speciality`
-   * the platform offers is named `"<agent name> <capability name>"`, so what a
-   * capability is called does not depend on which client created it. Required for
-   * anything else.
-   */
+  /** Agent name, unique within the organization. */
   name?: string | null | undefined;
   /** Intent-extraction question set. */
   questionSet?: string[] | undefined;
@@ -68,27 +63,15 @@ export interface CreateAiAgentRequest {
    */
   speciality?: string | null | undefined;
   /**
-   * The routing agent this one answers for, by CR name. Omit for a standalone
+   * The routing agent this one answers for, by its slug. Omit for a standalone
    * agent. A subagent must declare a speciality and cannot have a mailbox.
    */
   subagentOf?: string | null | undefined;
-  /**
-   * System prompt injected at the start of every agent run.
-   *
-   * Optional when `speciality` names a capability the platform offers: it is then
-   * filled from that capability's catalogue preamble. A preamble is deliberately
-   * not a client's to send — it is measured against the runtime, and a second copy
-   * in a client is a second copy to keep in step. `routing` still requires one:
-   * a router's prompt IS the user's own mission.
-   */
+  /** System prompt injected at the start of every agent run. */
   systemPrompt?: string | null | undefined;
   /**
    * Tools the agent may use: `ask_sender`, `hfctl` (all commands) or
    * `hfctl:<command>`. An empty array means every tool and command.
-   *
-   * Omitting the field — which is not the same as sending `[]` — takes the subset
-   * the `speciality` comes with: the capability's own from the catalogue, or
-   * `ask_sender` + `ask_subagent` for `routing`.
    */
   tools?: string[] | null | undefined;
 }
@@ -105,6 +88,7 @@ export const CreateAiAgentRequestSerializer = {
         "decisions",
         "description",
         "desired_state",
+        "egress",
         "harbor_id",
         "inference",
         "interfaces",
@@ -157,6 +141,10 @@ export const CreateAiAgentRequestSerializer = {
               decodePath(path, "desired_state")
             )
           : json["desired_state"],
+      egress:
+        json["egress"] != null
+          ? WorkloadEgressSerializer.parse(json["egress"], decodePath(path, "egress"))
+          : json["egress"],
       harborId: decodeString(json["harbor_id"], path, "harbor_id"),
       inference: AiAgentInferenceDtoSerializer.parse(
         json["inference"],
@@ -224,6 +212,7 @@ export const CreateAiAgentRequestSerializer = {
         "decisions",
         "description",
         "desiredState",
+        "egress",
         "harborId",
         "inference",
         "interfaces",
@@ -257,6 +246,10 @@ export const CreateAiAgentRequestSerializer = {
         value.desiredState != null
           ? AiAgentDesiredStateDtoSerializer.serialize(value.desiredState)
           : value.desiredState,
+      egress:
+        value.egress != null
+          ? WorkloadEgressSerializer.serialize(value.egress)
+          : value.egress,
       harbor_id: value.harborId,
       inference: AiAgentInferenceDtoSerializer.serialize(value.inference),
       interfaces: value.interfaces,

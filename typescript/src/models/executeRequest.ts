@@ -1,6 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeObject, decodeString } from "../decode.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface ExecuteRequest {
   dataDockId: string;
@@ -10,6 +10,11 @@ export interface ExecuteRequest {
    * the run while it executes. Generated server-side when absent.
    */
   queryId?: string | null | undefined;
+  /**
+   * Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`,
+   * `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then.
+   */
+  readOnly?: boolean | undefined;
   sql: string;
   /**
    * Seconds before the statement is cancelled. Must sit inside the range
@@ -28,6 +33,7 @@ export const ExecuteRequestSerializer = {
         "data_dock_id",
         "limit",
         "query_id",
+        "read_only",
         "sql",
         "timeout_seconds",
       ]),
@@ -40,6 +46,10 @@ export const ExecuteRequestSerializer = {
         json["query_id"] != null
           ? decodeString(json["query_id"], path, "query_id")
           : json["query_id"],
+      readOnly:
+        json["read_only"] != null
+          ? decodeBoolean(json["read_only"], path, "read_only")
+          : undefined,
       sql: decodeString(json["sql"], path, "sql"),
       timeoutSeconds:
         json["timeout_seconds"] != null
@@ -54,12 +64,14 @@ export const ExecuteRequestSerializer = {
         "dataDockId",
         "limit",
         "queryId",
+        "readOnly",
         "sql",
         "timeoutSeconds",
       ]),
       data_dock_id: value.dataDockId,
       limit: value.limit,
       query_id: value.queryId,
+      read_only: value.readOnly,
       sql: value.sql,
       timeout_seconds: value.timeoutSeconds,
     };

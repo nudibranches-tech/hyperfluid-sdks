@@ -36,6 +36,15 @@ export interface AirflowsListLogsOptions {
   tailLines?: number | undefined;
 }
 
+/** The query and header parameters of `list`. */
+export interface AirflowsListOptions {
+  /**
+   * Keep only the resource with this exact slug (case-sensitive). Absent:
+   * no slug filter.
+   */
+  slug?: string | undefined;
+}
+
 /**
  * The airflows operations, reached through the client's `airflows`, or on their own
  * from `createHyperfluidContext(options)`, which bundles no other API.
@@ -180,6 +189,7 @@ export class Airflows {
   public list(
     organizationId: string,
     harborId: string,
+    options?: AirflowsListOptions,
     requestOptions?: RequestOptions
   ): APIPromise<AirflowResponse[]> {
     const request = new HyperfluidRequest(
@@ -189,6 +199,7 @@ export class Airflows {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("slug", options?.slug);
     return request.send(
       this.requestCtx,
       (json: any) =>

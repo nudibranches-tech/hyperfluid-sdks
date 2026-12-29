@@ -6,8 +6,8 @@ import {
   EgressFlowSummaryDtoSerializer,
 } from "./egressFlowSummaryDto.js";
 /**
- * Aggregated egress flows for a workstation pod. Best-effort: Hubble
- * Relay's ring buffer, not a complete historical record — see the module doc.
+ * Aggregated egress flows for a workstation pod. Best-effort: recent flows only, not a complete
+ * historical record.
  */
 export interface DevWorkstationEgressFlowsResponse {
   flows: EgressFlowSummaryDto[];

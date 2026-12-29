@@ -16,11 +16,7 @@ import {
   type SecurityResourceType,
   SecurityResourceTypeSerializer,
 } from "./securityResourceType.js";
-/**
- * A security decision log entry for the audit log system.
- *
- * This is the data payload stored in the `event` JSONB column of the `audit_logs` table.
- */
+/** A security decision log entry for the audit log system. */
 export interface SecurityDecisionLog {
   /** Client IP address. */
   clientIp?: string | null | undefined;

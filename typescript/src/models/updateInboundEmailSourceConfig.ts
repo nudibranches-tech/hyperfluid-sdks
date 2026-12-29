@@ -10,7 +10,7 @@ export interface UpdateInboundEmailSourceConfigImap
   transport: "imap";
 }
 
-/** [`InboundEmailSourceConfig`] for an edit. */
+/** `InboundEmailSourceConfig` for an edit. */
 export type UpdateInboundEmailSourceConfig = UpdateInboundEmailSourceConfigImap;
 
 /** Converts `UpdateInboundEmailSourceConfig` values from (`parse`) and to (`serialize`) their JSON form. */

@@ -4,7 +4,7 @@ import { decodeInteger, decodeList, decodeObject, decodeString } from "../decode
 
 export interface IssuedScopedS3Key {
   accessKeyId: string;
-  /** A long-lived key is only valid at the gateway; RGW answers `InvalidAccessKeyId`. */
+  /** The S3 endpoint the key is valid at. No other endpoint accepts it. */
   endpoint: string;
   id: string;
   keyEpoch: number;

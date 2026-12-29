@@ -5,7 +5,7 @@ import {
   type ArgocdConnectionChangedLog,
   ArgocdConnectionChangedLogSerializer,
 } from "./argocdConnectionChangedLog.js";
-/** The organization's Argo CD connection was created, changed or removed (ADR-0081). */
+/** The organization's Argo CD connection was created, changed or removed. */
 export interface AuditLogEventArgocdConnectionChangedVariant {
   data: ArgocdConnectionChangedLog;
   type: "argocd_connection_changed";

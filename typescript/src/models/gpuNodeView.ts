@@ -19,16 +19,16 @@ export interface GpuNodeView {
   capacity: number;
   /**
    * Workloads consuming GPUs on this node, tenancy-redacted (see
-   * [`GpuConsumerView`]).
+   * `GpuConsumerView`).
    */
   consumers: GpuConsumerView[];
   /** Free GPUs (`allocatable − allocated`). */
   free: number;
   /** GPU extended-resource key, e.g. "amd.com/gpu". */
   gpuResourceKey: string;
-  /** When the operator last observed this node (RFC3339). */
+  /** When the platform last observed this node (RFC3339). */
   lastObserved?: string | null | undefined;
-  /** Node name (== `GpuNode` CR name). */
+  /** Name of the node. */
   nodeName: string;
   /** GPU product model (from the `*.product-name` label). */
   productName?: string | null | undefined;

@@ -10,6 +10,7 @@ import {
 } from "../decode.js";
 import { type BluewarpGrant, BluewarpGrantSerializer } from "./bluewarpGrant.js";
 import { type BluewarpOutput, BluewarpOutputSerializer } from "./bluewarpOutput.js";
+import { type ChannelsSummary, ChannelsSummarySerializer } from "./channelsSummary.js";
 /**
  * What a browser needs to open a Bluewarp session (build contract 1.9). No
  * username, no password: the token is bound to the client's key and verified
@@ -17,6 +18,7 @@ import { type BluewarpOutput, BluewarpOutputSerializer } from "./bluewarpOutput.
  * the token, the ticket or the relay URL (which carries the ticket).
  */
 export interface OpenVirtualDesktopBluewarpSessionResponse {
+  channels: ChannelsSummary;
   expiresAt: Date;
   grants: (BluewarpGrant | (string & {}))[];
   /** The certificate hashes the browser pins (lowercase hex). */
@@ -46,6 +48,7 @@ export const OpenVirtualDesktopBluewarpSessionResponseSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "channels",
         "expires_at",
         "grants",
         "host_certificate_hashes",
@@ -58,6 +61,10 @@ export const OpenVirtualDesktopBluewarpSessionResponseSerializer = {
         "ticket",
         "token",
       ]),
+      channels: ChannelsSummarySerializer.parse(
+        json["channels"],
+        decodePath(path, "channels")
+      ),
       expiresAt: decodeDateTime(json["expires_at"], path, "expires_at"),
       grants: decodeList(
         json["grants"],
@@ -94,6 +101,7 @@ export const OpenVirtualDesktopBluewarpSessionResponseSerializer = {
   serialize(value: OpenVirtualDesktopBluewarpSessionResponse): any {
     return {
       ...extraProperties(value, [
+        "channels",
         "expiresAt",
         "grants",
         "hostCertificateHashes",
@@ -106,6 +114,7 @@ export const OpenVirtualDesktopBluewarpSessionResponseSerializer = {
         "ticket",
         "token",
       ]),
+      channels: ChannelsSummarySerializer.serialize(value.channels),
       expires_at: value.expiresAt,
       grants: value.grants.map((item: any) => BluewarpGrantSerializer.serialize(item)),
       host_certificate_hashes: value.hostCertificateHashes,

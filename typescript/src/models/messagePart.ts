@@ -1,6 +1,10 @@
 // this file is @generated
 import { decodeObject } from "../decode.js";
 import {
+  type MessagePartCommandReportVariant,
+  MessagePartCommandReportVariantSerializer,
+} from "./messagePartCommandReportVariant.js";
+import {
   type MessagePartFileVariant,
   MessagePartFileVariantSerializer,
 } from "./messagePartFileVariant.js";
@@ -12,6 +16,10 @@ import {
   type MessagePartReasoningVariant,
   MessagePartReasoningVariantSerializer,
 } from "./messagePartReasoningVariant.js";
+import {
+  type MessagePartSubagentReportVariant,
+  MessagePartSubagentReportVariantSerializer,
+} from "./messagePartSubagentReportVariant.js";
 import {
   type MessagePartTextVariant,
   MessagePartTextVariantSerializer,
@@ -30,6 +38,12 @@ export interface MessagePartReasoning extends MessagePartReasoningVariant {
 export interface MessagePartTool extends MessagePartToolVariant {
   kind: "tool";
 }
+export interface MessagePartSubagentReport extends MessagePartSubagentReportVariant {
+  kind: "subagent_report";
+}
+export interface MessagePartCommandReport extends MessagePartCommandReportVariant {
+  kind: "command_report";
+}
 export interface MessagePartPatch extends MessagePartPatchVariant {
   kind: "patch";
 }
@@ -47,6 +61,8 @@ export type MessagePart =
   | MessagePartText
   | MessagePartReasoning
   | MessagePartTool
+  | MessagePartSubagentReport
+  | MessagePartCommandReport
   | MessagePartPatch
   | MessagePartFile;
 
@@ -69,6 +85,16 @@ export const MessagePartSerializer = {
         return {
           ...MessagePartToolVariantSerializer.parse(json, path),
           kind: "tool",
+        };
+      case "subagent_report":
+        return {
+          ...MessagePartSubagentReportVariantSerializer.parse(json, path),
+          kind: "subagent_report",
+        };
+      case "command_report":
+        return {
+          ...MessagePartCommandReportVariantSerializer.parse(json, path),
+          kind: "command_report",
         };
       case "patch":
         return {
@@ -102,6 +128,16 @@ export const MessagePartSerializer = {
         return {
           ...MessagePartToolVariantSerializer.serialize(value),
           kind: "tool",
+        };
+      case "subagent_report":
+        return {
+          ...MessagePartSubagentReportVariantSerializer.serialize(value),
+          kind: "subagent_report",
+        };
+      case "command_report":
+        return {
+          ...MessagePartCommandReportVariantSerializer.serialize(value),
+          kind: "command_report",
         };
       case "patch":
         return {

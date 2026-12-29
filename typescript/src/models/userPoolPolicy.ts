@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeObject } from "../decode.js";
 
 export interface UserPoolPolicy {
-  /** `OrgFeature::UserPoolsEnabled`, deployment kill switch included. */
+  /** Whether user pools are available to the organization. */
   enabled: boolean;
   openSignUp: boolean;
   organizationConnections: boolean;

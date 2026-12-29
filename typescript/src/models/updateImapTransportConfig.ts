@@ -9,7 +9,7 @@ import {
 } from "../decode.js";
 import { type SecretRef, SecretRefSerializer } from "./secretRef.js";
 /**
- * [`ImapTransportConfig`] for an edit: leaving both `password` and
+ * `ImapTransportConfig` for an edit: leaving both `password` and
  * `password_secret` unset keeps the mailbox password the connector has.
  */
 export interface UpdateImapTransportConfig {

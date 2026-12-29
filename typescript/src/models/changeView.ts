@@ -46,7 +46,7 @@ export interface ChangeView {
   canMerge: boolean;
   change: Change;
   /**
-   * The Change's code fingerprint (ADR-0060 D13.4), part of what a rule approval binds to; `None`
+   * The Change's code fingerprint, part of what a rule approval binds to; absent
    * once the Change is applied or closed.
    */
   codeFingerprint?: string | null | undefined;

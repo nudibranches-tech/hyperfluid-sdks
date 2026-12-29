@@ -24,16 +24,12 @@ export interface TrinoQueryCompletedLog {
   completedAt: Date;
   cpuTimeMs?: number | null | undefined;
   createdAt: Date;
-  /**
-   * The console DB data-dock id — resolved from the URL path by the
-   * handler, NEVER trusted from the body (Trino has no notion of it).
-   */
+  /** Id of the data dock the query ran on. */
   dataDockId: string;
   errorCode?: string | null | undefined;
   /**
-   * The Trino event, hygiene-stripped (huge plan/operator-summary/GC-stats
-   * fields removed, warnings collapsed to `{code, message}`) but otherwise
-   * verbatim.
+   * The event as Trino sent it, without its largest statistics, and with warnings reduced to
+   * `{code, message}`.
    */
   event: { [key: string]: unknown };
   failureMessage?: string | null | undefined;
@@ -52,17 +48,13 @@ export interface TrinoQueryCompletedLog {
   queryType?: string | null | undefined;
   queuedTimeMs?: number | null | undefined;
   /**
-   * Always present: `metadata.query` is mandatory (see
-   * [`build_trino_query_completed_log`]), just possibly capped. The
-   * `/* hf_trace:… *\/` comment Hyperfluid's own clients attach is peeled
-   * off into [`Self::client_trace_tag`] first, so this is the statement as
-   * the caller wrote it.
+   * The SQL statement as the caller wrote it, possibly shortened. The `/* hf_trace:… *\/` comment
+   * Hyperfluid's own clients attach is in `client_trace_tag` instead.
    */
   sql: string;
   /**
-   * [`hf_lib_query_engine::sql_fingerprint::sql_fingerprint_hash`] of the
-   * tag-stripped statement: literals and whitespace collapsed, then hashed,
-   * so re-runs of one dashboard query share a value to group on.
+   * Fingerprint of the statement: literals and whitespace are ignored, so re-runs of one
+   * dashboard query share a value to group on.
    */
   sqlFingerprint: string;
   sqlTruncated: boolean;

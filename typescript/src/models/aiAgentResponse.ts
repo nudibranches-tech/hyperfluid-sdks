@@ -35,7 +35,7 @@ import {
 } from "./aiAgentStatusResponse.js";
 
 export interface AiAgentResponse {
-  /** The chat channels may drive general `hfctl` (ADR-0058 §3). */
+  /** The chat channels may drive general `hfctl`. */
   allowPlatformTools?: boolean | undefined;
   budgets: AiAgentBudgetsDto;
   context?: string | null | undefined;
@@ -55,19 +55,7 @@ export interface AiAgentResponse {
   ownerUserId: string;
   questionSet: string[];
   serviceAccountId?: string | null | undefined;
-  /**
-   * This agent's URL-safe identifier: its display name, slugified.
-   *
-   * Exposed because `subagent_of` is resolved against this value, so a caller
-   * attaching a capability to this agent needs the identifier the platform will look
-   * for. The alternative — re-implementing `slugify` in the caller — puts that rule in
-   * two languages, and a disagreement between them leaves a capability waiting forever
-   * for a parent that does not exist.
-   *
-   * Named `slug` rather than after the object it happens to name: an external API
-   * should not teach a caller the platform's internals, and the value is a slug
-   * whatever stores it (review on #3485).
-   */
+  /** This agent's URL-safe identifier: its display name, slugified. */
   slug: string;
   speciality?: string | null | undefined;
   status: AiAgentStatusResponse;

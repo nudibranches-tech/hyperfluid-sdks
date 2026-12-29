@@ -5,6 +5,7 @@ export const AiUsagePrincipalType = {
   ApiKey: "api_key",
   ServiceAccount: "service_account",
   User: "user",
+  Peer: "peer",
   Unknown: "unknown",
 } as const;
 export type AiUsagePrincipalType =
