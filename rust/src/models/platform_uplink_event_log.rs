@@ -4,7 +4,7 @@ use super::{
     platform_uplink_actor_kind::PlatformUplinkActorKind,
 };
 
-/// Audit payload of the platform uplink (ADR-0071). Rows carry no
+/// Audit payload of the platform uplink. Rows carry no
 /// organization and the nil `oauth_id`: the actor is here.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -44,7 +44,7 @@ pub struct PlatformUplinkEventLog {
 
     pub part_count: Option<i32>,
 
-    /// `UplinkFailure::as_str()`.
+    /// Why the link failed.
     pub reason: Option<String>,
 
     pub revision: Option<i64>,

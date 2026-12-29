@@ -5,7 +5,7 @@ use super::mcp_tool_call_outcome::McpToolCallOutcome;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct McpToolCallLog {
-    /// The signed-in user's Keycloak subject.
+    /// The signed-in user's identity subject.
     pub actor: uuid::Uuid,
 
     /// The tool's arguments, redacted.

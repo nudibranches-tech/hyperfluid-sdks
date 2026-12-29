@@ -28,7 +28,7 @@ pub struct IcebergOptimizeRun {
     /// history list; read the run itself for it.
     pub log_output: Option<String>,
 
-    /// Run-level outcome totals — see [`OptimizeRunMetrics`].
+    /// Run-level outcome totals — see `OptimizeRunMetrics`.
     pub metrics: Option<serde_json::Value>,
 
     pub namespace: Option<String>,
@@ -36,14 +36,14 @@ pub struct IcebergOptimizeRun {
     pub optimize_config_id: uuid::Uuid,
 
     /// Pod that executed the run, as it reported itself. Scopes the log query;
-    /// `None` means the run never got far enough to register.
+    /// absent means the run never got far enough to register.
     pub pod_name: Option<String>,
 
     pub started_at: chrono::DateTime<chrono::Utc>,
 
     pub status: String,
 
-    /// Per-table results — see [`OptimizeTableResult`]. Always `null` in the
+    /// Per-table results — see `OptimizeTableResult`. Always `null` in the
     /// history list; read the run itself for it.
     pub table_results: Option<serde_json::Value>,
 

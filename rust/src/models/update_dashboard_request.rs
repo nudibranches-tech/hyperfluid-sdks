@@ -6,7 +6,7 @@ use super::{
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateDashboardRequest {
-    /// Attach the dashboard to a Container App (issue #4727). Omit to leave
+    /// Attach the dashboard to a Container App. Omit to leave
     /// unchanged; like the refresh interval, it cannot be cleared through this
     /// request.
     pub container_app_id: Option<Option<uuid::Uuid>>,
@@ -15,13 +15,12 @@ pub struct UpdateDashboardRequest {
 
     pub name: Option<Option<String>>,
 
-    /// Set to `Some(None)` semantics via a sentinel is avoided — send the new
-    /// interval, or omit to leave unchanged (issue #2958).
+    /// The new refresh interval; omit it to leave it unchanged. It cannot be cleared.
     pub refresh_interval_seconds: Option<Option<i32>>,
 
     pub status: Option<Option<DashboardStatus>>,
 
-    /// Full replacement of the variable list when present (issue #2948).
+    /// Full replacement of the variable list when present.
     pub variables: Option<Option<Vec<DashboardVariable>>>,
 
     /// Full replacement of the widget list when present (the spec is one

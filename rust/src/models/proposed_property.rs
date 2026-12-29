@@ -1,13 +1,12 @@
 // this file is @generated
 
-/// One proposed [`PropertyDefinition`] on a [`ProposedObjectType`].
+/// One proposed `PropertyDefinition` on a `ProposedObjectType`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ProposedProperty {
     pub api_name: String,
 
-    /// One of string|integer|double|boolean|date|timestamp (open-ended like
-    /// [`PropertyDefinition::data_type`] — not validated against a closed
-    /// set, since the vocabulary is free-form by design).
+    /// One of string|integer|double|boolean|date|timestamp. Other values are accepted: the list is
+    /// not closed.
     pub data_type: String,
 
     pub description: Option<String>,

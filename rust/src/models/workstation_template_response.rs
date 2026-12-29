@@ -20,7 +20,7 @@ pub struct WorkstationTemplateResponse {
     /// Language facet badge.
     pub language: Option<String>,
 
-    /// Kubernetes CRD name — the stable identifier for subsequent API calls.
+    /// Name of the template, its stable identifier for subsequent API calls.
     pub name: String,
 
     pub organization_id: Option<uuid::Uuid>,
@@ -29,7 +29,7 @@ pub struct WorkstationTemplateResponse {
 
     pub scope: WorkstationTemplateScopeDto,
 
-    /// The resolved setup script that the operator runs at provisioning.
+    /// The resolved setup script that the platform runs at provisioning.
     /// `null` when neither tooling nor an explicit script is declared.
     pub setup_script: Option<String>,
 

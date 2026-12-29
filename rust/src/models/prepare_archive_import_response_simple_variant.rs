@@ -4,7 +4,13 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct PrepareArchiveImportResponseSimpleVariant {
+    /// The explicit staging bucket; absent for a transit upload.
+    pub bucket: Option<String>,
+
     pub file_path: String,
+
+    /// The transit upload reservation `archive-import` names.
+    pub upload_operation_id: Option<uuid::Uuid>,
 
     pub upload_type: String,
 
@@ -19,7 +25,9 @@ impl PrepareArchiveImportResponseSimpleVariant {
     #[must_use]
     pub fn new(file_path: impl Into<String>, upload_url: impl Into<String>) -> Self {
         Self {
+            bucket: None,
             file_path: file_path.into(),
+            upload_operation_id: None,
             upload_type: "simple".into(),
             upload_url: upload_url.into(),
             extra: serde_json::Map::new(),
@@ -30,14 +38,18 @@ impl PrepareArchiveImportResponseSimpleVariant {
 impl crate::models::codec::Decode for PrepareArchiveImportResponseSimpleVariant {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("file_path")?;
-        let field_1 = fields.required("upload_type")?;
-        let field_2 = fields.required("upload_url")?;
+        let field_0 = fields.optional("bucket")?;
+        let field_1 = fields.required("file_path")?;
+        let field_2 = fields.optional("upload_operation_id")?;
+        let field_3 = fields.required("upload_type")?;
+        let field_4 = fields.required("upload_url")?;
         let rest = fields.rest()?;
         Ok(Self {
-            file_path: field_0,
-            upload_type: field_1,
-            upload_url: field_2,
+            bucket: field_0,
+            file_path: field_1,
+            upload_operation_id: field_2,
+            upload_type: field_3,
+            upload_url: field_4,
             extra: rest,
         })
     }
@@ -48,7 +60,9 @@ impl crate::models::codec::Encode for PrepareArchiveImportResponseSimpleVariant 
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "bucket", &self.bucket)?;
         out.put("file_path", &self.file_path)?;
+        crate::models::codec::put_some(out, "upload_operation_id", &self.upload_operation_id)?;
         out.put("upload_type", &self.upload_type)?;
         out.put("upload_url", &self.upload_url)?;
         crate::models::codec::flatten(out, &self.extra)

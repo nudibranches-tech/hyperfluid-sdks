@@ -1,8 +1,8 @@
 // this file is @generated
 
-/// Access was changed outside an access request (ADR-0077 cycle 2, D-C2-5):
+/// Access was changed outside an access request:
 /// one record per change, whether or not it stepped around a two-approver rule
-/// ([`DirectAccessChangeBypassedRuleLog`] says that). Grants, revocations, role
+/// (`DirectAccessChangeBypassedRuleLog` says that). Grants, revocations, role
 /// bindings, group members, role edits, invitation roles, attribute writes and
 /// guardrail removals all land here, so a change made without a request leaves
 /// the same kind of evidence as one made with it.
@@ -16,8 +16,9 @@ pub struct DirectAccessChangedLog {
     pub attribute_key: Option<String>,
 
     /// What changed: `grant`, `revoke`, `role_bind`, `role_unbind`, `member_add`,
-    /// `member_remove`, `role_widen`, `role_narrow`, `org_role_assign`,
-    /// `invitation_role`, `deny_lifted`, `attribute_set` or `guardrail_removed`.
+    /// `member_remove`, `org_member_remove`, `role_widen`, `role_narrow`,
+    /// `org_role_assign`, `invitation_role`, `deny_lifted`, `attribute_set` or
+    /// `guardrail_removed`.
     pub change: String,
 
     /// `allow` or `deny`.
@@ -36,6 +37,9 @@ pub struct DirectAccessChangedLog {
     pub reason: Option<String>,
 
     pub role_id: Option<uuid::Uuid>,
+
+    /// The change passed a two-approver rule nobody could satisfy.
+    pub rule_unsatisfiable: Option<bool>,
 
     pub scope_path: Option<String>,
 
@@ -63,6 +67,7 @@ impl DirectAccessChangedLog {
             permission_id: None,
             reason: None,
             role_id: None,
+            rule_unsatisfiable: None,
             scope_path: None,
             target_principal_id: None,
             target_principal_type: None,
@@ -85,9 +90,10 @@ impl crate::models::codec::Decode for DirectAccessChangedLog {
         let field_8 = fields.optional("permission_id")?;
         let field_9 = fields.optional("reason")?;
         let field_10 = fields.optional("role_id")?;
-        let field_11 = fields.optional("scope_path")?;
-        let field_12 = fields.optional("target_principal_id")?;
-        let field_13 = fields.optional("target_principal_type")?;
+        let field_11 = fields.optional("rule_unsatisfiable")?;
+        let field_12 = fields.optional("scope_path")?;
+        let field_13 = fields.optional("target_principal_id")?;
+        let field_14 = fields.optional("target_principal_type")?;
         let rest = fields.rest()?;
         Ok(Self {
             actor: field_0,
@@ -101,9 +107,10 @@ impl crate::models::codec::Decode for DirectAccessChangedLog {
             permission_id: field_8,
             reason: field_9,
             role_id: field_10,
-            scope_path: field_11,
-            target_principal_id: field_12,
-            target_principal_type: field_13,
+            rule_unsatisfiable: field_11,
+            scope_path: field_12,
+            target_principal_id: field_13,
+            target_principal_type: field_14,
             extra: rest,
         })
     }
@@ -125,6 +132,7 @@ impl crate::models::codec::Encode for DirectAccessChangedLog {
         crate::models::codec::put_some(out, "permission_id", &self.permission_id)?;
         crate::models::codec::put_some(out, "reason", &self.reason)?;
         crate::models::codec::put_some(out, "role_id", &self.role_id)?;
+        crate::models::codec::put_some(out, "rule_unsatisfiable", &self.rule_unsatisfiable)?;
         crate::models::codec::put_some(out, "scope_path", &self.scope_path)?;
         crate::models::codec::put_some(out, "target_principal_id", &self.target_principal_id)?;
         crate::models::codec::put_some(out, "target_principal_type", &self.target_principal_type)?;

@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Which step of a virtual desktop session a [`VirtualDesktopSessionLog`]
+/// Which step of a virtual desktop session a `VirtualDesktopSessionLog`
 /// records.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]

@@ -3,9 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// What requested a scan (DB `registry_scan_trigger` ENUM). Mirrors the
-/// `ScanTrigger` carried on the `RegistryScan` CRD (`hf_lib_domain_core`); kept
-/// as a separate console-DB enum so the domain crate takes no console dep.
+/// What requested a scan.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ScanTrigger {

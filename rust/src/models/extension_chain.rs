@@ -1,7 +1,7 @@
 // this file is @generated
 
 /// How many times the slot was lengthened and for how long in all, inside the
-/// window the extension cap counts (D-C2-8).
+/// window the extension cap counts.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ExtensionChain {

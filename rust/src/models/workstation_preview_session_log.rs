@@ -1,19 +1,13 @@
 // this file is @generated
 
-/// Audit payload for a preview session opened while the organization is in
-/// audit mode with `PreviewPosture::Record`.
-///
-/// The preview forwards arbitrary HTTP and WebSocket traffic to a port the
-/// user chose, so its contents are outside every tap this feature installs.
-/// What is recordable, and what a reviewer needs, is that the channel was
-/// opened at all.
+/// Audit payload for a preview session opened while the organization is in audit mode.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct WorkstationPreviewSessionLog {
     /// Port the preview was authorized for.
     pub port: i32,
 
-    /// See [`WorkstationAgentRequestLog::resource_id`].
+    /// Id of the workstation.
     pub resource_id: String,
 
     /// Lifetime of the capability minted, in seconds. The preview cookie is

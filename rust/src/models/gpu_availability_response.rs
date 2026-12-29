@@ -1,7 +1,7 @@
 // this file is @generated
 
 /// What the deploy surface needs to decide whether to offer the form at all,
-/// and how big a GPU count it may offer (#3710).
+/// and how big a GPU count it may offer.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct GpuAvailabilityResponse {

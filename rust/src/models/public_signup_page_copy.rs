@@ -4,9 +4,6 @@
 /// keyed by console namespace (`signup`, `invite`, `system`) and nested exactly
 /// like the shipped locale files, so the SPA merges them in without mapping
 /// anything itself.
-///
-/// Only overridden keys appear. An empty `bundles` is the normal answer on a
-/// deployment that never customised the copy.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct PublicSignupPageCopy {

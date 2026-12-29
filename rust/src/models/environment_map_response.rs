@@ -2,7 +2,8 @@
 use super::{environment_map_node::EnvironmentMapNode, service_link_response::ServiceLinkResponse};
 
 /// The whole environment map for a harbor: nodes (services) + edges (links),
-/// built from a single SQL query.
+/// built from a single SQL query. Only the services the caller may read are
+/// listed, and only the links with an end among them.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct EnvironmentMapResponse {

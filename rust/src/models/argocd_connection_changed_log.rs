@@ -11,7 +11,7 @@ pub struct ArgocdConnectionChangedLog {
 
     pub action: ArgocdConnectionAction,
 
-    /// The caller's validated Keycloak subject.
+    /// The caller's validated identity subject.
     pub actor: uuid::Uuid,
 
     pub organization_id: uuid::Uuid,

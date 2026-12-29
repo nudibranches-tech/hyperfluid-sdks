@@ -24,7 +24,7 @@ async fn retrieve_crd() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"sleep_mode":false,"status":{"phase":"sample","spec_observed":true,"unresolved_allowlists":["sample"]},"triggerer_enabled":false}"#,
+        r#"{"sleep_mode":false,"status":{"phase":"sample","spec_observed":true},"triggerer_enabled":false}"#,
     );
     client
         .airflows()
@@ -128,6 +128,7 @@ async fn list() {
         .list(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            None,
         )
         .await
         .unwrap();

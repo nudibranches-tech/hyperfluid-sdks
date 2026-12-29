@@ -5,9 +5,6 @@ use super::{
 };
 
 /// A repository file (`hyperfluid.toml`) that declares the app's image.
-///
-/// Every optional field is a platform default when absent, resolved at
-/// reconcile and never written into the spec.
 #[derive(Clone, Debug, PartialEq)]
 pub struct GitImageSource {
     /// API base URL of a self-hosted provider (GitHub Enterprise, self-managed

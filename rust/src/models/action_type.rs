@@ -2,15 +2,11 @@
 use super::action_parameter::ActionParameter;
 
 /// A governed, parameterized write-back to an object type's backing Iceberg
-/// table — the Kinetic layer's unit. Declares WHAT a write may do (target,
-/// operation, parameter shape); executing it builds ONE constrained DML
-/// statement run through the caller's JWT (Vauban/OPA + Trino authorize the
-/// actual write, and it is recorded in query history). Never arbitrary DML.
+/// table — the Kinetic layer's unit. Never arbitrary DML.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ActionType {
-    /// Stable machine name, unique per org. Immutable after creation (same
-    /// rationale as [`ObjectType::api_name`]).
+    /// Stable machine name, unique per org. Immutable after creation.
     pub api_name: String,
 
     pub created_at: chrono::DateTime<chrono::Utc>,
@@ -25,7 +21,7 @@ pub struct ActionType {
 
     pub object_type_id: uuid::Uuid,
 
-    /// One of [`ACTION_OPERATIONS`].
+    /// `create`, `modify` or `delete`.
     pub operation: String,
 
     pub organization_id: uuid::Uuid,

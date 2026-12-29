@@ -1,13 +1,10 @@
 // this file is @generated
 
-/// A run's DB row plus the fields only the CR carries: the spec's
-/// pipeline-execution parameters (never mirrored to the DB) and the status
-/// fields the operator writes as the head progresses (read straight off the
-/// CR here for the freshest value, ahead of the internal API's next call).
+/// A run, with the parameters it was launched with and its latest state.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct NextflowRunDetailResponse {
-    /// Delete intermediate work files on success (CR-only).
+    /// Delete intermediate work files on success.
     pub cleanup: Option<bool>,
 
     pub created_at: chrono::DateTime<chrono::Utc>,
@@ -36,7 +33,7 @@ pub struct NextflowRunDetailResponse {
 
     pub organization_id: uuid::Uuid,
 
-    /// Pipeline parameters as a JSON object (CR-only, not mirrored to the DB).
+    /// Pipeline parameters as a JSON object.
     pub params: Option<String>,
 
     pub pipeline: String,
@@ -53,7 +50,7 @@ pub struct NextflowRunDetailResponse {
 
     pub status: String,
 
-    /// Wall-clock ceiling of the head, in minutes (CR-only).
+    /// Longest time the run may take, in minutes.
     pub timeout_minutes: Option<i32>,
 
     pub updated_at: chrono::DateTime<chrono::Utc>,

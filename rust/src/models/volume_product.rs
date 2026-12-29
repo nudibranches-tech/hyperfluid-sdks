@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// A product whose volumes the catalogue places. The wire form is the variant
-/// name (PascalCase, no `rename_all`).
+/// A product whose volumes the catalogue places.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum VolumeProduct {

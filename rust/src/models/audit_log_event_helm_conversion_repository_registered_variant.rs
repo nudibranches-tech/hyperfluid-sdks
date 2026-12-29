@@ -1,7 +1,7 @@
 // this file is @generated
 use super::helm_conversion_repository_registered_log::HelmConversionRepositoryRegisteredLog;
 
-/// A repository was registered for Helm Conversion (ADR-0072), with the registrant's attestation. Ids, the default ref and the token-scope verdict only.
+/// A repository was registered for Helm Conversion, with the registrant's attestation. Ids, the default ref and the token-scope verdict only.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventHelmConversionRepositoryRegisteredVariant {

@@ -1,8 +1,7 @@
 // this file is @generated
 use super::{available_image::AvailableImage, resolved_image::ResolvedImage};
 
-/// Current state of a Git image source. History lives in the console
-/// database, never here.
+/// Current state of a Git image source.
 #[derive(Clone, Debug, Default, PartialEq)]
 #[non_exhaustive]
 pub struct ImageSourceStatus {
@@ -26,12 +25,10 @@ pub struct ImageSourceStatus {
     /// Last check attempt (RFC 3339), successful or not.
     pub last_attempt_at: Option<String>,
 
-    /// `hyperfluid.nudibranches.tech/check-requested-at` annotation the
-    /// operator last acted on.
+    /// The last check request the platform handled.
     pub last_observed_check_requested_at: Option<String>,
 
-    /// `hyperfluid.nudibranches.tech/sync-requested-at` annotation the
-    /// operator last acted on.
+    /// The last sync request the platform handled.
     pub last_observed_sync_requested_at: Option<String>,
 
     /// Last successful check (RFC 3339), changed or not.

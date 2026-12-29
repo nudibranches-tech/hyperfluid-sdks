@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// The sponsor of a service account changed (ADR-0077 cycle 2, B18).
+/// The sponsor of a service account changed.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ServiceAccountSponsorChangedLog {

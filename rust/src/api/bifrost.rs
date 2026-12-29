@@ -36,7 +36,7 @@ impl Bifrost {
         self
     }
 
-    /// Handler to get the current Bifrost feature configuration
+    /// The current Bifrost feature configuration
     ///
     /// `GET /api/v1/bifrost/features`.
     ///
@@ -50,7 +50,7 @@ impl Bifrost {
             .json(&self.cfg)
     }
 
-    /// Handler to get Bifrost connection endpoints (REST / pgwire / GraphQL).
+    /// The Bifrost connection endpoints (REST / pgwire / GraphQL).
     ///
     /// `GET /api/v1/bifrost/info`.
     ///

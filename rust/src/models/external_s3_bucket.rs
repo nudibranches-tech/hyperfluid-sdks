@@ -2,13 +2,6 @@
 use super::secret_ref::SecretRef;
 
 /// A bucket on an S3-compatible server outside this environment.
-///
-/// Shared by every bucket enum's `ExternalS3` variant and flattened into it, so
-/// the wire shape is one flat object whose prefix field keeps the name its enum
-/// already uses. The access key is never carried here: `credentials_secret`
-/// names a `json` secret of the pipeline's own organization holding
-/// `{"access_key_id": "...", "secret_access_key": "..."}`, which the operator
-/// resolves at reconcile time.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ExternalS3Bucket {
     /// Bucket name on the external server.

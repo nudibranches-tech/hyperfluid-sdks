@@ -7,6 +7,12 @@ pub struct AiUsageTotals {
     /// Organizations with at least one request in the window.
     pub active_organizations: i64,
 
+    /// Prompt tokens the engines served from their prefix cache,
+    /// from `llm_gateway_cached_prompt_tokens`. `null` when the window has no
+    /// such series (no engine reported), never `0`; `null` on the hourly
+    /// source. Billing does not read it.
+    pub cached_input_tokens: Option<i64>,
+
     /// The part of `error_count` the caller caused: a 4xx, a guardrail block
     /// included. `null` on the hourly source.
     pub client_error_count: Option<i64>,
@@ -56,6 +62,7 @@ impl AiUsageTotals {
     ) -> Self {
         Self {
             active_organizations,
+            cached_input_tokens: None,
             client_error_count: None,
             decisions,
             error_count: None,
@@ -76,31 +83,33 @@ impl crate::models::codec::Decode for AiUsageTotals {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("active_organizations")?;
-        let field_1 = fields.optional("client_error_count")?;
-        let field_2 = fields.required("decisions")?;
-        let field_3 = fields.optional("error_count")?;
-        let field_4 = fields.required("input_tokens")?;
-        let field_5 = fields.optional("latency_p50_ms")?;
-        let field_6 = fields.optional("latency_p95_ms")?;
-        let field_7 = fields.required("output_tokens")?;
-        let field_8 = fields.required("request_count")?;
-        let field_9 = fields.optional("server_error_count")?;
-        let field_10 = fields.required("total_tokens")?;
-        let field_11 = fields.optional("ttft_p95_ms")?;
+        let field_1 = fields.optional("cached_input_tokens")?;
+        let field_2 = fields.optional("client_error_count")?;
+        let field_3 = fields.required("decisions")?;
+        let field_4 = fields.optional("error_count")?;
+        let field_5 = fields.required("input_tokens")?;
+        let field_6 = fields.optional("latency_p50_ms")?;
+        let field_7 = fields.optional("latency_p95_ms")?;
+        let field_8 = fields.required("output_tokens")?;
+        let field_9 = fields.required("request_count")?;
+        let field_10 = fields.optional("server_error_count")?;
+        let field_11 = fields.required("total_tokens")?;
+        let field_12 = fields.optional("ttft_p95_ms")?;
         let rest = fields.rest()?;
         Ok(Self {
             active_organizations: field_0,
-            client_error_count: field_1,
-            decisions: field_2,
-            error_count: field_3,
-            input_tokens: field_4,
-            latency_p50_ms: field_5,
-            latency_p95_ms: field_6,
-            output_tokens: field_7,
-            request_count: field_8,
-            server_error_count: field_9,
-            total_tokens: field_10,
-            ttft_p95_ms: field_11,
+            cached_input_tokens: field_1,
+            client_error_count: field_2,
+            decisions: field_3,
+            error_count: field_4,
+            input_tokens: field_5,
+            latency_p50_ms: field_6,
+            latency_p95_ms: field_7,
+            output_tokens: field_8,
+            request_count: field_9,
+            server_error_count: field_10,
+            total_tokens: field_11,
+            ttft_p95_ms: field_12,
             extra: rest,
         })
     }
@@ -112,6 +121,7 @@ impl crate::models::codec::Encode for AiUsageTotals {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("active_organizations", &self.active_organizations)?;
+        crate::models::codec::put_some(out, "cached_input_tokens", &self.cached_input_tokens)?;
         crate::models::codec::put_some(out, "client_error_count", &self.client_error_count)?;
         out.put("decisions", &self.decisions)?;
         crate::models::codec::put_some(out, "error_count", &self.error_count)?;

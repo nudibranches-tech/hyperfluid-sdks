@@ -4,7 +4,7 @@ use super::{dashboard_variable::DashboardVariable, dashboard_widget::DashboardWi
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateDashboardRequest {
     /// Attach the dashboard to a Container App of the same organization and
-    /// Harbor (issue #4727).
+    /// Harbor.
     pub container_app_id: Option<Option<uuid::Uuid>>,
 
     pub description: Option<Option<String>>,

@@ -7,7 +7,7 @@ pub struct AiAgentInferenceDto {
     /// API key. Required when `provider` is `openrouter`.
     pub api_key_secret_id: Option<uuid::Uuid>,
 
-    /// TEST-ONLY (#3021): OpenAI-compatible base URL for the `custom` provider.
+    /// TEST-ONLY: OpenAI-compatible base URL for the `custom` provider.
     pub endpoint_url: Option<String>,
 
     /// Model selection. For `sapience`: `sapience:shared/<name>` or

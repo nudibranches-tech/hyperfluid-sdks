@@ -5,7 +5,7 @@ use super::style_apply_ref::StyleApplyRef;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ProductStyle {
-    /// The version whose `theme.css` is on `main`, byte for byte (D5).
+    /// The version whose `theme.css` is on `main`, byte for byte.
     pub applied: Option<i32>,
 
     /// The newest published version.

@@ -4,8 +4,8 @@ use super::{network_node_kind::NetworkNodeKind, platform_role::PlatformRole};
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct NetworkNode {
-    /// External peers: the IP, the CIDR Cilium matched it to, and the DNS name
-    /// it was seen resolving to.
+    /// External peers: the IP, the CIDR the network policy matched it to, and the DNS name it was
+    /// seen resolving to.
     pub address: Option<String>,
 
     /// A peer of another organization, or one the caller may not see, drawn
@@ -44,12 +44,12 @@ pub struct NetworkNode {
     pub label: String,
 
     /// Platform nodes only: the distinct raw pod identities folded into this
-    /// node; `None` when there is one. Counts pods seen in the window, not live
+    /// node; absent when there is one. Counts pods seen in the window, not live
     /// replicas, and only rows stored under a pod name (before the write-time
     /// normalisation): a row stored under its workload counts no pod.
     pub replicas: Option<i32>,
 
-    /// The console id of the resource, for its detail page. `None` for a kind
+    /// The console id of the resource, for its detail page. Absent for a kind
     /// the console has no detail page for.
     pub resource_id: Option<uuid::Uuid>,
 

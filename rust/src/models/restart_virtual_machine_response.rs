@@ -4,7 +4,7 @@
 #[non_exhaustive]
 pub struct RestartVirtualMachineResponse {
     /// The token written to `spec.restartRequest`. The restart is handled
-    /// once the operator stamps it on the virtual machine it runs.
+    /// once the platform stamps it on the virtual machine it runs.
     pub restart_request: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

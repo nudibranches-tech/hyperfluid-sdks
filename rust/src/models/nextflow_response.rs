@@ -4,9 +4,8 @@ use super::nextflow_run_counts_response::NextflowRunCountsResponse;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct NextflowResponse {
-    /// Whether the environment may currently accept a new run: not in
-    /// `Error` phase, and (when known - the CR is only read on the
-    /// single-item paths, never per row on the list) not being deleted.
+    /// Whether the environment may accept a new run: it is not in `Error` phase, and not being
+    /// deleted. The list does not check the deletion.
     pub accepts_runs: bool,
 
     pub created_at: chrono::DateTime<chrono::Utc>,

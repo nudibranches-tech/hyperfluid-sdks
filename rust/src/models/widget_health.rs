@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// Per-widget result of a dashboard health check (issue #2961).
+/// Per-widget result of a dashboard health check.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct WidgetHealth {

@@ -2,9 +2,11 @@
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::{
+    message_part_command_report_variant::MessagePartCommandReportVariant,
     message_part_file_variant::MessagePartFileVariant,
     message_part_patch_variant::MessagePartPatchVariant,
     message_part_reasoning_variant::MessagePartReasoningVariant,
+    message_part_subagent_report_variant::MessagePartSubagentReportVariant,
     message_part_text_variant::MessagePartTextVariant,
     message_part_tool_variant::MessagePartToolVariant,
 };
@@ -21,7 +23,9 @@ use crate::models::codec;
 pub enum MessagePart {
     Text(MessagePartTextVariant),
     Reasoning(MessagePartReasoningVariant),
-    Tool(MessagePartToolVariant),
+    Tool(Box<MessagePartToolVariant>),
+    SubagentReport(MessagePartSubagentReportVariant),
+    CommandReport(MessagePartCommandReportVariant),
     Patch(MessagePartPatchVariant),
     File(MessagePartFileVariant),
     /// A variant this version of the SDK does not know yet, as received.
@@ -36,6 +40,8 @@ impl MessagePart {
             Self::Text(_) => Some("text"),
             Self::Reasoning(_) => Some("reasoning"),
             Self::Tool(_) => Some("tool"),
+            Self::SubagentReport(_) => Some("subagent_report"),
+            Self::CommandReport(_) => Some("command_report"),
             Self::Patch(_) => Some("patch"),
             Self::File(_) => Some("file"),
             Self::Unknown(value) => value.get("kind")?.as_str(),
@@ -57,7 +63,19 @@ impl From<MessagePartReasoningVariant> for MessagePart {
 
 impl From<MessagePartToolVariant> for MessagePart {
     fn from(value: MessagePartToolVariant) -> Self {
-        Self::Tool(value)
+        Self::Tool(Box::new(value))
+    }
+}
+
+impl From<MessagePartSubagentReportVariant> for MessagePart {
+    fn from(value: MessagePartSubagentReportVariant) -> Self {
+        Self::SubagentReport(value)
+    }
+}
+
+impl From<MessagePartCommandReportVariant> for MessagePart {
+    fn from(value: MessagePartCommandReportVariant) -> Self {
+        Self::CommandReport(value)
     }
 }
 
@@ -81,6 +99,12 @@ impl Serialize for MessagePart {
                 codec::internally_tagged(serializer, "kind", "reasoning", value)
             }
             Self::Tool(value) => codec::internally_tagged(serializer, "kind", "tool", value),
+            Self::SubagentReport(value) => {
+                codec::internally_tagged(serializer, "kind", "subagent_report", value)
+            }
+            Self::CommandReport(value) => {
+                codec::internally_tagged(serializer, "kind", "command_report", value)
+            }
             Self::Patch(value) => codec::internally_tagged(serializer, "kind", "patch", value),
             Self::File(value) => codec::internally_tagged(serializer, "kind", "file", value),
             Self::Unknown(value) => value.serialize(serializer),
@@ -95,6 +119,8 @@ impl<'de> Deserialize<'de> for MessagePart {
             "text" => Self::Text(codec::from_value(value)?),
             "reasoning" => Self::Reasoning(codec::from_value(value)?),
             "tool" => Self::Tool(codec::from_value(value)?),
+            "subagent_report" => Self::SubagentReport(codec::from_value(value)?),
+            "command_report" => Self::CommandReport(codec::from_value(value)?),
             "patch" => Self::Patch(codec::from_value(value)?),
             "file" => Self::File(codec::from_value(value)?),
             _ => Self::Unknown(value),

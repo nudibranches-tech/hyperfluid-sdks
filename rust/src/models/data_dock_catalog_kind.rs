@@ -4,19 +4,6 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// Connector kind — the non-blocking management-UI-facing catalog variants.
-///
-/// A `Postgresql` catalog takes exactly one credential source:
-///
-/// * `managed_postgresql_user_id` — a Hyperfluid-managed database. Only a
-///   synced, read-only (`viewer`) user may back it, the same contract the
-///   legacy `POST /data-containers/postgresql` endpoint enforces (see
-///   `resolve_viewer_backed_secret`).
-/// * `connection_secret_name` — a database Hyperfluid does not operate,
-///   reached with a credential bundle the user supplied.
-///
-/// Every other bundle-configured connector takes `connection_secret_name`
-/// only. In every case the CR carries a secret *reference*; the operator
-/// resolves live credentials at reconcile time.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum DataDockCatalogKind {
@@ -25,6 +12,16 @@ pub enum DataDockCatalogKind {
     Mariadb,
     Mysql,
     Postgresql,
+    Sqlserver,
+    Singlestore,
+    Opensearch,
+    Cassandra,
+    Bigquery,
+    Redshift,
+    Exasol,
+    Druid,
+    Elasticsearch,
+    Mongodb,
     Tpch,
     Tpcds,
     Faker,
@@ -42,6 +39,16 @@ impl DataDockCatalogKind {
             Self::Mariadb => "Mariadb",
             Self::Mysql => "Mysql",
             Self::Postgresql => "Postgresql",
+            Self::Sqlserver => "Sqlserver",
+            Self::Singlestore => "Singlestore",
+            Self::Opensearch => "Opensearch",
+            Self::Cassandra => "Cassandra",
+            Self::Bigquery => "Bigquery",
+            Self::Redshift => "Redshift",
+            Self::Exasol => "Exasol",
+            Self::Druid => "Druid",
+            Self::Elasticsearch => "Elasticsearch",
+            Self::Mongodb => "Mongodb",
             Self::Tpch => "Tpch",
             Self::Tpcds => "Tpcds",
             Self::Faker => "Faker",
@@ -58,6 +65,16 @@ impl From<&str> for DataDockCatalogKind {
             "Mariadb" => Self::Mariadb,
             "Mysql" => Self::Mysql,
             "Postgresql" => Self::Postgresql,
+            "Sqlserver" => Self::Sqlserver,
+            "Singlestore" => Self::Singlestore,
+            "Opensearch" => Self::Opensearch,
+            "Cassandra" => Self::Cassandra,
+            "Bigquery" => Self::Bigquery,
+            "Redshift" => Self::Redshift,
+            "Exasol" => Self::Exasol,
+            "Druid" => Self::Druid,
+            "Elasticsearch" => Self::Elasticsearch,
+            "Mongodb" => Self::Mongodb,
             "Tpch" => Self::Tpch,
             "Tpcds" => Self::Tpcds,
             "Faker" => Self::Faker,

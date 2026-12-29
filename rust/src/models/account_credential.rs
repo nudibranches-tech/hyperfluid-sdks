@@ -5,7 +5,7 @@
 pub struct AccountCredential {
     pub created_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    /// Keycloak credential id, the argument of its `delete_credential` action.
+    /// Id of the credential, the argument of the `delete_credential` account action.
     pub id: String,
 
     pub label: Option<String>,

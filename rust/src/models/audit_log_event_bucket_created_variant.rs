@@ -1,10 +1,9 @@
 // this file is @generated
 use super::bucket_created_log::BucketCreatedLog;
 
-/// A bucket was created through the console's REST door or s0's
-/// delegated `CreateBucket`, with the options it was created with
-/// (versioning, tag keys, lifecycle rule ids, Object Lock). Written once
-/// the creation succeeded; never for one rolled back.
+/// A bucket was created, through the console or the S3 endpoint, with the options it was
+/// created with (versioning, tag keys, lifecycle rule ids, Object Lock). Written once the
+/// creation succeeded; never for one rolled back.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventBucketCreatedVariant {

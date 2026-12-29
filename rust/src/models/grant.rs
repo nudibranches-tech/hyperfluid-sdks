@@ -14,7 +14,7 @@ pub struct Grant {
     pub created_at: chrono::DateTime<chrono::Utc>,
 
     /// Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or
-    /// `system`. `None` for a row that predates the column.
+    /// `system`. Absent when it was not recorded.
     pub created_by: Option<String>,
 
     /// `"allow"` | `"deny"`.
@@ -36,21 +36,18 @@ pub struct Grant {
     /// `"user"` | `"service_account"`.
     pub principal_type: String,
 
-    /// Two-tier key. `Some` = ATTACHED tier: bound to one concrete resource by
-    /// its immutable DB id, so it survives a slug rename and is cascade-GC'd by
-    /// exact uuid match on that resource's delete (and `scope_path` is that
-    /// resource's exact path, never a wildcard). `None` = PATTERN tier: keyed
-    /// only by `scope_path`. Never enters the OPA projection — GC/identity only.
+    /// Two-tier key. Present = ATTACHED tier: bound to one resource by its id, so it survives a
+    /// rename. Absent = PATTERN tier: keyed only by `scope_path`.
     pub resource_uuid: Option<uuid::Uuid>,
 
     pub role_id: Option<uuid::Uuid>,
 
     /// A path in the org's resource tree the grant is scoped to: exact, an
-    /// ancestor folder (matches descendants), or a `*`-suffixed wildcard. `None`
-    /// = org-wide. The enforcement key the OPA projection composes into an HRN.
+    /// ancestor folder (matches descendants), or a `*`-suffixed wildcard. Absent
+    /// = org-wide.
     pub scope_path: Option<String>,
 
-    /// The access request (ADR-0077) that produced this grant, if any.
+    /// The access request that produced this grant, if any.
     pub source_request_id: Option<uuid::Uuid>,
 
     /// Properties this version of the SDK does not know, sent back as received.

@@ -1,13 +1,11 @@
 // this file is @generated
 
-/// The last sync of IAM grants onto the environment's Keycloak roles. The
-/// operator re-runs it on every reconcile (at least every 5 minutes), so a
-/// grant change reaches Airflow within that delay.
+/// The last sync of access grants onto the environment's Airflow roles. It runs again at least
+/// every 5 minutes, so a grant change reaches Airflow within that delay.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AirflowUiPermissionsResponse {
-    /// Revision of the grants now applied in Keycloak — equal to the
-    /// `revision` of the internal `ui-permissions` read at that time.
+    /// Revision of the grants Airflow now applies.
     pub applied_revision: Option<String>,
 
     /// Why the last sync failed; absent when it succeeded.

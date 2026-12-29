@@ -5,8 +5,7 @@
 #[non_exhaustive]
 pub struct AiAgentCapabilityResponse {
     /// The word a user and the CLI use for it (`documents`, `platform-ops`), and the
-    /// value to send as `speciality` when creating it. Named for what a user is
-    /// choosing rather than for the CR field it lands in.
+    /// value to send as `speciality` when creating it.
     pub capability: String,
 
     /// Whether a client should offer it pre-selected: an agent with no capability
@@ -18,7 +17,7 @@ pub struct AiAgentCapabilityResponse {
     pub description: String,
 
     /// What the capability is called, and what a correspondent sees when it answers
-    /// their mail (#3479). Not translated, on purpose — a name that changed with the
+    /// their mail. Not translated, on purpose — a name that changed with the
     /// locale of whoever created the agent would make that attribution unstable.
     pub name: String,
 

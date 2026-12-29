@@ -5,6 +5,7 @@ use super::{
     virtual_machine_disk_dto::VirtualMachineDiskDto,
     virtual_machine_media_dto::VirtualMachineMediaDto,
     virtual_machine_network_response::VirtualMachineNetworkResponse,
+    workload_egress::WorkloadEgress, workload_egress_status::WorkloadEgressStatus,
     workload_placement_view::WorkloadPlacementView,
 };
 
@@ -13,9 +14,8 @@ use super::{
 pub struct VirtualMachineResponse {
     pub applied: Option<VirtualMachineAppliedDto>,
 
-    /// The volume the virtual machine asks to boot from instead of its root
-    /// disk (`spec.bootDisk`, ADR-0079 D6), applied at the next restart. Set
-    /// by the single-VM read only; absent means the root disk.
+    /// The volume the virtual machine asks to boot from instead of its root disk (`spec.bootDisk`),
+    /// applied at the next restart. Set by the single-VM read only; absent means the root disk.
     pub boot_disk: Option<String>,
 
     /// The boot order the virtual machine asks for (`spec.bootOrder`),
@@ -24,8 +24,8 @@ pub struct VirtualMachineResponse {
     pub boot_order: Option<Vec<String>>,
 
     /// Observed guest capabilities: which consoles are attached, whether the
-    /// guest agent is connected, and the guest OS when it reports one. `None`
-    /// until the operator has seen a `VirtualMachineInstance`.
+    /// guest agent is connected, and the guest OS when it reports one. Absent
+    /// until the platform has seen a `VirtualMachineInstance`.
     pub capabilities: Option<serde_json::Value>,
 
     pub conditions: Option<serde_json::Value>,
@@ -40,9 +40,13 @@ pub struct VirtualMachineResponse {
 
     pub disk: String,
 
-    /// The volumes attached as extra disks, in the order the operator reports
+    /// The volumes attached as extra disks, in the order the platform reports
     /// them. Always present: a VM with no data disk has an empty list.
     pub disks: Vec<VirtualMachineDiskDto>,
+
+    pub egress: Option<WorkloadEgress>,
+
+    pub egress_status: Option<WorkloadEgressStatus>,
 
     pub harbor_id: uuid::Uuid,
 
@@ -81,10 +85,9 @@ pub struct VirtualMachineResponse {
 
     pub placement: Option<WorkloadPlacementView>,
 
-    /// Whether the owner turned port forwarding on for this VM
-    /// (`spec.portForward`, ADR-0062), as the operator last reported it.
-    /// Tunnels open only while the platform's rules allow them too. Absent
-    /// (an older console) reads as off.
+    /// Whether the owner turned port forwarding on for this VM (`spec.portForward`), as the
+    /// platform last reported it. Tunnels open only while the platform's rules allow them too.
+    /// Absent reads as off.
     pub port_forward: Option<bool>,
 
     /// Whether the platform allows port forwarding for this VM's organization:
@@ -95,9 +98,8 @@ pub struct VirtualMachineResponse {
     /// An older console does not send it.
     pub port_forward_allowed: Option<bool>,
 
-    /// Whether the root disk was handed over to a volume
-    /// (`spec.rootDisk.released`, ADR-0079 D7). Set by the single-VM read
-    /// only; absent means the virtual machine still owns its root disk.
+    /// Whether the root disk was handed over to a volume (`spec.rootDisk.released`). Set by the
+    /// single-VM read only; absent means the virtual machine still owns its root disk.
     pub root_disk_released: Option<bool>,
 
     pub running: bool,
@@ -156,6 +158,8 @@ impl VirtualMachineResponse {
             desktop: None,
             disk: disk.into(),
             disks,
+            egress: None,
+            egress_status: None,
             harbor_id,
             id,
             image_key: image_key.into(),
@@ -201,32 +205,34 @@ impl crate::models::codec::Decode for VirtualMachineResponse {
         let field_8 = fields.optional("desktop")?;
         let field_9 = fields.required("disk")?;
         let field_10 = fields.required("disks")?;
-        let field_11 = fields.required("harbor_id")?;
-        let field_12 = fields.required("id")?;
-        let field_13 = fields.required("image_key")?;
-        let field_14 = fields.required("image_source_ref")?;
-        let field_15 = fields.optional("import_progress")?;
-        let field_16 = fields.optional("install_media")?;
-        let field_17 = fields.optional("ip_address")?;
-        let field_18 = fields.optional("media")?;
-        let field_19 = fields.required("memory")?;
-        let field_20 = fields.required("name")?;
-        let field_21 = fields.required("network")?;
-        let field_22 = fields.required("organization_id")?;
-        let field_23 = fields.optional("pending_restart")?;
-        let field_24 = fields.optional("phase")?;
-        let field_25 = fields.optional("placement")?;
-        let field_26 = fields.optional("port_forward")?;
-        let field_27 = fields.optional("port_forward_allowed")?;
-        let field_28 = fields.optional("root_disk_released")?;
-        let field_29 = fields.required("running")?;
-        let field_30 = fields.required("slug")?;
-        let field_31 = fields.required("tags")?;
-        let field_32 = fields.required("updated_at")?;
-        let field_33 = fields.optional("user_data_secret_name")?;
-        let field_34 = fields.optional("vmi_name")?;
-        let field_35 = fields.optional("volume_backup_enabled")?;
-        let field_36 = fields.optional("volume_backup_target")?;
+        let field_11 = fields.optional("egress")?;
+        let field_12 = fields.optional("egress_status")?;
+        let field_13 = fields.required("harbor_id")?;
+        let field_14 = fields.required("id")?;
+        let field_15 = fields.required("image_key")?;
+        let field_16 = fields.required("image_source_ref")?;
+        let field_17 = fields.optional("import_progress")?;
+        let field_18 = fields.optional("install_media")?;
+        let field_19 = fields.optional("ip_address")?;
+        let field_20 = fields.optional("media")?;
+        let field_21 = fields.required("memory")?;
+        let field_22 = fields.required("name")?;
+        let field_23 = fields.required("network")?;
+        let field_24 = fields.required("organization_id")?;
+        let field_25 = fields.optional("pending_restart")?;
+        let field_26 = fields.optional("phase")?;
+        let field_27 = fields.optional("placement")?;
+        let field_28 = fields.optional("port_forward")?;
+        let field_29 = fields.optional("port_forward_allowed")?;
+        let field_30 = fields.optional("root_disk_released")?;
+        let field_31 = fields.required("running")?;
+        let field_32 = fields.required("slug")?;
+        let field_33 = fields.required("tags")?;
+        let field_34 = fields.required("updated_at")?;
+        let field_35 = fields.optional("user_data_secret_name")?;
+        let field_36 = fields.optional("vmi_name")?;
+        let field_37 = fields.optional("volume_backup_enabled")?;
+        let field_38 = fields.optional("volume_backup_target")?;
         let rest = fields.rest()?;
         Ok(Self {
             applied: field_0,
@@ -240,32 +246,34 @@ impl crate::models::codec::Decode for VirtualMachineResponse {
             desktop: field_8,
             disk: field_9,
             disks: field_10,
-            harbor_id: field_11,
-            id: field_12,
-            image_key: field_13,
-            image_source_ref: field_14,
-            import_progress: field_15,
-            install_media: field_16,
-            ip_address: field_17,
-            media: field_18,
-            memory: field_19,
-            name: field_20,
-            network: field_21,
-            organization_id: field_22,
-            pending_restart: field_23,
-            phase: field_24,
-            placement: field_25,
-            port_forward: field_26,
-            port_forward_allowed: field_27,
-            root_disk_released: field_28,
-            running: field_29,
-            slug: field_30,
-            tags: field_31,
-            updated_at: field_32,
-            user_data_secret_name: field_33,
-            vmi_name: field_34,
-            volume_backup_enabled: field_35,
-            volume_backup_target: field_36,
+            egress: field_11,
+            egress_status: field_12,
+            harbor_id: field_13,
+            id: field_14,
+            image_key: field_15,
+            image_source_ref: field_16,
+            import_progress: field_17,
+            install_media: field_18,
+            ip_address: field_19,
+            media: field_20,
+            memory: field_21,
+            name: field_22,
+            network: field_23,
+            organization_id: field_24,
+            pending_restart: field_25,
+            phase: field_26,
+            placement: field_27,
+            port_forward: field_28,
+            port_forward_allowed: field_29,
+            root_disk_released: field_30,
+            running: field_31,
+            slug: field_32,
+            tags: field_33,
+            updated_at: field_34,
+            user_data_secret_name: field_35,
+            vmi_name: field_36,
+            volume_backup_enabled: field_37,
+            volume_backup_target: field_38,
             extra: rest,
         })
     }
@@ -287,6 +295,8 @@ impl crate::models::codec::Encode for VirtualMachineResponse {
         crate::models::codec::put_some(out, "desktop", &self.desktop)?;
         out.put("disk", &self.disk)?;
         out.put("disks", &self.disks)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
+        crate::models::codec::put_some(out, "egress_status", &self.egress_status)?;
         out.put("harbor_id", &self.harbor_id)?;
         out.put("id", &self.id)?;
         out.put("image_key", &self.image_key)?;

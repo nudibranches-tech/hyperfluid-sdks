@@ -10,7 +10,7 @@ pub struct AuditLogPageAuditEntry {
 
     pub has_more: bool,
 
-    /// Pass back as `cursor` for the next page; `None` on the last page.
+    /// Pass back as `cursor` for the next page; absent on the last page.
     pub next_cursor: Option<String>,
 
     /// Earliest instant the read covered: the caller's `from`, or the default window's start.

@@ -8,10 +8,12 @@ use crate::{error::Result, models::*, Configuration};
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct KafkaServicesListOptions {
-    /// Maximum results (default 100).
+    /// Zero-based page (default 0).
+    pub page: Option<i64>,
+    /// Page size, clamped to 1..=200 (default 50).
     pub limit: Option<i64>,
-    /// Pagination offset (default 0).
-    pub offset: Option<i64>,
+    /// Case-insensitive part of the name.
+    pub search: Option<String>,
 }
 
 impl KafkaServicesListOptions {
@@ -19,9 +21,24 @@ impl KafkaServicesListOptions {
     #[must_use]
     pub fn new() -> Self {
         Self {
+            page: None,
             limit: None,
-            offset: None,
+            search: None,
         }
+    }
+
+    /// Sets the `page` query parameter.
+    #[must_use]
+    pub fn page(mut self, page: impl Into<i64>) -> Self {
+        self.page = Some(page.into());
+        self
+    }
+
+    /// Sets the `page` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_page(mut self, page: Option<i64>) -> Self {
+        self.page = page;
+        self
     }
 
     /// Sets the `limit` query parameter.
@@ -38,17 +55,17 @@ impl KafkaServicesListOptions {
         self
     }
 
-    /// Sets the `offset` query parameter.
+    /// Sets the `search` query parameter.
     #[must_use]
-    pub fn offset(mut self, offset: impl Into<i64>) -> Self {
-        self.offset = Some(offset.into());
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
         self
     }
 
-    /// Sets the `offset` query parameter, or unsets it with `None`.
+    /// Sets the `search` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn maybe_offset(mut self, offset: Option<i64>) -> Self {
-        self.offset = offset;
+    pub fn maybe_search(mut self, search: Option<String>) -> Self {
+        self.search = search;
         self
     }
 }
@@ -85,6 +102,12 @@ impl KafkaServices {
         self
     }
 
+    /// The rebalance API, with the options of this one.
+    #[must_use]
+    pub fn rebalance(&self) -> super::KafkaServicesRebalance {
+        super::KafkaServicesRebalance::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// `GET /api/v1/kafka-services/{kafka_service_id}`.
     ///
     /// # Errors
@@ -107,7 +130,7 @@ impl KafkaServices {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
     pub fn delete_kafka_hf_service(&self, kafka_service_id: uuid::Uuid) -> crate::api::Call<()> {
         crate::request::Request::new(
             http::Method::DELETE,
@@ -122,7 +145,7 @@ impl KafkaServices {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500, 503).
     pub fn update(
         &self,
         kafka_service_id: uuid::Uuid,
@@ -138,29 +161,33 @@ impl KafkaServices {
         .json(&self.cfg)
     }
 
-    /// `GET /api/v1/kafka-services/{kafka_service_id}/last-bundle`.
+    /// `GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca`.
     ///
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn retrieve_last_bundle(
+    pub fn retrieve_cluster_ca(
         &self,
         kafka_service_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::api::BinaryResponse> {
+    ) -> crate::api::Call<crate::models::KafkaClusterCaResponse> {
         crate::request::Request::new(
             http::Method::GET,
-            "/api/v1/kafka-services/{kafka_service_id}/last-bundle",
+            "/api/v1/kafka-services/{kafka_service_id}/cluster-ca",
         )
         .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
         .with_options(&self.options)
-        .binary(&self.cfg)
+        .json(&self.cfg)
     }
 
+    /// The cluster's metadata as the console stored it. Superseded by the live broker routes
+    /// (`GET .../broker`, `.../topics`, `.../consumer-groups`): the console no longer calls it.
+    ///
     /// `GET /api/v1/kafka-services/{kafka_service_id}/metadata`.
     ///
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    #[deprecated]
     pub fn retrieve_metadata(
         &self,
         kafka_service_id: uuid::Uuid,
@@ -174,7 +201,53 @@ impl KafkaServices {
         .json(&self.cfg)
     }
 
-    /// `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services`.
+    /// `POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
+    pub fn node_pool_migration(
+        &self,
+        kafka_service_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::KafkaNodePoolMigrationResponse> {
+        crate::request::Request::new(
+            http::Method::POST,
+            "/api/v1/kafka-services/{kafka_service_id}/node-pool-migration",
+        )
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    fn list_request(
+        &self,
+        org_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        options: impl Into<Option<KafkaServicesListOptions>>,
+    ) -> crate::api::Call<crate::models::KafkaHfServicesPage> {
+        let KafkaServicesListOptions {
+            page,
+            limit,
+            search,
+        } = options.into().unwrap_or_default();
+
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services",
+        )
+        .with_styled_path_param("org_id", org_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_optional_query_param("page", page)
+        .with_optional_query_param("limit", limit)
+        .with_optional_query_param("search", search)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services`, a page at a time: awaiting the call gives the first
+    /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every
+    /// [`KafkaHfServiceResponse`](crate::models::KafkaHfServiceResponse) across pages
+    /// and [`pages`](crate::api::PageCall::pages) every page.
     ///
     /// # Errors
     ///
@@ -184,19 +257,26 @@ impl KafkaServices {
         org_id: uuid::Uuid,
         harbor_id: uuid::Uuid,
         options: impl Into<Option<KafkaServicesListOptions>>,
-    ) -> crate::api::Call<Vec<crate::models::KafkaHfServiceResponse>> {
-        let KafkaServicesListOptions { limit, offset } = options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services",
+    ) -> crate::api::PageCall<
+        crate::models::KafkaHfServicesPage,
+        crate::models::KafkaHfServiceResponse,
+    > {
+        static WALK: crate::api::pagination::Walk<KafkaServicesListOptions> =
+            crate::api::pagination::Walk::Page {
+                first: 0,
+                get: |options| options.page,
+                set: |options, position| options.page = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: KafkaServicesListOptions| {
+            this.list_request(org_id.clone(), harbor_id.clone(), options)
+        };
+        crate::api::PageCall::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::KAFKA_SERVICES_LIST,
+            call,
         )
-        .with_styled_path_param("org_id", org_id, "simple", false)
-        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
-        .with_optional_query_param("limit", limit)
-        .with_optional_query_param("offset", offset)
-        .with_options(&self.options)
-        .json(&self.cfg)
     }
 
     /// `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services`.
@@ -232,7 +312,7 @@ impl KafkaServices {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
     pub fn delete_kafka_hf_service_by_harbor(
         &self,
         org_id: uuid::Uuid,

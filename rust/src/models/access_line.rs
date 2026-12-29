@@ -16,10 +16,10 @@ pub struct AccessLine {
 
     pub created_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    /// When the access ends; `None` lasts until revoked.
+    /// When the access ends; absent lasts until revoked.
     pub expires_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    /// The grant row; `None` for an organization role, which is not a grant.
+    /// The grant row; absent for an organization role, which is not a grant.
     pub grant_id: Option<uuid::Uuid>,
 
     pub group: Option<GroupRef>,
@@ -36,7 +36,7 @@ pub struct AccessLine {
 
     pub role: Option<RoleRef>,
 
-    /// `None` is organization-wide.
+    /// Absent is organization-wide.
     pub scope_path: Option<String>,
 
     pub through: AccessThrough,

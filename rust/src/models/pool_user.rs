@@ -17,6 +17,11 @@ pub struct PoolUser {
 
     pub first_name: Option<String>,
 
+    /// Whether the user has a password credential. Only set when a single
+    /// user is read; absent from list results, which would need one extra
+    /// call per user.
+    pub has_password: Option<bool>,
+
     pub id: String,
 
     pub last_name: Option<String>,
@@ -41,6 +46,7 @@ impl PoolUser {
             email_verified,
             enabled,
             first_name: None,
+            has_password: None,
             id: id.into(),
             last_name: None,
             extra: serde_json::Map::new(),
@@ -57,8 +63,9 @@ impl crate::models::codec::Decode for PoolUser {
         let field_3 = fields.required("email_verified")?;
         let field_4 = fields.required("enabled")?;
         let field_5 = fields.optional("first_name")?;
-        let field_6 = fields.required("id")?;
-        let field_7 = fields.optional("last_name")?;
+        let field_6 = fields.optional("has_password")?;
+        let field_7 = fields.required("id")?;
+        let field_8 = fields.optional("last_name")?;
         let rest = fields.rest()?;
         Ok(Self {
             connections: field_0,
@@ -67,8 +74,9 @@ impl crate::models::codec::Decode for PoolUser {
             email_verified: field_3,
             enabled: field_4,
             first_name: field_5,
-            id: field_6,
-            last_name: field_7,
+            has_password: field_6,
+            id: field_7,
+            last_name: field_8,
             extra: rest,
         })
     }
@@ -85,6 +93,7 @@ impl crate::models::codec::Encode for PoolUser {
         out.put("email_verified", &self.email_verified)?;
         out.put("enabled", &self.enabled)?;
         crate::models::codec::put_some(out, "first_name", &self.first_name)?;
+        crate::models::codec::put_some(out, "has_password", &self.has_password)?;
         out.put("id", &self.id)?;
         crate::models::codec::put_some(out, "last_name", &self.last_name)?;
         crate::models::codec::flatten(out, &self.extra)

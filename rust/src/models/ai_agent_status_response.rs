@@ -9,7 +9,7 @@ pub struct AiAgentStatusResponse {
     /// Human-readable detail for the current phase.
     pub message: Option<String>,
 
-    /// Operator-reported phase: Pending, Provisioning, AwaitingServiceAccount,
+    /// Platform-reported phase: Pending, Provisioning, AwaitingServiceAccount,
     /// AwaitingRuntime, Running, Failed, Terminating.
     pub phase: String,
 

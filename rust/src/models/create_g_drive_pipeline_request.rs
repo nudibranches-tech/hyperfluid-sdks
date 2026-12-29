@@ -8,7 +8,7 @@ use super::{
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CreateGDrivePipelineRequest {
-    /// HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+    /// Name of the destination bucket (must be Ready). Exactly one of `bucket_name` and
     /// `external_destination` is required.
     pub bucket_name: Option<String>,
 

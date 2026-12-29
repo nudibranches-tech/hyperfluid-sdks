@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// When a job's items may run: any time, or only inside the off-peak windows (ADR-0084).
+/// When a job's items may run: any time, or only inside the off-peak windows.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum LlmAsyncRunWindow {

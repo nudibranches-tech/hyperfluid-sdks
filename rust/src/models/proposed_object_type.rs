@@ -1,7 +1,7 @@
 // this file is @generated
 use super::proposed_property::ProposedProperty;
 
-/// One proposed [`ObjectType`], ungrounded (no `id`/`organization_id` — those
+/// One proposed `ObjectType`, ungrounded (no `id`/`organization_id` — those
 /// only exist once `apply_proposal` persists it).
 #[derive(Clone, Debug, PartialEq)]
 pub struct ProposedObjectType {

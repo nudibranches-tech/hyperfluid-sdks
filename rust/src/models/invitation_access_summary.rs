@@ -7,7 +7,7 @@ use super::{access_mode::AccessMode, summary_role::SummaryRole};
 pub struct InvitationAccessSummary {
     pub group_count: i32,
 
-    /// Every group, by name: at most `MAX_GROUPS`. Empty on the public preview.
+    /// Every group, by name: at most 20. Empty on the public preview.
     pub group_names: Option<Vec<String>>,
 
     pub mode: AccessMode,

@@ -7,32 +7,27 @@ pub struct ServiceAccount {
 
     pub description: Option<String>,
 
-    /// Mirrored from the CRD. `false` means the account cannot obtain new tokens.
+    /// `false` means the account cannot obtain new tokens.
     pub enabled: bool,
 
-    /// The client_id of the Keycloak client.
+    /// The client id the service account signs in with.
     pub iam_sa_client_id: String,
 
     /// The secret path in the secret store for the service account credentials.
     pub iam_sa_credentials_path: String,
 
-    /// This is the storage ID of the Keycloak client NOT the client_id.
+    /// Internal id of the service account's client. It is NOT the client id.
     pub iam_sa_id: uuid::Uuid,
 
-    /// Keycloak's id for the client's service-account user — equal to the
-    /// `sub` claim on tokens the client mints via `client_credentials`.
-    /// `None` for a public client (which has no service-account user) or a
-    /// row not yet reconciled by the operator or authenticated since this
-    /// column was added. Read-time actor enrichment resolves an audited
-    /// `oauth_id` against this column so a service account's name shows up
-    /// in the audit trail without querying Keycloak.
+    /// Identity subject of the service account: the `sub` claim of its tokens. Absent for a public
+    /// client, and until the platform has recorded it.
     pub iam_sa_subject: Option<uuid::Uuid>,
 
     pub id: uuid::Uuid,
 
     pub managed_by_resource_id: Option<uuid::Uuid>,
 
-    /// [`ResourceType`] key of the owning resource
+    /// `ResourceType` key of the owning resource
     /// (`backup_target` | `registry` | `airflow` | `data_dock`), `null` when
     /// customer-owned.
     pub managed_by_resource_type: Option<String>,
@@ -41,9 +36,7 @@ pub struct ServiceAccount {
 
     pub organization_id: uuid::Uuid,
 
-    /// Mirrored from the `ServiceAccount` CRD by the operator. Kept on the row
-    /// so the list screen can show and filter the client type without reading
-    /// custom resources.
+    /// Whether the service account's client is public (it has no secret).
     pub public_client: bool,
 
     pub updated_at: chrono::DateTime<chrono::Utc>,

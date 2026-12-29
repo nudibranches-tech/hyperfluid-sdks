@@ -18,8 +18,8 @@ pub struct RequirementsTally {
 
     pub passing_on_staging: Option<i32>,
 
-    /// Examples with a passing test in the release's Build (W1-C binds tests to Examples; absent
-    /// until then).
+    /// Examples with a passing test in the release's Build. Absent when the tests are not tied to
+    /// Examples.
     pub passing_tests: Option<i32>,
 
     /// Properties this version of the SDK does not know, sent back as received.

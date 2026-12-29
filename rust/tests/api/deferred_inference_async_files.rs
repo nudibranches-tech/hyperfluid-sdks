@@ -6,7 +6,7 @@ async fn list() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"data":[{"api_key_id":"00000000-0000-0000-0000-000000000000","bytes":9007199254740993,"created_at":"2024-03-15T10:30:45.123+02:00","expires_at":"2024-03-15T10:30:45.123+02:00","filename":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"00000000-0000-0000-0000-000000000000","public_id":"sample","purpose":"batch_output","site":"sample","state":"deleted"}],"has_more":true}"#,
+        r#"{"data":[{"api_key_id":"00000000-0000-0000-0000-000000000000","bytes":9007199254740993,"created_at":"2024-03-15T10:30:45.123+02:00","expires_at":"2024-03-15T10:30:45.123+02:00","filename":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"00000000-0000-0000-0000-000000000000","public_id":"sample","purpose":"batch_output","site":"sample","state":"uploading"}],"has_more":true}"#,
     );
     client
         .deferred_inference()
@@ -28,7 +28,7 @@ async fn retrieve() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"api_key_id":"00000000-0000-0000-0000-000000000000","bytes":-9007199254740993,"created_at":"2024-03-15T10:30:45.123+02:00","expires_at":"2024-03-15T10:30:45.123+02:00","filename":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","public_id":"sample","purpose":"batch_output","site":"sample","state":"uploaded"}"#,
+        r#"{"api_key_id":"00000000-0000-0000-0000-000000000000","bytes":-9007199254740993,"created_at":"2024-03-15T10:30:45.123+02:00","expires_at":"2024-03-15T10:30:45.123+02:00","filename":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","public_id":"sample","purpose":"batch_output","site":"sample","state":"uploading"}"#,
     );
     client
         .deferred_inference()

@@ -52,6 +52,7 @@ mod airflow_connections;
 mod airflow_connections_connections;
 mod airflows;
 mod airflows_pods;
+mod alert_rule_templates;
 mod alert_rules;
 mod alert_rules_rules;
 mod alerting_matrix_bots;
@@ -77,6 +78,7 @@ mod buckets;
 mod buckets_archive_operations;
 mod buckets_objects;
 mod buckets_objects_versions;
+mod buckets_tags;
 mod changelogs;
 mod check_name_availability;
 mod ci_runners;
@@ -85,12 +87,14 @@ mod code;
 mod code_profiles;
 mod code_sessions;
 mod code_sessions_access_asks;
+mod code_sessions_background;
 mod code_sessions_by_name;
 mod code_sessions_files;
 mod code_sessions_messages;
 mod code_sessions_permissions;
 mod code_sessions_questions;
 mod code_sessions_queue;
+mod code_sessions_subagents;
 mod compute_docks;
 mod console_config;
 mod container_apps;
@@ -126,7 +130,6 @@ mod dev_workstations_agent_chat_sessions_messages;
 mod dev_workstations_agent_chat_workspaces;
 mod dev_workstations_ai;
 mod dev_workstations_audit;
-mod dev_workstations_egress_allowlists;
 mod dev_workstations_egress_flows;
 mod dev_workstations_files;
 mod dev_workstations_files_file;
@@ -142,6 +145,10 @@ mod dev_workstations_skill_registries;
 mod dev_workstations_skill_registries_skills;
 mod dev_workstations_terminals;
 mod domain_verifications;
+mod egress;
+mod egress_lists;
+mod egress_lists_items;
+mod egress_reviews;
 mod faker_create_schema;
 mod faker_create_table;
 mod faker_create_table_structured;
@@ -154,6 +161,12 @@ mod faker_get_schemas;
 mod faker_get_table;
 mod faker_get_tables;
 mod faker_update_table;
+mod flink_artifacts;
+mod flink_deployments;
+mod flink_jobs;
+mod flink_savepoints;
+mod flink_sql;
+mod flink_sql_sessions;
 mod forgejo_runners;
 mod get_data_container;
 mod get_invitation_access;
@@ -186,8 +199,20 @@ mod iceberg_optimize_runs;
 mod identity_providers;
 mod image_trust;
 mod inventory;
+mod kafka_accesses;
+mod kafka_clients;
+mod kafka_clients_secret;
+mod kafka_consumer_groups;
+mod kafka_messages;
+mod kafka_replication;
+mod kafka_schemas;
+mod kafka_schemas_schemas;
+mod kafka_schemas_schemas_subjects;
 mod kafka_services;
+mod kafka_services_rebalance;
 mod kafka_topics;
+mod kafka_topics_live_topics;
+mod kafka_topics_topics;
 mod list_identity_providers;
 mod list_invitations;
 mod llm_credits;
@@ -204,6 +229,7 @@ mod managed_postgre_sq_ls_managed_postgresqls_crd;
 mod managed_postgre_sq_ls_managed_postgresqls_extensions;
 mod managed_postgre_sql_users;
 mod managed_postgresql_backups;
+mod managed_postgresql_identity_login;
 mod managed_postgresql_imports;
 mod manifests;
 mod model_catalog;
@@ -275,6 +301,7 @@ mod sapience_resources;
 mod secrets;
 mod security_api;
 mod security_policies;
+mod security_policies_inference_rules;
 mod security_settings;
 mod service_accounts;
 mod service_accounts_attributes;
@@ -282,6 +309,7 @@ mod service_accounts_crd;
 mod service_links;
 mod sftp;
 mod shared_models;
+mod stream_connectors;
 mod super_catalog_exposure_handlers;
 mod super_catalog_handlers;
 mod super_data_access_handlers;
@@ -293,9 +321,12 @@ mod support;
 mod support_tickets;
 mod support_tickets_messages;
 mod table_classifications;
+mod tags;
 mod terraform_registry;
 mod token_usage;
 mod token_usage_timeseries;
+mod tool_servers;
+mod tool_servers_servers;
 mod trino_connectors;
 mod unified_catalog;
 mod update_invitation_access;
@@ -308,6 +339,7 @@ mod user_pools_organizations_members;
 mod user_pools_users;
 mod verify_signup_request;
 mod virtual_desktops;
+mod virtual_desktops_channel_rules;
 mod virtual_machine_users;
 mod virtual_machines;
 mod virtual_machines_disks;
@@ -318,6 +350,7 @@ mod workload_security;
 mod workload_security_cve_policies;
 mod workload_security_cve_policies_rules;
 mod workload_security_settings;
+mod workload_security_vulnerabilities;
 mod workload_security_workloads;
 mod workstation_templates;
 mod yggdrasil;
@@ -367,8 +400,9 @@ pub use self::{
     ai_agents_widget::AiAgentsWidget,
     airflow_connections::AirflowConnections,
     airflow_connections_connections::AirflowConnectionsConnections,
-    airflows::{Airflows, AirflowsListLogsOptions},
+    airflows::{Airflows, AirflowsListLogsOptions, AirflowsListOptions},
     airflows_pods::{AirflowsPods, AirflowsPodsListLogsOptions},
+    alert_rule_templates::{AlertRuleTemplates, AlertRuleTemplatesListOptions},
     alert_rules::AlertRules,
     alert_rules_rules::AlertRulesRules,
     alerting_matrix_bots::AlertingMatrixBots,
@@ -377,7 +411,7 @@ pub use self::{
     alerting_settings_channels::AlertingSettingsChannels,
     alerting_settings_thresholds::AlertingSettingsThresholds,
     api_keys::ApiKeys,
-    app_instances::AppInstances,
+    app_instances::{AppInstances, AppInstancesListOptions},
     app_templates::AppTemplates,
     argo_cd::ArgoCd,
     argo_cd_applications::{ArgoCdApplications, ArgoCdApplicationsDeleteOptions},
@@ -407,21 +441,23 @@ pub use self::{
         AuthorizationUpdateOrganizationServiceAccountRoleOptions,
         AuthorizationUpdateOrganizationUserRoleOptions,
     },
-    backup_targets::BackupTargets,
+    backup_targets::{BackupTargets, BackupTargetsListOptions},
     bifrost::Bifrost,
-    buckets::{Buckets, BucketsListOptions},
+    buckets::{Buckets, BucketsDeleteOptions, BucketsListOptions},
     buckets_archive_operations::{
         BucketsArchiveOperations, BucketsArchiveOperationsDownloadOptions,
         BucketsArchiveOperationsListOptions,
     },
     buckets_objects::{
         BucketsObjects, BucketsObjectsDeleteOptions, BucketsObjectsDeletePrefixOptions,
-        BucketsObjectsDownloadOptions, BucketsObjectsListOptions, BucketsObjectsUploadOptions,
+        BucketsObjectsDownloadOptions, BucketsObjectsListDetailsOptions, BucketsObjectsListOptions,
+        BucketsObjectsUploadOptions,
     },
     buckets_objects_versions::{
         BucketsObjectsVersions, BucketsObjectsVersionsDeleteOptions,
         BucketsObjectsVersionsListOptions, BucketsObjectsVersionsRestoreOptions,
     },
+    buckets_tags::BucketsTags,
     changelogs::Changelogs,
     check_name_availability::CheckNameAvailability,
     ci_runners::CiRunners,
@@ -431,10 +467,12 @@ pub use self::{
     code_profiles::{CodeProfiles, CodeProfilesListOptions},
     code_sessions::{
         CodeSessions, CodeSessionsCodeListOrganizationSessionsOptions,
-        CodeSessionsCodeListSessionsOptions, CodeSessionsListChangesOptions,
-        CodeSessionsRetrieveNetworkOptions,
+        CodeSessionsCodeListSessionsOptions, CodeSessionsCreateAttachmentOptions,
+        CodeSessionsListChangesOptions, CodeSessionsRetrieveNetworkOptions,
+        CodeSessionsRetrieveShellOutputOptions,
     },
     code_sessions_access_asks::CodeSessionsAccessAsks,
+    code_sessions_background::CodeSessionsBackground,
     code_sessions_by_name::CodeSessionsByName,
     code_sessions_files::{
         CodeSessionsFiles, CodeSessionsFilesListOptions, CodeSessionsFilesRetrieveOptions,
@@ -443,10 +481,11 @@ pub use self::{
     code_sessions_permissions::CodeSessionsPermissions,
     code_sessions_questions::CodeSessionsQuestions,
     code_sessions_queue::CodeSessionsQueue,
-    compute_docks::ComputeDocks,
+    code_sessions_subagents::CodeSessionsSubagents,
+    compute_docks::{ComputeDocks, ComputeDocksListOptions},
     console_config::ConsoleConfig,
     container_apps::{
-        ContainerApps, ContainerAppsCheckCustomDomainAvailabilityOptions,
+        ContainerApps, ContainerAppsCheckCustomDomainAvailabilityOptions, ContainerAppsListOptions,
         ContainerAppsRetrievePlatformUrlOptions,
     },
     container_apps_crd::{ContainerAppsCrd, ContainerAppsCrdDeleteOptions},
@@ -498,7 +537,6 @@ pub use self::{
     dev_workstations_audit::{
         DevWorkstationsAudit, DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions,
     },
-    dev_workstations_egress_allowlists::DevWorkstationsEgressAllowlists,
     dev_workstations_egress_flows::{
         DevWorkstationsEgressFlows, DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions,
     },
@@ -536,6 +574,10 @@ pub use self::{
     dev_workstations_skill_registries_skills::DevWorkstationsSkillRegistriesSkills,
     dev_workstations_terminals::DevWorkstationsTerminals,
     domain_verifications::DomainVerifications,
+    egress::{Egress, EgressListDroppedOptions, EgressRetrieveExplainOptions},
+    egress_lists::EgressLists,
+    egress_lists_items::EgressListsItems,
+    egress_reviews::{EgressReviews, EgressReviewsListOptions},
     faker_create_schema::FakerCreateSchema,
     faker_create_table::FakerCreateTable,
     faker_create_table_structured::FakerCreateTableStructured,
@@ -548,6 +590,12 @@ pub use self::{
     faker_get_table::FakerGetTable,
     faker_get_tables::FakerGetTables,
     faker_update_table::FakerUpdateTable,
+    flink_artifacts::{FlinkArtifacts, FlinkArtifactsListOptions, FlinkArtifactsUploadBody},
+    flink_deployments::{FlinkDeployments, FlinkDeploymentsListOptions},
+    flink_jobs::FlinkJobs,
+    flink_savepoints::{FlinkSavepoints, FlinkSavepointsListFlinkDeploymentSavepointsOptions},
+    flink_sql::FlinkSql,
+    flink_sql_sessions::{FlinkSqlSessions, FlinkSqlSessionsListOperationResultsOptions},
     forgejo_runners::ForgejoRunners,
     get_data_container::GetDataContainer,
     get_invitation_access::GetInvitationAccess,
@@ -562,8 +610,8 @@ pub use self::{
     helm_conversion_repositories::HelmConversionRepositories,
     helm_conversion_runs::{HelmConversionRuns, HelmConversionRunsListOptions},
     helm_conversion_settings::HelmConversionSettings,
-    hf_key_value_caches::HfKeyValueCaches,
-    hf_rabbit_mqs::HfRabbitMqs,
+    hf_key_value_caches::{HfKeyValueCaches, HfKeyValueCachesListOptions},
+    hf_rabbit_mqs::{HfRabbitMqs, HfRabbitMqsListOptions},
     iceberg_create_iceberg_data_container::IcebergCreateIcebergDataContainer,
     iceberg_create_schema::IcebergCreateSchema,
     iceberg_create_table::IcebergCreateTable,
@@ -583,8 +631,22 @@ pub use self::{
         Inventory, InventoryListOrganizationResourcesOptions,
         InventoryRetrieveOrganizationOverviewOptions,
     },
+    kafka_accesses::{KafkaAccesses, KafkaAccessesListKafkaServiceAccessesOptions},
+    kafka_clients::{KafkaClients, KafkaClientsListKafkaServiceClientsOptions},
+    kafka_clients_secret::KafkaClientsSecret,
+    kafka_consumer_groups::{
+        KafkaConsumerGroups, KafkaConsumerGroupsListKafkaServiceConsumerGroupsOptions,
+    },
+    kafka_messages::{KafkaMessages, KafkaMessagesListKafkaServiceLiveTopicMessagesOptions},
+    kafka_replication::{KafkaReplication, KafkaReplicationListOptions},
+    kafka_schemas::KafkaSchemas,
+    kafka_schemas_schemas::KafkaSchemasSchemas,
+    kafka_schemas_schemas_subjects::KafkaSchemasSchemasSubjects,
     kafka_services::{KafkaServices, KafkaServicesListOptions},
-    kafka_topics::{KafkaTopics, KafkaTopicsListKafkaServiceTopicsOptions},
+    kafka_services_rebalance::KafkaServicesRebalance,
+    kafka_topics::KafkaTopics,
+    kafka_topics_live_topics::{KafkaTopicsLiveTopics, KafkaTopicsLiveTopicsListOptions},
+    kafka_topics_topics::{KafkaTopicsTopics, KafkaTopicsTopicsListOptions},
     list_identity_providers::ListIdentityProviders,
     list_invitations::ListInvitations,
     llm_credits::{LlmCredits, LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions},
@@ -600,7 +662,10 @@ pub use self::{
     },
     managed_postgre_sq_ls::ManagedPostgreSqLs,
     managed_postgre_sq_ls_harbors::ManagedPostgreSqLsHarbors,
-    managed_postgre_sq_ls_harbors_managed_postgresqls::ManagedPostgreSqLsHarborsManagedPostgresqls,
+    managed_postgre_sq_ls_harbors_managed_postgresqls::{
+        ManagedPostgreSqLsHarborsManagedPostgresqls,
+        ManagedPostgreSqLsHarborsManagedPostgresqlsListOptions,
+    },
     managed_postgre_sq_ls_managed_postgresqls::{
         ManagedPostgreSqLsManagedPostgresqls, ManagedPostgreSqLsManagedPostgresqlsListLogsOptions,
     },
@@ -610,6 +675,10 @@ pub use self::{
     managed_postgresql_backups::{
         ManagedPostgresqlBackups,
         ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions,
+    },
+    managed_postgresql_identity_login::{
+        ManagedPostgresqlIdentityLogin,
+        ManagedPostgresqlIdentityLoginRevokeManagedPostgresqlTemporaryPasswordOptions,
     },
     managed_postgresql_imports::{
         ManagedPostgresqlImports, ManagedPostgresqlImportsListLogsOptions,
@@ -621,8 +690,10 @@ pub use self::{
     model_serving::ModelServing,
     monitoring::{
         Monitoring, MonitoringListAiAgentMetricsOptions, MonitoringListAirflowLogsOptions,
-        MonitoringListLogsOptions, MonitoringListNextflowRunLogsOptions,
-        MonitoringListScheduledQueryMetricsOptions, MonitoringRetrieveOverviewOptions,
+        MonitoringListFlinkDeploymentLogsOptions, MonitoringListFlinkDeploymentMetricsOptions,
+        MonitoringListKafkaReplicationMetricsOptions, MonitoringListLogsOptions,
+        MonitoringListNextflowRunLogsOptions, MonitoringListScheduledQueryMetricsOptions,
+        MonitoringRetrieveOverviewOptions,
     },
     monitoring_bifrost::{
         MonitoringBifrost, MonitoringBifrostListEventsOptions,
@@ -679,7 +750,7 @@ pub use self::{
     },
     network_map::{NetworkMap, NetworkMapRetrieveOptions},
     network_map_edges::{NetworkMapEdges, NetworkMapEdgesRetrieveTrafficOptions},
-    nextflow::Nextflow,
+    nextflow::{Nextflow, NextflowListOptions},
     nextflow_runs::{NextflowRuns, NextflowRunsListLogsOptions},
     nextflow_runs_tasks::{NextflowRunsTasks, NextflowRunsTasksListLogsOptions},
     ontology::Ontology,
@@ -760,6 +831,7 @@ pub use self::{
         SecurityApiListOrgContextualRestrictionsOptions,
     },
     security_policies::SecurityPolicies,
+    security_policies_inference_rules::SecurityPoliciesInferenceRules,
     security_settings::SecuritySettings,
     service_accounts::{ServiceAccounts, ServiceAccountsListOptions},
     service_accounts_attributes::ServiceAccountsAttributes,
@@ -767,6 +839,7 @@ pub use self::{
     service_links::ServiceLinks,
     sftp::Sftp,
     shared_models::SharedModels,
+    stream_connectors::{StreamConnectors, StreamConnectorsListOptions},
     super_catalog_exposure_handlers::SuperCatalogExposureHandlers,
     super_catalog_handlers::SuperCatalogHandlers,
     super_data_access_handlers::{
@@ -781,6 +854,7 @@ pub use self::{
     support_tickets::{SupportTickets, SupportTicketsListOptions},
     support_tickets_messages::SupportTicketsMessages,
     table_classifications::TableClassifications,
+    tags::{Tags, TagsListOptions, TagsListResourcesOptions},
     terraform_registry::TerraformRegistry,
     token_usage::{
         TokenUsage, TokenUsageListByModelOptions, TokenUsageListByPrincipalOptions,
@@ -795,6 +869,8 @@ pub use self::{
         TokenUsageTimeseries, TokenUsageTimeseriesListByModelOptions,
         TokenUsageTimeseriesListByPrincipalOptions,
     },
+    tool_servers::{ToolServers, ToolServersRetrieveOrganizationMcpGatewayUsageOptions},
+    tool_servers_servers::{ToolServersServers, ToolServersServersListCallsOptions},
     trino_connectors::TrinoConnectors,
     unified_catalog::{UnifiedCatalog, UnifiedCatalogRetrieveOptions},
     update_invitation_access::UpdateInvitationAccess,
@@ -809,6 +885,7 @@ pub use self::{
     user_pools_users::{UserPoolsUsers, UserPoolsUsersListOptions},
     verify_signup_request::VerifySignupRequest,
     virtual_desktops::VirtualDesktops,
+    virtual_desktops_channel_rules::VirtualDesktopsChannelRules,
     virtual_machine_users::{
         VirtualMachineUsers, VirtualMachineUsersListOrganizationVirtualMachineUsersOptions,
     },
@@ -828,6 +905,11 @@ pub use self::{
     },
     workload_security_cve_policies_rules::WorkloadSecurityCvePoliciesRules,
     workload_security_settings::WorkloadSecuritySettings,
+    workload_security_vulnerabilities::{
+        WorkloadSecurityVulnerabilities,
+        WorkloadSecurityVulnerabilitiesExportHarborVulnerabilitiesOptions,
+        WorkloadSecurityVulnerabilitiesExportOrgVulnerabilitiesOptions,
+    },
     workload_security_workloads::WorkloadSecurityWorkloads,
     workstation_templates::WorkstationTemplates,
     yggdrasil::Yggdrasil,
@@ -949,9 +1031,119 @@ pub(crate) mod pages {
         has_more: None,
         total: None,
     };
+    pub(crate) static FLINK_ARTIFACTS_LIST: Fields<
+        models::FlinkArtifactsPage,
+        models::FlinkArtifactResponse,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static FLINK_DEPLOYMENTS_LIST: Fields<
+        models::FlinkHfDeploymentsPage,
+        models::FlinkHfDeploymentResponse,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static FLINK_SAVEPOINTS_LIST_FLINK_DEPLOYMENT_SAVEPOINTS: Fields<
+        models::FlinkHfSavepointsPage,
+        models::FlinkHfSavepointResponse,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
     pub(crate) static ICEBERG_OPTIMIZE_LIST_DATA_CONTAINER_OPTIMIZE_HISTORY: Fields<
         models::IcebergOptimizeRunsPage,
         models::IcebergOptimizeRun,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static KAFKA_ACCESSES_LIST_KAFKA_SERVICE_ACCESSES: Fields<
+        models::KafkaHfAccessesPage,
+        models::KafkaHfAccessResponse,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static KAFKA_CLIENTS_LIST_KAFKA_SERVICE_CLIENTS: Fields<
+        models::KafkaHfClientsPage,
+        models::KafkaHfClientResponse,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static KAFKA_CONSUMER_GROUPS_LIST_KAFKA_SERVICE_CONSUMER_GROUPS: Fields<
+        models::KafkaConsumerGroupsPage,
+        models::KafkaConsumerGroupSummary,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static KAFKA_MESSAGES_LIST_KAFKA_SERVICE_LIVE_TOPIC_MESSAGES: Fields<
+        models::KafkaMessagesPage,
+        models::KafkaMessage,
+    > = Fields {
+        items: |page| Some(&page.messages),
+        items_mut: |page| Some(&mut page.messages),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static KAFKA_REPLICATION_LIST: Fields<
+        models::KafkaHfReplicationsPage,
+        models::KafkaHfReplicationResponse,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static KAFKA_SERVICES_LIST: Fields<
+        models::KafkaHfServicesPage,
+        models::KafkaHfServiceResponse,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static KAFKA_TOPICS_LIVE_TOPICS_LIST: Fields<
+        models::KafkaLiveTopicsPage,
+        models::KafkaLiveTopic,
     > = Fields {
         items: |page| Some(&page.data),
         items_mut: |page| Some(&mut page.data),
@@ -1076,6 +1268,39 @@ pub(crate) mod pages {
         item_cursor: None,
         has_more: None,
         total: Some(|page| Some(page.total)),
+    };
+    pub(crate) static STREAM_CONNECTORS_LIST: Fields<
+        models::StreamConnectorsPage,
+        models::StreamConnectorResponse,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static TAGS_LIST_RESOURCES: Fields<
+        models::TaggedResourcesResponse,
+        models::TaggedResource,
+    > = Fields {
+        items: |page| Some(&page.items),
+        items_mut: |page| Some(&mut page.items),
+        next_cursor: Some(|page| page.next_cursor.as_deref()),
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static TOOL_SERVERS_SERVERS_LIST_CALLS: Fields<
+        models::McpServerCallsView,
+        models::McpServerCall,
+    > = Fields {
+        items: |page| Some(&page.calls),
+        items_mut: |page| Some(&mut page.calls),
+        next_cursor: Some(|page| page.next_cursor.as_deref()),
+        item_cursor: None,
+        has_more: None,
+        total: None,
     };
     pub(crate) static VIRTUAL_MACHINE_USERS_LIST_ORGANIZATION_VIRTUAL_MACHINE_USERS: Fields<
         models::VirtualMachineUsersPage,

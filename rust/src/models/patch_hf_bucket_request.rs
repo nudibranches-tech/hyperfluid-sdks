@@ -5,10 +5,10 @@ pub struct PatchHfBucketRequest {
     /// Toggle write freeze. Reads stay unaffected.
     pub freeze_writes: Option<Option<bool>>,
 
-    /// New per-bucket quota in GB. `Some(0)` clears the quota (admins only).
+    /// New per-bucket quota in GB. `0` clears the quota (admins only).
     pub quota_gb: Option<Option<i32>>,
 
-    /// Raise or lower the data classification (ADR-0048 D3, decision 13).
+    /// Raise or lower the data classification.
     /// Raising to `High` is refused when the bucket's zone resolves to a
     /// backend whose perimeter is `Outside` the customer's certified
     /// perimeter.

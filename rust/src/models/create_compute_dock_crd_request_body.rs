@@ -7,16 +7,15 @@ use super::{
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateComputeDockCrdRequestBody {
     /// Whether to run `slurmdbd` accounting (`sacct` history). Off by default,
-    /// and only honoured on a cluster whose operator is configured with an
-    /// accounting database (ADR-0040).
+    /// and only honoured where the platform has an accounting database.
     pub accounting_enabled: Option<bool>,
 
     pub auto_suspend: Option<Option<AutoSuspendInput>>,
 
-    /// Optional description (DB-only, not stored in the CRD).
+    /// Optional description.
     pub description: Option<Option<String>>,
 
-    /// When false, the operator suspends the cluster. Defaults to true.
+    /// When false, the cluster is created suspended. Defaults to true.
     pub enabled: Option<bool>,
 
     pub engine: Option<ComputeEngineInput>,
@@ -24,7 +23,7 @@ pub struct CreateComputeDockCrdRequestBody {
     /// Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`).
     pub home_size: Option<String>,
 
-    /// RWX StorageClass for `/home`. Falls back to the operator default.
+    /// RWX StorageClass for `/home`. Falls back to the platform default.
     /// Under the `Enforced` volume catalogue the class must belong to a
     /// backend granted to the environment (else 422); prefer `volume_backend`.
     /// Mutually exclusive with `volume_backend`.
@@ -41,7 +40,7 @@ pub struct CreateComputeDockCrdRequestBody {
     pub name: String,
 
     /// Let jobs run inside their own OCI image via Pyxis/enroot
-    /// (`srun --container-image=...`). Off by default (ADR-0041).
+    /// (`srun --container-image=...`). Off by default.
     pub oci_jobs: Option<bool>,
 
     /// Compute partitions. At least one is required.
@@ -53,20 +52,18 @@ pub struct CreateComputeDockCrdRequestBody {
     /// Number of `slurmrestd` replicas.
     pub rest_api_replicas: Option<i32>,
 
-    /// User-defined tags (DB-only, not stored in the CRD).
+    /// User-defined tags, under the platform
+    /// tag rule.
     pub tags: Option<Vec<String>>,
 
-    /// Slinky image tag shared by all Slurm components. When omitted the
-    /// operator uses its configured default.
+    /// Slurm image tag shared by all components. When omitted, the platform uses its default.
     pub version: Option<Option<String>>,
 
-    /// Volume backend (a `VolumeBackend` id, from
-    /// `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for
-    /// `/home`, which needs `ReadWriteMany`. Absent, the platform resolves
-    /// the default when the dock is reconciled and nothing is stored. Mutually
-    /// exclusive with `home_storage_class`; `403` when the backend is not
-    /// granted to the environment, `422` when it is not ready or is not
-    /// `ReadWriteMany`.
+    /// Volume backend (a `VolumeBackend` id, from `GET
+    /// /organizations/{id}/volume-backends?product=ComputeDockHome`) for `/home`, which needs
+    /// `ReadWriteMany`. Absent, the platform chooses the default. Mutually exclusive with
+    /// `home_storage_class`; `403` when the backend is not granted to the environment, `422` when
+    /// it is not ready or is not `ReadWriteMany`.
     pub volume_backend: Option<Option<String>>,
 
     pub volume_backup: Option<Option<VolumeBackupInput>>,

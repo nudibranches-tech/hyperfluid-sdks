@@ -10,9 +10,7 @@ use crate::{error::Result, models::*, Configuration};
 pub struct MonitoringKafkaServicesListLogsOptions {
     /// The `range` query parameter.
     pub range: Option<MetricsRange>,
-    /// Optional free-text search term, matched against the log message.
-    /// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-    /// raw query syntax. Interpreted according to `search_mode`.
+    /// Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
     pub search: Option<String>,
     /// How to interpret `search`: `text` (default, case-insensitive substring)
     /// or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
@@ -25,12 +23,9 @@ pub struct MonitoringKafkaServicesListLogsOptions {
     /// the `sources` facet). Validated as a plausible k8s name and embedded as
     /// an exact `:=` filter.
     pub container: Option<String>,
-    /// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-    /// `stream:="…"` LogsQL filter.
+    /// Optional CRI stream filter (`stdout` | `stderr`).
     pub stream: Option<LogStream>,
-    /// Optional severity filter. Maps to a static case-insensitive
-    /// prefix-token LogsQL clause over the unstructured message text
-    /// (heuristic — see ADR-0020; false positives accepted).
+    /// Optional severity filter.
     pub level: Option<LogLevel>,
     /// Optional custom window start (unix epoch SECONDS, 1970 to the year
     /// 3000). When BOTH `start` and `end` are provided they define the query
@@ -46,7 +41,7 @@ pub struct MonitoringKafkaServicesListLogsOptions {
     /// Which parts of the answer to compute: `all` (default), `entries` (one
     /// query; `sources` and `histogram` are empty and `skipped`) or `facets`
     /// (the two facet queries; `entries` is empty and `skipped`). The answer's
-    /// `parts` field says what each part holds (ADR-0064 §4.1).
+    /// `parts` field says what each part holds.
     pub include: Option<LogsInclude>,
 }
 

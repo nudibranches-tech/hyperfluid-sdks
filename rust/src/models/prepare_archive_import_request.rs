@@ -2,13 +2,14 @@
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PrepareArchiveImportRequest {
-    /// Staging bucket the archive object is uploaded to (same Harbor).
-    pub destination_bucket_name: String,
+    /// Staging bucket the archive object is uploaded to (same Harbor). Absent:
+    /// the environment's transit space.
+    pub destination_bucket_name: Option<Option<String>>,
 
     /// The name of the archive file.
     pub destination_file_name: String,
 
-    /// Optional path prefix within the staging bucket.
+    /// Optional path prefix within the staging bucket. Refused with transit.
     pub destination_file_path: Option<Option<String>>,
 
     /// The size of the file in bytes — determines the upload strategy.
@@ -21,18 +22,28 @@ pub struct PrepareArchiveImportRequest {
 impl PrepareArchiveImportRequest {
     /// Creates a value from its required fields.
     #[must_use]
-    pub fn new(
-        destination_bucket_name: impl Into<String>,
-        destination_file_name: impl Into<String>,
-        file_size: i64,
-    ) -> Self {
+    pub fn new(destination_file_name: impl Into<String>, file_size: i64) -> Self {
         Self {
-            destination_bucket_name: destination_bucket_name.into(),
+            destination_bucket_name: None,
             destination_file_name: destination_file_name.into(),
             destination_file_path: None,
             file_size,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `destination_bucket_name`.
+    #[must_use]
+    pub fn destination_bucket_name(mut self, destination_bucket_name: impl Into<String>) -> Self {
+        self.destination_bucket_name = Some(Some(destination_bucket_name.into()));
+        self
+    }
+
+    /// Sends `destination_bucket_name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_destination_bucket_name(mut self) -> Self {
+        self.destination_bucket_name = Some(None);
+        self
     }
 
     /// Sets `destination_file_path`.
@@ -53,7 +64,7 @@ impl PrepareArchiveImportRequest {
 impl crate::models::codec::Decode for PrepareArchiveImportRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("destination_bucket_name")?;
+        let field_0 = fields.nullable("destination_bucket_name")?;
         let field_1 = fields.required("destination_file_name")?;
         let field_2 = fields.nullable("destination_file_path")?;
         let field_3 = fields.required("file_size")?;
@@ -73,7 +84,11 @@ impl crate::models::codec::Encode for PrepareArchiveImportRequest {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
-        out.put("destination_bucket_name", &self.destination_bucket_name)?;
+        crate::models::codec::put_some(
+            out,
+            "destination_bucket_name",
+            &self.destination_bucket_name,
+        )?;
         out.put("destination_file_name", &self.destination_file_name)?;
         crate::models::codec::put_some(out, "destination_file_path", &self.destination_file_path)?;
         out.put("file_size", &self.file_size)?;

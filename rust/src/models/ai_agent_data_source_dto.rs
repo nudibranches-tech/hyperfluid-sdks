@@ -3,8 +3,11 @@
 /// A data dock the agent may read.
 #[derive(Clone, Debug, PartialEq)]
 pub struct AiAgentDataSourceDto {
+    /// A data dock of the agent's own environment.
     pub data_dock_id: uuid::Uuid,
 
+    /// The data dock's slug. Read from the data dock: the value sent in a request
+    /// is ignored.
     pub slug: String,
 
     /// Fully-qualified tables (`catalog.schema.table`) the agent may read in

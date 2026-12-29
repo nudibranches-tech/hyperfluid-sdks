@@ -4,11 +4,6 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// Outcome of a saved query's most recent scheduled run.
-///
-/// Mirrored into the DB column `last_status` (TEXT with a CHECK constraint on
-/// the same vocabulary) and into the OpenAPI spec as an `enum`, so every
-/// consumer — frontend via hey-api, operator via progenitor, SDK users — sees
-/// the same closed set instead of guessing at free-form text.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ScheduledRunStatus {

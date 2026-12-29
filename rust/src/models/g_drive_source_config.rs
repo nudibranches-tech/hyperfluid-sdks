@@ -8,11 +8,6 @@ pub struct GDriveSourceConfig {
     pub prefix: Option<String>,
 
     /// The service account's PEM-encoded private key, as a literal.
-    ///
-    /// Optional since #4002: a caller may send `private_key_secret` instead, and
-    /// exactly one of the two is required. It stays a plain string so every
-    /// client written before the secret form keeps working unchanged — and it
-    /// remains the only form an already-created pipeline has.
     pub private_key: Option<String>,
 
     pub private_key_secret: Option<SecretRef>,

@@ -10,13 +10,11 @@ use super::{
 pub struct SftpZoneView {
     pub client_address: Option<SftpClientAddress>,
 
-    /// `SftpReady` and `SftpExposed`, when the operator has set them.
+    /// `SftpReady` and `SftpExposed`, when the platform has set them.
     pub conditions: Vec<SftpConditionView>,
 
-    /// Whether the partner's client must pin 32 KiB reads (`sftp -B 32768`):
-    /// an SFTP s0 below 0.8.0 stalls a download past about 25 MB at OpenSSH's
-    /// default read size. True while the operator has not stamped the zone's
-    /// SFTP release (`status.sftpRelease`), since the console cannot tell.
+    /// Whether the partner's client must pin 32 KiB reads (`sftp -B 32768`): without it, a download
+    /// past about 25 MB stalls. True while the platform does not know the zone's SFTP release.
     pub downloads_need_small_reads: bool,
 
     /// Whether SFTP is on for this zone. Follows the organization's feature;
@@ -31,9 +29,8 @@ pub struct SftpZoneView {
     /// `SHA256:…` host-key fingerprints, for partners to pin.
     pub host_key_fingerprints: Vec<String>,
 
-    /// Whether `ssh-keyscan` reads this zone's host keys: an SFTP s0 below
-    /// 0.8.0 closes its connection before sending one. False while the
-    /// release is not stamped.
+    /// Whether `ssh-keyscan` reads this zone's host keys. False while the zone's SFTP release is
+    /// not known.
     pub host_keys_scannable: bool,
 
     /// In-cluster `host:port`, while SFTP is on.

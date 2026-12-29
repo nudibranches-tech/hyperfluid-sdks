@@ -3,8 +3,8 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Whether the catalogue drives placement (ADR-0056 D8). One switch, from the
-/// Helm value `volumeStorage.catalogue`, read by the operator, the console
+/// Whether the catalogue drives placement. One switch, from the
+/// Helm value `volumeStorage.catalogue`, read by the platform, the console
 /// and the cockpit.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]

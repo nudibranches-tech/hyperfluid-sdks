@@ -1,7 +1,6 @@
 // this file is @generated
 
-/// No ownership markers at all — legacy CRD or created by a tool we
-/// don't recognize.
+/// Nothing says who created it.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CrdOwnerUnknownVariant {

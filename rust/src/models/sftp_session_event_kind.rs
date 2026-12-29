@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// The connection-level event kinds of the SFTP front (s0 ADR-014 D13).
+/// The kinds of connection event of the SFTP endpoint.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum SftpSessionEventKind {

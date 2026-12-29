@@ -1,12 +1,12 @@
 // this file is @generated
 use super::nextflow_scm_platform::NextflowScmPlatform;
 
-/// Private Git provider the head pulls pipelines from (ADR-0050 §7).
+/// Private Git provider the head pulls pipelines from.
 #[derive(Clone, Debug, PartialEq)]
 pub struct NextflowScmRequest {
     pub platform: NextflowScmPlatform,
 
-    /// Base URL of a self-hosted server. `None` means the platform's public
+    /// Base URL of a self-hosted server. Absent means the platform's public
     /// service.
     pub server: Option<String>,
 

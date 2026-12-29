@@ -1,7 +1,7 @@
 // this file is @generated
 
-/// Per-harbor posture rollup within one [`OrganizationWorkloadView`] — the
-/// SAME field shape as [`OrgPosture`]'s scan-derived counts, scoped one level
+/// Per-harbor posture rollup within one `OrganizationWorkloadView` — the
+/// SAME field shape as `OrgPosture`'s scan-derived counts, scoped one level
 /// narrower (harbor instead of org/platform/unattributed).
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

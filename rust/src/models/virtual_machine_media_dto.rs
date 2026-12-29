@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// An ISO attached to a virtual machine as a CD-ROM (ADR-0079 D6).
+/// An ISO attached to a virtual machine as a CD-ROM.
 #[derive(Clone, Debug, PartialEq)]
 pub struct VirtualMachineMediaDto {
     /// Object key of the ISO in that source.

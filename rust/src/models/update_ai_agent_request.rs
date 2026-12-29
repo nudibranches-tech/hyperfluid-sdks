@@ -4,6 +4,7 @@ use super::{
     ai_agent_decisions_dto::AiAgentDecisionsDto,
     ai_agent_desired_state_dto::AiAgentDesiredStateDto,
     ai_agent_inference_dto::AiAgentInferenceDto, ai_agent_mail_dto::AiAgentMailDto,
+    workload_egress::WorkloadEgress,
 };
 
 /// Partial update. Only present fields are applied. Empty strings clear
@@ -12,7 +13,7 @@ use super::{
 pub struct UpdateAiAgentRequest {
     /// Let the chat channels (Matrix, Slack, Discord) drive this agent although its
     /// tools include general `hfctl` (or every tool), i.e. the organization's
-    /// service account (ADR-0058 §3). `false` removes the override; a channel that
+    /// service account. `false` removes the override; a channel that
     /// needs it is then refused.
     pub allow_platform_tools: Option<Option<bool>>,
 
@@ -30,6 +31,8 @@ pub struct UpdateAiAgentRequest {
 
     /// True detaches the current service account.
     pub detach_service_account: Option<Option<bool>>,
+
+    pub egress: Option<Option<WorkloadEgress>>,
 
     pub inference: Option<Option<AiAgentInferenceDto>>,
 
@@ -73,6 +76,7 @@ impl UpdateAiAgentRequest {
             description: None,
             desired_state: None,
             detach_service_account: None,
+            egress: None,
             inference: None,
             interfaces: None,
             mail: None,
@@ -196,6 +200,20 @@ impl UpdateAiAgentRequest {
     #[must_use]
     pub fn clear_detach_service_account(mut self) -> Self {
         self.detach_service_account = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -351,16 +369,17 @@ impl crate::models::codec::Decode for UpdateAiAgentRequest {
         let field_5 = fields.nullable("description")?;
         let field_6 = fields.nullable("desired_state")?;
         let field_7 = fields.nullable("detach_service_account")?;
-        let field_8 = fields.nullable("inference")?;
-        let field_9 = fields.nullable("interfaces")?;
-        let field_10 = fields.nullable("mail")?;
-        let field_11 = fields.nullable("mission")?;
-        let field_12 = fields.nullable("question_set")?;
-        let field_13 = fields.nullable("service_account_id")?;
-        let field_14 = fields.nullable("speciality")?;
-        let field_15 = fields.nullable("subagent_of")?;
-        let field_16 = fields.nullable("system_prompt")?;
-        let field_17 = fields.nullable("tools")?;
+        let field_8 = fields.nullable("egress")?;
+        let field_9 = fields.nullable("inference")?;
+        let field_10 = fields.nullable("interfaces")?;
+        let field_11 = fields.nullable("mail")?;
+        let field_12 = fields.nullable("mission")?;
+        let field_13 = fields.nullable("question_set")?;
+        let field_14 = fields.nullable("service_account_id")?;
+        let field_15 = fields.nullable("speciality")?;
+        let field_16 = fields.nullable("subagent_of")?;
+        let field_17 = fields.nullable("system_prompt")?;
+        let field_18 = fields.nullable("tools")?;
         let rest = fields.rest()?;
         Ok(Self {
             allow_platform_tools: field_0,
@@ -371,16 +390,17 @@ impl crate::models::codec::Decode for UpdateAiAgentRequest {
             description: field_5,
             desired_state: field_6,
             detach_service_account: field_7,
-            inference: field_8,
-            interfaces: field_9,
-            mail: field_10,
-            mission: field_11,
-            question_set: field_12,
-            service_account_id: field_13,
-            speciality: field_14,
-            subagent_of: field_15,
-            system_prompt: field_16,
-            tools: field_17,
+            egress: field_8,
+            inference: field_9,
+            interfaces: field_10,
+            mail: field_11,
+            mission: field_12,
+            question_set: field_13,
+            service_account_id: field_14,
+            speciality: field_15,
+            subagent_of: field_16,
+            system_prompt: field_17,
+            tools: field_18,
             extra: rest,
         })
     }
@@ -403,6 +423,7 @@ impl crate::models::codec::Encode for UpdateAiAgentRequest {
             "detach_service_account",
             &self.detach_service_account,
         )?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "inference", &self.inference)?;
         crate::models::codec::put_some(out, "interfaces", &self.interfaces)?;
         crate::models::codec::put_some(out, "mail", &self.mail)?;

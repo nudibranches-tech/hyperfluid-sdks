@@ -21,7 +21,7 @@ pub struct WorkstationScmCredentialHealth {
     /// `github` | `gitlab` | `forgejo`.
     pub provider: String,
 
-    /// The operator applied the last refresh request.
+    /// The platform applied the last refresh request.
     pub refresh_observed: bool,
 
     pub refresh_requested_at: Option<chrono::DateTime<chrono::Utc>>,
@@ -30,14 +30,14 @@ pub struct WorkstationScmCredentialHealth {
     /// The workstation keeps the token it had.
     pub remint_error: Option<String>,
 
-    /// The operator handled the last re-mint request (it may have failed: see
+    /// The platform handled the last re-mint request (it may have failed: see
     /// `remint_error`).
     pub remint_observed: bool,
 
     /// When the last re-mint of a minted token was requested.
     pub remint_requested_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    /// The operator recreated the pod for the last restart request.
+    /// The platform recreated the pod for the last restart request.
     pub restart_observed: bool,
 
     /// When the last pod restart ("Restart to apply") was requested.

@@ -1,11 +1,13 @@
 // this file is @generated
-use super::helm_conversion_engine::HelmConversionEngine;
+use super::{helm_conversion_engine::HelmConversionEngine, workload_egress::WorkloadEgress};
 
 /// `POST /runs`. `model` is not on it: the environment's settings choose it.
 #[derive(Clone, Debug, PartialEq)]
 pub struct StartHelmConversionRunRequest {
     /// The chart's directory, repository-relative; `.` is the root.
     pub chart_path: String,
+
+    pub egress: Option<Option<WorkloadEgress>>,
 
     pub engine: HelmConversionEngine,
 
@@ -32,12 +34,27 @@ impl StartHelmConversionRunRequest {
     ) -> Self {
         Self {
             chart_path: chart_path.into(),
+            egress: None,
             engine: engine.into(),
             r#ref: None,
             repository_id,
             values_file: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
+        self
     }
 
     /// Sets `ref`.
@@ -73,17 +90,19 @@ impl crate::models::codec::Decode for StartHelmConversionRunRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("chart_path")?;
-        let field_1 = fields.required("engine")?;
-        let field_2 = fields.nullable("ref")?;
-        let field_3 = fields.required("repository_id")?;
-        let field_4 = fields.nullable("values_file")?;
+        let field_1 = fields.nullable("egress")?;
+        let field_2 = fields.required("engine")?;
+        let field_3 = fields.nullable("ref")?;
+        let field_4 = fields.required("repository_id")?;
+        let field_5 = fields.nullable("values_file")?;
         let rest = fields.rest()?;
         Ok(Self {
             chart_path: field_0,
-            engine: field_1,
-            r#ref: field_2,
-            repository_id: field_3,
-            values_file: field_4,
+            egress: field_1,
+            engine: field_2,
+            r#ref: field_3,
+            repository_id: field_4,
+            values_file: field_5,
             extra: rest,
         })
     }
@@ -95,6 +114,7 @@ impl crate::models::codec::Encode for StartHelmConversionRunRequest {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("chart_path", &self.chart_path)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         out.put("engine", &self.engine)?;
         crate::models::codec::put_some(out, "ref", &self.r#ref)?;
         out.put("repository_id", &self.repository_id)?;

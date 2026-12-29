@@ -1,21 +1,17 @@
 // this file is @generated
 
 /// Response for `POST /api/v1/harbors/{harbor_id}/sql-engine/enable`.
-///
-/// Returned immediately after the CRDs are applied; the operator reconciles
-/// asynchronously. `catalog_name` is `null` when `seed_demo_catalog` was
-/// `false`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct EnableSqlEngineResponse {
-    /// Name of the Iceberg catalog CRD that was created, or `null` when
-    /// `seed_demo_catalog` was `false`.
+    /// Name of the Iceberg catalog that was created, or `null` when `seed_demo_catalog` was
+    /// `false`.
     pub catalog_name: Option<String>,
 
-    /// Slug of the DataDock CRD that was created.
+    /// Slug of the data dock that was created.
     pub data_dock_slug: String,
 
-    /// ADR-0048 D6/P10: set when the demo bucket name is already taken by a
+    /// Set when the demo bucket name is already taken by a
     /// DIFFERENT (harbor, zone) — the slug of the harbor that actually owns
     /// it. The demo catalog is skipped (no catalog, best-effort), but the
     /// `/enable` call itself still succeeds. `null` on a clean create, or on

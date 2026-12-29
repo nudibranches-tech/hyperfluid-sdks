@@ -14,7 +14,7 @@ pub struct BuildDetail {
     /// The items the tests' names bind to.
     pub items: Vec<TestedItem>,
 
-    /// How many lines the kept log has; `None` when the console kept none.
+    /// How many lines the kept log has; absent when the console kept none.
     pub log_lines: Option<i32>,
 
     /// The kept log's sections; empty when the console kept no log of this Build.

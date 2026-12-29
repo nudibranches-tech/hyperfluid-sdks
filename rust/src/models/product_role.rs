@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// A responsibility on a node (ADR-0060 D13.6). The defaults keep who answers today: the owner
+/// A responsibility on a node. The defaults keep who answers today: the owner
 /// team holds every role but architect, which the steward team holds when there is one.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]

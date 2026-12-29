@@ -2,7 +2,7 @@
 use super::spread_level::SpreadLevel;
 
 /// How the instances of a workload are spread over the machines of its
-/// placement (ADR-0070 D12), as the operator observed it. Never names a
+/// placement, as the platform observed it. Never names a
 /// machine.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

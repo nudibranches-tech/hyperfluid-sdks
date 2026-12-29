@@ -78,18 +78,21 @@ impl WorkloadSecurity {
         super::WorkloadSecuritySettings::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
+    /// The vulnerabilities API, with the options of this one.
+    #[must_use]
+    pub fn vulnerabilities(&self) -> super::WorkloadSecurityVulnerabilities {
+        super::WorkloadSecurityVulnerabilities::new(self.cfg.clone())
+            .with_options(self.options.clone())
+    }
+
     /// The workloads API, with the options of this one.
     #[must_use]
     pub fn workloads(&self) -> super::WorkloadSecurityWorkloads {
         super::WorkloadSecurityWorkloads::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
-    /// The harbor-aggregate form of the per-workload observed-flow read
-    /// (`reads::declared_network_and_observed`) — same Hubble/VictoriaMetrics
-    /// PromQL shape (`flows::observed_flows_for_namespaces`, reusing
-    /// `flows.rs`), summed across every namespace the harbor's workloads
-    /// currently run in (normally one — ADR-0031), and the same `available:
-    /// false` degradation when Hubble metrics are absent.
+    /// The network flows observed for all the environment's workloads together.
+    /// `available: false` when the flow metrics cannot be read.
     ///
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/flows`.
     ///
@@ -129,20 +132,12 @@ impl WorkloadSecurity {
         .json(&self.cfg)
     }
 
-    /// `restart_count`/`last_termination_*` come from the latest inventory
-    /// snapshot; `restarts_1h`/`restarts_24h` are read from VictoriaMetrics
-    /// (`increase(kube_pod_container_status_restarts_total{...}[window])`),
-    /// namespace values gated through `PromIdent` (the same injection guard
-    /// every other PromQL builder in this crate uses — see `flows.rs`'s module
-    /// doc). `None` for both windows when VictoriaMetrics is unreachable or the
-    /// metric is absent — degrades, never 500s.
+    /// The restarts of the environment's workloads: their total, the last
+    /// termination, and the count over the last hour and the last 24 hours. A window
+    /// is null when its metrics cannot be read.
     ///
-    /// `?window=1h` or `?window=24h` runs only that one PromQL query, leaving the
-    /// other window `None` in every row (one backend round trip instead of two).
-    /// Any other value (including unset) keeps the original both-windows
-    /// behaviour — `window` NEVER reaches the PromQL string itself (that stays a
-    /// hardcoded `"1h"`/`"24h"` literal either way), only selects which of the
-    /// two fixed queries to skip, so this cannot become an injection vector.
+    /// `?window=1h` or `?window=24h` computes only that window and leaves the other
+    /// null.
     ///
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/restarts`.
     ///

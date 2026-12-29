@@ -2,11 +2,12 @@
 use super::external_network_pod_address::ExternalNetworkPodAddress;
 
 /// Observed state of one attachment (`status.externalNetworks[]`), written by
-/// the operator only.
+/// the platform only.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ExternalNetworkAttachmentStatus {
-    /// `Attached`, with the reasons of `conditions::reasons`.
+    /// `Attached`: whether the app is attached to the network. Its reason says why it is not, such
+    /// as `NetworkNotFound`, `EnvironmentNotAllowed`, `DestinationNotOffered` or `RangeExhausted`.
     pub conditions: Option<Vec<std::collections::HashMap<String, serde_json::Value>>>,
 
     pub network: String,

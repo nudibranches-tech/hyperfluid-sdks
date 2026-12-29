@@ -4,12 +4,8 @@ use super::{
     port_forward_principal_kind::PortForwardPrincipalKind,
 };
 
-/// Audit payload for one row of a port-forward session (ADR-0062). The actor
-/// is the enclosing request's `oauth_id` (the caller's Keycloak subject).
-///
-/// The bytes relayed are never captured, only counted. `invocation_id` and
-/// `user_agent` come from the client and are untrusted: grouping and display
-/// only.
+/// Audit payload for one row of a port-forward session. The actor is the enclosing
+/// request's `oauth_id`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct PortForwardLog {
@@ -17,7 +13,7 @@ pub struct PortForwardLog {
 
     pub bytes_to_guest: Option<i64>,
 
-    /// The service account's Keycloak client id, for a service account.
+    /// The service account's client id, for a service account.
     pub client_id: Option<String>,
 
     pub container_port: i32,

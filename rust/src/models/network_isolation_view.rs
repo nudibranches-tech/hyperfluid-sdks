@@ -4,8 +4,7 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// East-west posture of a harbor, surfaced to the UI so the topology page can
-/// frame ServiceLinks as enforced (`strict`) or additive (`lenient`). Mirrors
-/// `HarborSpec::network_isolation` on the Harbor CRD.
+/// frame ServiceLinks as enforced (`strict`) or additive (`lenient`).
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum NetworkIsolationView {

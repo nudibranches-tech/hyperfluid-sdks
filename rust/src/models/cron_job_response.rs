@@ -8,7 +8,7 @@ use super::cron_concurrency_policy::CronConcurrencyPolicy;
 pub struct CronJobResponse {
     pub active_deadline_seconds: Option<i32>,
 
-    /// Runs going right now. Absent until the operator has read the CronJob.
+    /// Runs going right now. Absent until the platform has read the CronJob.
     pub active_jobs: Option<i32>,
 
     pub backoff_limit: Option<i32>,

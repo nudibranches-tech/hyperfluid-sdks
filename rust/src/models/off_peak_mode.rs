@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// How a pipeline relates to the platform's off-peak windows (ADR-0084 D17).
+/// How a pipeline relates to the platform's off-peak windows.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum OffPeakMode {

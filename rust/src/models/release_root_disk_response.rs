@@ -4,7 +4,7 @@
 #[non_exhaustive]
 pub struct ReleaseRootDiskResponse {
     /// The volume that now holds the root disk. It becomes `Available` once
-    /// the operator has handed the disk over (seconds after the write).
+    /// the platform has handed the disk over (seconds after the write).
     pub volume_name: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

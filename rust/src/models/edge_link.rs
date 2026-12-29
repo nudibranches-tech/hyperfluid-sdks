@@ -9,15 +9,15 @@ pub struct EdgeLink {
     /// before it predates the link.
     pub created_at: chrono::DateTime<chrono::Utc>,
 
-    /// `None` when an end of the link is hidden from the caller: the name would
+    /// Absent when an end of the link is hidden from the caller: the name would
     /// spell it.
     pub name: Option<String>,
 
-    /// The `(port, protocol)` pairs the link opens; empty until the operator
+    /// The `(port, protocol)` pairs the link opens; empty until the platform
     /// resolved them.
     pub ports: Vec<LinkPort>,
 
-    /// The operator reports the link ready.
+    /// The platform reports the link ready.
     pub ready: bool,
 
     /// Properties this version of the SDK does not know, sent back as received.

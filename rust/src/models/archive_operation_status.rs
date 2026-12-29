@@ -10,6 +10,7 @@ pub enum ArchiveOperationStatus {
     Processing,
     Completed,
     Failed,
+    Expired,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -23,6 +24,7 @@ impl ArchiveOperationStatus {
             Self::Processing => "processing",
             Self::Completed => "completed",
             Self::Failed => "failed",
+            Self::Expired => "expired",
             Self::Unknown(value) => value,
         }
     }
@@ -35,6 +37,7 @@ impl From<&str> for ArchiveOperationStatus {
             "processing" => Self::Processing,
             "completed" => Self::Completed,
             "failed" => Self::Failed,
+            "expired" => Self::Expired,
             other => Self::Unknown(other.to_owned()),
         }
     }

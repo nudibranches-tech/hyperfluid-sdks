@@ -1,9 +1,8 @@
 // this file is @generated
 use super::security_rule_changed_log::SecurityRuleChangedLog;
 
-/// A member changed one of the organization's own security rules from the console (the
-/// retention of deferred inference, ADR-0100). Written after the change, best-effort like
-/// the other rows that follow a write already made. The actor is the request's `oauth_id`.
+/// A member changed one of the organization's own security rules from the console. The actor is
+/// the request's `oauth_id`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventSecurityRuleChangedVariant {

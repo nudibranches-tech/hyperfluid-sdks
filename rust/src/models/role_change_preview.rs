@@ -1,8 +1,7 @@
 // this file is @generated
 use super::role_holders::RoleHolders;
 
-/// What an edit of a role's permission bundle would do (ADR-0077 cycle 2,
-/// D-C2-15).
+/// What an edit of a role's permission bundle would do.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct RoleChangePreview {

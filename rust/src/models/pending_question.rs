@@ -1,10 +1,9 @@
 // this file is @generated
 use super::question_info::QuestionInfo;
 
-/// One opencode question request that is CURRENTLY pending (awaiting the
-/// user's answers), normalized like `PendingPermission`. The list endpoint
-/// returns ALL pending requests across ALL sessions of the workstation so the
-/// browser can reconcile prompts it never saw on the socket.
+/// One opencode question request that is CURRENTLY pending (awaiting the user's answers),
+/// normalized like `PendingPermission`. The list returns every pending request of the workstation,
+/// across all its sessions.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct PendingQuestion {

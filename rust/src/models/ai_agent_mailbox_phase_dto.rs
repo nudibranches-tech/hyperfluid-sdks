@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Managed-mode mailbox phase (PRD-006 FR7), mirroring the owned
-/// `MailAccount`'s status.
+/// Phase of the agent's mailbox, in managed mode.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum AiAgentMailboxPhaseDto {

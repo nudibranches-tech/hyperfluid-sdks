@@ -5,10 +5,6 @@ use super::{label::Label, ocr_provider_config::OcrProviderConfig, secret_ref::Se
 #[derive(Clone, Debug, PartialEq)]
 pub struct ClassificationConfig {
     /// API key for the AI model (e.g., Mistral), as a literal.
-    ///
-    /// Optional since #3691: a caller may send `api_key_secret` instead, and
-    /// exactly one of the two is required. It stays a plain string so every
-    /// client written before the secret form keeps working unchanged.
     pub api_key: Option<String>,
 
     pub api_key_secret: Option<SecretRef>,
@@ -19,16 +15,10 @@ pub struct ClassificationConfig {
     /// Hard cap on document content (in chars) sent to the LLM per request.
     /// Oversize content is reduced via map-reduce summarization. Uses the
     /// executor's library default (120_000) when absent.
-    ///
-    /// The cap is in characters while the model bounds its input in tokens, so
-    /// the safe value depends on the corpus: dense text (OCR'd accounting
-    /// tables, amounts, dates, accented French) costs more tokens per character
-    /// than the default assumes, and the default then overflows the context
-    /// window. Lower it for such a corpus; raise it for a wider-context model.
     pub max_content_chars: Option<i64>,
 
-    /// Base URL for the model API. Defaults to Mistral API when not set.
-    /// Set to a vLLM/KServe endpoint for self-hosted models (e.g., "http://ministral-3-8b-rocm-predictor.kserve.svc.cluster.local/v1").
+    /// Base URL for the model API. Defaults to Mistral API when not set. Set it to use a
+    /// self-hosted model.
     pub model_base_url: Option<String>,
 
     /// Model name (e.g., "mistral-large-latest")

@@ -1,11 +1,16 @@
 // this file is @generated
-use super::message_attachment::MessageAttachment;
+use super::attachment_ref::AttachmentRef;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CodeSendMessageRequest {
     pub agent: Option<Option<String>>,
 
-    pub attachments: Option<Vec<MessageAttachment>>,
+    /// Files of any type already uploaded to the session's sandbox (see
+    /// `code_upload_attachment`), at most 8, 25 MiB each and 50 MiB together.
+    /// A file the turn's model reads natively (an image to an image model) is
+    /// read back and sent to it; any other stays where it is, and the prompt
+    /// names its path.
+    pub attachments: Option<Vec<AttachmentRef>>,
 
     /// A `command`-kind slash command to run with `content` as arguments.
     pub command: Option<Option<String>>,
@@ -58,7 +63,7 @@ impl CodeSendMessageRequest {
 
     /// Sets `attachments`.
     #[must_use]
-    pub fn attachments(mut self, attachments: impl Into<Vec<MessageAttachment>>) -> Self {
+    pub fn attachments(mut self, attachments: impl Into<Vec<AttachmentRef>>) -> Self {
         self.attachments = Some(attachments.into());
         self
     }

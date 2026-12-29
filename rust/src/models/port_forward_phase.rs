@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Which moment of a port-forward session a [`PortForwardLog`] records.
+/// Which moment of a port-forward session a `PortForwardLog` records.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum PortForwardPhase {

@@ -2,17 +2,6 @@
 use super::github_connection_credential_dto::GithubConnectionCredentialDto;
 
 /// Request body for updating a `GithubConnection`.
-///
-/// Not `Serialize`, for the same reason as [`CreateGithubConnectionRequest`].
-///
-/// The credential is mandatory even when only the host is moving. A stored
-/// credential is write-only — no endpoint hands one back — so there is nothing
-/// to partially edit, and re-proving the replacement against the effective host
-/// is what keeps "I updated the connection" from meaning "my pools start
-/// failing at the next token refresh".
-///
-/// The name is not editable: it is what every pool's `connection_secret_name`
-/// resolves through, so a rename is a delete plus a create, not an update.
 #[derive(Clone, Debug, PartialEq)]
 pub struct UpdateGithubConnectionRequest {
     /// GitHub base URL. Absent keeps the stored host; changing it is refused

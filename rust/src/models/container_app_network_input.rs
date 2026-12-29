@@ -5,7 +5,7 @@ use super::external_network_attachment::ExternalNetworkAttachment;
 /// networks live here; the other network fields of the request stay flat.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ContainerAppNetworkInput {
-    /// The external networks (ADR-0093) the app is attached to, with the
+    /// The external networks the app is attached to, with the
     /// destinations of each it may reach. Needs `external_network:attach` on
     /// the environment whenever it is set or changed. On create, absent or
     /// empty means none. On patch, absent leaves the attachments untouched and

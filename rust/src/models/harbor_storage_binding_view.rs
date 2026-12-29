@@ -4,10 +4,8 @@ use super::condition_view::ConditionView;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct HarborStorageBindingView {
-    /// Full set of `.status.conditions` from the HarborStorageBinding CRD,
-    /// surfaced to the UI so operators can see per-subsystem state
-    /// (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady,
-    /// OwnerIamCapsRevoked).
+    /// Conditions of the environment's storage, one per part of it (OrgStorageReady, TenantEnsured,
+    /// OwnerUserEnsured, StsRoleReady, OwnerIamCapsRevoked).
     pub conditions: Option<Vec<ConditionView>>,
 
     pub harbor_slug: String,
@@ -30,9 +28,8 @@ pub struct HarborStorageBindingView {
 
     pub rgw_user: Option<String>,
 
-    /// ARN of the per-Harbor STS IAM role registered in RGW. The console
-    /// uses this to call `AssumeRoleWithWebIdentity` on behalf of users;
-    /// surfacing it makes "is STS ready?" trivially diagnosable from the UI.
+    /// ARN of the environment's STS role, the one to pass to `AssumeRoleWithWebIdentity`. Absent
+    /// until the role is ready.
     pub sts_role_arn: Option<String>,
 
     pub tenant: String,

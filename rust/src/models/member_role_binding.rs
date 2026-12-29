@@ -8,13 +8,13 @@ pub struct MemberRoleBinding {
     pub created_at: Option<chrono::DateTime<chrono::Utc>>,
 
     /// Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or
-    /// `system`; `None` when unknown.
+    /// `system`; absent when unknown.
     pub created_by: Option<String>,
 
-    /// When the binding ends; `None` lasts until revoked.
+    /// When the binding ends; absent lasts until revoked.
     pub expires_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    /// The grant row; `None` for a `user_roles` membership that has no grant.
+    /// The grant row; absent for a `user_roles` membership that has no grant.
     pub grant_id: Option<uuid::Uuid>,
 
     pub group: Option<MemberRoleGroup>,

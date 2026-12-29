@@ -1,15 +1,7 @@
 // this file is @generated
 use super::registry_project_usage_response::RegistryProjectUsageResponse;
 
-/// The per-harbor registry usage / quota read model (ADR-0014 #2303).
-///
-/// Returns the **exact per-harbor quota limit** (from the Registry CR
-/// `spec.storage_quota_gb`; `null` ⇒ inherits the org `OrgStorage` quota), plus
-/// repository / tag **counts** and a **best-effort** size sum derived from the
-/// manifests the caller can pull. **Byte-level per-project usage accounting is
-/// DEFERRED to #2300** (push-time blob accounting in the broker); until then
-/// `byte_usage_pending = true` flags every size field as approximate and not
-/// authoritative — the UI (#2307) must label it as such.
+/// The per-harbor registry usage / quota read model.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct RegistryUsageResponse {
@@ -17,22 +9,35 @@ pub struct RegistryUsageResponse {
     /// **Approximate** — see `byte_usage_pending`.
     pub approximate_size_bytes: i64,
 
-    /// `true` in v1: byte-level usage is best-effort (summed from manifests the
-    /// caller can see, blobs double-counted across projects à la Harbor) and
-    /// **authoritative per-project byte accounting is pending #2300**. The UI
-    /// must surface size as approximate while this is `true`.
+    /// `true` while byte-level usage is approximate: it is summed from the manifests the caller can
+    /// see, and a layer shared by two projects counts twice. Show the size as approximate while
+    /// this is `true`.
     pub byte_usage_pending: bool,
+
+    /// The quota enforced on the registry's storage, in bytes, whether set on
+    /// the registry or inherited. `null` when none is enforced, or when it
+    /// could not be read.
+    pub effective_quota_bytes: Option<i64>,
 
     /// Per-project rollup.
     pub projects: Vec<RegistryProjectUsageResponse>,
 
-    /// Per-org storage quota in GB (exact, via the Ceph tenant `max_size`).
-    /// `null` means the registry inherits the org's `OrgStorage` quota (the
-    /// effective limit is resolved by the operator and not on the CR spec).
+    /// The quota set on this registry, in GB. `null` means it inherits one:
+    /// `effective_quota_bytes` says which quota applies either way.
     pub quota_limit_gb: Option<i32>,
 
-    /// Total repositories the caller can see (all projects, gated by org role).
+    /// The quota is reached: pushes are refused until storage is freed or the
+    /// quota is raised.
+    pub quota_reached: Option<bool>,
+
+    /// Total repositories the caller can see (all projects of the environment).
     pub repository_count: i64,
+
+    /// What the registry's storage holds, in bytes, everything included (images
+    /// deleted but not yet garbage-collected too). This is what the quota is
+    /// checked against, measured every 15 minutes. `null` when there is no
+    /// recent measure.
+    pub storage_used_bytes: Option<i64>,
 
     /// Total tags across those repositories.
     pub tag_count: i64,
@@ -54,9 +59,12 @@ impl RegistryUsageResponse {
         Self {
             approximate_size_bytes,
             byte_usage_pending,
+            effective_quota_bytes: None,
             projects,
             quota_limit_gb: None,
+            quota_reached: None,
             repository_count,
+            storage_used_bytes: None,
             tag_count,
             extra: serde_json::Map::new(),
         }
@@ -68,18 +76,24 @@ impl crate::models::codec::Decode for RegistryUsageResponse {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("approximate_size_bytes")?;
         let field_1 = fields.required("byte_usage_pending")?;
-        let field_2 = fields.required("projects")?;
-        let field_3 = fields.optional("quota_limit_gb")?;
-        let field_4 = fields.required("repository_count")?;
-        let field_5 = fields.required("tag_count")?;
+        let field_2 = fields.optional("effective_quota_bytes")?;
+        let field_3 = fields.required("projects")?;
+        let field_4 = fields.optional("quota_limit_gb")?;
+        let field_5 = fields.optional("quota_reached")?;
+        let field_6 = fields.required("repository_count")?;
+        let field_7 = fields.optional("storage_used_bytes")?;
+        let field_8 = fields.required("tag_count")?;
         let rest = fields.rest()?;
         Ok(Self {
             approximate_size_bytes: field_0,
             byte_usage_pending: field_1,
-            projects: field_2,
-            quota_limit_gb: field_3,
-            repository_count: field_4,
-            tag_count: field_5,
+            effective_quota_bytes: field_2,
+            projects: field_3,
+            quota_limit_gb: field_4,
+            quota_reached: field_5,
+            repository_count: field_6,
+            storage_used_bytes: field_7,
+            tag_count: field_8,
             extra: rest,
         })
     }
@@ -92,9 +106,12 @@ impl crate::models::codec::Encode for RegistryUsageResponse {
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("approximate_size_bytes", &self.approximate_size_bytes)?;
         out.put("byte_usage_pending", &self.byte_usage_pending)?;
+        crate::models::codec::put_some(out, "effective_quota_bytes", &self.effective_quota_bytes)?;
         out.put("projects", &self.projects)?;
         crate::models::codec::put_some(out, "quota_limit_gb", &self.quota_limit_gb)?;
+        crate::models::codec::put_some(out, "quota_reached", &self.quota_reached)?;
         out.put("repository_count", &self.repository_count)?;
+        crate::models::codec::put_some(out, "storage_used_bytes", &self.storage_used_bytes)?;
         out.put("tag_count", &self.tag_count)?;
         crate::models::codec::flatten(out, &self.extra)
     }

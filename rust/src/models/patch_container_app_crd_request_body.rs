@@ -9,6 +9,7 @@ use super::{
     init_container_input::InitContainerInput, persistence_input::PersistenceInput,
     placement_edit_dto::PlacementEditDto, resource_mode::ResourceMode, resource_tier::ResourceTier,
     secret_ref_input::SecretRefInput, volume_backup_input::VolumeBackupInput,
+    workload_egress::WorkloadEgress,
 };
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -75,6 +76,8 @@ pub struct PatchContainerAppCrdRequestBody {
 
     pub custom_resources: Option<Option<CustomResourceInput>>,
 
+    pub egress: Option<Option<WorkloadEgress>>,
+
     /// Stop (`false`) or start (`true`) the application. `false` scales the
     /// workload to zero while keeping `replicas` in the spec; `true` runs that
     /// count again. Starting an app whose `replicas` is 0 (scaled down by hand)
@@ -130,28 +133,16 @@ pub struct PatchContainerAppCrdRequestBody {
     /// Persistent volumes attached to the container. PATCH semantics: `null`
     /// (omit) leaves existing entries alone; an empty array removes every
     /// entry from the spec; a non-empty array replaces the full list.
-    ///
-    /// Note: removing an entry does NOT delete the underlying PVC. The
-    /// operator surfaces `PersistenceReady=False` (`OrphanPersistenceVolumes`)
-    /// listing the now-unreferenced PVCs and leaves them intact so data is
-    /// never lost by accident. The only way to release the volumes is to
-    /// delete the `ContainerApp` itself, at which point owner-reference GC
-    /// releases the underlying PVs per the StorageClass `reclaimPolicy`.
-    ///
-    /// `size` and `storageClass` are immutable per entry —
-    /// the operator surfaces `PersistenceReady=False` (`ImmutablePersistenceChanged`)
-    /// and refuses to apply the workload until the change is reverted. Adding
-    /// or removing entries is allowed (subject to the orphan behavior above).
     pub persistence: Option<Option<Vec<PersistenceInput>>>,
 
     pub placement: Option<Option<PlacementEditDto>>,
 
     /// **Deprecated — use `ports`.** On an app without `ports` it becomes the
     /// app's single `http` port; once the app has `ports` it is ignored. It is
-    /// never written to the CR itself.
+    /// never stored on the app itself.
     pub port: Option<Option<i32>>,
 
-    /// Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this
+    /// Turn port forwarding on (`true`) or off (`false`) for this
     /// app: while on, principals holding `container_app:port_forward` on it can
     /// open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`.
     /// Omit to leave it unchanged. `true` is refused with 403
@@ -205,6 +196,7 @@ impl PatchContainerAppCrdRequestBody {
             cron_job: None,
             custom_domains: None,
             custom_resources: None,
+            egress: None,
             enabled: None,
             env: None,
             expose_to_internet: None,
@@ -420,6 +412,20 @@ impl PatchContainerAppCrdRequestBody {
     #[must_use]
     pub fn clear_custom_resources(mut self) -> Self {
         self.custom_resources = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -785,31 +791,32 @@ impl crate::models::codec::Decode for PatchContainerAppCrdRequestBody {
         let field_12 = fields.nullable("cron_job")?;
         let field_13 = fields.nullable("custom_domains")?;
         let field_14 = fields.nullable("custom_resources")?;
-        let field_15 = fields.nullable("enabled")?;
-        let field_16 = fields.nullable("env")?;
-        let field_17 = fields.nullable("expose_to_internet")?;
-        let field_18 = fields.nullable("file_mounts")?;
-        let field_19 = fields.nullable("health_check_path")?;
-        let field_20 = fields.nullable("health_check_port")?;
-        let field_21 = fields.nullable("image_digest")?;
-        let field_22 = fields.nullable("image_pull_secrets")?;
-        let field_23 = fields.nullable("image_repository")?;
-        let field_24 = fields.nullable("image_source")?;
-        let field_25 = fields.nullable("image_tag")?;
-        let field_26 = fields.nullable("init_containers")?;
-        let field_27 = fields.nullable("metrics")?;
-        let field_28 = fields.nullable("network")?;
-        let field_29 = fields.nullable("persistence")?;
-        let field_30 = fields.nullable("placement")?;
-        let field_31 = fields.nullable("port")?;
-        let field_32 = fields.nullable("port_forward")?;
-        let field_33 = fields.nullable("ports")?;
-        let field_34 = fields.nullable("replicas")?;
-        let field_35 = fields.nullable("resource_mode")?;
-        let field_36 = fields.nullable("resource_tier")?;
-        let field_37 = fields.nullable("resource_version")?;
-        let field_38 = fields.nullable("secret_refs")?;
-        let field_39 = fields.nullable("volume_backup")?;
+        let field_15 = fields.nullable("egress")?;
+        let field_16 = fields.nullable("enabled")?;
+        let field_17 = fields.nullable("env")?;
+        let field_18 = fields.nullable("expose_to_internet")?;
+        let field_19 = fields.nullable("file_mounts")?;
+        let field_20 = fields.nullable("health_check_path")?;
+        let field_21 = fields.nullable("health_check_port")?;
+        let field_22 = fields.nullable("image_digest")?;
+        let field_23 = fields.nullable("image_pull_secrets")?;
+        let field_24 = fields.nullable("image_repository")?;
+        let field_25 = fields.nullable("image_source")?;
+        let field_26 = fields.nullable("image_tag")?;
+        let field_27 = fields.nullable("init_containers")?;
+        let field_28 = fields.nullable("metrics")?;
+        let field_29 = fields.nullable("network")?;
+        let field_30 = fields.nullable("persistence")?;
+        let field_31 = fields.nullable("placement")?;
+        let field_32 = fields.nullable("port")?;
+        let field_33 = fields.nullable("port_forward")?;
+        let field_34 = fields.nullable("ports")?;
+        let field_35 = fields.nullable("replicas")?;
+        let field_36 = fields.nullable("resource_mode")?;
+        let field_37 = fields.nullable("resource_tier")?;
+        let field_38 = fields.nullable("resource_version")?;
+        let field_39 = fields.nullable("secret_refs")?;
+        let field_40 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -827,31 +834,32 @@ impl crate::models::codec::Decode for PatchContainerAppCrdRequestBody {
             cron_job: field_12,
             custom_domains: field_13,
             custom_resources: field_14,
-            enabled: field_15,
-            env: field_16,
-            expose_to_internet: field_17,
-            file_mounts: field_18,
-            health_check_path: field_19,
-            health_check_port: field_20,
-            image_digest: field_21,
-            image_pull_secrets: field_22,
-            image_repository: field_23,
-            image_source: field_24,
-            image_tag: field_25,
-            init_containers: field_26,
-            metrics: field_27,
-            network: field_28,
-            persistence: field_29,
-            placement: field_30,
-            port: field_31,
-            port_forward: field_32,
-            ports: field_33,
-            replicas: field_34,
-            resource_mode: field_35,
-            resource_tier: field_36,
-            resource_version: field_37,
-            secret_refs: field_38,
-            volume_backup: field_39,
+            egress: field_15,
+            enabled: field_16,
+            env: field_17,
+            expose_to_internet: field_18,
+            file_mounts: field_19,
+            health_check_path: field_20,
+            health_check_port: field_21,
+            image_digest: field_22,
+            image_pull_secrets: field_23,
+            image_repository: field_24,
+            image_source: field_25,
+            image_tag: field_26,
+            init_containers: field_27,
+            metrics: field_28,
+            network: field_29,
+            persistence: field_30,
+            placement: field_31,
+            port: field_32,
+            port_forward: field_33,
+            ports: field_34,
+            replicas: field_35,
+            resource_mode: field_36,
+            resource_tier: field_37,
+            resource_version: field_38,
+            secret_refs: field_39,
+            volume_backup: field_40,
             extra: rest,
         })
     }
@@ -881,6 +889,7 @@ impl crate::models::codec::Encode for PatchContainerAppCrdRequestBody {
         crate::models::codec::put_some(out, "cron_job", &self.cron_job)?;
         crate::models::codec::put_some(out, "custom_domains", &self.custom_domains)?;
         crate::models::codec::put_some(out, "custom_resources", &self.custom_resources)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "enabled", &self.enabled)?;
         crate::models::codec::put_some(out, "env", &self.env)?;
         crate::models::codec::put_some(out, "expose_to_internet", &self.expose_to_internet)?;

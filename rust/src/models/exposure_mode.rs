@@ -4,10 +4,6 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// How a Trino catalog is surfaced through Bifrost and the unified catalog.
-///
-/// No `catalog_exposures` row for a catalog is equivalent to [`ExposureMode::All`]
-/// — the historical "everything is visible" behavior — so only catalogs that
-/// opt into curation pay the lookup.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ExposureMode {

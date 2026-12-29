@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Where a credential a detail row describes actually lives — the three forms
-/// `hf_lib_domain_pipeline::models::api_key::ApiKey` can take in the document.
+/// Where a credential is stored.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum CredentialLocation {

@@ -63,7 +63,7 @@ impl Decisions {
 
     /// Ask a platform shared decision model (e.g. `decide-s`) one or more closed
     /// questions about a state. Metered and, when priced, debited per decision
-    /// to the calling organization by the gateway (§7).
+    /// to the calling organization by the gateway.
     ///
     /// `POST /api/v1/organizations/{organization_id}/shared-models/{name}/decisions`.
     ///

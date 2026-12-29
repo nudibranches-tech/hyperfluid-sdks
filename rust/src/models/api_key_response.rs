@@ -5,12 +5,11 @@
 pub struct ApiKeyResponse {
     pub created_at: chrono::DateTime<chrono::Utc>,
 
-    /// The Keycloak subject of the member who created the key. Only the
-    /// creator may ask for a higher limit on it (ADR-0077,
-    /// `API_KEY_NOT_OWNED`), so the console compares it with the reader's.
+    /// The identity subject of the member who created the key. Only the creator may ask for a
+    /// higher limit on it.
     pub created_by: uuid::Uuid,
 
-    /// The data tags bound to the key at creation (ADR-0098). Fixed for the
+    /// The data tags bound to the key at creation. Fixed for the
     /// life of the key.
     pub data_tags: Option<Vec<String>>,
 
@@ -25,7 +24,7 @@ pub struct ApiKeyResponse {
 
     pub expires_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    /// The environment the key is bound to (ADR-0084 D14). Absent: the key
+    /// The environment the key is bound to. Absent: the key
     /// counts under the `unassigned` environment.
     pub harbor_id: Option<uuid::Uuid>,
 
@@ -39,7 +38,7 @@ pub struct ApiKeyResponse {
     /// workstation's, an agent's, a pipeline's...): the name cannot be changed.
     pub managed: Option<bool>,
 
-    /// This organization's own ceilings for this key (ADR-0040), editable here.
+    /// This organization's own ceilings for this key, editable here.
     pub max_llm_rpm: Option<i32>,
 
     pub max_llm_tpm: Option<i64>,
@@ -53,7 +52,7 @@ pub struct ApiKeyResponse {
     /// pipeline's restriction, which a tenant cannot change, is not shown here.
     pub off_peak_only: Option<bool>,
 
-    /// The creator's name on the organization listing; `None` there when no
+    /// The creator's name on the organization listing; absent there when no
     /// member of the organization holds that subject or has a name, and on
     /// every other response.
     pub owner_name: Option<String>,

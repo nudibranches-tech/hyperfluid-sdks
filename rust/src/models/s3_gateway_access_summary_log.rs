@@ -1,8 +1,7 @@
 // this file is @generated
 
-/// Allowed reads or lists of one platform service account, one session and one
-/// operation on one bucket, that the S3 gateway folded into one record
-/// (s0 ADR-011, hyperfluid ADR-0047 D6). It names the volume, not the objects.
+/// Allowed reads or lists of one platform service account, one session and one operation on one
+/// bucket, folded into one record. It names the volume, not the objects.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct S3GatewayAccessSummaryLog {

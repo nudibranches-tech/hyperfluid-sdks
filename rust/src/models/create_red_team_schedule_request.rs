@@ -5,17 +5,15 @@ use super::red_team_profile::RedTeamProfile;
 /// attributed to them, and it stops when they lose `red_team:manage`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateRedTeamScheduleRequest {
-    /// Agent invocations per run. Absent: the profile's default, resolved
-    /// when each run is reconciled.
+    /// Agent invocations per run. Absent: the profile's default.
     pub budget: Option<Option<i32>>,
 
     /// Five fields (minute hour day-of-month month day-of-week, Sunday 0) or
     /// `@hourly`, `@daily`, `@weekly`, `@monthly`; at most once an hour. UTC.
     pub cron: String,
 
-    /// The model each run requests, one the `red_team_allowed_models` rule
-    /// lists (checked now and at every fire). Absent: the platform default,
-    /// resolved when each run is reconciled.
+    /// The model each run requests, one the `red_team_allowed_models` rule lists (checked now and
+    /// at every fire). Absent: the platform default.
     pub model: Option<Option<String>>,
 
     pub profile: RedTeamProfile,

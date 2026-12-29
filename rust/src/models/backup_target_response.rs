@@ -1,9 +1,14 @@
 // this file is @generated
+use super::backup_target_source_type::BackupTargetSourceType;
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct BackupTargetResponse {
     pub access_key_secret_name: Option<String>,
+
+    /// The bucket an `internal` target was created with (`source.bucket_name`).
+    /// `null` for any other source, or when `source_type` is.
+    pub bucket_name: Option<String>,
 
     pub conditions: Option<serde_json::Value>,
 
@@ -38,6 +43,8 @@ pub struct BackupTargetResponse {
 
     pub slug: String,
 
+    pub source_type: Option<BackupTargetSourceType>,
+
     pub tags: Vec<String>,
 
     pub updated_at: chrono::DateTime<chrono::Utc>,
@@ -66,6 +73,7 @@ impl BackupTargetResponse {
     ) -> Self {
         Self {
             access_key_secret_name: None,
+            bucket_name: None,
             conditions: None,
             created_at,
             description: None,
@@ -81,6 +89,7 @@ impl BackupTargetResponse {
             retention_days,
             secret_access_key_secret_name: None,
             slug: slug.into(),
+            source_type: None,
             tags,
             updated_at,
             extra: serde_json::Map::new(),
@@ -92,43 +101,47 @@ impl crate::models::codec::Decode for BackupTargetResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("access_key_secret_name")?;
-        let field_1 = fields.optional("conditions")?;
-        let field_2 = fields.required("created_at")?;
-        let field_3 = fields.optional("description")?;
-        let field_4 = fields.required("destination_path")?;
-        let field_5 = fields.required("endpoint_url")?;
-        let field_6 = fields.required("harbor_id")?;
-        let field_7 = fields.required("id")?;
-        let field_8 = fields.required("insecure")?;
-        let field_9 = fields.required("name")?;
-        let field_10 = fields.required("organization_id")?;
-        let field_11 = fields.required("phase")?;
-        let field_12 = fields.optional("required_retention_days")?;
-        let field_13 = fields.required("retention_days")?;
-        let field_14 = fields.optional("secret_access_key_secret_name")?;
-        let field_15 = fields.required("slug")?;
-        let field_16 = fields.required("tags")?;
-        let field_17 = fields.required("updated_at")?;
+        let field_1 = fields.optional("bucket_name")?;
+        let field_2 = fields.optional("conditions")?;
+        let field_3 = fields.required("created_at")?;
+        let field_4 = fields.optional("description")?;
+        let field_5 = fields.required("destination_path")?;
+        let field_6 = fields.required("endpoint_url")?;
+        let field_7 = fields.required("harbor_id")?;
+        let field_8 = fields.required("id")?;
+        let field_9 = fields.required("insecure")?;
+        let field_10 = fields.required("name")?;
+        let field_11 = fields.required("organization_id")?;
+        let field_12 = fields.required("phase")?;
+        let field_13 = fields.optional("required_retention_days")?;
+        let field_14 = fields.required("retention_days")?;
+        let field_15 = fields.optional("secret_access_key_secret_name")?;
+        let field_16 = fields.required("slug")?;
+        let field_17 = fields.optional("source_type")?;
+        let field_18 = fields.required("tags")?;
+        let field_19 = fields.required("updated_at")?;
         let rest = fields.rest()?;
         Ok(Self {
             access_key_secret_name: field_0,
-            conditions: field_1,
-            created_at: field_2,
-            description: field_3,
-            destination_path: field_4,
-            endpoint_url: field_5,
-            harbor_id: field_6,
-            id: field_7,
-            insecure: field_8,
-            name: field_9,
-            organization_id: field_10,
-            phase: field_11,
-            required_retention_days: field_12,
-            retention_days: field_13,
-            secret_access_key_secret_name: field_14,
-            slug: field_15,
-            tags: field_16,
-            updated_at: field_17,
+            bucket_name: field_1,
+            conditions: field_2,
+            created_at: field_3,
+            description: field_4,
+            destination_path: field_5,
+            endpoint_url: field_6,
+            harbor_id: field_7,
+            id: field_8,
+            insecure: field_9,
+            name: field_10,
+            organization_id: field_11,
+            phase: field_12,
+            required_retention_days: field_13,
+            retention_days: field_14,
+            secret_access_key_secret_name: field_15,
+            slug: field_16,
+            source_type: field_17,
+            tags: field_18,
+            updated_at: field_19,
             extra: rest,
         })
     }
@@ -144,6 +157,7 @@ impl crate::models::codec::Encode for BackupTargetResponse {
             "access_key_secret_name",
             &self.access_key_secret_name,
         )?;
+        crate::models::codec::put_some(out, "bucket_name", &self.bucket_name)?;
         crate::models::codec::put_some(out, "conditions", &self.conditions)?;
         out.put("created_at", &self.created_at)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
@@ -167,6 +181,7 @@ impl crate::models::codec::Encode for BackupTargetResponse {
             &self.secret_access_key_secret_name,
         )?;
         out.put("slug", &self.slug)?;
+        crate::models::codec::put_some(out, "source_type", &self.source_type)?;
         out.put("tags", &self.tags)?;
         out.put("updated_at", &self.updated_at)?;
         crate::models::codec::flatten(out, &self.extra)

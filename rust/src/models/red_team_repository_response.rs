@@ -4,7 +4,7 @@ use super::red_team_scm_provider::RedTeamScmProvider;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct RedTeamRepositoryResponse {
-    /// The run in flight on this repository, if any (one at a time, D7).
+    /// The run in flight on this repository, if any (one at a time).
     pub active_run_id: Option<uuid::Uuid>,
 
     pub attested_at: chrono::DateTime<chrono::Utc>,

@@ -4,9 +4,9 @@
 pub struct CreateIcebergDataContainerRequestBody {
     pub data_dock_id: uuid::Uuid,
 
-    /// Becomes the `metadata.name` of the `TrinoCatalog` CR and the Trino
-    /// catalog name: lowercase letters, digits and `-`, starting and ending
-    /// with a letter or digit (e.g. `open-data-catalog`).
+    /// Name of the container and of its Trino catalog: lowercase letters, digits
+    /// and `-`, starting and ending with a letter or digit (e.g.
+    /// `open-data-catalog`).
     pub name: String,
 
     pub s3_bucket: String,

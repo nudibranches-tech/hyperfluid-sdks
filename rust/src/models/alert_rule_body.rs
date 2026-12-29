@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{comparator::Comparator, resource_kind::ResourceKind};
 
-/// Write payload; maps 1:1 to [`AlertRuleInput`].
+/// Write payload; maps 1:1 to `AlertRuleInput`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct AlertRuleBody {
     /// Notification channels of the organization this rule delivers to.
@@ -19,8 +19,8 @@ pub struct AlertRuleBody {
     /// at five minutes unless a customer has a reason to tighten or loosen it.
     pub for_seconds: Option<i32>,
 
-    /// `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see
-    /// `GET /alertable-panels`.
+    /// Id of the panel in the catalog, e.g. `trino_queued_queries`. The list comes from `GET
+    /// /alertable-panels`.
     pub panel_id: String,
 
     pub resource_kind: ResourceKind,

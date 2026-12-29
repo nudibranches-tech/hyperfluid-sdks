@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{
     skill_registry_ref_dto::SkillRegistryRefDto, volume_backup_input::VolumeBackupInput,
-    workstation_repository_input::WorkstationRepositoryInput,
+    workload_egress::WorkloadEgress, workstation_repository_input::WorkstationRepositoryInput,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -11,17 +11,7 @@ pub struct CreateDevWorkstationRequest {
     /// primary: one SCM credential covers the whole workstation.
     pub additional_repositories: Option<Vec<WorkstationRepositoryInput>>,
 
-    /// Names of `EgressAllowlist` CRs (created via the harbor-scoped
-    /// egress-allowlists API) this workstation may reach on top of
-    /// `extra_fqdns`. Each must already exist in the harbor's workstation
-    /// namespace.
-    pub allowlists: Option<Vec<String>>,
-
-    /// Egress allow-list profile: `default` | `restricted` | `extended`.
-    pub egress_profile: Option<Option<String>>,
-
-    /// Extra FQDNs this workstation may reach, on top of the profile.
-    pub extra_fqdns: Option<Vec<String>>,
+    pub egress: Option<Option<WorkloadEgress>>,
 
     pub harbor_id: uuid::Uuid,
 
@@ -35,21 +25,10 @@ pub struct CreateDevWorkstationRequest {
     /// agent, Anthropic API). Omitted/empty falls back to `sapience`.
     pub inference_provider: Option<Option<String>>,
 
-    /// Managed external LLM providers the agent may reach (openrouter,
-    /// anthropic, openai, gemini). Defaults to [openrouter] when omitted.
-    pub llm_providers: Option<Option<Vec<String>>>,
-
     pub name: String,
 
-    /// OCI container runtime (Docker engine sidecar + Block-mode PVC store per
-    /// ADR-0019, amended; requires the Kata runtime class). When enabled, the
-    /// operator provisions a privileged dockerd sidecar whose privilege is
-    /// confined to the workstation microVM.
-    ///
-    /// Omitted takes the platform default, which is ON wherever workstations run
-    /// under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation
-    /// out. A template that declares it needs the runtime turns containers on
-    /// regardless, since its image and setup script assume an engine.
+    /// Run a Docker engine in the workstation. Omitted takes the platform default;
+    /// `false` opts this workstation out.
     pub oci_enabled: Option<Option<bool>>,
 
     /// Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to
@@ -79,7 +58,7 @@ pub struct CreateDevWorkstationRequest {
     pub repo_url: String,
 
     /// A restore point (`GET /volume-backups`) of a workspace to start the new workstation's
-    /// `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation
+    /// `/workspace` volume from. The restore is started before the workstation
     /// and holds the volume until it is done. The caller must own the point, or hold
     /// `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409`
     /// when the point is not complete.
@@ -88,29 +67,23 @@ pub struct CreateDevWorkstationRequest {
     /// Id of a Passe Partout secret of type `scm_credential` holding the git token.
     /// Required for `github` and `gitlab`, where it also carries the instance URL
     /// that identifies a self-managed GitLab; omit for an in-cluster `forgejo`
-    /// workstation — the operator mints a token from the owner's OIDC identity
-    /// (ADR-0016 phase 2).
+    /// workstation — the platform mints a token from the owner's OIDC identity.
     pub scm_secret_id: Option<Option<uuid::Uuid>>,
 
     /// Id of a Hyperfluid Service-Account to authenticate hfctl with inside the
-    /// workstation pod. When set, the operator resolves the SA credentials and
+    /// workstation pod. When set, the platform resolves the SA credentials and
     /// mounts them at /run/secrets/hfctl/sa.json. Optional.
     pub service_account_id: Option<Option<uuid::Uuid>>,
 
-    /// Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped
+    /// Skill registries to attach, by name + scope. Harbor-scoped
     /// entries must already exist in this harbor; platform ones are the stock
     /// registries the chart installs.
-    ///
-    /// Empty is the wire default. Attach-by-default (the wizard pre-checking the
-    /// platform essentials registry and any `auto_attach` harbor registry) is
-    /// console policy applied by the caller, never a default filled in here.
-    /// Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
     pub skill_registries: Option<Vec<SkillRegistryRefDto>>,
 
-    /// CRD name of a [`WorkstationTemplate`] to resolve as the workstation's
-    /// environment (ADR-0015). When set, the template is resolved at create time
-    /// and the resulting base image + setup script are embedded in the CR spec.
-    /// When absent, the workstation uses the platform default base, no extra setup.
+    /// Name of a workstation template to build the environment from. The template
+    /// is read at creation: its base image and setup script are copied into the
+    /// workstation. When absent, the workstation uses the platform default base, no
+    /// extra setup.
     pub template_ref: Option<Option<String>>,
 
     /// Template version to pin. When set alongside `template_ref`, the resolve
@@ -134,13 +107,10 @@ impl CreateDevWorkstationRequest {
     ) -> Self {
         Self {
             additional_repositories: None,
-            allowlists: None,
-            egress_profile: None,
-            extra_fqdns: None,
+            egress: None,
             harbor_id,
             inference_model: None,
             inference_provider: None,
-            llm_providers: None,
             name: name.into(),
             oci_enabled: None,
             oci_store_size: None,
@@ -170,31 +140,17 @@ impl CreateDevWorkstationRequest {
         self
     }
 
-    /// Sets `allowlists`.
+    /// Sets `egress`.
     #[must_use]
-    pub fn allowlists(mut self, allowlists: impl Into<Vec<String>>) -> Self {
-        self.allowlists = Some(allowlists.into());
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
         self
     }
 
-    /// Sets `egress_profile`.
+    /// Sends `egress` as `null`, clearing it.
     #[must_use]
-    pub fn egress_profile(mut self, egress_profile: impl Into<String>) -> Self {
-        self.egress_profile = Some(Some(egress_profile.into()));
-        self
-    }
-
-    /// Sends `egress_profile` as `null`, clearing it.
-    #[must_use]
-    pub fn clear_egress_profile(mut self) -> Self {
-        self.egress_profile = Some(None);
-        self
-    }
-
-    /// Sets `extra_fqdns`.
-    #[must_use]
-    pub fn extra_fqdns(mut self, extra_fqdns: impl Into<Vec<String>>) -> Self {
-        self.extra_fqdns = Some(extra_fqdns.into());
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -223,20 +179,6 @@ impl CreateDevWorkstationRequest {
     #[must_use]
     pub fn clear_inference_provider(mut self) -> Self {
         self.inference_provider = Some(None);
-        self
-    }
-
-    /// Sets `llm_providers`.
-    #[must_use]
-    pub fn llm_providers(mut self, llm_providers: impl Into<Vec<String>>) -> Self {
-        self.llm_providers = Some(Some(llm_providers.into()));
-        self
-    }
-
-    /// Sends `llm_providers` as `null`, clearing it.
-    #[must_use]
-    pub fn clear_llm_providers(mut self) -> Self {
-        self.llm_providers = Some(None);
         self
     }
 
@@ -426,53 +368,47 @@ impl crate::models::codec::Decode for CreateDevWorkstationRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("additional_repositories")?;
-        let field_1 = fields.optional("allowlists")?;
-        let field_2 = fields.nullable("egress_profile")?;
-        let field_3 = fields.optional("extra_fqdns")?;
-        let field_4 = fields.required("harbor_id")?;
-        let field_5 = fields.nullable("inference_model")?;
-        let field_6 = fields.nullable("inference_provider")?;
-        let field_7 = fields.nullable("llm_providers")?;
-        let field_8 = fields.required("name")?;
-        let field_9 = fields.nullable("oci_enabled")?;
-        let field_10 = fields.nullable("oci_store_size")?;
-        let field_11 = fields.nullable("opencode_anthropic")?;
-        let field_12 = fields.nullable("openrouter_key_secret_id")?;
-        let field_13 = fields.nullable("repo_provider")?;
-        let field_14 = fields.nullable("repo_ref")?;
-        let field_15 = fields.required("repo_url")?;
-        let field_16 = fields.nullable("restore_workspace_from")?;
-        let field_17 = fields.nullable("scm_secret_id")?;
-        let field_18 = fields.nullable("service_account_id")?;
-        let field_19 = fields.optional("skill_registries")?;
-        let field_20 = fields.nullable("template_ref")?;
-        let field_21 = fields.nullable("template_version")?;
-        let field_22 = fields.nullable("volume_backup")?;
+        let field_1 = fields.nullable("egress")?;
+        let field_2 = fields.required("harbor_id")?;
+        let field_3 = fields.nullable("inference_model")?;
+        let field_4 = fields.nullable("inference_provider")?;
+        let field_5 = fields.required("name")?;
+        let field_6 = fields.nullable("oci_enabled")?;
+        let field_7 = fields.nullable("oci_store_size")?;
+        let field_8 = fields.nullable("opencode_anthropic")?;
+        let field_9 = fields.nullable("openrouter_key_secret_id")?;
+        let field_10 = fields.nullable("repo_provider")?;
+        let field_11 = fields.nullable("repo_ref")?;
+        let field_12 = fields.required("repo_url")?;
+        let field_13 = fields.nullable("restore_workspace_from")?;
+        let field_14 = fields.nullable("scm_secret_id")?;
+        let field_15 = fields.nullable("service_account_id")?;
+        let field_16 = fields.optional("skill_registries")?;
+        let field_17 = fields.nullable("template_ref")?;
+        let field_18 = fields.nullable("template_version")?;
+        let field_19 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             additional_repositories: field_0,
-            allowlists: field_1,
-            egress_profile: field_2,
-            extra_fqdns: field_3,
-            harbor_id: field_4,
-            inference_model: field_5,
-            inference_provider: field_6,
-            llm_providers: field_7,
-            name: field_8,
-            oci_enabled: field_9,
-            oci_store_size: field_10,
-            opencode_anthropic: field_11,
-            openrouter_key_secret_id: field_12,
-            repo_provider: field_13,
-            repo_ref: field_14,
-            repo_url: field_15,
-            restore_workspace_from: field_16,
-            scm_secret_id: field_17,
-            service_account_id: field_18,
-            skill_registries: field_19,
-            template_ref: field_20,
-            template_version: field_21,
-            volume_backup: field_22,
+            egress: field_1,
+            harbor_id: field_2,
+            inference_model: field_3,
+            inference_provider: field_4,
+            name: field_5,
+            oci_enabled: field_6,
+            oci_store_size: field_7,
+            opencode_anthropic: field_8,
+            openrouter_key_secret_id: field_9,
+            repo_provider: field_10,
+            repo_ref: field_11,
+            repo_url: field_12,
+            restore_workspace_from: field_13,
+            scm_secret_id: field_14,
+            service_account_id: field_15,
+            skill_registries: field_16,
+            template_ref: field_17,
+            template_version: field_18,
+            volume_backup: field_19,
             extra: rest,
         })
     }
@@ -488,13 +424,10 @@ impl crate::models::codec::Encode for CreateDevWorkstationRequest {
             "additional_repositories",
             &self.additional_repositories,
         )?;
-        crate::models::codec::put_some(out, "allowlists", &self.allowlists)?;
-        crate::models::codec::put_some(out, "egress_profile", &self.egress_profile)?;
-        crate::models::codec::put_some(out, "extra_fqdns", &self.extra_fqdns)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         out.put("harbor_id", &self.harbor_id)?;
         crate::models::codec::put_some(out, "inference_model", &self.inference_model)?;
         crate::models::codec::put_some(out, "inference_provider", &self.inference_provider)?;
-        crate::models::codec::put_some(out, "llm_providers", &self.llm_providers)?;
         out.put("name", &self.name)?;
         crate::models::codec::put_some(out, "oci_enabled", &self.oci_enabled)?;
         crate::models::codec::put_some(out, "oci_store_size", &self.oci_store_size)?;

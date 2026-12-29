@@ -3,20 +3,10 @@ use super::github_connection_target_kind::GithubConnectionTargetKind;
 
 /// One place a stored `GithubConnection` can register a runner pool, as GitHub
 /// itself reports it.
-///
-/// This is what makes the pool-create form self-filling: `login` is the value
-/// `scope` needs, and `installation_id` is the number the user used to copy out
-/// of an installation settings URL by hand.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct GithubConnectionTarget {
     /// Whether the credential really carries runner-management rights here.
-    ///
-    /// For an App, derived from the installation's permissions
-    /// (`organization_self_hosted_runners: write`, or the broader
-    /// `administration: write`) — a `false` here is why a pool would otherwise
-    /// come up and then fail to register. For a PAT this is `true` by
-    /// assumption: GitHub does not report a token's scopes on these endpoints.
     pub can_manage_runners: bool,
 
     /// The App installation id backing this target. Always set for a

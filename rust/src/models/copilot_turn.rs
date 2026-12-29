@@ -1,8 +1,7 @@
 // this file is @generated
 
 /// One prior exchange, replayed to the model so iteration has context
-/// ("add the same for 2025") without the client resending full widgets
-/// (issue #2955).
+/// ("add the same for 2025") without the client resending full widgets.
 #[derive(Clone, Debug, PartialEq)]
 pub struct CopilotTurn {
     pub content: String,

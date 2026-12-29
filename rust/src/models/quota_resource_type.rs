@@ -16,6 +16,11 @@ pub enum QuotaResourceType {
     KafkaService,
     NextflowEnvironment,
     VirtualMachine,
+    KafkaClient,
+    StreamConnector,
+    KafkaReplication,
+    FlinkDeployment,
+    KafkaGatewayPort,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -35,6 +40,11 @@ impl QuotaResourceType {
             Self::KafkaService => "kafka_service",
             Self::NextflowEnvironment => "nextflow_environment",
             Self::VirtualMachine => "virtual_machine",
+            Self::KafkaClient => "kafka_client",
+            Self::StreamConnector => "stream_connector",
+            Self::KafkaReplication => "kafka_replication",
+            Self::FlinkDeployment => "flink_deployment",
+            Self::KafkaGatewayPort => "kafka_gateway_port",
             Self::Unknown(value) => value,
         }
     }
@@ -53,6 +63,11 @@ impl From<&str> for QuotaResourceType {
             "kafka_service" => Self::KafkaService,
             "nextflow_environment" => Self::NextflowEnvironment,
             "virtual_machine" => Self::VirtualMachine,
+            "kafka_client" => Self::KafkaClient,
+            "stream_connector" => Self::StreamConnector,
+            "kafka_replication" => Self::KafkaReplication,
+            "flink_deployment" => Self::FlinkDeployment,
+            "kafka_gateway_port" => Self::KafkaGatewayPort,
             other => Self::Unknown(other.to_owned()),
         }
     }

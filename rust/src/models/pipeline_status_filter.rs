@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Server-side status filter for `GET .../pipelines`, over the `suspended`
-/// column (persisted from the CRD — see the `pipelines.suspended` migration).
+/// Status filter for `GET .../pipelines`.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum PipelineStatusFilter {

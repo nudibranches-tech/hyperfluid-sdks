@@ -18,7 +18,7 @@ pub struct VirtualMachineDiskDto {
 
     pub state: VirtualMachineDiskState,
 
-    /// The volume's console id, once the operator has registered it.
+    /// The volume's console id, once the platform has registered it.
     pub volume_id: Option<uuid::Uuid>,
 
     /// Name of the volume, unique within the environment.

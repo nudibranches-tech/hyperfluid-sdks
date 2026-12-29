@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// What a platform component does for the environment (ADR-0080). Clients
+/// What a platform component does for the environment. Clients
 /// decode it tolerantly: a later release may add a value.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]

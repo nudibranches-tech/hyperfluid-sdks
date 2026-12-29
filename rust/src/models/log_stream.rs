@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// CRI log stream a line was emitted on. Maps to a STATIC exact `stream:="…"`
-/// LogsQL filter (the value comes from this closed enum, never user text).
+/// CRI log stream a line was emitted on.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum LogStream {

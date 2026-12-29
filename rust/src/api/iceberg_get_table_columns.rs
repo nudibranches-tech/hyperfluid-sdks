@@ -36,10 +36,9 @@ impl IcebergGetTableColumns {
         self
     }
 
-    /// Returns the live column definitions for a Trino table, formatted so the
-    /// "Adopt as CRD" UI flow can prefill its editor and POST straight into the
-    /// structured `create_table` endpoint. Lives separately from `get_tables` so
-    /// the expensive per-column introspection isn't paid on every list refresh.
+    /// Returns the live column definitions of a table.
+    ///
+    /// The answer has the shape the create-table endpoint takes.
     ///
     /// `GET /api/v1/data-containers/iceberg/{data_container_id}/schemas/{schema_name}/tables/{table_name}/columns`.
     ///

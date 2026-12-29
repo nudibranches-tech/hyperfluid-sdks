@@ -6,8 +6,8 @@ pub struct SpecRole {
     /// One to five short phrases.
     pub comes_to: Option<Vec<String>>,
 
-    /// `desktop`, `tablet`, `phone`. None written reads desktop and tablet; that default is never
-    /// written into the file.
+    /// `desktop`, `tablet`, `phone`. When none is written, the Screen has desktop and tablet; that
+    /// default is never written into the file.
     pub devices: Option<Vec<String>>,
 
     /// The directory group its people are in: informative until the template has sign-in.

@@ -2,11 +2,6 @@
 use super::persistence_access::PersistenceAccess;
 
 /// One persistent volume attached to the container.
-///
-/// Lifecycle is coupled to the `ContainerApp` — deleting the app deletes the
-/// PVC, which in turn releases the PV per its StorageClass `reclaimPolicy`.
-/// `size`, `storageClass` and `access` are immutable after creation (volume
-/// expansion is out of scope for v1).
 #[derive(Clone, Debug, PartialEq)]
 pub struct PersistenceInput {
     pub access: Option<Option<PersistenceAccess>>,
@@ -35,12 +30,10 @@ pub struct PersistenceInput {
     /// Mutually exclusive with `volume_backend`.
     pub storage_class: Option<Option<String>>,
 
-    /// Volume backend (a `VolumeBackend` id, from
-    /// `GET /organizations/{id}/volume-backends`) to place the volume on.
-    /// Omitted, the platform resolves the default at reconcile time and
-    /// nothing is stored. Mutually exclusive with `storage_class`; `403` when
-    /// the backend is not granted to the environment, `422` when it is not
-    /// ready or does not serve this volume's access mode.
+    /// Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends`) to
+    /// place the volume on. Omitted, the platform chooses the default. Mutually exclusive with
+    /// `storage_class`; `403` when the backend is not granted to the environment, `422` when it is
+    /// not ready or does not serve this volume's access mode.
     pub volume_backend: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.

@@ -4,18 +4,6 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// Security rules the platform sets for an organization.
-///
-/// Unlike an [`OrgFeature`](crate::domain::feature_flags::models::OrgFeature)
-/// (a sellable entitlement under a Helm kill switch, with plan defaults), a
-/// security policy is posture: it tightens or relaxes how a product behaves,
-/// is set by platform admins only, and resolves as
-/// `org override ?? platform default ?? built-in default` for an
-/// [`Organization`](SecurityPolicyScope::Organization)-scoped rule, or
-/// `platform default ?? built-in default` for a
-/// [`Platform`](SecurityPolicyScope::Platform)-scoped one. A `Bool` rule is then
-/// folded with what it [`requires`](SecurityPolicy::requires) and with whether
-/// its path is [available](SecurityPolicy::is_available): it is effective only
-/// when all of them allow it.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum SecurityPolicy {
@@ -32,6 +20,10 @@ pub enum SecurityPolicy {
     RedTeamAllowedModels,
     VirtualDesktopsClipboard,
     VirtualDesktopsFileTransfer,
+    VirtualDesktopsAudio,
+    VirtualDesktopsMicrophone,
+    VirtualDesktopsDisplayResize,
+    VirtualDesktopsDrive,
     VirtualDesktopsRecordingRequired,
     RedTeamMaxProfile,
     RedTeamBranchRuns,
@@ -65,12 +57,16 @@ pub enum SecurityPolicy {
     UserPoolsSocialConnections,
     UserPoolsOrganizationConnections,
     HfctlDeviceLogin,
-    AirflowCustomEgress,
+    ManagedPostgresqlIdentityLogin,
+    ManagedPostgresqlTemporaryPasswordMaxMinutes,
     InferenceOverflowFederation,
     InferenceOverflowExternal,
     InferenceRequiredCertifications,
     InferenceClientTags,
     LlmAsyncRetentionHours,
+    KafkaExternalAccess,
+    StreamConnectExternalEndpoints,
+    McpGatewayWriteTools,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -93,6 +89,10 @@ impl SecurityPolicy {
             Self::RedTeamAllowedModels => "red_team_allowed_models",
             Self::VirtualDesktopsClipboard => "virtual_desktops_clipboard",
             Self::VirtualDesktopsFileTransfer => "virtual_desktops_file_transfer",
+            Self::VirtualDesktopsAudio => "virtual_desktops_audio",
+            Self::VirtualDesktopsMicrophone => "virtual_desktops_microphone",
+            Self::VirtualDesktopsDisplayResize => "virtual_desktops_display_resize",
+            Self::VirtualDesktopsDrive => "virtual_desktops_drive",
             Self::VirtualDesktopsRecordingRequired => "virtual_desktops_recording_required",
             Self::RedTeamMaxProfile => "red_team_max_profile",
             Self::RedTeamBranchRuns => "red_team_branch_runs",
@@ -126,12 +126,18 @@ impl SecurityPolicy {
             Self::UserPoolsSocialConnections => "user_pools_social_connections",
             Self::UserPoolsOrganizationConnections => "user_pools_organization_connections",
             Self::HfctlDeviceLogin => "hfctl_device_login",
-            Self::AirflowCustomEgress => "airflow_custom_egress",
+            Self::ManagedPostgresqlIdentityLogin => "managed_postgresql_identity_login",
+            Self::ManagedPostgresqlTemporaryPasswordMaxMinutes => {
+                "managed_postgresql_temporary_password_max_minutes"
+            }
             Self::InferenceOverflowFederation => "inference_overflow_federation",
             Self::InferenceOverflowExternal => "inference_overflow_external",
             Self::InferenceRequiredCertifications => "inference_required_certifications",
             Self::InferenceClientTags => "inference_client_tags",
             Self::LlmAsyncRetentionHours => "llm_async_retention_hours",
+            Self::KafkaExternalAccess => "kafka_external_access",
+            Self::StreamConnectExternalEndpoints => "stream_connect_external_endpoints",
+            Self::McpGatewayWriteTools => "mcp_gateway_write_tools",
             Self::Unknown(value) => value,
         }
     }
@@ -153,6 +159,10 @@ impl From<&str> for SecurityPolicy {
             "red_team_allowed_models" => Self::RedTeamAllowedModels,
             "virtual_desktops_clipboard" => Self::VirtualDesktopsClipboard,
             "virtual_desktops_file_transfer" => Self::VirtualDesktopsFileTransfer,
+            "virtual_desktops_audio" => Self::VirtualDesktopsAudio,
+            "virtual_desktops_microphone" => Self::VirtualDesktopsMicrophone,
+            "virtual_desktops_display_resize" => Self::VirtualDesktopsDisplayResize,
+            "virtual_desktops_drive" => Self::VirtualDesktopsDrive,
             "virtual_desktops_recording_required" => Self::VirtualDesktopsRecordingRequired,
             "red_team_max_profile" => Self::RedTeamMaxProfile,
             "red_team_branch_runs" => Self::RedTeamBranchRuns,
@@ -186,12 +196,18 @@ impl From<&str> for SecurityPolicy {
             "user_pools_social_connections" => Self::UserPoolsSocialConnections,
             "user_pools_organization_connections" => Self::UserPoolsOrganizationConnections,
             "hfctl_device_login" => Self::HfctlDeviceLogin,
-            "airflow_custom_egress" => Self::AirflowCustomEgress,
+            "managed_postgresql_identity_login" => Self::ManagedPostgresqlIdentityLogin,
+            "managed_postgresql_temporary_password_max_minutes" => {
+                Self::ManagedPostgresqlTemporaryPasswordMaxMinutes
+            }
             "inference_overflow_federation" => Self::InferenceOverflowFederation,
             "inference_overflow_external" => Self::InferenceOverflowExternal,
             "inference_required_certifications" => Self::InferenceRequiredCertifications,
             "inference_client_tags" => Self::InferenceClientTags,
             "llm_async_retention_hours" => Self::LlmAsyncRetentionHours,
+            "kafka_external_access" => Self::KafkaExternalAccess,
+            "stream_connect_external_endpoints" => Self::StreamConnectExternalEndpoints,
+            "mcp_gateway_write_tools" => Self::McpGatewayWriteTools,
             other => Self::Unknown(other.to_owned()),
         }
     }

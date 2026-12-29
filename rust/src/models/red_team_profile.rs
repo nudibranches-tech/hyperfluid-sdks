@@ -4,7 +4,7 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// The run profile a requester chooses (`quick`, `standard`, `deep`). Also
-/// `RedTeamRun.spec.profile` ([`super::crd`]), hence `JsonSchema`.
+/// `RedTeamRun.spec.profile` (`crd`), hence `JsonSchema`.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum RedTeamProfile {

@@ -21,7 +21,7 @@ pub struct IcebergHealthScan {
 
     pub tables_scanned: i32,
 
-    /// `None` until the sweep has finished listing the catalog.
+    /// Absent until the sweep has finished listing the catalog.
     pub tables_total: Option<i32>,
 
     pub triggered_by: Option<uuid::Uuid>,

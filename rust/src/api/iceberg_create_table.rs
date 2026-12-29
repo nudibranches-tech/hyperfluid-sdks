@@ -40,7 +40,7 @@ impl IcebergCreateTable {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 409, 500).
     pub fn create_data_container_iceberg_table(
         &self,
         data_container_id: uuid::Uuid,

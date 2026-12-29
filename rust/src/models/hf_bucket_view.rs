@@ -4,12 +4,11 @@ use super::{bucket_tags_view::BucketTagsView, resource_origin::ResourceOrigin};
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct HfBucketView {
-    /// RFC 3339 timestamp of when the HFBucket CR was created in the cluster.
+    /// RFC 3339 timestamp of when the bucket was created.
     pub created_at: Option<String>,
 
-    /// True once the bucket is being deleted (the HFBucket has a
-    /// `deletionTimestamp`) and the operator's finalizer has not let it go
-    /// yet: whatever `ready` says, the bucket is on its way out.
+    /// True once the bucket is being deleted and is not gone yet: whatever `ready` says, the bucket
+    /// is on its way out.
     pub deleting: Option<bool>,
 
     pub harbor_name: String,
@@ -18,30 +17,42 @@ pub struct HfBucketView {
 
     pub namespace: String,
 
-    /// True when the bucket's grant on its backend is gone (ADR-0048 D4, the
-    /// HFBucket's `GrantRevoked` condition): the bucket is kept and readable,
+    /// Object count from the same reading. Absent likewise.
+    pub object_count: Option<i64>,
+
+    /// The quota applied to the bucket, in GB: its own, otherwise its storage
+    /// zone's default, capped by the organization's grant on that zone. Absent
+    /// when there is none, or when the zone's default could not be read.
+    pub quota_gb: Option<i32>,
+
+    /// True when the bucket's grant on its backend is gone: the bucket is kept and readable,
     /// but writes are refused and nothing new is created on it.
     pub read_only: Option<bool>,
 
-    /// Why the bucket is read-only: the `GrantRevoked` condition's message,
-    /// in the operator's words (it names CRD fields). Secondary detail: a
-    /// tenant-facing UI words `read_only_reason_code` instead.
+    /// Why the bucket is read-only, in the platform's words. For a message shown to users, use
+    /// `read_only_reason_code` instead.
     pub read_only_reason: Option<String>,
 
     /// The `GrantRevoked` condition's reason, a stable code for why the
     /// bucket is read-only: `NoGrant`, `HarborNotGranted`, `DuplicateGrant`,
     /// `BackendNotFound`, `PlatformBackend`, `SharedIsolationNotAccepted`
-    /// (the operator's `GrantRefusal` reasons), or `GrantRevoked` when it
+    /// (the platform's `GrantRefusal` reasons), or `GrantRevoked` when it
     /// gave none.
     pub read_only_reason_code: Option<String>,
 
-    /// True when the operator has marked the bucket as Ready in `.status`.
+    /// True when the platform has marked the bucket as Ready in `.status`.
     pub ready: bool,
 
     /// The `Ready` condition's reason (`BucketProvisioned`, `NotGranted`,
     /// `Conflict`, `BackendNotReady`, ...), so a caller can tell a refused
     /// bucket from one still provisioning.
     pub ready_reason: Option<String>,
+
+    /// Bytes the bucket holds on its backend, unfinished multipart uploads
+    /// and noncurrent versions included, as the platform's usage sweep last
+    /// read it (every 15 minutes). Absent until the bucket has a reading less
+    /// than an hour old.
+    pub size_bytes: Option<i64>,
 
     pub source: Option<ResourceOrigin>,
 
@@ -54,11 +65,11 @@ pub struct HfBucketView {
 
     /// The zone's display name, from the backend catalogue — present even
     /// while the zone is not granted (and so absent from the zone list).
-    /// `None` when no backend serves the zone any more.
+    /// Absent when no backend serves the zone any more.
     pub zone_name: Option<String>,
 
     /// The zone backend's free-form tier label (`spec.tier`), from the same
-    /// catalogue; `None` when it has none or no backend serves the zone.
+    /// catalogue; absent when it has none or no backend serves the zone.
     pub zone_tier: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -81,11 +92,14 @@ impl HfBucketView {
             harbor_name: harbor_name.into(),
             name: name.into(),
             namespace: namespace.into(),
+            object_count: None,
+            quota_gb: None,
             read_only: None,
             read_only_reason: None,
             read_only_reason_code: None,
             ready,
             ready_reason: None,
+            size_bytes: None,
             source: None,
             status_message: None,
             tags: None,
@@ -105,17 +119,20 @@ impl crate::models::codec::Decode for HfBucketView {
         let field_2 = fields.required("harbor_name")?;
         let field_3 = fields.required("name")?;
         let field_4 = fields.required("namespace")?;
-        let field_5 = fields.optional("read_only")?;
-        let field_6 = fields.optional("read_only_reason")?;
-        let field_7 = fields.optional("read_only_reason_code")?;
-        let field_8 = fields.required("ready")?;
-        let field_9 = fields.optional("ready_reason")?;
-        let field_10 = fields.optional("source")?;
-        let field_11 = fields.optional("status_message")?;
-        let field_12 = fields.optional("tags")?;
-        let field_13 = fields.required("zone_id")?;
-        let field_14 = fields.optional("zone_name")?;
-        let field_15 = fields.optional("zone_tier")?;
+        let field_5 = fields.optional("object_count")?;
+        let field_6 = fields.optional("quota_gb")?;
+        let field_7 = fields.optional("read_only")?;
+        let field_8 = fields.optional("read_only_reason")?;
+        let field_9 = fields.optional("read_only_reason_code")?;
+        let field_10 = fields.required("ready")?;
+        let field_11 = fields.optional("ready_reason")?;
+        let field_12 = fields.optional("size_bytes")?;
+        let field_13 = fields.optional("source")?;
+        let field_14 = fields.optional("status_message")?;
+        let field_15 = fields.optional("tags")?;
+        let field_16 = fields.required("zone_id")?;
+        let field_17 = fields.optional("zone_name")?;
+        let field_18 = fields.optional("zone_tier")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
@@ -123,17 +140,20 @@ impl crate::models::codec::Decode for HfBucketView {
             harbor_name: field_2,
             name: field_3,
             namespace: field_4,
-            read_only: field_5,
-            read_only_reason: field_6,
-            read_only_reason_code: field_7,
-            ready: field_8,
-            ready_reason: field_9,
-            source: field_10,
-            status_message: field_11,
-            tags: field_12,
-            zone_id: field_13,
-            zone_name: field_14,
-            zone_tier: field_15,
+            object_count: field_5,
+            quota_gb: field_6,
+            read_only: field_7,
+            read_only_reason: field_8,
+            read_only_reason_code: field_9,
+            ready: field_10,
+            ready_reason: field_11,
+            size_bytes: field_12,
+            source: field_13,
+            status_message: field_14,
+            tags: field_15,
+            zone_id: field_16,
+            zone_name: field_17,
+            zone_tier: field_18,
             extra: rest,
         })
     }
@@ -149,11 +169,14 @@ impl crate::models::codec::Encode for HfBucketView {
         out.put("harbor_name", &self.harbor_name)?;
         out.put("name", &self.name)?;
         out.put("namespace", &self.namespace)?;
+        crate::models::codec::put_some(out, "object_count", &self.object_count)?;
+        crate::models::codec::put_some(out, "quota_gb", &self.quota_gb)?;
         crate::models::codec::put_some(out, "read_only", &self.read_only)?;
         crate::models::codec::put_some(out, "read_only_reason", &self.read_only_reason)?;
         crate::models::codec::put_some(out, "read_only_reason_code", &self.read_only_reason_code)?;
         out.put("ready", &self.ready)?;
         crate::models::codec::put_some(out, "ready_reason", &self.ready_reason)?;
+        crate::models::codec::put_some(out, "size_bytes", &self.size_bytes)?;
         crate::models::codec::put_some(out, "source", &self.source)?;
         crate::models::codec::put_some(out, "status_message", &self.status_message)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;

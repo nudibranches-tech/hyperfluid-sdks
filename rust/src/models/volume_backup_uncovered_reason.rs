@@ -4,7 +4,7 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// Why a volume is not backed up, in the tenant's terms: every reason the platform has to fix
-/// is `PausedByPlatform`, so no operator detail (classes, repositories) leaks.
+/// is `PausedByPlatform`.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum VolumeBackupUncoveredReason {

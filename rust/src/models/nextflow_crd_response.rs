@@ -7,8 +7,7 @@ use super::{
     nextflow_task_quota_request::NextflowTaskQuotaRequest,
 };
 
-/// The live `Nextflow` CRD spec (source of truth in K8s) plus the
-/// operator-owned `status`.
+/// The live configuration of a Nextflow environment, with its runtime `status`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct NextflowCrdResponse {

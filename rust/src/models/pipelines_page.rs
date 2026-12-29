@@ -2,9 +2,6 @@
 use super::pipeline_response_data::PipelineResponseData;
 
 /// One page of `GET /organizations/{organization_id}/pipelines`.
-///
-/// Shape mirrors `ManagedPostgresqlBackupsPage` (`data`/`total`/`page`/`limit`) —
-/// same pagination contract, different resource.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct PipelinesPage {

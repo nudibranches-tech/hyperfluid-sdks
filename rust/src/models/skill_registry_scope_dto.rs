@@ -3,9 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Where a registry comes from. Same two values as the CRD's
-/// `WorkstationSkillRegistryScope`, re-declared here because the CRD type is a
-/// `schemars` type and the API surface is a `utoipa` one.
+/// Where a registry comes from.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum SkillRegistryScopeDto {

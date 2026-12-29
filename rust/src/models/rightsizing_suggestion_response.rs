@@ -1,10 +1,9 @@
 // this file is @generated
 use super::{resource_tier::ResourceTier, rightsizing_direction::RightsizingDirection};
 
-/// The CPU rightsizing suggestion for one app (#3635 measures it, #3636
-/// surfaces it). `None` on `ContainerAppCrdSpecResponse` when this app has
-/// never been measured, has fewer than 48h of history, or
-/// `resource_mode != Advisory` — see [`classify_rightsizing`].
+/// The CPU rightsizing suggestion for one app. Absent when
+/// this app has never been measured, has fewer than 48h of history, or when its `resource_mode` is
+/// not `Advisory`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct RightsizingSuggestionResponse {
@@ -16,25 +15,21 @@ pub struct RightsizingSuggestionResponse {
     /// changed) live `entitlement_cpu_millis` above.
     pub entitlement_cpu_millis_at_measurement: i32,
 
-    /// When the #3635 job last measured this app.
+    /// When this app was last measured.
     pub measured_at: chrono::DateTime<chrono::Utc>,
 
-    /// p95 CPU usage over the trailing 7 days, millicores. `None` when the
+    /// p95 CPU usage over the trailing 7 days, millicores. Absent when the
     /// job ran but the query returned no series.
     pub p95_cpu_millis: Option<f64>,
 
     pub recommended_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    /// The #3635 policy's last recommended `reserved_vcpu_millis`. `None`
-    /// until 48h of history has cleared the guard for this app.
+    /// The last recommended CPU reservation, in millicores. Absent until there are 48h of history
+    /// for this app.
     pub recommended_reserved_cpu_millis: Option<i32>,
 
-    /// The guaranteed reservation the measurement was classified against —
-    /// `ResourceTier::cpu_request_millis` for the tier matching
-    /// `entitlement_cpu_millis_at_measurement`, under this deployment's
-    /// `CaasTierConfig`. What the under-sized banner's "guaranteed only …"
-    /// figure is. `None` when `direction` is `None` (nothing was classified,
-    /// so there is nothing this number would explain).
+    /// The guaranteed CPU reservation the measurement was compared with, in millicores. Absent when
+    /// `direction` is absent.
     pub reservation_cpu_millis_at_measurement: Option<i32>,
 
     pub suggested_tier: Option<ResourceTier>,

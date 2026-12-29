@@ -16,7 +16,7 @@ pub struct DesignView {
 
     pub design_system: Option<DesignSystemFact>,
 
-    /// Pages the last crawl of the app found (Describe what's built); `None`: never crawled.
+    /// Pages the last crawl of the app found (Describe what's built); absent: never crawled.
     pub discovered_pages: Option<i32>,
 
     pub features: Vec<DesignFeature>,

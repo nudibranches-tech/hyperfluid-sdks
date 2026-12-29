@@ -21,7 +21,7 @@ pub struct VolumeBackendView {
     /// The backend is the `default` below.
     pub is_default: bool,
 
-    /// The operator declared the backend `Ready`. A backend that is not is
+    /// The platform declared the backend `Ready`. A backend that is not is
     /// listed, but a create naming it is refused.
     pub ready: bool,
 

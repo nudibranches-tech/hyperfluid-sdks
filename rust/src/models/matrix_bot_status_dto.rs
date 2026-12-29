@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{matrix_bot_phase::MatrixBotPhase, matrix_bot_room_dto::MatrixBotRoomDto};
 
-/// What the operator reports about the bot's notifier, read live from its custom resource.
+/// What the platform reports about the bot's notifier, read live from its custom resource.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct MatrixBotStatusDto {

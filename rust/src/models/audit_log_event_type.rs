@@ -41,9 +41,13 @@ pub enum AuditLogEventType {
     NetworkEdgeRestored,
     VolumeLifecycle,
     VirtualMachineChange,
+    ArchiveTransfer,
+    BucketObjectsCopy,
+    BucketObjectsMove,
     PortForward,
     PlatformUplinkEvent,
     ServiceAccountCredentialsIssued,
+    KafkaDataPlane,
     RedTeamRepositoryRegistered,
     RedTeamRunRequested,
     RedTeamRunCancelled,
@@ -72,9 +76,16 @@ pub enum AuditLogEventType {
     SftpAccountUpdated,
     SftpKeyAdded,
     SftpKeyRevoked,
+    ManagedPostgresqlIdentityLoginEnrolled,
+    ManagedPostgresqlIdentityLoginUnenrolled,
+    ManagedPostgresqlIdentityRolePasswordCleared,
+    ManagedPostgresqlTemporaryPasswordIssued,
+    ManagedPostgresqlTemporaryPasswordRevoked,
     YggdrasilProcess,
     VirtualDesktopSession,
     VirtualDesktopTransport,
+    VirtualDesktopChannelRules,
+    VirtualDesktopChannel,
     AccessRequestCreated,
     AccessRequestApproved,
     AccessRequestApprovalInvalidated,
@@ -108,7 +119,20 @@ pub enum AuditLogEventType {
     ArgocdRevisionChanged,
     ArgocdApplicationDeleted,
     McpToolCall,
+    McpGatewayCall,
+    FederationPeerCall,
     SecurityRuleChanged,
+    CveRuleChanged,
+    WorkloadVulnerabilitiesExported,
+    McpServerChanged,
+    TagsRewrite,
+    EgressListChanged,
+    EgressItemReviewed,
+    EgressOrganizationListChanged,
+    EgressEnvironmentListChanged,
+    EgressOfferAccepted,
+    EgressEntryExpiring,
+    EgressEntryExpired,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -153,9 +177,13 @@ impl AuditLogEventType {
             Self::NetworkEdgeRestored => "network_edge_restored",
             Self::VolumeLifecycle => "volume_lifecycle",
             Self::VirtualMachineChange => "virtual_machine_change",
+            Self::ArchiveTransfer => "archive_transfer",
+            Self::BucketObjectsCopy => "bucket_objects_copy",
+            Self::BucketObjectsMove => "bucket_objects_move",
             Self::PortForward => "port_forward",
             Self::PlatformUplinkEvent => "platform_uplink_event",
             Self::ServiceAccountCredentialsIssued => "service_account_credentials_issued",
+            Self::KafkaDataPlane => "kafka_data_plane",
             Self::RedTeamRepositoryRegistered => "red_team_repository_registered",
             Self::RedTeamRunRequested => "red_team_run_requested",
             Self::RedTeamRunCancelled => "red_team_run_cancelled",
@@ -184,9 +212,26 @@ impl AuditLogEventType {
             Self::SftpAccountUpdated => "sftp_account_updated",
             Self::SftpKeyAdded => "sftp_key_added",
             Self::SftpKeyRevoked => "sftp_key_revoked",
+            Self::ManagedPostgresqlIdentityLoginEnrolled => {
+                "managed_postgresql_identity_login_enrolled"
+            }
+            Self::ManagedPostgresqlIdentityLoginUnenrolled => {
+                "managed_postgresql_identity_login_unenrolled"
+            }
+            Self::ManagedPostgresqlIdentityRolePasswordCleared => {
+                "managed_postgresql_identity_role_password_cleared"
+            }
+            Self::ManagedPostgresqlTemporaryPasswordIssued => {
+                "managed_postgresql_temporary_password_issued"
+            }
+            Self::ManagedPostgresqlTemporaryPasswordRevoked => {
+                "managed_postgresql_temporary_password_revoked"
+            }
             Self::YggdrasilProcess => "yggdrasil_process",
             Self::VirtualDesktopSession => "virtual_desktop_session",
             Self::VirtualDesktopTransport => "virtual_desktop_transport",
+            Self::VirtualDesktopChannelRules => "virtual_desktop_channel_rules",
+            Self::VirtualDesktopChannel => "virtual_desktop_channel",
             Self::AccessRequestCreated => "access_request_created",
             Self::AccessRequestApproved => "access_request_approved",
             Self::AccessRequestApprovalInvalidated => "access_request_approval_invalidated",
@@ -220,7 +265,20 @@ impl AuditLogEventType {
             Self::ArgocdRevisionChanged => "argocd_revision_changed",
             Self::ArgocdApplicationDeleted => "argocd_application_deleted",
             Self::McpToolCall => "mcp_tool_call",
+            Self::McpGatewayCall => "mcp_gateway_call",
+            Self::FederationPeerCall => "federation_peer_call",
             Self::SecurityRuleChanged => "security_rule_changed",
+            Self::CveRuleChanged => "cve_rule_changed",
+            Self::WorkloadVulnerabilitiesExported => "workload_vulnerabilities_exported",
+            Self::McpServerChanged => "mcp_server_changed",
+            Self::TagsRewrite => "tags_rewrite",
+            Self::EgressListChanged => "egress_list_changed",
+            Self::EgressItemReviewed => "egress_item_reviewed",
+            Self::EgressOrganizationListChanged => "egress_organization_list_changed",
+            Self::EgressEnvironmentListChanged => "egress_environment_list_changed",
+            Self::EgressOfferAccepted => "egress_offer_accepted",
+            Self::EgressEntryExpiring => "egress_entry_expiring",
+            Self::EgressEntryExpired => "egress_entry_expired",
             Self::Unknown(value) => value,
         }
     }
@@ -264,9 +322,13 @@ impl From<&str> for AuditLogEventType {
             "network_edge_restored" => Self::NetworkEdgeRestored,
             "volume_lifecycle" => Self::VolumeLifecycle,
             "virtual_machine_change" => Self::VirtualMachineChange,
+            "archive_transfer" => Self::ArchiveTransfer,
+            "bucket_objects_copy" => Self::BucketObjectsCopy,
+            "bucket_objects_move" => Self::BucketObjectsMove,
             "port_forward" => Self::PortForward,
             "platform_uplink_event" => Self::PlatformUplinkEvent,
             "service_account_credentials_issued" => Self::ServiceAccountCredentialsIssued,
+            "kafka_data_plane" => Self::KafkaDataPlane,
             "red_team_repository_registered" => Self::RedTeamRepositoryRegistered,
             "red_team_run_requested" => Self::RedTeamRunRequested,
             "red_team_run_cancelled" => Self::RedTeamRunCancelled,
@@ -295,9 +357,26 @@ impl From<&str> for AuditLogEventType {
             "sftp_account_updated" => Self::SftpAccountUpdated,
             "sftp_key_added" => Self::SftpKeyAdded,
             "sftp_key_revoked" => Self::SftpKeyRevoked,
+            "managed_postgresql_identity_login_enrolled" => {
+                Self::ManagedPostgresqlIdentityLoginEnrolled
+            }
+            "managed_postgresql_identity_login_unenrolled" => {
+                Self::ManagedPostgresqlIdentityLoginUnenrolled
+            }
+            "managed_postgresql_identity_role_password_cleared" => {
+                Self::ManagedPostgresqlIdentityRolePasswordCleared
+            }
+            "managed_postgresql_temporary_password_issued" => {
+                Self::ManagedPostgresqlTemporaryPasswordIssued
+            }
+            "managed_postgresql_temporary_password_revoked" => {
+                Self::ManagedPostgresqlTemporaryPasswordRevoked
+            }
             "yggdrasil_process" => Self::YggdrasilProcess,
             "virtual_desktop_session" => Self::VirtualDesktopSession,
             "virtual_desktop_transport" => Self::VirtualDesktopTransport,
+            "virtual_desktop_channel_rules" => Self::VirtualDesktopChannelRules,
+            "virtual_desktop_channel" => Self::VirtualDesktopChannel,
             "access_request_created" => Self::AccessRequestCreated,
             "access_request_approved" => Self::AccessRequestApproved,
             "access_request_approval_invalidated" => Self::AccessRequestApprovalInvalidated,
@@ -331,7 +410,20 @@ impl From<&str> for AuditLogEventType {
             "argocd_revision_changed" => Self::ArgocdRevisionChanged,
             "argocd_application_deleted" => Self::ArgocdApplicationDeleted,
             "mcp_tool_call" => Self::McpToolCall,
+            "mcp_gateway_call" => Self::McpGatewayCall,
+            "federation_peer_call" => Self::FederationPeerCall,
             "security_rule_changed" => Self::SecurityRuleChanged,
+            "cve_rule_changed" => Self::CveRuleChanged,
+            "workload_vulnerabilities_exported" => Self::WorkloadVulnerabilitiesExported,
+            "mcp_server_changed" => Self::McpServerChanged,
+            "tags_rewrite" => Self::TagsRewrite,
+            "egress_list_changed" => Self::EgressListChanged,
+            "egress_item_reviewed" => Self::EgressItemReviewed,
+            "egress_organization_list_changed" => Self::EgressOrganizationListChanged,
+            "egress_environment_list_changed" => Self::EgressEnvironmentListChanged,
+            "egress_offer_accepted" => Self::EgressOfferAccepted,
+            "egress_entry_expiring" => Self::EgressEntryExpiring,
+            "egress_entry_expired" => Self::EgressEntryExpired,
             other => Self::Unknown(other.to_owned()),
         }
     }

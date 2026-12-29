@@ -2,8 +2,7 @@
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchHarborStorageBindingRequest {
-    /// New per-tenant storage quota in GB. Enforced by RGW on the tenant
-    /// owner. Omit to leave the quota unchanged.
+    /// New per-tenant storage quota in GB. Omit to leave the quota unchanged.
     pub quota_gb: Option<Option<i32>>,
 
     /// Properties this version of the SDK does not know, sent back as received.

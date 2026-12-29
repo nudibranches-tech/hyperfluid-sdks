@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// Audit payload for a Helm Conversion repository registration (ADR-0072).
+/// Audit payload for a Helm Conversion repository registration.
 /// The actor is the enclosing request's `oauth_id`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

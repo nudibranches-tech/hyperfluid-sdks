@@ -2,9 +2,6 @@
 use super::virtual_machine_image_catalog_image::VirtualMachineImageCatalogImage;
 
 /// An image source and the images it offers.
-///
-/// Carries no endpoint, bucket or credential: where the platform keeps its
-/// images is not a tenant's business.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct VirtualMachineImageCatalogSource {

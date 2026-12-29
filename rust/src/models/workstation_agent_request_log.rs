@@ -2,11 +2,6 @@
 use super::agent_request_kind::AgentRequestKind;
 
 /// Audit payload for a request made of the agent inside a dev workstation.
-///
-/// The prompt is stored verbatim. Unlike terminal input there is no echo to
-/// correlate and no password prompt to protect against: this text was typed
-/// into a chat box and sent to a third-party model, so recording it discloses
-/// nothing to the organization that the model provider was not already given.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct WorkstationAgentRequestLog {
@@ -18,7 +13,7 @@ pub struct WorkstationAgentRequestLog {
     /// would dwarf everything else in the table.
     pub attachment_count: i32,
 
-    /// What the user asked, truncated to [`MAX_RECORDED_PROMPT_CHARS`].
+    /// What the user asked, truncated to 8000 characters.
     pub content: String,
 
     pub content_truncated: bool,
@@ -32,7 +27,7 @@ pub struct WorkstationAgentRequestLog {
     /// `event->'data'->>'resource_id'` filter reaches these rows.
     pub resource_id: String,
 
-    /// opencode session the turn belongs to. `None` for a request that is not
+    /// opencode session the turn belongs to. Absent for a request that is not
     /// session-scoped.
     pub session_id: Option<String>,
 

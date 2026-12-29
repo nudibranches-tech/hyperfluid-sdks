@@ -6,7 +6,7 @@ use super::change_ref::ChangeRef;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct StyleApplied {
-    /// The Build queued for the Change's head; `None` for an open Change that already had one.
+    /// The Build queued for the Change's head; absent for an open Change that already had one.
     pub build_id: Option<uuid::Uuid>,
 
     pub change: ChangeRef,

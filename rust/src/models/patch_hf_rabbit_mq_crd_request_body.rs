@@ -1,12 +1,15 @@
 // this file is @generated
 use super::{
     rabbit_mq_plugin::RabbitMqPlugin, resource_requirements_spec::ResourceRequirementsSpec,
+    workload_egress::WorkloadEgress,
 };
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchHfRabbitMqCrdRequestBody {
-    /// Optional description (DB-only, not in CRD).
+    /// Optional description.
     pub description: Option<Option<String>>,
+
+    pub egress: Option<Option<WorkloadEgress>>,
 
     /// RabbitMQ container image.
     pub image: Option<Option<String>>,
@@ -24,7 +27,7 @@ pub struct PatchHfRabbitMqCrdRequestBody {
     /// rejected with a 400.
     pub storage: Option<Option<String>>,
 
-    /// User-defined tags (DB-only, not in CRD).
+    /// User-defined tags.
     pub tags: Option<Option<Vec<String>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -37,6 +40,7 @@ impl PatchHfRabbitMqCrdRequestBody {
     pub fn new() -> Self {
         Self {
             description: None,
+            egress: None,
             image: None,
             plugins: None,
             replicas: None,
@@ -58,6 +62,20 @@ impl PatchHfRabbitMqCrdRequestBody {
     #[must_use]
     pub fn clear_description(mut self) -> Self {
         self.description = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -150,21 +168,23 @@ impl crate::models::codec::Decode for PatchHfRabbitMqCrdRequestBody {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.nullable("description")?;
-        let field_1 = fields.nullable("image")?;
-        let field_2 = fields.nullable("plugins")?;
-        let field_3 = fields.nullable("replicas")?;
-        let field_4 = fields.nullable("resources")?;
-        let field_5 = fields.nullable("storage")?;
-        let field_6 = fields.nullable("tags")?;
+        let field_1 = fields.nullable("egress")?;
+        let field_2 = fields.nullable("image")?;
+        let field_3 = fields.nullable("plugins")?;
+        let field_4 = fields.nullable("replicas")?;
+        let field_5 = fields.nullable("resources")?;
+        let field_6 = fields.nullable("storage")?;
+        let field_7 = fields.nullable("tags")?;
         let rest = fields.rest()?;
         Ok(Self {
             description: field_0,
-            image: field_1,
-            plugins: field_2,
-            replicas: field_3,
-            resources: field_4,
-            storage: field_5,
-            tags: field_6,
+            egress: field_1,
+            image: field_2,
+            plugins: field_3,
+            replicas: field_4,
+            resources: field_5,
+            storage: field_6,
+            tags: field_7,
             extra: rest,
         })
     }
@@ -176,6 +196,7 @@ impl crate::models::codec::Encode for PatchHfRabbitMqCrdRequestBody {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "image", &self.image)?;
         crate::models::codec::put_some(out, "plugins", &self.plugins)?;
         crate::models::codec::put_some(out, "replicas", &self.replicas)?;

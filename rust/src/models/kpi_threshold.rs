@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// A colored KPI threshold (issue #2959): when the stat value crosses `at`,
+/// A colored KPI threshold: when the stat value crosses `at`,
 /// render it in `color`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct KpiThreshold {

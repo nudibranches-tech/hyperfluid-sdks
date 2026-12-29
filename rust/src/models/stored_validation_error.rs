@@ -1,7 +1,7 @@
 // this file is @generated
 use super::rule_id::RuleId;
 
-/// The stored and served form of a [`ValidationError`] (the run row's
+/// The stored and served form of a `ValidationError` (the run row's
 /// `validation_errors`): the same two strings, readable back.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

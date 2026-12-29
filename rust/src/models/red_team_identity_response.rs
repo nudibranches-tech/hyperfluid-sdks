@@ -8,7 +8,7 @@ use super::{
 pub struct RedTeamIdentityResponse {
     /// The latest complete, unscoped tracked run of the repository did not
     /// report this finding. Absence is never "fixed": only a member closes a
-    /// finding (D9).
+    /// finding.
     pub absent_from_last_complete_run: bool,
 
     pub accepted_until: Option<chrono::DateTime<chrono::Utc>>,

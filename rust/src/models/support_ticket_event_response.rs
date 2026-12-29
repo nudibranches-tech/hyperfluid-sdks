@@ -2,13 +2,6 @@
 use super::message_author_kind::MessageAuthorKind;
 
 /// One timeline entry.
-///
-/// On the tenant plane `actor_display` has already been redacted to a generic
-/// label for a platform actor, and assignment rows are absent entirely — both
-/// in SQL, by `list_events_for_tenant`. Which member of the platform team
-/// acted is internal routing, exactly as it is on [`SupportTicketResponse`];
-/// the timeline is the one surface where that could otherwise leak, because
-/// `PlatformAdminIdentity::actor()` is an email address.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct SupportTicketEventResponse {

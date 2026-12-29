@@ -3,9 +3,7 @@ use super::{
     scan_status::ScanStatus, scan_trigger::ScanTrigger, vulnerability_counts::VulnerabilityCounts,
 };
 
-/// A persisted image scan — one row per `(registry_id, digest)`. The `report`
-/// is the full Trivy JSON; the read-views and the API surface only the summary
-/// projection ([`ScanSummary`]).
+/// A persisted image scan — one row per `(registry_id, digest)`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ImageScan {
@@ -21,7 +19,7 @@ pub struct ImageScan {
 
     pub registry_id: uuid::Uuid,
 
-    /// Full Trivy JSON report; `None` until published / on failure.
+    /// Full JSON report of the last scan that succeeded; absent until one does.
     pub report: Option<serde_json::Value>,
 
     pub repository: String,
@@ -31,7 +29,7 @@ pub struct ImageScan {
     pub scanner_version: Option<String>,
 
     /// Most severe non-empty bucket as the canonical UPPERCASE token
-    /// (`CRITICAL`/`HIGH`/…); `None` when clean or not yet scanned.
+    /// (`CRITICAL`/`HIGH`/…); absent when clean or not yet scanned.
     pub severity_max: Option<String>,
 
     pub status: ScanStatus,

@@ -1,20 +1,15 @@
 // this file is @generated
 use super::action_parameter::ActionParameter;
 
-/// `api_name` and `object_type_id` are deliberately absent — like
-/// [`ObjectType::api_name`] and a link's endpoints, they are the action's
-/// structural identity; retargeting is modelled as delete+recreate.
-///
-/// PATCH semantics are COALESCE-based: an absent/`null` field is left
-/// unchanged, and the nullable `description` cannot be cleared back to
-/// `NULL` via PATCH (`parameters` is not nullable — send `[]` to empty it).
+/// Update of an action type. `api_name` and `object_type_id` cannot change: delete the action type
+/// and create another.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateActionTypeRequest {
     pub description: Option<Option<String>>,
 
     pub display_name: Option<Option<String>>,
 
-    /// One of [`ACTION_OPERATIONS`] when present (validated by the service).
+    /// `create`, `modify` or `delete`, when present.
     pub operation: Option<Option<String>>,
 
     pub parameters: Option<Option<Vec<ActionParameter>>>,

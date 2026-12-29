@@ -7,7 +7,7 @@ pub struct CreateSkillRequest {
     /// Markdown body, without YAML front matter.
     pub content: String,
 
-    /// One-line summary. The operator puts it in the rendered front matter, so
+    /// One-line summary. The platform puts it in the rendered front matter, so
     /// it is what an agent reads when deciding whether to load the skill.
     pub description: Option<Option<String>>,
 

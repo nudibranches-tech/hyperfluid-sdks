@@ -1,7 +1,7 @@
 // this file is @generated
 use super::foreign_connection_reachability::ForeignConnectionReachability;
 
-/// One foreign row: exactly what the operator publishes (D8), plus the verdict.
+/// One foreign row: exactly what the platform publishes, plus the verdict.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ForeignAirflowConnectionResponse {

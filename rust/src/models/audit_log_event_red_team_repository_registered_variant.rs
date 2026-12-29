@@ -1,7 +1,7 @@
 // this file is @generated
 use super::red_team_repository_registered_log::RedTeamRepositoryRegisteredLog;
 
-/// A repository was registered for Red Team audits (ADR-0066), with the
+/// A repository was registered for Red Team audits, with the
 /// registrant's attestation that the organization may audit it. Ids and
 /// the tracked ref only.
 #[derive(Clone, Debug, PartialEq)]

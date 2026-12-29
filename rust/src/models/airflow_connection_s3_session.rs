@@ -1,10 +1,6 @@
 // this file is @generated
 
 /// A short-lived object-store credential for one bucket connection.
-///
-/// `endpoint` is the IN-CLUSTER gateway address: a session authenticates at the
-/// gateway that minted it and nowhere else, and the only caller of this route
-/// runs inside the cluster.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AirflowConnectionS3Session {
@@ -14,8 +10,8 @@ pub struct AirflowConnectionS3Session {
 
     pub expires_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    /// SigV4 signs over the region: ours is the RGW zonegroup `api_name`
-    /// (`default`), not `us-east-1`.
+    /// Region to sign the requests for: `default`, not `us-east-1`. Any other value fails the
+    /// signature check.
     pub region: String,
 
     pub secret_access_key: String,

@@ -26,7 +26,7 @@ pub struct DraftCapability {
 
     pub rules: Option<Vec<YggRule>>,
 
-    /// The pages of the feature, with their states (ADR-0060 D14).
+    /// The pages of the feature, with their states.
     pub screens: Option<Vec<Screen>>,
 
     pub slug: String,

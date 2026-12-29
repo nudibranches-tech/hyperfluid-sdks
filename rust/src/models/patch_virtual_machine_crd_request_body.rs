@@ -5,25 +5,26 @@ use super::{
     virtual_machine_media_dto::VirtualMachineMediaDto,
     virtual_machine_port_dto::VirtualMachinePortDto,
     virtual_machine_resources_patch::VirtualMachineResourcesPatch,
-    volume_backup_input::VolumeBackupInput,
+    volume_backup_input::VolumeBackupInput, workload_egress::WorkloadEgress,
 };
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchVirtualMachineCrdRequestBody {
     pub boot_disk: Option<Option<VirtualMachineBootDiskPatch>>,
 
-    /// The boot order, replacing the spec's (ADR-0079 D6): `rootDisk`,
+    /// The boot order, replacing the spec's: `rootDisk`,
     /// `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It
     /// sets the boot precedence: boot-layout devices it leaves out still boot
     /// after it, in the built-in order. Staged. `[]` returns to the built-in
     /// order; absent leaves it untouched.
     pub boot_order: Option<Option<Vec<String>>>,
 
-    /// Optional description (DB-only, not stored in CRD).
+    /// Optional description.
     pub description: Option<Option<String>>,
 
-    /// The ISO images attached as CD-ROMs (at most 2), replacing the spec's
-    /// (ADR-0079 D6). Staged: applied at the next restart or start, each
+    pub egress: Option<Option<WorkloadEgress>>,
+
+    /// The ISO images attached as CD-ROMs (at most 2), replacing the spec's. Staged: applied at the next restart or start, each
     /// imported as soon as it is staged. `[]` removes them all; absent leaves
     /// them untouched. Images come from the media catalogue
     /// (`GET …/virtual-machines/{instance_id}/media-catalog`).
@@ -37,8 +38,7 @@ pub struct PatchVirtualMachineCrdRequestBody {
 
     pub placement: Option<Option<PlacementEditDto>>,
 
-    /// Turn port forwarding on (`true`) or off (`false`) for this VM
-    /// (ADR-0062). Absent leaves it untouched. `true` is refused with 403
+    /// Turn port forwarding on (`true`) or off (`false`) for this VM. Absent leaves it untouched. `true` is refused with 403
     /// `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
     pub port_forward: Option<Option<bool>>,
 
@@ -51,7 +51,7 @@ pub struct PatchVirtualMachineCrdRequestBody {
     /// Set to `true` to start the VM, `false` to stop it.
     pub running: Option<Option<bool>>,
 
-    /// User-defined tags (DB-only, not stored in CRD).
+    /// User-defined tags.
     pub tags: Option<Option<Vec<String>>>,
 
     pub volume_backup: Option<Option<VolumeBackupInput>>,
@@ -68,6 +68,7 @@ impl PatchVirtualMachineCrdRequestBody {
             boot_disk: None,
             boot_order: None,
             description: None,
+            egress: None,
             media: None,
             network_ports: None,
             placement: None,
@@ -120,6 +121,20 @@ impl PatchVirtualMachineCrdRequestBody {
     #[must_use]
     pub fn clear_description(mut self) -> Self {
         self.description = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -256,29 +271,31 @@ impl crate::models::codec::Decode for PatchVirtualMachineCrdRequestBody {
         let field_0 = fields.nullable("boot_disk")?;
         let field_1 = fields.nullable("boot_order")?;
         let field_2 = fields.nullable("description")?;
-        let field_3 = fields.nullable("media")?;
-        let field_4 = fields.nullable("network_ports")?;
-        let field_5 = fields.nullable("placement")?;
-        let field_6 = fields.nullable("port_forward")?;
-        let field_7 = fields.nullable("remove_install_media")?;
-        let field_8 = fields.nullable("resources")?;
-        let field_9 = fields.nullable("running")?;
-        let field_10 = fields.nullable("tags")?;
-        let field_11 = fields.nullable("volume_backup")?;
+        let field_3 = fields.nullable("egress")?;
+        let field_4 = fields.nullable("media")?;
+        let field_5 = fields.nullable("network_ports")?;
+        let field_6 = fields.nullable("placement")?;
+        let field_7 = fields.nullable("port_forward")?;
+        let field_8 = fields.nullable("remove_install_media")?;
+        let field_9 = fields.nullable("resources")?;
+        let field_10 = fields.nullable("running")?;
+        let field_11 = fields.nullable("tags")?;
+        let field_12 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             boot_disk: field_0,
             boot_order: field_1,
             description: field_2,
-            media: field_3,
-            network_ports: field_4,
-            placement: field_5,
-            port_forward: field_6,
-            remove_install_media: field_7,
-            resources: field_8,
-            running: field_9,
-            tags: field_10,
-            volume_backup: field_11,
+            egress: field_3,
+            media: field_4,
+            network_ports: field_5,
+            placement: field_6,
+            port_forward: field_7,
+            remove_install_media: field_8,
+            resources: field_9,
+            running: field_10,
+            tags: field_11,
+            volume_backup: field_12,
             extra: rest,
         })
     }
@@ -292,6 +309,7 @@ impl crate::models::codec::Encode for PatchVirtualMachineCrdRequestBody {
         crate::models::codec::put_some(out, "boot_disk", &self.boot_disk)?;
         crate::models::codec::put_some(out, "boot_order", &self.boot_order)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "media", &self.media)?;
         crate::models::codec::put_some(out, "network_ports", &self.network_ports)?;
         crate::models::codec::put_some(out, "placement", &self.placement)?;

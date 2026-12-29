@@ -8,9 +8,8 @@ use super::{
 };
 use crate::models::codec;
 
-/// Who "owns" a CRD from the console's point of view — derived purely
-/// from metadata markers, never from the CRD's spec. Useful to explain to
-/// the user what will happen when they delete it.
+/// Where the declaration of a table or a schema comes from, as far as the console can tell. It
+/// explains what deleting it will do.
 ///
 /// Variants are told apart by `kind`.
 #[derive(Clone, Debug, PartialEq)]

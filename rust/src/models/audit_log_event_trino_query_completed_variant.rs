@@ -1,9 +1,7 @@
 // this file is @generated
 use super::trino_query_completed_log::TrinoQueryCompletedLog;
 
-/// A Trino query completed — the SQL + outcome trace root beyond OPA
-/// (ADR-0040 roadmap item 4), from the coordinator's built-in HTTP event
-/// listener.
+/// A Trino query completed: its SQL and its outcome.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventTrinoQueryCompletedVariant {

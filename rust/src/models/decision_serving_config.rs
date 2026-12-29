@@ -1,8 +1,8 @@
 // this file is @generated
 use super::{decision_runner::DecisionRunner, decision_surface::DecisionSurface};
 
-/// Decision-specific serving options. Every field is an explicit override:
-/// absent means "the platform resolves it at reconcile".
+/// Decision-specific serving options. Every field is an explicit override: an absent one takes the
+/// platform default.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct DecisionServingConfig {
     pub runner: Option<DecisionRunner>,

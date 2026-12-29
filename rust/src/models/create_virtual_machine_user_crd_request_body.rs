@@ -9,7 +9,7 @@ pub struct CreateVirtualMachineUserCrdRequestBody {
     /// the account.
     pub ssh_public_key_secret_name: Option<Option<String>>,
 
-    /// User-defined tags (DB-only).
+    /// User-defined tags, under the platform tag rule.
     pub tags: Option<Vec<String>>,
 
     /// Guest OS account name. Lowercase letters, digits, hyphens, underscores.

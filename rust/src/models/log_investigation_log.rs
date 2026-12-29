@@ -20,7 +20,7 @@ pub struct LogInvestigationLog {
     /// `oauth_id` names them; the run's owner for a run-scoped action.
     pub owner_id: Option<String>,
 
-    /// `None` for a purge, which names no single run.
+    /// Absent for a purge, which names no single run.
     pub run_id: Option<uuid::Uuid>,
 
     /// `container_app`, `managed_postgresql`, `organization`.

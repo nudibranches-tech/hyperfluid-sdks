@@ -1,13 +1,16 @@
 // this file is @generated
 
-/// PATCH body for updating an app instance's DB-only metadata. Does NOT touch
-/// the CRD — use `PATCH .../crd` for spec changes (parameters).
+/// PATCH body for updating an app instance's display metadata. Use `PATCH .../crd` to change its
+/// parameters.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchAppInstanceRequestBody {
     /// Optional free-text description. Pass `null` to clear an existing description.
     pub description: Option<Option<String>>,
 
-    /// Replacement tag list. Pass an empty array to clear all tags.
+    /// Replacement tag list, under the platform tag rule: at most 20, none
+    /// blank, each at most 64 bytes, none reserved for the platform. A tag
+    /// already stored on the instance is accepted as it is. Pass an empty
+    /// array to clear all tags.
     pub tags: Option<Option<Vec<String>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.

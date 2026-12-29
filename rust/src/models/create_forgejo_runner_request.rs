@@ -1,21 +1,10 @@
 // this file is @generated
-use super::runner_flavor_dto::RunnerFlavorDto;
+use super::{runner_flavor_dto::RunnerFlavorDto, workload_egress::WorkloadEgress};
 
-/// Request body for creating a `ForgejoRunner` CR.
-///
-/// The forge coordinates (namespace, container-app label) are resolved
-/// automatically from `harbor_id` via `resolve_forge`; the caller never
-/// supplies them directly.
+/// Request body for creating a Forgejo runner.
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateForgejoRunnerRequest {
-    /// Names of this harbor's egress allow-lists (the same lists Dev
-    /// Workstations attach) whose FQDNs the runner may also reach.
-    pub allowlists: Option<Vec<String>>,
-
-    /// Extra FQDNs the runner's `CiliumNetworkPolicy` allows egress to,
-    /// beyond the mandatory set (in-cluster forge + console token endpoint).
-    /// Hostnames only (HTTPS/443), validated like a workstation's extra FQDNs.
-    pub extra_egress_fqdns: Option<Option<Vec<String>>>,
+    pub egress: Option<Option<WorkloadEgress>>,
 
     pub flavor: Option<Option<RunnerFlavorDto>>,
 
@@ -24,7 +13,7 @@ pub struct CreateForgejoRunnerRequest {
     /// tags the runner accepts.
     pub labels: Option<Option<Vec<String>>>,
 
-    /// CR name — must be a valid DNS-1123 label:
+    /// Runner name, a valid DNS-1123 label:
     /// lowercase alphanumeric characters and hyphens only, 1–63 chars,
     /// cannot start or end with a hyphen.
     pub name: String,
@@ -32,9 +21,8 @@ pub struct CreateForgejoRunnerRequest {
     /// Number of runner pod replicas. Defaults to 1.
     pub replicas: Option<Option<i32>>,
 
-    /// Runner container image. Defaults to the pinned Forgejo runner release
-    /// (`DEFAULT_RUNNER_IMAGE`). Override to pin a different tag or use a
-    /// custom image compatible with the Forgejo runner binary CLI.
+    /// Runner container image. Defaults to the pinned Forgejo runner release.
+    /// Override to pin a different tag or use a custom image compatible with the Forgejo runner binary CLI.
     pub runner_image: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -46,8 +34,7 @@ impl CreateForgejoRunnerRequest {
     #[must_use]
     pub fn new(name: impl Into<String>) -> Self {
         Self {
-            allowlists: None,
-            extra_egress_fqdns: None,
+            egress: None,
             flavor: None,
             labels: None,
             name: name.into(),
@@ -57,24 +44,17 @@ impl CreateForgejoRunnerRequest {
         }
     }
 
-    /// Sets `allowlists`.
+    /// Sets `egress`.
     #[must_use]
-    pub fn allowlists(mut self, allowlists: impl Into<Vec<String>>) -> Self {
-        self.allowlists = Some(allowlists.into());
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
         self
     }
 
-    /// Sets `extra_egress_fqdns`.
+    /// Sends `egress` as `null`, clearing it.
     #[must_use]
-    pub fn extra_egress_fqdns(mut self, extra_egress_fqdns: impl Into<Vec<String>>) -> Self {
-        self.extra_egress_fqdns = Some(Some(extra_egress_fqdns.into()));
-        self
-    }
-
-    /// Sends `extra_egress_fqdns` as `null`, clearing it.
-    #[must_use]
-    pub fn clear_extra_egress_fqdns(mut self) -> Self {
-        self.extra_egress_fqdns = Some(None);
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -138,22 +118,20 @@ impl CreateForgejoRunnerRequest {
 impl crate::models::codec::Decode for CreateForgejoRunnerRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.optional("allowlists")?;
-        let field_1 = fields.nullable("extra_egress_fqdns")?;
-        let field_2 = fields.nullable("flavor")?;
-        let field_3 = fields.nullable("labels")?;
-        let field_4 = fields.required("name")?;
-        let field_5 = fields.nullable("replicas")?;
-        let field_6 = fields.nullable("runner_image")?;
+        let field_0 = fields.nullable("egress")?;
+        let field_1 = fields.nullable("flavor")?;
+        let field_2 = fields.nullable("labels")?;
+        let field_3 = fields.required("name")?;
+        let field_4 = fields.nullable("replicas")?;
+        let field_5 = fields.nullable("runner_image")?;
         let rest = fields.rest()?;
         Ok(Self {
-            allowlists: field_0,
-            extra_egress_fqdns: field_1,
-            flavor: field_2,
-            labels: field_3,
-            name: field_4,
-            replicas: field_5,
-            runner_image: field_6,
+            egress: field_0,
+            flavor: field_1,
+            labels: field_2,
+            name: field_3,
+            replicas: field_4,
+            runner_image: field_5,
             extra: rest,
         })
     }
@@ -164,8 +142,7 @@ impl crate::models::codec::Encode for CreateForgejoRunnerRequest {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
-        crate::models::codec::put_some(out, "allowlists", &self.allowlists)?;
-        crate::models::codec::put_some(out, "extra_egress_fqdns", &self.extra_egress_fqdns)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "flavor", &self.flavor)?;
         crate::models::codec::put_some(out, "labels", &self.labels)?;
         out.put("name", &self.name)?;

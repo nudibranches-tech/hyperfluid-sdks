@@ -36,6 +36,13 @@ impl SecurityPolicies {
         self
     }
 
+    /// The inference rules API, with the options of this one.
+    #[must_use]
+    pub fn inference_rules(&self) -> super::SecurityPoliciesInferenceRules {
+        super::SecurityPoliciesInferenceRules::new(self.cfg.clone())
+            .with_options(self.options.clone())
+    }
+
     /// Effective security policies for the organization.
     ///
     /// `GET /api/v1/orgs/{organization_id}/security-policies`.

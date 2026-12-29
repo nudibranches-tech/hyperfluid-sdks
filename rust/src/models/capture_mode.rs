@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// What a capture renders: the Screens of the Spec, or the pages a crawl from `/` finds
-/// (Describe what's built, UX revision 9.8).
+/// What a capture renders: the Screens of the Spec, or the pages a crawl from `/` finds.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum CaptureMode {

@@ -27,8 +27,7 @@ pub struct CodeSessionResponse {
     /// The id of the session this one forks, while it is registered.
     pub forked_from: Option<uuid::Uuid>,
 
-    /// The console id. For an `unregistered` session, the CR's uid: no
-    /// per-session route takes it.
+    /// The console id. For an `unregistered` session, an id that no per-session route accepts.
     pub id: uuid::Uuid,
 
     /// The caller owns the session.
@@ -37,7 +36,7 @@ pub struct CodeSessionResponse {
     /// Last prompt, answer or resume; the creation time before any.
     pub last_activity_at: chrono::DateTime<chrono::Utc>,
 
-    /// The CR name (`cs-…`).
+    /// The session's name (`cs-…`).
     pub name: String,
 
     pub owner: CodeOwnerDto,
@@ -76,7 +75,7 @@ pub struct CodeSessionResponse {
     /// a rule), kept until the queue's 72-hour sweep.
     pub failed_prompts: i64,
 
-    /// Status detail from the operator (why a session failed…).
+    /// Status detail from the platform (why a session failed…).
     pub message: Option<String>,
 
     /// Default model of the session, `<provider>/<model>`.
@@ -85,7 +84,7 @@ pub struct CodeSessionResponse {
     /// Prompts waiting for the sandbox to be ready.
     pub queued_prompts: i64,
 
-    /// A retry was requested and the operator has not acted on it yet (for at
+    /// A retry was requested and the platform has not acted on it yet (for at
     /// most two minutes): the phase still shows the failure.
     pub retry_pending: bool,
 

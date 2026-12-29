@@ -3,14 +3,12 @@
 /// Where a `ContainerApp` serves its Prometheus metrics.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ContainerAppMetrics {
-    /// HTTP path of the metrics endpoint. Absent means `/metrics`; the default
-    /// is resolved by the operator at reconcile time and never written into the
-    /// spec, so it can change without leaving existing apps frozen on the old
-    /// value. Must start with `/` and contain no whitespace.
+    /// HTTP path of the metrics endpoint. Absent means `/metrics`. Must start with `/` and contain
+    /// no whitespace.
     pub path: Option<String>,
 
     /// Name of the `network.ports` entry serving the metrics endpoint
-    /// (e.g. `metrics`). Must be a declared port; the operator resolves it to
+    /// (e.g. `metrics`). Must be a declared port; the platform resolves it to
     /// the container port number.
     pub port: String,
 

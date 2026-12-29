@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// What the Yggdrasil UI ships, parsed from its `tokens.css` ([`values::StyleDefaults::shipped`]).
+/// What the Yggdrasil UI ships, parsed from its `tokens.css` (`shipped`).
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct StyleDefaults {

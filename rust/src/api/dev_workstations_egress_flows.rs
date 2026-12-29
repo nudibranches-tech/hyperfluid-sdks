@@ -8,8 +8,7 @@ use crate::{error::Result, models::*, Configuration};
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions {
-    /// Lookback window in seconds. Default 900 (15 min), clamped to
-    /// [`MAX_SINCE_SECS`].
+    /// Lookback window in seconds. Default 900 (15 min), at most 3600.
     pub since_secs: Option<i64>,
     /// `all` (default) | `forwarded` | `dropped`. Any other value is a 400.
     pub verdict: Option<String>,

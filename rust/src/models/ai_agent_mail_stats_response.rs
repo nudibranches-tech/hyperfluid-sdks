@@ -28,9 +28,6 @@ pub struct AiAgentMailStatsResponse {
     /// Replies generated but not yet delivered, waiting on a send that keeps
     /// failing. A gauge, not a counter: it returns to zero when they go out or are
     /// given up on (at which point `errors` counts one).
-    ///
-    /// `serde(default)` so a console talking to an agent from before this field
-    /// existed — mid-rollout — reads zero instead of failing the whole response.
     pub undelivered: Option<i64>,
 
     /// Properties this version of the SDK does not know, sent back as received.

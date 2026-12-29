@@ -4,7 +4,7 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// The kinds an in-place edit writes: the functional items the drafted Spec carries, and on the
-/// technical half the entities (with their fields) and the decisions (UX revision W3-E).
+/// technical half the entities (with their fields) and the decisions.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum EditKind {

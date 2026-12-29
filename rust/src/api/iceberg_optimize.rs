@@ -203,9 +203,7 @@ impl IcebergOptimize {
 
     /// Rolling outcome of this catalog's maintenance.
     ///
-    /// Read from the runs the console recorded, not from the metrics store: the
-    /// runner is a batch pod that is gone by the time anyone looks, so what it did
-    /// is reported to us and kept rather than scraped.
+    /// Computed from the recorded maintenance runs.
     ///
     /// `GET /api/v1/data-containers/{data_container_id}/optimize/summary`.
     ///

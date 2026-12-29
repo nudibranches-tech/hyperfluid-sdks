@@ -16,6 +16,7 @@ pub enum RedTeamScheduleRefusal {
     InvalidRequest,
     RepositoryMissing,
     InternalError,
+    OrganizationSuspended,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -34,6 +35,7 @@ impl RedTeamScheduleRefusal {
             Self::InvalidRequest => "invalid_request",
             Self::RepositoryMissing => "repository_missing",
             Self::InternalError => "internal_error",
+            Self::OrganizationSuspended => "organization_suspended",
             Self::Unknown(value) => value,
         }
     }
@@ -51,6 +53,7 @@ impl From<&str> for RedTeamScheduleRefusal {
             "invalid_request" => Self::InvalidRequest,
             "repository_missing" => Self::RepositoryMissing,
             "internal_error" => Self::InternalError,
+            "organization_suspended" => Self::OrganizationSuspended,
             other => Self::Unknown(other.to_owned()),
         }
     }

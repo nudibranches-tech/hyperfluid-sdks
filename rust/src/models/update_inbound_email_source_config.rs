@@ -4,7 +4,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use super::update_inbound_email_source_config_imap_variant::UpdateInboundEmailSourceConfigImapVariant;
 use crate::models::codec;
 
-/// [`InboundEmailSourceConfig`] for an edit.
+/// `InboundEmailSourceConfig` for an edit.
 ///
 /// Variants are told apart by `transport`.
 #[derive(Clone, Debug, PartialEq)]

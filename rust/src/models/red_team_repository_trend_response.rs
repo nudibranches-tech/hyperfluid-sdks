@@ -2,7 +2,7 @@
 use super::red_team_trend_point::RedTeamTrendPoint;
 
 /// A repository's history: its tracked runs that stored results, newest
-/// first. Ad hoc runs never count (D9).
+/// first. Ad hoc runs never count.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct RedTeamRepositoryTrendResponse {

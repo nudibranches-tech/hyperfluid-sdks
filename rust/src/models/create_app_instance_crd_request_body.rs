@@ -6,20 +6,18 @@ pub struct CreateAppInstanceCrdRequestBody {
     /// Custom domains to attach at install time, each to the template's public
     /// ContainerApp (a `ContainerApp` component declaring `network.host`) it
     /// names. Optional, at most 8.
-    ///
-    /// An initial value: the operator adds them once, after which each app's
-    /// Network tab owns its list. Each must be covered by a verified domain
-    /// (Organization → Domains) and not be used by another app, exactly as on
-    /// the Network tab.
     pub custom_domains: Option<Vec<AppInstanceCustomDomain>>,
 
     /// Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`.
-    /// Validation against the declared parameter schema happens in the operator.
+    /// Validation against the declared parameter schema happens in the platform.
     pub parameters: Option<serde_json::Value>,
 
-    /// DNS-1123 slug — also the CRD object name in the org namespace, and the
-    /// initial display name (override later via `PATCH .../app-instances/{slug}`).
+    /// DNS-1123 slug, also the initial display name (override later via
+    /// `PATCH .../app-instances/{slug}`).
     pub slug: String,
+
+    /// Tags on the installed app, under the platform tag rule. Absent stores none.
+    pub tags: Option<Vec<String>>,
 
     /// Name of the `AppTemplate` to instantiate.
     pub template_name: String,
@@ -43,6 +41,7 @@ impl CreateAppInstanceCrdRequestBody {
             custom_domains: None,
             parameters: None,
             slug: slug.into(),
+            tags: None,
             template_name: template_name.into(),
             template_version: template_version.into(),
             extra: serde_json::Map::new(),
@@ -65,6 +64,13 @@ impl CreateAppInstanceCrdRequestBody {
         self.parameters = Some(parameters.into());
         self
     }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateAppInstanceCrdRequestBody {
@@ -73,15 +79,17 @@ impl crate::models::codec::Decode for CreateAppInstanceCrdRequestBody {
         let field_0 = fields.optional("custom_domains")?;
         let field_1 = fields.optional("parameters")?;
         let field_2 = fields.required("slug")?;
-        let field_3 = fields.required("template_name")?;
-        let field_4 = fields.required("template_version")?;
+        let field_3 = fields.optional("tags")?;
+        let field_4 = fields.required("template_name")?;
+        let field_5 = fields.required("template_version")?;
         let rest = fields.rest()?;
         Ok(Self {
             custom_domains: field_0,
             parameters: field_1,
             slug: field_2,
-            template_name: field_3,
-            template_version: field_4,
+            tags: field_3,
+            template_name: field_4,
+            template_version: field_5,
             extra: rest,
         })
     }
@@ -95,6 +103,7 @@ impl crate::models::codec::Encode for CreateAppInstanceCrdRequestBody {
         crate::models::codec::put_some(out, "custom_domains", &self.custom_domains)?;
         crate::models::codec::put_some(out, "parameters", &self.parameters)?;
         out.put("slug", &self.slug)?;
+        crate::models::codec::put_some(out, "tags", &self.tags)?;
         out.put("template_name", &self.template_name)?;
         out.put("template_version", &self.template_version)?;
         crate::models::codec::flatten(out, &self.extra)

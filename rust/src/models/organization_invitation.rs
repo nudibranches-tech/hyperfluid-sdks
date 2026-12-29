@@ -6,11 +6,6 @@ use super::{
 };
 
 /// An invitation row as returned to API callers.
-///
-/// The token itself is deliberately absent: only its SHA-256 hash is persisted
-/// (`token_hash`), and the raw token only ever leaves the console once, by
-/// email or in the response that generated a link. This keeps the
-/// org-viewer-gated list endpoint from ever exposing a usable token.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct OrganizationInvitation {
@@ -27,7 +22,7 @@ pub struct OrganizationInvitation {
     /// Why the latest attempt failed, set only when `email_status` is `failed`.
     pub email_error: Option<String>,
 
-    /// When the invitation e-mail was last attempted, `None` before any attempt.
+    /// When the invitation e-mail was last attempted, absent before any attempt.
     pub email_last_attempt_at: Option<chrono::DateTime<chrono::Utc>>,
 
     pub email_status: InvitationEmailStatus,
@@ -36,7 +31,7 @@ pub struct OrganizationInvitation {
 
     pub id: uuid::Uuid,
 
-    /// `None` for invitations sent by the platform cockpit, whose admins are
+    /// Absent for invitations sent by the platform cockpit, whose admins are
     /// not console users.
     pub invited_by: Option<uuid::Uuid>,
 

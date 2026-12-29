@@ -2,6 +2,7 @@
 use super::{
     create_virtual_machine_desktop_body::CreateVirtualMachineDesktopBody,
     virtual_machine_port_dto::VirtualMachinePortDto, volume_backup_input::VolumeBackupInput,
+    workload_egress::WorkloadEgress,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -9,13 +10,15 @@ pub struct CreateVirtualMachineCrdRequestBody {
     /// Number of vCPUs, e.g. "2".
     pub cpu: String,
 
-    /// Optional description (DB-only).
+    /// Optional description.
     pub description: Option<Option<String>>,
 
     pub desktop: Option<Option<CreateVirtualMachineDesktopBody>>,
 
     /// Root disk size, e.g. "40Gi".
     pub disk: String,
+
+    pub egress: Option<Option<WorkloadEgress>>,
 
     /// Object key of an enabled image of that source, from the image catalog.
     pub image_key: String,
@@ -26,9 +29,8 @@ pub struct CreateVirtualMachineCrdRequestBody {
     /// Guest memory, e.g. "4Gi".
     pub memory: String,
 
-    /// VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the
-    /// name of its in-environment Service. Must be a DNS label of at most 60
-    /// characters.
+    /// VM name, a DNS label of at most 60 characters. With a `vm-` prefix, it is
+    /// also the name the VM is reached by inside its environment.
     pub name: String,
 
     /// The ports the guest serves. Only declared ports are reachable from the
@@ -37,7 +39,7 @@ pub struct CreateVirtualMachineCrdRequestBody {
     /// environment until ports are declared.
     pub network_ports: Option<Option<Vec<VirtualMachinePortDto>>>,
 
-    /// The placement group to run in (ADR-0070), `shared-pool` included.
+    /// The placement group to run in, `shared-pool` included.
     /// Absent takes the defaults, resolved by the platform when the VM is
     /// created and never written into the VM. A group that does not exist or
     /// that the organization may not use is refused with 422
@@ -45,7 +47,7 @@ pub struct CreateVirtualMachineCrdRequestBody {
     /// storage not serving the group with 422 `STORAGE_NOT_SERVING`.
     pub placement_group: Option<Option<String>>,
 
-    /// Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
+    /// Turn port forwarding on for this VM. Absent writes nothing
     /// into the spec, which reads as off. `true` is refused with 403
     /// `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
     pub port_forward: Option<Option<bool>>,
@@ -58,7 +60,7 @@ pub struct CreateVirtualMachineCrdRequestBody {
     /// Whether the VM should be running after creation.
     pub running: Option<bool>,
 
-    /// User-defined tags (DB-only).
+    /// User-defined tags.
     pub tags: Option<Vec<String>>,
 
     /// Name of a secret-manager entry holding cloud-init user-data. Consumed
@@ -87,6 +89,7 @@ impl CreateVirtualMachineCrdRequestBody {
             description: None,
             desktop: None,
             disk: disk.into(),
+            egress: None,
             image_key: image_key.into(),
             image_source_ref: image_source_ref.into(),
             memory: memory.into(),
@@ -128,6 +131,20 @@ impl CreateVirtualMachineCrdRequestBody {
     #[must_use]
     pub fn clear_desktop(mut self) -> Self {
         self.desktop = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -237,36 +254,38 @@ impl crate::models::codec::Decode for CreateVirtualMachineCrdRequestBody {
         let field_1 = fields.nullable("description")?;
         let field_2 = fields.nullable("desktop")?;
         let field_3 = fields.required("disk")?;
-        let field_4 = fields.required("image_key")?;
-        let field_5 = fields.required("image_source_ref")?;
-        let field_6 = fields.required("memory")?;
-        let field_7 = fields.required("name")?;
-        let field_8 = fields.nullable("network_ports")?;
-        let field_9 = fields.nullable("placement_group")?;
-        let field_10 = fields.nullable("port_forward")?;
-        let field_11 = fields.nullable("root_disk_volume_backend")?;
-        let field_12 = fields.optional("running")?;
-        let field_13 = fields.optional("tags")?;
-        let field_14 = fields.nullable("user_data_secret_name")?;
-        let field_15 = fields.nullable("volume_backup")?;
+        let field_4 = fields.nullable("egress")?;
+        let field_5 = fields.required("image_key")?;
+        let field_6 = fields.required("image_source_ref")?;
+        let field_7 = fields.required("memory")?;
+        let field_8 = fields.required("name")?;
+        let field_9 = fields.nullable("network_ports")?;
+        let field_10 = fields.nullable("placement_group")?;
+        let field_11 = fields.nullable("port_forward")?;
+        let field_12 = fields.nullable("root_disk_volume_backend")?;
+        let field_13 = fields.optional("running")?;
+        let field_14 = fields.optional("tags")?;
+        let field_15 = fields.nullable("user_data_secret_name")?;
+        let field_16 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             cpu: field_0,
             description: field_1,
             desktop: field_2,
             disk: field_3,
-            image_key: field_4,
-            image_source_ref: field_5,
-            memory: field_6,
-            name: field_7,
-            network_ports: field_8,
-            placement_group: field_9,
-            port_forward: field_10,
-            root_disk_volume_backend: field_11,
-            running: field_12,
-            tags: field_13,
-            user_data_secret_name: field_14,
-            volume_backup: field_15,
+            egress: field_4,
+            image_key: field_5,
+            image_source_ref: field_6,
+            memory: field_7,
+            name: field_8,
+            network_ports: field_9,
+            placement_group: field_10,
+            port_forward: field_11,
+            root_disk_volume_backend: field_12,
+            running: field_13,
+            tags: field_14,
+            user_data_secret_name: field_15,
+            volume_backup: field_16,
             extra: rest,
         })
     }
@@ -281,6 +300,7 @@ impl crate::models::codec::Encode for CreateVirtualMachineCrdRequestBody {
         crate::models::codec::put_some(out, "description", &self.description)?;
         crate::models::codec::put_some(out, "desktop", &self.desktop)?;
         out.put("disk", &self.disk)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         out.put("image_key", &self.image_key)?;
         out.put("image_source_ref", &self.image_source_ref)?;
         out.put("memory", &self.memory)?;

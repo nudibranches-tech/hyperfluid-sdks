@@ -9,7 +9,7 @@ use super::{
 pub struct CodeRepositoryDto {
     pub base_ref: Option<String>,
 
-    /// The working branch; absent until the operator generated it.
+    /// The working branch; absent until the platform generated it.
     pub branch: Option<String>,
 
     /// The sandbox reported the clone on its working branch.

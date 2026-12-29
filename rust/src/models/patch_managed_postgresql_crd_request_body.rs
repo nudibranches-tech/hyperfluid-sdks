@@ -2,7 +2,7 @@
 use super::{
     backup_placement::BackupPlacement, backup_policy::BackupPolicy,
     configuration_model::ConfigurationModel, node_tier::NodeTier, pitr_request::PitrRequest,
-    placement_edit_dto::PlacementEditDto,
+    placement_edit_dto::PlacementEditDto, workload_egress::WorkloadEgress,
 };
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -14,17 +14,28 @@ pub struct PatchManagedPostgresqlCrdRequestBody {
     /// Attach a backup target (by id) to a database that has none yet, which
     /// enables its backups. Refused with 409 once it archives somewhere: moving
     /// it would strand its backups on the old target. Re-sending the current
-    /// target is a no-op. `None` leaves the current target unchanged.
+    /// target is a no-op. Absent leaves the current target unchanged.
     pub backup_target_id: Option<Option<uuid::Uuid>>,
 
     pub configuration: Option<Option<ConfigurationModel>>,
 
-    /// Optional description (DB-only, not stored in CRD)
+    /// Optional description
     pub description: Option<Option<String>>,
+
+    pub egress: Option<Option<WorkloadEgress>>,
 
     /// When false, no external NodePort Service is created and no public endpoint
     /// is published. Flippable after creation.
     pub expose_to_internet: Option<Option<bool>>,
+
+    /// `true` lets the organization's members who hold
+    /// `managed_postgresql:sql_read` or `managed_postgresql:sql_write` on this
+    /// database sign in to it with their own account; `false` takes the field
+    /// off the resource. Either way the instances restart one at a time.
+    /// Absent leaves it unchanged. `true` needs PostgreSQL or PostGIS 18 and
+    /// the organization's `managed_postgresql_identity_login` security rule;
+    /// `false` is always accepted.
+    pub identity_login: Option<Option<bool>>,
 
     pub node_tier: Option<Option<NodeTier>>,
 
@@ -32,10 +43,10 @@ pub struct PatchManagedPostgresqlCrdRequestBody {
 
     pub placement: Option<Option<PlacementEditDto>>,
 
-    /// ADR-0062: `true` lets principals holding
+    /// `true` lets principals holding
     /// `managed_postgresql:port_forward` on this database open
     /// `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it
-    /// off (written to the resource as `false`). `None` leaves it unchanged.
+    /// off (written to the resource as `false`). Absent leaves it unchanged.
     /// `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform
     /// administrator keeps the `managed_postgresql_port_forward` security rule
     /// off; `false` is always accepted.
@@ -44,7 +55,7 @@ pub struct PatchManagedPostgresqlCrdRequestBody {
     /// Storage capacity in GB (1-30)
     pub storage_capacity: Option<Option<i32>>,
 
-    /// User-defined tags (DB-only, not stored in CRD)
+    /// User-defined tags
     pub tags: Option<Option<Vec<String>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -61,7 +72,9 @@ impl PatchManagedPostgresqlCrdRequestBody {
             backup_target_id: None,
             configuration: None,
             description: None,
+            egress: None,
             expose_to_internet: None,
+            identity_login: None,
             node_tier: None,
             pitr: None,
             placement: None,
@@ -142,6 +155,20 @@ impl PatchManagedPostgresqlCrdRequestBody {
         self
     }
 
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
+        self
+    }
+
     /// Sets `expose_to_internet`.
     #[must_use]
     pub fn expose_to_internet(mut self, expose_to_internet: impl Into<bool>) -> Self {
@@ -153,6 +180,20 @@ impl PatchManagedPostgresqlCrdRequestBody {
     #[must_use]
     pub fn clear_expose_to_internet(mut self) -> Self {
         self.expose_to_internet = Some(None);
+        self
+    }
+
+    /// Sets `identity_login`.
+    #[must_use]
+    pub fn identity_login(mut self, identity_login: impl Into<bool>) -> Self {
+        self.identity_login = Some(Some(identity_login.into()));
+        self
+    }
+
+    /// Sends `identity_login` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_identity_login(mut self) -> Self {
+        self.identity_login = Some(None);
         self
     }
 
@@ -249,13 +290,15 @@ impl crate::models::codec::Decode for PatchManagedPostgresqlCrdRequestBody {
         let field_2 = fields.nullable("backup_target_id")?;
         let field_3 = fields.nullable("configuration")?;
         let field_4 = fields.nullable("description")?;
-        let field_5 = fields.nullable("expose_to_internet")?;
-        let field_6 = fields.nullable("node_tier")?;
-        let field_7 = fields.nullable("pitr")?;
-        let field_8 = fields.nullable("placement")?;
-        let field_9 = fields.nullable("port_forward")?;
-        let field_10 = fields.nullable("storage_capacity")?;
-        let field_11 = fields.nullable("tags")?;
+        let field_5 = fields.nullable("egress")?;
+        let field_6 = fields.nullable("expose_to_internet")?;
+        let field_7 = fields.nullable("identity_login")?;
+        let field_8 = fields.nullable("node_tier")?;
+        let field_9 = fields.nullable("pitr")?;
+        let field_10 = fields.nullable("placement")?;
+        let field_11 = fields.nullable("port_forward")?;
+        let field_12 = fields.nullable("storage_capacity")?;
+        let field_13 = fields.nullable("tags")?;
         let rest = fields.rest()?;
         Ok(Self {
             backup_placement: field_0,
@@ -263,13 +306,15 @@ impl crate::models::codec::Decode for PatchManagedPostgresqlCrdRequestBody {
             backup_target_id: field_2,
             configuration: field_3,
             description: field_4,
-            expose_to_internet: field_5,
-            node_tier: field_6,
-            pitr: field_7,
-            placement: field_8,
-            port_forward: field_9,
-            storage_capacity: field_10,
-            tags: field_11,
+            egress: field_5,
+            expose_to_internet: field_6,
+            identity_login: field_7,
+            node_tier: field_8,
+            pitr: field_9,
+            placement: field_10,
+            port_forward: field_11,
+            storage_capacity: field_12,
+            tags: field_13,
             extra: rest,
         })
     }
@@ -285,7 +330,9 @@ impl crate::models::codec::Encode for PatchManagedPostgresqlCrdRequestBody {
         crate::models::codec::put_some(out, "backup_target_id", &self.backup_target_id)?;
         crate::models::codec::put_some(out, "configuration", &self.configuration)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "expose_to_internet", &self.expose_to_internet)?;
+        crate::models::codec::put_some(out, "identity_login", &self.identity_login)?;
         crate::models::codec::put_some(out, "node_tier", &self.node_tier)?;
         crate::models::codec::put_some(out, "pitr", &self.pitr)?;
         crate::models::codec::put_some(out, "placement", &self.placement)?;

@@ -12,7 +12,7 @@ pub struct UpdateProductRequest {
     pub production_harbor_id: Option<Option<uuid::Uuid>>,
 
     /// Preview's harbor: only the catalog's own, the one every environment is in. Any other is
-    /// refused with 409 `harbor_not_in_catalog` (ADR-0060 D12).
+    /// refused with 409 `harbor_not_in_catalog`.
     pub staging_harbor_id: Option<Option<uuid::Uuid>>,
 
     pub steward_group_id: Option<Option<uuid::Uuid>>,

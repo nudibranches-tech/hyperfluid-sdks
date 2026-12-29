@@ -33,6 +33,8 @@ pub enum InventoryKind {
     GithubRunner,
     ForgejoRunner,
     UserPool,
+    FlinkDeployment,
+    StreamConnector,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -69,6 +71,8 @@ impl InventoryKind {
             Self::GithubRunner => "github_runner",
             Self::ForgejoRunner => "forgejo_runner",
             Self::UserPool => "user_pool",
+            Self::FlinkDeployment => "flink_deployment",
+            Self::StreamConnector => "stream_connector",
             Self::Unknown(value) => value,
         }
     }
@@ -104,6 +108,8 @@ impl From<&str> for InventoryKind {
             "github_runner" => Self::GithubRunner,
             "forgejo_runner" => Self::ForgejoRunner,
             "user_pool" => Self::UserPool,
+            "flink_deployment" => Self::FlinkDeployment,
+            "stream_connector" => Self::StreamConnector,
             other => Self::Unknown(other.to_owned()),
         }
     }

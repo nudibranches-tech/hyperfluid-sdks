@@ -3,11 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Which parts of a logs answer the caller wants computed (ADR-0064 §4.1).
-///
-/// `all` (default) is the historical behaviour: entries, sources and
-/// histogram in one answer. `entries` sends one query, `facets` sends the two
-/// facet queries and never the entries query.
+/// Which parts of a logs answer the caller wants computed.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum LogsInclude {

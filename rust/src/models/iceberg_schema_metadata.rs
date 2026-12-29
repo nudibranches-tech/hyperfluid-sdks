@@ -4,8 +4,7 @@ use super::{crd_status_snapshot::CrdStatusSnapshot, resource_source::ResourceSou
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct IcebergSchemaMetadata {
-    /// Annotations mirrored from the `TrinoSchema` CRD metadata when
-    /// `source = Crd`. Empty otherwise.
+    /// Annotations of the schema when `source = Crd`. Empty otherwise.
     pub annotations: Option<std::collections::HashMap<String, String>>,
 
     pub cdc_enabled: bool,

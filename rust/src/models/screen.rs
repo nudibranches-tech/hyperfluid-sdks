@@ -1,8 +1,7 @@
 // this file is @generated
 use super::screen_state::ScreenState;
 
-/// A page of the product with its states (`s<n>`, shown S-n). The fields after `actions` came with
-/// ADR-0060 D14: each is skipped when empty, so a v1 Screen keeps its hash and its approvals.
+/// A page of the product with its states (`s<n>`, shown S-n).
 #[derive(Clone, Debug, PartialEq)]
 pub struct Screen {
     /// `create`, `update` or a transition of the entity.

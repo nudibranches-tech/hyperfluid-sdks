@@ -2,13 +2,13 @@
 use super::bucket_field::BucketField;
 
 /// An env var whose value is one fact about an `HFBucket` of the harbor,
-/// resolved by the operator (`valueFrom.bucket`). Listed apart from
+/// resolved by the platform (`valueFrom.bucket`). Listed apart from
 /// `secret_refs` so the UI never renders it as a secret-manager entry with an
 /// empty name.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct BucketRefSpecResponse {
-    /// `HFBucket` CR name in the harbor's org namespace.
+    /// Name of the bucket in the environment's organization.
     pub bucket_name: String,
 
     pub env_var_name: String,

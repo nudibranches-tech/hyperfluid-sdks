@@ -3,8 +3,8 @@ use super::workstation_file_access_log::WorkstationFileAccessLog;
 
 /// An IDE file operation on a dev workstation (read, write, upload,
 /// download, move, delete, search), recorded as metadata only because the
-/// organization is in workstation audit mode (ADR-0058 D0.4, D10.6). Same
-/// audience and same exclusion as [`Self::WorkstationAgentRequest`]: owner
+/// organization is in workstation audit mode. Same
+/// audience and same exclusion as `WorkstationAgentRequest`: owner
 /// transcript only, never a tenant `audit_log:read` listing.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

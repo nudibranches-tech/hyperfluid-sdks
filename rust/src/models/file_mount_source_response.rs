@@ -9,10 +9,6 @@ use crate::models::codec;
 
 /// Source for a file mount entry in the GET response.
 ///
-/// Mirrors `FileMountSource` in the CRD model but uses a strongly-typed
-/// discriminated-union shape so the UI can branch on `type` without string
-/// matching on optional fields.
-///
 /// Variants are told apart by `type`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

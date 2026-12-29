@@ -2,9 +2,6 @@
 use super::saved_query::SavedQuery;
 
 /// One page of `GET /api/v1/tiny-query/queries`.
-///
-/// Shape mirrors `PipelinesPage` (`data`/`total`/`page`/`limit`) — same
-/// pagination contract, different resource.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct SavedQueriesPage {

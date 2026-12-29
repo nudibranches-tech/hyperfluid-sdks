@@ -3,10 +3,9 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// How the client address reaches the zone's SFTP front, as the operator
-/// published it (`OrgStorage.status.sftpClientAddress`). Source restrictions
-/// are checked under `preserved` and `proxy_protocol`; under `untrusted` s0
-/// refuses every login of a source-restricted account.
+/// How the client address reaches the zone's SFTP front, as the platform published it
+/// (`OrgStorage.status.sftpClientAddress`). Source restrictions work under `preserved` and
+/// `proxy_protocol`; under `untrusted`, every login of a source-restricted account is refused.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum SftpClientAddress {

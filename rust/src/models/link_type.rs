@@ -8,7 +8,7 @@
 pub struct LinkType {
     pub api_name: String,
 
-    /// One of [`LINK_CARDINALITIES`].
+    /// `one_to_one`, `one_to_many` or `many_to_many`.
     pub cardinality: String,
 
     pub created_at: chrono::DateTime<chrono::Utc>,

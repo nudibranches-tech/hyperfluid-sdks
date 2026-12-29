@@ -292,6 +292,30 @@ impl VirtualMachineUsers {
         .json(&self.cfg)
     }
 
+    /// `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
+    pub fn update_organization_virtual_machine_user(
+        &self,
+        organization_id: uuid::Uuid,
+        vm_id: uuid::Uuid,
+        user_id: uuid::Uuid,
+        patch_virtual_machine_user_request_body: crate::models::PatchVirtualMachineUserRequestBody,
+    ) -> crate::api::Call<crate::models::VirtualMachineUserResponse> {
+        crate::request::Request::new(
+            http::Method::PATCH,
+            "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("vm_id", vm_id, "simple", false)
+        .with_styled_path_param("user_id", user_id, "simple", false)
+        .with_body_param(patch_virtual_machine_user_request_body)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd`.
     ///
     /// # Errors

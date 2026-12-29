@@ -7,8 +7,8 @@ use super::{
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct DeletePreviewResponse {
-    /// `true` when a matching Hyperfluid CRD was found. If `false`, the
-    /// delete will go straight to DDL and no cascade concerns apply.
+    /// `true` when the table or schema is declared on the platform. If `false`, the delete goes
+    /// straight to Trino and nothing else is removed with it.
     pub crd_present: bool,
 
     /// Resources that will also be affected. Empty for table deletes

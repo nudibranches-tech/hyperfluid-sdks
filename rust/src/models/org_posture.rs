@@ -22,7 +22,7 @@ pub struct OrgPosture {
 
     pub organization_id: Option<uuid::Uuid>,
 
-    /// `true` for the platform bucket, `false` for unattributed, `None` for a
+    /// `true` for the platform bucket, `false` for unattributed, absent for a
     /// real organization.
     pub platform: Option<bool>,
 

@@ -2,10 +2,6 @@
 use super::agent_decision_use_dto::AgentDecisionUseDto;
 
 /// Decision models the agent consults (decision-models.md section 6.2).
-///
-/// `routing` is accepted on a routing agent only, `grounding` on an agent that can
-/// retrieve content (`search` or `query`). A threshold left out is the runtime's
-/// constant (routing 0.80, grounding 0.50) and is never filled in here.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct AiAgentDecisionsDto {
     pub grounding: Option<AgentDecisionUseDto>,

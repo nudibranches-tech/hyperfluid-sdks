@@ -11,13 +11,13 @@ pub struct ChartOptions {
     /// Stack the y series instead of grouping them.
     pub stacked: Option<bool>,
 
-    /// Target line drawn on cartesian charts (issue #2959).
+    /// Target line drawn on cartesian charts.
     pub target: Option<f64>,
 
-    /// Markdown body for a `text` widget (issue #2959).
+    /// Markdown body for a `text` widget.
     pub text: Option<String>,
 
-    /// KPI thresholds for a `stat` widget, ascending by `at` (issue #2959).
+    /// KPI thresholds for a `stat` widget, ascending by `at`.
     pub thresholds: Option<Vec<KpiThreshold>>,
 
     /// Unit suffix rendered next to values (e.g. "€", "ms", "%").

@@ -6,7 +6,7 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct DevWorkstationTranscriptEntry {
-    /// Keycloak subject of the person who did this.
+    /// Identity subject of the person who did this.
     pub actor: uuid::Uuid,
 
     pub event: std::collections::HashMap<String, serde_json::Value>,

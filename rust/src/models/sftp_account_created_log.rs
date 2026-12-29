@@ -9,8 +9,7 @@ pub struct SftpAccountCreatedLog {
 
     pub account_id: uuid::Uuid,
 
-    /// The caller's validated Keycloak subject, the same value as the entry's
-    /// `oauth_id`.
+    /// The caller's validated identity subject, the same value as the entry's `oauth_id`.
     pub actor: uuid::Uuid,
 
     /// `null`: no source restriction; `[]`: no source allowed.

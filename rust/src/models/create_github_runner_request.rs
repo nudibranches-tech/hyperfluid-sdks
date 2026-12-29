@@ -1,23 +1,17 @@
 // this file is @generated
 use super::{
-    github_runner_egress_mode_dto::GithubRunnerEgressModeDto,
     github_runner_scope::GithubRunnerScope, runner_flavor_dto::RunnerFlavorDto,
+    workload_egress::WorkloadEgress,
 };
 
-/// Request body for creating a `GithubRunner` pool CR.
+/// Request body for creating a pool of GitHub runners.
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateGithubRunnerRequest {
     /// Name of the `GithubConnection` holding the credential (as returned by
     /// the connections API — the leaf name, not the full secret path).
     pub connection: String,
 
-    pub egress_mode: Option<Option<GithubRunnerEgressModeDto>>,
-
-    /// Extra destinations the pool's network policy allows egress to, beyond
-    /// the built-in GitHub Actions preset. `host` opens 443/TCP; `host:port`
-    /// opens that port instead (`deb.debian.org:80`,
-    /// `registry.corp.example:5000`).
-    pub extra_egress_fqdns: Option<Option<Vec<String>>>,
+    pub egress: Option<Option<WorkloadEgress>>,
 
     pub flavor: Option<Option<RunnerFlavorDto>>,
 
@@ -29,7 +23,7 @@ pub struct CreateGithubRunnerRequest {
 
     /// Pool name — must be a valid DNS-1123 label, at most 45 characters
     /// (GitHub's runner scale-set name limit). The value workflows put in
-    /// `runs-on:` is the registered scale-set name the operator derives from
+    /// `runs-on:` is the registered scale-set name the platform derives from
     /// it and reports back as `status.runner_scale_set_name`.
     pub name: String,
 
@@ -43,12 +37,6 @@ pub struct CreateGithubRunnerRequest {
     /// The name this pool registers under with GitHub — **the value workflows
     /// put in `runs-on:`**, and the only thing GitHub schedules a job on for a
     /// runner scale set.
-    ///
-    /// Absent (or empty) keeps the name Hyperfluid derives, `<name>-<digest>`,
-    /// which is unique across the GitHub org by construction. Setting it
-    /// trades that for a name you choose (`ubuntu-latest`,
-    /// `hyperfluid-linux-l`, …); the request is rejected with a 409 if another
-    /// pool on the same GitHub target and runner group already claims it.
     pub runs_on: Option<Option<String>>,
 
     pub scope: GithubRunnerScope,
@@ -67,8 +55,7 @@ impl CreateGithubRunnerRequest {
     ) -> Self {
         Self {
             connection: connection.into(),
-            egress_mode: None,
-            extra_egress_fqdns: None,
+            egress: None,
             flavor: None,
             max_runners: None,
             min_runners: None,
@@ -81,31 +68,17 @@ impl CreateGithubRunnerRequest {
         }
     }
 
-    /// Sets `egress_mode`.
+    /// Sets `egress`.
     #[must_use]
-    pub fn egress_mode(mut self, egress_mode: impl Into<GithubRunnerEgressModeDto>) -> Self {
-        self.egress_mode = Some(Some(egress_mode.into()));
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
         self
     }
 
-    /// Sends `egress_mode` as `null`, clearing it.
+    /// Sends `egress` as `null`, clearing it.
     #[must_use]
-    pub fn clear_egress_mode(mut self) -> Self {
-        self.egress_mode = Some(None);
-        self
-    }
-
-    /// Sets `extra_egress_fqdns`.
-    #[must_use]
-    pub fn extra_egress_fqdns(mut self, extra_egress_fqdns: impl Into<Vec<String>>) -> Self {
-        self.extra_egress_fqdns = Some(Some(extra_egress_fqdns.into()));
-        self
-    }
-
-    /// Sends `extra_egress_fqdns` as `null`, clearing it.
-    #[must_use]
-    pub fn clear_extra_egress_fqdns(mut self) -> Self {
-        self.extra_egress_fqdns = Some(None);
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -198,29 +171,27 @@ impl crate::models::codec::Decode for CreateGithubRunnerRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("connection")?;
-        let field_1 = fields.nullable("egress_mode")?;
-        let field_2 = fields.nullable("extra_egress_fqdns")?;
-        let field_3 = fields.nullable("flavor")?;
-        let field_4 = fields.nullable("max_runners")?;
-        let field_5 = fields.nullable("min_runners")?;
-        let field_6 = fields.required("name")?;
-        let field_7 = fields.nullable("runner_group")?;
-        let field_8 = fields.nullable("runner_image")?;
-        let field_9 = fields.nullable("runs_on")?;
-        let field_10 = fields.required("scope")?;
+        let field_1 = fields.nullable("egress")?;
+        let field_2 = fields.nullable("flavor")?;
+        let field_3 = fields.nullable("max_runners")?;
+        let field_4 = fields.nullable("min_runners")?;
+        let field_5 = fields.required("name")?;
+        let field_6 = fields.nullable("runner_group")?;
+        let field_7 = fields.nullable("runner_image")?;
+        let field_8 = fields.nullable("runs_on")?;
+        let field_9 = fields.required("scope")?;
         let rest = fields.rest()?;
         Ok(Self {
             connection: field_0,
-            egress_mode: field_1,
-            extra_egress_fqdns: field_2,
-            flavor: field_3,
-            max_runners: field_4,
-            min_runners: field_5,
-            name: field_6,
-            runner_group: field_7,
-            runner_image: field_8,
-            runs_on: field_9,
-            scope: field_10,
+            egress: field_1,
+            flavor: field_2,
+            max_runners: field_3,
+            min_runners: field_4,
+            name: field_5,
+            runner_group: field_6,
+            runner_image: field_7,
+            runs_on: field_8,
+            scope: field_9,
             extra: rest,
         })
     }
@@ -232,8 +203,7 @@ impl crate::models::codec::Encode for CreateGithubRunnerRequest {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("connection", &self.connection)?;
-        crate::models::codec::put_some(out, "egress_mode", &self.egress_mode)?;
-        crate::models::codec::put_some(out, "extra_egress_fqdns", &self.extra_egress_fqdns)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "flavor", &self.flavor)?;
         crate::models::codec::put_some(out, "max_runners", &self.max_runners)?;
         crate::models::codec::put_some(out, "min_runners", &self.min_runners)?;

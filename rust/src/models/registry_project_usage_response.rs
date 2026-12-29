@@ -4,9 +4,8 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct RegistryProjectUsageResponse {
-    /// Best-effort sum of manifest sizes (`config + layers`) across this
-    /// project's tags, in bytes. **Approximate** — see
-    /// [`byte_usage_pending`](RegistryUsageResponse::byte_usage_pending).
+    /// Best-effort sum of manifest sizes (`config + layers`) across this project's tags, in bytes.
+    /// **Approximate** while the usage's `byte_usage_pending` is `true`.
     pub approximate_size_bytes: i64,
 
     /// The `<project-name>` segment.

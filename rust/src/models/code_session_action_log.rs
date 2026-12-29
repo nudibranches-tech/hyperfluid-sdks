@@ -1,7 +1,7 @@
 // this file is @generated
 
 /// Audit payload for a write on a Code session by someone other than its
-/// owner (ADR-0074).
+/// owner.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CodeSessionActionLog {

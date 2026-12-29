@@ -7,14 +7,13 @@ use super::{
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateNextflowCrdRequestBody {
-    /// Harbor buckets the head may read and write (ADR-0050 §6).
+    /// Harbor buckets the head may read and write.
     pub buckets: Option<Vec<String>>,
 
-    /// Nextflow configuration applied to every run of the environment.
-    /// Capped at `validation::MAX_CONFIG_BYTES`.
+    /// Nextflow configuration applied to every run of the environment. At most 64 KiB.
     pub config: Option<String>,
 
-    /// Optional description (DB-only, not stored in the CRD).
+    /// Optional description.
     pub description: Option<Option<String>>,
 
     pub egress: Option<Option<NextflowEgressRequest>>,
@@ -22,21 +21,19 @@ pub struct CreateNextflowCrdRequestBody {
     pub head: Option<Option<NextflowHeadRequest>>,
 
     /// Must be a valid slug: lowercase letters, digits, and hyphens only;
-    /// cannot start or end with a hyphen. Also the environment's CR name, so
-    /// it must compose into a task namespace under 63 characters.
+    /// cannot start or end with a hyphen.
     pub name: String,
 
-    /// Override the platform Nextflow runtime image. When omitted, the
-    /// operator-default image is used. Replaces the platform image wholesale,
-    /// including its launch wrapper and plugin allowlist.
+    /// Override the platform Nextflow runtime image. When omitted, the platform's image is used.
+    /// Replaces the platform image wholesale, including its launch wrapper and plugin allowlist.
     pub runtime_image: Option<Option<String>>,
 
     pub scm: Option<Option<NextflowScmRequest>>,
 
     pub storage: Option<Option<NextflowStorageRequest>>,
 
-    /// User-defined tags (DB-only, not stored in the CRD). At most 20, each
-    /// at most 64 characters.
+    /// User-defined tags, under the platform
+    /// tag rule: at most 20, each 1 to 64 bytes.
     pub tags: Option<Vec<String>>,
 
     pub task_quota: Option<Option<NextflowTaskQuotaRequest>>,

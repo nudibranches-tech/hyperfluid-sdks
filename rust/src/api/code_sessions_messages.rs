@@ -60,7 +60,7 @@ impl CodeSessionsMessages {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409).
     pub fn create(
         &self,
         organization_id: uuid::Uuid,
@@ -82,7 +82,7 @@ impl CodeSessionsMessages {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 413, 429).
     pub fn retrieve_part_content(
         &self,
         organization_id: uuid::Uuid,

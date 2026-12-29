@@ -13,7 +13,7 @@ pub struct CreateServiceLinkRequestBody {
     /// with, never every declared port and never one declared later.
     pub target_port_names: Option<Vec<String>>,
 
-    /// Specific target ports to open. Empty ⇒ the operator resolves the default
+    /// Specific target ports to open. Empty ⇒ the platform resolves the default
     /// (a ContainerApp's primary port, or a fixed-port kind's known port).
     pub target_ports: Option<Vec<ServiceLinkPort>>,
 

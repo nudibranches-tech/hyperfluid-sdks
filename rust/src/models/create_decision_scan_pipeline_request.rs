@@ -21,7 +21,7 @@ pub struct CreateDecisionScanPipelineRequest {
 
     pub source: MetadataStorageConfig,
 
-    /// Per-model gateway URL, as in [`DecideStepConfig::url`].
+    /// Per-model gateway URL, as in `url`.
     pub url: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

@@ -1,7 +1,7 @@
 // this file is @generated
 use super::placement_default_item::PlacementDefaultItem;
 
-/// The defaults an organization has set (D5), per product and level.
+/// The defaults an organization has set, per product and level.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct PlacementDefaults {

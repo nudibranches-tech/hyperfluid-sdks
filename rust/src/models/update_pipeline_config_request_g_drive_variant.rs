@@ -7,7 +7,7 @@ use super::{
 /// destination of an existing connector.
 #[derive(Clone, Debug, PartialEq)]
 pub struct UpdatePipelineConfigRequestGDriveVariant {
-    /// HFBucket CRD name (must be Ready). The destination is resolved in the
+    /// Name of the destination bucket (must be Ready). The destination is resolved in the
     /// harbor that owns the bucket, which may differ from the pipeline's.
     /// Exactly one of `bucket_name` and `external_destination` is required.
     pub bucket_name: Option<String>,
@@ -18,7 +18,7 @@ pub struct UpdatePipelineConfigRequestGDriveVariant {
     pub external_destination: Option<ExternalS3Bucket>,
 
     /// New cron expression or `"one_off"`. Omit to leave the schedule
-    /// unchanged; see [`UpdateSharePointPipelineRequest::schedule`] for why a
+    /// unchanged; see `schedule` for why a
     /// one-off/recurring switch is refused.
     pub schedule: Option<String>,
 

@@ -4,8 +4,8 @@ use super::manifest_outcome::ManifestOutcome;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ManifestResult {
-    /// Why a document is refused: a lint rule (`HC001` to `HC011`), the create
-    /// handler's own code, or a guard's (`forbidden`, `feature_disabled`).
+    /// Why a document is refused: a lint rule (`HC001` to `HC011`), the code the resource's own
+    /// create route answers, or an access refusal (`forbidden`, `feature_disabled`).
     pub code: Option<String>,
 
     /// The document's position among the non-empty documents, from 0.

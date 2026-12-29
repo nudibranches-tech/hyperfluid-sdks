@@ -8,15 +8,21 @@ use crate::{error::Result, models::*, Configuration};
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct AlertingSettingsListOrganizationAlertingEventsOptions {
-    /// The `limit` query parameter.
+    /// Page size, 50 by default and at most 500.
     pub limit: Option<i64>,
+    /// Id of the last event of the previous page: returns the events older
+    /// than it. Omit for the newest ones.
+    pub before: Option<uuid::Uuid>,
 }
 
 impl AlertingSettingsListOrganizationAlertingEventsOptions {
     /// Options with no parameter set.
     #[must_use]
     pub fn new() -> Self {
-        Self { limit: None }
+        Self {
+            limit: None,
+            before: None,
+        }
     }
 
     /// Sets the `limit` query parameter.
@@ -30,6 +36,20 @@ impl AlertingSettingsListOrganizationAlertingEventsOptions {
     #[must_use]
     pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
         self.limit = limit;
+        self
+    }
+
+    /// Sets the `before` query parameter.
+    #[must_use]
+    pub fn before(mut self, before: impl Into<uuid::Uuid>) -> Self {
+        self.before = Some(before.into());
+        self
+    }
+
+    /// Sets the `before` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_before(mut self, before: Option<uuid::Uuid>) -> Self {
+        self.before = before;
         self
     }
 }
@@ -94,7 +114,7 @@ impl AlertingSettings {
         organization_id: uuid::Uuid,
         options: impl Into<Option<AlertingSettingsListOrganizationAlertingEventsOptions>>,
     ) -> crate::api::Call<Vec<crate::models::AlertEventDto>> {
-        let AlertingSettingsListOrganizationAlertingEventsOptions { limit } =
+        let AlertingSettingsListOrganizationAlertingEventsOptions { limit, before } =
             options.into().unwrap_or_default();
 
         crate::request::Request::new(
@@ -103,6 +123,7 @@ impl AlertingSettings {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("limit", limit)
+        .with_optional_query_param("before", before)
         .with_options(&self.options)
         .json(&self.cfg)
     }

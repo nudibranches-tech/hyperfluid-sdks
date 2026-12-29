@@ -80,17 +80,14 @@ impl AiAgents {
 
     /// Create an agent, or one of its capabilities.
     ///
-    /// A capability is an agent too: it names its router in `subagent_of` and what it
-    /// answers in `speciality`, and omits everything the platform decides about that
-    /// capability — its preamble, its tool subset, and the name it is known by, all
-    /// filled in here (see `compose_from_catalogue`) so that no client carries a copy of
-    /// a prompt and two clients cannot create the same capability differently.
+    /// A capability is an agent too: it names its router in `subagent_of` and what it answers
+    /// in `speciality`. The platform fills in its preamble, its tools and its name.
     ///
     /// `POST /api/v1/organizations/{organization_id}/ai-agents`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
     pub fn create(
         &self,
         organization_id: uuid::Uuid,

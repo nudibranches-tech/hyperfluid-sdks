@@ -1,7 +1,7 @@
 // this file is @generated
 use super::access_request_created_log::AccessRequestCreatedLog;
 
-/// A member opened an access request (ADR-0077).
+/// A member opened an access request.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventAccessRequestCreatedVariant {

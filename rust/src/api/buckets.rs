@@ -34,6 +34,41 @@ impl BucketsListOptions {
     }
 }
 
+/// Query and header parameters of [`Buckets::delete`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct BucketsDeleteOptions {
+    /// Also delete everything the bucket holds: every object, previous
+    /// version, delete marker and unfinished upload. Without it, the bucket is
+    /// deleted only when it is empty. A bucket under Object Lock is never
+    /// emptied, whatever this says.
+    pub delete_contents: Option<bool>,
+}
+
+impl BucketsDeleteOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self {
+            delete_contents: None,
+        }
+    }
+
+    /// Sets the `delete_contents` query parameter.
+    #[must_use]
+    pub fn delete_contents(mut self, delete_contents: impl Into<bool>) -> Self {
+        self.delete_contents = Some(delete_contents.into());
+        self
+    }
+
+    /// Sets the `delete_contents` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_delete_contents(mut self, delete_contents: Option<bool>) -> Self {
+        self.delete_contents = delete_contents;
+        self
+    }
+}
+
 /// The buckets API, from the client's
 /// [`buckets`](crate::api::Hyperfluid::buckets).
 #[derive(Clone)]
@@ -76,6 +111,12 @@ impl Buckets {
     #[must_use]
     pub fn objects(&self) -> super::BucketsObjects {
         super::BucketsObjects::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
+    /// The tags API, with the options of this one.
+    #[must_use]
+    pub fn tags(&self) -> super::BucketsTags {
+        super::BucketsTags::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// `GET /api/v1/harbors/{harbor_id}/buckets`.
@@ -139,13 +180,21 @@ impl Buckets {
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500, 503).
-    pub fn delete(&self, harbor_id: uuid::Uuid, bucket_name: &str) -> crate::api::Call<()> {
+    pub fn delete(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+        options: impl Into<Option<BucketsDeleteOptions>>,
+    ) -> crate::api::Call<()> {
+        let BucketsDeleteOptions { delete_contents } = options.into().unwrap_or_default();
+
         crate::request::Request::new(
             http::Method::DELETE,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}",
         )
         .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
+        .with_optional_query_param("delete_contents", delete_contents)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -176,7 +225,7 @@ impl Buckets {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 429).
     pub fn archive_export(
         &self,
         harbor_id: uuid::Uuid,
@@ -198,7 +247,7 @@ impl Buckets {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 413, 429).
     pub fn archive_import(
         &self,
         harbor_id: uuid::Uuid,
@@ -242,7 +291,7 @@ impl Buckets {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 413).
     pub fn archive_import_complete_multipart(
         &self,
         harbor_id: uuid::Uuid,
@@ -260,11 +309,38 @@ impl Buckets {
         .empty(&self.cfg)
     }
 
+    /// Sign parts of a transit upload again. A part URL lives 15
+    /// minutes, so an upload that lasts longer asks for the next ones as it goes:
+    /// the caller is authorized anew each time, on their own open reservation, and
+    /// every URL still signs the length the size declared at prepare gives it.
+    ///
+    /// `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/part-urls`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409).
+    pub fn archive_import_part_urls(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+        sign_archive_part_urls_request: crate::models::SignArchivePartUrlsRequest,
+    ) -> crate::api::Call<crate::models::ArchivePartUrls> {
+        crate::request::Request::new(
+            http::Method::POST,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/part-urls",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_path_param("bucket_name", bucket_name)
+        .with_body_param(sign_archive_part_urls_request)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 413, 429).
     pub fn archive_import_prepare(
         &self,
         harbor_id: uuid::Uuid,
@@ -282,16 +358,55 @@ impl Buckets {
         .json(&self.cfg)
     }
 
-    /// Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned
-    /// identity (`PlatformS3Consumer::BucketCredentialsReveal`) holding the full
-    /// data-plane verb set on this ONE bucket, in place of the harbor-wide RGW
-    /// tenant-owner key this replaced. Requires `bucket:credentials_read` (Owner
-    /// tier) — deliberately stricter than `bucket:read`, which only gates
-    /// metadata.
+    /// Release a transit upload reservation whose upload or import failed, by the
+    /// `upload_operation_id` prepare returned: the creator's slot is free at once
+    /// rather than two hours later, and what was uploaded is removed.
     ///
-    /// Idempotent, like the static secret it replaces: the identity and its key
-    /// are ensured, not recreated, so a repeat call returns the SAME credential
-    /// until it is rotated or revoked.
+    /// `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/uploads/{upload_operation_id}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn delete_archive_import_upload(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+        upload_operation_id: uuid::Uuid,
+    ) -> crate::api::Call<()> {
+        crate::request::Request::new(http::Method::DELETE, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/uploads/{upload_operation_id}")
+
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_path_param("bucket_name", bucket_name)
+            .with_styled_path_param("upload_operation_id", upload_operation_id, "simple", false)
+            .with_options(&self.options)
+        .empty(&self.cfg)
+    }
+
+    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn archive_transit(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+    ) -> crate::api::Call<crate::models::ArchiveTransitInfo> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_path_param("bucket_name", bucket_name)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Returns an S3 key that reads and writes this one bucket. Requires
+    /// `bucket:credentials_read` (Owner tier), not only `bucket:read`.
+    ///
+    /// Idempotent: a repeat call returns the same credential until it is rotated or
+    /// revoked.
     ///
     /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials`.
     ///
@@ -430,25 +545,26 @@ impl Buckets {
         .json(&self.cfg)
     }
 
-    /// Removes the bucket's tags. With the zone's tagging available the tag set
-    /// is emptied; with it unavailable (a create-time tag set the zone refused)
-    /// the setting is removed altogether, so the bucket's other changes stop
-    /// waiting on it.
-    ///
-    /// `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags`.
+    /// `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 503).
-    pub fn delete_tags(&self, harbor_id: uuid::Uuid, bucket_name: &str) -> crate::api::Call<()> {
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 429).
+    pub fn create_object_transfer(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+        transfer_objects_request: crate::models::TransferObjectsRequest,
+    ) -> crate::api::Call<crate::models::BucketArchiveOperation> {
         crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags",
+            http::Method::POST,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers",
         )
         .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
+        .with_body_param(transfer_objects_request)
         .with_options(&self.options)
-        .empty(&self.cfg)
+        .json(&self.cfg)
     }
 
     /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning`.

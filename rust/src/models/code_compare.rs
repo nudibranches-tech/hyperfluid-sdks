@@ -8,7 +8,7 @@ pub struct CodeCompare {
     /// Commits of `head` that `base` lacks.
     pub ahead: i32,
 
-    /// The commit compared from; `None` for a repository's first commit, which has no parent.
+    /// The commit compared from; absent for a repository's first commit, which has no parent.
     pub base: Option<String>,
 
     /// Commits of `base` that `head` lacks.

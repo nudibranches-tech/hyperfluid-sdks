@@ -1,7 +1,7 @@
 // this file is @generated
 use super::finding_box::FindingBox;
 
-/// One check's finding on one render (UX revision 9.5 "Checks").
+/// One check's finding on one render.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct RenderFinding {

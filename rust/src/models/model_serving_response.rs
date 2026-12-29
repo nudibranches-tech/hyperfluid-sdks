@@ -9,23 +9,23 @@ use super::{
 pub struct ModelServingResponse {
     pub config: ModelConfig,
 
-    /// The decision surfaces this serving exposes, as published by the
-    /// operator (decision servings only; `None` otherwise).
+    /// The decision surfaces this serving exposes (decision servings
+    /// only; absent otherwise).
     pub decision_surfaces: Option<Vec<DecisionSurface>>,
 
     /// Human-readable display name
     pub display_name: String,
 
-    /// `false` when the workload has been stopped (#3712) — still listed,
+    /// `false` when the workload has been stopped — still listed,
     /// still deletable, holding no GPU.
     pub enabled: bool,
 
     /// OpenAI-compatible endpoint
     pub endpoint: Option<String>,
 
-    /// The human sentence behind [`Self::phase`]. For an unschedulable pod
+    /// The human sentence behind `phase`. For an unschedulable pod
     /// this is the SCHEDULER's own message, carried verbatim so the console
-    /// can show it without kubectl (#3711).
+    /// can show it without kubectl.
     pub message: Option<String>,
 
     /// Model identifier
@@ -33,7 +33,7 @@ pub struct ModelServingResponse {
 
     pub model_type: ModelType,
 
-    /// CRD resource name
+    /// Name of the model serving.
     pub name: String,
 
     pub phase: Option<ModelServingPhase>,
@@ -41,8 +41,8 @@ pub struct ModelServingResponse {
     /// Ready replicas
     pub ready_replicas: i32,
 
-    /// Machine-readable reason behind [`Self::phase`] — `Unschedulable`,
-    /// `GpuBudgetExceeded`, `NotEntitled`… `None` while nothing is wrong.
+    /// Machine-readable reason behind `phase` — `Unschedulable`,
+    /// `GpuBudgetExceeded`, `NotEntitled`… absent while nothing is wrong.
     pub reason: Option<String>,
 
     pub resources: ModelResources,

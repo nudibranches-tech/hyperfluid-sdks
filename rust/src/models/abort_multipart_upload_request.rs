@@ -2,7 +2,8 @@
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct AbortMultipartUploadRequest {
-    pub bucket: String,
+    /// Staging bucket (same Harbor) holding the parts; absent for transit.
+    pub bucket: Option<Option<String>>,
 
     pub key: String,
 
@@ -15,24 +16,34 @@ pub struct AbortMultipartUploadRequest {
 impl AbortMultipartUploadRequest {
     /// Creates a value from its required fields.
     #[must_use]
-    pub fn new(
-        bucket: impl Into<String>,
-        key: impl Into<String>,
-        upload_id: impl Into<String>,
-    ) -> Self {
+    pub fn new(key: impl Into<String>, upload_id: impl Into<String>) -> Self {
         Self {
-            bucket: bucket.into(),
+            bucket: None,
             key: key.into(),
             upload_id: upload_id.into(),
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `bucket`.
+    #[must_use]
+    pub fn bucket(mut self, bucket: impl Into<String>) -> Self {
+        self.bucket = Some(Some(bucket.into()));
+        self
+    }
+
+    /// Sends `bucket` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_bucket(mut self) -> Self {
+        self.bucket = Some(None);
+        self
     }
 }
 
 impl crate::models::codec::Decode for AbortMultipartUploadRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("bucket")?;
+        let field_0 = fields.nullable("bucket")?;
         let field_1 = fields.required("key")?;
         let field_2 = fields.required("upload_id")?;
         let rest = fields.rest()?;
@@ -50,7 +61,7 @@ impl crate::models::codec::Encode for AbortMultipartUploadRequest {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
-        out.put("bucket", &self.bucket)?;
+        crate::models::codec::put_some(out, "bucket", &self.bucket)?;
         out.put("key", &self.key)?;
         out.put("upload_id", &self.upload_id)?;
         crate::models::codec::flatten(out, &self.extra)

@@ -14,8 +14,8 @@ pub struct CatalogRepositoryResponse {
     /// The `<project-name>` segment (the logical project this repo lives under).
     pub project: String,
 
-    /// Full repository path `<harbor-slug>/<project-name>/<image>` (the org is
-    /// in the registry Host, not the path — ADR-0014 §Scoping amendment).
+    /// Full repository path `<harbor-slug>/<project-name>/<image>`. The organization is in the
+    /// registry host, not in the path.
     pub repository: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{line::Line, requirements_tally::RequirementsTally};
 
-/// The notes of a release (ADR-0060 D13.5), drafted from the Spec deltas of the Changes it
+/// The notes of a release, drafted from the Spec deltas of the Changes it
 /// carries, never from commit messages; editable, outside `content_hash`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -13,7 +13,7 @@ pub struct ReleaseNotes {
     pub database: String,
 
     /// What `describe` Changes wrote into the Spec of what was already built: never New, since
-    /// users already had it (UX revision 9.8). Absent in notes kept before it existed.
+    /// users already had it. Absent in notes kept before it existed.
     pub described: Option<Vec<Line>>,
 
     /// The Examples `fix` Changes made pass.

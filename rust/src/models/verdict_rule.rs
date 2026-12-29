@@ -3,8 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// The detector that produced a verdict. The wire names are the `rule` column
-/// and what OPA reports in `agent_verdicts[<subject>].rule`.
+/// The detector that produced a verdict.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum VerdictRule {

@@ -1,14 +1,15 @@
 // this file is @generated
-use super::red_team_profile::RedTeamProfile;
+use super::{red_team_profile::RedTeamProfile, workload_egress::WorkloadEgress};
 
-/// `POST /runs`. `budget` and `model` stay absent unless chosen: the operator
-/// resolves them at reconcile, and the CR never carries a default.
+/// `POST /runs`. `budget` and `model` take the platform default when absent.
 #[derive(Clone, Debug, PartialEq)]
 pub struct StartRedTeamRunRequest {
     /// Agent invocations. Absent: the profile's default.
     pub budget: Option<Option<i32>>,
 
     pub diff_base: Option<Option<String>>,
+
+    pub egress: Option<Option<WorkloadEgress>>,
 
     /// The model the audit runs on. Absent: the environment's audit model,
     /// else the platform default. A model the `red_team_allowed_models` rule
@@ -36,6 +37,7 @@ impl StartRedTeamRunRequest {
         Self {
             budget: None,
             diff_base: None,
+            egress: None,
             model: None,
             profile: profile.into(),
             r#ref: None,
@@ -70,6 +72,20 @@ impl StartRedTeamRunRequest {
     #[must_use]
     pub fn clear_diff_base(mut self) -> Self {
         self.diff_base = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -121,20 +137,22 @@ impl crate::models::codec::Decode for StartRedTeamRunRequest {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.nullable("budget")?;
         let field_1 = fields.nullable("diff_base")?;
-        let field_2 = fields.nullable("model")?;
-        let field_3 = fields.required("profile")?;
-        let field_4 = fields.nullable("ref")?;
-        let field_5 = fields.required("repository_id")?;
-        let field_6 = fields.nullable("scope_paths")?;
+        let field_2 = fields.nullable("egress")?;
+        let field_3 = fields.nullable("model")?;
+        let field_4 = fields.required("profile")?;
+        let field_5 = fields.nullable("ref")?;
+        let field_6 = fields.required("repository_id")?;
+        let field_7 = fields.nullable("scope_paths")?;
         let rest = fields.rest()?;
         Ok(Self {
             budget: field_0,
             diff_base: field_1,
-            model: field_2,
-            profile: field_3,
-            r#ref: field_4,
-            repository_id: field_5,
-            scope_paths: field_6,
+            egress: field_2,
+            model: field_3,
+            profile: field_4,
+            r#ref: field_5,
+            repository_id: field_6,
+            scope_paths: field_7,
             extra: rest,
         })
     }
@@ -147,6 +165,7 @@ impl crate::models::codec::Encode for StartRedTeamRunRequest {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "budget", &self.budget)?;
         crate::models::codec::put_some(out, "diff_base", &self.diff_base)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "model", &self.model)?;
         out.put("profile", &self.profile)?;
         crate::models::codec::put_some(out, "ref", &self.r#ref)?;

@@ -1,7 +1,7 @@
 // this file is @generated
 use super::secret_ref::SecretRef;
 
-/// [`SharePointSourceConfig`], loosened for an update: the credential pair is
+/// `SharePointSourceConfig`, loosened for an update: the credential pair is
 /// optional (omit both to keep the existing one) instead of exactly one being
 /// required.
 #[derive(Clone, Debug, PartialEq)]

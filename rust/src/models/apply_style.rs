@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// Apply a published Style to a product: `None` is the latest version.
+/// Apply a published Style to a product: absent is the latest version.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ApplyStyle {
     pub version: Option<Option<i32>>,

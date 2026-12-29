@@ -1,11 +1,10 @@
 // this file is @generated
 
-/// Records the OIDC client the operator provisioned for a container app.
+/// Records the OIDC client the platform provisioned for a container app.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ContainerAppAuthStatus {
-    /// `client_id` of the Keycloak client this app uses: `ca_<harbor>_<app>`, or a
-    /// recorded `ca-<app>`, kept while no older app of another harbor records it.
+    /// `client_id` of the OIDC client this app signs users in with.
     pub client_id: String,
 
     /// Organization realm the client lives in, or the pool id when the app
@@ -13,8 +12,7 @@ pub struct ContainerAppAuthStatus {
     pub realm: String,
 
     /// The `UserPool` the app signs in through; absent for the organization
-    /// realm. Its client is the app's owned `UserPoolClient`, not a Keycloak
-    /// client of the platform.
+    /// realm.
     pub user_pool: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.

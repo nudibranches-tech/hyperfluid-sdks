@@ -4,13 +4,13 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CreditLedgerLine {
-    /// Who authorised it. `None` for machine-written spend lines, which are
+    /// Who authorised it. Absent for machine-written spend lines, which are
     /// attributed by principal instead.
     pub actor: Option<String>,
 
     pub amount_micro_credits: i64,
 
-    /// Seconds of audio a transcription debit paid for (ADR-0075). `None` on
+    /// Seconds of audio a transcription debit paid for. Absent on
     /// every other line.
     pub audio_seconds: Option<i64>,
 
@@ -21,7 +21,7 @@ pub struct CreditLedgerLine {
     pub created_at: chrono::DateTime<chrono::Utc>,
 
     /// Decisions a decision-model debit paid for (decision-models.md
-    /// section 7). `None` on every other line.
+    /// section 7). Absent on every other line.
     pub decisions: Option<i64>,
 
     pub id: uuid::Uuid,

@@ -1,8 +1,8 @@
 // this file is @generated
 use super::{cut_owner::CutOwner, declared_by::DeclaredBy};
 
-/// A cut declaration (#5723): the object the cut was written to, who owns the
-/// cut, and why. The cut is what the operator reconciles into a closed path.
+/// A cut declaration: the object the cut was written to, who owns the
+/// cut, and why.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct EdgeCut {

@@ -3,7 +3,8 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AccountIdentityProvider {
-    /// Alias in the organization's realm, the argument of Keycloak's `idp_link` action.
+    /// Alias of the provider in the organization's realm, the argument of the `idp_link` account
+    /// action.
     pub alias: String,
 
     pub display_name: String,

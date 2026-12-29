@@ -13,6 +13,7 @@ async fn list() {
         .list(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            None,
         )
         .await
         .unwrap();
@@ -79,7 +80,7 @@ async fn retrieve_crd() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"buckets":["sample"],"config":"sample","status":{"granted_buckets":["sample"],"phase":"sample","spec_observed":true,"unresolved_allowlists":["sample"]}}"#,
+        r#"{"buckets":["sample"],"config":"sample","status":{"granted_buckets":["sample"],"phase":"sample","spec_observed":false}}"#,
     );
     client
         .nextflow()

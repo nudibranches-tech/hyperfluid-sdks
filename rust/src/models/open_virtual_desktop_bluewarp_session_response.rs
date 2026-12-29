@@ -1,5 +1,8 @@
 // this file is @generated
-use super::{bluewarp_grant::BluewarpGrant, bluewarp_output::BluewarpOutput};
+use super::{
+    bluewarp_grant::BluewarpGrant, bluewarp_output::BluewarpOutput,
+    channels_summary::ChannelsSummary,
+};
 
 /// What a browser needs to open a Bluewarp session (build contract 1.9). No
 /// username, no password: the token is bound to the client's key and verified
@@ -8,6 +11,8 @@ use super::{bluewarp_grant::BluewarpGrant, bluewarp_output::BluewarpOutput};
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct OpenVirtualDesktopBluewarpSessionResponse {
+    pub channels: ChannelsSummary,
+
     pub expires_at: chrono::DateTime<chrono::Utc>,
 
     pub grants: Vec<BluewarpGrant>,
@@ -46,6 +51,7 @@ impl OpenVirtualDesktopBluewarpSessionResponse {
     /// Creates a value from its required fields.
     #[must_use]
     pub fn new(
+        channels: ChannelsSummary,
         expires_at: chrono::DateTime<chrono::Utc>,
         grants: Vec<BluewarpGrant>,
         host_certificate_hashes: Vec<String>,
@@ -59,6 +65,7 @@ impl OpenVirtualDesktopBluewarpSessionResponse {
         token: impl Into<String>,
     ) -> Self {
         Self {
+            channels,
             expires_at,
             grants,
             host_certificate_hashes,
@@ -78,30 +85,32 @@ impl OpenVirtualDesktopBluewarpSessionResponse {
 impl crate::models::codec::Decode for OpenVirtualDesktopBluewarpSessionResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("expires_at")?;
-        let field_1 = fields.required("grants")?;
-        let field_2 = fields.required("host_certificate_hashes")?;
-        let field_3 = fields.required("host_identity_sha256")?;
-        let field_4 = fields.required("lease_seconds")?;
-        let field_5 = fields.required("output")?;
-        let field_6 = fields.required("relay_url")?;
-        let field_7 = fields.required("session_expires_at")?;
-        let field_8 = fields.required("session_id")?;
-        let field_9 = fields.required("ticket")?;
-        let field_10 = fields.required("token")?;
+        let field_0 = fields.required("channels")?;
+        let field_1 = fields.required("expires_at")?;
+        let field_2 = fields.required("grants")?;
+        let field_3 = fields.required("host_certificate_hashes")?;
+        let field_4 = fields.required("host_identity_sha256")?;
+        let field_5 = fields.required("lease_seconds")?;
+        let field_6 = fields.required("output")?;
+        let field_7 = fields.required("relay_url")?;
+        let field_8 = fields.required("session_expires_at")?;
+        let field_9 = fields.required("session_id")?;
+        let field_10 = fields.required("ticket")?;
+        let field_11 = fields.required("token")?;
         let rest = fields.rest()?;
         Ok(Self {
-            expires_at: field_0,
-            grants: field_1,
-            host_certificate_hashes: field_2,
-            host_identity_sha256: field_3,
-            lease_seconds: field_4,
-            output: field_5,
-            relay_url: field_6,
-            session_expires_at: field_7,
-            session_id: field_8,
-            ticket: field_9,
-            token: field_10,
+            channels: field_0,
+            expires_at: field_1,
+            grants: field_2,
+            host_certificate_hashes: field_3,
+            host_identity_sha256: field_4,
+            lease_seconds: field_5,
+            output: field_6,
+            relay_url: field_7,
+            session_expires_at: field_8,
+            session_id: field_9,
+            ticket: field_10,
+            token: field_11,
             extra: rest,
         })
     }
@@ -112,6 +121,7 @@ impl crate::models::codec::Encode for OpenVirtualDesktopBluewarpSessionResponse 
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        out.put("channels", &self.channels)?;
         out.put("expires_at", &self.expires_at)?;
         out.put("grants", &self.grants)?;
         out.put("host_certificate_hashes", &self.host_certificate_hashes)?;

@@ -5,8 +5,7 @@ use super::skill_registry_ref_dto::SkillRegistryRefDto;
 #[derive(Clone, Debug, PartialEq)]
 pub struct UpdateWorkstationSkillRegistriesRequest {
     /// The complete new list — this is a replace, not a merge, so an empty list
-    /// detaches everything. Capped at
-    /// `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
+    /// detaches everything.
     pub skill_registries: Vec<SkillRegistryRefDto>,
 
     /// Properties this version of the SDK does not know, sent back as received.

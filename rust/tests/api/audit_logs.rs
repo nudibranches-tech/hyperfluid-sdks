@@ -24,7 +24,11 @@ async fn get_audit_log_handler() {
 
 #[tokio::test]
 async fn retrieve_freshness() {
-    let (client, requests) = mock(200, Some("application/json"), r#"{}"#);
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"collection_enabled":false}"#,
+    );
     client
         .audit_logs()
         .retrieve_freshness("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())

@@ -11,7 +11,7 @@ pub struct DevWorkstationStatusResponse {
 
     pub pod_namespace: Option<String>,
 
-    /// `WorkstationTemplate` name the workstation was created from. `None` =
+    /// `WorkstationTemplate` name the workstation was created from. Absent =
     /// platform default base.
     pub template_ref: Option<String>,
 

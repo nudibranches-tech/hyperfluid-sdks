@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// A dashboard-level filter (issue #2948). Its value is substituted into
+/// A dashboard-level filter. Its value is substituted into
 /// widget SQL wherever `{{name}}` appears; substitution happens client-side
 /// with typed escaping, and Bifrost's SELECT-only validator is the security
 /// backstop (a value that tries to inject non-SELECT is rejected at execution).

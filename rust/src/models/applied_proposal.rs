@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// Result of persisting an [`OntologyProposal`] — counts only, not the
+/// Result of persisting an `OntologyProposal` — counts only, not the
 /// created rows themselves (the caller re-lists if it needs them). An
 /// existing `api_name` (object type or link type) is skipped rather than
 /// failing the whole batch, so re-applying a proposal after editing it is

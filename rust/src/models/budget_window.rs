@@ -3,7 +3,7 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Which period a budget covers: one 2h slot, or the calendar month (D1).
+/// Which period a budget covers: one 2h slot, or the calendar month.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum BudgetWindow {

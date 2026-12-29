@@ -14,7 +14,7 @@ pub struct RegisterPerson {
     /// register, so it is always shown here.
     pub email: String,
 
-    /// `None` once the account was deleted.
+    /// Absent once the account was deleted.
     pub user_id: Option<uuid::Uuid>,
 
     /// Properties this version of the SDK does not know, sent back as received.

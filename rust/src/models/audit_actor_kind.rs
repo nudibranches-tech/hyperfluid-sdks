@@ -3,11 +3,9 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Which kind of principal an audited `oauth_id` resolved to. `Platform` is a
-/// client the operator provisioned for the platform's own components in the
-/// org's realm (Bifrost, the dock's Trino OAuth client, object-storage STS —
-/// see `platform_identities`). `Unknown` covers both a human with no
-/// `user_identities` row yet and a subject nobody owns.
+/// Which kind of principal an audited `oauth_id` belongs to. `Platform` is a client the platform
+/// created for its own components. `Unknown` is an id that matches no known principal, such as a
+/// person the console has not recorded yet.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum AuditActorKind {

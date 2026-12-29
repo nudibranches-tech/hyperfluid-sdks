@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// Head pod sizing. `None` fields resolve to the platform default.
+/// Head pod sizing. Absent fields resolve to the platform default.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct NextflowHeadRequest {
     pub cpu: Option<String>,

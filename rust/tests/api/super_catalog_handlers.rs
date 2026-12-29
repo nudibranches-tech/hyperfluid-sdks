@@ -31,7 +31,7 @@ async fn create_data_dock_catalog() {
         .create_data_dock_catalog(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             decode::<hyperfluid::models::CreateDataDockCatalogRequest>(
-                r#"{"kind":"Faker","name":"sample"}"#,
+                r#"{"kind":"Tpcds","name":"sample"}"#,
             ),
         )
         .await
@@ -56,5 +56,27 @@ async fn delete_data_dock_catalog() {
     assert_eq!(
         *requests.lock().unwrap(),
         ["DELETE /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs/catalog_name"]
+    );
+}
+
+#[tokio::test]
+async fn update_data_dock_catalog() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"kind":"sample","name":"sample"}"#,
+    );
+    client
+        .super_catalog_handlers()
+        .update_data_dock_catalog(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "catalog_name",
+            decode::<hyperfluid::models::PatchDataDockCatalogRequest>(r#"{}"#),
+        )
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["PATCH /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs/catalog_name"]
     );
 }

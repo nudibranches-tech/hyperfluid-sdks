@@ -4,11 +4,11 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct PlacementGroupOption {
-    /// Written by the platform administrator, shown as is. `None` for the
+    /// Written by the platform administrator, shown as is. Absent for the
     /// shared pool.
     pub description: Option<String>,
 
-    /// Written by the platform administrator. `None` for the shared pool,
+    /// Written by the platform administrator. Absent for the shared pool,
     /// whose name the console takes from its translations.
     pub display_name: Option<String>,
 
@@ -20,11 +20,11 @@ pub struct PlacementGroupOption {
     /// nothing. Always `false` without a product.
     pub is_default: bool,
 
-    /// Machines a workload placed there can land on (overlapping and closed
-    /// machines left out, D2, D14).
+    /// Machines a workload placed there can land on. Machines shared with another group and closed
+    /// machines are left out.
     pub machine_count: i32,
 
-    /// Whether this option is the built-in shared pool (D7).
+    /// Whether this option is the built-in shared pool.
     pub shared_pool: bool,
 
     /// Distinct zones among those machines.

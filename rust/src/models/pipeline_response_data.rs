@@ -15,13 +15,15 @@ pub struct PipelineResponseData {
 
     pub org_id: uuid::Uuid,
 
+    /// Cron expression, `one_off` or `manual`: a manual pipeline has no
+    /// schedule to suspend.
+    pub schedule: Option<String>,
+
     /// `true` while the pipeline is scheduling runs — the inverse of
-    /// [`Self::suspended`], kept as the field older clients read.
+    /// `suspended`, kept as the field older clients read.
     pub status: bool,
 
     /// Whether the underlying CronJob is suspended (no new scheduled runs).
-    /// Read from the pipeline CRD, so it reflects what the cluster will do
-    /// rather than what the console last asked for.
     pub suspended: bool,
 
     pub r#type: String,
@@ -49,6 +51,7 @@ impl PipelineResponseData {
             id,
             name: name.into(),
             org_id,
+            schedule: None,
             status,
             suspended,
             r#type: r#type.into(),
@@ -65,9 +68,10 @@ impl crate::models::codec::Decode for PipelineResponseData {
         let field_2 = fields.required("id")?;
         let field_3 = fields.required("name")?;
         let field_4 = fields.required("org_id")?;
-        let field_5 = fields.required("status")?;
-        let field_6 = fields.required("suspended")?;
-        let field_7 = fields.required("type")?;
+        let field_5 = fields.optional("schedule")?;
+        let field_6 = fields.required("status")?;
+        let field_7 = fields.required("suspended")?;
+        let field_8 = fields.required("type")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
@@ -75,9 +79,10 @@ impl crate::models::codec::Decode for PipelineResponseData {
             id: field_2,
             name: field_3,
             org_id: field_4,
-            status: field_5,
-            suspended: field_6,
-            r#type: field_7,
+            schedule: field_5,
+            status: field_6,
+            suspended: field_7,
+            r#type: field_8,
             extra: rest,
         })
     }
@@ -93,6 +98,7 @@ impl crate::models::codec::Encode for PipelineResponseData {
         out.put("id", &self.id)?;
         out.put("name", &self.name)?;
         out.put("org_id", &self.org_id)?;
+        crate::models::codec::put_some(out, "schedule", &self.schedule)?;
         out.put("status", &self.status)?;
         out.put("suspended", &self.suspended)?;
         out.put("type", &self.r#type)?;

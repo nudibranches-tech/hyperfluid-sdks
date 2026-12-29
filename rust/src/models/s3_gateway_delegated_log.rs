@@ -2,9 +2,8 @@
 
 /// A request the S3 gateway delegated to the platform's control backend (bucket creation and
 /// configuration) instead of evaluating policy and proxying it. The platform's control backend, not
-/// the gateway's policy, decides it, so there is no policy input; this records what was asked and what the control backend
-/// answered. `decision_id` is the gateway's request id, the `x-s0-request-id` the control
-/// backend logs.
+/// the gateway's policy, decides it, so there is no policy input; this records what was asked and
+/// what the control backend answered. `decision_id` is the gateway's request id.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct S3GatewayDelegatedLog {

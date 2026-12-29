@@ -15,7 +15,7 @@ pub struct ReleaseRules {
     /// carries.
     pub needed: Vec<NeededApproval>,
 
-    /// The organization's models could not be read (see [`RulesEvaluation::partial`]).
+    /// The organization's models could not be read (see `partial`).
     pub partial: bool,
 
     /// The rules evaluated, at their versions.

@@ -11,7 +11,7 @@ pub struct ScmPodCheck {
 
     pub state: ScmPodState,
 
-    /// Whether the token in the pod is the stored one. `None` for a minted
+    /// Whether the token in the pod is the stored one. Absent for a minted
     /// token, or when the pod could not say.
     pub token_current: Option<bool>,
 

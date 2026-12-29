@@ -5,6 +5,9 @@
 pub struct AppTemplateResponse {
     pub created_at: chrono::DateTime<chrono::Utc>,
 
+    /// Retired version: existing instances keep it, new ones are refused.
+    pub deprecated: Option<bool>,
+
     pub description: Option<String>,
 
     pub display_name: Option<String>,
@@ -51,6 +54,7 @@ impl AppTemplateResponse {
     ) -> Self {
         Self {
             created_at,
+            deprecated: None,
             description: None,
             display_name: None,
             icon: None,
@@ -73,35 +77,37 @@ impl crate::models::codec::Decode for AppTemplateResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("created_at")?;
-        let field_1 = fields.optional("description")?;
-        let field_2 = fields.optional("display_name")?;
-        let field_3 = fields.optional("icon")?;
-        let field_4 = fields.required("id")?;
-        let field_5 = fields.optional("license")?;
-        let field_6 = fields.optional("maintainer")?;
-        let field_7 = fields.required("name")?;
-        let field_8 = fields.required("singleton")?;
-        let field_9 = fields.optional("source_url")?;
-        let field_10 = fields.required("spec")?;
-        let field_11 = fields.required("tags")?;
-        let field_12 = fields.required("updated_at")?;
-        let field_13 = fields.required("version")?;
+        let field_1 = fields.optional("deprecated")?;
+        let field_2 = fields.optional("description")?;
+        let field_3 = fields.optional("display_name")?;
+        let field_4 = fields.optional("icon")?;
+        let field_5 = fields.required("id")?;
+        let field_6 = fields.optional("license")?;
+        let field_7 = fields.optional("maintainer")?;
+        let field_8 = fields.required("name")?;
+        let field_9 = fields.required("singleton")?;
+        let field_10 = fields.optional("source_url")?;
+        let field_11 = fields.required("spec")?;
+        let field_12 = fields.required("tags")?;
+        let field_13 = fields.required("updated_at")?;
+        let field_14 = fields.required("version")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
-            description: field_1,
-            display_name: field_2,
-            icon: field_3,
-            id: field_4,
-            license: field_5,
-            maintainer: field_6,
-            name: field_7,
-            singleton: field_8,
-            source_url: field_9,
-            spec: field_10,
-            tags: field_11,
-            updated_at: field_12,
-            version: field_13,
+            deprecated: field_1,
+            description: field_2,
+            display_name: field_3,
+            icon: field_4,
+            id: field_5,
+            license: field_6,
+            maintainer: field_7,
+            name: field_8,
+            singleton: field_9,
+            source_url: field_10,
+            spec: field_11,
+            tags: field_12,
+            updated_at: field_13,
+            version: field_14,
             extra: rest,
         })
     }
@@ -113,6 +119,7 @@ impl crate::models::codec::Encode for AppTemplateResponse {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("created_at", &self.created_at)?;
+        crate::models::codec::put_some(out, "deprecated", &self.deprecated)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
         crate::models::codec::put_some(out, "display_name", &self.display_name)?;
         crate::models::codec::put_some(out, "icon", &self.icon)?;

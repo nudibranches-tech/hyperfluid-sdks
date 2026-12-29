@@ -4,10 +4,10 @@ use super::config_applied_state::ConfigAppliedState;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ConfigAppliedView {
-    /// The operator's message, in its own words.
+    /// The platform's message, in its own words.
     pub message: Option<String>,
 
-    /// The operator's reason code (`CapabilityMissing`, `VersioningNotOpen`,
+    /// The platform's reason code (`CapabilityMissing`, `VersioningNotOpen`,
     /// `InvalidConfig`, `UnknownStorageClass`, `ObjectLockNotOpen`,
     /// `ObjectLockNotEnabledAtCreation`, `<Kind>NotApplied`, `QuotaNotApplied`,
     /// `BackendNotReady`...). Absent when nothing names one.

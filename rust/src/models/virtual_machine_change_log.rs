@@ -1,7 +1,7 @@
 // this file is @generated
 use super::virtual_machine_change_action::VirtualMachineChangeAction;
 
-/// A change of a VM's configuration made through the console (ADR-0079).
+/// A change of a VM's configuration made through the console.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct VirtualMachineChangeLog {
@@ -12,7 +12,8 @@ pub struct VirtualMachineChangeLog {
 
     pub after: Option<serde_json::Value>,
 
-    /// The staged fields before the write (`{cpu, memory, disk}`, `{media, bootOrder, bootDisk}`).
+    /// The changed fields before the write (`{cpu, memory, disk}`, `{media, bootOrder, bootDisk}`,
+    /// `{clipboard, fileTransfer}` with `null` for a flag that was absent).
     pub before: Option<serde_json::Value>,
 
     pub harbor_id: uuid::Uuid,

@@ -12,7 +12,7 @@ pub struct ContainerAppArgocdResponse {
 
     pub state: ContainerAppArgocdState,
 
-    /// Read from the ContainerApp CR, with no call to Argo CD.
+    /// Name of the Argo CD application that tracks this app. Absent when none does.
     pub tracked_instance: Option<String>,
 
     pub unresolved_reason: Option<ArgocdUnresolvedReason>,

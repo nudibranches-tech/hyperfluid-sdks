@@ -57,7 +57,9 @@ impl BucketsArchiveOperationsListOptions {
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct BucketsArchiveOperationsDownloadOptions {
-    /// URL expiration in seconds (default 3600, max 86400).
+    /// URL expiration in seconds. An explicit staging bucket: default 3600,
+    /// max 86400. Transit: default 300, max 3600 and never past the export's
+    /// expiry.
     pub expires_in: Option<i64>,
 }
 

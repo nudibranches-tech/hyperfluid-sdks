@@ -3,9 +3,7 @@ use super::{
     iceberg_column_definition::IcebergColumnDefinition, medallion_tier::MedallionTier, value::Value,
 };
 
-/// Request to create an Iceberg table. The backend renders the DDL from
-/// `columns`, saves the metadata and materializes the TrinoTable CRD from the
-/// same input. `columns` is required: a request without it gets a 400.
+/// Request to create an Iceberg table. `columns` is required: a request without it gets a 400.
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateIcebergTableMetadataRequest {
     pub columns: Option<Option<Vec<IcebergColumnDefinition>>>,
@@ -22,7 +20,12 @@ pub struct CreateIcebergTableMetadataRequest {
 
     pub primary_key: Option<Option<Vec<String>>>,
 
+    /// The schema's `id` as listed. The nil id listed for a schema the console
+    /// never registered is accepted along with `schema_name`.
     pub schema_id: uuid::Uuid,
+
+    /// Required when `schema_id` is nil, ignored otherwise.
+    pub schema_name: Option<Option<String>>,
 
     pub sort_order: Option<Option<Vec<String>>>,
 
@@ -51,6 +54,7 @@ impl CreateIcebergTableMetadataRequest {
             partition_by: None,
             primary_key: None,
             schema_id,
+            schema_name: None,
             sort_order: None,
             table_name: table_name.into(),
             table_properties: None,
@@ -132,6 +136,20 @@ impl CreateIcebergTableMetadataRequest {
         self
     }
 
+    /// Sets `schema_name`.
+    #[must_use]
+    pub fn schema_name(mut self, schema_name: impl Into<String>) -> Self {
+        self.schema_name = Some(Some(schema_name.into()));
+        self
+    }
+
+    /// Sends `schema_name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_schema_name(mut self) -> Self {
+        self.schema_name = Some(None);
+        self
+    }
+
     /// Sets `sort_order`.
     #[must_use]
     pub fn sort_order(mut self, sort_order: impl Into<Vec<String>>) -> Self {
@@ -172,9 +190,10 @@ impl crate::models::codec::Decode for CreateIcebergTableMetadataRequest {
         let field_4 = fields.nullable("partition_by")?;
         let field_5 = fields.nullable("primary_key")?;
         let field_6 = fields.required("schema_id")?;
-        let field_7 = fields.nullable("sort_order")?;
-        let field_8 = fields.required("table_name")?;
-        let field_9 = fields.nullable("table_properties")?;
+        let field_7 = fields.nullable("schema_name")?;
+        let field_8 = fields.nullable("sort_order")?;
+        let field_9 = fields.required("table_name")?;
+        let field_10 = fields.nullable("table_properties")?;
         let rest = fields.rest()?;
         Ok(Self {
             columns: field_0,
@@ -184,9 +203,10 @@ impl crate::models::codec::Decode for CreateIcebergTableMetadataRequest {
             partition_by: field_4,
             primary_key: field_5,
             schema_id: field_6,
-            sort_order: field_7,
-            table_name: field_8,
-            table_properties: field_9,
+            schema_name: field_7,
+            sort_order: field_8,
+            table_name: field_9,
+            table_properties: field_10,
             extra: rest,
         })
     }
@@ -205,6 +225,7 @@ impl crate::models::codec::Encode for CreateIcebergTableMetadataRequest {
         crate::models::codec::put_some(out, "partition_by", &self.partition_by)?;
         crate::models::codec::put_some(out, "primary_key", &self.primary_key)?;
         out.put("schema_id", &self.schema_id)?;
+        crate::models::codec::put_some(out, "schema_name", &self.schema_name)?;
         crate::models::codec::put_some(out, "sort_order", &self.sort_order)?;
         out.put("table_name", &self.table_name)?;
         crate::models::codec::put_some(out, "table_properties", &self.table_properties)?;

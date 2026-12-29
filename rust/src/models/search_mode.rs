@@ -4,18 +4,6 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// How to interpret the free-text `search` term (logs explorer).
-///
-/// - `Text` (default): a case-insensitive SUBSTRING match. The term is
-///   RE2-escaped so every metacharacter is literal — `health` matches
-///   `GET /healthz`, `a.b` matches only a literal `a.b`.
-/// - `Regex`: the term is a user-authored RE2 pattern, validated to compile
-///   before it is embedded. Still forced case-insensitive (a power user can
-///   override with an inline `(?-i)`).
-///
-/// Both modes render to the same `~"(?i)…"` LogsQL regex filter on `_msg`; the
-/// only difference is whether the term is escaped (Text) or passed through
-/// (Regex). The term is always wrapped in a length-capped, quote/backslash
-/// escaped LogsQL string — never raw query syntax.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum SearchMode {

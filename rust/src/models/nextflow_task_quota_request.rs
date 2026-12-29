@@ -1,6 +1,6 @@
 // this file is @generated
 
-/// Ceiling on the task namespace. `None` fields resolve to the platform
+/// Ceiling on the task namespace. Absent fields resolve to the platform
 /// defaults.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct NextflowTaskQuotaRequest {

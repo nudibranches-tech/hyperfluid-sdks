@@ -6,15 +6,12 @@ pub struct ContainerAppPodInfo {
     /// Name of the container `status_reason`/`status_message` describe, when
     /// it names an init container specifically (e.g. `Init:0/1` surfaces as
     /// "blocked on init container `bootstrap-oidc`" rather than a bare
-    /// phase). `None` when the app has no init containers, every init
+    /// phase). Absent when the app has no init containers, every init
     /// container has already completed, or the pod is ready.
     pub blocking_container: Option<String>,
 
     /// Every container this pod actually has, app container first then init
-    /// containers in declared order (`pod_container_names`). The log-picker
-    /// UI builds its options from here, not from the CRD's current spec, so
-    /// an older or newer pod mid-rollout only ever offers containers it
-    /// really has.
+    /// containers in declared order (`pod_container_names`).
     pub containers: Vec<String>,
 
     /// The main container's image reference as Kubernetes resolved it. May
@@ -38,18 +35,17 @@ pub struct ContainerAppPodInfo {
 
     pub started_at: Option<String>,
 
-    /// True = still starting up (no readiness verdict yet, e.g.
-    /// ContainerCreating / PodInitializing); False = container running but
-    /// probe actively failing / unready; None when `ready == true`.
+    /// True = still starting up (no readiness verdict yet, e.g. ContainerCreating /
+    /// PodInitializing); False = container running but probe actively failing / unready; absent
+    /// when `ready == true`.
     pub starting: Option<bool>,
 
-    /// Longer human-readable explanation (waiting.message / prior-termination
-    /// detail / Ready-condition message). None when `ready == true`.
+    /// Longer human-readable explanation (waiting.message / prior-termination detail /
+    /// Ready-condition message). Absent when `ready == true`.
     pub status_message: Option<String>,
 
-    /// Short, machine-ish reason a non-ready instance is unhealthy, e.g.
-    /// "ContainerCreating", "CrashLoopBackOff", "ImagePullBackOff",
-    /// "ContainersNotReady". None when `ready == true`.
+    /// Short, machine-ish reason a non-ready instance is unhealthy, e.g. "ContainerCreating",
+    /// "CrashLoopBackOff", "ImagePullBackOff", "ContainersNotReady". Absent when `ready == true`.
     pub status_reason: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.

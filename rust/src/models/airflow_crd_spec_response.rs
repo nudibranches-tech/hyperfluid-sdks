@@ -4,29 +4,26 @@ use super::{
     airflow_egress_request::AirflowEgressRequest,
 };
 
-/// The live `Airflow` CRD spec (source of truth in K8s), including fields the
-/// DB does not cache (`sleep_mode`, the raw `dag_source` reference, egress,
-/// config overrides, task quota) plus the operator-owned `status`.
+/// The live configuration of an Airflow environment, with its runtime `status`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AirflowCrdSpecResponse {
-    /// `airflow.cfg` overrides (`section.key` → value); `None` = none set.
+    /// `airflow.cfg` overrides (`section.key` → value); absent = none set.
     pub config: Option<std::collections::HashMap<String, String>>,
 
     pub cpu_limit: Option<String>,
 
     pub cpu_request: Option<String>,
 
-    /// User-supplied bucket reference from `dag_source`, if any. `None` means
-    /// either "not yet resolved" or "controller-provisioned" — the resolved
-    /// name is available on the instance's `dag_bucket` (DB-cached status).
+    /// User-supplied bucket reference from `dag_source`, if any. Absent when the platform created
+    /// the bucket itself, or has not resolved it yet: the resolved name is in the instance's
+    /// `dag_bucket`.
     pub dag_bucket_ref: Option<String>,
 
     pub egress: Option<AirflowEgressRequest>,
 
-    /// The CR's `metadata.generation` this spec was read at. Send it back as
-    /// `egress_generation` on an egress `PATCH` to have it refused with a
-    /// `409` if the spec changed in between (C30).
+    /// Generation of the spec this response was read at. Send it back as `egress_generation` on an
+    /// egress `PATCH` to have it refused with a `409` if the spec changed in between.
     pub generation: Option<i64>,
 
     pub memory_limit: Option<String>,
@@ -41,7 +38,7 @@ pub struct AirflowCrdSpecResponse {
 
     pub status: AirflowCrdStatusResponse,
 
-    /// `count/pods` ceiling of the task namespace; `None` = platform default.
+    /// `count/pods` ceiling of the task namespace; absent = platform default.
     pub task_quota_max_pods: Option<i32>,
 
     pub triggerer_enabled: bool,

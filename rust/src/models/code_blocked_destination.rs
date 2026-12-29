@@ -6,8 +6,7 @@
 pub struct CodeBlockedDestination {
     pub count: i64,
 
-    /// A host name when DNS revealed it, else an address or a Cilium
-    /// identity.
+    /// A host name when DNS revealed it, else an address or a network identity.
     pub destination: String,
 
     pub last_seen: chrono::DateTime<chrono::Utc>,

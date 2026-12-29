@@ -19,7 +19,7 @@ pub struct SecretsListOptions {
     /// The `secret_type` query parameter.
     pub secret_type: Option<SecretType>,
     /// `user` keeps the secrets people created; `platform` keeps the
-    /// credentials the operator provisions for platform services (DBaaS, Ceph,
+    /// credentials provisioned for platform services (databases, object storage,
     /// KV cache, mail). Omitted = both.
     pub origin: Option<SecretOrigin>,
     /// The `limit` query parameter.
@@ -211,7 +211,7 @@ pub struct SecretsCountOptions {
     /// The `secret_type` query parameter.
     pub secret_type: Option<SecretType>,
     /// `user` counts the secrets people created; `platform` the credentials
-    /// the operator provisions. Omitted = both. Same filters, same semantics
+    /// provisioned for platform services. Omitted = both. Same filters, same semantics
     /// as `list_secrets`'s `total`.
     pub origin: Option<SecretOrigin>,
     /// Keep only the rows carrying at least one of these tags. Repeat the
@@ -352,7 +352,7 @@ pub struct SecretsListTagsOptions {
     /// The `secret_type` query parameter.
     pub secret_type: Option<SecretType>,
     /// `user`: the tags of the secrets people created; `platform`: of the
-    /// credentials the operator provisions. Omitted = both.
+    /// credentials provisioned for platform services. Omitted = both.
     pub origin: Option<SecretOrigin>,
 }
 

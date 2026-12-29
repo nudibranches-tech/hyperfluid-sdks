@@ -6,8 +6,8 @@ use super::skill_registry_scope_dto::SkillRegistryScopeDto;
 /// of it.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SkillRegistryRefDto {
-    /// Registry name (the CR name, and the directory it is mounted at inside the
-    /// pod: `/run/skills/<name>`).
+    /// Registry name, and the directory it is mounted at inside the workstation:
+    /// `/run/skills/<name>`.
     pub name: String,
 
     pub scope: Option<SkillRegistryScopeDto>,

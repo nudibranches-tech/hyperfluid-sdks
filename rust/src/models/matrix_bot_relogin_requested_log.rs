@@ -1,7 +1,6 @@
 // this file is @generated
 
-/// Audit payload for a Matrix re-login request on an organization's alert bot
-/// (ADR-0069). The actor is the enclosing request's `oauth_id`.
+/// Audit payload for a Matrix re-login request on an organization's alert bot. The actor is the enclosing request's `oauth_id`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct MatrixBotReloginRequestedLog {

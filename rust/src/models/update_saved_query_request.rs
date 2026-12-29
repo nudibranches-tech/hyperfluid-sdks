@@ -9,11 +9,6 @@ pub struct UpdateSavedQueryRequest {
 
     /// Absent = keep the current schedule; `null` = unschedule the query;
     /// a string = replace the cron.
-    ///
-    /// This is a double option on purpose. With a plain `Option<String>` serde
-    /// folds "absent" and "explicit null" together, and the repository's
-    /// `.or(current)` fallback then writes the old cron back — which left no
-    /// request at all that could stop a scheduled query.
     pub schedule: Option<Option<String>>,
 
     /// Absent = keep the current account; a value = reassign the schedule to
@@ -25,7 +20,7 @@ pub struct UpdateSavedQueryRequest {
 
     pub sql_text: Option<Option<String>>,
 
-    /// Omitted leaves suspended state unchanged. `Some(false)` (an explicit
+    /// Omitted leaves suspended state unchanged. `false` (an explicit
     /// resume) with no schedule text change also recomputes `next_run_at`
     /// fresh from now, rather than firing immediately on a stale, long-past
     /// value.

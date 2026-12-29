@@ -3,10 +3,6 @@ use super::ai_agent_mail_mode_dto::AiAgentMailModeDto;
 
 /// Mailbox configuration for the `mail` interface: one account used for both
 /// IMAP (inbound) and SMTP (replies).
-///
-/// Every field below `mode` besides `display_name`/`allowed_senders` is
-/// meaningful, and accepted, **only** in `External` mode (FR6): a `Managed`
-/// payload need not — and, per `validate_mail`, must not — set them.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct AiAgentMailDto {
     /// Senders the agent answers (substring/domain match against the parsed

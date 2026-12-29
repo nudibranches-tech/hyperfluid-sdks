@@ -1,7 +1,7 @@
 // this file is @generated
 use super::yggdrasil_process_log::YggdrasilProcessLog;
 
-/// A step of Yggdrasil's engineering process (ADR-0060 D13.6): an approval or its dismissal,
+/// A step of Yggdrasil's engineering process: an approval or its dismissal,
 /// an apply queued, done or sent back, a release cut, a sign-off, a pin, a Return, a run of
 /// the Builder started. The record of truth, which outlives the Change and the product; the
 /// Change's activity is a display copy.

@@ -1,16 +1,11 @@
 // this file is @generated
-use super::runner_flavor_dto::RunnerFlavorDto;
+use super::{runner_flavor_dto::RunnerFlavorDto, workload_egress::WorkloadEgress};
 
-/// Partial update of a `ForgejoRunner` CR. Every field is optional; an absent
-/// field leaves the current value untouched.
+/// Partial update of a Forgejo runner. Every field is optional; an absent field leaves the current
+/// value untouched.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateForgejoRunnerRequest {
-    /// Replacement allow-list references. An empty list detaches them all.
-    pub allowlists: Option<Option<Vec<String>>>,
-
-    /// Replacement extra egress FQDNs. The platform registry host the console
-    /// injected at creation is always kept, so an empty list leaves only that.
-    pub extra_egress_fqdns: Option<Option<Vec<String>>>,
+    pub egress: Option<Option<WorkloadEgress>>,
 
     pub flavor: Option<Option<RunnerFlavorDto>>,
 
@@ -21,8 +16,7 @@ pub struct UpdateForgejoRunnerRequest {
     /// New replica count; must be at least 1.
     pub replicas: Option<Option<i32>>,
 
-    /// Replacement runner image. An empty string returns the runner to the
-    /// platform default, which is resolved at reconcile time.
+    /// Replacement runner image. An empty string returns the runner to the platform default.
     pub runner_image: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -34,8 +28,7 @@ impl UpdateForgejoRunnerRequest {
     #[must_use]
     pub fn new() -> Self {
         Self {
-            allowlists: None,
-            extra_egress_fqdns: None,
+            egress: None,
             flavor: None,
             labels: None,
             replicas: None,
@@ -44,31 +37,17 @@ impl UpdateForgejoRunnerRequest {
         }
     }
 
-    /// Sets `allowlists`.
+    /// Sets `egress`.
     #[must_use]
-    pub fn allowlists(mut self, allowlists: impl Into<Vec<String>>) -> Self {
-        self.allowlists = Some(Some(allowlists.into()));
+    pub fn egress(mut self, egress: impl Into<WorkloadEgress>) -> Self {
+        self.egress = Some(Some(egress.into()));
         self
     }
 
-    /// Sends `allowlists` as `null`, clearing it.
+    /// Sends `egress` as `null`, clearing it.
     #[must_use]
-    pub fn clear_allowlists(mut self) -> Self {
-        self.allowlists = Some(None);
-        self
-    }
-
-    /// Sets `extra_egress_fqdns`.
-    #[must_use]
-    pub fn extra_egress_fqdns(mut self, extra_egress_fqdns: impl Into<Vec<String>>) -> Self {
-        self.extra_egress_fqdns = Some(Some(extra_egress_fqdns.into()));
-        self
-    }
-
-    /// Sends `extra_egress_fqdns` as `null`, clearing it.
-    #[must_use]
-    pub fn clear_extra_egress_fqdns(mut self) -> Self {
-        self.extra_egress_fqdns = Some(None);
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
         self
     }
 
@@ -132,20 +111,18 @@ impl UpdateForgejoRunnerRequest {
 impl crate::models::codec::Decode for UpdateForgejoRunnerRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.nullable("allowlists")?;
-        let field_1 = fields.nullable("extra_egress_fqdns")?;
-        let field_2 = fields.nullable("flavor")?;
-        let field_3 = fields.nullable("labels")?;
-        let field_4 = fields.nullable("replicas")?;
-        let field_5 = fields.nullable("runner_image")?;
+        let field_0 = fields.nullable("egress")?;
+        let field_1 = fields.nullable("flavor")?;
+        let field_2 = fields.nullable("labels")?;
+        let field_3 = fields.nullable("replicas")?;
+        let field_4 = fields.nullable("runner_image")?;
         let rest = fields.rest()?;
         Ok(Self {
-            allowlists: field_0,
-            extra_egress_fqdns: field_1,
-            flavor: field_2,
-            labels: field_3,
-            replicas: field_4,
-            runner_image: field_5,
+            egress: field_0,
+            flavor: field_1,
+            labels: field_2,
+            replicas: field_3,
+            runner_image: field_4,
             extra: rest,
         })
     }
@@ -156,8 +133,7 @@ impl crate::models::codec::Encode for UpdateForgejoRunnerRequest {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
-        crate::models::codec::put_some(out, "allowlists", &self.allowlists)?;
-        crate::models::codec::put_some(out, "extra_egress_fqdns", &self.extra_egress_fqdns)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "flavor", &self.flavor)?;
         crate::models::codec::put_some(out, "labels", &self.labels)?;
         crate::models::codec::put_some(out, "replicas", &self.replicas)?;

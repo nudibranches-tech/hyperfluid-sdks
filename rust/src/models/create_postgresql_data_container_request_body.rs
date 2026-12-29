@@ -4,10 +4,8 @@
 pub struct CreatePostgresqlDataContainerRequestBody {
     pub data_dock_id: uuid::Uuid,
 
-    /// Managed PostgreSQL user whose credentials back the catalog. Must be a
-    /// read-only (`viewer`) user of a DBaaS cluster in the same organization
-    /// — the console derives the connection secret from the user's CRD
-    /// status, so arbitrary secrets can no longer be linked.
+    /// Managed PostgreSQL user whose credentials back the catalog. Must be a read-only (`viewer`)
+    /// user of a managed database of the same organization.
     pub managed_postgresql_user_id: uuid::Uuid,
 
     /// Trino catalog name.

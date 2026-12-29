@@ -12,10 +12,10 @@ pub struct WorkstationFile {
     /// results.
     pub is_dir: Option<bool>,
 
-    /// Basename, e.g. `main.rs`.
+    /// Basename, e.g. `main.ts`.
     pub name: String,
 
-    /// Repo-relative path, e.g. `src/main.rs`.
+    /// Repo-relative path, e.g. `src/main.ts`.
     pub path: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

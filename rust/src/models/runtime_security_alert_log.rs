@@ -1,10 +1,8 @@
 // this file is @generated
 use super::runtime_alert_priority::RuntimeAlertPriority;
 
-/// One Falco detection, after redaction, dedup and attribution — the shape
-/// actually persisted. Fields Falco's `output_fields` may omit (rule
-/// dependent — see falcosidekick's own docs) are `Option`; forcing them
-/// non-optional would make ingestion brittle to Falco's own rule authoring.
+/// One runtime security detection, after its secrets are masked and duplicates are merged. A field
+/// is absent when the rule that fired does not report it.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct RuntimeSecurityAlertLog {
@@ -18,7 +16,7 @@ pub struct RuntimeSecurityAlertLog {
 
     pub harbor_id: Option<uuid::Uuid>,
 
-    /// `true` when the namespace resolver (D3) placed this alert in a
+    /// `true` when the namespace resolver placed this alert in a
     /// platform namespace rather than a tenant one — distinct from
     /// unattributed (no organization AND `is_platform_namespace == false`).
     pub is_platform_namespace: bool,
@@ -29,10 +27,10 @@ pub struct RuntimeSecurityAlertLog {
 
     pub node: String,
 
-    /// Repeats collapsed by the ingestion dedup window (D4). `1` when unique.
+    /// Repeats collapsed by the ingestion dedup window. `1` when unique.
     pub occurrences: i32,
 
-    /// Falco's rendered message, **after the D4 scrubber** — never verbatim.
+    /// The alert's message, after secrets are masked. Never verbatim.
     pub output: String,
 
     pub pod: Option<String>,
@@ -41,8 +39,7 @@ pub struct RuntimeSecurityAlertLog {
 
     pub process: Option<String>,
 
-    /// Scrubbed and length-capped before storage — see
-    /// `runtime_security::redact`. Never verbatim.
+    /// Masked and shortened before storage. Never verbatim.
     pub process_cmdline: Option<String>,
 
     pub rule: String,

@@ -16,19 +16,17 @@ pub struct SkillRegistryResponse {
 
     pub display_name: Option<String>,
 
-    /// `null` for a platform registry (no DB row; address it by `name`).
+    /// `null` for a platform registry: address it by `name`.
     pub id: Option<uuid::Uuid>,
 
-    /// Slug. Immutable once created: it is the CR name and the in-pod mount
-    /// directory, so renaming would move every attached workstation's path.
+    /// Slug. Immutable once created.
     pub name: String,
 
     /// `true` for platform registries: they are installed by the chart and no
     /// console call can change them.
     pub read_only: bool,
 
-    /// Bumped on every mutation; stamped onto the projected CR so the operator
-    /// can tell a real change from a re-apply.
+    /// Raised on every change of the registry.
     pub revision: i64,
 
     /// `REGISTRY.md` — registry-level instructions merged into the agent's

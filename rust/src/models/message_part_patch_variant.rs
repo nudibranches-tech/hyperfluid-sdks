@@ -6,7 +6,7 @@
 pub struct MessagePartPatchVariant {
     pub files: Vec<String>,
 
-    /// opencode part id (`prt_...`); see `Text::id`.
+    /// Id of the part (`prt_...`).
     pub id: Option<String>,
 
     pub kind: String,

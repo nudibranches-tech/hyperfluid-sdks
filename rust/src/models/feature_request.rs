@@ -1,7 +1,7 @@
 // this file is @generated
 use super::org_feature::OrgFeature;
 
-/// A product (an [`OrgFeature`]) the organization does not have yet.
+/// A product (an `OrgFeature`) the organization does not have yet.
 #[derive(Clone, Debug, PartialEq)]
 pub struct FeatureRequest {
     pub feature: OrgFeature,

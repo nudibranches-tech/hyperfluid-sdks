@@ -1,7 +1,7 @@
 // this file is @generated
 
 /// What an archive a database wrote before its current one can restore, kept
-/// until `expires_at` (ADR-0047 D8).
+/// until `expires_at`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct EarlierRecoveryWindow {

@@ -6,8 +6,8 @@ use super::downgrade_offer::DowngradeOffer;
 pub struct SyncImageSourceResponse {
     pub downgrade_available: Option<DowngradeOffer>,
 
-    /// The `hyperfluid.nudibranches.tech/sync-requested-at` annotation
-    /// written on the ContainerApp.
+    /// Identifies the sync request, compared with `lastObservedSyncRequestedAt` to know that it was
+    /// handled.
     pub requested_at: String,
 
     /// Properties this version of the SDK does not know, sent back as received.

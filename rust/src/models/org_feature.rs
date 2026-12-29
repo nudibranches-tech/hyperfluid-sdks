@@ -4,13 +4,6 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// The per-org sellable feature entitlements.
-///
-/// Every variant maps 1:1 onto a [`ConsoleConfigFeatureFlag`] variant — the
-/// deployment-wide Helm flag stays the kill switch and the org entitlement
-/// decides within it (`effective = global AND org`). Deployment-posture flags
-/// (`ShowMarketing`, `ShowDemoBanner`) deliberately have no
-/// counterpart here: they are unauthenticated-bootstrap state, not
-/// entitlements.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum OrgFeature {
@@ -50,6 +43,9 @@ pub enum OrgFeature {
     YggdrasilEnabled,
     UserPoolsEnabled,
     LlmAsyncEnabled,
+    McpGatewayEnabled,
+    StreamConnectEnabled,
+    FlinkEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -95,6 +91,9 @@ impl OrgFeature {
             Self::YggdrasilEnabled => "yggdrasil_enabled",
             Self::UserPoolsEnabled => "user_pools_enabled",
             Self::LlmAsyncEnabled => "llm_async_enabled",
+            Self::McpGatewayEnabled => "mcp_gateway_enabled",
+            Self::StreamConnectEnabled => "stream_connect_enabled",
+            Self::FlinkEnabled => "flink_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -139,6 +138,9 @@ impl From<&str> for OrgFeature {
             "yggdrasil_enabled" => Self::YggdrasilEnabled,
             "user_pools_enabled" => Self::UserPoolsEnabled,
             "llm_async_enabled" => Self::LlmAsyncEnabled,
+            "mcp_gateway_enabled" => Self::McpGatewayEnabled,
+            "stream_connect_enabled" => Self::StreamConnectEnabled,
+            "flink_enabled" => Self::FlinkEnabled,
             other => Self::Unknown(other.to_owned()),
         }
     }
