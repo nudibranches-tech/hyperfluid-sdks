@@ -11,7 +11,7 @@ import java.util.Objects;
 
 /**
  * Whether the volume's holder owns the claim (<code>Claimed</code>) or is giving it up (<code>
- * Releasing</code>). The operator's open enum folds an unknown state into <code>Releasing</code>:
+ * Releasing</code>). The platform's open enum folds an unknown state into <code>Releasing</code>:
  * held, nothing granted, nothing rendered.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link

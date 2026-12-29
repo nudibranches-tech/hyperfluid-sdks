@@ -50,9 +50,17 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("expose_to_internet")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> exposeToInternet = JsonField.missing();
+
+    @JsonProperty("identity_login")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> identityLogin = JsonField.missing();
 
     @JsonProperty("node_tier")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -88,7 +96,9 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         this.backupTargetId = builder.backupTargetId;
         this.configuration = builder.configuration;
         this.description = builder.description;
+        this.egress = builder.egress;
         this.exposeToInternet = builder.exposeToInternet;
+        this.identityLogin = builder.identityLogin;
         this.nodeTier = builder.nodeTier;
         this.pitr = builder.pitr;
         this.placement = builder.placement;
@@ -119,7 +129,9 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         builder.backupTargetId = backupTargetId;
         builder.configuration = configuration;
         builder.description = description;
+        builder.egress = egress;
         builder.exposeToInternet = exposeToInternet;
+        builder.identityLogin = identityLogin;
         builder.nodeTier = nodeTier;
         builder.pitr = pitr;
         builder.placement = placement;
@@ -151,8 +163,7 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     /**
      * Attach a backup target (by id) to a database that has none yet, which enables its backups.
      * Refused with 409 once it archives somewhere: moving it would strand its backups on the old
-     * target. Re-sending the current target is a no-op. <code>None</code> leaves the current target
-     * unchanged.
+     * target. Re-sending the current target is a no-op. Absent leaves the current target unchanged.
      *
      * @return the value, empty when unset or null
      */
@@ -170,12 +181,21 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only, not stored in CRD)
+     * Optional description
      *
      * @return the value, empty when unset or null
      */
     public Optional<String> description() {
         return description.asOptional();
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -186,6 +206,20 @@ public final class PatchManagedPostgresqlCrdRequestBody {
      */
     public Optional<Boolean> exposeToInternet() {
         return exposeToInternet.asOptional();
+    }
+
+    /**
+     * <code>true</code> lets the organization's members who hold <code>managed_postgresql:sql_read
+     * </code> or <code>managed_postgresql:sql_write</code> on this database sign in to it with
+     * their own account; <code>false</code> takes the field off the resource. Either way the
+     * instances restart one at a time. Absent leaves it unchanged. <code>true</code> needs
+     * PostgreSQL or PostGIS 18 and the organization's <code>managed_postgresql_identity_login
+     * </code> security rule; <code>false</code> is always accepted.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> identityLogin() {
+        return identityLogin.asOptional();
     }
 
     /**
@@ -216,13 +250,12 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     }
 
     /**
-     * ADR-0062: <code>true</code> lets principals holding <code>managed_postgresql:port_forward
-     * </code> on this database open <code>hfctl port-forward</code> tunnels to its PostgreSQL port;
-     * <code>false</code> turns it off (written to the resource as <code>false</code>). <code>None
-     * </code> leaves it unchanged. <code>true</code> is refused with 403 <code>
-     * PORT_FORWARD_DISABLED</code> while the platform administrator keeps the <code>
-     * managed_postgresql_port_forward</code> security rule off; <code>false</code> is always
-     * accepted.
+     * <code>true</code> lets principals holding <code>managed_postgresql:port_forward</code> on
+     * this database open <code>hfctl port-forward</code> tunnels to its PostgreSQL port; <code>
+     * false</code> turns it off (written to the resource as <code>false</code>). Absent leaves it
+     * unchanged. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the
+     * platform administrator keeps the <code>managed_postgresql_port_forward</code> security rule
+     * off; <code>false</code> is always accepted.
      *
      * @return the value, empty when unset or null
      */
@@ -240,7 +273,7 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only, not stored in CRD)
+     * User-defined tags
      *
      * @return the value, empty when unset or null
      */
@@ -281,7 +314,9 @@ public final class PatchManagedPostgresqlCrdRequestBody {
                 && Objects.equals(backupTargetId, that.backupTargetId)
                 && Objects.equals(configuration, that.configuration)
                 && Objects.equals(description, that.description)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(exposeToInternet, that.exposeToInternet)
+                && Objects.equals(identityLogin, that.identityLogin)
                 && Objects.equals(nodeTier, that.nodeTier)
                 && Objects.equals(pitr, that.pitr)
                 && Objects.equals(placement, that.placement)
@@ -299,7 +334,9 @@ public final class PatchManagedPostgresqlCrdRequestBody {
                 backupTargetId,
                 configuration,
                 description,
+                egress,
                 exposeToInternet,
+                identityLogin,
                 nodeTier,
                 pitr,
                 placement,
@@ -322,8 +359,12 @@ public final class PatchManagedPostgresqlCrdRequestBody {
                 + configuration
                 + ", description="
                 + description
+                + ", egress="
+                + egress
                 + ", exposeToInternet="
                 + exposeToInternet
+                + ", identityLogin="
+                + identityLogin
                 + ", nodeTier="
                 + nodeTier
                 + ", pitr="
@@ -348,7 +389,9 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         private JsonField<UUID> backupTargetId = JsonField.missing();
         private JsonField<Configuration> configuration = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<Boolean> exposeToInternet = JsonField.missing();
+        private JsonField<Boolean> identityLogin = JsonField.missing();
         private JsonField<NodeTier> nodeTier = JsonField.missing();
         private JsonField<PitrRequest> pitr = JsonField.missing();
         private JsonField<PlacementEditDto> placement = JsonField.missing();
@@ -384,8 +427,8 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         /**
          * Attach a backup target (by id) to a database that has none yet, which enables its
          * backups. Refused with 409 once it archives somewhere: moving it would strand its backups
-         * on the old target. Re-sending the current target is a no-op. <code>None</code> leaves the
-         * current target unchanged.
+         * on the old target. Re-sending the current target is a no-op. Absent leaves the current
+         * target unchanged.
          *
          * @param backupTargetId the value, null to send an explicit {@code null}
          * @return this builder
@@ -407,13 +450,24 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         }
 
         /**
-         * Optional description (DB-only, not stored in CRD)
+         * Optional description
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder description(String description) {
             this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -426,6 +480,23 @@ public final class PatchManagedPostgresqlCrdRequestBody {
          */
         public Builder exposeToInternet(Boolean exposeToInternet) {
             this.exposeToInternet = JsonField.ofNullable(exposeToInternet);
+            return this;
+        }
+
+        /**
+         * <code>true</code> lets the organization's members who hold <code>
+         * managed_postgresql:sql_read</code> or <code>managed_postgresql:sql_write</code> on this
+         * database sign in to it with their own account; <code>false</code> takes the field off the
+         * resource. Either way the instances restart one at a time. Absent leaves it unchanged.
+         * <code>true</code> needs PostgreSQL or PostGIS 18 and the organization's <code>
+         * managed_postgresql_identity_login</code> security rule; <code>false</code> is always
+         * accepted.
+         *
+         * @param identityLogin the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder identityLogin(Boolean identityLogin) {
+            this.identityLogin = JsonField.ofNullable(identityLogin);
             return this;
         }
 
@@ -463,13 +534,12 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         }
 
         /**
-         * ADR-0062: <code>true</code> lets principals holding <code>managed_postgresql:port_forward
-         * </code> on this database open <code>hfctl port-forward</code> tunnels to its PostgreSQL
-         * port; <code>false</code> turns it off (written to the resource as <code>false</code>).
-         * <code>None</code> leaves it unchanged. <code>true</code> is refused with 403 <code>
-         * PORT_FORWARD_DISABLED</code> while the platform administrator keeps the <code>
-         * managed_postgresql_port_forward</code> security rule off; <code>false</code> is always
-         * accepted.
+         * <code>true</code> lets principals holding <code>managed_postgresql:port_forward</code> on
+         * this database open <code>hfctl port-forward</code> tunnels to its PostgreSQL port; <code>
+         * false</code> turns it off (written to the resource as <code>false</code>). Absent leaves
+         * it unchanged. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code>
+         * while the platform administrator keeps the <code>managed_postgresql_port_forward</code>
+         * security rule off; <code>false</code> is always accepted.
          *
          * @param portForward the value, null to send an explicit {@code null}
          * @return this builder
@@ -491,7 +561,7 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only, not stored in CRD)
+         * User-defined tags
          *
          * @param tags the value, null to send an explicit {@code null}
          * @return this builder

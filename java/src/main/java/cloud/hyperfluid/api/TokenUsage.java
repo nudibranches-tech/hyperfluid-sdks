@@ -72,7 +72,9 @@ public final class TokenUsage {
      * organization's own.
      *
      * <p>The implicit local site is listed when the model runs in the cluster and a local site name
-     * is configured.
+     * is configured. Each site says whether its engines keep the organization's prompt cache apart
+     * from other organizations' (<code>cache_isolated</code>, read from the gateway; <code>null
+     * </code> when it cannot tell).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param model the {@code model} required parameter
@@ -88,7 +90,9 @@ public final class TokenUsage {
      * organization's own.
      *
      * <p>The implicit local site is listed when the model runs in the cluster and a local site name
-     * is configured.
+     * is configured. Each site says whether its engines keep the organization's prompt cache apart
+     * from other organizations' (<code>cache_isolated</code>, read from the gateway; <code>null
+     * </code> when it cannot tell).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param model the {@code model} required parameter
@@ -931,7 +935,9 @@ public final class TokenUsage {
          * organization's own.
          *
          * <p>The implicit local site is listed when the model runs in the cluster and a local site
-         * name is configured.
+         * name is configured. Each site says whether its engines keep the organization's prompt
+         * cache apart from other organizations' (<code>cache_isolated</code>, read from the
+         * gateway; <code>null</code> when it cannot tell).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param model the {@code model} required parameter
@@ -947,7 +953,9 @@ public final class TokenUsage {
          * organization's own.
          *
          * <p>The implicit local site is listed when the model runs in the cluster and a local site
-         * name is configured.
+         * name is configured. Each site says whether its engines keep the organization's prompt
+         * cache apart from other organizations' (<code>cache_isolated</code>, read from the
+         * gateway; <code>null</code> when it cannot tell).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param model the {@code model} required parameter

@@ -104,7 +104,7 @@ public final class RedTeamFindingsExport {
     }
 
     /**
-     * The method (ADR-0066 Licence): the skill, its licence and commit.
+     * The method: the skill, its licence and commit.
      *
      * @return the value, never null
      */
@@ -237,7 +237,7 @@ public final class RedTeamFindingsExport {
         }
 
         /**
-         * The method (ADR-0066 Licence): the skill, its licence and commit.
+         * The method: the skill, its licence and commit.
          *
          * @param method the value
          * @return this builder

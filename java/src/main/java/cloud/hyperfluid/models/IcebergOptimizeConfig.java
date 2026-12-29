@@ -274,8 +274,8 @@ public final class IcebergOptimizeConfig {
     }
 
     /**
-     * Wall-clock budget for a run. <code>None</code> means unbounded, which is also what every
-     * pre-existing config has.
+     * Wall-clock budget for a run. Absent means unbounded, which is also what every pre-existing
+     * config has.
      *
      * @return the value, empty when unset or null
      */
@@ -658,7 +658,7 @@ public final class IcebergOptimizeConfig {
         }
 
         /**
-         * Wall-clock budget for a run. <code>None</code> means unbounded, which is also what every
+         * Wall-clock budget for a run. Absent means unbounded, which is also what every
          * pre-existing config has.
          *
          * @param maxDurationMinutes the value, null to send an explicit {@code null}

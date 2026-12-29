@@ -26,10 +26,6 @@ import java.util.UUID;
  * Mailbox configuration for the <code>mail</code> interface: one account used for both IMAP
  * (inbound) and SMTP (replies).
  *
- * <p>Every field below <code>mode</code> besides <code>display_name</code>/<code>allowed_senders
- * </code> is meaningful, and accepted, **only** in <code>External</code> mode (FR6): a <code>
- * Managed</code> payload need not — and, per <code>validate_mail</code>, must not — set them.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

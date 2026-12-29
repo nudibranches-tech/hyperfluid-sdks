@@ -154,7 +154,7 @@ public final class StorageLimitCell {
     }
 
     /**
-     * The key in <code>storage_limits</code>, e.g. <code>by_backend.ceph-block</code>.
+     * The key in <code>storage_limits</code>, e.g. <code>by_backend.fast-ssd</code>.
      *
      * @return the value, never null
      */
@@ -384,7 +384,7 @@ public final class StorageLimitCell {
         }
 
         /**
-         * The key in <code>storage_limits</code>, e.g. <code>by_backend.ceph-block</code>.
+         * The key in <code>storage_limits</code>, e.g. <code>by_backend.fast-ssd</code>.
          *
          * @param key the value
          * @return this builder

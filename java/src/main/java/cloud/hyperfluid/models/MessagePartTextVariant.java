@@ -76,8 +76,7 @@ public final class MessagePartTextVariant {
     }
 
     /**
-     * opencode part id (<code>prt_...</code>). Optional for back-compat: rows from an older BFF
-     * omit it and the reducer falls back to append-only ordering.
+     * opencode part id (<code>prt_...</code>).
      *
      * @return the value, empty when unset or null
      */
@@ -166,8 +165,7 @@ public final class MessagePartTextVariant {
         private Builder() {}
 
         /**
-         * opencode part id (<code>prt_...</code>). Optional for back-compat: rows from an older BFF
-         * omit it and the reducer falls back to append-only ordering.
+         * opencode part id (<code>prt_...</code>).
          *
          * @param id the value, null to send an explicit {@code null}
          * @return this builder

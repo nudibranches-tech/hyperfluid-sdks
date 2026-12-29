@@ -24,9 +24,6 @@ import java.util.UUID;
  * Audit payload for a browser console session on a virtual machine. The actor is the enclosing
  * request's <code>oauth_id</code>.
  *
- * <p>The console carries keyboard-and-screen control of the guest, so the ledger records who
- * attached to which VM and for how long; the bytes relayed are never captured.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

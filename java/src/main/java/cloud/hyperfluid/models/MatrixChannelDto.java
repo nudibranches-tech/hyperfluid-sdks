@@ -92,7 +92,7 @@ public final class MatrixChannelDto {
     }
 
     /**
-     * The bot's display name, <code>None</code> for a bot that no longer exists.
+     * The bot's display name, absent for a bot that no longer exists.
      *
      * @return the value, empty when unset or null
      */
@@ -196,7 +196,7 @@ public final class MatrixChannelDto {
         }
 
         /**
-         * The bot's display name, <code>None</code> for a bot that no longer exists.
+         * The bot's display name, absent for a bot that no longer exists.
          *
          * @param botName the value, null to send an explicit {@code null}
          * @return this builder

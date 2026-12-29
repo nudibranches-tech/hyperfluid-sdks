@@ -31,6 +31,10 @@ public final class CreateRegistryProxyRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> credentialsSecret = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("mirror")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<MirrorBody> mirror = JsonField.missing();
@@ -55,6 +59,7 @@ public final class CreateRegistryProxyRequestBody {
 
     private CreateRegistryProxyRequestBody(Builder builder) {
         this.credentialsSecret = builder.credentialsSecret;
+        this.egress = builder.egress;
         this.mirror = builder.mirror;
         this.name = builder.name;
         this.outboundNoProxy = builder.outboundNoProxy;
@@ -80,6 +85,7 @@ public final class CreateRegistryProxyRequestBody {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.credentialsSecret = credentialsSecret;
+        builder.egress = egress;
         builder.mirror = mirror;
         builder.name = name;
         builder.outboundNoProxy = outboundNoProxy;
@@ -98,6 +104,15 @@ public final class CreateRegistryProxyRequestBody {
      */
     public Optional<String> credentialsSecret() {
         return credentialsSecret.asOptional();
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -177,6 +192,7 @@ public final class CreateRegistryProxyRequestBody {
         }
         CreateRegistryProxyRequestBody that = (CreateRegistryProxyRequestBody) o;
         return Objects.equals(credentialsSecret, that.credentialsSecret)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(mirror, that.mirror)
                 && Objects.equals(name, that.name)
                 && Objects.equals(outboundNoProxy, that.outboundNoProxy)
@@ -189,6 +205,7 @@ public final class CreateRegistryProxyRequestBody {
     public int hashCode() {
         return Objects.hash(
                 credentialsSecret,
+                egress,
                 mirror,
                 name,
                 outboundNoProxy,
@@ -202,6 +219,8 @@ public final class CreateRegistryProxyRequestBody {
         return "CreateRegistryProxyRequestBody{"
                 + "credentialsSecret="
                 + credentialsSecret
+                + ", egress="
+                + egress
                 + ", mirror="
                 + mirror
                 + ", name="
@@ -220,6 +239,7 @@ public final class CreateRegistryProxyRequestBody {
     /** Builds {@link CreateRegistryProxyRequestBody}. */
     public static final class Builder {
         private JsonField<String> credentialsSecret = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<MirrorBody> mirror = JsonField.missing();
         private String name;
         private JsonField<String> outboundNoProxy = JsonField.missing();
@@ -240,6 +260,17 @@ public final class CreateRegistryProxyRequestBody {
          */
         public Builder credentialsSecret(String credentialsSecret) {
             this.credentialsSecret = JsonField.ofNullable(credentialsSecret);
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 

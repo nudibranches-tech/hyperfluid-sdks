@@ -24,17 +24,6 @@ import java.util.Objects;
 /**
  * FileSorter source configuration (S3 bucket for unsorted files).
  *
- * <p>Two variants are accepted:
- *
- * <p>* **<code>DataContainer</code>** (legacy) — a <code>DataContainerBucket</code> UUID from
- * Postgres. The DataDock that owns the container is resolved automatically, and the shared-RGW path
- * is attempted first with a fallback to the legacy per-DataDock Vault credentials.
- *
- * <p>* **<code>HarborBucket</code>** (ADR-0008) — an <code>HFBucket</code> CRD name under a Harbor
- * UUID. The bucket must exist and be Ready in the cluster. **No legacy fallback** — if the Harbor
- * has no <code>HarborStorageBinding</code> pointing at a Ready <code>OrgStorage</code>, the request
- * fails immediately with a clear error.
- *
  * <p>One of the variants below, told apart by {@code type}. A value this version of the SDK does
  * not know parses as {@link Unrecognized}, which keeps its properties.
  */

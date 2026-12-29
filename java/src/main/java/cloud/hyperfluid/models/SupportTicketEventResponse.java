@@ -24,13 +24,6 @@ import java.util.UUID;
 /**
  * One timeline entry.
  *
- * <p>On the tenant plane <code>actor_display</code> has already been redacted to a generic label
- * for a platform actor, and assignment rows are absent entirely — both in SQL, by <code>
- * list_events_for_tenant</code>. Which member of the platform team acted is internal routing,
- * exactly as it is on [<code>SupportTicketResponse</code>]; the timeline is the one surface where
- * that could otherwise leak, because <code>PlatformAdminIdentity::actor()</code> is an email
- * address.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

@@ -11,8 +11,7 @@ import java.util.Objects;
 
 /**
  * East-west posture of a harbor, surfaced to the UI so the topology page can frame ServiceLinks as
- * enforced (<code>strict</code>) or additive (<code>lenient</code>). Mirrors <code>
- * HarborSpec::network_isolation</code> on the Harbor CRD.
+ * enforced (<code>strict</code>) or additive (<code>lenient</code>).
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

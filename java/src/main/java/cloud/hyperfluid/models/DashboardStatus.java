@@ -11,7 +11,7 @@ import java.util.Objects;
 
 /**
  * Draft dashboards are visible to their author and org editors only; published ones to everyone
- * with read access (issue #2952).
+ * with read access.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

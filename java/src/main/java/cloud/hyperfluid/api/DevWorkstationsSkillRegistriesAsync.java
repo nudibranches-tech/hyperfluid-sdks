@@ -58,12 +58,8 @@ public final class DevWorkstationsSkillRegistriesAsync {
      * a skill count — enough to render the Skills tab and the create wizard's picker without a
      * second call.
      *
-     * <p>A harbor registry shadows a platform registry of the same name. The agent catalog dedups
-     * the other way (built-ins win), but here the two cannot coexist on a workstation regardless of
-     * scope: a registry is mounted at <code>/run/skills/&lt;name&gt;</code>, so attaching both
-     * would be two volumes claiming one path. Hiding the platform row keeps the picker from
-     * offering a pair that cannot both be attached, and the harbor's own authored content is the
-     * more specific answer of the two.
+     * <p>A registry of the environment hides a platform registry of the same name: a workstation
+     * cannot have both attached.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @return the response body, once received
@@ -79,12 +75,8 @@ public final class DevWorkstationsSkillRegistriesAsync {
      * a skill count — enough to render the Skills tab and the create wizard's picker without a
      * second call.
      *
-     * <p>A harbor registry shadows a platform registry of the same name. The agent catalog dedups
-     * the other way (built-ins win), but here the two cannot coexist on a workstation regardless of
-     * scope: a registry is mounted at <code>/run/skills/&lt;name&gt;</code>, so attaching both
-     * would be two volumes claiming one path. Hiding the platform row keeps the picker from
-     * offering a pair that cannot both be attached, and the harbor's own authored content is the
-     * more specific answer of the two.
+     * <p>A registry of the environment hides a platform registry of the same name: a workstation
+     * cannot have both attached.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -126,8 +118,7 @@ public final class DevWorkstationsSkillRegistriesAsync {
     }
 
     /**
-     * One platform registry, by name, with every skill body. Read-only: it is a chart-installed CR
-     * with no row behind it, so nothing here can be edited.
+     * One platform registry, by name, with every skill body.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param name the {@code name} path parameter
@@ -139,8 +130,7 @@ public final class DevWorkstationsSkillRegistriesAsync {
     }
 
     /**
-     * One platform registry, by name, with every skill body. Read-only: it is a chart-installed CR
-     * with no row behind it, so nothing here can be edited.
+     * One platform registry, by name, with every skill body.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param name the {@code name} path parameter
@@ -182,11 +172,10 @@ public final class DevWorkstationsSkillRegistriesAsync {
     }
 
     /**
-     * Delete a registry and its projected CR.
+     * Delete a skill registry.
      *
-     * <p>Workstations that still name it keep the reference: the operator skips a reference that
-     * resolves to nothing rather than failing the reconcile, so a delete can never wedge a running
-     * pod. The console shows such an attachment as unresolved.
+     * <p>Workstations that still name it keep running and keep the reference, which the console
+     * shows as unresolved.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param registryId the {@code registry_id} path parameter
@@ -198,11 +187,10 @@ public final class DevWorkstationsSkillRegistriesAsync {
     }
 
     /**
-     * Delete a registry and its projected CR.
+     * Delete a skill registry.
      *
-     * <p>Workstations that still name it keep the reference: the operator skips a reference that
-     * resolves to nothing rather than failing the reconcile, so a delete can never wedge a running
-     * pod. The console shows such an attachment as unresolved.
+     * <p>Workstations that still name it keep running and keep the reference, which the console
+     * shows as unresolved.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param registryId the {@code registry_id} path parameter
@@ -216,9 +204,8 @@ public final class DevWorkstationsSkillRegistriesAsync {
     }
 
     /**
-     * Patch a registry's metadata or root doc. <code>name</code> cannot change: it is the CR name
-     * and the in-pod mount directory. Absent fields are untouched; an empty string clears a
-     * nullable one.
+     * Patch a registry's metadata or root doc. <code>name</code> cannot change. Absent fields are
+     * untouched; an empty string clears a nullable one.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param registryId the {@code registry_id} path parameter
@@ -234,9 +221,8 @@ public final class DevWorkstationsSkillRegistriesAsync {
     }
 
     /**
-     * Patch a registry's metadata or root doc. <code>name</code> cannot change: it is the CR name
-     * and the in-pod mount directory. Absent fields are untouched; an empty string clears a
-     * nullable one.
+     * Patch a registry's metadata or root doc. <code>name</code> cannot change. Absent fields are
+     * untouched; an empty string clears a nullable one.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param registryId the {@code registry_id} path parameter
@@ -273,12 +259,8 @@ public final class DevWorkstationsSkillRegistriesAsync {
          * </code> and a skill count — enough to render the Skills tab and the create wizard's
          * picker without a second call.
          *
-         * <p>A harbor registry shadows a platform registry of the same name. The agent catalog
-         * dedups the other way (built-ins win), but here the two cannot coexist on a workstation
-         * regardless of scope: a registry is mounted at <code>/run/skills/&lt;name&gt;</code>, so
-         * attaching both would be two volumes claiming one path. Hiding the platform row keeps the
-         * picker from offering a pair that cannot both be attached, and the harbor's own authored
-         * content is the more specific answer of the two.
+         * <p>A registry of the environment hides a platform registry of the same name: a
+         * workstation cannot have both attached.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @return the status, headers and body, once received
@@ -294,12 +276,8 @@ public final class DevWorkstationsSkillRegistriesAsync {
          * </code> and a skill count — enough to render the Skills tab and the create wizard's
          * picker without a second call.
          *
-         * <p>A harbor registry shadows a platform registry of the same name. The agent catalog
-         * dedups the other way (built-ins win), but here the two cannot coexist on a workstation
-         * regardless of scope: a registry is mounted at <code>/run/skills/&lt;name&gt;</code>, so
-         * attaching both would be two volumes claiming one path. Hiding the platform row keeps the
-         * picker from offering a pair that cannot both be attached, and the harbor's own authored
-         * content is the more specific answer of the two.
+         * <p>A registry of the environment hides a platform registry of the same name: a
+         * workstation cannot have both attached.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -343,8 +321,7 @@ public final class DevWorkstationsSkillRegistriesAsync {
         }
 
         /**
-         * One platform registry, by name, with every skill body. Read-only: it is a chart-installed
-         * CR with no row behind it, so nothing here can be edited.
+         * One platform registry, by name, with every skill body.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param name the {@code name} path parameter
@@ -356,8 +333,7 @@ public final class DevWorkstationsSkillRegistriesAsync {
         }
 
         /**
-         * One platform registry, by name, with every skill body. Read-only: it is a chart-installed
-         * CR with no row behind it, so nothing here can be edited.
+         * One platform registry, by name, with every skill body.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param name the {@code name} path parameter
@@ -403,11 +379,10 @@ public final class DevWorkstationsSkillRegistriesAsync {
         }
 
         /**
-         * Delete a registry and its projected CR.
+         * Delete a skill registry.
          *
-         * <p>Workstations that still name it keep the reference: the operator skips a reference
-         * that resolves to nothing rather than failing the reconcile, so a delete can never wedge a
-         * running pod. The console shows such an attachment as unresolved.
+         * <p>Workstations that still name it keep running and keep the reference, which the console
+         * shows as unresolved.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param registryId the {@code registry_id} path parameter
@@ -419,11 +394,10 @@ public final class DevWorkstationsSkillRegistriesAsync {
         }
 
         /**
-         * Delete a registry and its projected CR.
+         * Delete a skill registry.
          *
-         * <p>Workstations that still name it keep the reference: the operator skips a reference
-         * that resolves to nothing rather than failing the reconcile, so a delete can never wedge a
-         * running pod. The console shows such an attachment as unresolved.
+         * <p>Workstations that still name it keep running and keep the reference, which the console
+         * shows as unresolved.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param registryId the {@code registry_id} path parameter
@@ -437,9 +411,8 @@ public final class DevWorkstationsSkillRegistriesAsync {
         }
 
         /**
-         * Patch a registry's metadata or root doc. <code>name</code> cannot change: it is the CR
-         * name and the in-pod mount directory. Absent fields are untouched; an empty string clears
-         * a nullable one.
+         * Patch a registry's metadata or root doc. <code>name</code> cannot change. Absent fields
+         * are untouched; an empty string clears a nullable one.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param registryId the {@code registry_id} path parameter
@@ -455,9 +428,8 @@ public final class DevWorkstationsSkillRegistriesAsync {
         }
 
         /**
-         * Patch a registry's metadata or root doc. <code>name</code> cannot change: it is the CR
-         * name and the in-pod mount directory. Absent fields are untouched; an empty string clears
-         * a nullable one.
+         * Patch a registry's metadata or root doc. <code>name</code> cannot change. Absent fields
+         * are untouched; an empty string clears a nullable one.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param registryId the {@code registry_id} path parameter

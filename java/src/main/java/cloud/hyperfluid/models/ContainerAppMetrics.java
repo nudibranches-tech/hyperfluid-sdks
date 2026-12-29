@@ -71,10 +71,8 @@ public final class ContainerAppMetrics {
     }
 
     /**
-     * HTTP path of the metrics endpoint. Absent means <code>/metrics</code>; the default is
-     * resolved by the operator at reconcile time and never written into the spec, so it can change
-     * without leaving existing apps frozen on the old value. Must start with <code>/</code> and
-     * contain no whitespace.
+     * HTTP path of the metrics endpoint. Absent means <code>/metrics</code>. Must start with <code>
+     * /</code> and contain no whitespace.
      *
      * @return the value, empty when unset or null
      */
@@ -84,7 +82,7 @@ public final class ContainerAppMetrics {
 
     /**
      * Name of the <code>network.ports</code> entry serving the metrics endpoint (e.g. <code>metrics
-     * </code>). Must be a declared port; the operator resolves it to the container port number.
+     * </code>). Must be a declared port; the platform resolves it to the container port number.
      *
      * @return the value, never null
      */
@@ -151,10 +149,8 @@ public final class ContainerAppMetrics {
         private Builder() {}
 
         /**
-         * HTTP path of the metrics endpoint. Absent means <code>/metrics</code>; the default is
-         * resolved by the operator at reconcile time and never written into the spec, so it can
-         * change without leaving existing apps frozen on the old value. Must start with <code>/
-         * </code> and contain no whitespace.
+         * HTTP path of the metrics endpoint. Absent means <code>/metrics</code>. Must start with
+         * <code>/</code> and contain no whitespace.
          *
          * @param path the value, null to send an explicit {@code null}
          * @return this builder
@@ -166,7 +162,7 @@ public final class ContainerAppMetrics {
 
         /**
          * Name of the <code>network.ports</code> entry serving the metrics endpoint (e.g. <code>
-         * metrics</code>). Must be a declared port; the operator resolves it to the container port
+         * metrics</code>). Must be a declared port; the platform resolves it to the container port
          * number.
          *
          * @param port the value

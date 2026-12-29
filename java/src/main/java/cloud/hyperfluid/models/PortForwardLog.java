@@ -21,11 +21,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Audit payload for one row of a port-forward session (ADR-0062). The actor is the enclosing
- * request's <code>oauth_id</code> (the caller's Keycloak subject).
- *
- * <p>The bytes relayed are never captured, only counted. <code>invocation_id</code> and <code>
- * user_agent</code> come from the client and are untrusted: grouping and display only.
+ * Audit payload for one row of a port-forward session. The actor is the enclosing request's <code>
+ * oauth_id</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -192,7 +189,7 @@ public final class PortForwardLog {
     }
 
     /**
-     * The service account's Keycloak client id, for a service account.
+     * The service account's client id, for a service account.
      *
      * @return the value, empty when unset or null
      */
@@ -529,7 +526,7 @@ public final class PortForwardLog {
         }
 
         /**
-         * The service account's Keycloak client id, for a service account.
+         * The service account's client id, for a service account.
          *
          * @param clientId the value, null to send an explicit {@code null}
          * @return this builder

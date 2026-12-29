@@ -109,7 +109,8 @@ public final class DropReasonCount {
     }
 
     /**
-     * Cilium's own value; the UI translates the ones it knows and shows the raw value otherwise.
+     * The reason as the network layer names it. A client translates the ones it knows and shows the
+     * raw value otherwise.
      *
      * @return the value, never null
      */
@@ -217,8 +218,8 @@ public final class DropReasonCount {
         }
 
         /**
-         * Cilium's own value; the UI translates the ones it knows and shows the raw value
-         * otherwise.
+         * The reason as the network layer names it. A client translates the ones it knows and shows
+         * the raw value otherwise.
          *
          * @param reason the value
          * @return this builder

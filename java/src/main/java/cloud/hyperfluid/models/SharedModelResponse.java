@@ -58,6 +58,9 @@ public final class SharedModelResponse {
     @JsonProperty("gpu")
     private Integer gpu;
 
+    @JsonProperty("input_modalities")
+    private List<String> inputModalities;
+
     @JsonProperty("kind")
     private String kind;
 
@@ -138,6 +141,7 @@ public final class SharedModelResponse {
         this.defaultReasoningEffort = builder.defaultReasoningEffort;
         this.endpoint = builder.endpoint;
         this.gpu = builder.gpu;
+        this.inputModalities = Utils.copyList(builder.inputModalities);
         this.kind = builder.kind;
         this.maxOutputTokens = builder.maxOutputTokens;
         this.maxReplicas = builder.maxReplicas;
@@ -185,6 +189,7 @@ public final class SharedModelResponse {
         builder.defaultReasoningEffort = defaultReasoningEffort;
         builder.endpoint = endpoint;
         builder.gpu = gpu;
+        builder.inputModalities = Utils.mutableList(inputModalities);
         builder.kind = kind;
         builder.maxOutputTokens = maxOutputTokens;
         builder.maxReplicas = maxReplicas;
@@ -251,8 +256,7 @@ public final class SharedModelResponse {
      * Decision surfaces the serving declares (<code>systemone</code>, <code>chat-logprobs</code>,
      * <code>score</code>); a decision flavor carries its active target's. Empty for a model that
      * declares none — a generation model still answers decisions through <code>chat-logprobs</code>
-     * without declaring it. <code>serde(default)</code> so a gateway that predates decision models
-     * parses as "none declared".
+     * without declaring it.
      *
      * @return the value, empty when unset
      */
@@ -263,7 +267,6 @@ public final class SharedModelResponse {
     /**
      * The effort that runs when a request names none, one of <code>reasoning_efforts</code>; a
      * flavor carries its active target's. <code>null</code> when the model declares no default.
-     * <code>serde(default)</code> for a gateway that predates the field.
      *
      * @return the value, empty when unset or null
      */
@@ -291,10 +294,20 @@ public final class SharedModelResponse {
     }
 
     /**
+     * Input modalities the serving accepts (<code>text</code>, <code>image</code>, <code>audio
+     * </code>, <code>video</code>); a flavor carries its active target's. Empty = text only.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> inputModalities() {
+        return Optional.ofNullable(inputModalities);
+    }
+
+    /**
      * <code>"model"</code> for a raw shared model, <code>"flavor"</code> for a platform-owned
-     * <code>ModelFlavor</code> binding (ADR-0032). Existing entries carry <code>kind:
-     * "model"</code> and <code>None</code> for the fields below, so this stays backward-compatible
-     * for callers that don't know about flavors yet.
+     * <code>ModelFlavor</code> binding. Existing entries carry <code>kind:
+     * "model"</code> and absent for the fields below, so this stays backward-compatible for callers
+     * that don't know about flavors yet.
      *
      * @return the value, never null
      */
@@ -304,7 +317,7 @@ public final class SharedModelResponse {
 
     /**
      * Output limit the serving reports to clients (a flavor carries its active target's); <code>
-     * null</code> when unknown. <code>serde(default)</code> for a gateway that predates the field.
+     * null</code> when unknown.
      *
      * @return the value, empty when unset or null
      */
@@ -371,8 +384,7 @@ public final class SharedModelResponse {
 
     /**
      * Quantization label of the served weights (<code>FP8</code>, <code>AWQ</code>, <code>Q4_K_M
-     * </code>…); a flavor carries its active target's. <code>null</code> when unknown. <code>
-     * serde(default)</code> for a gateway that predates the field.
+     * </code>…); a flavor carries its active target's. <code>null</code> when unknown.
      *
      * @return the value, empty when unset or null
      */
@@ -382,7 +394,7 @@ public final class SharedModelResponse {
 
     /**
      * Reasoning efforts the serving declares (a flavor carries its active target's); empty = no
-     * effort menu. <code>serde(default)</code> for a gateway that predates the field.
+     * effort menu.
      *
      * @return the value, empty when unset
      */
@@ -413,8 +425,9 @@ public final class SharedModelResponse {
 
     /**
      * Inference engine (<code>vllm</code>, <code>sglang</code>, <code>tgi</code>, …), <code>
-     * external</code> for a model hosted off-cluster, or <code>unknown</code> when the serving's
-     * spec names none.
+     * external</code> for a model hosted off-cluster, <code>declared</code> for a model only
+     * declared inference backends serve (federation on), <code>flavor</code> for a flavor row, or
+     * <code>unknown</code> when the serving's spec names none.
      *
      * @return the value, never null
      */
@@ -424,16 +437,6 @@ public final class SharedModelResponse {
 
     /**
      * Whether the platform can actually serve traffic to this model.
-     *
-     * <p>The default is <code>true</code>, NOT <code>serde</code>'s default for a <code>bool</code>
-     * . This struct also parses the gateway's catalog JSON, and during a rollout the gateway may
-     * still be a build that predates the field: defaulting to <code>false</code> there would mark
-     * every model unservable at once and empty every picker in the console. "Assume usable unless
-     * told otherwise" is the only safe direction for a compatibility default.
-     *
-     * <p>This is a read-only response DTO, not a CRD spec — the platform rule against persisting a
-     * default into a <code>spec</code> does not apply: nothing here is ever written back to
-     * Kubernetes.
      *
      * @return the value, empty when unset
      */
@@ -484,7 +487,7 @@ public final class SharedModelResponse {
     /**
      * Stable machine code for why not (<code>unsupported_protocol</code> / <code>unknown_protocol
      * </code>), <code>null</code> when <code>servable</code>. The console translates the code; the
-     * operator branches on it.
+     * platform branches on it.
      *
      * @return the value, empty when unset or null
      */
@@ -528,6 +531,7 @@ public final class SharedModelResponse {
                 && Objects.equals(defaultReasoningEffort, that.defaultReasoningEffort)
                 && Objects.equals(endpoint, that.endpoint)
                 && Objects.equals(gpu, that.gpu)
+                && Objects.equals(inputModalities, that.inputModalities)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(maxOutputTokens, that.maxOutputTokens)
                 && Objects.equals(maxReplicas, that.maxReplicas)
@@ -563,6 +567,7 @@ public final class SharedModelResponse {
                 defaultReasoningEffort,
                 endpoint,
                 gpu,
+                inputModalities,
                 kind,
                 maxOutputTokens,
                 maxReplicas,
@@ -604,6 +609,8 @@ public final class SharedModelResponse {
                 + endpoint
                 + ", gpu="
                 + gpu
+                + ", inputModalities="
+                + inputModalities
                 + ", kind="
                 + kind
                 + ", maxOutputTokens="
@@ -657,6 +664,7 @@ public final class SharedModelResponse {
         private JsonField<String> defaultReasoningEffort = JsonField.missing();
         private JsonField<String> endpoint = JsonField.missing();
         private Integer gpu;
+        private List<String> inputModalities;
         private String kind;
         private JsonField<Integer> maxOutputTokens = JsonField.missing();
         private JsonField<Integer> maxReplicas = JsonField.missing();
@@ -731,8 +739,7 @@ public final class SharedModelResponse {
          * Decision surfaces the serving declares (<code>systemone</code>, <code>chat-logprobs
          * </code>, <code>score</code>); a decision flavor carries its active target's. Empty for a
          * model that declares none — a generation model still answers decisions through <code>
-         * chat-logprobs</code> without declaring it. <code>serde(default)</code> so a gateway that
-         * predates decision models parses as "none declared".
+         * chat-logprobs</code> without declaring it.
          *
          * @param decisionSurfaces the value
          * @return this builder
@@ -759,7 +766,6 @@ public final class SharedModelResponse {
         /**
          * The effort that runs when a request names none, one of <code>reasoning_efforts</code>; a
          * flavor carries its active target's. <code>null</code> when the model declares no default.
-         * <code>serde(default)</code> for a gateway that predates the field.
          *
          * @param defaultReasoningEffort the value, null to send an explicit {@code null}
          * @return this builder
@@ -793,10 +799,36 @@ public final class SharedModelResponse {
         }
 
         /**
+         * Input modalities the serving accepts (<code>text</code>, <code>image</code>, <code>audio
+         * </code>, <code>video</code>); a flavor carries its active target's. Empty = text only.
+         *
+         * @param inputModalities the value
+         * @return this builder
+         */
+        public Builder inputModalities(List<String> inputModalities) {
+            this.inputModalities = Utils.mutableList(inputModalities);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code input_modalities}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addInputModalitiesItem(String item) {
+            if (this.inputModalities == null) {
+                this.inputModalities = new ArrayList<>();
+            }
+            this.inputModalities.add(item);
+            return this;
+        }
+
+        /**
          * <code>"model"</code> for a raw shared model, <code>"flavor"</code> for a platform-owned
-         * <code>ModelFlavor</code> binding (ADR-0032). Existing entries carry <code>kind:
-         * "model"</code> and <code>None</code> for the fields below, so this stays
-         * backward-compatible for callers that don't know about flavors yet.
+         * <code>ModelFlavor</code> binding. Existing entries carry <code>kind:
+         * "model"</code> and absent for the fields below, so this stays backward-compatible for
+         * callers that don't know about flavors yet.
          *
          * @param kind the value
          * @return this builder
@@ -808,8 +840,7 @@ public final class SharedModelResponse {
 
         /**
          * Output limit the serving reports to clients (a flavor carries its active target's);
-         * <code>null</code> when unknown. <code>serde(default)</code> for a gateway that predates
-         * the field.
+         * <code>null</code> when unknown.
          *
          * @param maxOutputTokens the value, null to send an explicit {@code null}
          * @return this builder
@@ -892,7 +923,6 @@ public final class SharedModelResponse {
         /**
          * Quantization label of the served weights (<code>FP8</code>, <code>AWQ</code>, <code>
          * Q4_K_M</code>…); a flavor carries its active target's. <code>null</code> when unknown.
-         * <code>serde(default)</code> for a gateway that predates the field.
          *
          * @param quantization the value, null to send an explicit {@code null}
          * @return this builder
@@ -904,7 +934,7 @@ public final class SharedModelResponse {
 
         /**
          * Reasoning efforts the serving declares (a flavor carries its active target's); empty = no
-         * effort menu. <code>serde(default)</code> for a gateway that predates the field.
+         * effort menu.
          *
          * @param reasoningEfforts the value
          * @return this builder
@@ -955,8 +985,9 @@ public final class SharedModelResponse {
 
         /**
          * Inference engine (<code>vllm</code>, <code>sglang</code>, <code>tgi</code>, …), <code>
-         * external</code> for a model hosted off-cluster, or <code>unknown</code> when the
-         * serving's spec names none.
+         * external</code> for a model hosted off-cluster, <code>declared</code> for a model only
+         * declared inference backends serve (federation on), <code>flavor</code> for a flavor row,
+         * or <code>unknown</code> when the serving's spec names none.
          *
          * @param runtime the value
          * @return this builder
@@ -968,17 +999,6 @@ public final class SharedModelResponse {
 
         /**
          * Whether the platform can actually serve traffic to this model.
-         *
-         * <p>The default is <code>true</code>, NOT <code>serde</code>'s default for a <code>bool
-         * </code>. This struct also parses the gateway's catalog JSON, and during a rollout the
-         * gateway may still be a build that predates the field: defaulting to <code>false</code>
-         * there would mark every model unservable at once and empty every picker in the console.
-         * "Assume usable unless told otherwise" is the only safe direction for a compatibility
-         * default.
-         *
-         * <p>This is a read-only response DTO, not a CRD spec — the platform rule against
-         * persisting a default into a <code>spec</code> does not apply: nothing here is ever
-         * written back to Kubernetes.
          *
          * @param servable the value
          * @return this builder
@@ -1042,7 +1062,7 @@ public final class SharedModelResponse {
         /**
          * Stable machine code for why not (<code>unsupported_protocol</code> / <code>
          * unknown_protocol</code>), <code>null</code> when <code>servable</code>. The console
-         * translates the code; the operator branches on it.
+         * translates the code; the platform branches on it.
          *
          * @param unservableReason the value, null to send an explicit {@code null}
          * @return this builder

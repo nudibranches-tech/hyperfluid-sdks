@@ -19,7 +19,7 @@ import java.util.Objects;
 
 /**
  * A principal reached the restore points of another user's workstation through <code>
- * volume_backup:manage_workspaces</code> (ADR-0063 D11). Recorded on every such use.
+ * volume_backup:manage_workspaces</code>. Recorded on every such use.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

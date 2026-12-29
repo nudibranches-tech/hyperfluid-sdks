@@ -125,7 +125,7 @@ public final class ReleaseRules {
     }
 
     /**
-     * The organization's models could not be read (see [<code>RulesEvaluation::partial</code>]).
+     * The organization's models could not be read (see <code>partial</code>).
      *
      * @return the value, never null
      */
@@ -310,8 +310,7 @@ public final class ReleaseRules {
         }
 
         /**
-         * The organization's models could not be read (see [<code>RulesEvaluation::partial</code>
-         * ]).
+         * The organization's models could not be read (see <code>partial</code>).
          *
          * @param partial the value
          * @return this builder

@@ -22,8 +22,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * One proposed [<code>ObjectType</code>], ungrounded (no <code>id</code>/<code>organization_id
- * </code> — those only exist once <code>apply_proposal</code> persists it).
+ * One proposed <code>ObjectType</code>, ungrounded (no <code>id</code>/<code>organization_id</code>
+ * — those only exist once <code>apply_proposal</code> persists it).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -101,7 +101,7 @@ public final class PostMessageRequest {
     }
 
     /**
-     * Raw user content; the BFF wraps it in the opencode message envelope.
+     * The message, as the user wrote it.
      *
      * @return the value, never null
      */
@@ -226,7 +226,7 @@ public final class PostMessageRequest {
         }
 
         /**
-         * Raw user content; the BFF wraps it in the opencode message envelope.
+         * The message, as the user wrote it.
          *
          * @param content the value
          * @return this builder

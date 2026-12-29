@@ -53,9 +53,7 @@ public final class IcebergHealthAsync {
     /**
      * Every measured table in the catalog, graded, worst first.
      *
-     * <p>Returns an empty report rather than a 404 for a catalog nobody has scanned: "no table has
-     * been measured yet" is a state the UI has a screen for, and it is the state every catalog
-     * starts in.
+     * <p>A catalog that was never scanned returns an empty report, not a 404.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @return the response body, once received
@@ -67,9 +65,7 @@ public final class IcebergHealthAsync {
     /**
      * Every measured table in the catalog, graded, worst first.
      *
-     * <p>Returns an empty report rather than a 404 for a catalog nobody has scanned: "no table has
-     * been measured yet" is a state the UI has a screen for, and it is the state every catalog
-     * starts in.
+     * <p>A catalog that was never scanned returns an empty report, not a 404.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -81,8 +77,8 @@ public final class IcebergHealthAsync {
     }
 
     /**
-     * One table's layout and grade, for its detail page. <code>null</code> for a table nobody has
-     * measured — which is a different answer from "this table is fine", and the page says so.
+     * One table's layout and grade, for its detail page. <code>null</code> for a table that has not
+     * been measured yet.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param schemaName the {@code schema_name} path parameter
@@ -96,8 +92,8 @@ public final class IcebergHealthAsync {
     }
 
     /**
-     * One table's layout and grade, for its detail page. <code>null</code> for a table nobody has
-     * measured — which is a different answer from "this table is fine", and the page says so.
+     * One table's layout and grade, for its detail page. <code>null</code> for a table that has not
+     * been measured yet.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param schemaName the {@code schema_name} path parameter
@@ -131,9 +127,7 @@ public final class IcebergHealthAsync {
         /**
          * Every measured table in the catalog, graded, worst first.
          *
-         * <p>Returns an empty report rather than a 404 for a catalog nobody has scanned: "no table
-         * has been measured yet" is a state the UI has a screen for, and it is the state every
-         * catalog starts in.
+         * <p>A catalog that was never scanned returns an empty report, not a 404.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @return the status, headers and body, once received
@@ -146,9 +140,7 @@ public final class IcebergHealthAsync {
         /**
          * Every measured table in the catalog, graded, worst first.
          *
-         * <p>Returns an empty report rather than a 404 for a catalog nobody has scanned: "no table
-         * has been measured yet" is a state the UI has a screen for, and it is the state every
-         * catalog starts in.
+         * <p>A catalog that was never scanned returns an empty report, not a 404.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -160,9 +152,8 @@ public final class IcebergHealthAsync {
         }
 
         /**
-         * One table's layout and grade, for its detail page. <code>null</code> for a table nobody
-         * has measured — which is a different answer from "this table is fine", and the page says
-         * so.
+         * One table's layout and grade, for its detail page. <code>null</code> for a table that has
+         * not been measured yet.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param schemaName the {@code schema_name} path parameter
@@ -179,9 +170,8 @@ public final class IcebergHealthAsync {
         }
 
         /**
-         * One table's layout and grade, for its detail page. <code>null</code> for a table nobody
-         * has measured — which is a different answer from "this table is fine", and the page says
-         * so.
+         * One table's layout and grade, for its detail page. <code>null</code> for a table that has
+         * not been measured yet.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param schemaName the {@code schema_name} path parameter

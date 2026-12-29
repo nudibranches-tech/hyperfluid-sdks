@@ -22,8 +22,18 @@ public final class ArchiveOperationType implements ToQueryParam {
     public static final ArchiveOperationType EXPORT =
             new ArchiveOperationType("export", Value.EXPORT);
 
+    /** The value {@code "copy"}. */
+    public static final ArchiveOperationType COPY = new ArchiveOperationType("copy", Value.COPY);
+
+    /** The value {@code "move"}. */
+    public static final ArchiveOperationType MOVE = new ArchiveOperationType("move", Value.MOVE);
+
     private static final Map<String, ArchiveOperationType> constants =
-            Map.ofEntries(Map.entry("import", IMPORT), Map.entry("export", EXPORT));
+            Map.ofEntries(
+                    Map.entry("import", IMPORT),
+                    Map.entry("export", EXPORT),
+                    Map.entry("copy", COPY),
+                    Map.entry("move", MOVE));
 
     private final String value;
     private final Value variant;
@@ -114,7 +124,11 @@ public final class ArchiveOperationType implements ToQueryParam {
         /** The {@code IMPORT} constant. */
         IMPORT,
         /** The {@code EXPORT} constant. */
-        EXPORT
+        EXPORT,
+        /** The {@code COPY} constant. */
+        COPY,
+        /** The {@code MOVE} constant. */
+        MOVE
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -123,6 +137,10 @@ public final class ArchiveOperationType implements ToQueryParam {
         IMPORT,
         /** The {@code EXPORT} constant. */
         EXPORT,
+        /** The {@code COPY} constant. */
+        COPY,
+        /** The {@code MOVE} constant. */
+        MOVE,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

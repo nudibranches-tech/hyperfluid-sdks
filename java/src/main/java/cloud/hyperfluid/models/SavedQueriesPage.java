@@ -22,9 +22,6 @@ import java.util.Objects;
 /**
  * One page of <code>GET /api/v1/tiny-query/queries</code>.
  *
- * <p>Shape mirrors <code>PipelinesPage</code> (<code>data</code>/<code>total</code>/<code>page
- * </code>/<code>limit</code>) — same pagination contract, different resource.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

@@ -88,7 +88,9 @@ public final class DevWorkstationsScm {
                         "401",
                         "403",
                         "404",
-                        "500")
+                        "429",
+                        "500",
+                        "502")
                 .options(requestOptions)
                 .returning(new TypeReference<List<ScmBranch>>() {});
     }
@@ -172,7 +174,9 @@ public final class DevWorkstationsScm {
                         "401",
                         "403",
                         "404",
-                        "500")
+                        "429",
+                        "500",
+                        "502")
                 .options(requestOptions)
                 .returning(new TypeReference<List<ScmRepository>>() {});
     }
@@ -222,7 +226,9 @@ public final class DevWorkstationsScm {
                         "401",
                         "403",
                         "404",
-                        "500")
+                        "429",
+                        "500",
+                        "502")
                 .options(requestOptions)
                 .returning(new TypeReference<List<ScmBranch>>() {});
     }
@@ -306,7 +312,9 @@ public final class DevWorkstationsScm {
                         "401",
                         "403",
                         "404",
-                        "500")
+                        "429",
+                        "500",
+                        "502")
                 .options(requestOptions)
                 .returning(new TypeReference<List<ScmRepository>>() {});
     }

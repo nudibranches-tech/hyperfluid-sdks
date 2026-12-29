@@ -162,7 +162,7 @@ public final class AccessLine {
     }
 
     /**
-     * When the access ends; <code>None</code> lasts until revoked.
+     * When the access ends; absent lasts until revoked.
      *
      * @return the value, empty when unset or null
      */
@@ -171,7 +171,7 @@ public final class AccessLine {
     }
 
     /**
-     * The grant row; <code>None</code> for an organization role, which is not a grant.
+     * The grant row; absent for an organization role, which is not a grant.
      *
      * @return the value, empty when unset or null
      */
@@ -234,7 +234,7 @@ public final class AccessLine {
     }
 
     /**
-     * <code>None</code> is organization-wide.
+     * Absent is organization-wide.
      *
      * @return the value, empty when unset or null
      */
@@ -401,7 +401,7 @@ public final class AccessLine {
         }
 
         /**
-         * When the access ends; <code>None</code> lasts until revoked.
+         * When the access ends; absent lasts until revoked.
          *
          * @param expiresAt the value, null to send an explicit {@code null}
          * @return this builder
@@ -412,7 +412,7 @@ public final class AccessLine {
         }
 
         /**
-         * The grant row; <code>None</code> for an organization role, which is not a grant.
+         * The grant row; absent for an organization role, which is not a grant.
          *
          * @param grantId the value, null to send an explicit {@code null}
          * @return this builder
@@ -489,7 +489,7 @@ public final class AccessLine {
         }
 
         /**
-         * <code>None</code> is organization-wide.
+         * Absent is organization-wide.
          *
          * @param scopePath the value, null to send an explicit {@code null}
          * @return this builder

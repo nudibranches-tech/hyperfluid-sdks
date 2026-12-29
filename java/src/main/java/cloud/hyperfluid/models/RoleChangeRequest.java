@@ -21,8 +21,8 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Permissions added to a custom role (ADR-0077 cycle 2, D-C2-15). Additions only: a role is live,
- * so the keys reach every holder at the moment of apply.
+ * Permissions added to a custom role. Additions only: a role is live, so the keys reach every
+ * holder at the moment of apply.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

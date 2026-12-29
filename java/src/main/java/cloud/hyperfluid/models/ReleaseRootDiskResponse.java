@@ -59,7 +59,7 @@ public final class ReleaseRootDiskResponse {
     }
 
     /**
-     * The volume that now holds the root disk. It becomes <code>Available</code> once the operator
+     * The volume that now holds the root disk. It becomes <code>Available</code> once the platform
      * has handed the disk over (seconds after the write).
      *
      * @return the value, never null
@@ -124,7 +124,7 @@ public final class ReleaseRootDiskResponse {
 
         /**
          * The volume that now holds the root disk. It becomes <code>Available</code> once the
-         * operator has handed the disk over (seconds after the write).
+         * platform has handed the disk over (seconds after the write).
          *
          * @param volumeName the value
          * @return this builder

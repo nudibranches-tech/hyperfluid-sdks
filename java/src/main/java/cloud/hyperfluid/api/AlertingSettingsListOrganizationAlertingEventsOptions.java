@@ -3,6 +3,7 @@ package cloud.hyperfluid.api;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Optional parameters of {@code listOrganizationAlertingEvents}, immutable: build them with {@link
@@ -10,9 +11,11 @@ import java.util.Optional;
  */
 public final class AlertingSettingsListOrganizationAlertingEventsOptions {
     private final Long limit;
+    private final UUID before;
 
     private AlertingSettingsListOrganizationAlertingEventsOptions(Builder builder) {
         this.limit = builder.limit;
+        this.before = builder.before;
     }
 
     /**
@@ -41,16 +44,27 @@ public final class AlertingSettingsListOrganizationAlertingEventsOptions {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.limit = limit;
+        builder.before = before;
         return builder;
     }
 
     /**
-     * The {@code limit} parameter.
+     * Page size, 50 by default and at most 500.
      *
      * @return the value, empty when unset
      */
     public Optional<Long> limit() {
         return Optional.ofNullable(limit);
+    }
+
+    /**
+     * Id of the last event of the previous page: returns the events older than it. Omit for the
+     * newest ones.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<UUID> before() {
+        return Optional.ofNullable(before);
     }
 
     @Override
@@ -63,33 +77,51 @@ public final class AlertingSettingsListOrganizationAlertingEventsOptions {
         }
         AlertingSettingsListOrganizationAlertingEventsOptions that =
                 (AlertingSettingsListOrganizationAlertingEventsOptions) o;
-        return Objects.equals(limit, that.limit);
+        return Objects.equals(limit, that.limit) && Objects.equals(before, that.before);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(limit);
+        return Objects.hash(limit, before);
     }
 
     @Override
     public String toString() {
-        return "AlertingSettingsListOrganizationAlertingEventsOptions{" + "limit=" + limit + "}";
+        return "AlertingSettingsListOrganizationAlertingEventsOptions{"
+                + "limit="
+                + limit
+                + ", before="
+                + before
+                + "}";
     }
 
     /** Builds {@link AlertingSettingsListOrganizationAlertingEventsOptions}. */
     public static final class Builder {
         private Long limit;
+        private UUID before;
 
         private Builder() {}
 
         /**
-         * The {@code limit} parameter.
+         * Page size, 50 by default and at most 500.
          *
          * @param limit the value, null to leave it out
          * @return this builder
          */
         public Builder limit(Long limit) {
             this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Id of the last event of the previous page: returns the events older than it. Omit for the
+         * newest ones.
+         *
+         * @param before the value, null to leave it out
+         * @return this builder
+         */
+        public Builder before(UUID before) {
+            this.before = before;
             return this;
         }
 

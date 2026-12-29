@@ -10,11 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Role of a pod inside a Nextflow environment's task namespace (ADR-0050 §3), the value of the
- * <code>hyperfluid.nudibranches.tech/nextflow-role</code> pod label the operator (head, cleanup)
- * and the platform <code>k8s.pod</code> config (tasks) stamp. A closed enum mapped to a static
- * label value, so narrowing a Nextflow run's logs to one role adds no user text to the LogsQL
- * filter.
+ * Role of a pod in a Nextflow environment, to read the logs of one role only.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

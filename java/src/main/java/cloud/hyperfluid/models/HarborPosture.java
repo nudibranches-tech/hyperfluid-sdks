@@ -21,9 +21,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Per-harbor posture rollup within one [<code>OrganizationWorkloadView</code>] — the SAME field
- * shape as [<code>OrgPosture</code>]'s scan-derived counts, scoped one level narrower (harbor
- * instead of org/platform/unattributed).
+ * Per-harbor posture rollup within one <code>OrganizationWorkloadView</code> — the SAME field shape
+ * as <code>OrgPosture</code>'s scan-derived counts, scoped one level narrower (harbor instead of
+ * org/platform/unattributed).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -185,12 +185,8 @@ public final class MonitoringContainerAppsAsync {
      * the "how full is my disk" figure the Environment tab shows beside every <code>
      * spec.persistence</code> entry.
      *
-     * <p>Claims are addressed by their exact name (<code>&lt;app&gt;-&lt;volume&gt;</code>, the
-     * operator's naming, shared through <code>hf_lib_domain_caas::persistence</code>) rather than
-     * by a label join, so an app whose slug is a prefix of another's never picks up the neighbour's
-     * volume. A volume without a recent sample — the kubelet only reports a claim while a pod has
-     * it mounted, so a stopped app goes quiet — comes back with <code>null</code> figures; a
-     * metrics-store failure is a 5xx, never a row of nulls.
+     * <p>A volume without a recent sample comes back with <code>null</code> figures, as when the
+     * app is stopped. When the figures cannot be read at all, the answer is a 5xx.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param appId the {@code app_id} path parameter
@@ -206,12 +202,8 @@ public final class MonitoringContainerAppsAsync {
      * the "how full is my disk" figure the Environment tab shows beside every <code>
      * spec.persistence</code> entry.
      *
-     * <p>Claims are addressed by their exact name (<code>&lt;app&gt;-&lt;volume&gt;</code>, the
-     * operator's naming, shared through <code>hf_lib_domain_caas::persistence</code>) rather than
-     * by a label join, so an app whose slug is a prefix of another's never picks up the neighbour's
-     * volume. A volume without a recent sample — the kubelet only reports a claim while a pod has
-     * it mounted, so a stopped app goes quiet — comes back with <code>null</code> figures; a
-     * metrics-store failure is a 5xx, never a row of nulls.
+     * <p>A volume without a recent sample comes back with <code>null</code> figures, as when the
+     * app is stopped. When the figures cannot be read at all, the answer is a 5xx.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param appId the {@code app_id} path parameter
@@ -373,12 +365,8 @@ public final class MonitoringContainerAppsAsync {
          * stats — the "how full is my disk" figure the Environment tab shows beside every <code>
          * spec.persistence</code> entry.
          *
-         * <p>Claims are addressed by their exact name (<code>&lt;app&gt;-&lt;volume&gt;</code>, the
-         * operator's naming, shared through <code>hf_lib_domain_caas::persistence</code>) rather
-         * than by a label join, so an app whose slug is a prefix of another's never picks up the
-         * neighbour's volume. A volume without a recent sample — the kubelet only reports a claim
-         * while a pod has it mounted, so a stopped app goes quiet — comes back with <code>null
-         * </code> figures; a metrics-store failure is a 5xx, never a row of nulls.
+         * <p>A volume without a recent sample comes back with <code>null</code> figures, as when
+         * the app is stopped. When the figures cannot be read at all, the answer is a 5xx.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param appId the {@code app_id} path parameter
@@ -394,12 +382,8 @@ public final class MonitoringContainerAppsAsync {
          * stats — the "how full is my disk" figure the Environment tab shows beside every <code>
          * spec.persistence</code> entry.
          *
-         * <p>Claims are addressed by their exact name (<code>&lt;app&gt;-&lt;volume&gt;</code>, the
-         * operator's naming, shared through <code>hf_lib_domain_caas::persistence</code>) rather
-         * than by a label join, so an app whose slug is a prefix of another's never picks up the
-         * neighbour's volume. A volume without a recent sample — the kubelet only reports a claim
-         * while a pod has it mounted, so a stopped app goes quiet — comes back with <code>null
-         * </code> figures; a metrics-store failure is a 5xx, never a row of nulls.
+         * <p>A volume without a recent sample comes back with <code>null</code> figures, as when
+         * the app is stopped. When the figures cannot be read at all, the answer is a 5xx.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param appId the {@code app_id} path parameter

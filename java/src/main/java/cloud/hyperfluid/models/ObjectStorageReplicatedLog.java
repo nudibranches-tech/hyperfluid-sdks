@@ -211,7 +211,7 @@ public final class ObjectStorageReplicatedLog {
     }
 
     /**
-     * Always [<code>OBJECT_REPLICATION_PRINCIPAL</code>].
+     * Always <code>replication-manager</code>.
      *
      * @return the value, never null
      */
@@ -463,7 +463,7 @@ public final class ObjectStorageReplicatedLog {
         }
 
         /**
-         * Always [<code>OBJECT_REPLICATION_PRINCIPAL</code>].
+         * Always <code>replication-manager</code>.
          *
          * @param principal the value
          * @return this builder

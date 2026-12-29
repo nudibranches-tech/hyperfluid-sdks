@@ -4,10 +4,12 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateKafkaHfServiceRequest;
+import cloud.hyperfluid.models.KafkaClusterCaResponse;
 import cloud.hyperfluid.models.KafkaHfServiceResponse;
+import cloud.hyperfluid.models.KafkaHfServicesPage;
 import cloud.hyperfluid.models.KafkaMetadata;
+import cloud.hyperfluid.models.KafkaNodePoolMigrationResponse;
 import cloud.hyperfluid.models.UpdateKafkaHfServiceRequest;
-import cloud.hyperfluid.streaming.BinaryResponse;
 
 import java.util.List;
 import java.util.UUID;
@@ -21,6 +23,8 @@ public final class KafkaServicesAsync {
     private final KafkaServices sync;
     private final WithRawResponse withRawResponse;
 
+    private final KafkaServicesRebalanceAsync rebalance;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -29,6 +33,8 @@ public final class KafkaServicesAsync {
     public KafkaServicesAsync(KafkaServices sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.rebalance = new KafkaServicesRebalanceAsync(sync.rebalance());
     }
 
     /**
@@ -38,6 +44,15 @@ public final class KafkaServicesAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code rebalance} operations.
+     *
+     * @return the operations
+     */
+    public KafkaServicesRebalanceAsync rebalance() {
+        return rebalance;
     }
 
     /**
@@ -114,47 +129,78 @@ public final class KafkaServicesAsync {
     }
 
     /**
-     * {@code GET /api/v1/kafka-services/{kafka_service_id}/last-bundle}.
-     *
-     * @param kafkaServiceId the {@code kafka_service_id} path parameter
-     * @return the response body, streamed as it arrives: close it, once received
-     */
-    public CompletableFuture<BinaryResponse> retrieveLastBundle(final UUID kafkaServiceId) {
-        return retrieveLastBundle(kafkaServiceId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/kafka-services/{kafka_service_id}/last-bundle}.
-     *
-     * @param kafkaServiceId the {@code kafka_service_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, streamed as it arrives: close it, once received
-     */
-    public CompletableFuture<BinaryResponse> retrieveLastBundle(
-            final UUID kafkaServiceId, final RequestOptions requestOptions) {
-        return sync.exchangeRetrieveLastBundle(kafkaServiceId, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code GET /api/v1/kafka-services/{kafka_service_id}/metadata}.
+     * {@code GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca}.
      *
      * @param kafkaServiceId the {@code kafka_service_id} path parameter
      * @return the response body, once received
      */
+    public CompletableFuture<KafkaClusterCaResponse> retrieveClusterCa(final UUID kafkaServiceId) {
+        return retrieveClusterCa(kafkaServiceId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca}.
+     *
+     * @param kafkaServiceId the {@code kafka_service_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<KafkaClusterCaResponse> retrieveClusterCa(
+            final UUID kafkaServiceId, final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveClusterCa(kafkaServiceId, requestOptions).sendAsync();
+    }
+
+    /**
+     * The cluster's metadata as the console stored it. Superseded by the live broker routes (<code>
+     * GET .../broker</code>, <code>.../topics</code>, <code>.../consumer-groups</code>): the
+     * console no longer calls it.
+     *
+     * @param kafkaServiceId the {@code kafka_service_id} path parameter
+     * @return the response body, once received
+     * @deprecated the API deprecates this operation.
+     */
+    @Deprecated
     public CompletableFuture<KafkaMetadata> retrieveMetadata(final UUID kafkaServiceId) {
         return retrieveMetadata(kafkaServiceId, RequestOptions.none());
     }
 
     /**
-     * {@code GET /api/v1/kafka-services/{kafka_service_id}/metadata}.
+     * The cluster's metadata as the console stored it. Superseded by the live broker routes (<code>
+     * GET .../broker</code>, <code>.../topics</code>, <code>.../consumer-groups</code>): the
+     * console no longer calls it.
+     *
+     * @param kafkaServiceId the {@code kafka_service_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     * @deprecated the API deprecates this operation.
+     */
+    @Deprecated
+    public CompletableFuture<KafkaMetadata> retrieveMetadata(
+            final UUID kafkaServiceId, final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveMetadata(kafkaServiceId, requestOptions).sendAsync();
+    }
+
+    /**
+     * {@code POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration}.
+     *
+     * @param kafkaServiceId the {@code kafka_service_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<KafkaNodePoolMigrationResponse> nodePoolMigration(
+            final UUID kafkaServiceId) {
+        return nodePoolMigration(kafkaServiceId, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration}.
      *
      * @param kafkaServiceId the {@code kafka_service_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
      */
-    public CompletableFuture<KafkaMetadata> retrieveMetadata(
+    public CompletableFuture<KafkaNodePoolMigrationResponse> nodePoolMigration(
             final UUID kafkaServiceId, final RequestOptions requestOptions) {
-        return sync.exchangeRetrieveMetadata(kafkaServiceId, requestOptions).sendAsync();
+        return sync.exchangeNodePoolMigration(kafkaServiceId, requestOptions).sendAsync();
     }
 
     /**
@@ -162,9 +208,9 @@ public final class KafkaServicesAsync {
      *
      * @param orgId the {@code org_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<List<KafkaHfServiceResponse>> list(
+    public CompletableFuture<KafkaServicesListAsyncPage> list(
             final UUID orgId, final UUID harborId) {
         return list(orgId, harborId, KafkaServicesListOptions.none(), RequestOptions.none());
     }
@@ -175,9 +221,9 @@ public final class KafkaServicesAsync {
      * @param orgId the {@code org_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<List<KafkaHfServiceResponse>> list(
+    public CompletableFuture<KafkaServicesListAsyncPage> list(
             final UUID orgId, final UUID harborId, final KafkaServicesListOptions options) {
         return list(orgId, harborId, options, RequestOptions.none());
     }
@@ -188,9 +234,9 @@ public final class KafkaServicesAsync {
      * @param orgId the {@code org_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<List<KafkaHfServiceResponse>> list(
+    public CompletableFuture<KafkaServicesListAsyncPage> list(
             final UUID orgId, final UUID harborId, final RequestOptions requestOptions) {
         return list(orgId, harborId, KafkaServicesListOptions.none(), requestOptions);
     }
@@ -202,14 +248,38 @@ public final class KafkaServicesAsync {
      * @param harborId the {@code harbor_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<List<KafkaHfServiceResponse>> list(
+    public CompletableFuture<KafkaServicesListAsyncPage> list(
             final UUID orgId,
             final UUID harborId,
             final KafkaServicesListOptions options,
             final RequestOptions requestOptions) {
-        return sync.exchangeList(orgId, harborId, options, requestOptions).sendAsync();
+        return sync.exchangeList(orgId, harborId, options, requestOptions)
+                .sendAsync()
+                .thenApply(
+                        response -> pageOfList(response, orgId, harborId, options, requestOptions));
+    }
+
+    private KafkaServicesListAsyncPage pageOfList(
+            KafkaHfServicesPage response,
+            final UUID orgId,
+            final UUID harborId,
+            final KafkaServicesListOptions options,
+            final RequestOptions requestOptions) {
+        List<KafkaHfServiceResponse> items = KafkaServices.itemsOfList(response);
+        Long next = KafkaServices.nextOfList(response, items, options.page().orElse(0L));
+        return new KafkaServicesListAsyncPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                list(
+                                        orgId,
+                                        harborId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
     }
 
     /**
@@ -294,6 +364,15 @@ public final class KafkaServicesAsync {
         private WithRawResponse() {}
 
         /**
+         * The {@code rebalance} operations.
+         *
+         * @return the operations
+         */
+        public KafkaServicesRebalanceAsync.WithRawResponse rebalance() {
+            return KafkaServicesAsync.this.rebalance.withRawResponse();
+        }
+
+        /**
          * {@code GET /api/v1/kafka-services/{kafka_service_id}}.
          *
          * @param kafkaServiceId the {@code kafka_service_id} path parameter
@@ -369,49 +448,80 @@ public final class KafkaServicesAsync {
         }
 
         /**
-         * {@code GET /api/v1/kafka-services/{kafka_service_id}/last-bundle}.
+         * {@code GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca}.
          *
          * @param kafkaServiceId the {@code kafka_service_id} path parameter
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveLastBundle(
+        public CompletableFuture<ApiResponse<KafkaClusterCaResponse>> retrieveClusterCa(
                 final UUID kafkaServiceId) {
-            return retrieveLastBundle(kafkaServiceId, RequestOptions.none());
+            return retrieveClusterCa(kafkaServiceId, RequestOptions.none());
         }
 
         /**
-         * {@code GET /api/v1/kafka-services/{kafka_service_id}/last-bundle}.
+         * {@code GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca}.
          *
          * @param kafkaServiceId the {@code kafka_service_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveLastBundle(
+        public CompletableFuture<ApiResponse<KafkaClusterCaResponse>> retrieveClusterCa(
                 final UUID kafkaServiceId, final RequestOptions requestOptions) {
-            return sync.exchangeRetrieveLastBundle(kafkaServiceId, requestOptions).sendRawAsync();
+            return sync.exchangeRetrieveClusterCa(kafkaServiceId, requestOptions).sendRawAsync();
         }
 
         /**
-         * {@code GET /api/v1/kafka-services/{kafka_service_id}/metadata}.
+         * The cluster's metadata as the console stored it. Superseded by the live broker routes (
+         * <code>GET .../broker</code>, <code>.../topics</code>, <code>.../consumer-groups</code>):
+         * the console no longer calls it.
          *
          * @param kafkaServiceId the {@code kafka_service_id} path parameter
          * @return the status, headers and body, once received
+         * @deprecated the API deprecates this operation.
          */
+        @Deprecated
         public CompletableFuture<ApiResponse<KafkaMetadata>> retrieveMetadata(
                 final UUID kafkaServiceId) {
             return retrieveMetadata(kafkaServiceId, RequestOptions.none());
         }
 
         /**
-         * {@code GET /api/v1/kafka-services/{kafka_service_id}/metadata}.
+         * The cluster's metadata as the console stored it. Superseded by the live broker routes (
+         * <code>GET .../broker</code>, <code>.../topics</code>, <code>.../consumer-groups</code>):
+         * the console no longer calls it.
+         *
+         * @param kafkaServiceId the {@code kafka_service_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         * @deprecated the API deprecates this operation.
+         */
+        @Deprecated
+        public CompletableFuture<ApiResponse<KafkaMetadata>> retrieveMetadata(
+                final UUID kafkaServiceId, final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveMetadata(kafkaServiceId, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * {@code POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration}.
+         *
+         * @param kafkaServiceId the {@code kafka_service_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<KafkaNodePoolMigrationResponse>> nodePoolMigration(
+                final UUID kafkaServiceId) {
+            return nodePoolMigration(kafkaServiceId, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration}.
          *
          * @param kafkaServiceId the {@code kafka_service_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<KafkaMetadata>> retrieveMetadata(
+        public CompletableFuture<ApiResponse<KafkaNodePoolMigrationResponse>> nodePoolMigration(
                 final UUID kafkaServiceId, final RequestOptions requestOptions) {
-            return sync.exchangeRetrieveMetadata(kafkaServiceId, requestOptions).sendRawAsync();
+            return sync.exchangeNodePoolMigration(kafkaServiceId, requestOptions).sendRawAsync();
         }
 
         /**
@@ -419,9 +529,9 @@ public final class KafkaServicesAsync {
          *
          * @param orgId the {@code org_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<List<KafkaHfServiceResponse>>> list(
+        public CompletableFuture<ApiResponse<KafkaServicesListAsyncPage>> list(
                 final UUID orgId, final UUID harborId) {
             return list(orgId, harborId, KafkaServicesListOptions.none(), RequestOptions.none());
         }
@@ -432,9 +542,9 @@ public final class KafkaServicesAsync {
          * @param orgId the {@code org_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<List<KafkaHfServiceResponse>>> list(
+        public CompletableFuture<ApiResponse<KafkaServicesListAsyncPage>> list(
                 final UUID orgId, final UUID harborId, final KafkaServicesListOptions options) {
             return list(orgId, harborId, options, RequestOptions.none());
         }
@@ -445,9 +555,9 @@ public final class KafkaServicesAsync {
          * @param orgId the {@code org_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<List<KafkaHfServiceResponse>>> list(
+        public CompletableFuture<ApiResponse<KafkaServicesListAsyncPage>> list(
                 final UUID orgId, final UUID harborId, final RequestOptions requestOptions) {
             return list(orgId, harborId, KafkaServicesListOptions.none(), requestOptions);
         }
@@ -459,14 +569,26 @@ public final class KafkaServicesAsync {
          * @param harborId the {@code harbor_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<List<KafkaHfServiceResponse>>> list(
+        public CompletableFuture<ApiResponse<KafkaServicesListAsyncPage>> list(
                 final UUID orgId,
                 final UUID harborId,
                 final KafkaServicesListOptions options,
                 final RequestOptions requestOptions) {
-            return sync.exchangeList(orgId, harborId, options, requestOptions).sendRawAsync();
+            return sync.exchangeList(orgId, harborId, options, requestOptions)
+                    .sendRawAsync()
+                    .thenApply(
+                            response ->
+                                    new ApiResponse<>(
+                                            response.statusCode(),
+                                            response.headers(),
+                                            pageOfList(
+                                                    response.body(),
+                                                    orgId,
+                                                    harborId,
+                                                    options,
+                                                    requestOptions)));
         }
 
         /**

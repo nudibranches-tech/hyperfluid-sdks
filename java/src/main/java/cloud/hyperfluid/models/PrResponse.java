@@ -88,7 +88,7 @@ public final class PrResponse {
     /**
      * PR number, parsed from the URL (<code>…/pull/{number}</code>, <code>…/pulls/{number}</code>,
      * or <code>…/-/merge_requests/{number}</code>, which on GitLab is the per-project <code>iid
-     * </code>). <code>None</code> when the forge answered with a URL in an unexpected shape.
+     * </code>). Absent when the forge answered with a URL in an unexpected shape.
      *
      * @return the value, empty when unset or null
      */
@@ -195,8 +195,7 @@ public final class PrResponse {
         /**
          * PR number, parsed from the URL (<code>…/pull/{number}</code>, <code>…/pulls/{number}
          * </code>, or <code>…/-/merge_requests/{number}</code>, which on GitLab is the per-project
-         * <code>iid</code>). <code>None</code> when the forge answered with a URL in an unexpected
-         * shape.
+         * <code>iid</code>). Absent when the forge answered with a URL in an unexpected shape.
          *
          * @param number the value, null to send an explicit {@code null}
          * @return this builder

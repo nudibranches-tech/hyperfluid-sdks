@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Result of persisting an [<code>OntologyProposal</code>] — counts only, not the created rows
+ * Result of persisting an <code>OntologyProposal</code> — counts only, not the created rows
  * themselves (the caller re-lists if it needs them). An existing <code>api_name</code> (object type
  * or link type) is skipped rather than failing the whole batch, so re-applying a proposal after
  * editing it is safe.

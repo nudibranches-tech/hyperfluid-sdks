@@ -260,8 +260,7 @@ public final class TrinoQueryCompletedLog {
     }
 
     /**
-     * The console DB data-dock id — resolved from the URL path by the handler, NEVER trusted from
-     * the body (Trino has no notion of it).
+     * Id of the data dock the query ran on.
      *
      * @return the value, never null
      */
@@ -279,8 +278,8 @@ public final class TrinoQueryCompletedLog {
     }
 
     /**
-     * The Trino event, hygiene-stripped (huge plan/operator-summary/GC-stats fields removed,
-     * warnings collapsed to <code>{code, message}</code>) but otherwise verbatim.
+     * The event as Trino sent it, without its largest statistics, and with warnings reduced to
+     * <code>{code, message}</code>.
      *
      * @return the value, never null
      */
@@ -382,10 +381,8 @@ public final class TrinoQueryCompletedLog {
     }
 
     /**
-     * Always present: <code>metadata.query</code> is mandatory (see [<code>
-     * build_trino_query_completed_log</code>]), just possibly capped. The <code>
-     * /* hf_trace:… *&#47;</code> comment Hyperfluid's own clients attach is peeled off into [
-     * <code>Self::client_trace_tag</code>] first, so this is the statement as the caller wrote it.
+     * The SQL statement as the caller wrote it, possibly shortened. The <code>/* hf_trace:… *&#47;
+     * </code> comment Hyperfluid's own clients attach is in <code>client_trace_tag</code> instead.
      *
      * @return the value, never null
      */
@@ -394,9 +391,8 @@ public final class TrinoQueryCompletedLog {
     }
 
     /**
-     * [<code>hf_lib_query_engine::sql_fingerprint::sql_fingerprint_hash</code>] of the tag-stripped
-     * statement: literals and whitespace collapsed, then hashed, so re-runs of one dashboard query
-     * share a value to group on.
+     * Fingerprint of the statement: literals and whitespace are ignored, so re-runs of one
+     * dashboard query share a value to group on.
      *
      * @return the value, never null
      */
@@ -700,8 +696,7 @@ public final class TrinoQueryCompletedLog {
         }
 
         /**
-         * The console DB data-dock id — resolved from the URL path by the handler, NEVER trusted
-         * from the body (Trino has no notion of it).
+         * Id of the data dock the query ran on.
          *
          * @param dataDockId the value
          * @return this builder
@@ -723,8 +718,8 @@ public final class TrinoQueryCompletedLog {
         }
 
         /**
-         * The Trino event, hygiene-stripped (huge plan/operator-summary/GC-stats fields removed,
-         * warnings collapsed to <code>{code, message}</code>) but otherwise verbatim.
+         * The event as Trino sent it, without its largest statistics, and with warnings reduced to
+         * <code>{code, message}</code>.
          *
          * @param event the value
          * @return this builder
@@ -863,11 +858,9 @@ public final class TrinoQueryCompletedLog {
         }
 
         /**
-         * Always present: <code>metadata.query</code> is mandatory (see [<code>
-         * build_trino_query_completed_log</code>]), just possibly capped. The <code>
-         * /* hf_trace:… *&#47;</code> comment Hyperfluid's own clients attach is peeled off into [
-         * <code>Self::client_trace_tag</code>] first, so this is the statement as the caller wrote
-         * it.
+         * The SQL statement as the caller wrote it, possibly shortened. The <code>
+         * /* hf_trace:… *&#47;</code> comment Hyperfluid's own clients attach is in <code>
+         * client_trace_tag</code> instead.
          *
          * @param sql the value
          * @return this builder
@@ -878,8 +871,7 @@ public final class TrinoQueryCompletedLog {
         }
 
         /**
-         * [<code>hf_lib_query_engine::sql_fingerprint::sql_fingerprint_hash</code>] of the
-         * tag-stripped statement: literals and whitespace collapsed, then hashed, so re-runs of one
+         * Fingerprint of the statement: literals and whitespace are ignored, so re-runs of one
          * dashboard query share a value to group on.
          *
          * @param sqlFingerprint the value

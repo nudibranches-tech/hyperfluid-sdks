@@ -149,10 +149,8 @@ public final class AiAgents {
      * Create an agent, or one of its capabilities.
      *
      * <p>A capability is an agent too: it names its router in <code>subagent_of</code> and what it
-     * answers in <code>speciality</code>, and omits everything the platform decides about that
-     * capability — its preamble, its tool subset, and the name it is known by, all filled in here
-     * (see <code>compose_from_catalogue</code>) so that no client carries a copy of a prompt and
-     * two clients cannot create the same capability differently.
+     * answers in <code>speciality</code>. The platform fills in its preamble, its tools and its
+     * name.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param createAiAgentRequest the request body
@@ -167,10 +165,8 @@ public final class AiAgents {
      * Create an agent, or one of its capabilities.
      *
      * <p>A capability is an agent too: it names its router in <code>subagent_of</code> and what it
-     * answers in <code>speciality</code>, and omits everything the platform decides about that
-     * capability — its preamble, its tool subset, and the name it is known by, all filled in here
-     * (see <code>compose_from_catalogue</code>) so that no client carries a copy of a prompt and
-     * two clients cannot create the same capability differently.
+     * answers in <code>speciality</code>. The platform fills in its preamble, its tools and its
+     * name.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param createAiAgentRequest the request body
@@ -205,7 +201,7 @@ public final class AiAgents {
                         .build();
         return client.call("POST", url)
                 .json(createAiAgentRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
                 .options(requestOptions)
                 .returning(AiAgentResponse.class);
     }
@@ -670,10 +666,8 @@ public final class AiAgents {
          * Create an agent, or one of its capabilities.
          *
          * <p>A capability is an agent too: it names its router in <code>subagent_of</code> and what
-         * it answers in <code>speciality</code>, and omits everything the platform decides about
-         * that capability — its preamble, its tool subset, and the name it is known by, all filled
-         * in here (see <code>compose_from_catalogue</code>) so that no client carries a copy of a
-         * prompt and two clients cannot create the same capability differently.
+         * it answers in <code>speciality</code>. The platform fills in its preamble, its tools and
+         * its name.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param createAiAgentRequest the request body
@@ -688,10 +682,8 @@ public final class AiAgents {
          * Create an agent, or one of its capabilities.
          *
          * <p>A capability is an agent too: it names its router in <code>subagent_of</code> and what
-         * it answers in <code>speciality</code>, and omits everything the platform decides about
-         * that capability — its preamble, its tool subset, and the name it is known by, all filled
-         * in here (see <code>compose_from_catalogue</code>) so that no client carries a copy of a
-         * prompt and two clients cannot create the same capability differently.
+         * it answers in <code>speciality</code>. The platform fills in its preamble, its tools and
+         * its name.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param createAiAgentRequest the request body

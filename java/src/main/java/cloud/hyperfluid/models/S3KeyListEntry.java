@@ -244,8 +244,8 @@ public final class S3KeyListEntry {
 
     /**
      * The backing service account's id, so the ledger can rotate the key (mint a successor for the
-     * same account). <code>None</code> when the key has outlived its account, in which case it can
-     * be revoked but not rotated.
+     * same account). Absent when the key has outlived its account, in which case it can be revoked
+     * but not rotated.
      *
      * @return the value, empty when unset or null
      */
@@ -555,8 +555,8 @@ public final class S3KeyListEntry {
 
         /**
          * The backing service account's id, so the ledger can rotate the key (mint a successor for
-         * the same account). <code>None</code> when the key has outlived its account, in which case
-         * it can be revoked but not rotated.
+         * the same account). Absent when the key has outlived its account, in which case it can be
+         * revoked but not rotated.
          *
          * @param serviceAccountId the value, null to send an explicit {@code null}
          * @return this builder

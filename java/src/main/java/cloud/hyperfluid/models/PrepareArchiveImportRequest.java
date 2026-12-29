@@ -28,7 +28,8 @@ import java.util.Optional;
         setterVisibility = Visibility.NONE)
 public final class PrepareArchiveImportRequest {
     @JsonProperty("destination_bucket_name")
-    private String destinationBucketName;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> destinationBucketName = JsonField.missing();
 
     @JsonProperty("destination_file_name")
     private String destinationFileName;
@@ -77,12 +78,13 @@ public final class PrepareArchiveImportRequest {
     }
 
     /**
-     * Staging bucket the archive object is uploaded to (same Harbor).
+     * Staging bucket the archive object is uploaded to (same Harbor). Absent: the environment's
+     * transit space.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String destinationBucketName() {
-        return Utils.required(destinationBucketName, "destination_bucket_name");
+    public Optional<String> destinationBucketName() {
+        return destinationBucketName.asOptional();
     }
 
     /**
@@ -95,7 +97,7 @@ public final class PrepareArchiveImportRequest {
     }
 
     /**
-     * Optional path prefix within the staging bucket.
+     * Optional path prefix within the staging bucket. Refused with transit.
      *
      * @return the value, empty when unset or null
      */
@@ -175,7 +177,7 @@ public final class PrepareArchiveImportRequest {
 
     /** Builds {@link PrepareArchiveImportRequest}. */
     public static final class Builder {
-        private String destinationBucketName;
+        private JsonField<String> destinationBucketName = JsonField.missing();
         private String destinationFileName;
         private JsonField<String> destinationFilePath = JsonField.missing();
         private Long fileSize;
@@ -184,13 +186,14 @@ public final class PrepareArchiveImportRequest {
         private Builder() {}
 
         /**
-         * Staging bucket the archive object is uploaded to (same Harbor).
+         * Staging bucket the archive object is uploaded to (same Harbor). Absent: the environment's
+         * transit space.
          *
-         * @param destinationBucketName the value
+         * @param destinationBucketName the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder destinationBucketName(String destinationBucketName) {
-            this.destinationBucketName = destinationBucketName;
+            this.destinationBucketName = JsonField.ofNullable(destinationBucketName);
             return this;
         }
 
@@ -206,7 +209,7 @@ public final class PrepareArchiveImportRequest {
         }
 
         /**
-         * Optional path prefix within the staging bucket.
+         * Optional path prefix within the staging bucket. Refused with transit.
          *
          * @param destinationFilePath the value, null to send an explicit {@code null}
          * @return this builder
@@ -268,7 +271,6 @@ public final class PrepareArchiveImportRequest {
          * @throws IllegalStateException when a required property is not set
          */
         public PrepareArchiveImportRequest build() {
-            Utils.checkRequired(destinationBucketName, "destination_bucket_name");
             Utils.checkRequired(destinationFileName, "destination_file_name");
             Utils.checkRequired(fileSize, "file_size");
             return new PrepareArchiveImportRequest(this);

@@ -147,8 +147,7 @@ public final class ModelServingResponse {
     }
 
     /**
-     * The decision surfaces this serving exposes, as published by the operator (decision servings
-     * only; <code>None</code> otherwise).
+     * The decision surfaces this serving exposes (decision servings only; absent otherwise).
      *
      * @return the value, empty when unset or null
      */
@@ -166,8 +165,8 @@ public final class ModelServingResponse {
     }
 
     /**
-     * <code>false</code> when the workload has been stopped (#3712) — still listed, still
-     * deletable, holding no GPU.
+     * <code>false</code> when the workload has been stopped — still listed, still deletable,
+     * holding no GPU.
      *
      * @return the value, never null
      */
@@ -185,8 +184,8 @@ public final class ModelServingResponse {
     }
 
     /**
-     * The human sentence behind [<code>Self::phase</code>]. For an unschedulable pod this is the
-     * SCHEDULER's own message, carried verbatim so the console can show it without kubectl (#3711).
+     * The human sentence behind <code>phase</code>. For an unschedulable pod this is the
+     * SCHEDULER's own message, carried verbatim so the console can show it without kubectl.
      *
      * @return the value, empty when unset or null
      */
@@ -213,7 +212,7 @@ public final class ModelServingResponse {
     }
 
     /**
-     * CRD resource name
+     * Name of the model serving.
      *
      * @return the value, never null
      */
@@ -240,9 +239,8 @@ public final class ModelServingResponse {
     }
 
     /**
-     * Machine-readable reason behind [<code>Self::phase</code>] — <code>Unschedulable</code>,
-     * <code>GpuBudgetExceeded</code>, <code>NotEntitled</code>… <code>None</code> while nothing is
-     * wrong.
+     * Machine-readable reason behind <code>phase</code> — <code>Unschedulable</code>, <code>
+     * GpuBudgetExceeded</code>, <code>NotEntitled</code>… absent while nothing is wrong.
      *
      * @return the value, empty when unset or null
      */
@@ -415,8 +413,7 @@ public final class ModelServingResponse {
         }
 
         /**
-         * The decision surfaces this serving exposes, as published by the operator (decision
-         * servings only; <code>None</code> otherwise).
+         * The decision surfaces this serving exposes (decision servings only; absent otherwise).
          *
          * @param decisionSurfaces the value, null to send an explicit {@code null}
          * @return this builder
@@ -454,8 +451,8 @@ public final class ModelServingResponse {
         }
 
         /**
-         * <code>false</code> when the workload has been stopped (#3712) — still listed, still
-         * deletable, holding no GPU.
+         * <code>false</code> when the workload has been stopped — still listed, still deletable,
+         * holding no GPU.
          *
          * @param enabled the value
          * @return this builder
@@ -477,9 +474,8 @@ public final class ModelServingResponse {
         }
 
         /**
-         * The human sentence behind [<code>Self::phase</code>]. For an unschedulable pod this is
-         * the SCHEDULER's own message, carried verbatim so the console can show it without kubectl
-         * (#3711).
+         * The human sentence behind <code>phase</code>. For an unschedulable pod this is the
+         * SCHEDULER's own message, carried verbatim so the console can show it without kubectl.
          *
          * @param message the value, null to send an explicit {@code null}
          * @return this builder
@@ -512,7 +508,7 @@ public final class ModelServingResponse {
         }
 
         /**
-         * CRD resource name
+         * Name of the model serving.
          *
          * @param name the value
          * @return this builder
@@ -545,9 +541,8 @@ public final class ModelServingResponse {
         }
 
         /**
-         * Machine-readable reason behind [<code>Self::phase</code>] — <code>Unschedulable</code>,
-         * <code>GpuBudgetExceeded</code>, <code>NotEntitled</code>… <code>None</code> while nothing
-         * is wrong.
+         * Machine-readable reason behind <code>phase</code> — <code>Unschedulable</code>, <code>
+         * GpuBudgetExceeded</code>, <code>NotEntitled</code>… absent while nothing is wrong.
          *
          * @param reason the value, null to send an explicit {@code null}
          * @return this builder

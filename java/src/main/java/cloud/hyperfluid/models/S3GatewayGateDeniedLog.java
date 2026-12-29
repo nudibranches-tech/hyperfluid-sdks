@@ -23,7 +23,7 @@ import java.util.UUID;
 /**
  * A request the S3 gateway refused at its pre-policy gate. There is no principal to attribute it to
  * (an unsigned request, a forged or expired credential); the org is the gateway's own, stamped by
- * the operator, so the event reads as "an access attempt against this org's gateway".
+ * the platform, so the event reads as "an access attempt against this org's gateway".
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

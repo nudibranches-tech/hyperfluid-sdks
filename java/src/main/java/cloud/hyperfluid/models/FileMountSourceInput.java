@@ -22,9 +22,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Source for a file mount, as accepted by the public API. Discriminated by <code>type</code>. Maps
- * to <code>FileMountSource</code> on the CRD side (which is flat with optional per-variant fields,
- * since the CRD schema generator can't yet express tagged enums).
+ * Source for a file mount, as accepted by the public API. Discriminated by <code>type</code>.
  *
  * <p>One of the variants below, told apart by {@code type}. A value this version of the SDK does
  * not know parses as {@link Unrecognized}, which keeps its properties.

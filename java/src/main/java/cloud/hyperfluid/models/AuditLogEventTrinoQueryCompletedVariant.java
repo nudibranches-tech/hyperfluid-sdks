@@ -18,8 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A Trino query completed — the SQL + outcome trace root beyond OPA (ADR-0040 roadmap item 4), from
- * the coordinator's built-in HTTP event listener.
+ * A Trino query completed: its SQL and its outcome.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

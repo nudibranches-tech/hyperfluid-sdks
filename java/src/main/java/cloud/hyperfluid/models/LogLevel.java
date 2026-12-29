@@ -10,13 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Log severity filter (ADR-0020, Decision 3).
- *
- * <p>Maps to a STATIC LogsQL clause (see <code>logsql::level_clause</code>) — it never interpolates
- * user text, so it adds zero injection surface. The mapping is a case-insensitive prefix-token
- * heuristic over the unstructured message text (platform binaries do not emit structured levels —
- * see the ADR non-goals), so false positives (a line merely containing the word "error") are
- * accepted.
+ * Log severity filter.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

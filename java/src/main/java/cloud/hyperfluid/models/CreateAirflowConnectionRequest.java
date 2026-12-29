@@ -44,7 +44,7 @@ public final class CreateAirflowConnectionRequest {
 
     @JsonProperty("permission_level")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<PermissionLevel> permissionLevel = JsonField.missing();
+    private JsonField<AirflowConnectionPermissionLevel> permissionLevel = JsonField.missing();
 
     @JsonProperty("trino_ref")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -103,24 +103,6 @@ public final class CreateAirflowConnectionRequest {
      * The Trino catalog every session on the connection opens against. REQUIRED with <code>
      * trino_ref</code>, and refused with either other target.
      *
-     * <p>The session **default** for unqualified table names, and not a scope: OPA decides every
-     * statement against the catalog of the table being touched, so a DAG that writes <code>
-     * other_catalog.schema.table</code> in full reaches it, bounded by the grants the environment's
-     * service account already holds. Two connections on one dock naming different catalogs
-     * therefore carry identical authority — this field is ergonomics, not isolation.
-     *
-     * <p>Required rather than defaulted because <code>TrinoHook</code> falls back to <code>
-     * catalog="hive"</code>, which exists on no Hyperfluid dock: a row without one aims every query
-     * at something that is not there. The platform cannot pick for the user either — a dock carries
-     * as many catalogs as the harbor has data containers.
-     *
-     * <p>The charset is the CRD's own (<code>^[A-Za-z0-9_-]{1,63}$</code>) because the value leaves
-     * as the <code>X-Trino-Catalog</code> header, and it is answered here with a <code>400</code>
-     * rather than deferred to the Kubernetes API server: a <code>catalog</code> the CEL rule
-     * refuses — <code>hive.default</code>, say, which is what a caller reaching for <code>
-     * catalog.schema</code> writes first — comes back as a field error naming the rule instead of
-     * an opaque failure.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> catalog() {
@@ -152,7 +134,7 @@ public final class CreateAirflowConnectionRequest {
      *
      * @return the value, empty when unset or null
      */
-    public Optional<PermissionLevel> permissionLevel() {
+    public Optional<AirflowConnectionPermissionLevel> permissionLevel() {
         return permissionLevel.asOptional();
     }
 
@@ -241,7 +223,7 @@ public final class CreateAirflowConnectionRequest {
         private JsonField<String> catalog = JsonField.missing();
         private String connId;
         private JsonField<String> managedPostgresqlRef = JsonField.missing();
-        private JsonField<PermissionLevel> permissionLevel = JsonField.missing();
+        private JsonField<AirflowConnectionPermissionLevel> permissionLevel = JsonField.missing();
         private JsonField<String> trinoRef = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -261,24 +243,6 @@ public final class CreateAirflowConnectionRequest {
         /**
          * The Trino catalog every session on the connection opens against. REQUIRED with <code>
          * trino_ref</code>, and refused with either other target.
-         *
-         * <p>The session **default** for unqualified table names, and not a scope: OPA decides
-         * every statement against the catalog of the table being touched, so a DAG that writes
-         * <code>other_catalog.schema.table</code> in full reaches it, bounded by the grants the
-         * environment's service account already holds. Two connections on one dock naming different
-         * catalogs therefore carry identical authority — this field is ergonomics, not isolation.
-         *
-         * <p>Required rather than defaulted because <code>TrinoHook</code> falls back to <code>
-         * catalog="hive"</code>, which exists on no Hyperfluid dock: a row without one aims every
-         * query at something that is not there. The platform cannot pick for the user either — a
-         * dock carries as many catalogs as the harbor has data containers.
-         *
-         * <p>The charset is the CRD's own (<code>^[A-Za-z0-9_-]{1,63}$</code>) because the value
-         * leaves as the <code>X-Trino-Catalog</code> header, and it is answered here with a <code>
-         * 400</code> rather than deferred to the Kubernetes API server: a <code>catalog</code> the
-         * CEL rule refuses — <code>hive.default</code>, say, which is what a caller reaching for
-         * <code>catalog.schema</code> writes first — comes back as a field error naming the rule
-         * instead of an opaque failure.
          *
          * @param catalog the value, null to send an explicit {@code null}
          * @return this builder
@@ -318,7 +282,7 @@ public final class CreateAirflowConnectionRequest {
          * @param permissionLevel the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder permissionLevel(PermissionLevel permissionLevel) {
+        public Builder permissionLevel(AirflowConnectionPermissionLevel permissionLevel) {
             this.permissionLevel = JsonField.ofNullable(permissionLevel);
             return this;
         }

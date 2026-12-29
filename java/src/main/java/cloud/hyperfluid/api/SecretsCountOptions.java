@@ -100,8 +100,8 @@ public final class SecretsCountOptions {
 
     /**
      * <code>user</code> counts the secrets people created; <code>platform</code> the credentials
-     * the operator provisions. Omitted = both. Same filters, same semantics as <code>list_secrets
-     * </code>'s <code>total</code>.
+     * provisioned for platform services. Omitted = both. Same filters, same semantics as <code>
+     * list_secrets</code>'s <code>total</code>.
      *
      * @return the value, empty when unset
      */
@@ -218,8 +218,8 @@ public final class SecretsCountOptions {
 
         /**
          * <code>user</code> counts the secrets people created; <code>platform</code> the
-         * credentials the operator provisions. Omitted = both. Same filters, same semantics as
-         * <code>list_secrets</code>'s <code>total</code>.
+         * credentials provisioned for platform services. Omitted = both. Same filters, same
+         * semantics as <code>list_secrets</code>'s <code>total</code>.
          *
          * @param origin the value, null to leave it out
          * @return this builder

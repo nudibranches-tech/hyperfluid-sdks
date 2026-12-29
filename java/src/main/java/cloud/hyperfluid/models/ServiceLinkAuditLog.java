@@ -156,7 +156,7 @@ public final class ServiceLinkAuditLog {
     /**
      * The ports the link names, as the creator asked for them: port names (<code>ssh</code>) for a
      * virtual machine target, <code>&lt;port&gt;/&lt;protocol&gt;</code> pairs otherwise. Empty
-     * when the operator resolves the default.
+     * when the platform resolves the default.
      *
      * @return the value, never null
      */
@@ -350,7 +350,7 @@ public final class ServiceLinkAuditLog {
         /**
          * The ports the link names, as the creator asked for them: port names (<code>ssh</code>)
          * for a virtual machine target, <code>&lt;port&gt;/&lt;protocol&gt;</code> pairs otherwise.
-         * Empty when the operator resolves the default.
+         * Empty when the platform resolves the default.
          *
          * @param ports the value
          * @return this builder

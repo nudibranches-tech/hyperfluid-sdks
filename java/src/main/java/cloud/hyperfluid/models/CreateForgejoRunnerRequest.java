@@ -22,10 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Request body for creating a <code>ForgejoRunner</code> CR.
- *
- * <p>The forge coordinates (namespace, container-app label) are resolved automatically from <code>
- * harbor_id</code> via <code>resolve_forge</code>; the caller never supplies them directly.
+ * Request body for creating a Forgejo runner.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -36,12 +33,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateForgejoRunnerRequest {
-    @JsonProperty("allowlists")
-    private List<String> allowlists;
-
-    @JsonProperty("extra_egress_fqdns")
+    @JsonProperty("egress")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<List<String>> extraEgressFqdns = JsonField.missing();
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
 
     @JsonProperty("flavor")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -67,8 +61,7 @@ public final class CreateForgejoRunnerRequest {
     private CreateForgejoRunnerRequest() {}
 
     private CreateForgejoRunnerRequest(Builder builder) {
-        this.allowlists = Utils.copyList(builder.allowlists);
-        this.extraEgressFqdns = builder.extraEgressFqdns.map(Utils::copyList);
+        this.egress = builder.egress;
         this.flavor = builder.flavor;
         this.labels = builder.labels.map(Utils::copyList);
         this.name = builder.name;
@@ -93,8 +86,7 @@ public final class CreateForgejoRunnerRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
-        builder.allowlists = Utils.mutableList(allowlists);
-        builder.extraEgressFqdns = extraEgressFqdns.map(Utils::mutableList);
+        builder.egress = egress;
         builder.flavor = flavor;
         builder.labels = labels.map(Utils::mutableList);
         builder.name = name;
@@ -105,24 +97,12 @@ public final class CreateForgejoRunnerRequest {
     }
 
     /**
-     * Names of this harbor's egress allow-lists (the same lists Dev Workstations attach) whose
-     * FQDNs the runner may also reach.
-     *
-     * @return the value, empty when unset
-     */
-    public Optional<List<String>> allowlists() {
-        return Optional.ofNullable(allowlists);
-    }
-
-    /**
-     * Extra FQDNs the runner's <code>CiliumNetworkPolicy</code> allows egress to, beyond the
-     * mandatory set (in-cluster forge + console token endpoint). Hostnames only (HTTPS/443),
-     * validated like a workstation's extra FQDNs.
+     * The {@code egress} property.
      *
      * @return the value, empty when unset or null
      */
-    public Optional<List<String>> extraEgressFqdns() {
-        return extraEgressFqdns.asOptional();
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -145,8 +125,8 @@ public final class CreateForgejoRunnerRequest {
     }
 
     /**
-     * CR name — must be a valid DNS-1123 label: lowercase alphanumeric characters and hyphens only,
-     * 1–63 chars, cannot start or end with a hyphen.
+     * Runner name, a valid DNS-1123 label: lowercase alphanumeric characters and hyphens only, 1–63
+     * chars, cannot start or end with a hyphen.
      *
      * @return the value, never null
      */
@@ -164,9 +144,8 @@ public final class CreateForgejoRunnerRequest {
     }
 
     /**
-     * Runner container image. Defaults to the pinned Forgejo runner release (<code>
-     * DEFAULT_RUNNER_IMAGE</code>). Override to pin a different tag or use a custom image
-     * compatible with the Forgejo runner binary CLI.
+     * Runner container image. Defaults to the pinned Forgejo runner release. Override to pin a
+     * different tag or use a custom image compatible with the Forgejo runner binary CLI.
      *
      * @return the value, empty when unset or null
      */
@@ -202,8 +181,7 @@ public final class CreateForgejoRunnerRequest {
             return false;
         }
         CreateForgejoRunnerRequest that = (CreateForgejoRunnerRequest) o;
-        return Objects.equals(allowlists, that.allowlists)
-                && Objects.equals(extraEgressFqdns, that.extraEgressFqdns)
+        return Objects.equals(egress, that.egress)
                 && Objects.equals(flavor, that.flavor)
                 && Objects.equals(labels, that.labels)
                 && Objects.equals(name, that.name)
@@ -215,23 +193,14 @@ public final class CreateForgejoRunnerRequest {
     @Override
     public int hashCode() {
         return Objects.hash(
-                allowlists,
-                extraEgressFqdns,
-                flavor,
-                labels,
-                name,
-                replicas,
-                runnerImage,
-                additionalProperties);
+                egress, flavor, labels, name, replicas, runnerImage, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "CreateForgejoRunnerRequest{"
-                + "allowlists="
-                + allowlists
-                + ", extraEgressFqdns="
-                + extraEgressFqdns
+                + "egress="
+                + egress
                 + ", flavor="
                 + flavor
                 + ", labels="
@@ -249,8 +218,7 @@ public final class CreateForgejoRunnerRequest {
 
     /** Builds {@link CreateForgejoRunnerRequest}. */
     public static final class Builder {
-        private List<String> allowlists;
-        private JsonField<List<String>> extraEgressFqdns = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<RunnerFlavorDto> flavor = JsonField.missing();
         private JsonField<List<String>> labels = JsonField.missing();
         private String name;
@@ -261,57 +229,13 @@ public final class CreateForgejoRunnerRequest {
         private Builder() {}
 
         /**
-         * Names of this harbor's egress allow-lists (the same lists Dev Workstations attach) whose
-         * FQDNs the runner may also reach.
+         * The {@code egress} property.
          *
-         * @param allowlists the value
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder allowlists(List<String> allowlists) {
-            this.allowlists = Utils.mutableList(allowlists);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code allowlists}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addAllowlistsItem(String item) {
-            if (this.allowlists == null) {
-                this.allowlists = new ArrayList<>();
-            }
-            this.allowlists.add(item);
-            return this;
-        }
-
-        /**
-         * Extra FQDNs the runner's <code>CiliumNetworkPolicy</code> allows egress to, beyond the
-         * mandatory set (in-cluster forge + console token endpoint). Hostnames only (HTTPS/443),
-         * validated like a workstation's extra FQDNs.
-         *
-         * @param extraEgressFqdns the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder extraEgressFqdns(List<String> extraEgressFqdns) {
-            this.extraEgressFqdns = JsonField.ofNullable(Utils.mutableList(extraEgressFqdns));
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code extra_egress_fqdns}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addExtraEgressFqdnsItem(String item) {
-            List<String> items = this.extraEgressFqdns.orNull();
-            if (items == null) {
-                items = new ArrayList<>();
-                this.extraEgressFqdns = JsonField.ofNullable(items);
-            }
-            items.add(item);
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -356,8 +280,8 @@ public final class CreateForgejoRunnerRequest {
         }
 
         /**
-         * CR name — must be a valid DNS-1123 label: lowercase alphanumeric characters and hyphens
-         * only, 1–63 chars, cannot start or end with a hyphen.
+         * Runner name, a valid DNS-1123 label: lowercase alphanumeric characters and hyphens only,
+         * 1–63 chars, cannot start or end with a hyphen.
          *
          * @param name the value
          * @return this builder
@@ -379,9 +303,8 @@ public final class CreateForgejoRunnerRequest {
         }
 
         /**
-         * Runner container image. Defaults to the pinned Forgejo runner release (<code>
-         * DEFAULT_RUNNER_IMAGE</code>). Override to pin a different tag or use a custom image
-         * compatible with the Forgejo runner binary CLI.
+         * Runner container image. Defaults to the pinned Forgejo runner release. Override to pin a
+         * different tag or use a custom image compatible with the Forgejo runner binary CLI.
          *
          * @param runnerImage the value, null to send an explicit {@code null}
          * @return this builder

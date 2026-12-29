@@ -89,9 +89,8 @@ public final class PlacementGroupListing {
     }
 
     /**
-     * The asked product takes a tenant choice (D8: virtual machines do, dev workstations take their
-     * defaults only). <code>false</code> without a product. The console shows its picker only when
-     * this is <code>true</code> and there is more than one option (D5).
+     * The asked product takes a tenant choice. <code>false</code> without a product. The console
+     * shows its picker only when this is <code>true</code> and there is more than one option.
      *
      * @return the value, never null
      */
@@ -206,9 +205,9 @@ public final class PlacementGroupListing {
         private Builder() {}
 
         /**
-         * The asked product takes a tenant choice (D8: virtual machines do, dev workstations take
-         * their defaults only). <code>false</code> without a product. The console shows its picker
-         * only when this is <code>true</code> and there is more than one option (D5).
+         * The asked product takes a tenant choice. <code>false</code> without a product. The
+         * console shows its picker only when this is <code>true</code> and there is more than one
+         * option.
          *
          * @param choiceAllowed the value
          * @return this builder

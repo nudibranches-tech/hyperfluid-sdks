@@ -62,15 +62,10 @@ public final class IcebergOptimizeRunsAsync {
     }
 
     /**
-     * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest first.
+     * The logs of one maintenance run, read from the collected pod stream, newest first.
      *
-     * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-     * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-     * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-     *
-     * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>start
-     * </code>/<code>end</code> is needed to read an old run; supplying both overrides it.
+     * <p>The query window defaults to the run's own span. The <code>pod</code> query parameter is
+     * accepted but ignored: a run is exactly one pod.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param runId the {@code run_id} path parameter
@@ -86,15 +81,10 @@ public final class IcebergOptimizeRunsAsync {
     }
 
     /**
-     * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest first.
+     * The logs of one maintenance run, read from the collected pod stream, newest first.
      *
-     * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-     * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-     * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-     *
-     * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>start
-     * </code>/<code>end</code> is needed to read an old run; supplying both overrides it.
+     * <p>The query window defaults to the run's own span. The <code>pod</code> query parameter is
+     * accepted but ignored: a run is exactly one pod.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param runId the {@code run_id} path parameter
@@ -109,15 +99,10 @@ public final class IcebergOptimizeRunsAsync {
     }
 
     /**
-     * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest first.
+     * The logs of one maintenance run, read from the collected pod stream, newest first.
      *
-     * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-     * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-     * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-     *
-     * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>start
-     * </code>/<code>end</code> is needed to read an old run; supplying both overrides it.
+     * <p>The query window defaults to the run's own span. The <code>pod</code> query parameter is
+     * accepted but ignored: a run is exactly one pod.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param runId the {@code run_id} path parameter
@@ -131,15 +116,10 @@ public final class IcebergOptimizeRunsAsync {
     }
 
     /**
-     * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest first.
+     * The logs of one maintenance run, read from the collected pod stream, newest first.
      *
-     * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-     * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-     * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-     *
-     * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>start
-     * </code>/<code>end</code> is needed to read an old run; supplying both overrides it.
+     * <p>The query window defaults to the run's own span. The <code>pod</code> query parameter is
+     * accepted but ignored: a run is exactly one pod.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param runId the {@code run_id} path parameter
@@ -185,16 +165,10 @@ public final class IcebergOptimizeRunsAsync {
         }
 
         /**
-         * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest
-         * first.
+         * The logs of one maintenance run, read from the collected pod stream, newest first.
          *
-         * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-         * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-         * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter
-         * is accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-         *
-         * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>
-         * start</code>/<code>end</code> is needed to read an old run; supplying both overrides it.
+         * <p>The query window defaults to the run's own span. The <code>pod</code> query parameter
+         * is accepted but ignored: a run is exactly one pod.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param runId the {@code run_id} path parameter
@@ -210,16 +184,10 @@ public final class IcebergOptimizeRunsAsync {
         }
 
         /**
-         * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest
-         * first.
+         * The logs of one maintenance run, read from the collected pod stream, newest first.
          *
-         * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-         * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-         * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter
-         * is accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-         *
-         * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>
-         * start</code>/<code>end</code> is needed to read an old run; supplying both overrides it.
+         * <p>The query window defaults to the run's own span. The <code>pod</code> query parameter
+         * is accepted but ignored: a run is exactly one pod.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param runId the {@code run_id} path parameter
@@ -234,16 +202,10 @@ public final class IcebergOptimizeRunsAsync {
         }
 
         /**
-         * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest
-         * first.
+         * The logs of one maintenance run, read from the collected pod stream, newest first.
          *
-         * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-         * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-         * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter
-         * is accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-         *
-         * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>
-         * start</code>/<code>end</code> is needed to read an old run; supplying both overrides it.
+         * <p>The query window defaults to the run's own span. The <code>pod</code> query parameter
+         * is accepted but ignored: a run is exactly one pod.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param runId the {@code run_id} path parameter
@@ -260,16 +222,10 @@ public final class IcebergOptimizeRunsAsync {
         }
 
         /**
-         * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest
-         * first.
+         * The logs of one maintenance run, read from the collected pod stream, newest first.
          *
-         * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-         * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-         * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter
-         * is accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-         *
-         * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>
-         * start</code>/<code>end</code> is needed to read an old run; supplying both overrides it.
+         * <p>The query window defaults to the run's own span. The <code>pod</code> query parameter
+         * is accepted but ignored: a run is exactly one pod.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param runId the {@code run_id} path parameter

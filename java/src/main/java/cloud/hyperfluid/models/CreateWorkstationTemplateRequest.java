@@ -170,8 +170,8 @@ public final class CreateWorkstationTemplateRequest {
     }
 
     /**
-     * Desired CRD name (ASCII, slugified by the server). When absent, the server generates a name
-     * from <code>displayName</code>.
+     * Desired name (ASCII, slugified by the server). When absent, the server generates a name from
+     * <code>displayName</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -391,8 +391,8 @@ public final class CreateWorkstationTemplateRequest {
         }
 
         /**
-         * Desired CRD name (ASCII, slugified by the server). When absent, the server generates a
-         * name from <code>displayName</code>.
+         * Desired name (ASCII, slugified by the server). When absent, the server generates a name
+         * from <code>displayName</code>.
          *
          * @param name the value, null to send an explicit {@code null}
          * @return this builder

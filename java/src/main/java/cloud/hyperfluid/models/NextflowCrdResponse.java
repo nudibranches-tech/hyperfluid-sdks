@@ -22,8 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The live <code>Nextflow</code> CRD spec (source of truth in K8s) plus the operator-owned <code>
- * status</code>.
+ * The live configuration of a Nextflow environment, with its runtime <code>status</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

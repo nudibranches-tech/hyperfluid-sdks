@@ -91,10 +91,7 @@ public final class DevWorkstationsAgentChatFilesAsync {
      * order (<code>git ls-files -co --exclude-standard</code>, so <code>.gitignore</code> is
      * honoured).
      *
-     * <p>The browser ranks the listing it already holds and calls this only for a root whose
-     * listing came back truncated (D10.4). The query is data: it is turned into a case-insensitive
-     * subsequence pattern here, every character escaped, so nothing the user types is ever a regex.
-     * The permit, the origin check and the hardened git are the listing's.
+     * <p>The query is plain text matched case-insensitively, never a pattern.
      *
      * @param id the {@code id} path parameter
      * @param q the {@code q} required parameter
@@ -109,10 +106,7 @@ public final class DevWorkstationsAgentChatFilesAsync {
      * order (<code>git ls-files -co --exclude-standard</code>, so <code>.gitignore</code> is
      * honoured).
      *
-     * <p>The browser ranks the listing it already holds and calls this only for a root whose
-     * listing came back truncated (D10.4). The query is data: it is turned into a case-insensitive
-     * subsequence pattern here, every character escaped, so nothing the user types is ever a regex.
-     * The permit, the origin check and the hardened git are the listing's.
+     * <p>The query is plain text matched case-insensitively, never a pattern.
      *
      * @param id the {@code id} path parameter
      * @param q the {@code q} required parameter
@@ -129,10 +123,7 @@ public final class DevWorkstationsAgentChatFilesAsync {
      * order (<code>git ls-files -co --exclude-standard</code>, so <code>.gitignore</code> is
      * honoured).
      *
-     * <p>The browser ranks the listing it already holds and calls this only for a root whose
-     * listing came back truncated (D10.4). The query is data: it is turned into a case-insensitive
-     * subsequence pattern here, every character escaped, so nothing the user types is ever a regex.
-     * The permit, the origin check and the hardened git are the listing's.
+     * <p>The query is plain text matched case-insensitively, never a pattern.
      *
      * @param id the {@code id} path parameter
      * @param q the {@code q} required parameter
@@ -149,10 +140,7 @@ public final class DevWorkstationsAgentChatFilesAsync {
      * order (<code>git ls-files -co --exclude-standard</code>, so <code>.gitignore</code> is
      * honoured).
      *
-     * <p>The browser ranks the listing it already holds and calls this only for a root whose
-     * listing came back truncated (D10.4). The query is data: it is turned into a case-insensitive
-     * subsequence pattern here, every character escaped, so nothing the user types is ever a regex.
-     * The permit, the origin check and the hardened git are the listing's.
+     * <p>The query is plain text matched case-insensitively, never a pattern.
      *
      * @param id the {@code id} path parameter
      * @param q the {@code q} required parameter
@@ -226,11 +214,7 @@ public final class DevWorkstationsAgentChatFilesAsync {
          * characters in order (<code>git ls-files -co --exclude-standard</code>, so <code>
          * .gitignore</code> is honoured).
          *
-         * <p>The browser ranks the listing it already holds and calls this only for a root whose
-         * listing came back truncated (D10.4). The query is data: it is turned into a
-         * case-insensitive subsequence pattern here, every character escaped, so nothing the user
-         * types is ever a regex. The permit, the origin check and the hardened git are the
-         * listing's.
+         * <p>The query is plain text matched case-insensitively, never a pattern.
          *
          * @param id the {@code id} path parameter
          * @param q the {@code q} required parameter
@@ -247,11 +231,7 @@ public final class DevWorkstationsAgentChatFilesAsync {
          * characters in order (<code>git ls-files -co --exclude-standard</code>, so <code>
          * .gitignore</code> is honoured).
          *
-         * <p>The browser ranks the listing it already holds and calls this only for a root whose
-         * listing came back truncated (D10.4). The query is data: it is turned into a
-         * case-insensitive subsequence pattern here, every character escaped, so nothing the user
-         * types is ever a regex. The permit, the origin check and the hardened git are the
-         * listing's.
+         * <p>The query is plain text matched case-insensitively, never a pattern.
          *
          * @param id the {@code id} path parameter
          * @param q the {@code q} required parameter
@@ -270,11 +250,7 @@ public final class DevWorkstationsAgentChatFilesAsync {
          * characters in order (<code>git ls-files -co --exclude-standard</code>, so <code>
          * .gitignore</code> is honoured).
          *
-         * <p>The browser ranks the listing it already holds and calls this only for a root whose
-         * listing came back truncated (D10.4). The query is data: it is turned into a
-         * case-insensitive subsequence pattern here, every character escaped, so nothing the user
-         * types is ever a regex. The permit, the origin check and the hardened git are the
-         * listing's.
+         * <p>The query is plain text matched case-insensitively, never a pattern.
          *
          * @param id the {@code id} path parameter
          * @param q the {@code q} required parameter
@@ -291,11 +267,7 @@ public final class DevWorkstationsAgentChatFilesAsync {
          * characters in order (<code>git ls-files -co --exclude-standard</code>, so <code>
          * .gitignore</code> is honoured).
          *
-         * <p>The browser ranks the listing it already holds and calls this only for a root whose
-         * listing came back truncated (D10.4). The query is data: it is turned into a
-         * case-insensitive subsequence pattern here, every character escaped, so nothing the user
-         * types is ever a regex. The permit, the origin check and the hardened git are the
-         * listing's.
+         * <p>The query is plain text matched case-insensitively, never a pattern.
          *
          * @param id the {@code id} path parameter
          * @param q the {@code q} required parameter

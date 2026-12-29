@@ -48,7 +48,7 @@ public final class DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOption
     }
 
     /**
-     * Lookback window in seconds. Default 900 (15 min), clamped to [<code>MAX_SINCE_SECS</code>].
+     * Lookback window in seconds. Default 900 (15 min), at most 3600.
      *
      * @return the value, empty when unset
      */
@@ -102,8 +102,7 @@ public final class DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOption
         private Builder() {}
 
         /**
-         * Lookback window in seconds. Default 900 (15 min), clamped to [<code>MAX_SINCE_SECS</code>
-         * ].
+         * Lookback window in seconds. Default 900 (15 min), at most 3600.
          *
          * @param sinceSecs the value, null to leave it out
          * @return this builder

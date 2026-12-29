@@ -231,7 +231,7 @@ public final class VolumeBackupsAsync {
     }
 
     /**
-     * Back up a volume now. <code>202</code>: the operator takes the point; poll it until it is no
+     * Back up a volume now. <code>202</code>: the platform takes the point; poll it until it is no
      * longer <code>in_flight</code>. <code>409</code> while a point of the volume is in flight or
      * the volume is not backed up. A workstation's volume needs its owner, or <code>
      * volume_backup:manage_workspaces</code> (audited).
@@ -249,7 +249,7 @@ public final class VolumeBackupsAsync {
     }
 
     /**
-     * Back up a volume now. <code>202</code>: the operator takes the point; poll it until it is no
+     * Back up a volume now. <code>202</code>: the platform takes the point; poll it until it is no
      * longer <code>in_flight</code>. <code>409</code> while a point of the volume is in flight or
      * the volume is not backed up. A workstation's volume needs its owner, or <code>
      * volume_backup:manage_workspaces</code> (audited).
@@ -383,7 +383,7 @@ public final class VolumeBackupsAsync {
     }
 
     /**
-     * Restores a restore point. <code>202</code>: the operator does the work; poll the restore
+     * Restores a restore point. <code>202</code>: the platform does the work; poll the restore
      * until it is no longer <code>in_flight</code>. <code>InPlace</code> replaces the volume of the
      * stopped app the point was taken from (<code>409</code> while it runs). With <code>
      * align_database</code>, the source control forge's volume and database come back to the
@@ -414,7 +414,7 @@ public final class VolumeBackupsAsync {
     }
 
     /**
-     * Restores a restore point. <code>202</code>: the operator does the work; poll the restore
+     * Restores a restore point. <code>202</code>: the platform does the work; poll the restore
      * until it is no longer <code>in_flight</code>. <code>InPlace</code> replaces the volume of the
      * stopped app the point was taken from (<code>409</code> while it runs). With <code>
      * align_database</code>, the source control forge's volume and database come back to the
@@ -485,7 +485,7 @@ public final class VolumeBackupsAsync {
     /**
      * Releases the hold of a failed restore: "start with an empty volume". Only a restore that
      * failed after the old volume was deleted, and kept the volume held, can be released (<code>409
-     * </code> otherwise); the operator then lets the app create the volume empty. The release is
+     * </code> otherwise); the platform then lets the app create the volume empty. The release is
      * audited.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -502,7 +502,7 @@ public final class VolumeBackupsAsync {
     /**
      * Releases the hold of a failed restore: "start with an empty volume". Only a restore that
      * failed after the old volume was deleted, and kept the volume held, can be released (<code>409
-     * </code> otherwise); the operator then lets the app create the volume empty. The release is
+     * </code> otherwise); the platform then lets the app create the volume empty. The release is
      * audited.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -725,7 +725,7 @@ public final class VolumeBackupsAsync {
         }
 
         /**
-         * Back up a volume now. <code>202</code>: the operator takes the point; poll it until it is
+         * Back up a volume now. <code>202</code>: the platform takes the point; poll it until it is
          * no longer <code>in_flight</code>. <code>409</code> while a point of the volume is in
          * flight or the volume is not backed up. A workstation's volume needs its owner, or <code>
          * volume_backup:manage_workspaces</code> (audited).
@@ -744,7 +744,7 @@ public final class VolumeBackupsAsync {
         }
 
         /**
-         * Back up a volume now. <code>202</code>: the operator takes the point; poll it until it is
+         * Back up a volume now. <code>202</code>: the platform takes the point; poll it until it is
          * no longer <code>in_flight</code>. <code>409</code> while a point of the volume is in
          * flight or the volume is not backed up. A workstation's volume needs its owner, or <code>
          * volume_backup:manage_workspaces</code> (audited).
@@ -885,7 +885,7 @@ public final class VolumeBackupsAsync {
         }
 
         /**
-         * Restores a restore point. <code>202</code>: the operator does the work; poll the restore
+         * Restores a restore point. <code>202</code>: the platform does the work; poll the restore
          * until it is no longer <code>in_flight</code>. <code>InPlace</code> replaces the volume of
          * the stopped app the point was taken from (<code>409</code> while it runs). With <code>
          * align_database</code>, the source control forge's volume and database come back to the
@@ -918,7 +918,7 @@ public final class VolumeBackupsAsync {
         }
 
         /**
-         * Restores a restore point. <code>202</code>: the operator does the work; poll the restore
+         * Restores a restore point. <code>202</code>: the platform does the work; poll the restore
          * until it is no longer <code>in_flight</code>. <code>InPlace</code> replaces the volume of
          * the stopped app the point was taken from (<code>409</code> while it runs). With <code>
          * align_database</code>, the source control forge's volume and database come back to the
@@ -993,7 +993,7 @@ public final class VolumeBackupsAsync {
         /**
          * Releases the hold of a failed restore: "start with an empty volume". Only a restore that
          * failed after the old volume was deleted, and kept the volume held, can be released (
-         * <code>409</code> otherwise); the operator then lets the app create the volume empty. The
+         * <code>409</code> otherwise); the platform then lets the app create the volume empty. The
          * release is audited.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -1010,7 +1010,7 @@ public final class VolumeBackupsAsync {
         /**
          * Releases the hold of a failed restore: "start with an empty volume". Only a restore that
          * failed after the old volume was deleted, and kept the volume held, can be released (
-         * <code>409</code> otherwise); the operator then lets the app create the volume empty. The
+         * <code>409</code> otherwise); the platform then lets the app create the volume empty. The
          * release is audited.
          *
          * @param organizationId the {@code organization_id} path parameter

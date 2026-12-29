@@ -267,8 +267,8 @@ public final class ChangeView {
     }
 
     /**
-     * The Change's code fingerprint (ADR-0060 D13.4), part of what a rule approval binds to; <code>
-     * None</code> once the Change is applied or closed.
+     * The Change's code fingerprint, part of what a rule approval binds to; absent once the Change
+     * is applied or closed.
      *
      * @return the value, empty when unset or null
      */
@@ -721,8 +721,8 @@ public final class ChangeView {
         }
 
         /**
-         * The Change's code fingerprint (ADR-0060 D13.4), part of what a rule approval binds to;
-         * <code>None</code> once the Change is applied or closed.
+         * The Change's code fingerprint, part of what a rule approval binds to; absent once the
+         * Change is applied or closed.
          *
          * @param codeFingerprint the value, null to send an explicit {@code null}
          * @return this builder

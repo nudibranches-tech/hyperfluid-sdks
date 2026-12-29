@@ -12,18 +12,6 @@ import java.util.Objects;
 /**
  * Connector kind — the non-blocking management-UI-facing catalog variants.
  *
- * <p>A <code>Postgresql</code> catalog takes exactly one credential source:
- *
- * <p>* <code>managed_postgresql_user_id</code> — a Hyperfluid-managed database. Only a synced,
- * read-only (<code>viewer</code>) user may back it, the same contract the legacy <code>
- * POST /data-containers/postgresql</code> endpoint enforces (see <code>resolve_viewer_backed_secret
- * </code>). * <code>connection_secret_name</code> — a database Hyperfluid does not operate, reached
- * with a credential bundle the user supplied.
- *
- * <p>Every other bundle-configured connector takes <code>connection_secret_name</code> only. In
- * every case the CR carries a secret *reference*; the operator resolves live credentials at
- * reconcile time.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.
@@ -48,6 +36,45 @@ public final class DataDockCatalogKind implements ToQueryParam {
     public static final DataDockCatalogKind POSTGRESQL =
             new DataDockCatalogKind("Postgresql", Value.POSTGRESQL);
 
+    /** The value {@code "Sqlserver"}. */
+    public static final DataDockCatalogKind SQLSERVER =
+            new DataDockCatalogKind("Sqlserver", Value.SQLSERVER);
+
+    /** The value {@code "Singlestore"}. */
+    public static final DataDockCatalogKind SINGLESTORE =
+            new DataDockCatalogKind("Singlestore", Value.SINGLESTORE);
+
+    /** The value {@code "Opensearch"}. */
+    public static final DataDockCatalogKind OPENSEARCH =
+            new DataDockCatalogKind("Opensearch", Value.OPENSEARCH);
+
+    /** The value {@code "Cassandra"}. */
+    public static final DataDockCatalogKind CASSANDRA =
+            new DataDockCatalogKind("Cassandra", Value.CASSANDRA);
+
+    /** The value {@code "Bigquery"}. */
+    public static final DataDockCatalogKind BIGQUERY =
+            new DataDockCatalogKind("Bigquery", Value.BIGQUERY);
+
+    /** The value {@code "Redshift"}. */
+    public static final DataDockCatalogKind REDSHIFT =
+            new DataDockCatalogKind("Redshift", Value.REDSHIFT);
+
+    /** The value {@code "Exasol"}. */
+    public static final DataDockCatalogKind EXASOL =
+            new DataDockCatalogKind("Exasol", Value.EXASOL);
+
+    /** The value {@code "Druid"}. */
+    public static final DataDockCatalogKind DRUID = new DataDockCatalogKind("Druid", Value.DRUID);
+
+    /** The value {@code "Elasticsearch"}. */
+    public static final DataDockCatalogKind ELASTICSEARCH =
+            new DataDockCatalogKind("Elasticsearch", Value.ELASTICSEARCH);
+
+    /** The value {@code "Mongodb"}. */
+    public static final DataDockCatalogKind MONGODB =
+            new DataDockCatalogKind("Mongodb", Value.MONGODB);
+
     /** The value {@code "Tpch"}. */
     public static final DataDockCatalogKind TPCH = new DataDockCatalogKind("Tpch", Value.TPCH);
 
@@ -64,6 +91,16 @@ public final class DataDockCatalogKind implements ToQueryParam {
                     Map.entry("Mariadb", MARIADB),
                     Map.entry("Mysql", MYSQL),
                     Map.entry("Postgresql", POSTGRESQL),
+                    Map.entry("Sqlserver", SQLSERVER),
+                    Map.entry("Singlestore", SINGLESTORE),
+                    Map.entry("Opensearch", OPENSEARCH),
+                    Map.entry("Cassandra", CASSANDRA),
+                    Map.entry("Bigquery", BIGQUERY),
+                    Map.entry("Redshift", REDSHIFT),
+                    Map.entry("Exasol", EXASOL),
+                    Map.entry("Druid", DRUID),
+                    Map.entry("Elasticsearch", ELASTICSEARCH),
+                    Map.entry("Mongodb", MONGODB),
                     Map.entry("Tpch", TPCH),
                     Map.entry("Tpcds", TPCDS),
                     Map.entry("Faker", FAKER));
@@ -164,6 +201,26 @@ public final class DataDockCatalogKind implements ToQueryParam {
         MYSQL,
         /** The {@code POSTGRESQL} constant. */
         POSTGRESQL,
+        /** The {@code SQLSERVER} constant. */
+        SQLSERVER,
+        /** The {@code SINGLESTORE} constant. */
+        SINGLESTORE,
+        /** The {@code OPENSEARCH} constant. */
+        OPENSEARCH,
+        /** The {@code CASSANDRA} constant. */
+        CASSANDRA,
+        /** The {@code BIGQUERY} constant. */
+        BIGQUERY,
+        /** The {@code REDSHIFT} constant. */
+        REDSHIFT,
+        /** The {@code EXASOL} constant. */
+        EXASOL,
+        /** The {@code DRUID} constant. */
+        DRUID,
+        /** The {@code ELASTICSEARCH} constant. */
+        ELASTICSEARCH,
+        /** The {@code MONGODB} constant. */
+        MONGODB,
         /** The {@code TPCH} constant. */
         TPCH,
         /** The {@code TPCDS} constant. */
@@ -184,6 +241,26 @@ public final class DataDockCatalogKind implements ToQueryParam {
         MYSQL,
         /** The {@code POSTGRESQL} constant. */
         POSTGRESQL,
+        /** The {@code SQLSERVER} constant. */
+        SQLSERVER,
+        /** The {@code SINGLESTORE} constant. */
+        SINGLESTORE,
+        /** The {@code OPENSEARCH} constant. */
+        OPENSEARCH,
+        /** The {@code CASSANDRA} constant. */
+        CASSANDRA,
+        /** The {@code BIGQUERY} constant. */
+        BIGQUERY,
+        /** The {@code REDSHIFT} constant. */
+        REDSHIFT,
+        /** The {@code EXASOL} constant. */
+        EXASOL,
+        /** The {@code DRUID} constant. */
+        DRUID,
+        /** The {@code ELASTICSEARCH} constant. */
+        ELASTICSEARCH,
+        /** The {@code MONGODB} constant. */
+        MONGODB,
         /** The {@code TPCH} constant. */
         TPCH,
         /** The {@code TPCDS} constant. */

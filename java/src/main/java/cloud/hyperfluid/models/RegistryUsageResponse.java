@@ -22,14 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The per-harbor registry usage / quota read model (ADR-0014 #2303).
- *
- * <p>Returns the **exact per-harbor quota limit** (from the Registry CR <code>spec.storage_quota_gb
- * </code>; <code>null</code> ⇒ inherits the org <code>OrgStorage</code> quota), plus repository /
- * tag **counts** and a **best-effort** size sum derived from the manifests the caller can pull.
- * **Byte-level per-project usage accounting is DEFERRED to #2300** (push-time blob accounting in
- * the broker); until then <code>byte_usage_pending = true</code> flags every size field as
- * approximate and not authoritative — the UI (#2307) must label it as such.
+ * The per-harbor registry usage / quota read model.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -46,6 +39,10 @@ public final class RegistryUsageResponse {
     @JsonProperty("byte_usage_pending")
     private Boolean byteUsagePending;
 
+    @JsonProperty("effective_quota_bytes")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> effectiveQuotaBytes = JsonField.missing();
+
     @JsonProperty("projects")
     private List<RegistryProjectUsageResponse> projects;
 
@@ -53,8 +50,15 @@ public final class RegistryUsageResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> quotaLimitGb = JsonField.missing();
 
+    @JsonProperty("quota_reached")
+    private Boolean quotaReached;
+
     @JsonProperty("repository_count")
     private Long repositoryCount;
+
+    @JsonProperty("storage_used_bytes")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> storageUsedBytes = JsonField.missing();
 
     @JsonProperty("tag_count")
     private Long tagCount;
@@ -66,9 +70,12 @@ public final class RegistryUsageResponse {
     private RegistryUsageResponse(Builder builder) {
         this.approximateSizeBytes = builder.approximateSizeBytes;
         this.byteUsagePending = builder.byteUsagePending;
+        this.effectiveQuotaBytes = builder.effectiveQuotaBytes;
         this.projects = Utils.copyList(builder.projects);
         this.quotaLimitGb = builder.quotaLimitGb;
+        this.quotaReached = builder.quotaReached;
         this.repositoryCount = builder.repositoryCount;
+        this.storageUsedBytes = builder.storageUsedBytes;
         this.tagCount = builder.tagCount;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -91,9 +98,12 @@ public final class RegistryUsageResponse {
         Builder builder = new Builder();
         builder.approximateSizeBytes = approximateSizeBytes;
         builder.byteUsagePending = byteUsagePending;
+        builder.effectiveQuotaBytes = effectiveQuotaBytes;
         builder.projects = Utils.mutableList(projects);
         builder.quotaLimitGb = quotaLimitGb;
+        builder.quotaReached = quotaReached;
         builder.repositoryCount = repositoryCount;
+        builder.storageUsedBytes = storageUsedBytes;
         builder.tagCount = tagCount;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -110,15 +120,24 @@ public final class RegistryUsageResponse {
     }
 
     /**
-     * <code>true</code> in v1: byte-level usage is best-effort (summed from manifests the caller
-     * can see, blobs double-counted across projects à la Harbor) and **authoritative per-project
-     * byte accounting is pending #2300**. The UI must surface size as approximate while this is
-     * <code>true</code>.
+     * <code>true</code> while byte-level usage is approximate: it is summed from the manifests the
+     * caller can see, and a layer shared by two projects counts twice. Show the size as approximate
+     * while this is <code>true</code>.
      *
      * @return the value, never null
      */
     public Boolean byteUsagePending() {
         return Utils.required(byteUsagePending, "byte_usage_pending");
+    }
+
+    /**
+     * The quota enforced on the registry's storage, in bytes, whether set on the registry or
+     * inherited. <code>null</code> when none is enforced, or when it could not be read.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> effectiveQuotaBytes() {
+        return effectiveQuotaBytes.asOptional();
     }
 
     /**
@@ -131,9 +150,8 @@ public final class RegistryUsageResponse {
     }
 
     /**
-     * Per-org storage quota in GB (exact, via the Ceph tenant <code>max_size</code>). <code>null
-     * </code> means the registry inherits the org's <code>OrgStorage</code> quota (the effective
-     * limit is resolved by the operator and not on the CR spec).
+     * The quota set on this registry, in GB. <code>null</code> means it inherits one: <code>
+     * effective_quota_bytes</code> says which quota applies either way.
      *
      * @return the value, empty when unset or null
      */
@@ -142,12 +160,32 @@ public final class RegistryUsageResponse {
     }
 
     /**
-     * Total repositories the caller can see (all projects, gated by org role).
+     * The quota is reached: pushes are refused until storage is freed or the quota is raised.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> quotaReached() {
+        return Optional.ofNullable(quotaReached);
+    }
+
+    /**
+     * Total repositories the caller can see (all projects of the environment).
      *
      * @return the value, never null
      */
     public Long repositoryCount() {
         return Utils.required(repositoryCount, "repository_count");
+    }
+
+    /**
+     * What the registry's storage holds, in bytes, everything included (images deleted but not yet
+     * garbage-collected too). This is what the quota is checked against, measured every 15 minutes.
+     * <code>null</code> when there is no recent measure.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> storageUsedBytes() {
+        return storageUsedBytes.asOptional();
     }
 
     /**
@@ -189,9 +227,12 @@ public final class RegistryUsageResponse {
         RegistryUsageResponse that = (RegistryUsageResponse) o;
         return Objects.equals(approximateSizeBytes, that.approximateSizeBytes)
                 && Objects.equals(byteUsagePending, that.byteUsagePending)
+                && Objects.equals(effectiveQuotaBytes, that.effectiveQuotaBytes)
                 && Objects.equals(projects, that.projects)
                 && Objects.equals(quotaLimitGb, that.quotaLimitGb)
+                && Objects.equals(quotaReached, that.quotaReached)
                 && Objects.equals(repositoryCount, that.repositoryCount)
+                && Objects.equals(storageUsedBytes, that.storageUsedBytes)
                 && Objects.equals(tagCount, that.tagCount)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -201,9 +242,12 @@ public final class RegistryUsageResponse {
         return Objects.hash(
                 approximateSizeBytes,
                 byteUsagePending,
+                effectiveQuotaBytes,
                 projects,
                 quotaLimitGb,
+                quotaReached,
                 repositoryCount,
+                storageUsedBytes,
                 tagCount,
                 additionalProperties);
     }
@@ -215,12 +259,18 @@ public final class RegistryUsageResponse {
                 + approximateSizeBytes
                 + ", byteUsagePending="
                 + byteUsagePending
+                + ", effectiveQuotaBytes="
+                + effectiveQuotaBytes
                 + ", projects="
                 + projects
                 + ", quotaLimitGb="
                 + quotaLimitGb
+                + ", quotaReached="
+                + quotaReached
                 + ", repositoryCount="
                 + repositoryCount
+                + ", storageUsedBytes="
+                + storageUsedBytes
                 + ", tagCount="
                 + tagCount
                 + ", additionalProperties="
@@ -232,9 +282,12 @@ public final class RegistryUsageResponse {
     public static final class Builder {
         private Long approximateSizeBytes;
         private Boolean byteUsagePending;
+        private JsonField<Long> effectiveQuotaBytes = JsonField.missing();
         private List<RegistryProjectUsageResponse> projects;
         private JsonField<Integer> quotaLimitGb = JsonField.missing();
+        private Boolean quotaReached;
         private Long repositoryCount;
+        private JsonField<Long> storageUsedBytes = JsonField.missing();
         private Long tagCount;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -253,16 +306,27 @@ public final class RegistryUsageResponse {
         }
 
         /**
-         * <code>true</code> in v1: byte-level usage is best-effort (summed from manifests the
-         * caller can see, blobs double-counted across projects à la Harbor) and **authoritative
-         * per-project byte accounting is pending #2300**. The UI must surface size as approximate
-         * while this is <code>true</code>.
+         * <code>true</code> while byte-level usage is approximate: it is summed from the manifests
+         * the caller can see, and a layer shared by two projects counts twice. Show the size as
+         * approximate while this is <code>true</code>.
          *
          * @param byteUsagePending the value
          * @return this builder
          */
         public Builder byteUsagePending(Boolean byteUsagePending) {
             this.byteUsagePending = byteUsagePending;
+            return this;
+        }
+
+        /**
+         * The quota enforced on the registry's storage, in bytes, whether set on the registry or
+         * inherited. <code>null</code> when none is enforced, or when it could not be read.
+         *
+         * @param effectiveQuotaBytes the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder effectiveQuotaBytes(Long effectiveQuotaBytes) {
+            this.effectiveQuotaBytes = JsonField.ofNullable(effectiveQuotaBytes);
             return this;
         }
 
@@ -292,9 +356,8 @@ public final class RegistryUsageResponse {
         }
 
         /**
-         * Per-org storage quota in GB (exact, via the Ceph tenant <code>max_size</code>). <code>
-         * null</code> means the registry inherits the org's <code>OrgStorage</code> quota (the
-         * effective limit is resolved by the operator and not on the CR spec).
+         * The quota set on this registry, in GB. <code>null</code> means it inherits one: <code>
+         * effective_quota_bytes</code> says which quota applies either way.
          *
          * @param quotaLimitGb the value, null to send an explicit {@code null}
          * @return this builder
@@ -305,13 +368,37 @@ public final class RegistryUsageResponse {
         }
 
         /**
-         * Total repositories the caller can see (all projects, gated by org role).
+         * The quota is reached: pushes are refused until storage is freed or the quota is raised.
+         *
+         * @param quotaReached the value
+         * @return this builder
+         */
+        public Builder quotaReached(Boolean quotaReached) {
+            this.quotaReached = quotaReached;
+            return this;
+        }
+
+        /**
+         * Total repositories the caller can see (all projects of the environment).
          *
          * @param repositoryCount the value
          * @return this builder
          */
         public Builder repositoryCount(Long repositoryCount) {
             this.repositoryCount = repositoryCount;
+            return this;
+        }
+
+        /**
+         * What the registry's storage holds, in bytes, everything included (images deleted but not
+         * yet garbage-collected too). This is what the quota is checked against, measured every 15
+         * minutes. <code>null</code> when there is no recent measure.
+         *
+         * @param storageUsedBytes the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder storageUsedBytes(Long storageUsedBytes) {
+            this.storageUsedBytes = JsonField.ofNullable(storageUsedBytes);
             return this;
         }
 

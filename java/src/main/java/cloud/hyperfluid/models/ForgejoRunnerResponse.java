@@ -23,8 +23,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Response DTO for a <code>ForgejoRunner</code> CR, including live status fields for polling in the
- * UI.
+ * A Forgejo runner, with its live status.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -35,11 +34,9 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ForgejoRunnerResponse {
-    @JsonProperty("allowlists")
-    private List<String> allowlists;
-
-    @JsonProperty("extra_egress_fqdns")
-    private List<String> extraEgressFqdns;
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
 
     @JsonProperty("flavor")
     private RunnerFlavorDto flavor;
@@ -83,8 +80,7 @@ public final class ForgejoRunnerResponse {
     private ForgejoRunnerResponse() {}
 
     private ForgejoRunnerResponse(Builder builder) {
-        this.allowlists = Utils.copyList(builder.allowlists);
-        this.extraEgressFqdns = Utils.copyList(builder.extraEgressFqdns);
+        this.egress = builder.egress;
         this.flavor = builder.flavor;
         this.generation = builder.generation;
         this.harborId = builder.harborId;
@@ -115,8 +111,7 @@ public final class ForgejoRunnerResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
-        builder.allowlists = Utils.mutableList(allowlists);
-        builder.extraEgressFqdns = Utils.mutableList(extraEgressFqdns);
+        builder.egress = egress;
         builder.flavor = flavor;
         builder.generation = generation;
         builder.harborId = harborId;
@@ -133,22 +128,12 @@ public final class ForgejoRunnerResponse {
     }
 
     /**
-     * Names of the egress allow-lists attached to this runner.
+     * The {@code egress} property.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public List<String> allowlists() {
-        return Utils.required(allowlists, "allowlists");
-    }
-
-    /**
-     * Extra egress FQDNs as stored on the CR, including the platform registry host the console
-     * injects at creation.
-     *
-     * @return the value, never null
-     */
-    public List<String> extraEgressFqdns() {
-        return Utils.required(extraEgressFqdns, "extra_egress_fqdns");
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -161,8 +146,8 @@ public final class ForgejoRunnerResponse {
     }
 
     /**
-     * <code>metadata.generation</code> of the CR; compare with <code>
-     * status.egress_observed_generation</code> to detect a pending network change.
+     * Generation of the runner's spec; compare it with <code>status.egress.observedGeneration
+     * </code> to detect a pending network change.
      *
      * @return the value, empty when unset or null
      */
@@ -189,7 +174,7 @@ public final class ForgejoRunnerResponse {
     }
 
     /**
-     * CR <code>metadata.name</code>.
+     * Name of the runner.
      *
      * @return the value, never null
      */
@@ -279,8 +264,7 @@ public final class ForgejoRunnerResponse {
             return false;
         }
         ForgejoRunnerResponse that = (ForgejoRunnerResponse) o;
-        return Objects.equals(allowlists, that.allowlists)
-                && Objects.equals(extraEgressFqdns, that.extraEgressFqdns)
+        return Objects.equals(egress, that.egress)
                 && Objects.equals(flavor, that.flavor)
                 && Objects.equals(generation, that.generation)
                 && Objects.equals(harborId, that.harborId)
@@ -298,8 +282,7 @@ public final class ForgejoRunnerResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
-                allowlists,
-                extraEgressFqdns,
+                egress,
                 flavor,
                 generation,
                 harborId,
@@ -317,10 +300,8 @@ public final class ForgejoRunnerResponse {
     @Override
     public String toString() {
         return "ForgejoRunnerResponse{"
-                + "allowlists="
-                + allowlists
-                + ", extraEgressFqdns="
-                + extraEgressFqdns
+                + "egress="
+                + egress
                 + ", flavor="
                 + flavor
                 + ", generation="
@@ -350,8 +331,7 @@ public final class ForgejoRunnerResponse {
 
     /** Builds {@link ForgejoRunnerResponse}. */
     public static final class Builder {
-        private List<String> allowlists;
-        private List<String> extraEgressFqdns;
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private RunnerFlavorDto flavor;
         private JsonField<Long> generation = JsonField.missing();
         private UUID harborId;
@@ -368,53 +348,13 @@ public final class ForgejoRunnerResponse {
         private Builder() {}
 
         /**
-         * Names of the egress allow-lists attached to this runner.
+         * The {@code egress} property.
          *
-         * @param allowlists the value
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder allowlists(List<String> allowlists) {
-            this.allowlists = Utils.mutableList(allowlists);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code allowlists}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addAllowlistsItem(String item) {
-            if (this.allowlists == null) {
-                this.allowlists = new ArrayList<>();
-            }
-            this.allowlists.add(item);
-            return this;
-        }
-
-        /**
-         * Extra egress FQDNs as stored on the CR, including the platform registry host the console
-         * injects at creation.
-         *
-         * @param extraEgressFqdns the value
-         * @return this builder
-         */
-        public Builder extraEgressFqdns(List<String> extraEgressFqdns) {
-            this.extraEgressFqdns = Utils.mutableList(extraEgressFqdns);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code extra_egress_fqdns}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addExtraEgressFqdnsItem(String item) {
-            if (this.extraEgressFqdns == null) {
-                this.extraEgressFqdns = new ArrayList<>();
-            }
-            this.extraEgressFqdns.add(item);
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -430,8 +370,8 @@ public final class ForgejoRunnerResponse {
         }
 
         /**
-         * <code>metadata.generation</code> of the CR; compare with <code>
-         * status.egress_observed_generation</code> to detect a pending network change.
+         * Generation of the runner's spec; compare it with <code>status.egress.observedGeneration
+         * </code> to detect a pending network change.
          *
          * @param generation the value, null to send an explicit {@code null}
          * @return this builder
@@ -480,7 +420,7 @@ public final class ForgejoRunnerResponse {
         }
 
         /**
-         * CR <code>metadata.name</code>.
+         * Name of the runner.
          *
          * @param name the value
          * @return this builder
@@ -597,8 +537,6 @@ public final class ForgejoRunnerResponse {
          * @throws IllegalStateException when a required property is not set
          */
         public ForgejoRunnerResponse build() {
-            Utils.checkRequired(allowlists, "allowlists");
-            Utils.checkRequired(extraEgressFqdns, "extra_egress_fqdns");
             Utils.checkRequired(flavor, "flavor");
             Utils.checkRequired(harborId, "harbor_id");
             Utils.checkRequired(name, "name");

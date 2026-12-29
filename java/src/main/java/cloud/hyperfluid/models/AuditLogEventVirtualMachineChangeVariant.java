@@ -19,8 +19,7 @@ import java.util.Objects;
 
 /**
  * A principal changed a virtual machine's configuration through the console: staged a hardware or
- * layout change, requested the restart that applies it, discarded it, or released the root disk
- * (ADR-0079).
+ * layout change, requested the restart that applies it, discarded it, or released the root disk.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

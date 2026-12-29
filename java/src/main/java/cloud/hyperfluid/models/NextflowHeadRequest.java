@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Head pod sizing. <code>None</code> fields resolve to the platform default.
+ * Head pod sizing. Absent fields resolve to the platform default.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

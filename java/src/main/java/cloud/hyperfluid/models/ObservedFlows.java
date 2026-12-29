@@ -71,9 +71,8 @@ public final class ObservedFlows {
     }
 
     /**
-     * <code>false</code> when Hubble metrics are absent (Cilium not installed, or the dev cluster's
-     * Hubble metrics aren't scraped) — the UI degrades to "not available" rather than showing an
-     * empty (and misleadingly reassuring) flow list.
+     * <code>false</code> when network flows are not collected on this platform: show "not
+     * available" rather than an empty flow list.
      *
      * @return the value, never null
      */
@@ -162,9 +161,8 @@ public final class ObservedFlows {
         private Builder() {}
 
         /**
-         * <code>false</code> when Hubble metrics are absent (Cilium not installed, or the dev
-         * cluster's Hubble metrics aren't scraped) — the UI degrades to "not available" rather than
-         * showing an empty (and misleadingly reassuring) flow list.
+         * <code>false</code> when network flows are not collected on this platform: show "not
+         * available" rather than an empty flow list.
          *
          * @param available the value
          * @return this builder

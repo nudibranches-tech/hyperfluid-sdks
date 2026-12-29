@@ -22,7 +22,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * A run, as the console reports it. Ids, enums, timestamps, counts and what the operator reported;
+ * A run, as the console reports it. Ids, enums, timestamps, counts and what the platform reported;
  * the ledger and the validation errors are the two pieces of text that came from the pod.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
@@ -251,7 +251,8 @@ public final class HelmConversionRunResponse {
     }
 
     /**
-     * The bundle was converted against another CRD copy than this console's.
+     * The bundle was converted against another version of the platform's resource definitions than
+     * this console's.
      *
      * @return the value, empty when unset or null
      */
@@ -359,7 +360,7 @@ public final class HelmConversionRunResponse {
     }
 
     /**
-     * The concrete model the operator resolved.
+     * The concrete model the platform resolved.
      *
      * @return the value, empty when unset or null
      */
@@ -386,7 +387,7 @@ public final class HelmConversionRunResponse {
     }
 
     /**
-     * The operator's last reported phase.
+     * The platform's last reported phase.
      *
      * @return the value, empty when unset or null
      */
@@ -714,7 +715,8 @@ public final class HelmConversionRunResponse {
         }
 
         /**
-         * The bundle was converted against another CRD copy than this console's.
+         * The bundle was converted against another version of the platform's resource definitions
+         * than this console's.
          *
          * @param crdSkew the value, null to send an explicit {@code null}
          * @return this builder
@@ -846,7 +848,7 @@ public final class HelmConversionRunResponse {
         }
 
         /**
-         * The concrete model the operator resolved.
+         * The concrete model the platform resolved.
          *
          * @param modelResolved the value, null to send an explicit {@code null}
          * @return this builder
@@ -879,7 +881,7 @@ public final class HelmConversionRunResponse {
         }
 
         /**
-         * The operator's last reported phase.
+         * The platform's last reported phase.
          *
          * @param phase the value, null to send an explicit {@code null}
          * @return this builder

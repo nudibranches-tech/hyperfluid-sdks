@@ -63,10 +63,8 @@ public final class PatchComputeDockCrdResponse {
     /**
      * Partition names this patch dropped from <code>spec.slurm.partitions</code> that are STILL
      * RUNNING nodes (and still billing): a <code>partitions</code> full replace only stops the
-     * operator from referencing a name going forward, it does not delete the NodeSet. The operator
-     * prunes the orphaned NodeSet on its own reconcile schedule; a name here stops appearing once
-     * that teardown lands (a subsequent <code>GET</code> also drops it from the live <code>
-     * partitions</code> status). Always empty when this patch left <code>partitions</code>
+     * platform from referencing a name going forward, it does not delete the NodeSet. A name stops
+     * appearing once its nodes are gone. Always empty when this patch left <code>partitions</code>
      * untouched.
      *
      * @return the value, never null
@@ -132,11 +130,9 @@ public final class PatchComputeDockCrdResponse {
         /**
          * Partition names this patch dropped from <code>spec.slurm.partitions</code> that are STILL
          * RUNNING nodes (and still billing): a <code>partitions</code> full replace only stops the
-         * operator from referencing a name going forward, it does not delete the NodeSet. The
-         * operator prunes the orphaned NodeSet on its own reconcile schedule; a name here stops
-         * appearing once that teardown lands (a subsequent <code>GET</code> also drops it from the
-         * live <code>partitions</code> status). Always empty when this patch left <code>partitions
-         * </code> untouched.
+         * platform from referencing a name going forward, it does not delete the NodeSet. A name
+         * stops appearing once its nodes are gone. Always empty when this patch left <code>
+         * partitions</code> untouched.
          *
          * @param orphanedPartitions the value
          * @return this builder

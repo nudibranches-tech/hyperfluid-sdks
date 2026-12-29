@@ -106,7 +106,7 @@ public final class DraftSpec {
     }
 
     /**
-     * Who uses the product (<code>project.md</code>'s Roles, ADR-0060 D14).
+     * Who uses the product (the Roles of <code>project.md</code>).
      *
      * @return the value, empty when unset
      */
@@ -126,7 +126,7 @@ public final class DraftSpec {
     /**
      * The versions the draft is sliced into ("Choose a first version"): version 1 first. Not
      * written to the repository: a product is created from one version, the others are kept beside
-     * it ([<code>super::versions::NextVersion</code>]).
+     * it (<code>NextVersion</code>).
      *
      * @return the value, empty when unset
      */
@@ -256,7 +256,7 @@ public final class DraftSpec {
         }
 
         /**
-         * Who uses the product (<code>project.md</code>'s Roles, ADR-0060 D14).
+         * Who uses the product (the Roles of <code>project.md</code>).
          *
          * @param roles the value
          * @return this builder
@@ -308,7 +308,7 @@ public final class DraftSpec {
         /**
          * The versions the draft is sliced into ("Choose a first version"): version 1 first. Not
          * written to the repository: a product is created from one version, the others are kept
-         * beside it ([<code>super::versions::NextVersion</code>]).
+         * beside it (<code>NextVersion</code>).
          *
          * @param versions the value
          * @return this builder

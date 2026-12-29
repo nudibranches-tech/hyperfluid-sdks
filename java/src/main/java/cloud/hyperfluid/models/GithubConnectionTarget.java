@@ -23,10 +23,6 @@ import java.util.Optional;
  * One place a stored <code>GithubConnection</code> can register a runner pool, as GitHub itself
  * reports it.
  *
- * <p>This is what makes the pool-create form self-filling: <code>login</code> is the value <code>
- * scope</code> needs, and <code>installation_id</code> is the number the user used to copy out of
- * an installation settings URL by hand.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -87,12 +83,6 @@ public final class GithubConnectionTarget {
 
     /**
      * Whether the credential really carries runner-management rights here.
-     *
-     * <p>For an App, derived from the installation's permissions (<code>
-     * organization_self_hosted_runners: write</code>, or the broader <code>administration: write
-     * </code>) — a <code>false</code> here is why a pool would otherwise come up and then fail to
-     * register. For a PAT this is <code>true</code> by assumption: GitHub does not report a token's
-     * scopes on these endpoints.
      *
      * @return the value, never null
      */
@@ -198,12 +188,6 @@ public final class GithubConnectionTarget {
 
         /**
          * Whether the credential really carries runner-management rights here.
-         *
-         * <p>For an App, derived from the installation's permissions (<code>
-         * organization_self_hosted_runners: write</code>, or the broader <code>
-         * administration: write</code>) — a <code>false</code> here is why a pool would otherwise
-         * come up and then fail to register. For a PAT this is <code>true</code> by assumption:
-         * GitHub does not report a token's scopes on these endpoints.
          *
          * @param canManageRunners the value
          * @return this builder

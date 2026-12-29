@@ -281,7 +281,23 @@ public final class ContainerAppsAsync {
      */
     public CompletableFuture<List<ContainerAppResponse>> list(
             final UUID organizationId, final UUID harborId) {
-        return list(organizationId, harborId, RequestOptions.none());
+        return list(
+                organizationId, harborId, ContainerAppsListOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<ContainerAppResponse>> list(
+            final UUID organizationId,
+            final UUID harborId,
+            final ContainerAppsListOptions options) {
+        return list(organizationId, harborId, options, RequestOptions.none());
     }
 
     /**
@@ -294,7 +310,24 @@ public final class ContainerAppsAsync {
      */
     public CompletableFuture<List<ContainerAppResponse>> list(
             final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
-        return sync.exchangeList(organizationId, harborId, requestOptions).sendAsync();
+        return list(organizationId, harborId, ContainerAppsListOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<ContainerAppResponse>> list(
+            final UUID organizationId,
+            final UUID harborId,
+            final ContainerAppsListOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeList(organizationId, harborId, options, requestOptions).sendAsync();
     }
 
     /**
@@ -631,7 +664,26 @@ public final class ContainerAppsAsync {
          */
         public CompletableFuture<ApiResponse<List<ContainerAppResponse>>> list(
                 final UUID organizationId, final UUID harborId) {
-            return list(organizationId, harborId, RequestOptions.none());
+            return list(
+                    organizationId,
+                    harborId,
+                    ContainerAppsListOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<ContainerAppResponse>>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final ContainerAppsListOptions options) {
+            return list(organizationId, harborId, options, RequestOptions.none());
         }
 
         /**
@@ -646,7 +698,25 @@ public final class ContainerAppsAsync {
                 final UUID organizationId,
                 final UUID harborId,
                 final RequestOptions requestOptions) {
-            return sync.exchangeList(organizationId, harborId, requestOptions).sendRawAsync();
+            return list(organizationId, harborId, ContainerAppsListOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<ContainerAppResponse>>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final ContainerAppsListOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeList(organizationId, harborId, options, requestOptions)
+                    .sendRawAsync();
         }
 
         /**

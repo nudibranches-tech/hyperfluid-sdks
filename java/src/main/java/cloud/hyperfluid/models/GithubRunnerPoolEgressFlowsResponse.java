@@ -22,15 +22,6 @@ import java.util.Objects;
 /**
  * Aggregated egress flows for one CI Farm runner pool, forwarded and blocked.
  *
- * <p>Scoped to the pool the same way the logs are — by the <code>hyperfluid.io/github-runner</code>
- * pod label — because runner pods are ephemeral (ARC replaces them after every job) and every pool
- * of a harbor shares one namespace, so neither the pod name nor the namespace identifies a pool.
- *
- * <p>Best-effort by construction: Hubble Relay keeps a bounded in-memory ring buffer, so this
- * answers "what happened in the last few minutes", never "what has this pool ever dialled". That is
- * the right shape for the job it does — a user reads it right after a workflow step failed, and the
- * destination they need is the one that was just blocked.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -98,7 +89,7 @@ public final class GithubRunnerPoolEgressFlowsResponse {
     }
 
     /**
-     * <code>"{harbor_id}/{pool_name}"</code> — see [<code>pool_resource_id</code>].
+     * <code>"{harbor_id}/{pool_name}"</code>.
      *
      * @return the value, never null
      */
@@ -216,7 +207,7 @@ public final class GithubRunnerPoolEgressFlowsResponse {
         }
 
         /**
-         * <code>"{harbor_id}/{pool_name}"</code> — see [<code>pool_resource_id</code>].
+         * <code>"{harbor_id}/{pool_name}"</code>.
          *
          * @param resourceId the value
          * @return this builder

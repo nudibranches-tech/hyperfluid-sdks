@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * The catalogue level a default comes from (ADR-0056 D5 levels 2-4). Levels 5-6 (Helm fallback,
- * cluster default) are reported as no default: the platform chooses.
+ * The catalogue level a default comes from. Levels 5-6 (Helm fallback, cluster default) are
+ * reported as no default: the platform chooses.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

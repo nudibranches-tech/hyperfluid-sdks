@@ -47,6 +47,14 @@ public final class ManagedPostgresqlCrdSpecResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
+    @JsonProperty("egress_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
+
     @JsonProperty("enable_superuser_access")
     private Boolean enableSuperuserAccess;
 
@@ -109,6 +117,8 @@ public final class ManagedPostgresqlCrdSpecResponse {
         this.cpuLimit = builder.cpuLimit;
         this.cpuRequest = builder.cpuRequest;
         this.effectiveVolumeBackend = builder.effectiveVolumeBackend;
+        this.egress = builder.egress;
+        this.egressStatus = builder.egressStatus;
         this.enableSuperuserAccess = builder.enableSuperuserAccess;
         this.engine = builder.engine;
         this.exposeToInternet = builder.exposeToInternet;
@@ -149,6 +159,8 @@ public final class ManagedPostgresqlCrdSpecResponse {
         builder.cpuLimit = cpuLimit;
         builder.cpuRequest = cpuRequest;
         builder.effectiveVolumeBackend = effectiveVolumeBackend;
+        builder.egress = egress;
+        builder.egressStatus = egressStatus;
         builder.enableSuperuserAccess = enableSuperuserAccess;
         builder.engine = engine;
         builder.exposeToInternet = exposeToInternet;
@@ -212,6 +224,24 @@ public final class ManagedPostgresqlCrdSpecResponse {
      */
     public Optional<EffectiveVolumeBackend> effectiveVolumeBackend() {
         return effectiveVolumeBackend.asOptional();
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * The {@code egress_status} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egressStatus() {
+        return egressStatus.asOptional();
     }
 
     /**
@@ -297,9 +327,8 @@ public final class ManagedPostgresqlCrdSpecResponse {
     }
 
     /**
-     * The placement group the owner chose (ADR-0070 D5), <code>spec.placementGroup</code>. <code>
-     * None</code>: the database takes the defaults (where it runs is in the instance's <code>
-     * placement</code>).
+     * The placement group the owner chose, <code>spec.placementGroup</code>. Absent: the database
+     * takes the defaults (where it runs is in the instance's <code>placement</code>).
      *
      * @return the value, empty when unset or null
      */
@@ -318,7 +347,7 @@ public final class ManagedPostgresqlCrdSpecResponse {
     }
 
     /**
-     * ADR-0062: <code>spec.portForward</code> is on, so principals holding <code>
+     * <code>spec.portForward</code> is on, so principals holding <code>
      * managed_postgresql:port_forward</code> on this database may open <code>hfctl port-forward
      * </code> tunnels to its PostgreSQL port. <code>false</code> when the owner never set it.
      * Absent (an older console) reads as off.
@@ -402,6 +431,8 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 && Objects.equals(cpuLimit, that.cpuLimit)
                 && Objects.equals(cpuRequest, that.cpuRequest)
                 && Objects.equals(effectiveVolumeBackend, that.effectiveVolumeBackend)
+                && Objects.equals(egress, that.egress)
+                && Objects.equals(egressStatus, that.egressStatus)
                 && Objects.equals(enableSuperuserAccess, that.enableSuperuserAccess)
                 && Objects.equals(engine, that.engine)
                 && Objects.equals(exposeToInternet, that.exposeToInternet)
@@ -429,6 +460,8 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 cpuLimit,
                 cpuRequest,
                 effectiveVolumeBackend,
+                egress,
+                egressStatus,
                 enableSuperuserAccess,
                 engine,
                 exposeToInternet,
@@ -461,6 +494,10 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 + cpuRequest
                 + ", effectiveVolumeBackend="
                 + effectiveVolumeBackend
+                + ", egress="
+                + egress
+                + ", egressStatus="
+                + egressStatus
                 + ", enableSuperuserAccess="
                 + enableSuperuserAccess
                 + ", engine="
@@ -505,6 +542,8 @@ public final class ManagedPostgresqlCrdSpecResponse {
         private JsonField<String> cpuLimit = JsonField.missing();
         private JsonField<String> cpuRequest = JsonField.missing();
         private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
+        private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
         private Boolean enableSuperuserAccess;
         private String engine;
         private Boolean exposeToInternet;
@@ -577,6 +616,28 @@ public final class ManagedPostgresqlCrdSpecResponse {
          */
         public Builder effectiveVolumeBackend(EffectiveVolumeBackend effectiveVolumeBackend) {
             this.effectiveVolumeBackend = JsonField.ofNullable(effectiveVolumeBackend);
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The {@code egress_status} property.
+         *
+         * @param egressStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egressStatus(WorkloadEgressStatus egressStatus) {
+            this.egressStatus = JsonField.ofNullable(egressStatus);
             return this;
         }
 
@@ -681,9 +742,8 @@ public final class ManagedPostgresqlCrdSpecResponse {
         }
 
         /**
-         * The placement group the owner chose (ADR-0070 D5), <code>spec.placementGroup</code>.
-         * <code>None</code>: the database takes the defaults (where it runs is in the instance's
-         * <code>placement</code>).
+         * The placement group the owner chose, <code>spec.placementGroup</code>. Absent: the
+         * database takes the defaults (where it runs is in the instance's <code>placement</code>).
          *
          * @param placementGroup the value, null to send an explicit {@code null}
          * @return this builder
@@ -706,7 +766,7 @@ public final class ManagedPostgresqlCrdSpecResponse {
         }
 
         /**
-         * ADR-0062: <code>spec.portForward</code> is on, so principals holding <code>
+         * <code>spec.portForward</code> is on, so principals holding <code>
          * managed_postgresql:port_forward</code> on this database may open <code>hfctl port-forward
          * </code> tunnels to its PostgreSQL port. <code>false</code> when the owner never set it.
          * Absent (an older console) reads as off.

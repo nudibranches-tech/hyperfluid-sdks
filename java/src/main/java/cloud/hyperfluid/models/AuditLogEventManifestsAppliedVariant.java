@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A caller applied (or dry-ran) a set of manifests to an environment (<code>manifests/apply</code>,
- * ADR-0072). Counts only: never a document.
+ * A caller applied (or dry-ran) a set of manifests to an environment. Counts only: never a
+ * document.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

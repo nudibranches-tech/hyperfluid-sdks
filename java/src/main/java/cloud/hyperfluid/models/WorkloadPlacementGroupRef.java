@@ -81,8 +81,8 @@ public final class WorkloadPlacementGroupRef {
     }
 
     /**
-     * The group's name, as the platform administrator wrote it. <code>None</code> for the shared
-     * pool (the console names it from its translations) and for a group that no longer exists.
+     * The group's name, as the platform administrator wrote it. Absent for the shared pool (the
+     * console names it from its translations) and for a group that no longer exists.
      *
      * @return the value, empty when unset or null
      */
@@ -100,7 +100,7 @@ public final class WorkloadPlacementGroupRef {
     }
 
     /**
-     * Whether this is the built-in shared pool (D7).
+     * Whether this is the built-in shared pool.
      *
      * @return the value, never null
      */
@@ -184,9 +184,8 @@ public final class WorkloadPlacementGroupRef {
         private Builder() {}
 
         /**
-         * The group's name, as the platform administrator wrote it. <code>None</code> for the
-         * shared pool (the console names it from its translations) and for a group that no longer
-         * exists.
+         * The group's name, as the platform administrator wrote it. Absent for the shared pool (the
+         * console names it from its translations) and for a group that no longer exists.
          *
          * @param displayName the value, null to send an explicit {@code null}
          * @return this builder
@@ -208,7 +207,7 @@ public final class WorkloadPlacementGroupRef {
         }
 
         /**
-         * Whether this is the built-in shared pool (D7).
+         * Whether this is the built-in shared pool.
          *
          * @param sharedPool the value
          * @return this builder

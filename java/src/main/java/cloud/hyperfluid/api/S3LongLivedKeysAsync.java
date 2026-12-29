@@ -53,21 +53,9 @@ public final class S3LongLivedKeysAsync {
      * Issue a long-lived S3 key confined to one or more buckets (optionally to prefixes under each)
      * and a chosen set of data-plane verbs shared across all of them.
      *
-     * <p>This is the "generate a scoped key" flow: rather than the caller bringing a service
-     * account, the console creates a dedicated, customer-owned one carrying exactly the requested
-     * grants and mints the key for it. The account is a normal service account — visible in IAM,
-     * deletable by the customer — so revoking the key is either revoking it or deleting the
-     * account. The grants are unanchored (not platform-owned), so the customer keeps full control
-     * of them.
-     *
-     * <p>The route resolves exactly ONE gateway target (one zone, hence one Ceph <code>
-     * target.tenant</code>) for the whole request, so every bucket in <code>scopes</code> is
-     * granted under that same tenant. This is correct only because all requested buckets belong to
-     * that one resolved zone — the frontend must only ever offer same-zone buckets in the picker.
-     * See [<code>scoped_bucket_paths</code>].
-     *
-     * <p>If anything after the account is created fails, the account is torn down best-effort so a
-     * half-provisioned identity is not left behind.
+     * <p>A dedicated service account is created with exactly the requested grants, and the key is
+     * issued for it. The account belongs to the organization: revoke the key, or delete the
+     * account, to end the access.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param issueScopedS3KeyRequest the request body
@@ -82,21 +70,9 @@ public final class S3LongLivedKeysAsync {
      * Issue a long-lived S3 key confined to one or more buckets (optionally to prefixes under each)
      * and a chosen set of data-plane verbs shared across all of them.
      *
-     * <p>This is the "generate a scoped key" flow: rather than the caller bringing a service
-     * account, the console creates a dedicated, customer-owned one carrying exactly the requested
-     * grants and mints the key for it. The account is a normal service account — visible in IAM,
-     * deletable by the customer — so revoking the key is either revoking it or deleting the
-     * account. The grants are unanchored (not platform-owned), so the customer keeps full control
-     * of them.
-     *
-     * <p>The route resolves exactly ONE gateway target (one zone, hence one Ceph <code>
-     * target.tenant</code>) for the whole request, so every bucket in <code>scopes</code> is
-     * granted under that same tenant. This is correct only because all requested buckets belong to
-     * that one resolved zone — the frontend must only ever offer same-zone buckets in the picker.
-     * See [<code>scoped_bucket_paths</code>].
-     *
-     * <p>If anything after the account is created fails, the account is torn down best-effort so a
-     * half-provisioned identity is not left behind.
+     * <p>A dedicated service account is created with exactly the requested grants, and the key is
+     * issued for it. The account belongs to the organization: revoke the key, or delete the
+     * account, to end the access.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param issueScopedS3KeyRequest the request body
@@ -129,21 +105,9 @@ public final class S3LongLivedKeysAsync {
          * Issue a long-lived S3 key confined to one or more buckets (optionally to prefixes under
          * each) and a chosen set of data-plane verbs shared across all of them.
          *
-         * <p>This is the "generate a scoped key" flow: rather than the caller bringing a service
-         * account, the console creates a dedicated, customer-owned one carrying exactly the
-         * requested grants and mints the key for it. The account is a normal service account —
-         * visible in IAM, deletable by the customer — so revoking the key is either revoking it or
-         * deleting the account. The grants are unanchored (not platform-owned), so the customer
-         * keeps full control of them.
-         *
-         * <p>The route resolves exactly ONE gateway target (one zone, hence one Ceph <code>
-         * target.tenant</code>) for the whole request, so every bucket in <code>scopes</code> is
-         * granted under that same tenant. This is correct only because all requested buckets belong
-         * to that one resolved zone — the frontend must only ever offer same-zone buckets in the
-         * picker. See [<code>scoped_bucket_paths</code>].
-         *
-         * <p>If anything after the account is created fails, the account is torn down best-effort
-         * so a half-provisioned identity is not left behind.
+         * <p>A dedicated service account is created with exactly the requested grants, and the key
+         * is issued for it. The account belongs to the organization: revoke the key, or delete the
+         * account, to end the access.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param issueScopedS3KeyRequest the request body
@@ -159,21 +123,9 @@ public final class S3LongLivedKeysAsync {
          * Issue a long-lived S3 key confined to one or more buckets (optionally to prefixes under
          * each) and a chosen set of data-plane verbs shared across all of them.
          *
-         * <p>This is the "generate a scoped key" flow: rather than the caller bringing a service
-         * account, the console creates a dedicated, customer-owned one carrying exactly the
-         * requested grants and mints the key for it. The account is a normal service account —
-         * visible in IAM, deletable by the customer — so revoking the key is either revoking it or
-         * deleting the account. The grants are unanchored (not platform-owned), so the customer
-         * keeps full control of them.
-         *
-         * <p>The route resolves exactly ONE gateway target (one zone, hence one Ceph <code>
-         * target.tenant</code>) for the whole request, so every bucket in <code>scopes</code> is
-         * granted under that same tenant. This is correct only because all requested buckets belong
-         * to that one resolved zone — the frontend must only ever offer same-zone buckets in the
-         * picker. See [<code>scoped_bucket_paths</code>].
-         *
-         * <p>If anything after the account is created fails, the account is torn down best-effort
-         * so a half-provisioned identity is not left behind.
+         * <p>A dedicated service account is created with exactly the requested grants, and the key
+         * is issued for it. The account belongs to the organization: revoke the key, or delete the
+         * account, to end the access.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param issueScopedS3KeyRequest the request body

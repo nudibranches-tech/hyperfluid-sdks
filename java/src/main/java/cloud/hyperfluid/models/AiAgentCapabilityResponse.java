@@ -96,8 +96,7 @@ public final class AiAgentCapabilityResponse {
 
     /**
      * The word a user and the CLI use for it (<code>documents</code>, <code>platform-ops</code>),
-     * and the value to send as <code>speciality</code> when creating it. Named for what a user is
-     * choosing rather than for the CR field it lands in.
+     * and the value to send as <code>speciality</code> when creating it.
      *
      * @return the value, never null
      */
@@ -126,9 +125,9 @@ public final class AiAgentCapabilityResponse {
     }
 
     /**
-     * What the capability is called, and what a correspondent sees when it answers their mail
-     * (#3479). Not translated, on purpose — a name that changed with the locale of whoever created
-     * the agent would make that attribution unstable.
+     * What the capability is called, and what a correspondent sees when it answers their mail. Not
+     * translated, on purpose — a name that changed with the locale of whoever created the agent
+     * would make that attribution unstable.
      *
      * @return the value, never null
      */
@@ -257,8 +256,7 @@ public final class AiAgentCapabilityResponse {
 
         /**
          * The word a user and the CLI use for it (<code>documents</code>, <code>platform-ops</code>
-         * ), and the value to send as <code>speciality</code> when creating it. Named for what a
-         * user is choosing rather than for the CR field it lands in.
+         * ), and the value to send as <code>speciality</code> when creating it.
          *
          * @param capability the value
          * @return this builder
@@ -293,9 +291,9 @@ public final class AiAgentCapabilityResponse {
         }
 
         /**
-         * What the capability is called, and what a correspondent sees when it answers their mail
-         * (#3479). Not translated, on purpose — a name that changed with the locale of whoever
-         * created the agent would make that attribution unstable.
+         * What the capability is called, and what a correspondent sees when it answers their mail.
+         * Not translated, on purpose — a name that changed with the locale of whoever created the
+         * agent would make that attribution unstable.
          *
          * @param name the value
          * @return this builder

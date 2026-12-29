@@ -119,7 +119,7 @@ public final class CodeRepositoryDto {
     }
 
     /**
-     * The working branch; absent until the operator generated it.
+     * The working branch; absent until the platform generated it.
      *
      * @return the value, empty when unset or null
      */
@@ -298,7 +298,7 @@ public final class CodeRepositoryDto {
         }
 
         /**
-         * The working branch; absent until the operator generated it.
+         * The working branch; absent until the platform generated it.
          *
          * @param branch the value, null to send an explicit {@code null}
          * @return this builder

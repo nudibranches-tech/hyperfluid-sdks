@@ -169,8 +169,8 @@ public final class AirflowPodResponse {
 
     /**
      * Why a non-ready pod is unhealthy — <code>"&lt;reason&gt;: &lt;message&gt;"</code> (e.g.
-     * <code>CrashLoopBackOff: back-off 5m0s restarting failed container…</code>). <code>None</code>
-     * when ready.
+     * <code>CrashLoopBackOff: back-off 5m0s restarting failed container…</code>). Absent when
+     * ready.
      *
      * @return the value, empty when unset or null
      */
@@ -350,8 +350,8 @@ public final class AirflowPodResponse {
 
         /**
          * Why a non-ready pod is unhealthy — <code>"&lt;reason&gt;: &lt;message&gt;"</code> (e.g.
-         * <code>CrashLoopBackOff: back-off 5m0s restarting failed container…</code>). <code>None
-         * </code> when ready.
+         * <code>CrashLoopBackOff: back-off 5m0s restarting failed container…</code>). Absent when
+         * ready.
          *
          * @param statusDetail the value, null to send an explicit {@code null}
          * @return this builder

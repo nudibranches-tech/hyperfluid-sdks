@@ -20,8 +20,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The channels a desktop is created with. Both are off unless the organization's matching security
- * rule allows them and the caller asks.
+ * The channel opt-outs a desktop is created with. The organization's channel rule decides what a
+ * session gets; a desktop can only turn a channel off, for good.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -73,9 +73,10 @@ public final class CreateVirtualMachineDesktopBody {
     }
 
     /**
-     * Clipboard redirection between the browser and the desktop. Absent is off. <code>true</code>
-     * is refused with 422 <code>DESKTOP_POLICY_FORBIDS</code> while the <code>
-     * virtual_desktops_clipboard</code> rule is off.
+     * <code>false</code> keeps the clipboard off on this desktop whatever the organization allows.
+     * Absent (or <code>true</code>) follows the organization's channel rule. <code>true</code> is
+     * refused with 422 <code>DESKTOP_POLICY_FORBIDS</code> while the <code>
+     * virtual_desktops_clipboard</code> security rule is off.
      *
      * @return the value, empty when unset or null
      */
@@ -84,9 +85,10 @@ public final class CreateVirtualMachineDesktopBody {
     }
 
     /**
-     * File transfer between the browser and the desktop. Absent is off. <code>true</code> is
-     * refused with 422 <code>DESKTOP_POLICY_FORBIDS</code> while the <code>
-     * virtual_desktops_file_transfer</code> rule is off.
+     * <code>false</code> keeps file transfer and the shared folder off on this desktop whatever the
+     * organization allows. Absent (or <code>true</code>) follows the organization's channel rule.
+     * <code>true</code> is refused with 422 <code>DESKTOP_POLICY_FORBIDS</code> while the <code>
+     * virtual_desktops_file_transfer</code> security rule is off.
      *
      * @return the value, empty when unset or null
      */
@@ -153,9 +155,10 @@ public final class CreateVirtualMachineDesktopBody {
         private Builder() {}
 
         /**
-         * Clipboard redirection between the browser and the desktop. Absent is off. <code>true
+         * <code>false</code> keeps the clipboard off on this desktop whatever the organization
+         * allows. Absent (or <code>true</code>) follows the organization's channel rule. <code>true
          * </code> is refused with 422 <code>DESKTOP_POLICY_FORBIDS</code> while the <code>
-         * virtual_desktops_clipboard</code> rule is off.
+         * virtual_desktops_clipboard</code> security rule is off.
          *
          * @param clipboard the value, null to send an explicit {@code null}
          * @return this builder
@@ -166,9 +169,10 @@ public final class CreateVirtualMachineDesktopBody {
         }
 
         /**
-         * File transfer between the browser and the desktop. Absent is off. <code>true</code> is
-         * refused with 422 <code>DESKTOP_POLICY_FORBIDS</code> while the <code>
-         * virtual_desktops_file_transfer</code> rule is off.
+         * <code>false</code> keeps file transfer and the shared folder off on this desktop whatever
+         * the organization allows. Absent (or <code>true</code>) follows the organization's channel
+         * rule. <code>true</code> is refused with 422 <code>DESKTOP_POLICY_FORBIDS</code> while the
+         * <code>virtual_desktops_file_transfer</code> security rule is off.
          *
          * @param fileTransfer the value, null to send an explicit {@code null}
          * @return this builder

@@ -48,6 +48,10 @@ public final class CreateSupportTicketRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> hyperfluidVersion = JsonField.missing();
 
+    @JsonProperty("locale")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> locale = JsonField.missing();
+
     @JsonProperty("priority")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<TicketPriority> priority = JsonField.missing();
@@ -59,6 +63,10 @@ public final class CreateSupportTicketRequest {
     @JsonProperty("resource_kind")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> resourceKind = JsonField.missing();
+
+    @JsonProperty("route")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> route = JsonField.missing();
 
     @JsonProperty("subject")
     private String subject;
@@ -72,9 +80,11 @@ public final class CreateSupportTicketRequest {
         this.category = builder.category;
         this.harborId = builder.harborId;
         this.hyperfluidVersion = builder.hyperfluidVersion;
+        this.locale = builder.locale;
         this.priority = builder.priority;
         this.resourceId = builder.resourceId;
         this.resourceKind = builder.resourceKind;
+        this.route = builder.route;
         this.subject = builder.subject;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -99,9 +109,11 @@ public final class CreateSupportTicketRequest {
         builder.category = category;
         builder.harborId = harborId;
         builder.hyperfluidVersion = hyperfluidVersion;
+        builder.locale = locale;
         builder.priority = priority;
         builder.resourceId = resourceId;
         builder.resourceKind = resourceKind;
+        builder.route = route;
         builder.subject = subject;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -145,6 +157,15 @@ public final class CreateSupportTicketRequest {
     }
 
     /**
+     * Locale of the reporter's browser, as a language tag (<code>fr-FR</code>).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> locale() {
+        return locale.asOptional();
+    }
+
+    /**
      * The {@code priority} property.
      *
      * @return the value, empty when unset or null
@@ -169,6 +190,15 @@ public final class CreateSupportTicketRequest {
      */
     public Optional<String> resourceKind() {
         return resourceKind.asOptional();
+    }
+
+    /**
+     * Path of the console page the reporter came from.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> route() {
+        return route.asOptional();
     }
 
     /**
@@ -212,9 +242,11 @@ public final class CreateSupportTicketRequest {
                 && Objects.equals(category, that.category)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(hyperfluidVersion, that.hyperfluidVersion)
+                && Objects.equals(locale, that.locale)
                 && Objects.equals(priority, that.priority)
                 && Objects.equals(resourceId, that.resourceId)
                 && Objects.equals(resourceKind, that.resourceKind)
+                && Objects.equals(route, that.route)
                 && Objects.equals(subject, that.subject)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -226,9 +258,11 @@ public final class CreateSupportTicketRequest {
                 category,
                 harborId,
                 hyperfluidVersion,
+                locale,
                 priority,
                 resourceId,
                 resourceKind,
+                route,
                 subject,
                 additionalProperties);
     }
@@ -244,12 +278,16 @@ public final class CreateSupportTicketRequest {
                 + harborId
                 + ", hyperfluidVersion="
                 + hyperfluidVersion
+                + ", locale="
+                + locale
                 + ", priority="
                 + priority
                 + ", resourceId="
                 + resourceId
                 + ", resourceKind="
                 + resourceKind
+                + ", route="
+                + route
                 + ", subject="
                 + subject
                 + ", additionalProperties="
@@ -263,9 +301,11 @@ public final class CreateSupportTicketRequest {
         private JsonField<TicketCategory> category = JsonField.missing();
         private JsonField<UUID> harborId = JsonField.missing();
         private JsonField<String> hyperfluidVersion = JsonField.missing();
+        private JsonField<String> locale = JsonField.missing();
         private JsonField<TicketPriority> priority = JsonField.missing();
         private JsonField<String> resourceId = JsonField.missing();
         private JsonField<String> resourceKind = JsonField.missing();
+        private JsonField<String> route = JsonField.missing();
         private String subject;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -318,6 +358,17 @@ public final class CreateSupportTicketRequest {
         }
 
         /**
+         * Locale of the reporter's browser, as a language tag (<code>fr-FR</code>).
+         *
+         * @param locale the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder locale(String locale) {
+            this.locale = JsonField.ofNullable(locale);
+            return this;
+        }
+
+        /**
          * The {@code priority} property.
          *
          * @param priority the value, null to send an explicit {@code null}
@@ -347,6 +398,17 @@ public final class CreateSupportTicketRequest {
          */
         public Builder resourceKind(String resourceKind) {
             this.resourceKind = JsonField.ofNullable(resourceKind);
+            return this;
+        }
+
+        /**
+         * Path of the console page the reporter came from.
+         *
+         * @param route the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder route(String route) {
+            this.route = JsonField.ofNullable(route);
             return this;
         }
 

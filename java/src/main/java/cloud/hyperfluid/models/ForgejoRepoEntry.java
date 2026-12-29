@@ -76,10 +76,6 @@ public final class ForgejoRepoEntry {
      * In-cluster git clone URL. Feed this directly to the workstation's <code>repository.url</code>
      * — it routes to the forge over the cluster network with no external egress.
      *
-     * <p>Shape: <code>
-     * http://ca-{forge_container_app}.{forge_namespace}.svc.cluster.local:3000/{full_name}.git
-     * </code>
-     *
      * @return the value, never null
      */
     public String cloneUrl() {
@@ -169,10 +165,6 @@ public final class ForgejoRepoEntry {
         /**
          * In-cluster git clone URL. Feed this directly to the workstation's <code>repository.url
          * </code> — it routes to the forge over the cluster network with no external egress.
-         *
-         * <p>Shape: <code>
-         * http://ca-{forge_container_app}.{forge_namespace}.svc.cluster.local:3000/{full_name}.git
-         * </code>
          *
          * @param cloneUrl the value
          * @return this builder

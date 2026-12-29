@@ -112,7 +112,7 @@ public final class PoolConnectionSpec {
     }
 
     /**
-     * Not used by <code>HyperfluidOrganization</code>, whose client the operator manages.
+     * Not used by <code>HyperfluidOrganization</code>, whose client the platform manages.
      *
      * @return the value, empty when unset or null
      */
@@ -121,7 +121,7 @@ public final class PoolConnectionSpec {
     }
 
     /**
-     * Secret Manager secret of the organization holding the client secret, resolved by the operator
+     * Secret Manager secret of the organization holding the client secret, resolved by the platform
      * like a container app's env secret reference.
      *
      * @return the value, empty when unset or null
@@ -292,7 +292,7 @@ public final class PoolConnectionSpec {
         }
 
         /**
-         * Not used by <code>HyperfluidOrganization</code>, whose client the operator manages.
+         * Not used by <code>HyperfluidOrganization</code>, whose client the platform manages.
          *
          * @param clientId the value, null to send an explicit {@code null}
          * @return this builder
@@ -304,7 +304,7 @@ public final class PoolConnectionSpec {
 
         /**
          * Secret Manager secret of the organization holding the client secret, resolved by the
-         * operator like a container app's env secret reference.
+         * platform like a container app's env secret reference.
          *
          * @param clientSecretName the value, null to send an explicit {@code null}
          * @return this builder

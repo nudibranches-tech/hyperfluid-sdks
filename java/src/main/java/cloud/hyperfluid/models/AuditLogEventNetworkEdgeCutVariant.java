@@ -18,8 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A principal cut an edge of the network map (#5723): the declaration that allowed the path now
- * revokes it.
+ * A principal cut an edge of the network map: the declaration that allowed the path now revokes it.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -20,7 +20,7 @@ import java.util.Objects;
 
 /**
  * DecisionScan: label an Iceberg table's columns with a decision model and raise its sensitivity
- * level (#5186)
+ * level
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

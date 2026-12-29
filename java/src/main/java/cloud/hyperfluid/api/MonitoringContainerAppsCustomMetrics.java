@@ -46,9 +46,8 @@ public final class MonitoringContainerAppsCustomMetrics {
     /**
      * List the metric names a container app exposes.
      *
-     * <p>Names come from the app's own <code>spec.metrics</code> endpoint, as collected by the
-     * <code>tenant-apps</code> scrape job. Empty when the app declares no metrics endpoint or has
-     * not been scraped in the window.
+     * <p>The names come from the metrics endpoint the app declares. Empty when it declares none, or
+     * when nothing was collected in the window.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param appId the {@code app_id} path parameter
@@ -65,9 +64,8 @@ public final class MonitoringContainerAppsCustomMetrics {
     /**
      * List the metric names a container app exposes.
      *
-     * <p>Names come from the app's own <code>spec.metrics</code> endpoint, as collected by the
-     * <code>tenant-apps</code> scrape job. Empty when the app declares no metrics endpoint or has
-     * not been scraped in the window.
+     * <p>The names come from the metrics endpoint the app declares. Empty when it declares none, or
+     * when nothing was collected in the window.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param appId the {@code app_id} path parameter
@@ -84,9 +82,8 @@ public final class MonitoringContainerAppsCustomMetrics {
     /**
      * List the metric names a container app exposes.
      *
-     * <p>Names come from the app's own <code>spec.metrics</code> endpoint, as collected by the
-     * <code>tenant-apps</code> scrape job. Empty when the app declares no metrics endpoint or has
-     * not been scraped in the window.
+     * <p>The names come from the metrics endpoint the app declares. Empty when it declares none, or
+     * when nothing was collected in the window.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param appId the {@code app_id} path parameter
@@ -105,9 +102,8 @@ public final class MonitoringContainerAppsCustomMetrics {
     /**
      * List the metric names a container app exposes.
      *
-     * <p>Names come from the app's own <code>spec.metrics</code> endpoint, as collected by the
-     * <code>tenant-apps</code> scrape job. Empty when the app declares no metrics endpoint or has
-     * not been scraped in the window.
+     * <p>The names come from the metrics endpoint the app declares. Empty when it declares none, or
+     * when nothing was collected in the window.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param appId the {@code app_id} path parameter
@@ -169,10 +165,8 @@ public final class MonitoringContainerAppsCustomMetrics {
     /**
      * Run a PromQL query over a container app's own custom metrics.
      *
-     * <p>This is the one place a caller-written PromQL expression reaches the metrics store
-     * (ADR-0051). It cannot read anything but this app's series: the store applies <code>
-     * {job="tenant-apps",namespace=…,container_app=…}</code> to every selector of the query.
-     * Malformed PromQL is a 400 carrying the store's message.
+     * <p>The query reads only this app's series. Malformed PromQL is a 400 that carries the metrics
+     * store's message.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param appId the {@code app_id} path parameter
@@ -189,10 +183,8 @@ public final class MonitoringContainerAppsCustomMetrics {
     /**
      * Run a PromQL query over a container app's own custom metrics.
      *
-     * <p>This is the one place a caller-written PromQL expression reaches the metrics store
-     * (ADR-0051). It cannot read anything but this app's series: the store applies <code>
-     * {job="tenant-apps",namespace=…,container_app=…}</code> to every selector of the query.
-     * Malformed PromQL is a 400 carrying the store's message.
+     * <p>The query reads only this app's series. Malformed PromQL is a 400 that carries the metrics
+     * store's message.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param appId the {@code app_id} path parameter
@@ -249,9 +241,8 @@ public final class MonitoringContainerAppsCustomMetrics {
         /**
          * List the metric names a container app exposes.
          *
-         * <p>Names come from the app's own <code>spec.metrics</code> endpoint, as collected by the
-         * <code>tenant-apps</code> scrape job. Empty when the app declares no metrics endpoint or
-         * has not been scraped in the window.
+         * <p>The names come from the metrics endpoint the app declares. Empty when it declares
+         * none, or when nothing was collected in the window.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param appId the {@code app_id} path parameter
@@ -269,9 +260,8 @@ public final class MonitoringContainerAppsCustomMetrics {
         /**
          * List the metric names a container app exposes.
          *
-         * <p>Names come from the app's own <code>spec.metrics</code> endpoint, as collected by the
-         * <code>tenant-apps</code> scrape job. Empty when the app declares no metrics endpoint or
-         * has not been scraped in the window.
+         * <p>The names come from the metrics endpoint the app declares. Empty when it declares
+         * none, or when nothing was collected in the window.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param appId the {@code app_id} path parameter
@@ -288,9 +278,8 @@ public final class MonitoringContainerAppsCustomMetrics {
         /**
          * List the metric names a container app exposes.
          *
-         * <p>Names come from the app's own <code>spec.metrics</code> endpoint, as collected by the
-         * <code>tenant-apps</code> scrape job. Empty when the app declares no metrics endpoint or
-         * has not been scraped in the window.
+         * <p>The names come from the metrics endpoint the app declares. Empty when it declares
+         * none, or when nothing was collected in the window.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param appId the {@code app_id} path parameter
@@ -309,9 +298,8 @@ public final class MonitoringContainerAppsCustomMetrics {
         /**
          * List the metric names a container app exposes.
          *
-         * <p>Names come from the app's own <code>spec.metrics</code> endpoint, as collected by the
-         * <code>tenant-apps</code> scrape job. Empty when the app declares no metrics endpoint or
-         * has not been scraped in the window.
+         * <p>The names come from the metrics endpoint the app declares. Empty when it declares
+         * none, or when nothing was collected in the window.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param appId the {@code app_id} path parameter
@@ -332,10 +320,8 @@ public final class MonitoringContainerAppsCustomMetrics {
         /**
          * Run a PromQL query over a container app's own custom metrics.
          *
-         * <p>This is the one place a caller-written PromQL expression reaches the metrics store
-         * (ADR-0051). It cannot read anything but this app's series: the store applies <code>
-         * {job="tenant-apps",namespace=…,container_app=…}</code> to every selector of the query.
-         * Malformed PromQL is a 400 carrying the store's message.
+         * <p>The query reads only this app's series. Malformed PromQL is a 400 that carries the
+         * metrics store's message.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param appId the {@code app_id} path parameter
@@ -352,10 +338,8 @@ public final class MonitoringContainerAppsCustomMetrics {
         /**
          * Run a PromQL query over a container app's own custom metrics.
          *
-         * <p>This is the one place a caller-written PromQL expression reaches the metrics store
-         * (ADR-0051). It cannot read anything but this app's series: the store applies <code>
-         * {job="tenant-apps",namespace=…,container_app=…}</code> to every selector of the query.
-         * Malformed PromQL is a 400 carrying the store's message.
+         * <p>The query reads only this app's series. Malformed PromQL is a 400 that carries the
+         * metrics store's message.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param appId the {@code app_id} path parameter

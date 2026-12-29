@@ -417,11 +417,7 @@ public final class MonitoringBifrost {
 
     /**
      * Get Bifrost data-consumption top-N breakdown by table, principal, protocol, or sensitivity
-     * tier. <code>dimension=tier</code> is NOT a LogsQL grouping (Bifrost events carry no
-     * sensitivity tier — classification lives in Console/Vauban, not Bifrost): this handler runs
-     * the <code>table</code> grouping and joins each table's tier from <code>
-     * table_classifications_service</code> at read time (ADR-0022), bucketing any table with no
-     * classification row as <code>"unclassified"</code> — never fabricated.
+     * tier.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param dimension the {@code dimension} required parameter
@@ -437,11 +433,7 @@ public final class MonitoringBifrost {
 
     /**
      * Get Bifrost data-consumption top-N breakdown by table, principal, protocol, or sensitivity
-     * tier. <code>dimension=tier</code> is NOT a LogsQL grouping (Bifrost events carry no
-     * sensitivity tier — classification lives in Console/Vauban, not Bifrost): this handler runs
-     * the <code>table</code> grouping and joins each table's tier from <code>
-     * table_classifications_service</code> at read time (ADR-0022), bucketing any table with no
-     * classification row as <code>"unclassified"</code> — never fabricated.
+     * tier.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param dimension the {@code dimension} required parameter
@@ -457,11 +449,7 @@ public final class MonitoringBifrost {
 
     /**
      * Get Bifrost data-consumption top-N breakdown by table, principal, protocol, or sensitivity
-     * tier. <code>dimension=tier</code> is NOT a LogsQL grouping (Bifrost events carry no
-     * sensitivity tier — classification lives in Console/Vauban, not Bifrost): this handler runs
-     * the <code>table</code> grouping and joins each table's tier from <code>
-     * table_classifications_service</code> at read time (ADR-0022), bucketing any table with no
-     * classification row as <code>"unclassified"</code> — never fabricated.
+     * tier.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param dimension the {@code dimension} required parameter
@@ -481,11 +469,7 @@ public final class MonitoringBifrost {
 
     /**
      * Get Bifrost data-consumption top-N breakdown by table, principal, protocol, or sensitivity
-     * tier. <code>dimension=tier</code> is NOT a LogsQL grouping (Bifrost events carry no
-     * sensitivity tier — classification lives in Console/Vauban, not Bifrost): this handler runs
-     * the <code>table</code> grouping and joins each table's tier from <code>
-     * table_classifications_service</code> at read time (ADR-0022), bucketing any table with no
-     * classification row as <code>"unclassified"</code> — never fabricated.
+     * tier.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param dimension the {@code dimension} required parameter
@@ -744,11 +728,7 @@ public final class MonitoringBifrost {
 
         /**
          * Get Bifrost data-consumption top-N breakdown by table, principal, protocol, or
-         * sensitivity tier. <code>dimension=tier</code> is NOT a LogsQL grouping (Bifrost events
-         * carry no sensitivity tier — classification lives in Console/Vauban, not Bifrost): this
-         * handler runs the <code>table</code> grouping and joins each table's tier from <code>
-         * table_classifications_service</code> at read time (ADR-0022), bucketing any table with no
-         * classification row as <code>"unclassified"</code> — never fabricated.
+         * sensitivity tier.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param dimension the {@code dimension} required parameter
@@ -765,11 +745,7 @@ public final class MonitoringBifrost {
 
         /**
          * Get Bifrost data-consumption top-N breakdown by table, principal, protocol, or
-         * sensitivity tier. <code>dimension=tier</code> is NOT a LogsQL grouping (Bifrost events
-         * carry no sensitivity tier — classification lives in Console/Vauban, not Bifrost): this
-         * handler runs the <code>table</code> grouping and joins each table's tier from <code>
-         * table_classifications_service</code> at read time (ADR-0022), bucketing any table with no
-         * classification row as <code>"unclassified"</code> — never fabricated.
+         * sensitivity tier.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param dimension the {@code dimension} required parameter
@@ -785,11 +761,7 @@ public final class MonitoringBifrost {
 
         /**
          * Get Bifrost data-consumption top-N breakdown by table, principal, protocol, or
-         * sensitivity tier. <code>dimension=tier</code> is NOT a LogsQL grouping (Bifrost events
-         * carry no sensitivity tier — classification lives in Console/Vauban, not Bifrost): this
-         * handler runs the <code>table</code> grouping and joins each table's tier from <code>
-         * table_classifications_service</code> at read time (ADR-0022), bucketing any table with no
-         * classification row as <code>"unclassified"</code> — never fabricated.
+         * sensitivity tier.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param dimension the {@code dimension} required parameter
@@ -809,11 +781,7 @@ public final class MonitoringBifrost {
 
         /**
          * Get Bifrost data-consumption top-N breakdown by table, principal, protocol, or
-         * sensitivity tier. <code>dimension=tier</code> is NOT a LogsQL grouping (Bifrost events
-         * carry no sensitivity tier — classification lives in Console/Vauban, not Bifrost): this
-         * handler runs the <code>table</code> grouping and joins each table's tier from <code>
-         * table_classifications_service</code> at read time (ADR-0022), bucketing any table with no
-         * classification row as <code>"unclassified"</code> — never fabricated.
+         * sensitivity tier.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param dimension the {@code dimension} required parameter

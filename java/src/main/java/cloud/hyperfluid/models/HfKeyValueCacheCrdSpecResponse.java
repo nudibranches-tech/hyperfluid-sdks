@@ -27,6 +27,14 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class HfKeyValueCacheCrdSpecResponse {
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
+    @JsonProperty("egress_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
+
     @JsonProperty("image")
     private String image;
 
@@ -53,6 +61,8 @@ public final class HfKeyValueCacheCrdSpecResponse {
     private HfKeyValueCacheCrdSpecResponse() {}
 
     private HfKeyValueCacheCrdSpecResponse(Builder builder) {
+        this.egress = builder.egress;
+        this.egressStatus = builder.egressStatus;
         this.image = builder.image;
         this.maxmemory = builder.maxmemory;
         this.maxmemoryPolicy = builder.maxmemoryPolicy;
@@ -78,6 +88,8 @@ public final class HfKeyValueCacheCrdSpecResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.egress = egress;
+        builder.egressStatus = egressStatus;
         builder.image = image;
         builder.maxmemory = maxmemory;
         builder.maxmemoryPolicy = maxmemoryPolicy;
@@ -86,6 +98,24 @@ public final class HfKeyValueCacheCrdSpecResponse {
         builder.resources = resources;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * The {@code egress_status} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egressStatus() {
+        return egressStatus.asOptional();
     }
 
     /**
@@ -116,10 +146,10 @@ public final class HfKeyValueCacheCrdSpecResponse {
     }
 
     /**
-     * Whether port forwarding (<code>spec.portForward</code>, ADR-0062) is on for this cache:
-     * principals holding <code>hf_key_value_cache:port_forward</code> on it can open a tunnel to
-     * its port. Tunnels open only while the platform's rules allow them too (<code>
-     * port_forward_allowed</code>). Absent (an older console) reads as off.
+     * Whether port forwarding (<code>spec.portForward</code>) is on for this cache: principals
+     * holding <code>hf_key_value_cache:port_forward</code> on it can open a tunnel to its port.
+     * Tunnels open only while the platform's rules allow them too (<code>port_forward_allowed
+     * </code>). Absent reads as off.
      *
      * @return the value, empty when unset
      */
@@ -177,7 +207,9 @@ public final class HfKeyValueCacheCrdSpecResponse {
             return false;
         }
         HfKeyValueCacheCrdSpecResponse that = (HfKeyValueCacheCrdSpecResponse) o;
-        return Objects.equals(image, that.image)
+        return Objects.equals(egress, that.egress)
+                && Objects.equals(egressStatus, that.egressStatus)
+                && Objects.equals(image, that.image)
                 && Objects.equals(maxmemory, that.maxmemory)
                 && Objects.equals(maxmemoryPolicy, that.maxmemoryPolicy)
                 && Objects.equals(portForward, that.portForward)
@@ -189,6 +221,8 @@ public final class HfKeyValueCacheCrdSpecResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
+                egress,
+                egressStatus,
                 image,
                 maxmemory,
                 maxmemoryPolicy,
@@ -201,7 +235,11 @@ public final class HfKeyValueCacheCrdSpecResponse {
     @Override
     public String toString() {
         return "HfKeyValueCacheCrdSpecResponse{"
-                + "image="
+                + "egress="
+                + egress
+                + ", egressStatus="
+                + egressStatus
+                + ", image="
                 + image
                 + ", maxmemory="
                 + maxmemory
@@ -220,6 +258,8 @@ public final class HfKeyValueCacheCrdSpecResponse {
 
     /** Builds {@link HfKeyValueCacheCrdSpecResponse}. */
     public static final class Builder {
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
+        private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
         private String image;
         private JsonField<String> maxmemory = JsonField.missing();
         private JsonField<String> maxmemoryPolicy = JsonField.missing();
@@ -229,6 +269,28 @@ public final class HfKeyValueCacheCrdSpecResponse {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The {@code egress_status} property.
+         *
+         * @param egressStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egressStatus(WorkloadEgressStatus egressStatus) {
+            this.egressStatus = JsonField.ofNullable(egressStatus);
+            return this;
+        }
 
         /**
          * The {@code image} property.
@@ -264,10 +326,10 @@ public final class HfKeyValueCacheCrdSpecResponse {
         }
 
         /**
-         * Whether port forwarding (<code>spec.portForward</code>, ADR-0062) is on for this cache:
-         * principals holding <code>hf_key_value_cache:port_forward</code> on it can open a tunnel
-         * to its port. Tunnels open only while the platform's rules allow them too (<code>
-         * port_forward_allowed</code>). Absent (an older console) reads as off.
+         * Whether port forwarding (<code>spec.portForward</code>) is on for this cache: principals
+         * holding <code>hf_key_value_cache:port_forward</code> on it can open a tunnel to its port.
+         * Tunnels open only while the platform's rules allow them too (<code>port_forward_allowed
+         * </code>). Absent reads as off.
          *
          * @param portForward the value
          * @return this builder

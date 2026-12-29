@@ -8,6 +8,8 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.AbortMultipartUploadRequest;
 import cloud.hyperfluid.models.ArchiveExportRequest;
 import cloud.hyperfluid.models.ArchiveImportRequest;
+import cloud.hyperfluid.models.ArchivePartUrls;
+import cloud.hyperfluid.models.ArchiveTransitInfo;
 import cloud.hyperfluid.models.BucketArchiveOperation;
 import cloud.hyperfluid.models.BucketCredentials;
 import cloud.hyperfluid.models.BucketLifecycleResponse;
@@ -23,6 +25,8 @@ import cloud.hyperfluid.models.PrepareArchiveImportResponse;
 import cloud.hyperfluid.models.SetBucketLifecycleRequest;
 import cloud.hyperfluid.models.SetBucketObjectLockRequest;
 import cloud.hyperfluid.models.SetBucketVersioningRequest;
+import cloud.hyperfluid.models.SignArchivePartUrlsRequest;
+import cloud.hyperfluid.models.TransferObjectsRequest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -44,6 +48,8 @@ public final class Buckets {
 
     private final BucketsObjects objects;
 
+    private final BucketsTags tags;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -56,6 +62,8 @@ public final class Buckets {
         this.archiveOperations = new BucketsArchiveOperations(client);
 
         this.objects = new BucketsObjects(client);
+
+        this.tags = new BucketsTags(client);
     }
 
     /**
@@ -83,6 +91,15 @@ public final class Buckets {
      */
     public BucketsObjects objects() {
         return objects;
+    }
+
+    /**
+     * The {@code tags} operations.
+     *
+     * @return the operations
+     */
+    public BucketsTags tags() {
+        return tags;
     }
 
     /**
@@ -265,7 +282,19 @@ public final class Buckets {
      * @param bucketName the {@code bucket_name} path parameter
      */
     public void delete(final UUID harborId, final String bucketName) {
-        delete(harborId, bucketName, RequestOptions.none());
+        delete(harborId, bucketName, BucketsDeleteOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param options the optional parameters
+     */
+    public void delete(
+            final UUID harborId, final String bucketName, final BucketsDeleteOptions options) {
+        delete(harborId, bucketName, options, RequestOptions.none());
     }
 
     /**
@@ -277,14 +306,34 @@ public final class Buckets {
      */
     public void delete(
             final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-        exchangeDelete(harborId, bucketName, requestOptions).send();
+        delete(harborId, bucketName, BucketsDeleteOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void delete(
+            final UUID harborId,
+            final String bucketName,
+            final BucketsDeleteOptions options,
+            final RequestOptions requestOptions) {
+        exchangeDelete(harborId, bucketName, options, requestOptions).send();
     }
 
     HyperfluidHttpClient.Exchange<Void> exchangeDelete(
-            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+            final UUID harborId,
+            final String bucketName,
+            final BucketsDeleteOptions options,
+            final RequestOptions requestOptions) {
         Objects.requireNonNull(harborId, "harbor_id");
         Objects.requireNonNull(bucketName, "bucket_name");
-        HttpUrl url =
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/harbors")
                         .addEncodedPathSegment(
@@ -293,9 +342,12 @@ public final class Buckets {
                                         Utils.encodePathParam(
                                                 "harbor_id", harborId, "simple", false)))
                         .addPathSegments("buckets")
-                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
-                        .build();
-        return client.call("DELETE", url)
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName));
+        Boolean value1 = options.deleteContents().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("delete_contents", Utils.serializeQueryParam(value1));
+        }
+        return client.call("DELETE", url.build())
                 .errors(
                         cloud.hyperfluid.models.ApiErrorBody.class,
                         "403",
@@ -420,7 +472,13 @@ public final class Buckets {
                         .build();
         return client.call("POST", url)
                 .json(archiveExportRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "429")
                 .options(requestOptions)
                 .returning(BucketArchiveOperation.class);
     }
@@ -480,7 +538,14 @@ public final class Buckets {
                         .build();
         return client.call("POST", url)
                 .json(archiveImportRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "413",
+                        "429")
                 .options(requestOptions)
                 .returning(BucketArchiveOperation.class);
     }
@@ -604,9 +669,77 @@ public final class Buckets {
                         .build();
         return client.call("POST", url)
                 .json(completeMultipartUploadRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "413")
                 .options(requestOptions)
                 .returningNothing();
+    }
+
+    /**
+     * Sign parts of a transit upload again. A part URL lives 15 minutes, so an upload that lasts
+     * longer asks for the next ones as it goes: the caller is authorized anew each time, on their
+     * own open reservation, and every URL still signs the length the size declared at prepare gives
+     * it.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param signArchivePartUrlsRequest the request body
+     * @return the response body
+     */
+    public ArchivePartUrls archiveImportPartUrls(
+            final UUID harborId,
+            final String bucketName,
+            final SignArchivePartUrlsRequest signArchivePartUrlsRequest) {
+        return archiveImportPartUrls(
+                harborId, bucketName, signArchivePartUrlsRequest, RequestOptions.none());
+    }
+
+    /**
+     * Sign parts of a transit upload again. A part URL lives 15 minutes, so an upload that lasts
+     * longer asks for the next ones as it goes: the caller is authorized anew each time, on their
+     * own open reservation, and every URL still signs the length the size declared at prepare gives
+     * it.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param signArchivePartUrlsRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ArchivePartUrls archiveImportPartUrls(
+            final UUID harborId,
+            final String bucketName,
+            final SignArchivePartUrlsRequest signArchivePartUrlsRequest,
+            final RequestOptions requestOptions) {
+        return exchangeArchiveImportPartUrls(
+                        harborId, bucketName, signArchivePartUrlsRequest, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<ArchivePartUrls> exchangeArchiveImportPartUrls(
+            final UUID harborId,
+            final String bucketName,
+            final SignArchivePartUrlsRequest signArchivePartUrlsRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(bucketName, "bucket_name");
+        Objects.requireNonNull(signArchivePartUrlsRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("buckets")
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
+                        .addPathSegments("archive-import/part-urls")
+                        .build();
+        return client.call("POST", url)
+                .json(signArchivePartUrlsRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "409")
+                .options(requestOptions)
+                .returning(ArchivePartUrls.class);
     }
 
     /**
@@ -666,20 +799,136 @@ public final class Buckets {
                         .build();
         return client.call("POST", url)
                 .json(prepareArchiveImportRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "413",
+                        "429")
                 .options(requestOptions)
                 .returning(PrepareArchiveImportResponse.class);
     }
 
     /**
-     * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
-     * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set on
-     * this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced. Requires
-     * <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than <code>
-     * bucket:read</code>, which only gates metadata.
+     * Release a transit upload reservation whose upload or import failed, by the <code>
+     * upload_operation_id</code> prepare returned: the creator's slot is free at once rather than
+     * two hours later, and what was uploaded is removed.
      *
-     * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured, not
-     * recreated, so a repeat call returns the SAME credential until it is rotated or revoked.
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param uploadOperationId the {@code upload_operation_id} path parameter
+     */
+    public void deleteArchiveImportUpload(
+            final UUID harborId, final String bucketName, final UUID uploadOperationId) {
+        deleteArchiveImportUpload(harborId, bucketName, uploadOperationId, RequestOptions.none());
+    }
+
+    /**
+     * Release a transit upload reservation whose upload or import failed, by the <code>
+     * upload_operation_id</code> prepare returned: the creator's slot is free at once rather than
+     * two hours later, and what was uploaded is removed.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param uploadOperationId the {@code upload_operation_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void deleteArchiveImportUpload(
+            final UUID harborId,
+            final String bucketName,
+            final UUID uploadOperationId,
+            final RequestOptions requestOptions) {
+        exchangeDeleteArchiveImportUpload(harborId, bucketName, uploadOperationId, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<Void> exchangeDeleteArchiveImportUpload(
+            final UUID harborId,
+            final String bucketName,
+            final UUID uploadOperationId,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(bucketName, "bucket_name");
+        Objects.requireNonNull(uploadOperationId, "upload_operation_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("buckets")
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
+                        .addPathSegments("archive-import/uploads")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "upload_operation_id",
+                                        Utils.encodePathParam(
+                                                "upload_operation_id",
+                                                uploadOperationId,
+                                                "simple",
+                                                false)))
+                        .build();
+        return client.call("DELETE", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returningNothing();
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @return the response body
+     */
+    public ArchiveTransitInfo archiveTransit(final UUID harborId, final String bucketName) {
+        return archiveTransit(harborId, bucketName, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ArchiveTransitInfo archiveTransit(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        return exchangeArchiveTransit(harborId, bucketName, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<ArchiveTransitInfo> exchangeArchiveTransit(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(bucketName, "bucket_name");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("buckets")
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
+                        .addPathSegments("archive-transit")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(ArchiveTransitInfo.class);
+    }
+
+    /**
+     * Returns an S3 key that reads and writes this one bucket. Requires <code>
+     * bucket:credentials_read</code> (Owner tier), not only <code>bucket:read</code>.
+     *
+     * <p>Idempotent: a repeat call returns the same credential until it is rotated or revoked.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
@@ -690,14 +939,10 @@ public final class Buckets {
     }
 
     /**
-     * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
-     * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set on
-     * this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced. Requires
-     * <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than <code>
-     * bucket:read</code>, which only gates metadata.
+     * Returns an S3 key that reads and writes this one bucket. Requires <code>
+     * bucket:credentials_read</code> (Owner tier), not only <code>bucket:read</code>.
      *
-     * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured, not
-     * recreated, so a repeat call returns the SAME credential until it is rotated or revoked.
+     * <p>Idempotent: a repeat call returns the same credential until it is rotated or revoked.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
@@ -1017,35 +1262,48 @@ public final class Buckets {
     }
 
     /**
-     * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with it
-     * unavailable (a create-time tag set the zone refused) the setting is removed altogether, so
-     * the bucket's other changes stop waiting on it.
+     * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers}.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
+     * @param transferObjectsRequest the request body
+     * @return the response body
      */
-    public void deleteTags(final UUID harborId, final String bucketName) {
-        deleteTags(harborId, bucketName, RequestOptions.none());
+    public BucketArchiveOperation createObjectTransfer(
+            final UUID harborId,
+            final String bucketName,
+            final TransferObjectsRequest transferObjectsRequest) {
+        return createObjectTransfer(
+                harborId, bucketName, transferObjectsRequest, RequestOptions.none());
     }
 
     /**
-     * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with it
-     * unavailable (a create-time tag set the zone refused) the setting is removed altogether, so
-     * the bucket's other changes stop waiting on it.
+     * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers}.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
+     * @param transferObjectsRequest the request body
      * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
      */
-    public void deleteTags(
-            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-        exchangeDeleteTags(harborId, bucketName, requestOptions).send();
+    public BucketArchiveOperation createObjectTransfer(
+            final UUID harborId,
+            final String bucketName,
+            final TransferObjectsRequest transferObjectsRequest,
+            final RequestOptions requestOptions) {
+        return exchangeCreateObjectTransfer(
+                        harborId, bucketName, transferObjectsRequest, requestOptions)
+                .send();
     }
 
-    HyperfluidHttpClient.Exchange<Void> exchangeDeleteTags(
-            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+    HyperfluidHttpClient.Exchange<BucketArchiveOperation> exchangeCreateObjectTransfer(
+            final UUID harborId,
+            final String bucketName,
+            final TransferObjectsRequest transferObjectsRequest,
+            final RequestOptions requestOptions) {
         Objects.requireNonNull(harborId, "harbor_id");
         Objects.requireNonNull(bucketName, "bucket_name");
+        Objects.requireNonNull(transferObjectsRequest, "body");
         HttpUrl url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/harbors")
@@ -1056,12 +1314,13 @@ public final class Buckets {
                                                 "harbor_id", harborId, "simple", false)))
                         .addPathSegments("buckets")
                         .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
-                        .addPathSegments("tags")
+                        .addPathSegments("object-transfers")
                         .build();
-        return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "503")
+        return client.call("POST", url)
+                .json(transferObjectsRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "429")
                 .options(requestOptions)
-                .returningNothing();
+                .returning(BucketArchiveOperation.class);
     }
 
     /**
@@ -1200,6 +1459,15 @@ public final class Buckets {
         }
 
         /**
+         * The {@code tags} operations.
+         *
+         * @return the operations
+         */
+        public BucketsTags.WithRawResponse tags() {
+            return Buckets.this.tags.withRawResponse();
+        }
+
+        /**
          * {@code GET /api/v1/harbors/{harbor_id}/buckets}.
          *
          * @param harborId the {@code harbor_id} path parameter
@@ -1309,7 +1577,20 @@ public final class Buckets {
          * @return the status, headers and body
          */
         public ApiResponse<Void> delete(final UUID harborId, final String bucketName) {
-            return delete(harborId, bucketName, RequestOptions.none());
+            return delete(harborId, bucketName, BucketsDeleteOptions.none(), RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> delete(
+                final UUID harborId, final String bucketName, final BucketsDeleteOptions options) {
+            return delete(harborId, bucketName, options, RequestOptions.none());
         }
 
         /**
@@ -1322,7 +1603,26 @@ public final class Buckets {
          */
         public ApiResponse<Void> delete(
                 final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-            return Buckets.this.exchangeDelete(harborId, bucketName, requestOptions).sendRaw();
+            return delete(harborId, bucketName, BucketsDeleteOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> delete(
+                final UUID harborId,
+                final String bucketName,
+                final BucketsDeleteOptions options,
+                final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeDelete(harborId, bucketName, options, requestOptions)
+                    .sendRaw();
         }
 
         /**
@@ -1506,6 +1806,48 @@ public final class Buckets {
         }
 
         /**
+         * Sign parts of a transit upload again. A part URL lives 15 minutes, so an upload that
+         * lasts longer asks for the next ones as it goes: the caller is authorized anew each time,
+         * on their own open reservation, and every URL still signs the length the size declared at
+         * prepare gives it.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param signArchivePartUrlsRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<ArchivePartUrls> archiveImportPartUrls(
+                final UUID harborId,
+                final String bucketName,
+                final SignArchivePartUrlsRequest signArchivePartUrlsRequest) {
+            return archiveImportPartUrls(
+                    harborId, bucketName, signArchivePartUrlsRequest, RequestOptions.none());
+        }
+
+        /**
+         * Sign parts of a transit upload again. A part URL lives 15 minutes, so an upload that
+         * lasts longer asks for the next ones as it goes: the caller is authorized anew each time,
+         * on their own open reservation, and every URL still signs the length the size declared at
+         * prepare gives it.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param signArchivePartUrlsRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ArchivePartUrls> archiveImportPartUrls(
+                final UUID harborId,
+                final String bucketName,
+                final SignArchivePartUrlsRequest signArchivePartUrlsRequest,
+                final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeArchiveImportPartUrls(
+                            harborId, bucketName, signArchivePartUrlsRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
          * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare}.
          *
          * @param harborId the {@code harbor_id} path parameter
@@ -1542,15 +1884,75 @@ public final class Buckets {
         }
 
         /**
-         * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
-         * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set
-         * on this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced.
-         * Requires <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than
-         * <code>bucket:read</code>, which only gates metadata.
+         * Release a transit upload reservation whose upload or import failed, by the <code>
+         * upload_operation_id</code> prepare returned: the creator's slot is free at once rather
+         * than two hours later, and what was uploaded is removed.
          *
-         * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured,
-         * not recreated, so a repeat call returns the SAME credential until it is rotated or
-         * revoked.
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param uploadOperationId the {@code upload_operation_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteArchiveImportUpload(
+                final UUID harborId, final String bucketName, final UUID uploadOperationId) {
+            return deleteArchiveImportUpload(
+                    harborId, bucketName, uploadOperationId, RequestOptions.none());
+        }
+
+        /**
+         * Release a transit upload reservation whose upload or import failed, by the <code>
+         * upload_operation_id</code> prepare returned: the creator's slot is free at once rather
+         * than two hours later, and what was uploaded is removed.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param uploadOperationId the {@code upload_operation_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteArchiveImportUpload(
+                final UUID harborId,
+                final String bucketName,
+                final UUID uploadOperationId,
+                final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeDeleteArchiveImportUpload(
+                            harborId, bucketName, uploadOperationId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<ArchiveTransitInfo> archiveTransit(
+                final UUID harborId, final String bucketName) {
+            return archiveTransit(harborId, bucketName, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ArchiveTransitInfo> archiveTransit(
+                final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeArchiveTransit(harborId, bucketName, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Returns an S3 key that reads and writes this one bucket. Requires <code>
+         * bucket:credentials_read</code> (Owner tier), not only <code>bucket:read</code>.
+         *
+         * <p>Idempotent: a repeat call returns the same credential until it is rotated or revoked.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
@@ -1562,15 +1964,10 @@ public final class Buckets {
         }
 
         /**
-         * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
-         * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set
-         * on this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced.
-         * Requires <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than
-         * <code>bucket:read</code>, which only gates metadata.
+         * Returns an S3 key that reads and writes this one bucket. Requires <code>
+         * bucket:credentials_read</code> (Owner tier), not only <code>bucket:read</code>.
          *
-         * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured,
-         * not recreated, so a repeat call returns the SAME credential until it is rotated or
-         * revoked.
+         * <p>Idempotent: a repeat call returns the same credential until it is rotated or revoked.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
@@ -1750,31 +2147,39 @@ public final class Buckets {
         }
 
         /**
-         * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with
-         * it unavailable (a create-time tag set the zone refused) the setting is removed
-         * altogether, so the bucket's other changes stop waiting on it.
+         * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers}.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
+         * @param transferObjectsRequest the request body
          * @return the status, headers and body
          */
-        public ApiResponse<Void> deleteTags(final UUID harborId, final String bucketName) {
-            return deleteTags(harborId, bucketName, RequestOptions.none());
+        public ApiResponse<BucketArchiveOperation> createObjectTransfer(
+                final UUID harborId,
+                final String bucketName,
+                final TransferObjectsRequest transferObjectsRequest) {
+            return createObjectTransfer(
+                    harborId, bucketName, transferObjectsRequest, RequestOptions.none());
         }
 
         /**
-         * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with
-         * it unavailable (a create-time tag set the zone refused) the setting is removed
-         * altogether, so the bucket's other changes stop waiting on it.
+         * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers}.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
+         * @param transferObjectsRequest the request body
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<Void> deleteTags(
-                final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-            return Buckets.this.exchangeDeleteTags(harborId, bucketName, requestOptions).sendRaw();
+        public ApiResponse<BucketArchiveOperation> createObjectTransfer(
+                final UUID harborId,
+                final String bucketName,
+                final TransferObjectsRequest transferObjectsRequest,
+                final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeCreateObjectTransfer(
+                            harborId, bucketName, transferObjectsRequest, requestOptions)
+                    .sendRaw();
         }
 
         /**

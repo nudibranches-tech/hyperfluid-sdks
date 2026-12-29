@@ -31,6 +31,9 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class FakerTableOverview {
+    @JsonProperty("annotations")
+    private Map<String, String> annotations;
+
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
 
@@ -50,6 +53,9 @@ public final class FakerTableOverview {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> rawSql = JsonField.missing();
 
+    @JsonProperty("source")
+    private ResourceSource source;
+
     @JsonProperty("updated_at")
     private OffsetDateTime updatedAt;
 
@@ -58,12 +64,14 @@ public final class FakerTableOverview {
     private FakerTableOverview() {}
 
     private FakerTableOverview(Builder builder) {
+        this.annotations = Utils.copyMap(builder.annotations);
         this.createdAt = builder.createdAt;
         this.dataContainerId = builder.dataContainerId;
         this.fields = Utils.copyList(builder.fields);
         this.id = builder.id;
         this.name = builder.name;
         this.rawSql = builder.rawSql;
+        this.source = builder.source;
         this.updatedAt = builder.updatedAt;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -84,15 +92,26 @@ public final class FakerTableOverview {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.annotations = Utils.mutableMap(annotations);
         builder.createdAt = createdAt;
         builder.dataContainerId = dataContainerId;
         builder.fields = Utils.mutableList(fields);
         builder.id = id;
         builder.name = name;
         builder.rawSql = rawSql;
+        builder.source = source;
         builder.updatedAt = updatedAt;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Annotations of the table when <code>source = Crd</code>. Empty otherwise.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Map<String, String>> annotations() {
+        return Optional.ofNullable(annotations);
     }
 
     /**
@@ -150,6 +169,15 @@ public final class FakerTableOverview {
     }
 
     /**
+     * The {@code source} property.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<ResourceSource> source() {
+        return Optional.ofNullable(source);
+    }
+
+    /**
      * The {@code updated_at} property.
      *
      * @return the value, never null
@@ -186,12 +214,14 @@ public final class FakerTableOverview {
             return false;
         }
         FakerTableOverview that = (FakerTableOverview) o;
-        return Objects.equals(createdAt, that.createdAt)
+        return Objects.equals(annotations, that.annotations)
+                && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(dataContainerId, that.dataContainerId)
                 && Objects.equals(fields, that.fields)
                 && Objects.equals(id, that.id)
                 && Objects.equals(name, that.name)
                 && Objects.equals(rawSql, that.rawSql)
+                && Objects.equals(source, that.source)
                 && Objects.equals(updatedAt, that.updatedAt)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -199,12 +229,14 @@ public final class FakerTableOverview {
     @Override
     public int hashCode() {
         return Objects.hash(
+                annotations,
                 createdAt,
                 dataContainerId,
                 fields,
                 id,
                 name,
                 rawSql,
+                source,
                 updatedAt,
                 additionalProperties);
     }
@@ -212,7 +244,9 @@ public final class FakerTableOverview {
     @Override
     public String toString() {
         return "FakerTableOverview{"
-                + "createdAt="
+                + "annotations="
+                + annotations
+                + ", createdAt="
                 + createdAt
                 + ", dataContainerId="
                 + dataContainerId
@@ -224,6 +258,8 @@ public final class FakerTableOverview {
                 + name
                 + ", rawSql="
                 + rawSql
+                + ", source="
+                + source
                 + ", updatedAt="
                 + updatedAt
                 + ", additionalProperties="
@@ -233,16 +269,44 @@ public final class FakerTableOverview {
 
     /** Builds {@link FakerTableOverview}. */
     public static final class Builder {
+        private Map<String, String> annotations;
         private OffsetDateTime createdAt;
         private UUID dataContainerId;
         private List<FakerTableFields> fields;
         private UUID id;
         private String name;
         private JsonField<String> rawSql = JsonField.missing();
+        private ResourceSource source;
         private OffsetDateTime updatedAt;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Annotations of the table when <code>source = Crd</code>. Empty otherwise.
+         *
+         * @param annotations the value
+         * @return this builder
+         */
+        public Builder annotations(Map<String, String> annotations) {
+            this.annotations = Utils.mutableMap(annotations);
+            return this;
+        }
+
+        /**
+         * Puts an entry in {@code annotations}.
+         *
+         * @param key the key
+         * @param item the item
+         * @return this builder
+         */
+        public Builder putAnnotationsItem(String key, String item) {
+            if (this.annotations == null) {
+                this.annotations = new LinkedHashMap<>();
+            }
+            this.annotations.put(key, item);
+            return this;
+        }
 
         /**
          * The {@code created_at} property.
@@ -321,6 +385,17 @@ public final class FakerTableOverview {
          */
         public Builder rawSql(String rawSql) {
             this.rawSql = JsonField.ofNullable(rawSql);
+            return this;
+        }
+
+        /**
+         * The {@code source} property.
+         *
+         * @param source the value
+         * @return this builder
+         */
+        public Builder source(ResourceSource source) {
+            this.source = source;
             return this;
         }
 

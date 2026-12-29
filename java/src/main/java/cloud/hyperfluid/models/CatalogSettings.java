@@ -22,7 +22,7 @@ import java.util.Optional;
 /**
  * The preset of a catalog, its AI model, its run limits, whether its Builder splits work across
  * parallel agents, and the forge organization that holds its repositories. The catalog's harbor is
- * the one whose forge and registry it uses (ADR-0060 D12): it is the route's, never a setting.
+ * the one whose forge and registry it uses: it is the route's, never a setting.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -111,8 +111,7 @@ public final class CatalogSettings {
     /**
      * Whether the Builder may split its work across parallel worker sub-agents. Absent until the
      * catalog sets it, which is off: a model served one request at a time only queues them. Stored
-     * as NULL when unset and resolved ([<code>CatalogSettings::parallel_workers</code>]) when a run
-     * starts.
+     * as NULL when unset and resolved (<code>parallel_workers</code>) when a run starts.
      *
      * @return the value, empty when unset or null
      */
@@ -234,8 +233,7 @@ public final class CatalogSettings {
         /**
          * Whether the Builder may split its work across parallel worker sub-agents. Absent until
          * the catalog sets it, which is off: a model served one request at a time only queues them.
-         * Stored as NULL when unset and resolved ([<code>CatalogSettings::parallel_workers</code>])
-         * when a run starts.
+         * Stored as NULL when unset and resolved (<code>parallel_workers</code>) when a run starts.
          *
          * @param parallelWorkers the value, null to send an explicit {@code null}
          * @return this builder

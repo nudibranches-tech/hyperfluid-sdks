@@ -24,10 +24,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * One Falco detection, after redaction, dedup and attribution — the shape actually persisted.
- * Fields Falco's <code>output_fields</code> may omit (rule dependent — see falcosidekick's own
- * docs) are <code>Option</code>; forcing them non-optional would make ingestion brittle to Falco's
- * own rule authoring.
+ * One runtime security detection, after its secrets are masked and duplicates are merged. A field
+ * is absent when the rule that fired does not report it.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -210,7 +208,7 @@ public final class RuntimeSecurityAlertLog {
     }
 
     /**
-     * <code>true</code> when the namespace resolver (D3) placed this alert in a platform namespace
+     * <code>true</code> when the namespace resolver placed this alert in a platform namespace
      * rather than a tenant one — distinct from unattributed (no organization AND <code>
      * is_platform_namespace == false</code>).
      *
@@ -248,7 +246,7 @@ public final class RuntimeSecurityAlertLog {
     }
 
     /**
-     * Repeats collapsed by the ingestion dedup window (D4). <code>1</code> when unique.
+     * Repeats collapsed by the ingestion dedup window. <code>1</code> when unique.
      *
      * @return the value, never null
      */
@@ -257,7 +255,7 @@ public final class RuntimeSecurityAlertLog {
     }
 
     /**
-     * Falco's rendered message, **after the D4 scrubber** — never verbatim.
+     * The alert's message, after secrets are masked. Never verbatim.
      *
      * @return the value, never null
      */
@@ -293,8 +291,7 @@ public final class RuntimeSecurityAlertLog {
     }
 
     /**
-     * Scrubbed and length-capped before storage — see <code>runtime_security::redact</code>. Never
-     * verbatim.
+     * Masked and shortened before storage. Never verbatim.
      *
      * @return the value, empty when unset or null
      */
@@ -526,9 +523,9 @@ public final class RuntimeSecurityAlertLog {
         }
 
         /**
-         * <code>true</code> when the namespace resolver (D3) placed this alert in a platform
-         * namespace rather than a tenant one — distinct from unattributed (no organization AND
-         * <code>is_platform_namespace == false</code>).
+         * <code>true</code> when the namespace resolver placed this alert in a platform namespace
+         * rather than a tenant one — distinct from unattributed (no organization AND <code>
+         * is_platform_namespace == false</code>).
          *
          * @param isPlatformNamespace the value
          * @return this builder
@@ -572,7 +569,7 @@ public final class RuntimeSecurityAlertLog {
         }
 
         /**
-         * Repeats collapsed by the ingestion dedup window (D4). <code>1</code> when unique.
+         * Repeats collapsed by the ingestion dedup window. <code>1</code> when unique.
          *
          * @param occurrences the value
          * @return this builder
@@ -583,7 +580,7 @@ public final class RuntimeSecurityAlertLog {
         }
 
         /**
-         * Falco's rendered message, **after the D4 scrubber** — never verbatim.
+         * The alert's message, after secrets are masked. Never verbatim.
          *
          * @param output the value
          * @return this builder
@@ -627,8 +624,7 @@ public final class RuntimeSecurityAlertLog {
         }
 
         /**
-         * Scrubbed and length-capped before storage — see <code>runtime_security::redact</code>.
-         * Never verbatim.
+         * Masked and shortened before storage. Never verbatim.
          *
          * @param processCmdline the value, null to send an explicit {@code null}
          * @return this builder

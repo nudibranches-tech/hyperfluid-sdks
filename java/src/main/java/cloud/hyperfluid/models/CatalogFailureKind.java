@@ -12,11 +12,6 @@ import java.util.Objects;
 /**
  * What class of failure hit a catalog.
  *
- * <p>Carried separately from the message so the console can enrich the ones it has something to say
- * about (a trust failure earns the Data Dock's attached CA bundles) without parsing engine text
- * back out of a string, and so the UI can tell "this connector is misconfigured" from "this
- * connector is slow".
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

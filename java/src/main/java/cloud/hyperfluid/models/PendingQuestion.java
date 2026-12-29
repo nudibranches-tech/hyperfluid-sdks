@@ -23,8 +23,8 @@ import java.util.Optional;
 
 /**
  * One opencode question request that is CURRENTLY pending (awaiting the user's answers), normalized
- * like <code>PendingPermission</code>. The list endpoint returns ALL pending requests across ALL
- * sessions of the workstation so the browser can reconcile prompts it never saw on the socket.
+ * like <code>PendingPermission</code>. The list returns every pending request of the workstation,
+ * across all its sessions.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

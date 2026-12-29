@@ -22,17 +22,6 @@ import java.util.Optional;
 /**
  * Request body for updating a <code>GithubConnection</code>.
  *
- * <p>Not <code>Serialize</code>, for the same reason as [<code>CreateGithubConnectionRequest</code>
- * ].
- *
- * <p>The credential is mandatory even when only the host is moving. A stored credential is
- * write-only — no endpoint hands one back — so there is nothing to partially edit, and re-proving
- * the replacement against the effective host is what keeps "I updated the connection" from meaning
- * "my pools start failing at the next token refresh".
- *
- * <p>The name is not editable: it is what every pool's <code>connection_secret_name</code> resolves
- * through, so a rename is a delete plus a create, not an update.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

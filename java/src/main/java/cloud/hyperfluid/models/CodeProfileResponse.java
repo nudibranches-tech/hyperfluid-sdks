@@ -43,6 +43,10 @@ public final class CodeProfileResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> docker = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("idle_timeout_minutes")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> idleTimeoutMinutes = JsonField.missing();
@@ -53,9 +57,6 @@ public final class CodeProfileResponse {
 
     @JsonProperty("name")
     private String name;
-
-    @JsonProperty("network")
-    private CodeNetworkDto network;
 
     @JsonProperty("openrouter_key")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -99,10 +100,10 @@ public final class CodeProfileResponse {
         this.description = builder.description;
         this.displayName = builder.displayName;
         this.docker = builder.docker;
+        this.egress = builder.egress;
         this.idleTimeoutMinutes = builder.idleTimeoutMinutes;
         this.managedBy = builder.managedBy;
         this.name = builder.name;
-        this.network = builder.network;
         this.openrouterKey = builder.openrouterKey;
         this.owner = builder.owner;
         this.secrets = Utils.copyList(builder.secrets);
@@ -135,10 +136,10 @@ public final class CodeProfileResponse {
         builder.description = description;
         builder.displayName = displayName;
         builder.docker = docker;
+        builder.egress = egress;
         builder.idleTimeoutMinutes = idleTimeoutMinutes;
         builder.managedBy = managedBy;
         builder.name = name;
-        builder.network = network;
         builder.openrouterKey = openrouterKey;
         builder.owner = owner;
         builder.secrets = Utils.mutableList(secrets);
@@ -189,6 +190,15 @@ public final class CodeProfileResponse {
     }
 
     /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
      * The {@code idle_timeout_minutes} property.
      *
      * @return the value, empty when unset or null
@@ -215,15 +225,6 @@ public final class CodeProfileResponse {
      */
     public String name() {
         return Utils.required(name, "name");
-    }
-
-    /**
-     * The {@code network} property.
-     *
-     * @return the value, never null
-     */
-    public CodeNetworkDto network() {
-        return Utils.required(network, "network");
     }
 
     /**
@@ -339,10 +340,10 @@ public final class CodeProfileResponse {
                 && Objects.equals(description, that.description)
                 && Objects.equals(displayName, that.displayName)
                 && Objects.equals(docker, that.docker)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(idleTimeoutMinutes, that.idleTimeoutMinutes)
                 && Objects.equals(managedBy, that.managedBy)
                 && Objects.equals(name, that.name)
-                && Objects.equals(network, that.network)
                 && Objects.equals(openrouterKey, that.openrouterKey)
                 && Objects.equals(owner, that.owner)
                 && Objects.equals(secrets, that.secrets)
@@ -362,10 +363,10 @@ public final class CodeProfileResponse {
                 description,
                 displayName,
                 docker,
+                egress,
                 idleTimeoutMinutes,
                 managedBy,
                 name,
-                network,
                 openrouterKey,
                 owner,
                 secrets,
@@ -389,14 +390,14 @@ public final class CodeProfileResponse {
                 + displayName
                 + ", docker="
                 + docker
+                + ", egress="
+                + egress
                 + ", idleTimeoutMinutes="
                 + idleTimeoutMinutes
                 + ", managedBy="
                 + managedBy
                 + ", name="
                 + name
-                + ", network="
-                + network
                 + ", openrouterKey="
                 + openrouterKey
                 + ", owner="
@@ -426,10 +427,10 @@ public final class CodeProfileResponse {
         private JsonField<String> description = JsonField.missing();
         private String displayName;
         private JsonField<Boolean> docker = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<Integer> idleTimeoutMinutes = JsonField.missing();
         private JsonField<String> managedBy = JsonField.missing();
         private String name;
-        private CodeNetworkDto network;
         private JsonField<CodeSecretRefDto> openrouterKey = JsonField.missing();
         private JsonField<CodeOwnerDto> owner = JsonField.missing();
         private List<CodeSecretVariableDto> secrets;
@@ -488,6 +489,17 @@ public final class CodeProfileResponse {
         }
 
         /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
          * The {@code idle_timeout_minutes} property.
          *
          * @param idleTimeoutMinutes the value, null to send an explicit {@code null}
@@ -519,17 +531,6 @@ public final class CodeProfileResponse {
          */
         public Builder name(String name) {
             this.name = name;
-            return this;
-        }
-
-        /**
-         * The {@code network} property.
-         *
-         * @param network the value
-         * @return this builder
-         */
-        public Builder network(CodeNetworkDto network) {
-            this.network = network;
             return this;
         }
 
@@ -720,7 +721,6 @@ public final class CodeProfileResponse {
             Utils.checkRequired(canEdit, "can_edit");
             Utils.checkRequired(displayName, "display_name");
             Utils.checkRequired(name, "name");
-            Utils.checkRequired(network, "network");
             Utils.checkRequired(secrets, "secrets");
             Utils.checkRequired(sharing, "sharing");
             Utils.checkRequired(variables, "variables");

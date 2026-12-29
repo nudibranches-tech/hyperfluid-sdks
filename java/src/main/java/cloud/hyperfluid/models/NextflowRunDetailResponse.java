@@ -24,9 +24,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * A run's DB row plus the fields only the CR carries: the spec's pipeline-execution parameters
- * (never mirrored to the DB) and the status fields the operator writes as the head progresses (read
- * straight off the CR here for the freshest value, ahead of the internal API's next call).
+ * A run, with the parameters it was launched with and its latest state.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -194,7 +192,7 @@ public final class NextflowRunDetailResponse {
     }
 
     /**
-     * Delete intermediate work files on success (CR-only).
+     * Delete intermediate work files on success.
      *
      * @return the value, empty when unset or null
      */
@@ -311,7 +309,7 @@ public final class NextflowRunDetailResponse {
     }
 
     /**
-     * Pipeline parameters as a JSON object (CR-only, not mirrored to the DB).
+     * Pipeline parameters as a JSON object.
      *
      * @return the value, empty when unset or null
      */
@@ -383,7 +381,7 @@ public final class NextflowRunDetailResponse {
     }
 
     /**
-     * Wall-clock ceiling of the head, in minutes (CR-only).
+     * Longest time the run may take, in minutes.
      *
      * @return the value, empty when unset or null
      */
@@ -567,7 +565,7 @@ public final class NextflowRunDetailResponse {
         private Builder() {}
 
         /**
-         * Delete intermediate work files on success (CR-only).
+         * Delete intermediate work files on success.
          *
          * @param cleanup the value, null to send an explicit {@code null}
          * @return this builder
@@ -710,7 +708,7 @@ public final class NextflowRunDetailResponse {
         }
 
         /**
-         * Pipeline parameters as a JSON object (CR-only, not mirrored to the DB).
+         * Pipeline parameters as a JSON object.
          *
          * @param params the value, null to send an explicit {@code null}
          * @return this builder
@@ -812,7 +810,7 @@ public final class NextflowRunDetailResponse {
         }
 
         /**
-         * Wall-clock ceiling of the head, in minutes (CR-only).
+         * Longest time the run may take, in minutes.
          *
          * @param timeoutMinutes the value, null to send an explicit {@code null}
          * @return this builder

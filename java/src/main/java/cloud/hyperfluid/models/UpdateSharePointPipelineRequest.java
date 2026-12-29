@@ -22,18 +22,6 @@ import java.util.Optional;
 /**
  * Update a SharePoint connector's settings without recreating the pipeline.
  *
- * <p>Every field here states the value the connector should end up with, the same "not a patch"
- * contract [<code>UpdatePipelineRequest</code>] already uses for <code>suspend</code>/<code>
- * max_duration_minutes</code> - except the credential pair, which is the one field the console can
- * never echo back into a form (it is never resolved server-side, let alone sent to the browser).
- * Leaving both <code>client_secret</code> and <code>client_secret_secret</code> unset means "keep
- * the credential this connector already has"; naming exactly one replaces it, the same choice [
- * <code>api_key::exactly_one_key</code>] enforces at creation. <code>pipeline.name</code>/<code>id
- * </code>, <code>harbor_id</code> and text extraction are deliberately absent: a pipeline's name is
- * its identity and never changes, and moving a connector to a different Harbor means moving its CRD
- * to a different namespace, which is not a field update. Extraction is a structural change (new
- * steps, new Trino connections), not a value swap, so it stays read-only from this endpoint too.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -101,9 +89,9 @@ public final class UpdateSharePointPipelineRequest {
     }
 
     /**
-     * HFBucket CRD name (must be Ready). The destination is resolved in the harbor that owns the
-     * bucket, which may differ from the pipeline's. Exactly one of <code>bucket_name</code> and
-     * <code>external_destination</code> is required.
+     * Name of the destination bucket (must be Ready). The destination is resolved in the harbor
+     * that owns the bucket, which may differ from the pipeline's. Exactly one of <code>bucket_name
+     * </code> and <code>external_destination</code> is required.
      *
      * @return the value, empty when unset or null
      */
@@ -133,7 +121,7 @@ public final class UpdateSharePointPipelineRequest {
      * New cron expression or <code>"one_off"</code>. Omit to leave the schedule unchanged. Must
      * keep the pipeline's existing run cadence *kind* - a one-off connector cannot become recurring
      * through this endpoint, and vice versa, because that also means swapping the underlying
-     * Kubernetes <code>Job</code> for a <code>CronJob</code> (or back), which the operator does not
+     * Kubernetes <code>Job</code> for a <code>CronJob</code> (or back), which the platform does not
      * do to a live pipeline. Delete and recreate the connector to change that.
      *
      * @return the value, empty when unset or null
@@ -228,9 +216,9 @@ public final class UpdateSharePointPipelineRequest {
         private Builder() {}
 
         /**
-         * HFBucket CRD name (must be Ready). The destination is resolved in the harbor that owns
-         * the bucket, which may differ from the pipeline's. Exactly one of <code>bucket_name</code>
-         * and <code>external_destination</code> is required.
+         * Name of the destination bucket (must be Ready). The destination is resolved in the harbor
+         * that owns the bucket, which may differ from the pipeline's. Exactly one of <code>
+         * bucket_name</code> and <code>external_destination</code> is required.
          *
          * @param bucketName the value, null to send an explicit {@code null}
          * @return this builder
@@ -267,7 +255,7 @@ public final class UpdateSharePointPipelineRequest {
          * keep the pipeline's existing run cadence *kind* - a one-off connector cannot become
          * recurring through this endpoint, and vice versa, because that also means swapping the
          * underlying Kubernetes <code>Job</code> for a <code>CronJob</code> (or back), which the
-         * operator does not do to a live pipeline. Delete and recreate the connector to change
+         * platform does not do to a live pipeline. Delete and recreate the connector to change
          * that.
          *
          * @param schedule the value, null to send an explicit {@code null}

@@ -21,12 +21,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * <code>api_name</code> is deliberately absent — see [<code>ObjectType::api_name</code>].
- *
- * <p>PATCH semantics are COALESCE-based: a field that is absent (or <code>null</code>) in the
- * request body is left unchanged, and a nullable column can therefore NOT be cleared back to <code>
- * NULL</code> via PATCH — grounding (<code>data_dock_id</code>/<code>backing_*</code>/<code>
- * primary_key_column</code>) is effectively one-way for now (ungrounding would be delete+recreate).
+ * Update of an object type. <code>api_name</code> cannot change.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

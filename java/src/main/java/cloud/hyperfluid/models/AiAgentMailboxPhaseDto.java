@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Managed-mode mailbox phase (PRD-006 FR7), mirroring the owned <code>MailAccount</code>'s status.
+ * Phase of the agent's mailbox, in managed mode.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

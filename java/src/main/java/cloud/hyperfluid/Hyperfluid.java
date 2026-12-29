@@ -8,6 +8,7 @@ import cloud.hyperfluid.api.AgentVerdicts;
 import cloud.hyperfluid.api.AiAgents;
 import cloud.hyperfluid.api.AirflowConnections;
 import cloud.hyperfluid.api.Airflows;
+import cloud.hyperfluid.api.AlertRuleTemplates;
 import cloud.hyperfluid.api.AlertRules;
 import cloud.hyperfluid.api.AlertingMatrixBots;
 import cloud.hyperfluid.api.AlertingSettings;
@@ -45,7 +46,6 @@ import cloud.hyperfluid.api.DevWorkstations;
 import cloud.hyperfluid.api.DevWorkstationsAgentChat;
 import cloud.hyperfluid.api.DevWorkstationsAi;
 import cloud.hyperfluid.api.DevWorkstationsAudit;
-import cloud.hyperfluid.api.DevWorkstationsEgressAllowlists;
 import cloud.hyperfluid.api.DevWorkstationsEgressFlows;
 import cloud.hyperfluid.api.DevWorkstationsFiles;
 import cloud.hyperfluid.api.DevWorkstationsForgejo;
@@ -58,6 +58,7 @@ import cloud.hyperfluid.api.DevWorkstationsScm;
 import cloud.hyperfluid.api.DevWorkstationsScmCredential;
 import cloud.hyperfluid.api.DevWorkstationsSkillRegistries;
 import cloud.hyperfluid.api.DomainVerifications;
+import cloud.hyperfluid.api.Egress;
 import cloud.hyperfluid.api.FakerCreateSchema;
 import cloud.hyperfluid.api.FakerCreateTable;
 import cloud.hyperfluid.api.FakerCreateTableStructured;
@@ -70,6 +71,11 @@ import cloud.hyperfluid.api.FakerGetSchemas;
 import cloud.hyperfluid.api.FakerGetTable;
 import cloud.hyperfluid.api.FakerGetTables;
 import cloud.hyperfluid.api.FakerUpdateTable;
+import cloud.hyperfluid.api.FlinkArtifacts;
+import cloud.hyperfluid.api.FlinkDeployments;
+import cloud.hyperfluid.api.FlinkJobs;
+import cloud.hyperfluid.api.FlinkSavepoints;
+import cloud.hyperfluid.api.FlinkSql;
 import cloud.hyperfluid.api.ForgejoRunners;
 import cloud.hyperfluid.api.GetDataContainer;
 import cloud.hyperfluid.api.GetInvitationAccess;
@@ -96,6 +102,12 @@ import cloud.hyperfluid.api.IcebergOptimize;
 import cloud.hyperfluid.api.IdentityProviders;
 import cloud.hyperfluid.api.ImageTrust;
 import cloud.hyperfluid.api.Inventory;
+import cloud.hyperfluid.api.KafkaAccesses;
+import cloud.hyperfluid.api.KafkaClients;
+import cloud.hyperfluid.api.KafkaConsumerGroups;
+import cloud.hyperfluid.api.KafkaMessages;
+import cloud.hyperfluid.api.KafkaReplication;
+import cloud.hyperfluid.api.KafkaSchemas;
 import cloud.hyperfluid.api.KafkaServices;
 import cloud.hyperfluid.api.KafkaTopics;
 import cloud.hyperfluid.api.ListIdentityProviders;
@@ -106,6 +118,7 @@ import cloud.hyperfluid.api.LogInvestigations;
 import cloud.hyperfluid.api.ManagedPostgreSqLs;
 import cloud.hyperfluid.api.ManagedPostgreSqlUsers;
 import cloud.hyperfluid.api.ManagedPostgresqlBackups;
+import cloud.hyperfluid.api.ManagedPostgresqlIdentityLogin;
 import cloud.hyperfluid.api.ManagedPostgresqlImports;
 import cloud.hyperfluid.api.Manifests;
 import cloud.hyperfluid.api.ModelCatalog;
@@ -143,6 +156,7 @@ import cloud.hyperfluid.api.ServiceAccounts;
 import cloud.hyperfluid.api.ServiceLinks;
 import cloud.hyperfluid.api.Sftp;
 import cloud.hyperfluid.api.SharedModels;
+import cloud.hyperfluid.api.StreamConnectors;
 import cloud.hyperfluid.api.SuperCatalogExposureHandlers;
 import cloud.hyperfluid.api.SuperCatalogHandlers;
 import cloud.hyperfluid.api.SuperDataAccessHandlers;
@@ -152,8 +166,10 @@ import cloud.hyperfluid.api.SuperResourceGroupsHandlers;
 import cloud.hyperfluid.api.SuperSearchHandlers;
 import cloud.hyperfluid.api.Support;
 import cloud.hyperfluid.api.TableClassifications;
+import cloud.hyperfluid.api.Tags;
 import cloud.hyperfluid.api.TerraformRegistry;
 import cloud.hyperfluid.api.TokenUsage;
+import cloud.hyperfluid.api.ToolServers;
 import cloud.hyperfluid.api.TrinoConnectors;
 import cloud.hyperfluid.api.UnifiedCatalog;
 import cloud.hyperfluid.api.UpdateInvitationAccess;
@@ -208,6 +224,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final AiAgents aiAgents;
     private final AirflowConnections airflowConnections;
     private final Airflows airflows;
+    private final AlertRuleTemplates alertRuleTemplates;
     private final AlertRules alertRules;
     private final AlertingMatrixBots alertingMatrixBots;
     private final AlertingSettings alertingSettings;
@@ -247,7 +264,6 @@ public final class Hyperfluid implements AutoCloseable {
     private final DevWorkstationsAgentChat devWorkstationsAgentChat;
     private final DevWorkstationsAi devWorkstationsAi;
     private final DevWorkstationsAudit devWorkstationsAudit;
-    private final DevWorkstationsEgressAllowlists devWorkstationsEgressAllowlists;
     private final DevWorkstationsEgressFlows devWorkstationsEgressFlows;
     private final DevWorkstationsFiles devWorkstationsFiles;
     private final DevWorkstationsForgejo devWorkstationsForgejo;
@@ -260,6 +276,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final DevWorkstationsScmCredential devWorkstationsScmCredential;
     private final DevWorkstationsSkillRegistries devWorkstationsSkillRegistries;
     private final DomainVerifications domainVerifications;
+    private final Egress egress;
     private final FakerCreateSchema fakerCreateSchema;
     private final FakerCreateTable fakerCreateTable;
     private final FakerCreateTableStructured fakerCreateTableStructured;
@@ -272,6 +289,11 @@ public final class Hyperfluid implements AutoCloseable {
     private final FakerGetTable fakerGetTable;
     private final FakerGetTables fakerGetTables;
     private final FakerUpdateTable fakerUpdateTable;
+    private final FlinkArtifacts flinkArtifacts;
+    private final FlinkDeployments flinkDeployments;
+    private final FlinkJobs flinkJobs;
+    private final FlinkSavepoints flinkSavepoints;
+    private final FlinkSql flinkSql;
     private final ForgejoRunners forgejoRunners;
     private final GetDataContainer getDataContainer;
     private final GetInvitationAccess getInvitationAccess;
@@ -298,6 +320,12 @@ public final class Hyperfluid implements AutoCloseable {
     private final IdentityProviders identityProviders;
     private final ImageTrust imageTrust;
     private final Inventory inventory;
+    private final KafkaAccesses kafkaAccesses;
+    private final KafkaClients kafkaClients;
+    private final KafkaConsumerGroups kafkaConsumerGroups;
+    private final KafkaMessages kafkaMessages;
+    private final KafkaReplication kafkaReplication;
+    private final KafkaSchemas kafkaSchemas;
     private final KafkaServices kafkaServices;
     private final KafkaTopics kafkaTopics;
     private final ListIdentityProviders listIdentityProviders;
@@ -308,6 +336,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final ManagedPostgreSqLs managedPostgreSqLs;
     private final ManagedPostgreSqlUsers managedPostgreSqlUsers;
     private final ManagedPostgresqlBackups managedPostgresqlBackups;
+    private final ManagedPostgresqlIdentityLogin managedPostgresqlIdentityLogin;
     private final ManagedPostgresqlImports managedPostgresqlImports;
     private final Manifests manifests;
     private final ModelCatalog modelCatalog;
@@ -345,6 +374,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final ServiceLinks serviceLinks;
     private final Sftp sftp;
     private final SharedModels sharedModels;
+    private final StreamConnectors streamConnectors;
     private final SuperCatalogExposureHandlers superCatalogExposureHandlers;
     private final SuperCatalogHandlers superCatalogHandlers;
     private final SuperDataAccessHandlers superDataAccessHandlers;
@@ -354,8 +384,10 @@ public final class Hyperfluid implements AutoCloseable {
     private final SuperSearchHandlers superSearchHandlers;
     private final Support support;
     private final TableClassifications tableClassifications;
+    private final Tags tags;
     private final TerraformRegistry terraformRegistry;
     private final TokenUsage tokenUsage;
+    private final ToolServers toolServers;
     private final TrinoConnectors trinoConnectors;
     private final UnifiedCatalog unifiedCatalog;
     private final UpdateInvitationAccess updateInvitationAccess;
@@ -435,6 +467,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.aiAgents = new AiAgents(httpClient);
         this.airflowConnections = new AirflowConnections(httpClient);
         this.airflows = new Airflows(httpClient);
+        this.alertRuleTemplates = new AlertRuleTemplates(httpClient);
         this.alertRules = new AlertRules(httpClient);
         this.alertingMatrixBots = new AlertingMatrixBots(httpClient);
         this.alertingSettings = new AlertingSettings(httpClient);
@@ -474,7 +507,6 @@ public final class Hyperfluid implements AutoCloseable {
         this.devWorkstationsAgentChat = new DevWorkstationsAgentChat(httpClient);
         this.devWorkstationsAi = new DevWorkstationsAi(httpClient);
         this.devWorkstationsAudit = new DevWorkstationsAudit(httpClient);
-        this.devWorkstationsEgressAllowlists = new DevWorkstationsEgressAllowlists(httpClient);
         this.devWorkstationsEgressFlows = new DevWorkstationsEgressFlows(httpClient);
         this.devWorkstationsFiles = new DevWorkstationsFiles(httpClient);
         this.devWorkstationsForgejo = new DevWorkstationsForgejo(httpClient);
@@ -487,6 +519,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.devWorkstationsScmCredential = new DevWorkstationsScmCredential(httpClient);
         this.devWorkstationsSkillRegistries = new DevWorkstationsSkillRegistries(httpClient);
         this.domainVerifications = new DomainVerifications(httpClient);
+        this.egress = new Egress(httpClient);
         this.fakerCreateSchema = new FakerCreateSchema(httpClient);
         this.fakerCreateTable = new FakerCreateTable(httpClient);
         this.fakerCreateTableStructured = new FakerCreateTableStructured(httpClient);
@@ -499,6 +532,11 @@ public final class Hyperfluid implements AutoCloseable {
         this.fakerGetTable = new FakerGetTable(httpClient);
         this.fakerGetTables = new FakerGetTables(httpClient);
         this.fakerUpdateTable = new FakerUpdateTable(httpClient);
+        this.flinkArtifacts = new FlinkArtifacts(httpClient);
+        this.flinkDeployments = new FlinkDeployments(httpClient);
+        this.flinkJobs = new FlinkJobs(httpClient);
+        this.flinkSavepoints = new FlinkSavepoints(httpClient);
+        this.flinkSql = new FlinkSql(httpClient);
         this.forgejoRunners = new ForgejoRunners(httpClient);
         this.getDataContainer = new GetDataContainer(httpClient);
         this.getInvitationAccess = new GetInvitationAccess(httpClient);
@@ -525,6 +563,12 @@ public final class Hyperfluid implements AutoCloseable {
         this.identityProviders = new IdentityProviders(httpClient);
         this.imageTrust = new ImageTrust(httpClient);
         this.inventory = new Inventory(httpClient);
+        this.kafkaAccesses = new KafkaAccesses(httpClient);
+        this.kafkaClients = new KafkaClients(httpClient);
+        this.kafkaConsumerGroups = new KafkaConsumerGroups(httpClient);
+        this.kafkaMessages = new KafkaMessages(httpClient);
+        this.kafkaReplication = new KafkaReplication(httpClient);
+        this.kafkaSchemas = new KafkaSchemas(httpClient);
         this.kafkaServices = new KafkaServices(httpClient);
         this.kafkaTopics = new KafkaTopics(httpClient);
         this.listIdentityProviders = new ListIdentityProviders(httpClient);
@@ -535,6 +579,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.managedPostgreSqLs = new ManagedPostgreSqLs(httpClient);
         this.managedPostgreSqlUsers = new ManagedPostgreSqlUsers(httpClient);
         this.managedPostgresqlBackups = new ManagedPostgresqlBackups(httpClient);
+        this.managedPostgresqlIdentityLogin = new ManagedPostgresqlIdentityLogin(httpClient);
         this.managedPostgresqlImports = new ManagedPostgresqlImports(httpClient);
         this.manifests = new Manifests(httpClient);
         this.modelCatalog = new ModelCatalog(httpClient);
@@ -574,6 +619,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.serviceLinks = new ServiceLinks(httpClient);
         this.sftp = new Sftp(httpClient);
         this.sharedModels = new SharedModels(httpClient);
+        this.streamConnectors = new StreamConnectors(httpClient);
         this.superCatalogExposureHandlers = new SuperCatalogExposureHandlers(httpClient);
         this.superCatalogHandlers = new SuperCatalogHandlers(httpClient);
         this.superDataAccessHandlers = new SuperDataAccessHandlers(httpClient);
@@ -583,8 +629,10 @@ public final class Hyperfluid implements AutoCloseable {
         this.superSearchHandlers = new SuperSearchHandlers(httpClient);
         this.support = new Support(httpClient);
         this.tableClassifications = new TableClassifications(httpClient);
+        this.tags = new Tags(httpClient);
         this.terraformRegistry = new TerraformRegistry(httpClient);
         this.tokenUsage = new TokenUsage(httpClient);
+        this.toolServers = new ToolServers(httpClient);
         this.trinoConnectors = new TrinoConnectors(httpClient);
         this.unifiedCatalog = new UnifiedCatalog(httpClient);
         this.updateInvitationAccess = new UpdateInvitationAccess(httpClient);
@@ -706,6 +754,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public Airflows airflows() {
         return airflows;
+    }
+
+    /**
+     * The {@code alert_rule_templates} operations.
+     *
+     * @return the operations
+     */
+    public AlertRuleTemplates alertRuleTemplates() {
+        return alertRuleTemplates;
     }
 
     /**
@@ -1046,15 +1103,6 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
-     * The {@code dev_workstations_egress_allowlists} operations.
-     *
-     * @return the operations
-     */
-    public DevWorkstationsEgressAllowlists devWorkstationsEgressAllowlists() {
-        return devWorkstationsEgressAllowlists;
-    }
-
-    /**
      * The {@code dev_workstations_egress_flows} operations.
      *
      * @return the operations
@@ -1163,6 +1211,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code egress} operations.
+     *
+     * @return the operations
+     */
+    public Egress egress() {
+        return egress;
+    }
+
+    /**
      * The {@code faker_create_schema} operations.
      *
      * @return the operations
@@ -1268,6 +1325,51 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public FakerUpdateTable fakerUpdateTable() {
         return fakerUpdateTable;
+    }
+
+    /**
+     * The {@code flink_artifacts} operations.
+     *
+     * @return the operations
+     */
+    public FlinkArtifacts flinkArtifacts() {
+        return flinkArtifacts;
+    }
+
+    /**
+     * The {@code flink_deployments} operations.
+     *
+     * @return the operations
+     */
+    public FlinkDeployments flinkDeployments() {
+        return flinkDeployments;
+    }
+
+    /**
+     * The {@code flink_jobs} operations.
+     *
+     * @return the operations
+     */
+    public FlinkJobs flinkJobs() {
+        return flinkJobs;
+    }
+
+    /**
+     * The {@code flink_savepoints} operations.
+     *
+     * @return the operations
+     */
+    public FlinkSavepoints flinkSavepoints() {
+        return flinkSavepoints;
+    }
+
+    /**
+     * The {@code flink_sql} operations.
+     *
+     * @return the operations
+     */
+    public FlinkSql flinkSql() {
+        return flinkSql;
     }
 
     /**
@@ -1505,6 +1607,60 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code kafka_accesses} operations.
+     *
+     * @return the operations
+     */
+    public KafkaAccesses kafkaAccesses() {
+        return kafkaAccesses;
+    }
+
+    /**
+     * The {@code kafka_clients} operations.
+     *
+     * @return the operations
+     */
+    public KafkaClients kafkaClients() {
+        return kafkaClients;
+    }
+
+    /**
+     * The {@code kafka_consumer_groups} operations.
+     *
+     * @return the operations
+     */
+    public KafkaConsumerGroups kafkaConsumerGroups() {
+        return kafkaConsumerGroups;
+    }
+
+    /**
+     * The {@code kafka_messages} operations.
+     *
+     * @return the operations
+     */
+    public KafkaMessages kafkaMessages() {
+        return kafkaMessages;
+    }
+
+    /**
+     * The {@code kafka_replication} operations.
+     *
+     * @return the operations
+     */
+    public KafkaReplication kafkaReplication() {
+        return kafkaReplication;
+    }
+
+    /**
+     * The {@code kafka_schemas} operations.
+     *
+     * @return the operations
+     */
+    public KafkaSchemas kafkaSchemas() {
+        return kafkaSchemas;
+    }
+
+    /**
      * The {@code kafka_services} operations.
      *
      * @return the operations
@@ -1592,6 +1748,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public ManagedPostgresqlBackups managedPostgresqlBackups() {
         return managedPostgresqlBackups;
+    }
+
+    /**
+     * The {@code managed_postgresql_identity_login} operations.
+     *
+     * @return the operations
+     */
+    public ManagedPostgresqlIdentityLogin managedPostgresqlIdentityLogin() {
+        return managedPostgresqlIdentityLogin;
     }
 
     /**
@@ -1928,6 +2093,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code stream_connectors} operations.
+     *
+     * @return the operations
+     */
+    public StreamConnectors streamConnectors() {
+        return streamConnectors;
+    }
+
+    /**
      * The {@code super_catalog_exposure_handlers} operations.
      *
      * @return the operations
@@ -2009,6 +2183,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code tags} operations.
+     *
+     * @return the operations
+     */
+    public Tags tags() {
+        return tags;
+    }
+
+    /**
      * The {@code terraform_registry} operations.
      *
      * @return the operations
@@ -2024,6 +2207,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public TokenUsage tokenUsage() {
         return tokenUsage;
+    }
+
+    /**
+     * The {@code tool_servers} operations.
+     *
+     * @return the operations
+     */
+    public ToolServers toolServers() {
+        return toolServers;
     }
 
     /**
@@ -2226,6 +2418,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public Airflows.WithRawResponse airflows() {
             return airflows.withRawResponse();
+        }
+
+        /**
+         * The {@code alert_rule_templates} operations.
+         *
+         * @return the operations
+         */
+        public AlertRuleTemplates.WithRawResponse alertRuleTemplates() {
+            return alertRuleTemplates.withRawResponse();
         }
 
         /**
@@ -2568,15 +2769,6 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
-         * The {@code dev_workstations_egress_allowlists} operations.
-         *
-         * @return the operations
-         */
-        public DevWorkstationsEgressAllowlists.WithRawResponse devWorkstationsEgressAllowlists() {
-            return devWorkstationsEgressAllowlists.withRawResponse();
-        }
-
-        /**
          * The {@code dev_workstations_egress_flows} operations.
          *
          * @return the operations
@@ -2685,6 +2877,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code egress} operations.
+         *
+         * @return the operations
+         */
+        public Egress.WithRawResponse egress() {
+            return egress.withRawResponse();
+        }
+
+        /**
          * The {@code faker_create_schema} operations.
          *
          * @return the operations
@@ -2790,6 +2991,51 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public FakerUpdateTable.WithRawResponse fakerUpdateTable() {
             return fakerUpdateTable.withRawResponse();
+        }
+
+        /**
+         * The {@code flink_artifacts} operations.
+         *
+         * @return the operations
+         */
+        public FlinkArtifacts.WithRawResponse flinkArtifacts() {
+            return flinkArtifacts.withRawResponse();
+        }
+
+        /**
+         * The {@code flink_deployments} operations.
+         *
+         * @return the operations
+         */
+        public FlinkDeployments.WithRawResponse flinkDeployments() {
+            return flinkDeployments.withRawResponse();
+        }
+
+        /**
+         * The {@code flink_jobs} operations.
+         *
+         * @return the operations
+         */
+        public FlinkJobs.WithRawResponse flinkJobs() {
+            return flinkJobs.withRawResponse();
+        }
+
+        /**
+         * The {@code flink_savepoints} operations.
+         *
+         * @return the operations
+         */
+        public FlinkSavepoints.WithRawResponse flinkSavepoints() {
+            return flinkSavepoints.withRawResponse();
+        }
+
+        /**
+         * The {@code flink_sql} operations.
+         *
+         * @return the operations
+         */
+        public FlinkSql.WithRawResponse flinkSql() {
+            return flinkSql.withRawResponse();
         }
 
         /**
@@ -3028,6 +3274,60 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code kafka_accesses} operations.
+         *
+         * @return the operations
+         */
+        public KafkaAccesses.WithRawResponse kafkaAccesses() {
+            return kafkaAccesses.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_clients} operations.
+         *
+         * @return the operations
+         */
+        public KafkaClients.WithRawResponse kafkaClients() {
+            return kafkaClients.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_consumer_groups} operations.
+         *
+         * @return the operations
+         */
+        public KafkaConsumerGroups.WithRawResponse kafkaConsumerGroups() {
+            return kafkaConsumerGroups.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_messages} operations.
+         *
+         * @return the operations
+         */
+        public KafkaMessages.WithRawResponse kafkaMessages() {
+            return kafkaMessages.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_replication} operations.
+         *
+         * @return the operations
+         */
+        public KafkaReplication.WithRawResponse kafkaReplication() {
+            return kafkaReplication.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_schemas} operations.
+         *
+         * @return the operations
+         */
+        public KafkaSchemas.WithRawResponse kafkaSchemas() {
+            return kafkaSchemas.withRawResponse();
+        }
+
+        /**
          * The {@code kafka_services} operations.
          *
          * @return the operations
@@ -3115,6 +3415,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public ManagedPostgresqlBackups.WithRawResponse managedPostgresqlBackups() {
             return managedPostgresqlBackups.withRawResponse();
+        }
+
+        /**
+         * The {@code managed_postgresql_identity_login} operations.
+         *
+         * @return the operations
+         */
+        public ManagedPostgresqlIdentityLogin.WithRawResponse managedPostgresqlIdentityLogin() {
+            return managedPostgresqlIdentityLogin.withRawResponse();
         }
 
         /**
@@ -3453,6 +3762,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code stream_connectors} operations.
+         *
+         * @return the operations
+         */
+        public StreamConnectors.WithRawResponse streamConnectors() {
+            return streamConnectors.withRawResponse();
+        }
+
+        /**
          * The {@code super_catalog_exposure_handlers} operations.
          *
          * @return the operations
@@ -3534,6 +3852,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code tags} operations.
+         *
+         * @return the operations
+         */
+        public Tags.WithRawResponse tags() {
+            return tags.withRawResponse();
+        }
+
+        /**
          * The {@code terraform_registry} operations.
          *
          * @return the operations
@@ -3549,6 +3876,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public TokenUsage.WithRawResponse tokenUsage() {
             return tokenUsage.withRawResponse();
+        }
+
+        /**
+         * The {@code tool_servers} operations.
+         *
+         * @return the operations
+         */
+        public ToolServers.WithRawResponse toolServers() {
+            return toolServers.withRawResponse();
         }
 
         /**

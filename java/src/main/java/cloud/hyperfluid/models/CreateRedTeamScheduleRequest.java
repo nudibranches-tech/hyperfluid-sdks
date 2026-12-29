@@ -97,8 +97,7 @@ public final class CreateRedTeamScheduleRequest {
     }
 
     /**
-     * Agent invocations per run. Absent: the profile's default, resolved when each run is
-     * reconciled.
+     * Agent invocations per run. Absent: the profile's default.
      *
      * @return the value, empty when unset or null
      */
@@ -119,7 +118,7 @@ public final class CreateRedTeamScheduleRequest {
 
     /**
      * The model each run requests, one the <code>red_team_allowed_models</code> rule lists (checked
-     * now and at every fire). Absent: the platform default, resolved when each run is reconciled.
+     * now and at every fire). Absent: the platform default.
      *
      * @return the value, empty when unset or null
      */
@@ -230,8 +229,7 @@ public final class CreateRedTeamScheduleRequest {
         private Builder() {}
 
         /**
-         * Agent invocations per run. Absent: the profile's default, resolved when each run is
-         * reconciled.
+         * Agent invocations per run. Absent: the profile's default.
          *
          * @param budget the value, null to send an explicit {@code null}
          * @return this builder
@@ -256,8 +254,7 @@ public final class CreateRedTeamScheduleRequest {
 
         /**
          * The model each run requests, one the <code>red_team_allowed_models</code> rule lists
-         * (checked now and at every fire). Absent: the platform default, resolved when each run is
-         * reconciled.
+         * (checked now and at every fire). Absent: the platform default.
          *
          * @param model the value, null to send an explicit {@code null}
          * @return this builder

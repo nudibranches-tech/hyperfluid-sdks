@@ -148,7 +148,7 @@ public final class MatrixBotBody {
     }
 
     /**
-     * The bot's MXID, e.g. <code>&#64;bot-alerts:agent.dinum.tchap.gouv.fr</code>.
+     * The bot's MXID, e.g. <code>&#64;bot-alerts:agent.example.tchap.gouv.fr</code>.
      *
      * @return the value, never null
      */
@@ -310,7 +310,7 @@ public final class MatrixBotBody {
         }
 
         /**
-         * The bot's MXID, e.g. <code>&#64;bot-alerts:agent.dinum.tchap.gouv.fr</code>.
+         * The bot's MXID, e.g. <code>&#64;bot-alerts:agent.example.tchap.gouv.fr</code>.
          *
          * @param userId the value
          * @return this builder

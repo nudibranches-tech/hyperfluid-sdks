@@ -18,10 +18,10 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * An env var whose value is one fact about an <code>HFBucket</code> of the app's organization,
- * resolved by the operator at reconcile time (<code>valueFrom: {type: Bucket}</code>). The bucket
- * must exist in the organization and the caller must hold the bucket permissions the reference
- * amounts to (<code>bucket:read</code>, plus object read/write for the credential fields).
+ * An env var whose value is one fact about a bucket of the app's organization, resolved when the
+ * app is deployed (<code>valueFrom: {type: Bucket}</code>). The bucket must exist in the
+ * organization and the caller must hold the bucket permissions the reference amounts to (<code>
+ * bucket:read</code>, plus object read/write for the credential fields).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -76,7 +76,7 @@ public final class BucketRefInput {
     }
 
     /**
-     * <code>HFBucket</code> CR name in the organization namespace.
+     * Name of the bucket in the organization.
      *
      * @return the value, never null
      */
@@ -165,7 +165,7 @@ public final class BucketRefInput {
         private Builder() {}
 
         /**
-         * <code>HFBucket</code> CR name in the organization namespace.
+         * Name of the bucket in the organization.
          *
          * @param bucketName the value
          * @return this builder

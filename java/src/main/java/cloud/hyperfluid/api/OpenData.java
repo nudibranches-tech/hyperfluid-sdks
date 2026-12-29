@@ -106,10 +106,9 @@ public final class OpenData {
     }
 
     /**
-     * Triggers an opendata connector ingestion by creating a Pipeline CRD. The connector identified
-     * by <code>connector_slug</code> fetches data and writes a Parquet object to the per-org Ceph
-     * RGW bucket resolved from <code>data_container_id</code>. Requires org-editor role on the
-     * pipeline's org.
+     * Starts an open-data ingestion: the connector <code>connector_slug</code> fetches its data and
+     * writes a Parquet object to the bucket of <code>data_container_id</code>. Requires the
+     * org-editor role on the pipeline's organization.
      *
      * @param createConnectorIngestRequest the request body
      * @return the response body
@@ -120,10 +119,9 @@ public final class OpenData {
     }
 
     /**
-     * Triggers an opendata connector ingestion by creating a Pipeline CRD. The connector identified
-     * by <code>connector_slug</code> fetches data and writes a Parquet object to the per-org Ceph
-     * RGW bucket resolved from <code>data_container_id</code>. Requires org-editor role on the
-     * pipeline's org.
+     * Starts an open-data ingestion: the connector <code>connector_slug</code> fetches its data and
+     * writes a Parquet object to the bucket of <code>data_container_id</code>. Requires the
+     * org-editor role on the pipeline's organization.
      *
      * @param createConnectorIngestRequest the request body
      * @param requestOptions headers, timeout and retries of this call
@@ -198,10 +196,9 @@ public final class OpenData {
         }
 
         /**
-         * Triggers an opendata connector ingestion by creating a Pipeline CRD. The connector
-         * identified by <code>connector_slug</code> fetches data and writes a Parquet object to the
-         * per-org Ceph RGW bucket resolved from <code>data_container_id</code>. Requires org-editor
-         * role on the pipeline's org.
+         * Starts an open-data ingestion: the connector <code>connector_slug</code> fetches its data
+         * and writes a Parquet object to the bucket of <code>data_container_id</code>. Requires the
+         * org-editor role on the pipeline's organization.
          *
          * @param createConnectorIngestRequest the request body
          * @return the status, headers and body
@@ -212,10 +209,9 @@ public final class OpenData {
         }
 
         /**
-         * Triggers an opendata connector ingestion by creating a Pipeline CRD. The connector
-         * identified by <code>connector_slug</code> fetches data and writes a Parquet object to the
-         * per-org Ceph RGW bucket resolved from <code>data_container_id</code>. Requires org-editor
-         * role on the pipeline's org.
+         * Starts an open-data ingestion: the connector <code>connector_slug</code> fetches its data
+         * and writes a Parquet object to the bucket of <code>data_container_id</code>. Requires the
+         * org-editor role on the pipeline's organization.
          *
          * @param createConnectorIngestRequest the request body
          * @param requestOptions headers, timeout and retries of this call

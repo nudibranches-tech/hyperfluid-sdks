@@ -15,7 +15,7 @@ class SuperSearchHandlersTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"results\":[{\"record\":{\"key\":\"value\",\"count\":3,\"ratio\":0.5,\"flags\":[true,false],\"nested\":{\"ok\":true}},\"score\":-2.25,\"sources\":[\"sample\"]}],\"took_ms\":9007199254740993,\"total\":-9007199254740993}");
+                        "{\"results\":[{\"record\":{\"key\":\"value\",\"count\":3,\"ratio\":0.5,\"flags\":[true,false],\"nested\":{\"ok\":true}},\"score\":-2.25,\"sources\":[\"sample\"]}],\"took_ms\":-9007199254740993,\"total\":9007199254740993}");
         mock.client
                 .superSearchHandlers()
                 .searchDataDock(

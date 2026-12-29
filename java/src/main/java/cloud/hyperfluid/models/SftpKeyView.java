@@ -102,7 +102,7 @@ public final class SftpKeyView {
     }
 
     /**
-     * <code>SHA256:…</code>, what <code>ssh-keygen -lf</code> prints and what s0 matches.
+     * <code>SHA256:…</code>, what <code>ssh-keygen -lf</code> prints.
      *
      * @return the value, never null
      */
@@ -233,7 +233,7 @@ public final class SftpKeyView {
         }
 
         /**
-         * <code>SHA256:…</code>, what <code>ssh-keygen -lf</code> prints and what s0 matches.
+         * <code>SHA256:…</code>, what <code>ssh-keygen -lf</code> prints.
          *
          * @param fingerprint the value
          * @return this builder

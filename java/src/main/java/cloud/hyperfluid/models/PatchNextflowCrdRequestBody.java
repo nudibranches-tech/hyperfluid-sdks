@@ -26,24 +26,7 @@ import java.util.Optional;
  * </code> fields below are <code>Option&lt;Option&lt;T&gt;&gt;</code> (the <code>double_option
  * </code> deserializer distinguishes omitted / <code>null</code> / a value) and, like every other
  * <code>Option&lt;Struct&gt;</code> field in this crate, render in the generated OpenAPI as <code>
- * {"$ref": ..., "nullable": true}</code>. That shorthand is technically spec-invalid - OpenAPI 3.0
- * (via the JSON Reference rules it inherits) says a sibling key next to <code>$ref</code> is
- * IGNORED, so a strict reader treats these as non-nullable, always-required refs - but it is also
- * the only shape this crate's two client generators can BOTH consume: hey-api (the frontend) would
- * read a <code>oneOf: [$ref, {"type": "null"}]</code> correctly as <code>T | null</code>, but
- * progenitor (<code>hf_lib_console_api_external</code>, which <code>hf_bin_cli</code>/<code>hfctl
- * </code> depends on) hard-panics on it - <code>not yet implemented: invalid type: null</code> in
- * <code>progenitor-impl-0.11.2/src/to_schema.rs:560</code> - the moment a <code>oneOf</code>
- * contains a <code>{"type": "null"}</code> branch, regardless of source (utoipa's own native
- * derivation reaches the exact same shape with no <code>#[schema(...)]</code> override at all).
- * There is no existing crate precedent for a *working* clearable struct field either: the same
- * shorthand already covers ~150 other <code>Option&lt;Struct&gt;</code>/<code>Option&lt;Enum&gt;
- * </code> fields crate-wide (e.g. <code>PatchAirflowCrdRequestBody::egress</code>, <code>
- * PatchManagedPostgresqlCrdRequestBody::pitr</code>), none of which need an explicit clearing
- * <code>null</code>, so nobody has hit this conflict before. Left as the shorthand deliberately -
- * see the item-3 section of this round's handback for the two ways to actually unblock <code>null
- * </code>-clearing (upgrade/patch progenitor, or a boolean <code>clear_x</code> sibling field
- * instead of overloading <code>null</code>).
+ * {"$ref": ..., "nullable": true}</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -162,7 +145,7 @@ public final class PatchNextflowCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only, not stored in the CRD).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -217,7 +200,8 @@ public final class PatchNextflowCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only, not stored in the CRD). At most 20, each at most 64 characters.
+     * User-defined tags, under the platform tag rule: at most 20, each 1 to 64 bytes; the tags
+     * already stored are accepted as they are.
      *
      * @return the value, empty when unset or null
      */
@@ -375,7 +359,7 @@ public final class PatchNextflowCrdRequestBody {
         }
 
         /**
-         * Optional description (DB-only, not stored in the CRD).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -442,8 +426,8 @@ public final class PatchNextflowCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only, not stored in the CRD). At most 20, each at most 64
-         * characters.
+         * User-defined tags, under the platform tag rule: at most 20, each 1 to 64 bytes; the tags
+         * already stored are accepted as they are.
          *
          * @param tags the value, null to send an explicit {@code null}
          * @return this builder

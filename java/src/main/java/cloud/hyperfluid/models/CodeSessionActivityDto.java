@@ -22,6 +22,10 @@ public final class CodeSessionActivityDto implements ToQueryParam {
     public static final CodeSessionActivityDto WAITING =
             new CodeSessionActivityDto("waiting", Value.WAITING);
 
+    /** The value {@code "background"}. */
+    public static final CodeSessionActivityDto BACKGROUND =
+            new CodeSessionActivityDto("background", Value.BACKGROUND);
+
     /** The value {@code "idle"}. */
     public static final CodeSessionActivityDto IDLE =
             new CodeSessionActivityDto("idle", Value.IDLE);
@@ -30,6 +34,7 @@ public final class CodeSessionActivityDto implements ToQueryParam {
             Map.ofEntries(
                     Map.entry("working", WORKING),
                     Map.entry("waiting", WAITING),
+                    Map.entry("background", BACKGROUND),
                     Map.entry("idle", IDLE));
 
     private final String value;
@@ -122,6 +127,8 @@ public final class CodeSessionActivityDto implements ToQueryParam {
         WORKING,
         /** The {@code WAITING} constant. */
         WAITING,
+        /** The {@code BACKGROUND} constant. */
+        BACKGROUND,
         /** The {@code IDLE} constant. */
         IDLE
     }
@@ -132,6 +139,8 @@ public final class CodeSessionActivityDto implements ToQueryParam {
         WORKING,
         /** The {@code WAITING} constant. */
         WAITING,
+        /** The {@code BACKGROUND} constant. */
+        BACKGROUND,
         /** The {@code IDLE} constant. */
         IDLE,
         /** A value this version of the SDK does not know. */

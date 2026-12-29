@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What the operator last reported of an <code>HfVolume</code>'s phase, as the console serves it: a
- * closed list, so the generated TypeScript type is an exhaustive union. The operator's open phase
+ * What the platform last reported of an <code>HfVolume</code>'s phase, as the console serves it: a
+ * closed list, so the generated TypeScript type is an exhaustive union. The platform's open phase
  * enum folds a phase this build does not know into <code>Pending</code> before it reaches the wire.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link

@@ -112,7 +112,7 @@ public final class DecideStepConfig {
     /**
      * Per-model gateway URL <code>
      * &lt;gw&gt;/v1/organizations/&lt;org&gt;/(models|shared-models)/&lt;model&gt;</code>. The
-     * operator mints the pipeline's gateway key for it.
+     * platform mints the pipeline's gateway key for it.
      *
      * @return the value, never null
      */
@@ -238,7 +238,7 @@ public final class DecideStepConfig {
         /**
          * Per-model gateway URL <code>
          * &lt;gw&gt;/v1/organizations/&lt;org&gt;/(models|shared-models)/&lt;model&gt;</code>. The
-         * operator mints the pipeline's gateway key for it.
+         * platform mints the pipeline's gateway key for it.
          *
          * @param url the value
          * @return this builder

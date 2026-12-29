@@ -100,8 +100,7 @@ public final class UpdateIdentityProviderRequest {
     }
 
     /**
-     * Optional on update — when omitted or empty, the secret already stored in Keycloak is left
-     * untouched.
+     * Optional on update: when omitted or empty, the stored secret is left untouched.
      *
      * @return the value, empty when unset or null
      */
@@ -239,8 +238,7 @@ public final class UpdateIdentityProviderRequest {
         }
 
         /**
-         * Optional on update — when omitted or empty, the secret already stored in Keycloak is left
-         * untouched.
+         * Optional on update: when omitted or empty, the stored secret is left untouched.
          *
          * @param clientSecret the value, null to send an explicit {@code null}
          * @return this builder

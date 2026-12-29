@@ -62,10 +62,8 @@ public final class LlmCreditsBudgetsAsync {
     /**
      * Set a ceiling on one API key.
      *
-     * <p>Refused when it exceeds the organization's own ceiling for the same window: a key that
-     * could out-spend its organization would make the platform's ceiling a suggestion. A ceiling
-     * the platform set on the key is not the organization's to change: a higher one goes through an
-     * access request.
+     * <p>Refused when it exceeds the organization's own ceiling for the same window. A ceiling the
+     * platform set on the key is not changed here: a higher one goes through an access request.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param setKeyBudgetBody the request body
@@ -79,10 +77,8 @@ public final class LlmCreditsBudgetsAsync {
     /**
      * Set a ceiling on one API key.
      *
-     * <p>Refused when it exceeds the organization's own ceiling for the same window: a key that
-     * could out-spend its organization would make the platform's ceiling a suggestion. A ceiling
-     * the platform set on the key is not the organization's to change: a higher one goes through an
-     * access request.
+     * <p>Refused when it exceeds the organization's own ceiling for the same window. A ceiling the
+     * platform set on the key is not changed here: a higher one goes through an access request.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param setKeyBudgetBody the request body
@@ -99,8 +95,7 @@ public final class LlmCreditsBudgetsAsync {
     /**
      * Remove a ceiling.
      *
-     * <p>Only the organization's own rows: a platform-set ceiling bounds our exposure and is not
-     * the tenant's to delete.
+     * <p>Only a ceiling the organization set can be removed, not one the platform set.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param budgetId the {@code budget_id} path parameter
@@ -113,8 +108,7 @@ public final class LlmCreditsBudgetsAsync {
     /**
      * Remove a ceiling.
      *
-     * <p>Only the organization's own rows: a platform-set ceiling bounds our exposure and is not
-     * the tenant's to delete.
+     * <p>Only a ceiling the organization set can be removed, not one the platform set.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param budgetId the {@code budget_id} path parameter
@@ -156,10 +150,9 @@ public final class LlmCreditsBudgetsAsync {
         /**
          * Set a ceiling on one API key.
          *
-         * <p>Refused when it exceeds the organization's own ceiling for the same window: a key that
-         * could out-spend its organization would make the platform's ceiling a suggestion. A
-         * ceiling the platform set on the key is not the organization's to change: a higher one
-         * goes through an access request.
+         * <p>Refused when it exceeds the organization's own ceiling for the same window. A ceiling
+         * the platform set on the key is not changed here: a higher one goes through an access
+         * request.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param setKeyBudgetBody the request body
@@ -173,10 +166,9 @@ public final class LlmCreditsBudgetsAsync {
         /**
          * Set a ceiling on one API key.
          *
-         * <p>Refused when it exceeds the organization's own ceiling for the same window: a key that
-         * could out-spend its organization would make the platform's ceiling a suggestion. A
-         * ceiling the platform set on the key is not the organization's to change: a higher one
-         * goes through an access request.
+         * <p>Refused when it exceeds the organization's own ceiling for the same window. A ceiling
+         * the platform set on the key is not changed here: a higher one goes through an access
+         * request.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param setKeyBudgetBody the request body
@@ -194,8 +186,7 @@ public final class LlmCreditsBudgetsAsync {
         /**
          * Remove a ceiling.
          *
-         * <p>Only the organization's own rows: a platform-set ceiling bounds our exposure and is
-         * not the tenant's to delete.
+         * <p>Only a ceiling the organization set can be removed, not one the platform set.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param budgetId the {@code budget_id} path parameter
@@ -209,8 +200,7 @@ public final class LlmCreditsBudgetsAsync {
         /**
          * Remove a ceiling.
          *
-         * <p>Only the organization's own rows: a platform-set ceiling bounds our exposure and is
-         * not the tenant's to delete.
+         * <p>Only a ceiling the organization set can be removed, not one the platform set.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param budgetId the {@code budget_id} path parameter

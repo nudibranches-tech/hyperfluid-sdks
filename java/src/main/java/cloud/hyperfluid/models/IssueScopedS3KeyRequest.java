@@ -101,9 +101,7 @@ public final class IssueScopedS3KeyRequest {
 
     /**
      * The buckets (and, per bucket, optional prefixes within it) the key is confined to. At least
-     * one is required. Every bucket here is resolved under the SAME gateway target (see <code>
-     * issue_scoped_s3_key</code>'s doc comment) -- one zone, one Ceph tenant -- so they must all
-     * live in that one zone; the frontend enforces this by only offering same-zone buckets.
+     * one is required. Every bucket must be in the same storage zone.
      *
      * @return the value, never null
      */
@@ -226,10 +224,7 @@ public final class IssueScopedS3KeyRequest {
 
         /**
          * The buckets (and, per bucket, optional prefixes within it) the key is confined to. At
-         * least one is required. Every bucket here is resolved under the SAME gateway target (see
-         * <code>issue_scoped_s3_key</code>'s doc comment) -- one zone, one Ceph tenant -- so they
-         * must all live in that one zone; the frontend enforces this by only offering same-zone
-         * buckets.
+         * least one is required. Every bucket must be in the same storage zone.
          *
          * @param scopes the value
          * @return this builder

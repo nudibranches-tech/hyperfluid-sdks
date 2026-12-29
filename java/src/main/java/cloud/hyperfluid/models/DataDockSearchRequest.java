@@ -41,6 +41,10 @@ public final class DataDockSearchRequest {
     @JsonProperty("columns")
     private List<String> columns;
 
+    @JsonProperty("filters")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<DataDockSearchFilter>> filters = JsonField.missing();
+
     @JsonProperty("limit")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> limit = JsonField.missing();
@@ -69,6 +73,7 @@ public final class DataDockSearchRequest {
     private DataDockSearchRequest(Builder builder) {
         this.catalog = builder.catalog;
         this.columns = Utils.copyList(builder.columns);
+        this.filters = builder.filters.map(Utils::copyList);
         this.limit = builder.limit;
         this.maxBytes = builder.maxBytes;
         this.query = builder.query;
@@ -96,6 +101,7 @@ public final class DataDockSearchRequest {
         Builder builder = new Builder();
         builder.catalog = catalog;
         builder.columns = Utils.mutableList(columns);
+        builder.filters = filters.map(Utils::mutableList);
         builder.limit = limit;
         builder.maxBytes = maxBytes;
         builder.query = query;
@@ -125,6 +131,15 @@ public final class DataDockSearchRequest {
     }
 
     /**
+     * Optional conditions on columns of the table, at most 20. A result meets all of them.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<DataDockSearchFilter>> filters() {
+        return filters.asOptional();
+    }
+
+    /**
      * Final number of results (default 20, max 100).
      *
      * @return the value, empty when unset or null
@@ -137,13 +152,6 @@ public final class DataDockSearchRequest {
      * Optional byte budget for the returned records. Whole records are dropped from the tail of the
      * ranking until the set fits, while <code>total</code> keeps reporting how many matched — so a
      * caller can tell a bounded set from an exhausted one.
-     *
-     * <p>Why a byte budget as well as <code>limit</code>: rows have no fixed size, so a count
-     * cannot express "fit in what I can read". A dozen hits are a few kilobytes on a corpus of
-     * notes and 60 KB on a corpus of PDFs. The budget belongs to the consumer — how much context it
-     * has — rather than to the data (#3234).
-     *
-     * <p>Omit it for the previous behaviour: unbounded, however large the documents are.
      *
      * @return the value, empty when unset or null
      */
@@ -163,7 +171,7 @@ public final class DataDockSearchRequest {
     /**
      * Columns each returned record carries; defaults to <code>columns</code>. List what a reader
      * needs beside the searched text, such as a document name or an id. A row's <code>rls_labels
-     * </code> are never returned (#3788).
+     * </code> are never returned.
      *
      * @return the value, empty when unset or null
      */
@@ -219,6 +227,7 @@ public final class DataDockSearchRequest {
         DataDockSearchRequest that = (DataDockSearchRequest) o;
         return Objects.equals(catalog, that.catalog)
                 && Objects.equals(columns, that.columns)
+                && Objects.equals(filters, that.filters)
                 && Objects.equals(limit, that.limit)
                 && Objects.equals(maxBytes, that.maxBytes)
                 && Objects.equals(query, that.query)
@@ -233,6 +242,7 @@ public final class DataDockSearchRequest {
         return Objects.hash(
                 catalog,
                 columns,
+                filters,
                 limit,
                 maxBytes,
                 query,
@@ -249,6 +259,8 @@ public final class DataDockSearchRequest {
                 + catalog
                 + ", columns="
                 + columns
+                + ", filters="
+                + filters
                 + ", limit="
                 + limit
                 + ", maxBytes="
@@ -270,6 +282,7 @@ public final class DataDockSearchRequest {
     public static final class Builder {
         private String catalog;
         private List<String> columns;
+        private JsonField<List<DataDockSearchFilter>> filters = JsonField.missing();
         private JsonField<Integer> limit = JsonField.missing();
         private JsonField<Long> maxBytes = JsonField.missing();
         private String query;
@@ -317,6 +330,33 @@ public final class DataDockSearchRequest {
         }
 
         /**
+         * Optional conditions on columns of the table, at most 20. A result meets all of them.
+         *
+         * @param filters the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder filters(List<DataDockSearchFilter> filters) {
+            this.filters = JsonField.ofNullable(Utils.mutableList(filters));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code filters}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addFiltersItem(DataDockSearchFilter item) {
+            List<DataDockSearchFilter> items = this.filters.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.filters = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
+
+        /**
          * Final number of results (default 20, max 100).
          *
          * @param limit the value, null to send an explicit {@code null}
@@ -331,13 +371,6 @@ public final class DataDockSearchRequest {
          * Optional byte budget for the returned records. Whole records are dropped from the tail of
          * the ranking until the set fits, while <code>total</code> keeps reporting how many matched
          * — so a caller can tell a bounded set from an exhausted one.
-         *
-         * <p>Why a byte budget as well as <code>limit</code>: rows have no fixed size, so a count
-         * cannot express "fit in what I can read". A dozen hits are a few kilobytes on a corpus of
-         * notes and 60 KB on a corpus of PDFs. The budget belongs to the consumer — how much
-         * context it has — rather than to the data (#3234).
-         *
-         * <p>Omit it for the previous behaviour: unbounded, however large the documents are.
          *
          * @param maxBytes the value, null to send an explicit {@code null}
          * @return this builder
@@ -361,7 +394,7 @@ public final class DataDockSearchRequest {
         /**
          * Columns each returned record carries; defaults to <code>columns</code>. List what a
          * reader needs beside the searched text, such as a document name or an id. A row's <code>
-         * rls_labels</code> are never returned (#3788).
+         * rls_labels</code> are never returned.
          *
          * @param returnColumns the value, null to send an explicit {@code null}
          * @return this builder

@@ -8,6 +8,7 @@ import cloud.hyperfluid.api.AgentVerdictsAsync;
 import cloud.hyperfluid.api.AiAgentsAsync;
 import cloud.hyperfluid.api.AirflowConnectionsAsync;
 import cloud.hyperfluid.api.AirflowsAsync;
+import cloud.hyperfluid.api.AlertRuleTemplatesAsync;
 import cloud.hyperfluid.api.AlertRulesAsync;
 import cloud.hyperfluid.api.AlertingMatrixBotsAsync;
 import cloud.hyperfluid.api.AlertingSettingsAsync;
@@ -45,7 +46,6 @@ import cloud.hyperfluid.api.DevWorkstationsAgentChatAsync;
 import cloud.hyperfluid.api.DevWorkstationsAiAsync;
 import cloud.hyperfluid.api.DevWorkstationsAsync;
 import cloud.hyperfluid.api.DevWorkstationsAuditAsync;
-import cloud.hyperfluid.api.DevWorkstationsEgressAllowlistsAsync;
 import cloud.hyperfluid.api.DevWorkstationsEgressFlowsAsync;
 import cloud.hyperfluid.api.DevWorkstationsFilesAsync;
 import cloud.hyperfluid.api.DevWorkstationsForgejoAsync;
@@ -58,6 +58,7 @@ import cloud.hyperfluid.api.DevWorkstationsScmAsync;
 import cloud.hyperfluid.api.DevWorkstationsScmCredentialAsync;
 import cloud.hyperfluid.api.DevWorkstationsSkillRegistriesAsync;
 import cloud.hyperfluid.api.DomainVerificationsAsync;
+import cloud.hyperfluid.api.EgressAsync;
 import cloud.hyperfluid.api.FakerCreateSchemaAsync;
 import cloud.hyperfluid.api.FakerCreateTableAsync;
 import cloud.hyperfluid.api.FakerCreateTableStructuredAsync;
@@ -70,6 +71,11 @@ import cloud.hyperfluid.api.FakerGetSchemasAsync;
 import cloud.hyperfluid.api.FakerGetTableAsync;
 import cloud.hyperfluid.api.FakerGetTablesAsync;
 import cloud.hyperfluid.api.FakerUpdateTableAsync;
+import cloud.hyperfluid.api.FlinkArtifactsAsync;
+import cloud.hyperfluid.api.FlinkDeploymentsAsync;
+import cloud.hyperfluid.api.FlinkJobsAsync;
+import cloud.hyperfluid.api.FlinkSavepointsAsync;
+import cloud.hyperfluid.api.FlinkSqlAsync;
 import cloud.hyperfluid.api.ForgejoRunnersAsync;
 import cloud.hyperfluid.api.GetDataContainerAsync;
 import cloud.hyperfluid.api.GetInvitationAccessAsync;
@@ -96,6 +102,12 @@ import cloud.hyperfluid.api.IcebergOptimizeAsync;
 import cloud.hyperfluid.api.IdentityProvidersAsync;
 import cloud.hyperfluid.api.ImageTrustAsync;
 import cloud.hyperfluid.api.InventoryAsync;
+import cloud.hyperfluid.api.KafkaAccessesAsync;
+import cloud.hyperfluid.api.KafkaClientsAsync;
+import cloud.hyperfluid.api.KafkaConsumerGroupsAsync;
+import cloud.hyperfluid.api.KafkaMessagesAsync;
+import cloud.hyperfluid.api.KafkaReplicationAsync;
+import cloud.hyperfluid.api.KafkaSchemasAsync;
 import cloud.hyperfluid.api.KafkaServicesAsync;
 import cloud.hyperfluid.api.KafkaTopicsAsync;
 import cloud.hyperfluid.api.ListIdentityProvidersAsync;
@@ -106,6 +118,7 @@ import cloud.hyperfluid.api.LogInvestigationsAsync;
 import cloud.hyperfluid.api.ManagedPostgreSqLsAsync;
 import cloud.hyperfluid.api.ManagedPostgreSqlUsersAsync;
 import cloud.hyperfluid.api.ManagedPostgresqlBackupsAsync;
+import cloud.hyperfluid.api.ManagedPostgresqlIdentityLoginAsync;
 import cloud.hyperfluid.api.ManagedPostgresqlImportsAsync;
 import cloud.hyperfluid.api.ManifestsAsync;
 import cloud.hyperfluid.api.ModelCatalogAsync;
@@ -143,6 +156,7 @@ import cloud.hyperfluid.api.ServiceAccountsAsync;
 import cloud.hyperfluid.api.ServiceLinksAsync;
 import cloud.hyperfluid.api.SftpAsync;
 import cloud.hyperfluid.api.SharedModelsAsync;
+import cloud.hyperfluid.api.StreamConnectorsAsync;
 import cloud.hyperfluid.api.SuperCatalogExposureHandlersAsync;
 import cloud.hyperfluid.api.SuperCatalogHandlersAsync;
 import cloud.hyperfluid.api.SuperDataAccessHandlersAsync;
@@ -152,8 +166,10 @@ import cloud.hyperfluid.api.SuperResourceGroupsHandlersAsync;
 import cloud.hyperfluid.api.SuperSearchHandlersAsync;
 import cloud.hyperfluid.api.SupportAsync;
 import cloud.hyperfluid.api.TableClassificationsAsync;
+import cloud.hyperfluid.api.TagsAsync;
 import cloud.hyperfluid.api.TerraformRegistryAsync;
 import cloud.hyperfluid.api.TokenUsageAsync;
+import cloud.hyperfluid.api.ToolServersAsync;
 import cloud.hyperfluid.api.TrinoConnectorsAsync;
 import cloud.hyperfluid.api.UnifiedCatalogAsync;
 import cloud.hyperfluid.api.UpdateInvitationAccessAsync;
@@ -185,6 +201,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final AiAgentsAsync aiAgents;
     private final AirflowConnectionsAsync airflowConnections;
     private final AirflowsAsync airflows;
+    private final AlertRuleTemplatesAsync alertRuleTemplates;
     private final AlertRulesAsync alertRules;
     private final AlertingMatrixBotsAsync alertingMatrixBots;
     private final AlertingSettingsAsync alertingSettings;
@@ -224,7 +241,6 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final DevWorkstationsAgentChatAsync devWorkstationsAgentChat;
     private final DevWorkstationsAiAsync devWorkstationsAi;
     private final DevWorkstationsAuditAsync devWorkstationsAudit;
-    private final DevWorkstationsEgressAllowlistsAsync devWorkstationsEgressAllowlists;
     private final DevWorkstationsEgressFlowsAsync devWorkstationsEgressFlows;
     private final DevWorkstationsFilesAsync devWorkstationsFiles;
     private final DevWorkstationsForgejoAsync devWorkstationsForgejo;
@@ -237,6 +253,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final DevWorkstationsScmCredentialAsync devWorkstationsScmCredential;
     private final DevWorkstationsSkillRegistriesAsync devWorkstationsSkillRegistries;
     private final DomainVerificationsAsync domainVerifications;
+    private final EgressAsync egress;
     private final FakerCreateSchemaAsync fakerCreateSchema;
     private final FakerCreateTableAsync fakerCreateTable;
     private final FakerCreateTableStructuredAsync fakerCreateTableStructured;
@@ -249,6 +266,11 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final FakerGetTableAsync fakerGetTable;
     private final FakerGetTablesAsync fakerGetTables;
     private final FakerUpdateTableAsync fakerUpdateTable;
+    private final FlinkArtifactsAsync flinkArtifacts;
+    private final FlinkDeploymentsAsync flinkDeployments;
+    private final FlinkJobsAsync flinkJobs;
+    private final FlinkSavepointsAsync flinkSavepoints;
+    private final FlinkSqlAsync flinkSql;
     private final ForgejoRunnersAsync forgejoRunners;
     private final GetDataContainerAsync getDataContainer;
     private final GetInvitationAccessAsync getInvitationAccess;
@@ -275,6 +297,12 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final IdentityProvidersAsync identityProviders;
     private final ImageTrustAsync imageTrust;
     private final InventoryAsync inventory;
+    private final KafkaAccessesAsync kafkaAccesses;
+    private final KafkaClientsAsync kafkaClients;
+    private final KafkaConsumerGroupsAsync kafkaConsumerGroups;
+    private final KafkaMessagesAsync kafkaMessages;
+    private final KafkaReplicationAsync kafkaReplication;
+    private final KafkaSchemasAsync kafkaSchemas;
     private final KafkaServicesAsync kafkaServices;
     private final KafkaTopicsAsync kafkaTopics;
     private final ListIdentityProvidersAsync listIdentityProviders;
@@ -285,6 +313,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final ManagedPostgreSqLsAsync managedPostgreSqLs;
     private final ManagedPostgreSqlUsersAsync managedPostgreSqlUsers;
     private final ManagedPostgresqlBackupsAsync managedPostgresqlBackups;
+    private final ManagedPostgresqlIdentityLoginAsync managedPostgresqlIdentityLogin;
     private final ManagedPostgresqlImportsAsync managedPostgresqlImports;
     private final ManifestsAsync manifests;
     private final ModelCatalogAsync modelCatalog;
@@ -323,6 +352,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final ServiceLinksAsync serviceLinks;
     private final SftpAsync sftp;
     private final SharedModelsAsync sharedModels;
+    private final StreamConnectorsAsync streamConnectors;
     private final SuperCatalogExposureHandlersAsync superCatalogExposureHandlers;
     private final SuperCatalogHandlersAsync superCatalogHandlers;
     private final SuperDataAccessHandlersAsync superDataAccessHandlers;
@@ -332,8 +362,10 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final SuperSearchHandlersAsync superSearchHandlers;
     private final SupportAsync support;
     private final TableClassificationsAsync tableClassifications;
+    private final TagsAsync tags;
     private final TerraformRegistryAsync terraformRegistry;
     private final TokenUsageAsync tokenUsage;
+    private final ToolServersAsync toolServers;
     private final TrinoConnectorsAsync trinoConnectors;
     private final UnifiedCatalogAsync unifiedCatalog;
     private final UpdateInvitationAccessAsync updateInvitationAccess;
@@ -359,6 +391,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.aiAgents = new AiAgentsAsync(sync.aiAgents());
         this.airflowConnections = new AirflowConnectionsAsync(sync.airflowConnections());
         this.airflows = new AirflowsAsync(sync.airflows());
+        this.alertRuleTemplates = new AlertRuleTemplatesAsync(sync.alertRuleTemplates());
         this.alertRules = new AlertRulesAsync(sync.alertRules());
         this.alertingMatrixBots = new AlertingMatrixBotsAsync(sync.alertingMatrixBots());
         this.alertingSettings = new AlertingSettingsAsync(sync.alertingSettings());
@@ -402,8 +435,6 @@ public final class HyperfluidAsync implements AutoCloseable {
                 new DevWorkstationsAgentChatAsync(sync.devWorkstationsAgentChat());
         this.devWorkstationsAi = new DevWorkstationsAiAsync(sync.devWorkstationsAi());
         this.devWorkstationsAudit = new DevWorkstationsAuditAsync(sync.devWorkstationsAudit());
-        this.devWorkstationsEgressAllowlists =
-                new DevWorkstationsEgressAllowlistsAsync(sync.devWorkstationsEgressAllowlists());
         this.devWorkstationsEgressFlows =
                 new DevWorkstationsEgressFlowsAsync(sync.devWorkstationsEgressFlows());
         this.devWorkstationsFiles = new DevWorkstationsFilesAsync(sync.devWorkstationsFiles());
@@ -424,6 +455,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.devWorkstationsSkillRegistries =
                 new DevWorkstationsSkillRegistriesAsync(sync.devWorkstationsSkillRegistries());
         this.domainVerifications = new DomainVerificationsAsync(sync.domainVerifications());
+        this.egress = new EgressAsync(sync.egress());
         this.fakerCreateSchema = new FakerCreateSchemaAsync(sync.fakerCreateSchema());
         this.fakerCreateTable = new FakerCreateTableAsync(sync.fakerCreateTable());
         this.fakerCreateTableStructured =
@@ -439,6 +471,11 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.fakerGetTable = new FakerGetTableAsync(sync.fakerGetTable());
         this.fakerGetTables = new FakerGetTablesAsync(sync.fakerGetTables());
         this.fakerUpdateTable = new FakerUpdateTableAsync(sync.fakerUpdateTable());
+        this.flinkArtifacts = new FlinkArtifactsAsync(sync.flinkArtifacts());
+        this.flinkDeployments = new FlinkDeploymentsAsync(sync.flinkDeployments());
+        this.flinkJobs = new FlinkJobsAsync(sync.flinkJobs());
+        this.flinkSavepoints = new FlinkSavepointsAsync(sync.flinkSavepoints());
+        this.flinkSql = new FlinkSqlAsync(sync.flinkSql());
         this.forgejoRunners = new ForgejoRunnersAsync(sync.forgejoRunners());
         this.getDataContainer = new GetDataContainerAsync(sync.getDataContainer());
         this.getInvitationAccess = new GetInvitationAccessAsync(sync.getInvitationAccess());
@@ -469,6 +506,12 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.identityProviders = new IdentityProvidersAsync(sync.identityProviders());
         this.imageTrust = new ImageTrustAsync(sync.imageTrust());
         this.inventory = new InventoryAsync(sync.inventory());
+        this.kafkaAccesses = new KafkaAccessesAsync(sync.kafkaAccesses());
+        this.kafkaClients = new KafkaClientsAsync(sync.kafkaClients());
+        this.kafkaConsumerGroups = new KafkaConsumerGroupsAsync(sync.kafkaConsumerGroups());
+        this.kafkaMessages = new KafkaMessagesAsync(sync.kafkaMessages());
+        this.kafkaReplication = new KafkaReplicationAsync(sync.kafkaReplication());
+        this.kafkaSchemas = new KafkaSchemasAsync(sync.kafkaSchemas());
         this.kafkaServices = new KafkaServicesAsync(sync.kafkaServices());
         this.kafkaTopics = new KafkaTopicsAsync(sync.kafkaTopics());
         this.listIdentityProviders = new ListIdentityProvidersAsync(sync.listIdentityProviders());
@@ -481,6 +524,8 @@ public final class HyperfluidAsync implements AutoCloseable {
                 new ManagedPostgreSqlUsersAsync(sync.managedPostgreSqlUsers());
         this.managedPostgresqlBackups =
                 new ManagedPostgresqlBackupsAsync(sync.managedPostgresqlBackups());
+        this.managedPostgresqlIdentityLogin =
+                new ManagedPostgresqlIdentityLoginAsync(sync.managedPostgresqlIdentityLogin());
         this.managedPostgresqlImports =
                 new ManagedPostgresqlImportsAsync(sync.managedPostgresqlImports());
         this.manifests = new ManifestsAsync(sync.manifests());
@@ -523,6 +568,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.serviceLinks = new ServiceLinksAsync(sync.serviceLinks());
         this.sftp = new SftpAsync(sync.sftp());
         this.sharedModels = new SharedModelsAsync(sync.sharedModels());
+        this.streamConnectors = new StreamConnectorsAsync(sync.streamConnectors());
         this.superCatalogExposureHandlers =
                 new SuperCatalogExposureHandlersAsync(sync.superCatalogExposureHandlers());
         this.superCatalogHandlers = new SuperCatalogHandlersAsync(sync.superCatalogHandlers());
@@ -537,8 +583,10 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.superSearchHandlers = new SuperSearchHandlersAsync(sync.superSearchHandlers());
         this.support = new SupportAsync(sync.support());
         this.tableClassifications = new TableClassificationsAsync(sync.tableClassifications());
+        this.tags = new TagsAsync(sync.tags());
         this.terraformRegistry = new TerraformRegistryAsync(sync.terraformRegistry());
         this.tokenUsage = new TokenUsageAsync(sync.tokenUsage());
+        this.toolServers = new ToolServersAsync(sync.toolServers());
         this.trinoConnectors = new TrinoConnectorsAsync(sync.trinoConnectors());
         this.unifiedCatalog = new UnifiedCatalogAsync(sync.unifiedCatalog());
         this.updateInvitationAccess =
@@ -637,6 +685,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public AirflowsAsync airflows() {
         return airflows;
+    }
+
+    /**
+     * The {@code alert_rule_templates} operations.
+     *
+     * @return the operations
+     */
+    public AlertRuleTemplatesAsync alertRuleTemplates() {
+        return alertRuleTemplates;
     }
 
     /**
@@ -977,15 +1034,6 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
-     * The {@code dev_workstations_egress_allowlists} operations.
-     *
-     * @return the operations
-     */
-    public DevWorkstationsEgressAllowlistsAsync devWorkstationsEgressAllowlists() {
-        return devWorkstationsEgressAllowlists;
-    }
-
-    /**
      * The {@code dev_workstations_egress_flows} operations.
      *
      * @return the operations
@@ -1094,6 +1142,15 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code egress} operations.
+     *
+     * @return the operations
+     */
+    public EgressAsync egress() {
+        return egress;
+    }
+
+    /**
      * The {@code faker_create_schema} operations.
      *
      * @return the operations
@@ -1199,6 +1256,51 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public FakerUpdateTableAsync fakerUpdateTable() {
         return fakerUpdateTable;
+    }
+
+    /**
+     * The {@code flink_artifacts} operations.
+     *
+     * @return the operations
+     */
+    public FlinkArtifactsAsync flinkArtifacts() {
+        return flinkArtifacts;
+    }
+
+    /**
+     * The {@code flink_deployments} operations.
+     *
+     * @return the operations
+     */
+    public FlinkDeploymentsAsync flinkDeployments() {
+        return flinkDeployments;
+    }
+
+    /**
+     * The {@code flink_jobs} operations.
+     *
+     * @return the operations
+     */
+    public FlinkJobsAsync flinkJobs() {
+        return flinkJobs;
+    }
+
+    /**
+     * The {@code flink_savepoints} operations.
+     *
+     * @return the operations
+     */
+    public FlinkSavepointsAsync flinkSavepoints() {
+        return flinkSavepoints;
+    }
+
+    /**
+     * The {@code flink_sql} operations.
+     *
+     * @return the operations
+     */
+    public FlinkSqlAsync flinkSql() {
+        return flinkSql;
     }
 
     /**
@@ -1436,6 +1538,60 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code kafka_accesses} operations.
+     *
+     * @return the operations
+     */
+    public KafkaAccessesAsync kafkaAccesses() {
+        return kafkaAccesses;
+    }
+
+    /**
+     * The {@code kafka_clients} operations.
+     *
+     * @return the operations
+     */
+    public KafkaClientsAsync kafkaClients() {
+        return kafkaClients;
+    }
+
+    /**
+     * The {@code kafka_consumer_groups} operations.
+     *
+     * @return the operations
+     */
+    public KafkaConsumerGroupsAsync kafkaConsumerGroups() {
+        return kafkaConsumerGroups;
+    }
+
+    /**
+     * The {@code kafka_messages} operations.
+     *
+     * @return the operations
+     */
+    public KafkaMessagesAsync kafkaMessages() {
+        return kafkaMessages;
+    }
+
+    /**
+     * The {@code kafka_replication} operations.
+     *
+     * @return the operations
+     */
+    public KafkaReplicationAsync kafkaReplication() {
+        return kafkaReplication;
+    }
+
+    /**
+     * The {@code kafka_schemas} operations.
+     *
+     * @return the operations
+     */
+    public KafkaSchemasAsync kafkaSchemas() {
+        return kafkaSchemas;
+    }
+
+    /**
      * The {@code kafka_services} operations.
      *
      * @return the operations
@@ -1523,6 +1679,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public ManagedPostgresqlBackupsAsync managedPostgresqlBackups() {
         return managedPostgresqlBackups;
+    }
+
+    /**
+     * The {@code managed_postgresql_identity_login} operations.
+     *
+     * @return the operations
+     */
+    public ManagedPostgresqlIdentityLoginAsync managedPostgresqlIdentityLogin() {
+        return managedPostgresqlIdentityLogin;
     }
 
     /**
@@ -1859,6 +2024,15 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code stream_connectors} operations.
+     *
+     * @return the operations
+     */
+    public StreamConnectorsAsync streamConnectors() {
+        return streamConnectors;
+    }
+
+    /**
      * The {@code super_catalog_exposure_handlers} operations.
      *
      * @return the operations
@@ -1940,6 +2114,15 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code tags} operations.
+     *
+     * @return the operations
+     */
+    public TagsAsync tags() {
+        return tags;
+    }
+
+    /**
      * The {@code terraform_registry} operations.
      *
      * @return the operations
@@ -1955,6 +2138,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public TokenUsageAsync tokenUsage() {
         return tokenUsage;
+    }
+
+    /**
+     * The {@code tool_servers} operations.
+     *
+     * @return the operations
+     */
+    public ToolServersAsync toolServers() {
+        return toolServers;
     }
 
     /**
@@ -2163,6 +2355,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public AirflowsAsync.WithRawResponse airflows() {
             return airflows.withRawResponse();
+        }
+
+        /**
+         * The {@code alert_rule_templates} operations.
+         *
+         * @return the operations
+         */
+        public AlertRuleTemplatesAsync.WithRawResponse alertRuleTemplates() {
+            return alertRuleTemplates.withRawResponse();
         }
 
         /**
@@ -2505,16 +2706,6 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
-         * The {@code dev_workstations_egress_allowlists} operations.
-         *
-         * @return the operations
-         */
-        public DevWorkstationsEgressAllowlistsAsync.WithRawResponse
-                devWorkstationsEgressAllowlists() {
-            return devWorkstationsEgressAllowlists.withRawResponse();
-        }
-
-        /**
          * The {@code dev_workstations_egress_flows} operations.
          *
          * @return the operations
@@ -2624,6 +2815,15 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code egress} operations.
+         *
+         * @return the operations
+         */
+        public EgressAsync.WithRawResponse egress() {
+            return egress.withRawResponse();
+        }
+
+        /**
          * The {@code faker_create_schema} operations.
          *
          * @return the operations
@@ -2729,6 +2929,51 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public FakerUpdateTableAsync.WithRawResponse fakerUpdateTable() {
             return fakerUpdateTable.withRawResponse();
+        }
+
+        /**
+         * The {@code flink_artifacts} operations.
+         *
+         * @return the operations
+         */
+        public FlinkArtifactsAsync.WithRawResponse flinkArtifacts() {
+            return flinkArtifacts.withRawResponse();
+        }
+
+        /**
+         * The {@code flink_deployments} operations.
+         *
+         * @return the operations
+         */
+        public FlinkDeploymentsAsync.WithRawResponse flinkDeployments() {
+            return flinkDeployments.withRawResponse();
+        }
+
+        /**
+         * The {@code flink_jobs} operations.
+         *
+         * @return the operations
+         */
+        public FlinkJobsAsync.WithRawResponse flinkJobs() {
+            return flinkJobs.withRawResponse();
+        }
+
+        /**
+         * The {@code flink_savepoints} operations.
+         *
+         * @return the operations
+         */
+        public FlinkSavepointsAsync.WithRawResponse flinkSavepoints() {
+            return flinkSavepoints.withRawResponse();
+        }
+
+        /**
+         * The {@code flink_sql} operations.
+         *
+         * @return the operations
+         */
+        public FlinkSqlAsync.WithRawResponse flinkSql() {
+            return flinkSql.withRawResponse();
         }
 
         /**
@@ -2968,6 +3213,60 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code kafka_accesses} operations.
+         *
+         * @return the operations
+         */
+        public KafkaAccessesAsync.WithRawResponse kafkaAccesses() {
+            return kafkaAccesses.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_clients} operations.
+         *
+         * @return the operations
+         */
+        public KafkaClientsAsync.WithRawResponse kafkaClients() {
+            return kafkaClients.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_consumer_groups} operations.
+         *
+         * @return the operations
+         */
+        public KafkaConsumerGroupsAsync.WithRawResponse kafkaConsumerGroups() {
+            return kafkaConsumerGroups.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_messages} operations.
+         *
+         * @return the operations
+         */
+        public KafkaMessagesAsync.WithRawResponse kafkaMessages() {
+            return kafkaMessages.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_replication} operations.
+         *
+         * @return the operations
+         */
+        public KafkaReplicationAsync.WithRawResponse kafkaReplication() {
+            return kafkaReplication.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_schemas} operations.
+         *
+         * @return the operations
+         */
+        public KafkaSchemasAsync.WithRawResponse kafkaSchemas() {
+            return kafkaSchemas.withRawResponse();
+        }
+
+        /**
          * The {@code kafka_services} operations.
          *
          * @return the operations
@@ -3055,6 +3354,16 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public ManagedPostgresqlBackupsAsync.WithRawResponse managedPostgresqlBackups() {
             return managedPostgresqlBackups.withRawResponse();
+        }
+
+        /**
+         * The {@code managed_postgresql_identity_login} operations.
+         *
+         * @return the operations
+         */
+        public ManagedPostgresqlIdentityLoginAsync.WithRawResponse
+                managedPostgresqlIdentityLogin() {
+            return managedPostgresqlIdentityLogin.withRawResponse();
         }
 
         /**
@@ -3393,6 +3702,15 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code stream_connectors} operations.
+         *
+         * @return the operations
+         */
+        public StreamConnectorsAsync.WithRawResponse streamConnectors() {
+            return streamConnectors.withRawResponse();
+        }
+
+        /**
          * The {@code super_catalog_exposure_handlers} operations.
          *
          * @return the operations
@@ -3474,6 +3792,15 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code tags} operations.
+         *
+         * @return the operations
+         */
+        public TagsAsync.WithRawResponse tags() {
+            return tags.withRawResponse();
+        }
+
+        /**
          * The {@code terraform_registry} operations.
          *
          * @return the operations
@@ -3489,6 +3816,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public TokenUsageAsync.WithRawResponse tokenUsage() {
             return tokenUsage.withRawResponse();
+        }
+
+        /**
+         * The {@code tool_servers} operations.
+         *
+         * @return the operations
+         */
+        public ToolServersAsync.WithRawResponse toolServers() {
+            return toolServers.withRawResponse();
         }
 
         /**

@@ -80,14 +80,6 @@ public final class AskAiAgentRequest {
      * Conversation this question belongs to, so the agent can answer with the history of the
      * exchange rather than treating every message as the first.
      *
-     * <p>Omit it to start a new conversation — the response carries the id that was minted, and
-     * sending it back on the next question continues the thread. Mail needs no equivalent: it
-     * derives its conversation from the message headers.
-     *
-     * <p>This id IS the conversation's key: the same value comes back from <code>GET …/sessions
-     * </code> and addresses the transcript and delete routes. Typed as a <code>Uuid</code> so a
-     * value the read routes could not accept is rejected here rather than reaching the agent.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<UUID> sessionId() {
@@ -166,14 +158,6 @@ public final class AskAiAgentRequest {
         /**
          * Conversation this question belongs to, so the agent can answer with the history of the
          * exchange rather than treating every message as the first.
-         *
-         * <p>Omit it to start a new conversation — the response carries the id that was minted, and
-         * sending it back on the next question continues the thread. Mail needs no equivalent: it
-         * derives its conversation from the message headers.
-         *
-         * <p>This id IS the conversation's key: the same value comes back from <code>GET …/sessions
-         * </code> and addresses the transcript and delete routes. Typed as a <code>Uuid</code> so a
-         * value the read routes could not accept is rejected here rather than reaching the agent.
          *
          * @param sessionId the value, null to send an explicit {@code null}
          * @return this builder

@@ -24,14 +24,6 @@ import java.util.Objects;
 /**
  * S3 destination for an inbound email pipeline.
  *
- * <p>Two variants are accepted:
- *
- * <p>* **<code>DataContainer</code>** (legacy) — a <code>DataContainerBucket</code> UUID from
- * Postgres.
- *
- * <p>* **<code>HarborBucket</code>** (ADR-0008) — an <code>HFBucket</code> CRD name under a Harbor
- * UUID. The bucket must exist and be Ready. No legacy fallback.
- *
  * <p>One of the variants below, told apart by {@code type}. A value this version of the SDK does
  * not know parses as {@link Unrecognized}, which keeps its properties.
  */

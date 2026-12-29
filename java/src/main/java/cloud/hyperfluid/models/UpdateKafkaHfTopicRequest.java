@@ -92,10 +92,8 @@ public final class UpdateKafkaHfTopicRequest {
     }
 
     /**
-     * Distinguish "field absent" (<code>None</code> = keep current value) from "field set to JSON
-     * <code>null</code>" (<code>Some(None)</code> = clear the override, reverting to inheriting the
-     * service's replication factor) — mirrors <code>UpdateKafkaHFServiceRequest</code>'s <code>
-     * cpu_request</code>/etc double-Option.
+     * Replication factor of the topic. Omit it to keep the current value; <code>null</code> clears
+     * it, and the topic follows the cluster's replication factor.
      *
      * @return the value, empty when unset or null
      */
@@ -205,10 +203,8 @@ public final class UpdateKafkaHfTopicRequest {
         }
 
         /**
-         * Distinguish "field absent" (<code>None</code> = keep current value) from "field set to
-         * JSON <code>null</code>" (<code>Some(None)</code> = clear the override, reverting to
-         * inheriting the service's replication factor) — mirrors <code>UpdateKafkaHFServiceRequest
-         * </code>'s <code>cpu_request</code>/etc double-Option.
+         * Replication factor of the topic. Omit it to keep the current value; <code>null</code>
+         * clears it, and the topic follows the cluster's replication factor.
          *
          * @param replicas the value, null to send an explicit {@code null}
          * @return this builder

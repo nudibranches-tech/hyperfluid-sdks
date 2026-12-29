@@ -21,7 +21,8 @@ import java.util.Objects;
 
 /**
  * The whole environment map for a harbor: nodes (services) + edges (links), built from a single SQL
- * query.
+ * query. Only the services the caller may read are listed, and only the links with an end among
+ * them.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

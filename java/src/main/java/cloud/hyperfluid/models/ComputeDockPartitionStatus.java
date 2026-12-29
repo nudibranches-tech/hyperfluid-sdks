@@ -18,9 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Live node counts for one partition, mirrored from the CRD status by the operator. Deliberately
- * typed rather than passed through as raw JSON: this is the only per-partition readiness signal the
- * console and <code>hfctl</code> have.
+ * Live node counts for one partition.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -75,7 +73,7 @@ public final class ComputeDockPartitionStatus {
     }
 
     /**
-     * Partition name, matching the dock's CRD spec.
+     * Partition name, as in the compute dock's spec.
      *
      * @return the value, never null
      */
@@ -85,11 +83,6 @@ public final class ComputeDockPartitionStatus {
 
     /**
      * Compute nodes currently <code>Ready</code>.
-     *
-     * <p>The alias is load-bearing: the operator serialises the CRD's <code>PartitionStatus</code>
-     * into the jsonb column, and that type is camelCase. No <code>serde(default)</code> on purpose
-     * — a shape this can no longer read must surface as "no counts yet", never as a confident
-     * <code>0</code>.
      *
      * @return the value, never null
      */
@@ -169,7 +162,7 @@ public final class ComputeDockPartitionStatus {
         private Builder() {}
 
         /**
-         * Partition name, matching the dock's CRD spec.
+         * Partition name, as in the compute dock's spec.
          *
          * @param name the value
          * @return this builder
@@ -181,11 +174,6 @@ public final class ComputeDockPartitionStatus {
 
         /**
          * Compute nodes currently <code>Ready</code>.
-         *
-         * <p>The alias is load-bearing: the operator serialises the CRD's <code>PartitionStatus
-         * </code> into the jsonb column, and that type is camelCase. No <code>serde(default)</code>
-         * on purpose — a shape this can no longer read must surface as "no counts yet", never as a
-         * confident <code>0</code>.
          *
          * @param readyNodes the value
          * @return this builder

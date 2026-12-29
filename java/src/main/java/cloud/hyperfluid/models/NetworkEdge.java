@@ -164,8 +164,8 @@ public final class NetworkEdge {
     }
 
     /**
-     * <code>flow_count</code> over the edge's life, in seconds (at least 60). Hubble flow events,
-     * not connections: the weight of a line, never a rate "now".
+     * <code>flow_count</code> over the edge's life, in seconds (at least 60). It counts flow
+     * events, not connections: the weight of a line, never a rate "now".
      *
      * @return the value, empty when unset
      */
@@ -211,7 +211,7 @@ public final class NetworkEdge {
     }
 
     /**
-     * A [<code>NetworkNode::id</code>].
+     * A <code>id</code>.
      *
      * @return the value, never null
      */
@@ -306,7 +306,7 @@ public final class NetworkEdge {
 
     /**
      * <code>class == platform</code> only: whether the platform component's role explains this
-     * flow. <code>None</code> for the other classes.
+     * flow. Absent for the other classes.
      *
      * @return the value, empty when unset or null
      */
@@ -315,7 +315,7 @@ public final class NetworkEdge {
     }
 
     /**
-     * The destination port; <code>None</code> for ICMP.
+     * The destination port; absent for ICMP.
      *
      * @return the value, empty when unset or null
      */
@@ -333,7 +333,7 @@ public final class NetworkEdge {
     }
 
     /**
-     * A [<code>NetworkNode::id</code>].
+     * A <code>id</code>.
      *
      * @return the value, never null
      */
@@ -502,7 +502,7 @@ public final class NetworkEdge {
         private Builder() {}
 
         /**
-         * <code>flow_count</code> over the edge's life, in seconds (at least 60). Hubble flow
+         * <code>flow_count</code> over the edge's life, in seconds (at least 60). It counts flow
          * events, not connections: the weight of a line, never a rate "now".
          *
          * @param avgFlowsPerSec the value
@@ -559,7 +559,7 @@ public final class NetworkEdge {
         }
 
         /**
-         * A [<code>NetworkNode::id</code>].
+         * A <code>id</code>.
          *
          * @param destination the value
          * @return this builder
@@ -674,7 +674,7 @@ public final class NetworkEdge {
 
         /**
          * <code>class == platform</code> only: whether the platform component's role explains this
-         * flow. <code>None</code> for the other classes.
+         * flow. Absent for the other classes.
          *
          * @param platformExpected the value, null to send an explicit {@code null}
          * @return this builder
@@ -685,7 +685,7 @@ public final class NetworkEdge {
         }
 
         /**
-         * The destination port; <code>None</code> for ICMP.
+         * The destination port; absent for ICMP.
          *
          * @param port the value, null to send an explicit {@code null}
          * @return this builder
@@ -707,7 +707,7 @@ public final class NetworkEdge {
         }
 
         /**
-         * A [<code>NetworkNode::id</code>].
+         * A <code>id</code>.
          *
          * @param source the value
          * @return this builder

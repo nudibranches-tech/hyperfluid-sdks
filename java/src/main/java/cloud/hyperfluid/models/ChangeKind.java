@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What a Change does (ADR-0060 D13.1): it sorts the release notes and the board; the gates are the
- * same for every kind.
+ * What a Change does: it sorts the release notes and the board; the gates are the same for every
+ * kind.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

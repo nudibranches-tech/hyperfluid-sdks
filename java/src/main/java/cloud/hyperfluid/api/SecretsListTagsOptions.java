@@ -72,7 +72,7 @@ public final class SecretsListTagsOptions {
 
     /**
      * <code>user</code>: the tags of the secrets people created; <code>platform</code>: of the
-     * credentials the operator provisions. Omitted = both.
+     * credentials provisioned for platform services. Omitted = both.
      *
      * @return the value, empty when unset
      */
@@ -146,7 +146,7 @@ public final class SecretsListTagsOptions {
 
         /**
          * <code>user</code>: the tags of the secrets people created; <code>platform</code>: of the
-         * credentials the operator provisions. Omitted = both.
+         * credentials provisioned for platform services. Omitted = both.
          *
          * @param origin the value, null to leave it out
          * @return this builder

@@ -10,13 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What kind of workload a container belongs to, as the operator's inventory classifies it
- * (label-first, then ownerRef-chain — see <code>hf_bin_operator::domain::workload_inventory::owner
- * </code>, P2a). Serialized verbatim (no <code>rename_all</code>) so the wire string is the bare
- * Rust variant name, matching <code>ServiceLinkKind</code>'s own convention — the overlapping
- * variants (<code>ContainerApp</code>, <code>Pipeline</code>, <code>Airflow</code>, <code>Trino
- * </code>, <code>Kafka</code>, <code>ManagedPostgreSQL</code>, <code>HfKeyValueCache</code>) must
- * read identically in the environment-map and the workload-security views for the same resource.
+ * What kind of workload a container belongs to. A product has the same name here as in the
+ * environment map.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

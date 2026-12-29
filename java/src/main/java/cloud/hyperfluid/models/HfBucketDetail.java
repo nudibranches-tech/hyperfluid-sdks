@@ -210,10 +210,8 @@ public final class HfBucketDetail {
     }
 
     /**
-     * Tenant-prefixed bucket name materialized by the operator on RGW (i.e. <code>
-     * .status.bucket_name</code>). Equals <code>name</code> for non-prefixed deployments; surfaced
-     * separately so the UI can show what the underlying object store actually sees. <code>None
-     * </code> while the operator has not yet stamped the status field.
+     * Name of the bucket on the S3 endpoint, which may carry an organization prefix. Absent until
+     * the bucket is created.
      *
      * @return the value, empty when unset or null
      */
@@ -240,9 +238,8 @@ public final class HfBucketDetail {
     }
 
     /**
-     * True once the bucket is being deleted (the HFBucket has a <code>deletionTimestamp</code>) and
-     * the operator's finalizer has not let it go yet: whatever <code>ready</code> says, the bucket
-     * is on its way out.
+     * True once the bucket is being deleted and is not gone yet: whatever <code>ready</code> says,
+     * the bucket is on its way out.
      *
      * @return the value, empty when unset
      */
@@ -287,7 +284,7 @@ public final class HfBucketDetail {
     }
 
     /**
-     * Object count from the same reading. <code>None</code> likewise.
+     * Object count from the same reading. Absent likewise.
      *
      * @return the value, empty when unset or null
      */
@@ -296,9 +293,9 @@ public final class HfBucketDetail {
     }
 
     /**
-     * Effective per-bucket quota in GB actually enforced on RGW: an explicit <code>spec.quotaGb
-     * </code> override if set, otherwise the org-wide default. <code>None</code> means no quota is
-     * enforced (genuinely unlimited).
+     * Effective per-bucket quota in GB: an explicit <code>spec.quotaGb</code> override if set,
+     * otherwise the org-wide default, capped by the organization's grant on the zone. Absent means
+     * no quota is enforced (genuinely unlimited).
      *
      * @return the value, empty when unset or null
      */
@@ -307,10 +304,10 @@ public final class HfBucketDetail {
     }
 
     /**
-     * True when <code>quota_gb</code> reflects the org-wide default rather than an explicit
-     * per-bucket override (the bucket has no <code>spec.quotaGb</code> and inherits <code>
-     * OrgStorage.defaultPerBucketQuotaGb</code>). Lets the UI show the inherited value without
-     * pinning it as an override on save.
+     * True when <code>quota_gb</code> is inherited rather than an explicit per-bucket override: the
+     * bucket has no <code>spec.quotaGb</code> and gets <code>OrgStorage.defaultPerBucketQuotaGb
+     * </code>, or the grant's cap. Lets the UI show the inherited value without pinning it as an
+     * override on save.
      *
      * @return the value, never null
      */
@@ -319,9 +316,8 @@ public final class HfBucketDetail {
     }
 
     /**
-     * True when the bucket's grant on its backend is gone (ADR-0048 D4, the HFBucket's <code>
-     * GrantRevoked</code> condition): the bucket is kept and readable, but writes are refused and
-     * nothing new is created on it.
+     * True when the bucket's grant on its backend is gone: the bucket is kept and readable, but
+     * writes are refused and nothing new is created on it.
      *
      * @return the value, empty when unset
      */
@@ -330,9 +326,8 @@ public final class HfBucketDetail {
     }
 
     /**
-     * Why the bucket is read-only: the <code>GrantRevoked</code> condition's message, in the
-     * operator's words (it names CRD fields). Secondary detail: a tenant-facing UI words <code>
-     * read_only_reason_code</code> instead.
+     * Why the bucket is read-only, in the platform's words. For a message shown to users, use
+     * <code>read_only_reason_code</code> instead.
      *
      * @return the value, empty when unset or null
      */
@@ -344,7 +339,7 @@ public final class HfBucketDetail {
      * The <code>GrantRevoked</code> condition's reason, a stable code for why the bucket is
      * read-only: <code>NoGrant</code>, <code>HarborNotGranted</code>, <code>DuplicateGrant</code>,
      * <code>BackendNotFound</code>, <code>PlatformBackend</code>, <code>SharedIsolationNotAccepted
-     * </code> (the operator's <code>GrantRefusal</code> reasons), or <code>GrantRevoked</code> when
+     * </code> (the platform's <code>GrantRefusal</code> reasons), or <code>GrantRevoked</code> when
      * it gave none.
      *
      * @return the value, empty when unset or null
@@ -374,9 +369,8 @@ public final class HfBucketDetail {
     }
 
     /**
-     * S3-protocol region clients must sign with. This is the RGW zonegroup <code>api_name</code>
-     * the backend signs SigV4 against (<code>"default"</code>), **not** a physical location —
-     * surfaced so SDKs can be configured correctly.
+     * S3-protocol region clients must sign with. Sign the requests with it: it is **not** a
+     * physical location.
      *
      * @return the value, never null
      */
@@ -397,8 +391,8 @@ public final class HfBucketDetail {
 
     /**
      * Bytes the bucket holds on its backend, unfinished multipart uploads and noncurrent versions
-     * included, as the platform's usage sweep last read it (every 15 minutes). <code>None</code>
-     * until the bucket has a reading less than an hour old.
+     * included, as the platform's usage sweep last read it (every 15 minutes). Absent until the
+     * bucket has a reading less than an hour old.
      *
      * @return the value, empty when unset or null
      */
@@ -444,8 +438,7 @@ public final class HfBucketDetail {
 
     /**
      * The zone's display name, from the backend catalogue — present even while the zone is not
-     * granted (and so absent from the zone list). <code>None</code> when no backend serves the zone
-     * any more.
+     * granted (and so absent from the zone list). Absent when no backend serves the zone any more.
      *
      * @return the value, empty when unset or null
      */
@@ -455,7 +448,7 @@ public final class HfBucketDetail {
 
     /**
      * The zone backend's free-form tier label (<code>spec.tier</code>), from the same catalogue;
-     * <code>None</code> when it has none or no backend serves the zone.
+     * absent when it has none or no backend serves the zone.
      *
      * @return the value, empty when unset or null
      */
@@ -659,10 +652,8 @@ public final class HfBucketDetail {
         }
 
         /**
-         * Tenant-prefixed bucket name materialized by the operator on RGW (i.e. <code>
-         * .status.bucket_name</code>). Equals <code>name</code> for non-prefixed deployments;
-         * surfaced separately so the UI can show what the underlying object store actually sees.
-         * <code>None</code> while the operator has not yet stamped the status field.
+         * Name of the bucket on the S3 endpoint, which may carry an organization prefix. Absent
+         * until the bucket is created.
          *
          * @param bucketName the value, null to send an explicit {@code null}
          * @return this builder
@@ -695,9 +686,8 @@ public final class HfBucketDetail {
         }
 
         /**
-         * True once the bucket is being deleted (the HFBucket has a <code>deletionTimestamp</code>)
-         * and the operator's finalizer has not let it go yet: whatever <code>ready</code> says, the
-         * bucket is on its way out.
+         * True once the bucket is being deleted and is not gone yet: whatever <code>ready</code>
+         * says, the bucket is on its way out.
          *
          * @param deleting the value
          * @return this builder
@@ -752,7 +742,7 @@ public final class HfBucketDetail {
         }
 
         /**
-         * Object count from the same reading. <code>None</code> likewise.
+         * Object count from the same reading. Absent likewise.
          *
          * @param objectCount the value, null to send an explicit {@code null}
          * @return this builder
@@ -763,9 +753,9 @@ public final class HfBucketDetail {
         }
 
         /**
-         * Effective per-bucket quota in GB actually enforced on RGW: an explicit <code>spec.quotaGb
-         * </code> override if set, otherwise the org-wide default. <code>None</code> means no quota
-         * is enforced (genuinely unlimited).
+         * Effective per-bucket quota in GB: an explicit <code>spec.quotaGb</code> override if set,
+         * otherwise the org-wide default, capped by the organization's grant on the zone. Absent
+         * means no quota is enforced (genuinely unlimited).
          *
          * @param quotaGb the value, null to send an explicit {@code null}
          * @return this builder
@@ -776,10 +766,10 @@ public final class HfBucketDetail {
         }
 
         /**
-         * True when <code>quota_gb</code> reflects the org-wide default rather than an explicit
-         * per-bucket override (the bucket has no <code>spec.quotaGb</code> and inherits <code>
-         * OrgStorage.defaultPerBucketQuotaGb</code>). Lets the UI show the inherited value without
-         * pinning it as an override on save.
+         * True when <code>quota_gb</code> is inherited rather than an explicit per-bucket override:
+         * the bucket has no <code>spec.quotaGb</code> and gets <code>
+         * OrgStorage.defaultPerBucketQuotaGb</code>, or the grant's cap. Lets the UI show the
+         * inherited value without pinning it as an override on save.
          *
          * @param quotaIsDefault the value
          * @return this builder
@@ -790,9 +780,8 @@ public final class HfBucketDetail {
         }
 
         /**
-         * True when the bucket's grant on its backend is gone (ADR-0048 D4, the HFBucket's <code>
-         * GrantRevoked</code> condition): the bucket is kept and readable, but writes are refused
-         * and nothing new is created on it.
+         * True when the bucket's grant on its backend is gone: the bucket is kept and readable, but
+         * writes are refused and nothing new is created on it.
          *
          * @param readOnly the value
          * @return this builder
@@ -803,9 +792,8 @@ public final class HfBucketDetail {
         }
 
         /**
-         * Why the bucket is read-only: the <code>GrantRevoked</code> condition's message, in the
-         * operator's words (it names CRD fields). Secondary detail: a tenant-facing UI words <code>
-         * read_only_reason_code</code> instead.
+         * Why the bucket is read-only, in the platform's words. For a message shown to users, use
+         * <code>read_only_reason_code</code> instead.
          *
          * @param readOnlyReason the value, null to send an explicit {@code null}
          * @return this builder
@@ -819,7 +807,7 @@ public final class HfBucketDetail {
          * The <code>GrantRevoked</code> condition's reason, a stable code for why the bucket is
          * read-only: <code>NoGrant</code>, <code>HarborNotGranted</code>, <code>DuplicateGrant
          * </code>, <code>BackendNotFound</code>, <code>PlatformBackend</code>, <code>
-         * SharedIsolationNotAccepted</code> (the operator's <code>GrantRefusal</code> reasons), or
+         * SharedIsolationNotAccepted</code> (the platform's <code>GrantRefusal</code> reasons), or
          * <code>GrantRevoked</code> when it gave none.
          *
          * @param readOnlyReasonCode the value, null to send an explicit {@code null}
@@ -855,9 +843,8 @@ public final class HfBucketDetail {
         }
 
         /**
-         * S3-protocol region clients must sign with. This is the RGW zonegroup <code>api_name
-         * </code> the backend signs SigV4 against (<code>"default"</code>), **not** a physical
-         * location — surfaced so SDKs can be configured correctly.
+         * S3-protocol region clients must sign with. Sign the requests with it: it is **not** a
+         * physical location.
          *
          * @param region the value
          * @return this builder
@@ -882,8 +869,8 @@ public final class HfBucketDetail {
 
         /**
          * Bytes the bucket holds on its backend, unfinished multipart uploads and noncurrent
-         * versions included, as the platform's usage sweep last read it (every 15 minutes). <code>
-         * None</code> until the bucket has a reading less than an hour old.
+         * versions included, as the platform's usage sweep last read it (every 15 minutes). Absent
+         * until the bucket has a reading less than an hour old.
          *
          * @param sizeBytes the value, null to send an explicit {@code null}
          * @return this builder
@@ -939,8 +926,8 @@ public final class HfBucketDetail {
 
         /**
          * The zone's display name, from the backend catalogue — present even while the zone is not
-         * granted (and so absent from the zone list). <code>None</code> when no backend serves the
-         * zone any more.
+         * granted (and so absent from the zone list). Absent when no backend serves the zone any
+         * more.
          *
          * @param zoneName the value, null to send an explicit {@code null}
          * @return this builder
@@ -952,7 +939,7 @@ public final class HfBucketDetail {
 
         /**
          * The zone backend's free-form tier label (<code>spec.tier</code>), from the same
-         * catalogue; <code>None</code> when it has none or no backend serves the zone.
+         * catalogue; absent when it has none or no backend serves the zone.
          *
          * @param zoneTier the value, null to send an explicit {@code null}
          * @return this builder

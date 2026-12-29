@@ -25,12 +25,6 @@ import java.util.UUID;
  * Optional restore descriptor: bootstrap the new database from an existing backup, or from a source
  * database's continuous archive, instead of initializing it empty.
  *
- * <p>Exactly one source must be named, because the two answer different questions: - <code>
- * backup_id</code> — restore that one backup, as it was taken. - <code>source_instance_id</code> —
- * restore that database's continuous archive. This is the route a <code>target_time</code> needs:
- * CNPG selects the base backup itself from the target, so naming one alongside would be naming a
- * backup CNPG may not use.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

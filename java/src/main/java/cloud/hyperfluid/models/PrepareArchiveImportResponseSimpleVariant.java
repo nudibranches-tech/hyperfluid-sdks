@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -16,6 +17,8 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Simple single PUT upload for files below the multipart threshold.
@@ -29,8 +32,16 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class PrepareArchiveImportResponseSimpleVariant {
+    @JsonProperty("bucket")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> bucket = JsonField.missing();
+
     @JsonProperty("file_path")
     private String filePath;
+
+    @JsonProperty("upload_operation_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> uploadOperationId = JsonField.missing();
 
     @JsonProperty("upload_type")
     private String uploadType = "simple";
@@ -43,7 +54,9 @@ public final class PrepareArchiveImportResponseSimpleVariant {
     private PrepareArchiveImportResponseSimpleVariant() {}
 
     private PrepareArchiveImportResponseSimpleVariant(Builder builder) {
+        this.bucket = builder.bucket;
         this.filePath = builder.filePath;
+        this.uploadOperationId = builder.uploadOperationId;
         this.uploadType = builder.uploadType;
         this.uploadUrl = builder.uploadUrl;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -65,11 +78,22 @@ public final class PrepareArchiveImportResponseSimpleVariant {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.bucket = bucket;
         builder.filePath = filePath;
+        builder.uploadOperationId = uploadOperationId;
         builder.uploadType = uploadType;
         builder.uploadUrl = uploadUrl;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The explicit staging bucket; absent for a transit upload.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> bucket() {
+        return bucket.asOptional();
     }
 
     /**
@@ -79,6 +103,15 @@ public final class PrepareArchiveImportResponseSimpleVariant {
      */
     public String filePath() {
         return Utils.required(filePath, "file_path");
+    }
+
+    /**
+     * The transit upload reservation <code>archive-import</code> names.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> uploadOperationId() {
+        return uploadOperationId.asOptional();
     }
 
     /**
@@ -128,7 +161,9 @@ public final class PrepareArchiveImportResponseSimpleVariant {
         }
         PrepareArchiveImportResponseSimpleVariant that =
                 (PrepareArchiveImportResponseSimpleVariant) o;
-        return Objects.equals(filePath, that.filePath)
+        return Objects.equals(bucket, that.bucket)
+                && Objects.equals(filePath, that.filePath)
+                && Objects.equals(uploadOperationId, that.uploadOperationId)
                 && Objects.equals(uploadType, that.uploadType)
                 && Objects.equals(uploadUrl, that.uploadUrl)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -136,14 +171,19 @@ public final class PrepareArchiveImportResponseSimpleVariant {
 
     @Override
     public int hashCode() {
-        return Objects.hash(filePath, uploadType, uploadUrl, additionalProperties);
+        return Objects.hash(
+                bucket, filePath, uploadOperationId, uploadType, uploadUrl, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "PrepareArchiveImportResponseSimpleVariant{"
-                + "filePath="
+                + "bucket="
+                + bucket
+                + ", filePath="
                 + filePath
+                + ", uploadOperationId="
+                + uploadOperationId
                 + ", uploadType="
                 + uploadType
                 + ", uploadUrl="
@@ -155,12 +195,25 @@ public final class PrepareArchiveImportResponseSimpleVariant {
 
     /** Builds {@link PrepareArchiveImportResponseSimpleVariant}. */
     public static final class Builder {
+        private JsonField<String> bucket = JsonField.missing();
         private String filePath;
+        private JsonField<UUID> uploadOperationId = JsonField.missing();
         private String uploadType = "simple";
         private String uploadUrl;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The explicit staging bucket; absent for a transit upload.
+         *
+         * @param bucket the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder bucket(String bucket) {
+            this.bucket = JsonField.ofNullable(bucket);
+            return this;
+        }
 
         /**
          * The {@code file_path} property.
@@ -170,6 +223,17 @@ public final class PrepareArchiveImportResponseSimpleVariant {
          */
         public Builder filePath(String filePath) {
             this.filePath = filePath;
+            return this;
+        }
+
+        /**
+         * The transit upload reservation <code>archive-import</code> names.
+         *
+         * @param uploadOperationId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder uploadOperationId(UUID uploadOperationId) {
+            this.uploadOperationId = JsonField.ofNullable(uploadOperationId);
             return this;
         }
 

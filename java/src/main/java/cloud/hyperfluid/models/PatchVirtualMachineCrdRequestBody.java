@@ -41,6 +41,10 @@ public final class PatchVirtualMachineCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("media")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<List<VirtualMachineMediaDto>> media = JsonField.missing();
@@ -85,6 +89,7 @@ public final class PatchVirtualMachineCrdRequestBody {
         this.bootDisk = builder.bootDisk;
         this.bootOrder = builder.bootOrder.map(Utils::copyList);
         this.description = builder.description;
+        this.egress = builder.egress;
         this.media = builder.media.map(Utils::copyList);
         this.networkPorts = builder.networkPorts.map(Utils::copyList);
         this.placement = builder.placement;
@@ -116,6 +121,7 @@ public final class PatchVirtualMachineCrdRequestBody {
         builder.bootDisk = bootDisk;
         builder.bootOrder = bootOrder.map(Utils::mutableList);
         builder.description = description;
+        builder.egress = egress;
         builder.media = media.map(Utils::mutableList);
         builder.networkPorts = networkPorts.map(Utils::mutableList);
         builder.placement = placement;
@@ -139,11 +145,10 @@ public final class PatchVirtualMachineCrdRequestBody {
     }
 
     /**
-     * The boot order, replacing the spec's (ADR-0079 D6): <code>rootDisk</code>, <code>bootDisk
-     * </code>, <code>installer</code> or <code>media:&lt;name&gt;</code>, at most 5, distinct. It
-     * sets the boot precedence: boot-layout devices it leaves out still boot after it, in the
-     * built-in order. Staged. <code>[]</code> returns to the built-in order; absent leaves it
-     * untouched.
+     * The boot order, replacing the spec's: <code>rootDisk</code>, <code>bootDisk</code>, <code>
+     * installer</code> or <code>media:&lt;name&gt;</code>, at most 5, distinct. It sets the boot
+     * precedence: boot-layout devices it leaves out still boot after it, in the built-in order.
+     * Staged. <code>[]</code> returns to the built-in order; absent leaves it untouched.
      *
      * @return the value, empty when unset or null
      */
@@ -152,7 +157,7 @@ public final class PatchVirtualMachineCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only, not stored in CRD).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -161,9 +166,18 @@ public final class PatchVirtualMachineCrdRequestBody {
     }
 
     /**
-     * The ISO images attached as CD-ROMs (at most 2), replacing the spec's (ADR-0079 D6). Staged:
-     * applied at the next restart or start, each imported as soon as it is staged. <code>[]</code>
-     * removes them all; absent leaves them untouched. Images come from the media catalogue (<code>
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * The ISO images attached as CD-ROMs (at most 2), replacing the spec's. Staged: applied at the
+     * next restart or start, each imported as soon as it is staged. <code>[]</code> removes them
+     * all; absent leaves them untouched. Images come from the media catalogue (<code>
      * GET …/virtual-machines/{instance_id}/media-catalog</code>).
      *
      * @return the value, empty when unset or null
@@ -193,9 +207,9 @@ public final class PatchVirtualMachineCrdRequestBody {
     }
 
     /**
-     * Turn port forwarding on (<code>true</code>) or off (<code>false</code>) for this VM
-     * (ADR-0062). Absent leaves it untouched. <code>true</code> is refused with 403 <code>
-     * PORT_FORWARD_DISABLED</code> while the platform keeps port forwarding off.
+     * Turn port forwarding on (<code>true</code>) or off (<code>false</code>) for this VM. Absent
+     * leaves it untouched. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code>
+     * while the platform keeps port forwarding off.
      *
      * @return the value, empty when unset or null
      */
@@ -232,7 +246,7 @@ public final class PatchVirtualMachineCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only, not stored in CRD).
+     * User-defined tags.
      *
      * @return the value, empty when unset or null
      */
@@ -280,6 +294,7 @@ public final class PatchVirtualMachineCrdRequestBody {
         return Objects.equals(bootDisk, that.bootDisk)
                 && Objects.equals(bootOrder, that.bootOrder)
                 && Objects.equals(description, that.description)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(media, that.media)
                 && Objects.equals(networkPorts, that.networkPorts)
                 && Objects.equals(placement, that.placement)
@@ -298,6 +313,7 @@ public final class PatchVirtualMachineCrdRequestBody {
                 bootDisk,
                 bootOrder,
                 description,
+                egress,
                 media,
                 networkPorts,
                 placement,
@@ -319,6 +335,8 @@ public final class PatchVirtualMachineCrdRequestBody {
                 + bootOrder
                 + ", description="
                 + description
+                + ", egress="
+                + egress
                 + ", media="
                 + media
                 + ", networkPorts="
@@ -347,6 +365,7 @@ public final class PatchVirtualMachineCrdRequestBody {
         private JsonField<VirtualMachineBootDiskPatch> bootDisk = JsonField.missing();
         private JsonField<List<String>> bootOrder = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<List<VirtualMachineMediaDto>> media = JsonField.missing();
         private JsonField<List<VirtualMachinePortDto>> networkPorts = JsonField.missing();
         private JsonField<PlacementEditDto> placement = JsonField.missing();
@@ -372,11 +391,11 @@ public final class PatchVirtualMachineCrdRequestBody {
         }
 
         /**
-         * The boot order, replacing the spec's (ADR-0079 D6): <code>rootDisk</code>, <code>bootDisk
-         * </code>, <code>installer</code> or <code>media:&lt;name&gt;</code>, at most 5, distinct.
-         * It sets the boot precedence: boot-layout devices it leaves out still boot after it, in
-         * the built-in order. Staged. <code>[]</code> returns to the built-in order; absent leaves
-         * it untouched.
+         * The boot order, replacing the spec's: <code>rootDisk</code>, <code>bootDisk</code>,
+         * <code>installer</code> or <code>media:&lt;name&gt;</code>, at most 5, distinct. It sets
+         * the boot precedence: boot-layout devices it leaves out still boot after it, in the
+         * built-in order. Staged. <code>[]</code> returns to the built-in order; absent leaves it
+         * untouched.
          *
          * @param bootOrder the value, null to send an explicit {@code null}
          * @return this builder
@@ -403,7 +422,7 @@ public final class PatchVirtualMachineCrdRequestBody {
         }
 
         /**
-         * Optional description (DB-only, not stored in CRD).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -414,10 +433,21 @@ public final class PatchVirtualMachineCrdRequestBody {
         }
 
         /**
-         * The ISO images attached as CD-ROMs (at most 2), replacing the spec's (ADR-0079 D6).
-         * Staged: applied at the next restart or start, each imported as soon as it is staged.
-         * <code>[]</code> removes them all; absent leaves them untouched. Images come from the
-         * media catalogue (<code>GET …/virtual-machines/{instance_id}/media-catalog</code>).
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The ISO images attached as CD-ROMs (at most 2), replacing the spec's. Staged: applied at
+         * the next restart or start, each imported as soon as it is staged. <code>[]</code> removes
+         * them all; absent leaves them untouched. Images come from the media catalogue (<code>
+         * GET …/virtual-machines/{instance_id}/media-catalog</code>).
          *
          * @param media the value, null to send an explicit {@code null}
          * @return this builder
@@ -484,8 +514,8 @@ public final class PatchVirtualMachineCrdRequestBody {
         }
 
         /**
-         * Turn port forwarding on (<code>true</code>) or off (<code>false</code>) for this VM
-         * (ADR-0062). Absent leaves it untouched. <code>true</code> is refused with 403 <code>
+         * Turn port forwarding on (<code>true</code>) or off (<code>false</code>) for this VM.
+         * Absent leaves it untouched. <code>true</code> is refused with 403 <code>
          * PORT_FORWARD_DISABLED</code> while the platform keeps port forwarding off.
          *
          * @param portForward the value, null to send an explicit {@code null}
@@ -531,7 +561,7 @@ public final class PatchVirtualMachineCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only, not stored in CRD).
+         * User-defined tags.
          *
          * @param tags the value, null to send an explicit {@code null}
          * @return this builder

@@ -301,8 +301,7 @@ public final class HarborsAsync {
     /**
      * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
      *
-     * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders the
-     * network policies of the harbor's workloads on its next reconcile.
+     * <p>The network policies of the environment's workloads follow shortly after.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -320,8 +319,7 @@ public final class HarborsAsync {
     /**
      * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
      *
-     * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders the
-     * network policies of the harbor's workloads on its next reconcile.
+     * <p>The network policies of the environment's workloads follow shortly after.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -607,8 +605,7 @@ public final class HarborsAsync {
         /**
          * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
          *
-         * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders
-         * the network policies of the harbor's workloads on its next reconcile.
+         * <p>The network policies of the environment's workloads follow shortly after.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -630,8 +627,7 @@ public final class HarborsAsync {
         /**
          * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
          *
-         * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders
-         * the network policies of the harbor's workloads on its next reconcile.
+         * <p>The network policies of the environment's workloads follow shortly after.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter

@@ -22,9 +22,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Summary returned by <code>PipelineCrdPublisher::refresh_pipeline_credentials</code>. Lists which
- * backing source supplied creds for each S3 connection that was rewritten: always <code>s0</code>,
- * the org's S3 gateway.
+ * The S3 connections whose credentials were refreshed, with where each new credential came from.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -97,8 +95,8 @@ public final class RefreshCredentialsSummary {
     }
 
     /**
-     * Backing source per refreshed S3 connection: <code>"s0"</code>. Duplicates are kept so callers
-     * can see one entry per connection that was patched.
+     * Where the credentials of each refreshed S3 connection came from. Duplicates are kept so
+     * callers can see one entry per connection.
      *
      * @return the value, never null
      */
@@ -191,8 +189,8 @@ public final class RefreshCredentialsSummary {
         }
 
         /**
-         * Backing source per refreshed S3 connection: <code>"s0"</code>. Duplicates are kept so
-         * callers can see one entry per connection that was patched.
+         * Where the credentials of each refreshed S3 connection came from. Duplicates are kept so
+         * callers can see one entry per connection.
          *
          * @param sources the value
          * @return this builder

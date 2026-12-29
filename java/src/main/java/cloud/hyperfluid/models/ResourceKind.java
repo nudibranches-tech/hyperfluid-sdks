@@ -14,13 +14,6 @@ import java.util.Objects;
  * because that is what decides how <code>resource_ref</code> is resolved into a live target at
  * evaluation time.
  *
- * <p>## <code>resource_ref</code> spellings Every kind but one stores a single identifier: a
- * resource UUID, or — for [<code>ResourceKind::Model</code>] — the ISVC name (its namespace is
- * derived from the org itself). [<code>ResourceKind::GithubRunnerPool</code>] is the exception and
- * stores <code>"{harbor_id}/{pool_name}"</code>, because a CI Farm pool has no row and no id of its
- * own: it is keyed by the harbor that owns it plus its <code>metadata.name</code>, and the pool
- * name alone is not unique across an org's harbors.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.
@@ -62,6 +55,18 @@ public final class ResourceKind implements ToQueryParam {
     public static final ResourceKind SCHEDULED_QUERY =
             new ResourceKind("scheduled_query", Value.SCHEDULED_QUERY);
 
+    /** The value {@code "stream_connector"}. */
+    public static final ResourceKind STREAM_CONNECTOR =
+            new ResourceKind("stream_connector", Value.STREAM_CONNECTOR);
+
+    /** The value {@code "flink_deployment"}. */
+    public static final ResourceKind FLINK_DEPLOYMENT =
+            new ResourceKind("flink_deployment", Value.FLINK_DEPLOYMENT);
+
+    /** The value {@code "kafka_replication"}. */
+    public static final ResourceKind KAFKA_REPLICATION =
+            new ResourceKind("kafka_replication", Value.KAFKA_REPLICATION);
+
     private static final Map<String, ResourceKind> constants =
             Map.ofEntries(
                     Map.entry("postgres", POSTGRES),
@@ -73,7 +78,10 @@ public final class ResourceKind implements ToQueryParam {
                     Map.entry("hf_rabbitmq", HF_RABBITMQ),
                     Map.entry("dev_workstation", DEV_WORKSTATION),
                     Map.entry("github_runner_pool", GITHUB_RUNNER_POOL),
-                    Map.entry("scheduled_query", SCHEDULED_QUERY));
+                    Map.entry("scheduled_query", SCHEDULED_QUERY),
+                    Map.entry("stream_connector", STREAM_CONNECTOR),
+                    Map.entry("flink_deployment", FLINK_DEPLOYMENT),
+                    Map.entry("kafka_replication", KAFKA_REPLICATION));
 
     private final String value;
     private final Value variant;
@@ -179,7 +187,13 @@ public final class ResourceKind implements ToQueryParam {
         /** The {@code GITHUB_RUNNER_POOL} constant. */
         GITHUB_RUNNER_POOL,
         /** The {@code SCHEDULED_QUERY} constant. */
-        SCHEDULED_QUERY
+        SCHEDULED_QUERY,
+        /** The {@code STREAM_CONNECTOR} constant. */
+        STREAM_CONNECTOR,
+        /** The {@code FLINK_DEPLOYMENT} constant. */
+        FLINK_DEPLOYMENT,
+        /** The {@code KAFKA_REPLICATION} constant. */
+        KAFKA_REPLICATION
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -204,6 +218,12 @@ public final class ResourceKind implements ToQueryParam {
         GITHUB_RUNNER_POOL,
         /** The {@code SCHEDULED_QUERY} constant. */
         SCHEDULED_QUERY,
+        /** The {@code STREAM_CONNECTOR} constant. */
+        STREAM_CONNECTOR,
+        /** The {@code FLINK_DEPLOYMENT} constant. */
+        FLINK_DEPLOYMENT,
+        /** The {@code KAFKA_REPLICATION} constant. */
+        KAFKA_REPLICATION,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

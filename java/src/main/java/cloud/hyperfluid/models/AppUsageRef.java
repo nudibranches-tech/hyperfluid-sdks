@@ -23,9 +23,6 @@ import java.util.UUID;
 /**
  * Reference to a ContainerApp that has a custom domain under this apex.
  *
- * <p>Populated by walking the org namespace's ContainerApps and matching FQDNs that fall under the
- * apex. Empty in list responses; populated on detail.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -80,7 +77,7 @@ public final class AppUsageRef {
     }
 
     /**
-     * Console DB id of the ContainerApp. <code>None</code> before the operator's first reconcile.
+     * Console id of the container app. Absent until the platform has registered it.
      *
      * @return the value, empty when unset or null
      */
@@ -98,7 +95,7 @@ public final class AppUsageRef {
     }
 
     /**
-     * Container app slug (also the CRD name in the org namespace).
+     * Slug of the container app.
      *
      * @return the value, never null
      */
@@ -169,8 +166,7 @@ public final class AppUsageRef {
         private Builder() {}
 
         /**
-         * Console DB id of the ContainerApp. <code>None</code> before the operator's first
-         * reconcile.
+         * Console id of the container app. Absent until the platform has registered it.
          *
          * @param containerAppId the value, null to send an explicit {@code null}
          * @return this builder
@@ -192,7 +188,7 @@ public final class AppUsageRef {
         }
 
         /**
-         * Container app slug (also the CRD name in the org namespace).
+         * Slug of the container app.
          *
          * @param name the value
          * @return this builder

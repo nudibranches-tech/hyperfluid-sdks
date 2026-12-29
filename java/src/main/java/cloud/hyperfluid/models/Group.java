@@ -21,9 +21,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * A named, org-scoped collection of principals. Binding an access level to a group (a [<code>Grant
- * </code>] with <code>principal_type = "group"</code> and <code>principal_id</code> = this id)
- * applies that access to every member, resolved through the OPA projection.
+ * A named, org-scoped collection of principals. A grant whose <code>principal_type</code> is <code>
+ * group</code> and whose <code>principal_id</code> is this id applies to every member.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

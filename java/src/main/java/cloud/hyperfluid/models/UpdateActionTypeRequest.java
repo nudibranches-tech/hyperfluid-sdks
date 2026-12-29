@@ -22,13 +22,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * <code>api_name</code> and <code>object_type_id</code> are deliberately absent — like [<code>
- * ObjectType::api_name</code>] and a link's endpoints, they are the action's structural identity;
- * retargeting is modelled as delete+recreate.
- *
- * <p>PATCH semantics are COALESCE-based: an absent/<code>null</code> field is left unchanged, and
- * the nullable <code>description</code> cannot be cleared back to <code>NULL</code> via PATCH (
- * <code>parameters</code> is not nullable — send <code>[]</code> to empty it).
+ * Update of an action type. <code>api_name</code> and <code>object_type_id</code> cannot change:
+ * delete the action type and create another.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -110,7 +105,7 @@ public final class UpdateActionTypeRequest {
     }
 
     /**
-     * One of [<code>ACTION_OPERATIONS</code>] when present (validated by the service).
+     * <code>create</code>, <code>modify</code> or <code>delete</code>, when present.
      *
      * @return the value, empty when unset or null
      */
@@ -216,7 +211,7 @@ public final class UpdateActionTypeRequest {
         }
 
         /**
-         * One of [<code>ACTION_OPERATIONS</code>] when present (validated by the service).
+         * <code>create</code>, <code>modify</code> or <code>delete</code>, when present.
          *
          * @param operation the value, null to send an explicit {@code null}
          * @return this builder

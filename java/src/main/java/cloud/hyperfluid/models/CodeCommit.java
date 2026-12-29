@@ -122,7 +122,7 @@ public final class CodeCommit {
     }
 
     /**
-     * Lines it added and removed; <code>None</code> when the forge does not count them.
+     * Lines it added and removed; absent when the forge does not count them.
      *
      * @return the value, empty when unset or null
      */
@@ -328,7 +328,7 @@ public final class CodeCommit {
         private Builder() {}
 
         /**
-         * Lines it added and removed; <code>None</code> when the forge does not count them.
+         * Lines it added and removed; absent when the forge does not count them.
          *
          * @param additions the value, null to send an explicit {@code null}
          * @return this builder

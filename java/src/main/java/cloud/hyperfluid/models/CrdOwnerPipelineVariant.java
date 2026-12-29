@@ -22,7 +22,7 @@ import java.util.Optional;
 /**
  * Stamped with <code>source=pipeline</code>. Deleting is legit (one-shot imports, cleanup after a
  * bad run) but should be explicit — <code>name</code> carries whichever pipeline identifier the
- * operator wrote.
+ * platform wrote.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

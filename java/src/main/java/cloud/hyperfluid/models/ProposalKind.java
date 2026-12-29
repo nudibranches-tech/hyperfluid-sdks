@@ -11,7 +11,7 @@ import java.util.Objects;
 
 /**
  * What a proposal is about: the Spec's behaviour, or how its Screens look, are laid out, flow and
- * read (UX revision 9.6, W4-7).
+ * read.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

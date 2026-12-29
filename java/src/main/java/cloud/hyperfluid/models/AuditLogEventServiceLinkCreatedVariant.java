@@ -19,8 +19,8 @@ import java.util.Objects;
 
 /**
  * A principal opened a path between two services of an environment by creating a ServiceLink
- * through the console (ADR-0061 D-Z). The decision log alone cannot tell a create from a delete,
- * nor who the grant named.
+ * through the console. The decision log alone cannot tell a create from a delete, nor who the grant
+ * named.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

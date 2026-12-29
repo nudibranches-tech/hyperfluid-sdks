@@ -89,8 +89,8 @@ public final class DeletePreviewResponse {
     }
 
     /**
-     * <code>true</code> when a matching Hyperfluid CRD was found. If <code>false</code>, the delete
-     * will go straight to DDL and no cascade concerns apply.
+     * <code>true</code> when the table or schema is declared on the platform. If <code>false</code>
+     * , the delete goes straight to Trino and nothing else is removed with it.
      *
      * @return the value, never null
      */
@@ -225,8 +225,8 @@ public final class DeletePreviewResponse {
         private Builder() {}
 
         /**
-         * <code>true</code> when a matching Hyperfluid CRD was found. If <code>false</code>, the
-         * delete will go straight to DDL and no cascade concerns apply.
+         * <code>true</code> when the table or schema is declared on the platform. If <code>false
+         * </code>, the delete goes straight to Trino and nothing else is removed with it.
          *
          * @param crdPresent the value
          * @return this builder

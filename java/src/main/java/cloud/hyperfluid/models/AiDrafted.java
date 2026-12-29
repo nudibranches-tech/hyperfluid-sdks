@@ -10,10 +10,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * An item the Builder drafted for a person's instruction (ADR-0060 D13.3): still <code>proposed
- * </code> (it waits for the person in the Change's proposal and is not in the branch yet), or
- * <code>kept</code> (the person kept it as the Builder wrote it; the mark goes once anyone rewrites
- * the item).
+ * An item the Builder drafted for a person's instruction: still <code>proposed</code> (it waits for
+ * the person in the Change's proposal and is not in the branch yet), or <code>kept</code> (the
+ * person kept it as the Builder wrote it; the mark goes once anyone rewrites the item).
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

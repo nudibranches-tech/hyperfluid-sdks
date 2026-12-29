@@ -90,7 +90,7 @@ public final class InvitationAccessSummary {
     }
 
     /**
-     * Every group, by name: at most <code>MAX_GROUPS</code>. Empty on the public preview.
+     * Every group, by name: at most 20. Empty on the public preview.
      *
      * @return the value, empty when unset
      */
@@ -194,7 +194,7 @@ public final class InvitationAccessSummary {
         }
 
         /**
-         * Every group, by name: at most <code>MAX_GROUPS</code>. Empty on the public preview.
+         * Every group, by name: at most 20. Empty on the public preview.
          *
          * @param groupNames the value
          * @return this builder

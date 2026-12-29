@@ -10,10 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Whether the backup was user-initiated or produced by a scheduled run that the operator adopted.
- * Mirrored into the DB column <code>origin</code> (VARCHAR(16) with a CHECK constraint on the same
- * vocabulary) and into the OpenAPI spec as an <code>enum</code>, so every consumer (operator via
- * progenitor, frontend via hey-api, SDK users) sees the same closed set.
+ * Whether the backup was user-initiated or produced by a scheduled run that the platform adopted.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

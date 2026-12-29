@@ -12,10 +12,6 @@ import java.util.Objects;
 /**
  * Why a step failed, as far as the model and the UI may know.
  *
- * <p>There is no <code>not_found</code>, <code>out_of_scope</code> or <code>forbidden</code>: they
- * are one code, <code>unavailable</code>, so the agent cannot tell a missing id from a denied one
- * (ADR-0080 H5). The detail stays in the server logs and the audit trail.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

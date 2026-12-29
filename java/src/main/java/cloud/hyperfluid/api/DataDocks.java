@@ -85,7 +85,7 @@ public final class DataDocks {
         HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/data-docks/crd").build();
         return client.call("POST", url)
                 .json(createDataDockRequestBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "422", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "409", "422", "500")
                 .options(requestOptions)
                 .returning(DataDockExternalResponseData.class);
     }

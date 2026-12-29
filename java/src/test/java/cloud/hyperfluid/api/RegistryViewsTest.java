@@ -63,7 +63,7 @@ class RegistryViewsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"approximate_size_bytes\":-9007199254740993,\"byte_usage_pending\":true,\"projects\":[{\"approximate_size_bytes\":9007199254740993,\"project\":\"sample\",\"repository_count\":9007199254740993,\"tag_count\":-9007199254740993}],\"repository_count\":-9007199254740993,\"tag_count\":9007199254740993}");
+                        "{\"approximate_size_bytes\":-9007199254740993,\"byte_usage_pending\":true,\"projects\":[{\"approximate_size_bytes\":-9007199254740993,\"project\":\"sample\",\"repository_count\":9007199254740993,\"tag_count\":9007199254740993}],\"repository_count\":-9007199254740993,\"tag_count\":-9007199254740993}");
         mock.client
                 .registryViews()
                 .retrieveOrganizationHarborRegistryUsage(

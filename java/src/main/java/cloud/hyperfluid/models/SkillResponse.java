@@ -24,10 +24,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * One skill of a registry, with its markdown body. <code>content</code> is the body **only**: the
- * YAML front matter (including the skill's <code>name</code> and <code>description</code>) is
- * composed by the operator when it renders the file into the workstation, so a body that starts
- * with <code>---</code> is rejected on write.
+ * One skill of a registry, with its markdown body.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -22,9 +22,6 @@ import java.util.Objects;
 /**
  * An image source and the images it offers.
  *
- * <p>Carries no endpoint, bucket or credential: where the platform keeps its images is not a
- * tenant's business.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

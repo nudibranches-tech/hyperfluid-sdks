@@ -137,7 +137,7 @@ public final class CreateAirflowCrdRequestBody {
 
     /**
      * Name of an existing bucket (in the Harbor namespace) to use for DAG delivery. When omitted,
-     * the operator provisions a dedicated HFBucket <code>{name}-airflow</code> (ADR-0021 §1).
+     * the platform provisions a dedicated HFBucket <code>{name}-airflow</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -146,7 +146,7 @@ public final class CreateAirflowCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only, not stored in the CRD).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -183,9 +183,8 @@ public final class CreateAirflowCrdRequestBody {
     }
 
     /**
-     * Name of an existing <code>ManagedPostgreSQL</code> (in the Harbor namespace) to host
-     * Airflow's metadata DB. When omitted, the operator provisions a dedicated <code>
-     * ManagedPostgreSQL</code>.
+     * Name of an existing managed PostgreSQL of the environment to host Airflow's metadata
+     * database. When omitted, a dedicated one is provisioned.
      *
      * @return the value, empty when unset or null
      */
@@ -194,8 +193,7 @@ public final class CreateAirflowCrdRequestBody {
     }
 
     /**
-     * Override the platform Airflow runtime image. When omitted, the operator-default image is
-     * used.
+     * Override the platform Airflow runtime image. When omitted, the platform's image is used.
      *
      * @return the value, empty when unset or null
      */
@@ -213,7 +211,7 @@ public final class CreateAirflowCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only, not stored in the CRD).
+     * User-defined tags.
      *
      * @return the value, empty when unset
      */
@@ -232,7 +230,7 @@ public final class CreateAirflowCrdRequestBody {
     }
 
     /**
-     * Deferrable-operator (triggerer) support. Defaults to enabled (ADR-0019 §2).
+     * Deferrable-operator (triggerer) support. Defaults to enabled.
      *
      * @return the value, empty when unset
      */
@@ -383,8 +381,7 @@ public final class CreateAirflowCrdRequestBody {
 
         /**
          * Name of an existing bucket (in the Harbor namespace) to use for DAG delivery. When
-         * omitted, the operator provisions a dedicated HFBucket <code>{name}-airflow</code>
-         * (ADR-0021 §1).
+         * omitted, the platform provisions a dedicated HFBucket <code>{name}-airflow</code>.
          *
          * @param dagBucketRef the value, null to send an explicit {@code null}
          * @return this builder
@@ -395,7 +392,7 @@ public final class CreateAirflowCrdRequestBody {
         }
 
         /**
-         * Optional description (DB-only, not stored in the CRD).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -440,9 +437,8 @@ public final class CreateAirflowCrdRequestBody {
         }
 
         /**
-         * Name of an existing <code>ManagedPostgreSQL</code> (in the Harbor namespace) to host
-         * Airflow's metadata DB. When omitted, the operator provisions a dedicated <code>
-         * ManagedPostgreSQL</code>.
+         * Name of an existing managed PostgreSQL of the environment to host Airflow's metadata
+         * database. When omitted, a dedicated one is provisioned.
          *
          * @param postgresRef the value, null to send an explicit {@code null}
          * @return this builder
@@ -453,8 +449,7 @@ public final class CreateAirflowCrdRequestBody {
         }
 
         /**
-         * Override the platform Airflow runtime image. When omitted, the operator-default image is
-         * used.
+         * Override the platform Airflow runtime image. When omitted, the platform's image is used.
          *
          * @param runtimeImage the value, null to send an explicit {@code null}
          * @return this builder
@@ -476,7 +471,7 @@ public final class CreateAirflowCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only, not stored in the CRD).
+         * User-defined tags.
          *
          * @param tags the value
          * @return this builder
@@ -513,7 +508,7 @@ public final class CreateAirflowCrdRequestBody {
         }
 
         /**
-         * Deferrable-operator (triggerer) support. Defaults to enabled (ADR-0019 §2).
+         * Deferrable-operator (triggerer) support. Defaults to enabled.
          *
          * @param triggererEnabled the value
          * @return this builder

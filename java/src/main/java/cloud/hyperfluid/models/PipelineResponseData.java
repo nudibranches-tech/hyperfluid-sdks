@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -17,6 +18,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
@@ -42,6 +44,10 @@ public final class PipelineResponseData {
     @JsonProperty("org_id")
     private UUID orgId;
 
+    @JsonProperty("schedule")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> schedule = JsonField.missing();
+
     @JsonProperty("status")
     private Boolean status;
 
@@ -61,6 +67,7 @@ public final class PipelineResponseData {
         this.id = builder.id;
         this.name = builder.name;
         this.orgId = builder.orgId;
+        this.schedule = builder.schedule;
         this.status = builder.status;
         this.suspended = builder.suspended;
         this.type = builder.type;
@@ -88,6 +95,7 @@ public final class PipelineResponseData {
         builder.id = id;
         builder.name = name;
         builder.orgId = orgId;
+        builder.schedule = schedule;
         builder.status = status;
         builder.suspended = suspended;
         builder.type = type;
@@ -141,8 +149,18 @@ public final class PipelineResponseData {
     }
 
     /**
-     * <code>true</code> while the pipeline is scheduling runs — the inverse of [<code>
-     * Self::suspended</code>], kept as the field older clients read.
+     * Cron expression, <code>one_off</code> or <code>manual</code>: a manual pipeline has no
+     * schedule to suspend.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> schedule() {
+        return schedule.asOptional();
+    }
+
+    /**
+     * <code>true</code> while the pipeline is scheduling runs — the inverse of <code>suspended
+     * </code>, kept as the field older clients read.
      *
      * @return the value, never null
      */
@@ -151,8 +169,7 @@ public final class PipelineResponseData {
     }
 
     /**
-     * Whether the underlying CronJob is suspended (no new scheduled runs). Read from the pipeline
-     * CRD, so it reflects what the cluster will do rather than what the console last asked for.
+     * Whether the underlying CronJob is suspended (no new scheduled runs).
      *
      * @return the value, never null
      */
@@ -202,6 +219,7 @@ public final class PipelineResponseData {
                 && Objects.equals(id, that.id)
                 && Objects.equals(name, that.name)
                 && Objects.equals(orgId, that.orgId)
+                && Objects.equals(schedule, that.schedule)
                 && Objects.equals(status, that.status)
                 && Objects.equals(suspended, that.suspended)
                 && Objects.equals(type, that.type)
@@ -216,6 +234,7 @@ public final class PipelineResponseData {
                 id,
                 name,
                 orgId,
+                schedule,
                 status,
                 suspended,
                 type,
@@ -235,6 +254,8 @@ public final class PipelineResponseData {
                 + name
                 + ", orgId="
                 + orgId
+                + ", schedule="
+                + schedule
                 + ", status="
                 + status
                 + ", suspended="
@@ -253,6 +274,7 @@ public final class PipelineResponseData {
         private UUID id;
         private String name;
         private UUID orgId;
+        private JsonField<String> schedule = JsonField.missing();
         private Boolean status;
         private Boolean suspended;
         private String type;
@@ -316,8 +338,20 @@ public final class PipelineResponseData {
         }
 
         /**
-         * <code>true</code> while the pipeline is scheduling runs — the inverse of [<code>
-         * Self::suspended</code>], kept as the field older clients read.
+         * Cron expression, <code>one_off</code> or <code>manual</code>: a manual pipeline has no
+         * schedule to suspend.
+         *
+         * @param schedule the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder schedule(String schedule) {
+            this.schedule = JsonField.ofNullable(schedule);
+            return this;
+        }
+
+        /**
+         * <code>true</code> while the pipeline is scheduling runs — the inverse of <code>suspended
+         * </code>, kept as the field older clients read.
          *
          * @param status the value
          * @return this builder
@@ -328,9 +362,7 @@ public final class PipelineResponseData {
         }
 
         /**
-         * Whether the underlying CronJob is suspended (no new scheduled runs). Read from the
-         * pipeline CRD, so it reflects what the cluster will do rather than what the console last
-         * asked for.
+         * Whether the underlying CronJob is suspended (no new scheduled runs).
          *
          * @param suspended the value
          * @return this builder

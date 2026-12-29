@@ -69,11 +69,11 @@ public final class ContainerAppNetworkInput {
     }
 
     /**
-     * The external networks (ADR-0093) the app is attached to, with the destinations of each it may
-     * reach. Needs <code>external_network:attach</code> on the environment whenever it is set or
-     * changed. On create, absent or empty means none. On patch, absent leaves the attachments
-     * untouched and an empty list detaches every network. Refused with 422 <code>
-     * EXTERNAL_NETWORK_NOT_FOUND</code>, <code>EXTERNAL_NETWORK_NOT_ALLOWED</code>, <code>
+     * The external networks the app is attached to, with the destinations of each it may reach.
+     * Needs <code>external_network:attach</code> on the environment whenever it is set or changed.
+     * On create, absent or empty means none. On patch, absent leaves the attachments untouched and
+     * an empty list detaches every network. Refused with 422 <code>EXTERNAL_NETWORK_NOT_FOUND
+     * </code>, <code>EXTERNAL_NETWORK_NOT_ALLOWED</code>, <code>
      * EXTERNAL_NETWORK_DESTINATION_NOT_OFFERED</code>, <code>EXTERNAL_NETWORK_DUPLICATE</code> or
      * <code>EXTERNAL_NETWORK_REQUIRES_KATA</code>.
      *
@@ -138,10 +138,10 @@ public final class ContainerAppNetworkInput {
         private Builder() {}
 
         /**
-         * The external networks (ADR-0093) the app is attached to, with the destinations of each it
-         * may reach. Needs <code>external_network:attach</code> on the environment whenever it is
-         * set or changed. On create, absent or empty means none. On patch, absent leaves the
-         * attachments untouched and an empty list detaches every network. Refused with 422 <code>
+         * The external networks the app is attached to, with the destinations of each it may reach.
+         * Needs <code>external_network:attach</code> on the environment whenever it is set or
+         * changed. On create, absent or empty means none. On patch, absent leaves the attachments
+         * untouched and an empty list detaches every network. Refused with 422 <code>
          * EXTERNAL_NETWORK_NOT_FOUND</code>, <code>EXTERNAL_NETWORK_NOT_ALLOWED</code>, <code>
          * EXTERNAL_NETWORK_DESTINATION_NOT_OFFERED</code>, <code>EXTERNAL_NETWORK_DUPLICATE</code>
          * or <code>EXTERNAL_NETWORK_REQUIRES_KATA</code>.

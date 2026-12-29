@@ -161,8 +161,7 @@ public final class Grant {
 
     /**
      * Who wrote it: <code>user:&lt;id&gt;</code>, <code>service_account:&lt;id&gt;</code>, <code>
-     * request:&lt;id&gt;</code> or <code>system</code>. <code>None</code> for a row that predates
-     * the column.
+     * request:&lt;id&gt;</code> or <code>system</code>. Absent when it was not recorded.
      *
      * @return the value, empty when unset or null
      */
@@ -236,11 +235,8 @@ public final class Grant {
     }
 
     /**
-     * Two-tier key. <code>Some</code> = ATTACHED tier: bound to one concrete resource by its
-     * immutable DB id, so it survives a slug rename and is cascade-GC'd by exact uuid match on that
-     * resource's delete (and <code>scope_path</code> is that resource's exact path, never a
-     * wildcard). <code>None</code> = PATTERN tier: keyed only by <code>scope_path</code>. Never
-     * enters the OPA projection — GC/identity only.
+     * Two-tier key. Present = ATTACHED tier: bound to one resource by its id, so it survives a
+     * rename. Absent = PATTERN tier: keyed only by <code>scope_path</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -259,8 +255,7 @@ public final class Grant {
 
     /**
      * A path in the org's resource tree the grant is scoped to: exact, an ancestor folder (matches
-     * descendants), or a <code>*</code>-suffixed wildcard. <code>None</code> = org-wide. The
-     * enforcement key the OPA projection composes into an HRN.
+     * descendants), or a <code>*</code>-suffixed wildcard. Absent = org-wide.
      *
      * @return the value, empty when unset or null
      */
@@ -269,7 +264,7 @@ public final class Grant {
     }
 
     /**
-     * The access request (ADR-0077) that produced this grant, if any.
+     * The access request that produced this grant, if any.
      *
      * @return the value, empty when unset or null
      */
@@ -422,8 +417,7 @@ public final class Grant {
 
         /**
          * Who wrote it: <code>user:&lt;id&gt;</code>, <code>service_account:&lt;id&gt;</code>,
-         * <code>request:&lt;id&gt;</code> or <code>system</code>. <code>None</code> for a row that
-         * predates the column.
+         * <code>request:&lt;id&gt;</code> or <code>system</code>. Absent when it was not recorded.
          *
          * @param createdBy the value, null to send an explicit {@code null}
          * @return this builder
@@ -513,11 +507,8 @@ public final class Grant {
         }
 
         /**
-         * Two-tier key. <code>Some</code> = ATTACHED tier: bound to one concrete resource by its
-         * immutable DB id, so it survives a slug rename and is cascade-GC'd by exact uuid match on
-         * that resource's delete (and <code>scope_path</code> is that resource's exact path, never
-         * a wildcard). <code>None</code> = PATTERN tier: keyed only by <code>scope_path</code>.
-         * Never enters the OPA projection — GC/identity only.
+         * Two-tier key. Present = ATTACHED tier: bound to one resource by its id, so it survives a
+         * rename. Absent = PATTERN tier: keyed only by <code>scope_path</code>.
          *
          * @param resourceUuid the value, null to send an explicit {@code null}
          * @return this builder
@@ -540,8 +531,7 @@ public final class Grant {
 
         /**
          * A path in the org's resource tree the grant is scoped to: exact, an ancestor folder
-         * (matches descendants), or a <code>*</code>-suffixed wildcard. <code>None</code> =
-         * org-wide. The enforcement key the OPA projection composes into an HRN.
+         * (matches descendants), or a <code>*</code>-suffixed wildcard. Absent = org-wide.
          *
          * @param scopePath the value, null to send an explicit {@code null}
          * @return this builder
@@ -552,7 +542,7 @@ public final class Grant {
         }
 
         /**
-         * The access request (ADR-0077) that produced this grant, if any.
+         * The access request that produced this grant, if any.
          *
          * @param sourceRequestId the value, null to send an explicit {@code null}
          * @return this builder

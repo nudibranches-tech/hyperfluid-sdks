@@ -27,7 +27,8 @@ class AuditLogsTest {
 
     @Test
     void retrieveFreshness() throws Exception {
-        PerseidMock mock = new PerseidMock(200, "application/json", "{}");
+        PerseidMock mock =
+                new PerseidMock(200, "application/json", "{\"collection_enabled\":false}");
         mock.client
                 .auditLogs()
                 .retrieveFreshness(

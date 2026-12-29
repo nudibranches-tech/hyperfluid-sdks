@@ -174,7 +174,7 @@ public final class WorkstationTemplateResponse {
     }
 
     /**
-     * Kubernetes CRD name — the stable identifier for subsequent API calls.
+     * Name of the template, its stable identifier for subsequent API calls.
      *
      * @return the value, never null
      */
@@ -210,7 +210,7 @@ public final class WorkstationTemplateResponse {
     }
 
     /**
-     * The resolved setup script that the operator runs at provisioning. <code>null</code> when
+     * The resolved setup script that the platform runs at provisioning. <code>null</code> when
      * neither tooling nor an explicit script is declared.
      *
      * @return the value, empty when unset or null
@@ -404,7 +404,7 @@ public final class WorkstationTemplateResponse {
         }
 
         /**
-         * Kubernetes CRD name — the stable identifier for subsequent API calls.
+         * Name of the template, its stable identifier for subsequent API calls.
          *
          * @param name the value
          * @return this builder
@@ -448,7 +448,7 @@ public final class WorkstationTemplateResponse {
         }
 
         /**
-         * The resolved setup script that the operator runs at provisioning. <code>null</code> when
+         * The resolved setup script that the platform runs at provisioning. <code>null</code> when
          * neither tooling nor an explicit script is declared.
          *
          * @param setupScript the value, null to send an explicit {@code null}

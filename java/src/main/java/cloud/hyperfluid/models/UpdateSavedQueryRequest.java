@@ -134,11 +134,6 @@ public final class UpdateSavedQueryRequest {
      * Absent = keep the current schedule; <code>null</code> = unschedule the query; a string =
      * replace the cron.
      *
-     * <p>This is a double option on purpose. With a plain <code>Option&lt;String&gt;</code> serde
-     * folds "absent" and "explicit null" together, and the repository's <code>.or(current)</code>
-     * fallback then writes the old cron back — which left no request at all that could stop a
-     * scheduled query.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> schedule() {
@@ -167,8 +162,8 @@ public final class UpdateSavedQueryRequest {
     }
 
     /**
-     * Omitted leaves suspended state unchanged. <code>Some(false)</code> (an explicit resume) with
-     * no schedule text change also recomputes <code>next_run_at</code> fresh from now, rather than
+     * Omitted leaves suspended state unchanged. <code>false</code> (an explicit resume) with no
+     * schedule text change also recomputes <code>next_run_at</code> fresh from now, rather than
      * firing immediately on a stale, long-past value.
      *
      * @return the value, empty when unset or null
@@ -326,11 +321,6 @@ public final class UpdateSavedQueryRequest {
          * Absent = keep the current schedule; <code>null</code> = unschedule the query; a string =
          * replace the cron.
          *
-         * <p>This is a double option on purpose. With a plain <code>Option&lt;String&gt;</code>
-         * serde folds "absent" and "explicit null" together, and the repository's <code>
-         * .or(current)</code> fallback then writes the old cron back — which left no request at all
-         * that could stop a scheduled query.
-         *
          * @param schedule the value, null to send an explicit {@code null}
          * @return this builder
          */
@@ -365,9 +355,9 @@ public final class UpdateSavedQueryRequest {
         }
 
         /**
-         * Omitted leaves suspended state unchanged. <code>Some(false)</code> (an explicit resume)
-         * with no schedule text change also recomputes <code>next_run_at</code> fresh from now,
-         * rather than firing immediately on a stale, long-past value.
+         * Omitted leaves suspended state unchanged. <code>false</code> (an explicit resume) with no
+         * schedule text change also recomputes <code>next_run_at</code> fresh from now, rather than
+         * firing immediately on a stale, long-past value.
          *
          * @param suspended the value, null to send an explicit {@code null}
          * @return this builder

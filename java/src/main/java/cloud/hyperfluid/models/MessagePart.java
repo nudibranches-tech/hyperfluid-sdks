@@ -40,6 +40,8 @@ import java.util.Objects;
     @JsonSubTypes.Type(value = MessagePart.Text.class, name = "text"),
     @JsonSubTypes.Type(value = MessagePart.Reasoning.class, name = "reasoning"),
     @JsonSubTypes.Type(value = MessagePart.Tool.class, name = "tool"),
+    @JsonSubTypes.Type(value = MessagePart.SubagentReport.class, name = "subagent_report"),
+    @JsonSubTypes.Type(value = MessagePart.CommandReport.class, name = "command_report"),
     @JsonSubTypes.Type(value = MessagePart.Patch.class, name = "patch"),
     @JsonSubTypes.Type(value = MessagePart.File.class, name = "file")
 })
@@ -125,6 +127,50 @@ public abstract class MessagePart {
             return (Tool) this;
         }
         throw new IllegalStateException("not the tool variant: " + kind());
+    }
+
+    /**
+     * Whether this is the {@code subagent_report} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isSubagentReport() {
+        return this instanceof SubagentReport;
+    }
+
+    /**
+     * This value as the {@code subagent_report} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final SubagentReport asSubagentReport() {
+        if (this instanceof SubagentReport) {
+            return (SubagentReport) this;
+        }
+        throw new IllegalStateException("not the subagent_report variant: " + kind());
+    }
+
+    /**
+     * Whether this is the {@code command_report} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isCommandReport() {
+        return this instanceof CommandReport;
+    }
+
+    /**
+     * This value as the {@code command_report} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final CommandReport asCommandReport() {
+        if (this instanceof CommandReport) {
+            return (CommandReport) this;
+        }
+        throw new IllegalStateException("not the command_report variant: " + kind());
     }
 
     /**
@@ -231,6 +277,22 @@ public abstract class MessagePart {
          * @return the result
          */
         R visitTool(MessagePartToolVariant value);
+
+        /**
+         * Visits the {@code subagent_report} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitSubagentReport(MessagePartSubagentReportVariant value);
+
+        /**
+         * Visits the {@code command_report} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitCommandReport(MessagePartCommandReportVariant value);
 
         /**
          * Visits the {@code patch} variant.
@@ -492,6 +554,148 @@ public abstract class MessagePart {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitTool(data);
+        }
+    }
+
+    /** The {@code subagent_report} variant. */
+    @JsonTypeName("subagent_report")
+    public static final class SubagentReport extends MessagePart {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "kind", allowSetters = true)
+        private MessagePartSubagentReportVariant data;
+
+        private SubagentReport() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public SubagentReport(MessagePartSubagentReportVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static SubagentReport of(MessagePartSubagentReportVariant data) {
+            return new SubagentReport(data);
+        }
+
+        @Override
+        @JsonProperty("kind")
+        public String kind() {
+            return "subagent_report";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public MessagePartSubagentReportVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            SubagentReport that = (SubagentReport) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "SubagentReport{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitSubagentReport(data);
+        }
+    }
+
+    /** The {@code command_report} variant. */
+    @JsonTypeName("command_report")
+    public static final class CommandReport extends MessagePart {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "kind", allowSetters = true)
+        private MessagePartCommandReportVariant data;
+
+        private CommandReport() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public CommandReport(MessagePartCommandReportVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static CommandReport of(MessagePartCommandReportVariant data) {
+            return new CommandReport(data);
+        }
+
+        @Override
+        @JsonProperty("kind")
+        public String kind() {
+            return "command_report";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public MessagePartCommandReportVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            CommandReport that = (CommandReport) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "CommandReport{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitCommandReport(data);
         }
     }
 

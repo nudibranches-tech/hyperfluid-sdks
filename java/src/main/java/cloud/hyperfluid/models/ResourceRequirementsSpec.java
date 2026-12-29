@@ -20,10 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Resource requests and limits for the container. <code>limits.cpu</code> is intentionally omitted
- * from most defaults: an unset CPU limit avoids CPU throttling (the kernel CFS scheduler throttles
- * containers that hit their quota even when the node has spare capacity). Set it only when you need
- * hard isolation guarantees.
+ * Resource requests and limits for the container.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -141,7 +141,7 @@ public final class ObjectStorageUsageCollectedLog {
     }
 
     /**
-     * Always [<code>OBJECT_STORAGE_USAGE_COLLECTOR_PRINCIPAL</code>].
+     * Always <code>object-storage-usage-collector</code>.
      *
      * @return the value, never null
      */
@@ -300,7 +300,7 @@ public final class ObjectStorageUsageCollectedLog {
         }
 
         /**
-         * Always [<code>OBJECT_STORAGE_USAGE_COLLECTOR_PRINCIPAL</code>].
+         * Always <code>object-storage-usage-collector</code>.
          *
          * @param principal the value
          * @return this builder

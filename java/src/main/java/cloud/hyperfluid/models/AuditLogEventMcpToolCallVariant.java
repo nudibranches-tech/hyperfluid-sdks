@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * An agent called a tool on the organization's MCP server (ADR-0086).
+ * An agent called a tool on the organization's MCP server.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

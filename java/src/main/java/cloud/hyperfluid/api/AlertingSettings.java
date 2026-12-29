@@ -160,6 +160,10 @@ public final class AlertingSettings {
         if (value1 != null) {
             url.addQueryParameter("limit", Utils.serializeQueryParam(value1));
         }
+        UUID value2 = options.before().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("before", Utils.serializeQueryParam(value2));
+        }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)

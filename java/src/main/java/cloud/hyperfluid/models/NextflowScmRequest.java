@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Private Git provider the head pulls pipelines from (ADR-0050 §7).
+ * Private Git provider the head pulls pipelines from.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -91,7 +91,7 @@ public final class NextflowScmRequest {
     }
 
     /**
-     * Base URL of a self-hosted server. <code>None</code> means the platform's public service.
+     * Base URL of a self-hosted server. Absent means the platform's public service.
      *
      * @return the value, empty when unset or null
      */
@@ -195,7 +195,7 @@ public final class NextflowScmRequest {
         }
 
         /**
-         * Base URL of a self-hosted server. <code>None</code> means the platform's public service.
+         * Base URL of a self-hosted server. Absent means the platform's public service.
          *
          * @param server the value, null to send an explicit {@code null}
          * @return this builder

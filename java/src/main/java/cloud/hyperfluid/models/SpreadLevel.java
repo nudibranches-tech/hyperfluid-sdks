@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * How strict spread is on this platform (D12). One setting for the whole platform (chart <code>
+ * How strict spread is on this platform. One setting for the whole platform (chart <code>
  * placement.spread</code>); the wire form is the variant name.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link

@@ -135,7 +135,7 @@ public final class LinkType {
     }
 
     /**
-     * One of [<code>LINK_CARDINALITIES</code>].
+     * <code>one_to_one</code>, <code>one_to_many</code> or <code>many_to_many</code>.
      *
      * @return the value, never null
      */
@@ -356,7 +356,7 @@ public final class LinkType {
         }
 
         /**
-         * One of [<code>LINK_CARDINALITIES</code>].
+         * <code>one_to_one</code>, <code>one_to_many</code> or <code>many_to_many</code>.
          *
          * @param cardinality the value
          * @return this builder

@@ -22,8 +22,6 @@ import java.util.UUID;
  * Audit payload for an import started into a managed PostgreSQL instance. The actor is the
  * enclosing request's <code>oauth_id</code>.
  *
- * <p>Identifies what was loaded and as whom; never the object's contents or a presigned URL.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

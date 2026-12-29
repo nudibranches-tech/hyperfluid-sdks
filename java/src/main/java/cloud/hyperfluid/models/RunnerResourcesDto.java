@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What a flavor resolves to on the pod, as the operator renders it — request = limit on each
+ * What a flavor resolves to on the pod, as the platform renders it — request = limit on each
  * container, and the data-root PVC size.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.

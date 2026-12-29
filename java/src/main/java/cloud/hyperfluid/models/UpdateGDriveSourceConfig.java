@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * [<code>GDriveSourceConfig</code>], loosened for an update: the credential pair is optional (omit
+ * <code>GDriveSourceConfig</code>, loosened for an update: the credential pair is optional (omit
  * both to keep the existing one) instead of exactly one being required.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.

@@ -21,8 +21,7 @@ import java.util.Optional;
 
 /**
  * One end of an audited service link: the kind as its wire string, the name, and the UID of the
- * live object the console authorised (<code>None</code> for the kinds whose objects the console
- * does not pin).
+ * live object the console authorised (absent for the kinds whose objects the console does not pin).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

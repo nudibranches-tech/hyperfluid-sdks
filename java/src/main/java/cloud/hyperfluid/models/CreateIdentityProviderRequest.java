@@ -119,8 +119,8 @@ public final class CreateIdentityProviderRequest {
     }
 
     /**
-     * Required for <code>github</code>, <code>google</code> and <code>oidc</code>; pushed to
-     * Keycloak and never stored console-side. Must be absent for <code>saml</code>.
+     * Required for <code>github</code>, <code>google</code> and <code>oidc</code>; never stored by
+     * the console. Must be absent for <code>saml</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -288,8 +288,8 @@ public final class CreateIdentityProviderRequest {
         }
 
         /**
-         * Required for <code>github</code>, <code>google</code> and <code>oidc</code>; pushed to
-         * Keycloak and never stored console-side. Must be absent for <code>saml</code>.
+         * Required for <code>github</code>, <code>google</code> and <code>oidc</code>; never stored
+         * by the console. Must be absent for <code>saml</code>.
          *
          * @param clientSecret the value, null to send an explicit {@code null}
          * @return this builder

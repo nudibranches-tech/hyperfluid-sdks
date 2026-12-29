@@ -92,7 +92,7 @@ public final class CreateSkillRequest {
     }
 
     /**
-     * One-line summary. The operator puts it in the rendered front matter, so it is what an agent
+     * One-line summary. The platform puts it in the rendered front matter, so it is what an agent
      * reads when deciding whether to load the skill.
      *
      * @return the value, empty when unset or null
@@ -197,7 +197,7 @@ public final class CreateSkillRequest {
         }
 
         /**
-         * One-line summary. The operator puts it in the rendered front matter, so it is what an
+         * One-line summary. The platform puts it in the rendered front matter, so it is what an
          * agent reads when deciding whether to load the skill.
          *
          * @param description the value, null to send an explicit {@code null}

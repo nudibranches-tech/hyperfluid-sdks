@@ -77,7 +77,7 @@ public final class AiAgentDataSourceDto {
     }
 
     /**
-     * The {@code data_dock_id} property.
+     * A data dock of the agent's own environment.
      *
      * @return the value, never null
      */
@@ -86,7 +86,7 @@ public final class AiAgentDataSourceDto {
     }
 
     /**
-     * The {@code slug} property.
+     * The data dock's slug. Read from the data dock: the value sent in a request is ignored.
      *
      * @return the value, never null
      */
@@ -168,7 +168,7 @@ public final class AiAgentDataSourceDto {
         private Builder() {}
 
         /**
-         * The {@code data_dock_id} property.
+         * A data dock of the agent's own environment.
          *
          * @param dataDockId the value
          * @return this builder
@@ -179,7 +179,7 @@ public final class AiAgentDataSourceDto {
         }
 
         /**
-         * The {@code slug} property.
+         * The data dock's slug. Read from the data dock: the value sent in a request is ignored.
          *
          * @param slug the value
          * @return this builder

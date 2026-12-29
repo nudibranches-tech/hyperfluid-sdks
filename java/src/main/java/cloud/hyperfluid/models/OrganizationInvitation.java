@@ -24,11 +24,6 @@ import java.util.UUID;
 /**
  * An invitation row as returned to API callers.
  *
- * <p>The token itself is deliberately absent: only its SHA-256 hash is persisted (<code>token_hash
- * </code>), and the raw token only ever leaves the console once, by email or in the response that
- * generated a link. This keeps the org-viewer-gated list endpoint from ever exposing a usable
- * token.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -220,7 +215,7 @@ public final class OrganizationInvitation {
     }
 
     /**
-     * When the invitation e-mail was last attempted, <code>None</code> before any attempt.
+     * When the invitation e-mail was last attempted, absent before any attempt.
      *
      * @return the value, empty when unset or null
      */
@@ -256,8 +251,7 @@ public final class OrganizationInvitation {
     }
 
     /**
-     * <code>None</code> for invitations sent by the platform cockpit, whose admins are not console
-     * users.
+     * Absent for invitations sent by the platform cockpit, whose admins are not console users.
      *
      * @return the value, empty when unset or null
      */
@@ -538,7 +532,7 @@ public final class OrganizationInvitation {
         }
 
         /**
-         * When the invitation e-mail was last attempted, <code>None</code> before any attempt.
+         * When the invitation e-mail was last attempted, absent before any attempt.
          *
          * @param emailLastAttemptAt the value, null to send an explicit {@code null}
          * @return this builder
@@ -582,8 +576,7 @@ public final class OrganizationInvitation {
         }
 
         /**
-         * <code>None</code> for invitations sent by the platform cockpit, whose admins are not
-         * console users.
+         * Absent for invitations sent by the platform cockpit, whose admins are not console users.
          *
          * @param invitedBy the value, null to send an explicit {@code null}
          * @return this builder

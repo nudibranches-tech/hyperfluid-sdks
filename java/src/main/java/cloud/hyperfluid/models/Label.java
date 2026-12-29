@@ -26,13 +26,6 @@ import java.util.Objects;
  * Full label definition supporting both static and dynamic types. This is the primary type used for
  * document classification labels.
  *
- * <p>Example YAML: ```yaml # Static label - id: facture_eau type: static description: "Water
- * utility invoices"
- *
- * <p># Dynamic label with placeholders - id: travaux type: dynamic description: "Construction work
- * documents" format: "TRAVAUX/{year}/{date}-{work_name}" placeholders: - id: year source: "Extract
- * the year from the document" format: "YYYY" rules: ["Must be 4 digits"] ```
- *
  * <p>One of the variants below, told apart by {@code type}. A value this version of the SDK does
  * not know parses as {@link Unrecognized}, which keeps its properties.
  */

@@ -28,6 +28,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class AiUsageBreakdownRow {
+    @JsonProperty("cached_input_tokens")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> cachedInputTokens = JsonField.missing();
+
     @JsonProperty("client_error_count")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Long> clientErrorCount = JsonField.missing();
@@ -91,6 +95,7 @@ public final class AiUsageBreakdownRow {
     private AiUsageBreakdownRow() {}
 
     private AiUsageBreakdownRow(Builder builder) {
+        this.cachedInputTokens = builder.cachedInputTokens;
         this.clientErrorCount = builder.clientErrorCount;
         this.decisions = builder.decisions;
         this.errorCount = builder.errorCount;
@@ -126,6 +131,7 @@ public final class AiUsageBreakdownRow {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.cachedInputTokens = cachedInputTokens;
         builder.clientErrorCount = clientErrorCount;
         builder.decisions = decisions;
         builder.errorCount = errorCount;
@@ -144,6 +150,16 @@ public final class AiUsageBreakdownRow {
         builder.sublabel = sublabel;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Prompt tokens served from cache. <code>null</code> when nothing reported in the window, and
+     * on the hourly source.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> cachedInputTokens() {
+        return cachedInputTokens.asOptional();
     }
 
     /**
@@ -318,7 +334,8 @@ public final class AiUsageBreakdownRow {
             return false;
         }
         AiUsageBreakdownRow that = (AiUsageBreakdownRow) o;
-        return Objects.equals(clientErrorCount, that.clientErrorCount)
+        return Objects.equals(cachedInputTokens, that.cachedInputTokens)
+                && Objects.equals(clientErrorCount, that.clientErrorCount)
                 && Objects.equals(decisions, that.decisions)
                 && Objects.equals(errorCount, that.errorCount)
                 && Objects.equals(inputTokens, that.inputTokens)
@@ -340,6 +357,7 @@ public final class AiUsageBreakdownRow {
     @Override
     public int hashCode() {
         return Objects.hash(
+                cachedInputTokens,
                 clientErrorCount,
                 decisions,
                 errorCount,
@@ -362,7 +380,9 @@ public final class AiUsageBreakdownRow {
     @Override
     public String toString() {
         return "AiUsageBreakdownRow{"
-                + "clientErrorCount="
+                + "cachedInputTokens="
+                + cachedInputTokens
+                + ", clientErrorCount="
                 + clientErrorCount
                 + ", decisions="
                 + decisions
@@ -401,6 +421,7 @@ public final class AiUsageBreakdownRow {
 
     /** Builds {@link AiUsageBreakdownRow}. */
     public static final class Builder {
+        private JsonField<Long> cachedInputTokens = JsonField.missing();
         private JsonField<Long> clientErrorCount = JsonField.missing();
         private Long decisions;
         private JsonField<Long> errorCount = JsonField.missing();
@@ -420,6 +441,18 @@ public final class AiUsageBreakdownRow {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Prompt tokens served from cache. <code>null</code> when nothing reported in the window,
+         * and on the hourly source.
+         *
+         * @param cachedInputTokens the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cachedInputTokens(Long cachedInputTokens) {
+            this.cachedInputTokens = JsonField.ofNullable(cachedInputTokens);
+            return this;
+        }
 
         /**
          * 4xx answers, guardrail blocks included. <code>null</code> on the hourly source.

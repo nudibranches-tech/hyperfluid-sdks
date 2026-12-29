@@ -13,16 +13,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Request body for creating a <code>GithubRunner</code> pool CR.
+ * Request body for creating a pool of GitHub runners.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -36,13 +34,9 @@ public final class CreateGithubRunnerRequest {
     @JsonProperty("connection")
     private String connection;
 
-    @JsonProperty("egress_mode")
+    @JsonProperty("egress")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<GithubRunnerEgressModeDto> egressMode = JsonField.missing();
-
-    @JsonProperty("extra_egress_fqdns")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<List<String>> extraEgressFqdns = JsonField.missing();
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
 
     @JsonProperty("flavor")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -80,8 +74,7 @@ public final class CreateGithubRunnerRequest {
 
     private CreateGithubRunnerRequest(Builder builder) {
         this.connection = builder.connection;
-        this.egressMode = builder.egressMode;
-        this.extraEgressFqdns = builder.extraEgressFqdns.map(Utils::copyList);
+        this.egress = builder.egress;
         this.flavor = builder.flavor;
         this.maxRunners = builder.maxRunners;
         this.minRunners = builder.minRunners;
@@ -110,8 +103,7 @@ public final class CreateGithubRunnerRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.connection = connection;
-        builder.egressMode = egressMode;
-        builder.extraEgressFqdns = extraEgressFqdns.map(Utils::mutableList);
+        builder.egress = egress;
         builder.flavor = flavor;
         builder.maxRunners = maxRunners;
         builder.minRunners = minRunners;
@@ -135,23 +127,12 @@ public final class CreateGithubRunnerRequest {
     }
 
     /**
-     * The {@code egress_mode} property.
+     * The {@code egress} property.
      *
      * @return the value, empty when unset or null
      */
-    public Optional<GithubRunnerEgressModeDto> egressMode() {
-        return egressMode.asOptional();
-    }
-
-    /**
-     * Extra destinations the pool's network policy allows egress to, beyond the built-in GitHub
-     * Actions preset. <code>host</code> opens 443/TCP; <code>host:port</code> opens that port
-     * instead (<code>deb.debian.org:80</code>, <code>registry.corp.example:5000</code>).
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<List<String>> extraEgressFqdns() {
-        return extraEgressFqdns.asOptional();
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -184,7 +165,7 @@ public final class CreateGithubRunnerRequest {
     /**
      * Pool name — must be a valid DNS-1123 label, at most 45 characters (GitHub's runner scale-set
      * name limit). The value workflows put in <code>runs-on:</code> is the registered scale-set
-     * name the operator derives from it and reports back as <code>status.runner_scale_set_name
+     * name the platform derives from it and reports back as <code>status.runner_scale_set_name
      * </code>.
      *
      * @return the value, never null
@@ -215,12 +196,6 @@ public final class CreateGithubRunnerRequest {
     /**
      * The name this pool registers under with GitHub — **the value workflows put in <code>runs-on:
      * </code>**, and the only thing GitHub schedules a job on for a runner scale set.
-     *
-     * <p>Absent (or empty) keeps the name Hyperfluid derives, <code>&lt;name&gt;-&lt;digest&gt;
-     * </code>, which is unique across the GitHub org by construction. Setting it trades that for a
-     * name you choose (<code>ubuntu-latest</code>, <code>hyperfluid-linux-l</code>, …); the request
-     * is rejected with a 409 if another pool on the same GitHub target and runner group already
-     * claims it.
      *
      * @return the value, empty when unset or null
      */
@@ -266,8 +241,7 @@ public final class CreateGithubRunnerRequest {
         }
         CreateGithubRunnerRequest that = (CreateGithubRunnerRequest) o;
         return Objects.equals(connection, that.connection)
-                && Objects.equals(egressMode, that.egressMode)
-                && Objects.equals(extraEgressFqdns, that.extraEgressFqdns)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(flavor, that.flavor)
                 && Objects.equals(maxRunners, that.maxRunners)
                 && Objects.equals(minRunners, that.minRunners)
@@ -283,8 +257,7 @@ public final class CreateGithubRunnerRequest {
     public int hashCode() {
         return Objects.hash(
                 connection,
-                egressMode,
-                extraEgressFqdns,
+                egress,
                 flavor,
                 maxRunners,
                 minRunners,
@@ -301,10 +274,8 @@ public final class CreateGithubRunnerRequest {
         return "CreateGithubRunnerRequest{"
                 + "connection="
                 + connection
-                + ", egressMode="
-                + egressMode
-                + ", extraEgressFqdns="
-                + extraEgressFqdns
+                + ", egress="
+                + egress
                 + ", flavor="
                 + flavor
                 + ", maxRunners="
@@ -329,8 +300,7 @@ public final class CreateGithubRunnerRequest {
     /** Builds {@link CreateGithubRunnerRequest}. */
     public static final class Builder {
         private String connection;
-        private JsonField<GithubRunnerEgressModeDto> egressMode = JsonField.missing();
-        private JsonField<List<String>> extraEgressFqdns = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<RunnerFlavorDto> flavor = JsonField.missing();
         private JsonField<Integer> maxRunners = JsonField.missing();
         private JsonField<Integer> minRunners = JsonField.missing();
@@ -356,42 +326,13 @@ public final class CreateGithubRunnerRequest {
         }
 
         /**
-         * The {@code egress_mode} property.
+         * The {@code egress} property.
          *
-         * @param egressMode the value, null to send an explicit {@code null}
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder egressMode(GithubRunnerEgressModeDto egressMode) {
-            this.egressMode = JsonField.ofNullable(egressMode);
-            return this;
-        }
-
-        /**
-         * Extra destinations the pool's network policy allows egress to, beyond the built-in GitHub
-         * Actions preset. <code>host</code> opens 443/TCP; <code>host:port</code> opens that port
-         * instead (<code>deb.debian.org:80</code>, <code>registry.corp.example:5000</code>).
-         *
-         * @param extraEgressFqdns the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder extraEgressFqdns(List<String> extraEgressFqdns) {
-            this.extraEgressFqdns = JsonField.ofNullable(Utils.mutableList(extraEgressFqdns));
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code extra_egress_fqdns}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addExtraEgressFqdnsItem(String item) {
-            List<String> items = this.extraEgressFqdns.orNull();
-            if (items == null) {
-                items = new ArrayList<>();
-                this.extraEgressFqdns = JsonField.ofNullable(items);
-            }
-            items.add(item);
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -431,7 +372,7 @@ public final class CreateGithubRunnerRequest {
         /**
          * Pool name — must be a valid DNS-1123 label, at most 45 characters (GitHub's runner
          * scale-set name limit). The value workflows put in <code>runs-on:</code> is the registered
-         * scale-set name the operator derives from it and reports back as <code>
+         * scale-set name the platform derives from it and reports back as <code>
          * status.runner_scale_set_name</code>.
          *
          * @param name the value
@@ -468,12 +409,6 @@ public final class CreateGithubRunnerRequest {
         /**
          * The name this pool registers under with GitHub — **the value workflows put in <code>
          * runs-on:</code>**, and the only thing GitHub schedules a job on for a runner scale set.
-         *
-         * <p>Absent (or empty) keeps the name Hyperfluid derives, <code>&lt;name&gt;-&lt;digest&gt;
-         * </code>, which is unique across the GitHub org by construction. Setting it trades that
-         * for a name you choose (<code>ubuntu-latest</code>, <code>hyperfluid-linux-l</code>, …);
-         * the request is rejected with a 409 if another pool on the same GitHub target and runner
-         * group already claims it.
          *
          * @param runsOn the value, null to send an explicit {@code null}
          * @return this builder

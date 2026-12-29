@@ -21,8 +21,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Audit payload for a Red Team repository registration (ADR-0066). The actor is the enclosing
- * request's <code>oauth_id</code>; ids and the tracked ref only.
+ * Audit payload for a Red Team repository registration. The actor is the enclosing request's <code>
+ * oauth_id</code>; ids and the tracked ref only.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

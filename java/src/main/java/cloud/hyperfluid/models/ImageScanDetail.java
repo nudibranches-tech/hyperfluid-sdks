@@ -261,7 +261,7 @@ public final class ImageScanDetail {
     }
 
     /**
-     * <code>trivy</code> | <code>grype</code> — the backend of the last scan (ADR-0055 §4).
+     * <code>trivy</code> | <code>grype</code> — the backend of the last scan.
      *
      * @return the value, empty when unset or null
      */
@@ -616,7 +616,7 @@ public final class ImageScanDetail {
         }
 
         /**
-         * <code>trivy</code> | <code>grype</code> — the backend of the last scan (ADR-0055 §4).
+         * <code>trivy</code> | <code>grype</code> — the backend of the last scan.
          *
          * @param scanner the value, null to send an explicit {@code null}
          * @return this builder

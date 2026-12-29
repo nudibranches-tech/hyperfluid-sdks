@@ -39,11 +39,16 @@ public final class IcebergCreateIcebergDataContainer {
     }
 
     /**
-     * {@code POST /api/v1/data-containers/iceberg}.
+     * Create an Iceberg data container, and wait for its catalog to be ready.
+     *
+     * <p>Deprecated: <code>POST /api/v1/data-docks/{data_dock_id}/catalogs</code> declares the same
+     * catalog without blocking.
      *
      * @param createIcebergDataContainerRequestBody the request body
      * @return the response body
+     * @deprecated the API deprecates this operation.
      */
+    @Deprecated
     public DataContainerOverview createIcebergDataContainer(
             final CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody) {
         return createIcebergDataContainer(
@@ -51,12 +56,17 @@ public final class IcebergCreateIcebergDataContainer {
     }
 
     /**
-     * {@code POST /api/v1/data-containers/iceberg}.
+     * Create an Iceberg data container, and wait for its catalog to be ready.
+     *
+     * <p>Deprecated: <code>POST /api/v1/data-docks/{data_dock_id}/catalogs</code> declares the same
+     * catalog without blocking.
      *
      * @param createIcebergDataContainerRequestBody the request body
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body
+     * @deprecated the API deprecates this operation.
      */
+    @Deprecated
     public DataContainerOverview createIcebergDataContainer(
             final CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody,
             final RequestOptions requestOptions) {
@@ -89,11 +99,16 @@ public final class IcebergCreateIcebergDataContainer {
         private WithRawResponse() {}
 
         /**
-         * {@code POST /api/v1/data-containers/iceberg}.
+         * Create an Iceberg data container, and wait for its catalog to be ready.
+         *
+         * <p>Deprecated: <code>POST /api/v1/data-docks/{data_dock_id}/catalogs</code> declares the
+         * same catalog without blocking.
          *
          * @param createIcebergDataContainerRequestBody the request body
          * @return the status, headers and body
+         * @deprecated the API deprecates this operation.
          */
+        @Deprecated
         public ApiResponse<DataContainerOverview> createIcebergDataContainer(
                 final CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody) {
             return createIcebergDataContainer(
@@ -101,12 +116,17 @@ public final class IcebergCreateIcebergDataContainer {
         }
 
         /**
-         * {@code POST /api/v1/data-containers/iceberg}.
+         * Create an Iceberg data container, and wait for its catalog to be ready.
+         *
+         * <p>Deprecated: <code>POST /api/v1/data-docks/{data_dock_id}/catalogs</code> declares the
+         * same catalog without blocking.
          *
          * @param createIcebergDataContainerRequestBody the request body
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
+         * @deprecated the API deprecates this operation.
          */
+        @Deprecated
         public ApiResponse<DataContainerOverview> createIcebergDataContainer(
                 final CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody,
                 final RequestOptions requestOptions) {

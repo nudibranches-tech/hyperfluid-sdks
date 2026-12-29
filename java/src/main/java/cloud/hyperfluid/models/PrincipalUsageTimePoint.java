@@ -22,11 +22,6 @@ import java.util.Optional;
 /**
  * One point of the consumption-over-time series, for a single principal.
  *
- * <p>Bucket geometry matches [<code>ModelUsageTimePoint</code>]. The principal fields carry the
- * same identity and name-resolution semantics as [<code>PrincipalUsage</code>]: <code>name</code>
- * is <code>None</code> for the unknown sentinel or a since-deleted principal, and <code>key_prefix
- * </code> is populated for API keys only.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

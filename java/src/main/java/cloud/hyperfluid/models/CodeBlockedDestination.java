@@ -91,7 +91,7 @@ public final class CodeBlockedDestination {
     }
 
     /**
-     * A host name when DNS revealed it, else an address or a Cilium identity.
+     * A host name when DNS revealed it, else an address or a network identity.
      *
      * @return the value, never null
      */
@@ -195,7 +195,7 @@ public final class CodeBlockedDestination {
         }
 
         /**
-         * A host name when DNS revealed it, else an address or a Cilium identity.
+         * A host name when DNS revealed it, else an address or a network identity.
          *
          * @param destination the value
          * @return this builder

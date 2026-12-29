@@ -15,7 +15,7 @@ class KafkaServicesTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"broker_replicas\":123456789,\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"description\":\"sample\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"min_insync_replicas\":-123456789,\"name\":\"sample\",\"replication_factor\":123456789,\"schema_registry_enabled\":true,\"slug\":\"sample\",\"status\":\"sample\",\"storage_size_gb\":123456789,\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}");
+                        "{\"authorization\":\"grants\",\"broker_replicas\":-2147483648,\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"description\":\"sample\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"min_insync_replicas\":-123456789,\"name\":\"sample\",\"replication_factor\":-2147483648,\"schema_registry_enabled\":false,\"slug\":\"sample\",\"status\":\"sample\",\"storage_size_gb\":-2147483648,\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}");
         mock.client
                 .kafkaServices()
                 .retrieve(java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
@@ -42,7 +42,7 @@ class KafkaServicesTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"broker_replicas\":123456789,\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"description\":\"sample\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"min_insync_replicas\":-123456789,\"name\":\"sample\",\"replication_factor\":123456789,\"schema_registry_enabled\":true,\"slug\":\"sample\",\"status\":\"sample\",\"storage_size_gb\":123456789,\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}");
+                        "{\"authorization\":\"grants\",\"broker_replicas\":-2147483648,\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"description\":\"sample\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"min_insync_replicas\":-123456789,\"name\":\"sample\",\"replication_factor\":-2147483648,\"schema_registry_enabled\":false,\"slug\":\"sample\",\"status\":\"sample\",\"storage_size_gb\":-2147483648,\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}");
         mock.client
                 .kafkaServices()
                 .update(
@@ -55,21 +55,15 @@ class KafkaServicesTest {
     }
 
     @Test
-    void retrieveLastBundle() throws Exception {
-        PerseidMock mock = new PerseidMock(200, "application/octet-stream", "sample");
-        assertEquals(
-                "sample",
-                new String(
-                        mock.client
-                                .kafkaServices()
-                                .retrieveLastBundle(
-                                        java.util.UUID.fromString(
-                                                "3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-                                .bytes(),
-                        java.nio.charset.StandardCharsets.UTF_8));
+    void retrieveClusterCa() throws Exception {
+        PerseidMock mock = new PerseidMock(200, "application/json", "{\"pem\":\"sample\"}");
+        mock.client
+                .kafkaServices()
+                .retrieveClusterCa(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
         assertEquals(
                 List.of(
-                        "GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/last-bundle"),
+                        "GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/cluster-ca"),
                 mock.requests);
     }
 
@@ -86,12 +80,25 @@ class KafkaServicesTest {
     }
 
     @Test
+    void nodePoolMigration() throws Exception {
+        PerseidMock mock = new PerseidMock(200, "application/json", "{\"phase\":\"sample\"}");
+        mock.client
+                .kafkaServices()
+                .nodePoolMigration(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of(
+                        "POST /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/node-pool-migration"),
+                mock.requests);
+    }
+
+    @Test
     void list() throws Exception {
         PerseidMock mock =
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"broker_replicas\":123456789,\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"description\":\"sample\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"min_insync_replicas\":-123456789,\"name\":\"sample\",\"replication_factor\":123456789,\"schema_registry_enabled\":true,\"slug\":\"sample\",\"status\":\"sample\",\"storage_size_gb\":123456789,\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}]");
+                        "{\"data\":[{\"authorization\":\"grants\",\"broker_replicas\":2147483647,\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"description\":\"sample\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"min_insync_replicas\":-123456789,\"name\":\"sample\",\"replication_factor\":2147483647,\"schema_registry_enabled\":true,\"slug\":\"sample\",\"status\":\"sample\",\"storage_size_gb\":-123456789,\"updated_at\":\"2024-03-15T10:30:45.123+02:00\"}],\"limit\":9007199254740993,\"page\":-9007199254740993,\"total\":9007199254740993}");
         mock.client
                 .kafkaServices()
                 .list(
@@ -109,7 +116,7 @@ class KafkaServicesTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"broker_replicas\":123456789,\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"description\":\"sample\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"min_insync_replicas\":-123456789,\"name\":\"sample\",\"replication_factor\":123456789,\"schema_registry_enabled\":true,\"slug\":\"sample\",\"status\":\"sample\",\"storage_size_gb\":123456789,\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}");
+                        "{\"authorization\":\"grants\",\"broker_replicas\":-2147483648,\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"description\":\"sample\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"min_insync_replicas\":-123456789,\"name\":\"sample\",\"replication_factor\":-2147483648,\"schema_registry_enabled\":false,\"slug\":\"sample\",\"status\":\"sample\",\"storage_size_gb\":-2147483648,\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}");
         mock.client
                 .kafkaServices()
                 .create(

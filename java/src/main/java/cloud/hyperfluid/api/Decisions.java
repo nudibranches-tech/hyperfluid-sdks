@@ -115,7 +115,7 @@ public final class Decisions {
     /**
      * Ask a platform shared decision model (e.g. <code>decide-s</code>) one or more closed
      * questions about a state. Metered and, when priced, debited per decision to the calling
-     * organization by the gateway (§7).
+     * organization by the gateway.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param name the {@code name} path parameter
@@ -130,7 +130,7 @@ public final class Decisions {
     /**
      * Ask a platform shared decision model (e.g. <code>decide-s</code>) one or more closed
      * questions about a state. Metered and, when priced, debited per decision to the calling
-     * organization by the gateway (§7).
+     * organization by the gateway.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param name the {@code name} path parameter
@@ -231,7 +231,7 @@ public final class Decisions {
         /**
          * Ask a platform shared decision model (e.g. <code>decide-s</code>) one or more closed
          * questions about a state. Metered and, when priced, debited per decision to the calling
-         * organization by the gateway (§7).
+         * organization by the gateway.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param name the {@code name} path parameter
@@ -248,7 +248,7 @@ public final class Decisions {
         /**
          * Ask a platform shared decision model (e.g. <code>decide-s</code>) one or more closed
          * questions about a state. Metered and, when priced, debited per decision to the calling
-         * organization by the gateway (§7).
+         * organization by the gateway.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param name the {@code name} path parameter

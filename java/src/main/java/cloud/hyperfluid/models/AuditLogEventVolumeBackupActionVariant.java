@@ -19,7 +19,7 @@ import java.util.Objects;
 
 /**
  * A principal released a restore's hold on a volume ("start with an empty volume") or deleted an
- * app or workstation without its final restore point (ADR-0063 D9, D11).
+ * app or workstation without its final restore point.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

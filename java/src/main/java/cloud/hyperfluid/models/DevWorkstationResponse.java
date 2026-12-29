@@ -166,10 +166,8 @@ public final class DevWorkstationResponse {
     }
 
     /**
-     * Inference provider from the live CR (<code>sapience</code> | <code>openrouter</code> | <code>
-     * claude</code>). Populated on the detail GET only (the CR read is per-resource); <code>null
-     * </code> in list responses. Drives provider-dependent UI such as the Agents tab surface
-     * (opencode chat vs Claude Code terminals).
+     * Inference provider of the workstation (<code>sapience</code> | <code>openrouter</code> |
+     * <code>claude</code>). Populated on the detail GET only; <code>null</code> in list responses.
      *
      * @return the value, empty when unset or null
      */
@@ -265,8 +263,8 @@ public final class DevWorkstationResponse {
     }
 
     /**
-     * Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the detail
-     * GET and the PATCH only; <code>null</code> in list responses.
+     * Whether the workspace is backed up. Populated on the detail GET and the PATCH only; <code>
+     * null</code> in list responses.
      *
      * @return the value, empty when unset or null
      */
@@ -444,10 +442,9 @@ public final class DevWorkstationResponse {
         }
 
         /**
-         * Inference provider from the live CR (<code>sapience</code> | <code>openrouter</code> |
-         * <code>claude</code>). Populated on the detail GET only (the CR read is per-resource);
-         * <code>null</code> in list responses. Drives provider-dependent UI such as the Agents tab
-         * surface (opencode chat vs Claude Code terminals).
+         * Inference provider of the workstation (<code>sapience</code> | <code>openrouter</code> |
+         * <code>claude</code>). Populated on the detail GET only; <code>null</code> in list
+         * responses.
          *
          * @param inferenceProvider the value, null to send an explicit {@code null}
          * @return this builder
@@ -591,8 +588,8 @@ public final class DevWorkstationResponse {
         }
 
         /**
-         * Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the
-         * detail GET and the PATCH only; <code>null</code> in list responses.
+         * Whether the workspace is backed up. Populated on the detail GET and the PATCH only;
+         * <code>null</code> in list responses.
          *
          * @param volumeBackupEnabled the value, null to send an explicit {@code null}
          * @return this builder

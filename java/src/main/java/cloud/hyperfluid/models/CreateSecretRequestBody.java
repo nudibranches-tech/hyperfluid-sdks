@@ -102,11 +102,6 @@ public final class CreateSecretRequestBody {
      * Hierarchical name, <code>/</code>-separated (<code>prod/db</code>). Max 255 characters and 10
      * segments of at least 3 characters each.
      *
-     * <p>With <code>scope: user</code> this is a **leaf**: the stored name becomes <code>
-     * users/&lt;your oidc sub&gt;/&lt;name&gt;</code>, so the budget left for it is 212 characters
-     * and 8 segments. <code>users</code> is a reserved top-level segment and is refused in either
-     * scope. Every response echoes the full stored name.
-     *
      * @return the value, never null
      */
     public String name() {
@@ -245,11 +240,6 @@ public final class CreateSecretRequestBody {
         /**
          * Hierarchical name, <code>/</code>-separated (<code>prod/db</code>). Max 255 characters
          * and 10 segments of at least 3 characters each.
-         *
-         * <p>With <code>scope: user</code> this is a **leaf**: the stored name becomes <code>
-         * users/&lt;your oidc sub&gt;/&lt;name&gt;</code>, so the budget left for it is 212
-         * characters and 8 segments. <code>users</code> is a reserved top-level segment and is
-         * refused in either scope. Every response echoes the full stored name.
          *
          * @param name the value
          * @return this builder

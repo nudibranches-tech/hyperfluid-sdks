@@ -194,7 +194,7 @@ public final class CodeSessionsMessages {
                         .build();
         return client.call("POST", url)
                 .json(codeSendMessageRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "409")
                 .options(requestOptions)
                 .returning(CodeSendMessageResponse.class);
     }
@@ -286,7 +286,13 @@ public final class CodeSessionsMessages {
                         .addPathSegments("content")
                         .build();
         return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "413",
+                        "429")
                 .options(requestOptions)
                 .returningBinary();
     }

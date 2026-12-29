@@ -12,17 +12,6 @@ import java.util.Objects;
 /**
  * The wire protocol a serving actually speaks.
  *
- * <p>The platform's whole inference surface — the LLM gateway's OpenAI routes, the console
- * playground, agents and workstations — talks OpenAI. A model that only speaks KServe's native v2
- * predict protocol (Triton, most notably) is a running, GPU-holding serving that none of that can
- * call, and before this type existed nothing in the catalog said so: the model was listed as <code>
- * Ready</code>, offered in every picker, and every call to it failed somewhere downstream.
- *
- * <p>[<code>Default</code>] is [<code>ModelProtocol::OpenAi</code>] on purpose. The vast majority
- * of servings are OpenAI-capable, and the absence of Triton evidence must not black-hole a working
- * model — a wrong <code>Unknown</code> would refuse traffic that works today, which is strictly
- * worse than a wrong <code>OpenAi</code> that fails the same way it does now.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

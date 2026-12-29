@@ -21,13 +21,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Structured projection of a **control-plane** (console) authorization decision, distilled from the
- * raw OPA decision log for <code>console/authz/decision</code>. This is the <code>event</code>
- * payload stored for the <code>console_authz_decision</code> audit-log type and rendered by the
- * audit-log UI. <code>organization_id</code> is the trusted scoping key (set by the PEP from the
- * authenticated request, never the client). Per-org isolation on read relies on it: the read path
- * filters <code>WHERE organization_id = $1</code> after an <code>is_viewer</code> check, so a
- * correctly-attributed org here is what prevents cross-org leakage.
+ * One access decision of the console, as the audit log stores and shows it (<code>
+ * console_authz_decision</code>).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -223,8 +218,8 @@ public final class ConsoleAuthzDecisionLog {
     }
 
     /**
-     * The principal's OPA subject (a user's OIDC <code>sub</code>, or a service account's <code>
-     * client_id</code>).
+     * The principal's subject: a user's OIDC <code>sub</code>, or a service account's <code>
+     * client_id</code>.
      *
      * @return the value, never null
      */
@@ -465,8 +460,8 @@ public final class ConsoleAuthzDecisionLog {
         }
 
         /**
-         * The principal's OPA subject (a user's OIDC <code>sub</code>, or a service account's
-         * <code>client_id</code>).
+         * The principal's subject: a user's OIDC <code>sub</code>, or a service account's <code>
+         * client_id</code>.
          *
          * @param subject the value
          * @return this builder

@@ -21,13 +21,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Audit payload for a console-mediated reveal of a Ceph RGW tenant-owner key. The actor is the
- * enclosing request's <code>oauth_id</code>: the caller for an externally-authenticated read, or a
- * fixed system actor for the internal router (see <code>handlers::secrets::read_secret_value</code>
- * 's <code>SYSTEM_REVEAL_ACTOR</code>).
- *
- * <p>Never carries the secret's value, key id or any other secret material — only what identifies
- * which entry was revealed and, when resolvable, which harbor it belongs to.
+ * Audit payload for the reveal of an object-storage owner key through the console. The actor is the
+ * enclosing request's <code>oauth_id</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -78,10 +73,8 @@ public final class ObjectStorageOwnerKeyRevealedLog {
     }
 
     /**
-     * Parsed from the secret's <code>harbor-id=&lt;uuid&gt;</code> tag (<code>
-     * harbor_binding_reconciler.rs</code>'s <code>owner_secret_id_tag</code>). <code>None</code>
-     * when the tag is absent or unparsable — the reveal is still recorded, just without a harbor
-     * attribution, rather than silently skipped.
+     * The environment the key belongs to. Absent when the key does not say: the reveal is still
+     * recorded.
      *
      * @return the value, empty when unset or null
      */
@@ -157,10 +150,8 @@ public final class ObjectStorageOwnerKeyRevealedLog {
         private Builder() {}
 
         /**
-         * Parsed from the secret's <code>harbor-id=&lt;uuid&gt;</code> tag (<code>
-         * harbor_binding_reconciler.rs</code>'s <code>owner_secret_id_tag</code>). <code>None
-         * </code> when the tag is absent or unparsable — the reveal is still recorded, just without
-         * a harbor attribution, rather than silently skipped.
+         * The environment the key belongs to. Absent when the key does not say: the reveal is still
+         * recorded.
          *
          * @param harborId the value, null to send an explicit {@code null}
          * @return this builder

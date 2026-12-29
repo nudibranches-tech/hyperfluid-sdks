@@ -49,8 +49,7 @@ public final class MonitoringComputeDocks {
     /**
      * Get historical logs for a Compute Dock (all its pods in the org namespace).
      *
-     * <p>Ownership check is copied verbatim from the metrics twin; scoping filters by the harbor's
-     * workload namespace and the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label.
+     * <p>Covers every pod of the compute dock.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param computeDockId the {@code compute_dock_id} path parameter
@@ -67,8 +66,7 @@ public final class MonitoringComputeDocks {
     /**
      * Get historical logs for a Compute Dock (all its pods in the org namespace).
      *
-     * <p>Ownership check is copied verbatim from the metrics twin; scoping filters by the harbor's
-     * workload namespace and the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label.
+     * <p>Covers every pod of the compute dock.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param computeDockId the {@code compute_dock_id} path parameter
@@ -85,8 +83,7 @@ public final class MonitoringComputeDocks {
     /**
      * Get historical logs for a Compute Dock (all its pods in the org namespace).
      *
-     * <p>Ownership check is copied verbatim from the metrics twin; scoping filters by the harbor's
-     * workload namespace and the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label.
+     * <p>Covers every pod of the compute dock.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param computeDockId the {@code compute_dock_id} path parameter
@@ -107,8 +104,7 @@ public final class MonitoringComputeDocks {
     /**
      * Get historical logs for a Compute Dock (all its pods in the org namespace).
      *
-     * <p>Ownership check is copied verbatim from the metrics twin; scoping filters by the harbor's
-     * workload namespace and the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label.
+     * <p>Covers every pod of the compute dock.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param computeDockId the {@code compute_dock_id} path parameter
@@ -209,9 +205,7 @@ public final class MonitoringComputeDocks {
     /**
      * Get historical resource metrics for a Compute Dock.
      *
-     * <p>A dock spans many pods (login, REST API, slurmctld, worker <code>slurmd</code>), all
-     * stamped with the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label; the PromQL
-     * panels join series against that label in the org namespace.
+     * <p>Covers every pod of the compute dock: login, REST API, controller and workers.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param computeDockId the {@code compute_dock_id} path parameter
@@ -229,9 +223,7 @@ public final class MonitoringComputeDocks {
     /**
      * Get historical resource metrics for a Compute Dock.
      *
-     * <p>A dock spans many pods (login, REST API, slurmctld, worker <code>slurmd</code>), all
-     * stamped with the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label; the PromQL
-     * panels join series against that label in the org namespace.
+     * <p>Covers every pod of the compute dock: login, REST API, controller and workers.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param computeDockId the {@code compute_dock_id} path parameter
@@ -248,9 +240,7 @@ public final class MonitoringComputeDocks {
     /**
      * Get historical resource metrics for a Compute Dock.
      *
-     * <p>A dock spans many pods (login, REST API, slurmctld, worker <code>slurmd</code>), all
-     * stamped with the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label; the PromQL
-     * panels join series against that label in the org namespace.
+     * <p>Covers every pod of the compute dock: login, REST API, controller and workers.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param computeDockId the {@code compute_dock_id} path parameter
@@ -271,9 +261,7 @@ public final class MonitoringComputeDocks {
     /**
      * Get historical resource metrics for a Compute Dock.
      *
-     * <p>A dock spans many pods (login, REST API, slurmctld, worker <code>slurmd</code>), all
-     * stamped with the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label; the PromQL
-     * panels join series against that label in the org namespace.
+     * <p>Covers every pod of the compute dock: login, REST API, controller and workers.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param computeDockId the {@code compute_dock_id} path parameter
@@ -340,9 +328,7 @@ public final class MonitoringComputeDocks {
         /**
          * Get historical logs for a Compute Dock (all its pods in the org namespace).
          *
-         * <p>Ownership check is copied verbatim from the metrics twin; scoping filters by the
-         * harbor's workload namespace and the <code>hyperfluid.nudibranches.tech/compute-dock
-         * </code> pod label.
+         * <p>Covers every pod of the compute dock.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param computeDockId the {@code compute_dock_id} path parameter
@@ -360,9 +346,7 @@ public final class MonitoringComputeDocks {
         /**
          * Get historical logs for a Compute Dock (all its pods in the org namespace).
          *
-         * <p>Ownership check is copied verbatim from the metrics twin; scoping filters by the
-         * harbor's workload namespace and the <code>hyperfluid.nudibranches.tech/compute-dock
-         * </code> pod label.
+         * <p>Covers every pod of the compute dock.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param computeDockId the {@code compute_dock_id} path parameter
@@ -379,9 +363,7 @@ public final class MonitoringComputeDocks {
         /**
          * Get historical logs for a Compute Dock (all its pods in the org namespace).
          *
-         * <p>Ownership check is copied verbatim from the metrics twin; scoping filters by the
-         * harbor's workload namespace and the <code>hyperfluid.nudibranches.tech/compute-dock
-         * </code> pod label.
+         * <p>Covers every pod of the compute dock.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param computeDockId the {@code compute_dock_id} path parameter
@@ -402,9 +384,7 @@ public final class MonitoringComputeDocks {
         /**
          * Get historical logs for a Compute Dock (all its pods in the org namespace).
          *
-         * <p>Ownership check is copied verbatim from the metrics twin; scoping filters by the
-         * harbor's workload namespace and the <code>hyperfluid.nudibranches.tech/compute-dock
-         * </code> pod label.
+         * <p>Covers every pod of the compute dock.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param computeDockId the {@code compute_dock_id} path parameter
@@ -425,9 +405,7 @@ public final class MonitoringComputeDocks {
         /**
          * Get historical resource metrics for a Compute Dock.
          *
-         * <p>A dock spans many pods (login, REST API, slurmctld, worker <code>slurmd</code>), all
-         * stamped with the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label; the
-         * PromQL panels join series against that label in the org namespace.
+         * <p>Covers every pod of the compute dock: login, REST API, controller and workers.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param computeDockId the {@code compute_dock_id} path parameter
@@ -445,9 +423,7 @@ public final class MonitoringComputeDocks {
         /**
          * Get historical resource metrics for a Compute Dock.
          *
-         * <p>A dock spans many pods (login, REST API, slurmctld, worker <code>slurmd</code>), all
-         * stamped with the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label; the
-         * PromQL panels join series against that label in the org namespace.
+         * <p>Covers every pod of the compute dock: login, REST API, controller and workers.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param computeDockId the {@code compute_dock_id} path parameter
@@ -464,9 +440,7 @@ public final class MonitoringComputeDocks {
         /**
          * Get historical resource metrics for a Compute Dock.
          *
-         * <p>A dock spans many pods (login, REST API, slurmctld, worker <code>slurmd</code>), all
-         * stamped with the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label; the
-         * PromQL panels join series against that label in the org namespace.
+         * <p>Covers every pod of the compute dock: login, REST API, controller and workers.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param computeDockId the {@code compute_dock_id} path parameter
@@ -487,9 +461,7 @@ public final class MonitoringComputeDocks {
         /**
          * Get historical resource metrics for a Compute Dock.
          *
-         * <p>A dock spans many pods (login, REST API, slurmctld, worker <code>slurmd</code>), all
-         * stamped with the <code>hyperfluid.nudibranches.tech/compute-dock</code> pod label; the
-         * PromQL panels join series against that label in the org namespace.
+         * <p>Covers every pod of the compute dock: login, REST API, controller and workers.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param computeDockId the {@code compute_dock_id} path parameter

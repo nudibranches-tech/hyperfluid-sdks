@@ -5,6 +5,7 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.AccountOverview;
 import cloud.hyperfluid.models.AccountSession;
+import cloud.hyperfluid.models.ConnectedApp;
 import cloud.hyperfluid.models.RevokeSessionsResponse;
 import cloud.hyperfluid.models.UpdateAccountProfile;
 
@@ -58,8 +59,79 @@ public final class AccountAsync {
     }
 
     /**
-     * Unlink one of the caller's identity providers. Linking goes through Keycloak's <code>idp_link
-     * </code> action, which signs the user in at the provider.
+     * List the apps signed in as the caller or approved by them: <code>hfctl</code> and AI agents.
+     *
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<ConnectedApp>> listUsersConnectedApps() {
+        return listUsersConnectedApps(RequestOptions.none());
+    }
+
+    /**
+     * List the apps signed in as the caller or approved by them: <code>hfctl</code> and AI agents.
+     *
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<ConnectedApp>> listUsersConnectedApps(
+            final RequestOptions requestOptions) {
+        return sync.exchangeListUsersConnectedApps(requestOptions).sendAsync();
+    }
+
+    /**
+     * Disconnect an app everywhere it is signed in as the caller. Browsers stay signed in, and the
+     * app has to be approved again at its next sign-in.
+     *
+     * @param appId the {@code app_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> disconnectMyApp(final String appId) {
+        return disconnectMyApp(appId, RequestOptions.none());
+    }
+
+    /**
+     * Disconnect an app everywhere it is signed in as the caller. Browsers stay signed in, and the
+     * app has to be approved again at its next sign-in.
+     *
+     * @param appId the {@code app_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> disconnectMyApp(
+            final String appId, final RequestOptions requestOptions) {
+        return sync.exchangeDisconnectMyApp(appId, requestOptions).sendAsync();
+    }
+
+    /**
+     * Sign an app out of one of the caller's sessions, unless something else is signed in through
+     * that session.
+     *
+     * @param appId the {@code app_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteUserConnectedAppSession(
+            final String appId, final String sessionId) {
+        return deleteUserConnectedAppSession(appId, sessionId, RequestOptions.none());
+    }
+
+    /**
+     * Sign an app out of one of the caller's sessions, unless something else is signed in through
+     * that session.
+     *
+     * @param appId the {@code app_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteUserConnectedAppSession(
+            final String appId, final String sessionId, final RequestOptions requestOptions) {
+        return sync.exchangeDeleteUserConnectedAppSession(appId, sessionId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * Unlink one of the caller's identity providers.
      *
      * @param alias the {@code alias} path parameter
      * @return the response body, once received
@@ -69,8 +141,7 @@ public final class AccountAsync {
     }
 
     /**
-     * Unlink one of the caller's identity providers. Linking goes through Keycloak's <code>idp_link
-     * </code> action, which signs the user in at the provider.
+     * Unlink one of the caller's identity providers.
      *
      * @param alias the {@code alias} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -195,8 +266,81 @@ public final class AccountAsync {
         }
 
         /**
-         * Unlink one of the caller's identity providers. Linking goes through Keycloak's <code>
-         * idp_link</code> action, which signs the user in at the provider.
+         * List the apps signed in as the caller or approved by them: <code>hfctl</code> and AI
+         * agents.
+         *
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<ConnectedApp>>> listUsersConnectedApps() {
+            return listUsersConnectedApps(RequestOptions.none());
+        }
+
+        /**
+         * List the apps signed in as the caller or approved by them: <code>hfctl</code> and AI
+         * agents.
+         *
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<ConnectedApp>>> listUsersConnectedApps(
+                final RequestOptions requestOptions) {
+            return sync.exchangeListUsersConnectedApps(requestOptions).sendRawAsync();
+        }
+
+        /**
+         * Disconnect an app everywhere it is signed in as the caller. Browsers stay signed in, and
+         * the app has to be approved again at its next sign-in.
+         *
+         * @param appId the {@code app_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> disconnectMyApp(final String appId) {
+            return disconnectMyApp(appId, RequestOptions.none());
+        }
+
+        /**
+         * Disconnect an app everywhere it is signed in as the caller. Browsers stay signed in, and
+         * the app has to be approved again at its next sign-in.
+         *
+         * @param appId the {@code app_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> disconnectMyApp(
+                final String appId, final RequestOptions requestOptions) {
+            return sync.exchangeDisconnectMyApp(appId, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * Sign an app out of one of the caller's sessions, unless something else is signed in
+         * through that session.
+         *
+         * @param appId the {@code app_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteUserConnectedAppSession(
+                final String appId, final String sessionId) {
+            return deleteUserConnectedAppSession(appId, sessionId, RequestOptions.none());
+        }
+
+        /**
+         * Sign an app out of one of the caller's sessions, unless something else is signed in
+         * through that session.
+         *
+         * @param appId the {@code app_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteUserConnectedAppSession(
+                final String appId, final String sessionId, final RequestOptions requestOptions) {
+            return sync.exchangeDeleteUserConnectedAppSession(appId, sessionId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Unlink one of the caller's identity providers.
          *
          * @param alias the {@code alias} path parameter
          * @return the status, headers and body, once received
@@ -206,8 +350,7 @@ public final class AccountAsync {
         }
 
         /**
-         * Unlink one of the caller's identity providers. Linking goes through Keycloak's <code>
-         * idp_link</code> action, which signs the user in at the provider.
+         * Unlink one of the caller's identity providers.
          *
          * @param alias the {@code alias} path parameter
          * @param requestOptions headers, timeout and retries of this call

@@ -10,11 +10,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Which kind of principal an audited <code>oauth_id</code> resolved to. <code>Platform</code> is a
- * client the operator provisioned for the platform's own components in the org's realm (Bifrost,
- * the dock's Trino OAuth client, object-storage STS — see <code>platform_identities</code>). <code>
- * Unknown</code> covers both a human with no <code>user_identities</code> row yet and a subject
- * nobody owns.
+ * Which kind of principal an audited <code>oauth_id</code> belongs to. <code>Platform</code> is a
+ * client the platform created for its own components. <code>Unknown</code> is an id that matches no
+ * known principal, such as a person the console has not recorded yet.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

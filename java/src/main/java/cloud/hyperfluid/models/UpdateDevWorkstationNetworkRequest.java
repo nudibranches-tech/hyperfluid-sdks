@@ -13,17 +13,16 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Partial update of a workstation's egress network settings. Every field is optional; only present
- * fields are applied to the CR <code>spec.network</code>.
+ * Update of a workstation's egress settings: the egress lists of its environment attached to it.
+ * <code>egress</code> absent leaves them unchanged; present replaces them (an empty list detaches
+ * every list).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -34,31 +33,16 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class UpdateDevWorkstationNetworkRequest {
-    @JsonProperty("allowlists")
+    @JsonProperty("egress")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<List<String>> allowlists = JsonField.missing();
-
-    @JsonProperty("egress_profile")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<String> egressProfile = JsonField.missing();
-
-    @JsonProperty("extra_fqdns")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<List<String>> extraFqdns = JsonField.missing();
-
-    @JsonProperty("llm_providers")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<List<String>> llmProviders = JsonField.missing();
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private UpdateDevWorkstationNetworkRequest() {}
 
     private UpdateDevWorkstationNetworkRequest(Builder builder) {
-        this.allowlists = builder.allowlists.map(Utils::copyList);
-        this.egressProfile = builder.egressProfile;
-        this.extraFqdns = builder.extraFqdns.map(Utils::copyList);
-        this.llmProviders = builder.llmProviders.map(Utils::copyList);
+        this.egress = builder.egress;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -78,50 +62,18 @@ public final class UpdateDevWorkstationNetworkRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
-        builder.allowlists = allowlists.map(Utils::mutableList);
-        builder.egressProfile = egressProfile;
-        builder.extraFqdns = extraFqdns.map(Utils::mutableList);
-        builder.llmProviders = llmProviders.map(Utils::mutableList);
+        builder.egress = egress;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * Replaces the workstation's referenced <code>EgressAllowlist</code> names when present. Each
-     * must exist in the workstation's harbor namespace.
+     * The {@code egress} property.
      *
      * @return the value, empty when unset or null
      */
-    public Optional<List<String>> allowlists() {
-        return allowlists.asOptional();
-    }
-
-    /**
-     * Egress allow-list profile: <code>default</code> | <code>restricted</code> | <code>extended
-     * </code>.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<String> egressProfile() {
-        return egressProfile.asOptional();
-    }
-
-    /**
-     * Replaces the workstation's extra FQDNs when present.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<List<String>> extraFqdns() {
-        return extraFqdns.asOptional();
-    }
-
-    /**
-     * Replaces the workstation's selected managed LLM providers when present.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<List<String>> llmProviders() {
-        return llmProviders.asOptional();
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -152,30 +104,20 @@ public final class UpdateDevWorkstationNetworkRequest {
             return false;
         }
         UpdateDevWorkstationNetworkRequest that = (UpdateDevWorkstationNetworkRequest) o;
-        return Objects.equals(allowlists, that.allowlists)
-                && Objects.equals(egressProfile, that.egressProfile)
-                && Objects.equals(extraFqdns, that.extraFqdns)
-                && Objects.equals(llmProviders, that.llmProviders)
+        return Objects.equals(egress, that.egress)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-                allowlists, egressProfile, extraFqdns, llmProviders, additionalProperties);
+        return Objects.hash(egress, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "UpdateDevWorkstationNetworkRequest{"
-                + "allowlists="
-                + allowlists
-                + ", egressProfile="
-                + egressProfile
-                + ", extraFqdns="
-                + extraFqdns
-                + ", llmProviders="
-                + llmProviders
+                + "egress="
+                + egress
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -183,105 +125,19 @@ public final class UpdateDevWorkstationNetworkRequest {
 
     /** Builds {@link UpdateDevWorkstationNetworkRequest}. */
     public static final class Builder {
-        private JsonField<List<String>> allowlists = JsonField.missing();
-        private JsonField<String> egressProfile = JsonField.missing();
-        private JsonField<List<String>> extraFqdns = JsonField.missing();
-        private JsonField<List<String>> llmProviders = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * Replaces the workstation's referenced <code>EgressAllowlist</code> names when present.
-         * Each must exist in the workstation's harbor namespace.
+         * The {@code egress} property.
          *
-         * @param allowlists the value, null to send an explicit {@code null}
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder allowlists(List<String> allowlists) {
-            this.allowlists = JsonField.ofNullable(Utils.mutableList(allowlists));
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code allowlists}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addAllowlistsItem(String item) {
-            List<String> items = this.allowlists.orNull();
-            if (items == null) {
-                items = new ArrayList<>();
-                this.allowlists = JsonField.ofNullable(items);
-            }
-            items.add(item);
-            return this;
-        }
-
-        /**
-         * Egress allow-list profile: <code>default</code> | <code>restricted</code> | <code>
-         * extended</code>.
-         *
-         * @param egressProfile the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder egressProfile(String egressProfile) {
-            this.egressProfile = JsonField.ofNullable(egressProfile);
-            return this;
-        }
-
-        /**
-         * Replaces the workstation's extra FQDNs when present.
-         *
-         * @param extraFqdns the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder extraFqdns(List<String> extraFqdns) {
-            this.extraFqdns = JsonField.ofNullable(Utils.mutableList(extraFqdns));
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code extra_fqdns}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addExtraFqdnsItem(String item) {
-            List<String> items = this.extraFqdns.orNull();
-            if (items == null) {
-                items = new ArrayList<>();
-                this.extraFqdns = JsonField.ofNullable(items);
-            }
-            items.add(item);
-            return this;
-        }
-
-        /**
-         * Replaces the workstation's selected managed LLM providers when present.
-         *
-         * @param llmProviders the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder llmProviders(List<String> llmProviders) {
-            this.llmProviders = JsonField.ofNullable(Utils.mutableList(llmProviders));
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code llm_providers}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addLlmProvidersItem(String item) {
-            List<String> items = this.llmProviders.orNull();
-            if (items == null) {
-                items = new ArrayList<>();
-                this.llmProviders = JsonField.ofNullable(items);
-            }
-            items.add(item);
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 

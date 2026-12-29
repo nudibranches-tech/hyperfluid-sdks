@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A single file-mount entry returned as part of the CRD GET response.
+ * A file mounted in the app's container.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -76,8 +76,8 @@ public final class FileMountResponse {
     }
 
     /**
-     * Octal file mode, e.g. <code>"0644"</code>. <code>None</code> means the platform default will
-     * be used (<code>0644</code> for inline, <code>0400</code> for secret-backed).
+     * Octal file mode, e.g. <code>"0644"</code>. Absent means the platform default will be used (
+     * <code>0644</code> for inline, <code>0400</code> for secret-backed).
      *
      * @return the value, empty when unset or null
      */
@@ -166,8 +166,8 @@ public final class FileMountResponse {
         private Builder() {}
 
         /**
-         * Octal file mode, e.g. <code>"0644"</code>. <code>None</code> means the platform default
-         * will be used (<code>0644</code> for inline, <code>0400</code> for secret-backed).
+         * Octal file mode, e.g. <code>"0644"</code>. Absent means the platform default will be used
+         * (<code>0644</code> for inline, <code>0400</code> for secret-backed).
          *
          * @param mode the value, null to send an explicit {@code null}
          * @return this builder

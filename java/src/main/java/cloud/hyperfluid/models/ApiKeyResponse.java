@@ -197,9 +197,8 @@ public final class ApiKeyResponse {
     }
 
     /**
-     * The Keycloak subject of the member who created the key. Only the creator may ask for a higher
-     * limit on it (ADR-0077, <code>API_KEY_NOT_OWNED</code>), so the console compares it with the
-     * reader's.
+     * The identity subject of the member who created the key. Only the creator may ask for a higher
+     * limit on it.
      *
      * @return the value, never null
      */
@@ -208,7 +207,7 @@ public final class ApiKeyResponse {
     }
 
     /**
-     * The data tags bound to the key at creation (ADR-0098). Fixed for the life of the key.
+     * The data tags bound to the key at creation. Fixed for the life of the key.
      *
      * @return the value, empty when unset
      */
@@ -254,8 +253,8 @@ public final class ApiKeyResponse {
     }
 
     /**
-     * The environment the key is bound to (ADR-0084 D14). Absent: the key counts under the <code>
-     * unassigned</code> environment.
+     * The environment the key is bound to. Absent: the key counts under the <code>unassigned</code>
+     * environment.
      *
      * @return the value, empty when unset or null
      */
@@ -301,7 +300,7 @@ public final class ApiKeyResponse {
     }
 
     /**
-     * This organization's own ceilings for this key (ADR-0040), editable here.
+     * This organization's own ceilings for this key, editable here.
      *
      * @return the value, empty when unset or null
      */
@@ -347,7 +346,7 @@ public final class ApiKeyResponse {
     }
 
     /**
-     * The creator's name on the organization listing; <code>None</code> there when no member of the
+     * The creator's name on the organization listing; absent there when no member of the
      * organization holds that subject or has a name, and on every other response.
      *
      * @return the value, empty when unset or null
@@ -582,9 +581,8 @@ public final class ApiKeyResponse {
         }
 
         /**
-         * The Keycloak subject of the member who created the key. Only the creator may ask for a
-         * higher limit on it (ADR-0077, <code>API_KEY_NOT_OWNED</code>), so the console compares it
-         * with the reader's.
+         * The identity subject of the member who created the key. Only the creator may ask for a
+         * higher limit on it.
          *
          * @param createdBy the value
          * @return this builder
@@ -595,7 +593,7 @@ public final class ApiKeyResponse {
         }
 
         /**
-         * The data tags bound to the key at creation (ADR-0098). Fixed for the life of the key.
+         * The data tags bound to the key at creation. Fixed for the life of the key.
          *
          * @param dataTags the value
          * @return this builder
@@ -665,8 +663,8 @@ public final class ApiKeyResponse {
         }
 
         /**
-         * The environment the key is bound to (ADR-0084 D14). Absent: the key counts under the
-         * <code>unassigned</code> environment.
+         * The environment the key is bound to. Absent: the key counts under the <code>unassigned
+         * </code> environment.
          *
          * @param harborId the value, null to send an explicit {@code null}
          * @return this builder
@@ -722,7 +720,7 @@ public final class ApiKeyResponse {
         }
 
         /**
-         * This organization's own ceilings for this key (ADR-0040), editable here.
+         * This organization's own ceilings for this key, editable here.
          *
          * @param maxLlmRpm the value, null to send an explicit {@code null}
          * @return this builder
@@ -778,8 +776,8 @@ public final class ApiKeyResponse {
         }
 
         /**
-         * The creator's name on the organization listing; <code>None</code> there when no member of
-         * the organization holds that subject or has a name, and on every other response.
+         * The creator's name on the organization listing; absent there when no member of the
+         * organization holds that subject or has a name, and on every other response.
          *
          * @param ownerName the value, null to send an explicit {@code null}
          * @return this builder

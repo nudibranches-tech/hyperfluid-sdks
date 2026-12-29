@@ -22,7 +22,7 @@ import java.util.UUID;
 
 /**
  * Partial update of a workstation's inference settings. Every field is optional; only present
- * fields are applied to the CR <code>spec.inference</code>.
+ * fields are applied.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

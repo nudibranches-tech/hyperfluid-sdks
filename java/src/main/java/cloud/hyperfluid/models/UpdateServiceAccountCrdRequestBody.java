@@ -22,8 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Editable Keycloak-client settings. <code>client_id</code> is not among them — the CRD marks it
- * immutable, since changing it would re-point the account's grants.
+ * The client settings that can be edited. <code>client_id</code> cannot change.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

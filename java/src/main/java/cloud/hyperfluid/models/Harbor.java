@@ -21,8 +21,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * A harbor is a collection of [DataDocks](super::datadock::Datadock) Each harbor belongs to an
- * [Org](super::org::Org) Each harbor has an owner who is a [User](super::user::User)
+ * An environment: it groups data docks, belongs to an organization and has an owner.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

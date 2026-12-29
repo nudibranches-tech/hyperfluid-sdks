@@ -21,7 +21,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * The sponsor of a service account changed (ADR-0077 cycle 2, B18).
+ * The sponsor of a service account changed.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

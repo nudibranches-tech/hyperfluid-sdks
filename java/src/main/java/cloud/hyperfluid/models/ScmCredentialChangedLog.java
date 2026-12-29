@@ -24,10 +24,6 @@ import java.util.UUID;
  * Audit payload for a change to a dev workstation's git credential. The actor is the enclosing
  * request's <code>oauth_id</code>.
  *
- * <p>Never carries a token, a username or a base URL: only the ids of the secrets involved and,
- * when known, the forge logins, which are what a reviewer needs to see that a credential moved to
- * another identity.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

@@ -10,10 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * How much a table's layout is costing, worst finding first. <code>Unknown</code> is not a middle
- * ground and not a failure — it is the honest answer for a table whose metadata could not be read.
- * It must never be collapsed into <code>Healthy</code>: "we could not measure this" and "this is
- * fine" are different claims, and only one of them is safe to act on.
+ * How much a table's layout is costing, worst finding first.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

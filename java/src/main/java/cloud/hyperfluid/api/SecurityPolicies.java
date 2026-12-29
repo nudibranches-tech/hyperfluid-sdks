@@ -20,6 +20,8 @@ public final class SecurityPolicies {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final SecurityPoliciesInferenceRules inferenceRules;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -28,6 +30,8 @@ public final class SecurityPolicies {
     public SecurityPolicies(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.inferenceRules = new SecurityPoliciesInferenceRules(client);
     }
 
     /**
@@ -37,6 +41,15 @@ public final class SecurityPolicies {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code inference_rules} operations.
+     *
+     * @return the operations
+     */
+    public SecurityPoliciesInferenceRules inferenceRules() {
+        return inferenceRules;
     }
 
     /**
@@ -86,6 +99,15 @@ public final class SecurityPolicies {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code inference_rules} operations.
+         *
+         * @return the operations
+         */
+        public SecurityPoliciesInferenceRules.WithRawResponse inferenceRules() {
+            return SecurityPolicies.this.inferenceRules.withRawResponse();
+        }
 
         /**
          * Effective security policies for the organization.

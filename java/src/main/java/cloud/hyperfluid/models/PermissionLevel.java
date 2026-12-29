@@ -23,8 +23,14 @@ public final class PermissionLevel implements ToQueryParam {
     /** The value {@code "editor"}. */
     public static final PermissionLevel EDITOR = new PermissionLevel("editor", Value.EDITOR);
 
+    /** The value {@code "writer"}. */
+    public static final PermissionLevel WRITER = new PermissionLevel("writer", Value.WRITER);
+
     private static final Map<String, PermissionLevel> constants =
-            Map.ofEntries(Map.entry("viewer", VIEWER), Map.entry("editor", EDITOR));
+            Map.ofEntries(
+                    Map.entry("viewer", VIEWER),
+                    Map.entry("editor", EDITOR),
+                    Map.entry("writer", WRITER));
 
     private final String value;
     private final Value variant;
@@ -114,7 +120,9 @@ public final class PermissionLevel implements ToQueryParam {
         /** The {@code VIEWER} constant. */
         VIEWER,
         /** The {@code EDITOR} constant. */
-        EDITOR
+        EDITOR,
+        /** The {@code WRITER} constant. */
+        WRITER
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -123,6 +131,8 @@ public final class PermissionLevel implements ToQueryParam {
         VIEWER,
         /** The {@code EDITOR} constant. */
         EDITOR,
+        /** The {@code WRITER} constant. */
+        WRITER,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

@@ -20,13 +20,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The two endpoints (<code>source_object_type_id</code>/<code>target_object_type_id</code>) are
- * absent — like <code>ObjectType::api_name</code>, they are the link's structural identity;
- * retargeting a link is modelled as delete+recreate.
- *
- * <p>PATCH semantics are COALESCE-based: an absent/<code>null</code> field is left unchanged, and
- * the nullable join columns (<code>source_property</code>/ <code>target_property</code>) cannot be
- * cleared back to <code>NULL</code> via PATCH.
+ * Update of a link type. Its two endpoints (<code>source_object_type_id</code>, <code>
+ * target_object_type_id</code>) cannot change: delete the link type and create another.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

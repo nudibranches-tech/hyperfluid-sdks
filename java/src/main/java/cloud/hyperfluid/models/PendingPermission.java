@@ -22,10 +22,8 @@ import java.util.Objects;
 /**
  * One opencode permission request that is CURRENTLY pending (awaiting a user decision), normalized
  * into the same <code>{ id, sessionId, action, resources }</code> shape the frontend already
- * derives from the live <code>permission.asked</code> event stream. The list endpoint returns ALL
- * pending requests across ALL sessions of the workstation (parent + <code>task</code> sub-agents)
- * so the browser can reconcile prompts it never saw on the socket (reconnect, connection gap) and
- * so a prompt is never lost.
+ * derives from the live <code>permission.asked</code> event stream. The list returns every pending
+ * request of the workstation, across all its sessions.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

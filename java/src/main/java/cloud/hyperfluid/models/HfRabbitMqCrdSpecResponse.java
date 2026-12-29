@@ -29,6 +29,14 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class HfRabbitMqCrdSpecResponse {
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
+    @JsonProperty("egress_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
+
     @JsonProperty("image")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> image = JsonField.missing();
@@ -57,6 +65,8 @@ public final class HfRabbitMqCrdSpecResponse {
     private HfRabbitMqCrdSpecResponse() {}
 
     private HfRabbitMqCrdSpecResponse(Builder builder) {
+        this.egress = builder.egress;
+        this.egressStatus = builder.egressStatus;
         this.image = builder.image;
         this.plugins = Utils.copyList(builder.plugins);
         this.readyReplicas = builder.readyReplicas;
@@ -82,6 +92,8 @@ public final class HfRabbitMqCrdSpecResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.egress = egress;
+        builder.egressStatus = egressStatus;
         builder.image = image;
         builder.plugins = Utils.mutableList(plugins);
         builder.readyReplicas = readyReplicas;
@@ -93,9 +105,26 @@ public final class HfRabbitMqCrdSpecResponse {
     }
 
     /**
-     * The image the broker runs: the operator's resolved image once it has reconciled, otherwise
-     * the pinned <code>spec.image</code>. Absent only before the first reconcile of a broker that
-     * pins none.
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * The {@code egress_status} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egressStatus() {
+        return egressStatus.asOptional();
+    }
+
+    /**
+     * The image the broker runs: the platform's image, or the pinned <code>spec.image</code> until
+     * the broker has started. Absent before that when no image is pinned.
      *
      * @return the value, empty when unset or null
      */
@@ -113,7 +142,7 @@ public final class HfRabbitMqCrdSpecResponse {
     }
 
     /**
-     * Nodes that are ready, from the CR status.
+     * Nodes that are ready.
      *
      * @return the value, empty when unset or null
      */
@@ -176,7 +205,9 @@ public final class HfRabbitMqCrdSpecResponse {
             return false;
         }
         HfRabbitMqCrdSpecResponse that = (HfRabbitMqCrdSpecResponse) o;
-        return Objects.equals(image, that.image)
+        return Objects.equals(egress, that.egress)
+                && Objects.equals(egressStatus, that.egressStatus)
+                && Objects.equals(image, that.image)
                 && Objects.equals(plugins, that.plugins)
                 && Objects.equals(readyReplicas, that.readyReplicas)
                 && Objects.equals(replicas, that.replicas)
@@ -188,13 +219,25 @@ public final class HfRabbitMqCrdSpecResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
-                image, plugins, readyReplicas, replicas, resources, storage, additionalProperties);
+                egress,
+                egressStatus,
+                image,
+                plugins,
+                readyReplicas,
+                replicas,
+                resources,
+                storage,
+                additionalProperties);
     }
 
     @Override
     public String toString() {
         return "HfRabbitMqCrdSpecResponse{"
-                + "image="
+                + "egress="
+                + egress
+                + ", egressStatus="
+                + egressStatus
+                + ", image="
                 + image
                 + ", plugins="
                 + plugins
@@ -213,6 +256,8 @@ public final class HfRabbitMqCrdSpecResponse {
 
     /** Builds {@link HfRabbitMqCrdSpecResponse}. */
     public static final class Builder {
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
+        private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
         private JsonField<String> image = JsonField.missing();
         private List<RabbitMqPlugin> plugins;
         private JsonField<Integer> readyReplicas = JsonField.missing();
@@ -224,9 +269,30 @@ public final class HfRabbitMqCrdSpecResponse {
         private Builder() {}
 
         /**
-         * The image the broker runs: the operator's resolved image once it has reconciled,
-         * otherwise the pinned <code>spec.image</code>. Absent only before the first reconcile of a
-         * broker that pins none.
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The {@code egress_status} property.
+         *
+         * @param egressStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egressStatus(WorkloadEgressStatus egressStatus) {
+            this.egressStatus = JsonField.ofNullable(egressStatus);
+            return this;
+        }
+
+        /**
+         * The image the broker runs: the platform's image, or the pinned <code>spec.image</code>
+         * until the broker has started. Absent before that when no image is pinned.
          *
          * @param image the value, null to send an explicit {@code null}
          * @return this builder
@@ -262,7 +328,7 @@ public final class HfRabbitMqCrdSpecResponse {
         }
 
         /**
-         * Nodes that are ready, from the CR status.
+         * Nodes that are ready.
          *
          * @param readyReplicas the value, null to send an explicit {@code null}
          * @return this builder

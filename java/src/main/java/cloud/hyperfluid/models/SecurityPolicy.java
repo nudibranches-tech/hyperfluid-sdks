@@ -12,16 +12,6 @@ import java.util.Objects;
 /**
  * Security rules the platform sets for an organization.
  *
- * <p>Unlike an [<code>OrgFeature</code>](crate::domain::feature_flags::models::OrgFeature) (a
- * sellable entitlement under a Helm kill switch, with plan defaults), a security policy is posture:
- * it tightens or relaxes how a product behaves, is set by platform admins only, and resolves as
- * <code>org override ?? platform default ?? built-in default</code> for an [<code>Organization
- * </code>](SecurityPolicyScope::Organization)-scoped rule, or <code>
- * platform default ?? built-in default</code> for a [<code>Platform</code>
- * ](SecurityPolicyScope::Platform)-scoped one. A <code>Bool</code> rule is then folded with what it
- * [<code>requires</code>](SecurityPolicy::requires) and with whether its path is
- * [available](SecurityPolicy::is_available): it is effective only when all of them allow it.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.
@@ -87,6 +77,23 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy VIRTUAL_DESKTOPS_FILE_TRANSFER =
             new SecurityPolicy(
                     "virtual_desktops_file_transfer", Value.VIRTUAL_DESKTOPS_FILE_TRANSFER);
+
+    /** The value {@code "virtual_desktops_audio"}. */
+    public static final SecurityPolicy VIRTUAL_DESKTOPS_AUDIO =
+            new SecurityPolicy("virtual_desktops_audio", Value.VIRTUAL_DESKTOPS_AUDIO);
+
+    /** The value {@code "virtual_desktops_microphone"}. */
+    public static final SecurityPolicy VIRTUAL_DESKTOPS_MICROPHONE =
+            new SecurityPolicy("virtual_desktops_microphone", Value.VIRTUAL_DESKTOPS_MICROPHONE);
+
+    /** The value {@code "virtual_desktops_display_resize"}. */
+    public static final SecurityPolicy VIRTUAL_DESKTOPS_DISPLAY_RESIZE =
+            new SecurityPolicy(
+                    "virtual_desktops_display_resize", Value.VIRTUAL_DESKTOPS_DISPLAY_RESIZE);
+
+    /** The value {@code "virtual_desktops_drive"}. */
+    public static final SecurityPolicy VIRTUAL_DESKTOPS_DRIVE =
+            new SecurityPolicy("virtual_desktops_drive", Value.VIRTUAL_DESKTOPS_DRIVE);
 
     /** The value {@code "virtual_desktops_recording_required"}. */
     public static final SecurityPolicy VIRTUAL_DESKTOPS_RECORDING_REQUIRED =
@@ -233,9 +240,16 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy HFCTL_DEVICE_LOGIN =
             new SecurityPolicy("hfctl_device_login", Value.HFCTL_DEVICE_LOGIN);
 
-    /** The value {@code "airflow_custom_egress"}. */
-    public static final SecurityPolicy AIRFLOW_CUSTOM_EGRESS =
-            new SecurityPolicy("airflow_custom_egress", Value.AIRFLOW_CUSTOM_EGRESS);
+    /** The value {@code "managed_postgresql_identity_login"}. */
+    public static final SecurityPolicy MANAGED_POSTGRESQL_IDENTITY_LOGIN =
+            new SecurityPolicy(
+                    "managed_postgresql_identity_login", Value.MANAGED_POSTGRESQL_IDENTITY_LOGIN);
+
+    /** The value {@code "managed_postgresql_temporary_password_max_minutes"}. */
+    public static final SecurityPolicy MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_MAX_MINUTES =
+            new SecurityPolicy(
+                    "managed_postgresql_temporary_password_max_minutes",
+                    Value.MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_MAX_MINUTES);
 
     /** The value {@code "inference_overflow_federation"}. */
     public static final SecurityPolicy INFERENCE_OVERFLOW_FEDERATION =
@@ -259,6 +273,19 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy LLM_ASYNC_RETENTION_HOURS =
             new SecurityPolicy("llm_async_retention_hours", Value.LLM_ASYNC_RETENTION_HOURS);
 
+    /** The value {@code "kafka_external_access"}. */
+    public static final SecurityPolicy KAFKA_EXTERNAL_ACCESS =
+            new SecurityPolicy("kafka_external_access", Value.KAFKA_EXTERNAL_ACCESS);
+
+    /** The value {@code "stream_connect_external_endpoints"}. */
+    public static final SecurityPolicy STREAM_CONNECT_EXTERNAL_ENDPOINTS =
+            new SecurityPolicy(
+                    "stream_connect_external_endpoints", Value.STREAM_CONNECT_EXTERNAL_ENDPOINTS);
+
+    /** The value {@code "mcp_gateway_write_tools"}. */
+    public static final SecurityPolicy MCP_GATEWAY_WRITE_TOOLS =
+            new SecurityPolicy("mcp_gateway_write_tools", Value.MCP_GATEWAY_WRITE_TOOLS);
+
     private static final Map<String, SecurityPolicy> constants =
             Map.ofEntries(
                     Map.entry("container_apps_git_auto_sync", CONTAINER_APPS_GIT_AUTO_SYNC),
@@ -278,6 +305,10 @@ public final class SecurityPolicy implements ToQueryParam {
                     Map.entry("red_team_allowed_models", RED_TEAM_ALLOWED_MODELS),
                     Map.entry("virtual_desktops_clipboard", VIRTUAL_DESKTOPS_CLIPBOARD),
                     Map.entry("virtual_desktops_file_transfer", VIRTUAL_DESKTOPS_FILE_TRANSFER),
+                    Map.entry("virtual_desktops_audio", VIRTUAL_DESKTOPS_AUDIO),
+                    Map.entry("virtual_desktops_microphone", VIRTUAL_DESKTOPS_MICROPHONE),
+                    Map.entry("virtual_desktops_display_resize", VIRTUAL_DESKTOPS_DISPLAY_RESIZE),
+                    Map.entry("virtual_desktops_drive", VIRTUAL_DESKTOPS_DRIVE),
                     Map.entry(
                             "virtual_desktops_recording_required",
                             VIRTUAL_DESKTOPS_RECORDING_REQUIRED),
@@ -320,13 +351,21 @@ public final class SecurityPolicy implements ToQueryParam {
                             "user_pools_organization_connections",
                             USER_POOLS_ORGANIZATION_CONNECTIONS),
                     Map.entry("hfctl_device_login", HFCTL_DEVICE_LOGIN),
-                    Map.entry("airflow_custom_egress", AIRFLOW_CUSTOM_EGRESS),
+                    Map.entry(
+                            "managed_postgresql_identity_login", MANAGED_POSTGRESQL_IDENTITY_LOGIN),
+                    Map.entry(
+                            "managed_postgresql_temporary_password_max_minutes",
+                            MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_MAX_MINUTES),
                     Map.entry("inference_overflow_federation", INFERENCE_OVERFLOW_FEDERATION),
                     Map.entry("inference_overflow_external", INFERENCE_OVERFLOW_EXTERNAL),
                     Map.entry(
                             "inference_required_certifications", INFERENCE_REQUIRED_CERTIFICATIONS),
                     Map.entry("inference_client_tags", INFERENCE_CLIENT_TAGS),
-                    Map.entry("llm_async_retention_hours", LLM_ASYNC_RETENTION_HOURS));
+                    Map.entry("llm_async_retention_hours", LLM_ASYNC_RETENTION_HOURS),
+                    Map.entry("kafka_external_access", KAFKA_EXTERNAL_ACCESS),
+                    Map.entry(
+                            "stream_connect_external_endpoints", STREAM_CONNECT_EXTERNAL_ENDPOINTS),
+                    Map.entry("mcp_gateway_write_tools", MCP_GATEWAY_WRITE_TOOLS));
 
     private final String value;
     private final Value variant;
@@ -439,6 +478,14 @@ public final class SecurityPolicy implements ToQueryParam {
         VIRTUAL_DESKTOPS_CLIPBOARD,
         /** The {@code VIRTUAL_DESKTOPS_FILE_TRANSFER} constant. */
         VIRTUAL_DESKTOPS_FILE_TRANSFER,
+        /** The {@code VIRTUAL_DESKTOPS_AUDIO} constant. */
+        VIRTUAL_DESKTOPS_AUDIO,
+        /** The {@code VIRTUAL_DESKTOPS_MICROPHONE} constant. */
+        VIRTUAL_DESKTOPS_MICROPHONE,
+        /** The {@code VIRTUAL_DESKTOPS_DISPLAY_RESIZE} constant. */
+        VIRTUAL_DESKTOPS_DISPLAY_RESIZE,
+        /** The {@code VIRTUAL_DESKTOPS_DRIVE} constant. */
+        VIRTUAL_DESKTOPS_DRIVE,
         /** The {@code VIRTUAL_DESKTOPS_RECORDING_REQUIRED} constant. */
         VIRTUAL_DESKTOPS_RECORDING_REQUIRED,
         /** The {@code RED_TEAM_MAX_PROFILE} constant. */
@@ -505,8 +552,10 @@ public final class SecurityPolicy implements ToQueryParam {
         USER_POOLS_ORGANIZATION_CONNECTIONS,
         /** The {@code HFCTL_DEVICE_LOGIN} constant. */
         HFCTL_DEVICE_LOGIN,
-        /** The {@code AIRFLOW_CUSTOM_EGRESS} constant. */
-        AIRFLOW_CUSTOM_EGRESS,
+        /** The {@code MANAGED_POSTGRESQL_IDENTITY_LOGIN} constant. */
+        MANAGED_POSTGRESQL_IDENTITY_LOGIN,
+        /** The {@code MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_MAX_MINUTES} constant. */
+        MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_MAX_MINUTES,
         /** The {@code INFERENCE_OVERFLOW_FEDERATION} constant. */
         INFERENCE_OVERFLOW_FEDERATION,
         /** The {@code INFERENCE_OVERFLOW_EXTERNAL} constant. */
@@ -516,7 +565,13 @@ public final class SecurityPolicy implements ToQueryParam {
         /** The {@code INFERENCE_CLIENT_TAGS} constant. */
         INFERENCE_CLIENT_TAGS,
         /** The {@code LLM_ASYNC_RETENTION_HOURS} constant. */
-        LLM_ASYNC_RETENTION_HOURS
+        LLM_ASYNC_RETENTION_HOURS,
+        /** The {@code KAFKA_EXTERNAL_ACCESS} constant. */
+        KAFKA_EXTERNAL_ACCESS,
+        /** The {@code STREAM_CONNECT_EXTERNAL_ENDPOINTS} constant. */
+        STREAM_CONNECT_EXTERNAL_ENDPOINTS,
+        /** The {@code MCP_GATEWAY_WRITE_TOOLS} constant. */
+        MCP_GATEWAY_WRITE_TOOLS
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -547,6 +602,14 @@ public final class SecurityPolicy implements ToQueryParam {
         VIRTUAL_DESKTOPS_CLIPBOARD,
         /** The {@code VIRTUAL_DESKTOPS_FILE_TRANSFER} constant. */
         VIRTUAL_DESKTOPS_FILE_TRANSFER,
+        /** The {@code VIRTUAL_DESKTOPS_AUDIO} constant. */
+        VIRTUAL_DESKTOPS_AUDIO,
+        /** The {@code VIRTUAL_DESKTOPS_MICROPHONE} constant. */
+        VIRTUAL_DESKTOPS_MICROPHONE,
+        /** The {@code VIRTUAL_DESKTOPS_DISPLAY_RESIZE} constant. */
+        VIRTUAL_DESKTOPS_DISPLAY_RESIZE,
+        /** The {@code VIRTUAL_DESKTOPS_DRIVE} constant. */
+        VIRTUAL_DESKTOPS_DRIVE,
         /** The {@code VIRTUAL_DESKTOPS_RECORDING_REQUIRED} constant. */
         VIRTUAL_DESKTOPS_RECORDING_REQUIRED,
         /** The {@code RED_TEAM_MAX_PROFILE} constant. */
@@ -613,8 +676,10 @@ public final class SecurityPolicy implements ToQueryParam {
         USER_POOLS_ORGANIZATION_CONNECTIONS,
         /** The {@code HFCTL_DEVICE_LOGIN} constant. */
         HFCTL_DEVICE_LOGIN,
-        /** The {@code AIRFLOW_CUSTOM_EGRESS} constant. */
-        AIRFLOW_CUSTOM_EGRESS,
+        /** The {@code MANAGED_POSTGRESQL_IDENTITY_LOGIN} constant. */
+        MANAGED_POSTGRESQL_IDENTITY_LOGIN,
+        /** The {@code MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_MAX_MINUTES} constant. */
+        MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_MAX_MINUTES,
         /** The {@code INFERENCE_OVERFLOW_FEDERATION} constant. */
         INFERENCE_OVERFLOW_FEDERATION,
         /** The {@code INFERENCE_OVERFLOW_EXTERNAL} constant. */
@@ -625,6 +690,12 @@ public final class SecurityPolicy implements ToQueryParam {
         INFERENCE_CLIENT_TAGS,
         /** The {@code LLM_ASYNC_RETENTION_HOURS} constant. */
         LLM_ASYNC_RETENTION_HOURS,
+        /** The {@code KAFKA_EXTERNAL_ACCESS} constant. */
+        KAFKA_EXTERNAL_ACCESS,
+        /** The {@code STREAM_CONNECT_EXTERNAL_ENDPOINTS} constant. */
+        STREAM_CONNECT_EXTERNAL_ENDPOINTS,
+        /** The {@code MCP_GATEWAY_WRITE_TOOLS} constant. */
+        MCP_GATEWAY_WRITE_TOOLS,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

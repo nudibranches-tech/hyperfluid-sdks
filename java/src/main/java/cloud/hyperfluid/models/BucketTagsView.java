@@ -80,7 +80,7 @@ public final class BucketTagsView {
     }
 
     /**
-     * The tags the backend holds, as the operator last read them back, the platform's ownership tag
+     * The tags the backend holds, as the platform last read them back, the platform's ownership tag
      * left out. Absent: not read back yet, or the backend cannot say.
      *
      * @return the value, empty when unset or null
@@ -171,7 +171,7 @@ public final class BucketTagsView {
         private Builder() {}
 
         /**
-         * The tags the backend holds, as the operator last read them back, the platform's ownership
+         * The tags the backend holds, as the platform last read them back, the platform's ownership
          * tag left out. Absent: not read back yet, or the backend cannot say.
          *
          * @param applied the value, null to send an explicit {@code null}

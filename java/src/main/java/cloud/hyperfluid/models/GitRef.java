@@ -24,10 +24,6 @@ import java.util.Objects;
 /**
  * Which revision of the repository the file is read at.
  *
- * <p>Serialized with a <code>type</code> discriminator (<code>{type: Branch, name}</code> / <code>
- * {type: Tag, pattern}</code>). Its CRD schema is written by hand: the one schemars derives for a
- * multi-variant tagged enum is a <code>oneOf</code> that kube cannot make structural.
- *
  * <p>One of the variants below, told apart by {@code type}. A value this version of the SDK does
  * not know parses as {@link Unrecognized}, which keeps its properties.
  */

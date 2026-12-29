@@ -18,9 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A member acted on a Code session they do not own (ADR-0074): an environment owner deleting it, a
- * teammate forking it. Ids and the action only; the actor is the enclosing request's <code>oauth_id
- * </code>.
+ * A member acted on a Code session they do not own: an environment owner deleting it, a teammate
+ * forking it. Ids and the action only; the actor is the enclosing request's <code>oauth_id</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

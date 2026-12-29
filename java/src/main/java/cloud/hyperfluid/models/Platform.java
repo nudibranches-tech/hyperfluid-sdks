@@ -18,9 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * An OS/architecture pair. Shared with the registry read views ([<code>TagResponse</code>
- * ](crate::hf_console::inbound::http::handlers::registry_views::TagResponse)<code>::platforms
- * </code>) — a single <code>Platform</code> DTO rather than a second one per consumer.
+ * An OS/architecture pair.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

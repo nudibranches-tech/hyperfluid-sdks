@@ -22,7 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * What a new product starts from (ADR-0060 D13.2, the v4 journey's New product).
+ * What a new product starts from.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -38,9 +38,7 @@ public final class ChangelogsAsync {
     /**
      * Published release notes, newest first.
      *
-     * <p>Platform-wide, so there is no organization in the path and no membership to check: every
-     * authenticated user of the deployment sees the same list. Drafts never appear — the repository
-     * selects on <code>published</code> server-side.
+     * <p>Every authenticated user sees the same list. Drafts are not listed.
      *
      * @return the response body, once received
      */
@@ -51,9 +49,7 @@ public final class ChangelogsAsync {
     /**
      * Published release notes, newest first.
      *
-     * <p>Platform-wide, so there is no organization in the path and no membership to check: every
-     * authenticated user of the deployment sees the same list. Drafts never appear — the repository
-     * selects on <code>published</code> server-side.
+     * <p>Every authenticated user sees the same list. Drafts are not listed.
      *
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
@@ -65,8 +61,7 @@ public final class ChangelogsAsync {
     /**
      * Marks release notes as read for the calling user.
      *
-     * <p>Idempotent. Ids that are not published entries (drafts, deleted rows, invented ids) are
-     * ignored rather than rejected, so a stale console cannot make the call fail.
+     * <p>Idempotent. Ids that are not published entries are ignored.
      *
      * @param acknowledgeChangelogsRequest the request body
      * @return the response body, once received
@@ -79,8 +74,7 @@ public final class ChangelogsAsync {
     /**
      * Marks release notes as read for the calling user.
      *
-     * <p>Idempotent. Ids that are not published entries (drafts, deleted rows, invented ids) are
-     * ignored rather than rejected, so a stale console cannot make the call fail.
+     * <p>Idempotent. Ids that are not published entries are ignored.
      *
      * @param acknowledgeChangelogsRequest the request body
      * @param requestOptions headers, timeout and retries of this call
@@ -100,9 +94,7 @@ public final class ChangelogsAsync {
         /**
          * Published release notes, newest first.
          *
-         * <p>Platform-wide, so there is no organization in the path and no membership to check:
-         * every authenticated user of the deployment sees the same list. Drafts never appear — the
-         * repository selects on <code>published</code> server-side.
+         * <p>Every authenticated user sees the same list. Drafts are not listed.
          *
          * @return the status, headers and body, once received
          */
@@ -113,9 +105,7 @@ public final class ChangelogsAsync {
         /**
          * Published release notes, newest first.
          *
-         * <p>Platform-wide, so there is no organization in the path and no membership to check:
-         * every authenticated user of the deployment sees the same list. Drafts never appear — the
-         * repository selects on <code>published</code> server-side.
+         * <p>Every authenticated user sees the same list. Drafts are not listed.
          *
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
@@ -128,8 +118,7 @@ public final class ChangelogsAsync {
         /**
          * Marks release notes as read for the calling user.
          *
-         * <p>Idempotent. Ids that are not published entries (drafts, deleted rows, invented ids)
-         * are ignored rather than rejected, so a stale console cannot make the call fail.
+         * <p>Idempotent. Ids that are not published entries are ignored.
          *
          * @param acknowledgeChangelogsRequest the request body
          * @return the status, headers and body, once received
@@ -142,8 +131,7 @@ public final class ChangelogsAsync {
         /**
          * Marks release notes as read for the calling user.
          *
-         * <p>Idempotent. Ids that are not published entries (drafts, deleted rows, invented ids)
-         * are ignored rather than rejected, so a stale console cannot make the call fail.
+         * <p>Idempotent. Ids that are not published entries are ignored.
          *
          * @param acknowledgeChangelogsRequest the request body
          * @param requestOptions headers, timeout and retries of this call

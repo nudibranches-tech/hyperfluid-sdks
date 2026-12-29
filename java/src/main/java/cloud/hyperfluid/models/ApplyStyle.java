@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Apply a published Style to a product: <code>None</code> is the latest version.
+ * Apply a published Style to a product: absent is the latest version.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

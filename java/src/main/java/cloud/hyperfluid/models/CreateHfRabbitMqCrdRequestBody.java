@@ -33,6 +33,10 @@ public final class CreateHfRabbitMqCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("image")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> image = JsonField.missing();
@@ -65,6 +69,7 @@ public final class CreateHfRabbitMqCrdRequestBody {
 
     private CreateHfRabbitMqCrdRequestBody(Builder builder) {
         this.description = builder.description;
+        this.egress = builder.egress;
         this.image = builder.image;
         this.name = builder.name;
         this.plugins = builder.plugins.map(Utils::copyList);
@@ -92,6 +97,7 @@ public final class CreateHfRabbitMqCrdRequestBody {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.description = description;
+        builder.egress = egress;
         builder.image = image;
         builder.name = name;
         builder.plugins = plugins.map(Utils::mutableList);
@@ -104,7 +110,7 @@ public final class CreateHfRabbitMqCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -113,9 +119,16 @@ public final class CreateHfRabbitMqCrdRequestBody {
     }
 
     /**
-     * RabbitMQ container image. Omit to track the platform default, which is resolved at reconcile
-     * time. Do NOT materialise it here, or the value is persisted into the CRD spec and frozen (see
-     * CLAUDE.md).
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * RabbitMQ container image. Omit to use the platform's image, and to follow it when it changes.
      *
      * @return the value, empty when unset or null
      */
@@ -143,8 +156,8 @@ public final class CreateHfRabbitMqCrdRequestBody {
     }
 
     /**
-     * Number of broker nodes: 1, 3 or 5. Omit to track the platform default, which is resolved at
-     * reconcile time (never materialised here).
+     * Number of broker nodes: 1, 3 or 5. Omit to use the platform default, and to follow it when it
+     * changes.
      *
      * @return the value, empty when unset or null
      */
@@ -172,7 +185,7 @@ public final class CreateHfRabbitMqCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only).
+     * User-defined tags.
      *
      * @return the value, empty when unset
      */
@@ -209,6 +222,7 @@ public final class CreateHfRabbitMqCrdRequestBody {
         }
         CreateHfRabbitMqCrdRequestBody that = (CreateHfRabbitMqCrdRequestBody) o;
         return Objects.equals(description, that.description)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(image, that.image)
                 && Objects.equals(name, that.name)
                 && Objects.equals(plugins, that.plugins)
@@ -223,6 +237,7 @@ public final class CreateHfRabbitMqCrdRequestBody {
     public int hashCode() {
         return Objects.hash(
                 description,
+                egress,
                 image,
                 name,
                 plugins,
@@ -238,6 +253,8 @@ public final class CreateHfRabbitMqCrdRequestBody {
         return "CreateHfRabbitMqCrdRequestBody{"
                 + "description="
                 + description
+                + ", egress="
+                + egress
                 + ", image="
                 + image
                 + ", name="
@@ -260,6 +277,7 @@ public final class CreateHfRabbitMqCrdRequestBody {
     /** Builds {@link CreateHfRabbitMqCrdRequestBody}. */
     public static final class Builder {
         private JsonField<String> description = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<String> image = JsonField.missing();
         private String name;
         private JsonField<List<RabbitMqPlugin>> plugins = JsonField.missing();
@@ -272,7 +290,7 @@ public final class CreateHfRabbitMqCrdRequestBody {
         private Builder() {}
 
         /**
-         * Optional description (DB-only).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -283,9 +301,19 @@ public final class CreateHfRabbitMqCrdRequestBody {
         }
 
         /**
-         * RabbitMQ container image. Omit to track the platform default, which is resolved at
-         * reconcile time. Do NOT materialise it here, or the value is persisted into the CRD spec
-         * and frozen (see CLAUDE.md).
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * RabbitMQ container image. Omit to use the platform's image, and to follow it when it
+         * changes.
          *
          * @param image the value, null to send an explicit {@code null}
          * @return this builder
@@ -335,8 +363,8 @@ public final class CreateHfRabbitMqCrdRequestBody {
         }
 
         /**
-         * Number of broker nodes: 1, 3 or 5. Omit to track the platform default, which is resolved
-         * at reconcile time (never materialised here).
+         * Number of broker nodes: 1, 3 or 5. Omit to use the platform default, and to follow it
+         * when it changes.
          *
          * @param replicas the value, null to send an explicit {@code null}
          * @return this builder
@@ -370,7 +398,7 @@ public final class CreateHfRabbitMqCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only).
+         * User-defined tags.
          *
          * @param tags the value
          * @return this builder

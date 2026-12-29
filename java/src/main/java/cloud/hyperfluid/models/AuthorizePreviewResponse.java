@@ -70,15 +70,6 @@ public final class AuthorizePreviewResponse {
      * carries the capability cookie, scoped to the console host, and the browser sends it to the
      * preview subdomain on its own.
      *
-     * <p>Non-null when the platform pins previews to a parent of their own. The console origin
-     * cannot then set a cookie the preview host would receive, so the capability is handed over
-     * instead: load this URL once (a <code>fetch</code> is enough — nothing needs to be read from
-     * the response) and the preview host answers with a **host-only** cookie. It is
-     * protocol-relative (<code>//host/path</code>), because the console cannot see the
-     * browser-facing scheme through the proxy chain; resolve it against the document.
-     *
-     * <p>Short-lived by design — spend it immediately.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> handoffUrl() {
@@ -143,15 +134,6 @@ public final class AuthorizePreviewResponse {
          * <code>null</code> when previews live one label under the console host: the response
          * already carries the capability cookie, scoped to the console host, and the browser sends
          * it to the preview subdomain on its own.
-         *
-         * <p>Non-null when the platform pins previews to a parent of their own. The console origin
-         * cannot then set a cookie the preview host would receive, so the capability is handed over
-         * instead: load this URL once (a <code>fetch</code> is enough — nothing needs to be read
-         * from the response) and the preview host answers with a **host-only** cookie. It is
-         * protocol-relative (<code>//host/path</code>), because the console cannot see the
-         * browser-facing scheme through the proxy chain; resolve it against the document.
-         *
-         * <p>Short-lived by design — spend it immediately.
          *
          * @param handoffUrl the value, null to send an explicit {@code null}
          * @return this builder

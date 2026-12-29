@@ -36,7 +36,7 @@ class SuperCatalogHandlersTest {
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.CreateDataDockCatalogRequest.class,
-                                "{\"kind\":\"Faker\",\"name\":\"sample\"}"));
+                                "{\"kind\":\"Tpcds\",\"name\":\"sample\"}"));
         assertEquals(
                 List.of("POST /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs"),
                 mock.requests);
@@ -53,6 +53,25 @@ class SuperCatalogHandlersTest {
         assertEquals(
                 List.of(
                         "DELETE"
+                            + " /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs/catalog_name"),
+                mock.requests);
+    }
+
+    @Test
+    void updateDataDockCatalog() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200, "application/json", "{\"kind\":\"sample\",\"name\":\"sample\"}");
+        mock.client
+                .superCatalogHandlers()
+                .updateDataDockCatalog(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        "catalog_name",
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.PatchDataDockCatalogRequest.class, "{}"));
+        assertEquals(
+                List.of(
+                        "PATCH"
                             + " /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalogs/catalog_name"),
                 mock.requests);
     }

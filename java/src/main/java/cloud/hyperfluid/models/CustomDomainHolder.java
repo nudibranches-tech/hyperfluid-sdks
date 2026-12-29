@@ -84,7 +84,7 @@ public final class CustomDomainHolder {
     }
 
     /**
-     * Slug of the holding app. <code>None</code> for holders in another organization.
+     * Slug of the holding app. Absent for holders in another organization.
      *
      * @return the value, empty when unset or null
      */
@@ -93,7 +93,7 @@ public final class CustomDomainHolder {
     }
 
     /**
-     * Console id of the holding app. <code>None</code> for holders in another organization.
+     * Console id of the holding app. Absent for holders in another organization.
      *
      * @return the value, empty when unset or null
      */
@@ -102,8 +102,8 @@ public final class CustomDomainHolder {
     }
 
     /**
-     * Harbor the holding app lives in, needed to link to it. <code>None</code> for holders in
-     * another organization.
+     * Harbor the holding app lives in, needed to link to it. Absent for holders in another
+     * organization.
      *
      * @return the value, empty when unset or null
      */
@@ -188,7 +188,7 @@ public final class CustomDomainHolder {
         private Builder() {}
 
         /**
-         * Slug of the holding app. <code>None</code> for holders in another organization.
+         * Slug of the holding app. Absent for holders in another organization.
          *
          * @param appSlug the value, null to send an explicit {@code null}
          * @return this builder
@@ -199,7 +199,7 @@ public final class CustomDomainHolder {
         }
 
         /**
-         * Console id of the holding app. <code>None</code> for holders in another organization.
+         * Console id of the holding app. Absent for holders in another organization.
          *
          * @param containerAppId the value, null to send an explicit {@code null}
          * @return this builder
@@ -210,8 +210,8 @@ public final class CustomDomainHolder {
         }
 
         /**
-         * Harbor the holding app lives in, needed to link to it. <code>None</code> for holders in
-         * another organization.
+         * Harbor the holding app lives in, needed to link to it. Absent for holders in another
+         * organization.
          *
          * @param harborSlug the value, null to send an explicit {@code null}
          * @return this builder

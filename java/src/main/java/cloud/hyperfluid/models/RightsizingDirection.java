@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Which way (if any) this app's measured CPU usage diverges from its current plan — the banner
- * variant for #3636's advisory surface.
+ * Whether this app's measured CPU usage is above or below what its current plan guarantees.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

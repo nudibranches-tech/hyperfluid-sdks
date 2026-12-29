@@ -289,8 +289,7 @@ public final class AuditLogPageAuditEntryDataItem {
     }
 
     /**
-     * The OPA operation for an event (<code>GetObject</code>, …); <code>None</code> for a query
-     * row.
+     * The authorized operation for an event (<code>GetObject</code>, …); absent for a query row.
      *
      * @return the value, empty when unset or null
      */
@@ -308,7 +307,7 @@ public final class AuditLogPageAuditEntryDataItem {
     }
 
     /**
-     * Overall verdict; <code>None</code> when no boolean decision contributed one (filter-only).
+     * Overall verdict; absent when no boolean decision contributed one (filter-only).
      *
      * @return the value, empty when unset or null
      */
@@ -328,7 +327,7 @@ public final class AuditLogPageAuditEntryDataItem {
 
     /**
      * The submitting Hyperfluid client's own id for the statement (tinyQuery history id, Bifrost
-     * access-event <code>query_id</code>); <code>None</code> for other clients.
+     * access-event <code>query_id</code>); absent for other clients.
      *
      * @return the value, empty when unset or null
      */
@@ -373,7 +372,7 @@ public final class AuditLogPageAuditEntryDataItem {
     }
 
     /**
-     * Number of OPA decisions compacted into a query row; <code>None</code> for events.
+     * Number of access decisions compacted into a query row; absent for events.
      *
      * @return the value, empty when unset or null
      */
@@ -512,9 +511,8 @@ public final class AuditLogPageAuditEntryDataItem {
     }
 
     /**
-     * Set only when <code>actor_kind</code> is <code>platform</code> — the provisioned client's
-     * Keycloak <code>client_id</code> (<code>&lt;dock&gt;-bifrost-sa</code>, <code>
-     * &lt;org&gt;-storage-sa</code>, …).
+     * Set only when <code>actor_kind</code> is <code>platform</code>: the client id of the platform
+     * component (<code>&lt;dock&gt;-bifrost-sa</code>, <code>&lt;org&gt;-storage-sa</code>, …).
      *
      * @return the value, empty when unset or null
      */
@@ -589,9 +587,8 @@ public final class AuditLogPageAuditEntryDataItem {
 
     /**
      * The rest of this block is populated only once the Trino query-completion listener's event has
-     * landed for this query (ADR-0040 roadmap item 4) — <code>None</code>/empty on a query row
-     * until then, and always <code>None</code>/empty on an event row (the <code>access_events
-     * </code> branch of the union projects NULLs).
+     * landed for this query — absent/empty on a query row until then, and always absent/empty on an
+     * event row (the <code>access_events</code> branch of the union projects NULLs).
      *
      * @return the value, empty when unset or null
      */
@@ -900,7 +897,7 @@ public final class AuditLogPageAuditEntryDataItem {
         private Builder() {}
 
         /**
-         * The OPA operation for an event (<code>GetObject</code>, …); <code>None</code> for a query
+         * The authorized operation for an event (<code>GetObject</code>, …); absent for a query
          * row.
          *
          * @param action the value, null to send an explicit {@code null}
@@ -923,8 +920,7 @@ public final class AuditLogPageAuditEntryDataItem {
         }
 
         /**
-         * Overall verdict; <code>None</code> when no boolean decision contributed one
-         * (filter-only).
+         * Overall verdict; absent when no boolean decision contributed one (filter-only).
          *
          * @param allow the value, null to send an explicit {@code null}
          * @return this builder
@@ -948,7 +944,7 @@ public final class AuditLogPageAuditEntryDataItem {
 
         /**
          * The submitting Hyperfluid client's own id for the statement (tinyQuery history id,
-         * Bifrost access-event <code>query_id</code>); <code>None</code> for other clients.
+         * Bifrost access-event <code>query_id</code>); absent for other clients.
          *
          * @param clientTraceTag the value, null to send an explicit {@code null}
          * @return this builder
@@ -1017,7 +1013,7 @@ public final class AuditLogPageAuditEntryDataItem {
         }
 
         /**
-         * Number of OPA decisions compacted into a query row; <code>None</code> for events.
+         * Number of access decisions compacted into a query row; absent for events.
          *
          * @param decisionCount the value, null to send an explicit {@code null}
          * @return this builder
@@ -1189,9 +1185,9 @@ public final class AuditLogPageAuditEntryDataItem {
         }
 
         /**
-         * Set only when <code>actor_kind</code> is <code>platform</code> — the provisioned client's
-         * Keycloak <code>client_id</code> (<code>&lt;dock&gt;-bifrost-sa</code>, <code>
-         * &lt;org&gt;-storage-sa</code>, …).
+         * Set only when <code>actor_kind</code> is <code>platform</code>: the client id of the
+         * platform component (<code>&lt;dock&gt;-bifrost-sa</code>, <code>&lt;org&gt;-storage-sa
+         * </code>, …).
          *
          * @param platformClientId the value, null to send an explicit {@code null}
          * @return this builder
@@ -1297,9 +1293,9 @@ public final class AuditLogPageAuditEntryDataItem {
 
         /**
          * The rest of this block is populated only once the Trino query-completion listener's event
-         * has landed for this query (ADR-0040 roadmap item 4) — <code>None</code>/empty on a query
-         * row until then, and always <code>None</code>/empty on an event row (the <code>
-         * access_events</code> branch of the union projects NULLs).
+         * has landed for this query — absent/empty on a query row until then, and always
+         * absent/empty on an event row (the <code>access_events</code> branch of the union projects
+         * NULLs).
          *
          * @param sql the value, null to send an explicit {@code null}
          * @return this builder

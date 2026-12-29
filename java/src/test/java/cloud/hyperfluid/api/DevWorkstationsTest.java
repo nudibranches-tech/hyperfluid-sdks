@@ -84,11 +84,7 @@ class DevWorkstationsTest {
 
     @Test
     void retrieveDevWorkstationEgress() throws Exception {
-        PerseidMock mock =
-                new PerseidMock(
-                        200,
-                        "application/json",
-                        "{\"effective_fqdns\":[\"sample\"],\"network\":{\"allowlists\":[\"sample\"],\"egress_profile\":\"sample\",\"extra_fqdns\":[\"sample\"],\"llm_providers\":[\"sample\"]},\"pending\":false}");
+        PerseidMock mock = new PerseidMock(200, "application/json", "{}");
         mock.client
                 .devWorkstations()
                 .retrieveDevWorkstationEgress(
@@ -100,11 +96,7 @@ class DevWorkstationsTest {
 
     @Test
     void updateDevWorkstationNetwork() throws Exception {
-        PerseidMock mock =
-                new PerseidMock(
-                        200,
-                        "application/json",
-                        "{\"effective_fqdns\":[\"sample\"],\"network\":{\"allowlists\":[\"sample\"],\"egress_profile\":\"sample\",\"extra_fqdns\":[\"sample\"],\"llm_providers\":[\"sample\"]},\"pending\":false}");
+        PerseidMock mock = new PerseidMock(200, "application/json", "{}");
         mock.client
                 .devWorkstations()
                 .updateDevWorkstationNetwork(

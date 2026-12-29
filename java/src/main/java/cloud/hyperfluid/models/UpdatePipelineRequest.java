@@ -74,11 +74,6 @@ public final class UpdatePipelineRequest {
      * Wall-clock budget for one run, in minutes (1..=1440), or <code>null</code> to hand the budget
      * back to the schedule — three times its interval, clamped into 15 minutes ..= 6 hours.
      *
-     * <p>Applied as stated rather than as a patch, like <code>suspend</code> beside it: this is the
-     * value the pipeline should end up with. An omitted field therefore means "automatic", which is
-     * what every pipeline had before the column existed, so a caller written against the older
-     * shape is unaffected.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<Integer> maxDurationMinutes() {
@@ -156,11 +151,6 @@ public final class UpdatePipelineRequest {
          * Wall-clock budget for one run, in minutes (1..=1440), or <code>null</code> to hand the
          * budget back to the schedule — three times its interval, clamped into 15 minutes ..= 6
          * hours.
-         *
-         * <p>Applied as stated rather than as a patch, like <code>suspend</code> beside it: this is
-         * the value the pipeline should end up with. An omitted field therefore means "automatic",
-         * which is what every pipeline had before the column existed, so a caller written against
-         * the older shape is unaffected.
          *
          * @param maxDurationMinutes the value, null to send an explicit {@code null}
          * @return this builder

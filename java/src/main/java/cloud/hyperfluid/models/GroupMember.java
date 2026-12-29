@@ -19,9 +19,9 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * One member of a [<code>Group</code>]: a polymorphic principal (a user or a service account),
- * keyed the same way <code>grants</code> keys a principal. Carries the principal's human-readable
- * name so the management UI can list members without an N+1 lookup.
+ * One member of a <code>Group</code>: a polymorphic principal (a user or a service account), keyed
+ * the same way <code>grants</code> keys a principal. Carries the principal's human-readable name so
+ * the management UI can list members without an N+1 lookup.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -44,9 +44,8 @@ public final class NetworkMapEdges {
     /**
      * Cut an edge: revoke the access it represents.
      *
-     * <p>Writes the cut on the Hyperfluid object that declares the access (a <code>ContainerApp
-     * </code>'s public ingress or internet egress, a <code>ServiceLink</code>); the operator
-     * reconciles it. Needs the write permission on that resource.
+     * <p>The cut is written on the resource that declares the access (a container app's public
+     * ingress or internet egress, a service link). Needs the write permission on that resource.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -65,9 +64,8 @@ public final class NetworkMapEdges {
     /**
      * Cut an edge: revoke the access it represents.
      *
-     * <p>Writes the cut on the Hyperfluid object that declares the access (a <code>ContainerApp
-     * </code>'s public ingress or internet egress, a <code>ServiceLink</code>); the operator
-     * reconciles it. Needs the write permission on that resource.
+     * <p>The cut is written on the resource that declares the access (a container app's public
+     * ingress or internet egress, a service link). Needs the write permission on that resource.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -367,9 +365,8 @@ public final class NetworkMapEdges {
         /**
          * Cut an edge: revoke the access it represents.
          *
-         * <p>Writes the cut on the Hyperfluid object that declares the access (a <code>ContainerApp
-         * </code>'s public ingress or internet egress, a <code>ServiceLink</code>); the operator
-         * reconciles it. Needs the write permission on that resource.
+         * <p>The cut is written on the resource that declares the access (a container app's public
+         * ingress or internet egress, a service link). Needs the write permission on that resource.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -388,9 +385,8 @@ public final class NetworkMapEdges {
         /**
          * Cut an edge: revoke the access it represents.
          *
-         * <p>Writes the cut on the Hyperfluid object that declares the access (a <code>ContainerApp
-         * </code>'s public ingress or internet egress, a <code>ServiceLink</code>); the operator
-         * reconciles it. Needs the write permission on that resource.
+         * <p>The cut is written on the resource that declares the access (a container app's public
+         * ingress or internet egress, a service link). Needs the write permission on that resource.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter

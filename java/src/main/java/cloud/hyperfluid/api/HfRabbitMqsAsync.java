@@ -48,7 +48,20 @@ public final class HfRabbitMqsAsync {
      */
     public CompletableFuture<List<HfRabbitMqResponse>> list(
             final UUID organizationId, final UUID harborId) {
-        return list(organizationId, harborId, RequestOptions.none());
+        return list(organizationId, harborId, HfRabbitMqsListOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<HfRabbitMqResponse>> list(
+            final UUID organizationId, final UUID harborId, final HfRabbitMqsListOptions options) {
+        return list(organizationId, harborId, options, RequestOptions.none());
     }
 
     /**
@@ -61,7 +74,24 @@ public final class HfRabbitMqsAsync {
      */
     public CompletableFuture<List<HfRabbitMqResponse>> list(
             final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
-        return sync.exchangeList(organizationId, harborId, requestOptions).sendAsync();
+        return list(organizationId, harborId, HfRabbitMqsListOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<HfRabbitMqResponse>> list(
+            final UUID organizationId,
+            final UUID harborId,
+            final HfRabbitMqsListOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeList(organizationId, harborId, options, requestOptions).sendAsync();
     }
 
     /**
@@ -211,7 +241,7 @@ public final class HfRabbitMqsAsync {
     /**
      * Rotate the broker's admin password.
      *
-     * <p>The request is asynchronous: the operator changes the password on the running broker, then
+     * <p>The request is asynchronous: the platform changes the password on the running broker, then
      * updates the connection secrets in place. The broker stays available; clients holding the old
      * password must reconnect with the new one.
      *
@@ -227,7 +257,7 @@ public final class HfRabbitMqsAsync {
     /**
      * Rotate the broker's admin password.
      *
-     * <p>The request is asynchronous: the operator changes the password on the running broker, then
+     * <p>The request is asynchronous: the platform changes the password on the running broker, then
      * updates the connection secrets in place. The broker stays available; clients holding the old
      * password must reconnect with the new one.
      *
@@ -255,7 +285,23 @@ public final class HfRabbitMqsAsync {
          */
         public CompletableFuture<ApiResponse<List<HfRabbitMqResponse>>> list(
                 final UUID organizationId, final UUID harborId) {
-            return list(organizationId, harborId, RequestOptions.none());
+            return list(
+                    organizationId, harborId, HfRabbitMqsListOptions.none(), RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<HfRabbitMqResponse>>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final HfRabbitMqsListOptions options) {
+            return list(organizationId, harborId, options, RequestOptions.none());
         }
 
         /**
@@ -270,7 +316,25 @@ public final class HfRabbitMqsAsync {
                 final UUID organizationId,
                 final UUID harborId,
                 final RequestOptions requestOptions) {
-            return sync.exchangeList(organizationId, harborId, requestOptions).sendRawAsync();
+            return list(organizationId, harborId, HfRabbitMqsListOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<HfRabbitMqResponse>>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final HfRabbitMqsListOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeList(organizationId, harborId, options, requestOptions)
+                    .sendRawAsync();
         }
 
         /**
@@ -443,7 +507,7 @@ public final class HfRabbitMqsAsync {
         /**
          * Rotate the broker's admin password.
          *
-         * <p>The request is asynchronous: the operator changes the password on the running broker,
+         * <p>The request is asynchronous: the platform changes the password on the running broker,
          * then updates the connection secrets in place. The broker stays available; clients holding
          * the old password must reconnect with the new one.
          *
@@ -459,7 +523,7 @@ public final class HfRabbitMqsAsync {
         /**
          * Rotate the broker's admin password.
          *
-         * <p>The request is asynchronous: the operator changes the password on the running broker,
+         * <p>The request is asynchronous: the platform changes the password on the running broker,
          * then updates the connection secrets in place. The broker stays available; clients holding
          * the old password must reconnect with the new one.
          *

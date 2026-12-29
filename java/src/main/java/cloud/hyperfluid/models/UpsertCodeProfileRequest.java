@@ -40,6 +40,10 @@ public final class UpsertCodeProfileRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> docker = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("idle_timeout_minutes")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> idleTimeoutMinutes = JsonField.missing();
@@ -47,9 +51,6 @@ public final class UpsertCodeProfileRequest {
     @JsonProperty("name")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> name = JsonField.missing();
-
-    @JsonProperty("network")
-    private CodeNetworkDto network;
 
     @JsonProperty("openrouter_key")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -88,9 +89,9 @@ public final class UpsertCodeProfileRequest {
         this.description = builder.description;
         this.displayName = builder.displayName;
         this.docker = builder.docker;
+        this.egress = builder.egress;
         this.idleTimeoutMinutes = builder.idleTimeoutMinutes;
         this.name = builder.name;
-        this.network = builder.network;
         this.openrouterKey = builder.openrouterKey;
         this.secrets = Utils.copyList(builder.secrets);
         this.serviceAccount = builder.serviceAccount;
@@ -121,9 +122,9 @@ public final class UpsertCodeProfileRequest {
         builder.description = description;
         builder.displayName = displayName;
         builder.docker = docker;
+        builder.egress = egress;
         builder.idleTimeoutMinutes = idleTimeoutMinutes;
         builder.name = name;
-        builder.network = network;
         builder.openrouterKey = openrouterKey;
         builder.secrets = Utils.mutableList(secrets);
         builder.serviceAccount = serviceAccount;
@@ -164,6 +165,15 @@ public final class UpsertCodeProfileRequest {
     }
 
     /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
      * The {@code idle_timeout_minutes} property.
      *
      * @return the value, empty when unset or null
@@ -179,15 +189,6 @@ public final class UpsertCodeProfileRequest {
      */
     public Optional<String> name() {
         return name.asOptional();
-    }
-
-    /**
-     * The {@code network} property.
-     *
-     * @return the value, never null
-     */
-    public CodeNetworkDto network() {
-        return Utils.required(network, "network");
     }
 
     /**
@@ -294,9 +295,9 @@ public final class UpsertCodeProfileRequest {
         return Objects.equals(description, that.description)
                 && Objects.equals(displayName, that.displayName)
                 && Objects.equals(docker, that.docker)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(idleTimeoutMinutes, that.idleTimeoutMinutes)
                 && Objects.equals(name, that.name)
-                && Objects.equals(network, that.network)
                 && Objects.equals(openrouterKey, that.openrouterKey)
                 && Objects.equals(secrets, that.secrets)
                 && Objects.equals(serviceAccount, that.serviceAccount)
@@ -314,9 +315,9 @@ public final class UpsertCodeProfileRequest {
                 description,
                 displayName,
                 docker,
+                egress,
                 idleTimeoutMinutes,
                 name,
-                network,
                 openrouterKey,
                 secrets,
                 serviceAccount,
@@ -337,12 +338,12 @@ public final class UpsertCodeProfileRequest {
                 + displayName
                 + ", docker="
                 + docker
+                + ", egress="
+                + egress
                 + ", idleTimeoutMinutes="
                 + idleTimeoutMinutes
                 + ", name="
                 + name
-                + ", network="
-                + network
                 + ", openrouterKey="
                 + openrouterKey
                 + ", secrets="
@@ -369,9 +370,9 @@ public final class UpsertCodeProfileRequest {
         private JsonField<String> description = JsonField.missing();
         private String displayName;
         private JsonField<Boolean> docker = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<Integer> idleTimeoutMinutes = JsonField.missing();
         private JsonField<String> name = JsonField.missing();
-        private CodeNetworkDto network;
         private JsonField<CodeSecretRefDto> openrouterKey = JsonField.missing();
         private List<CodeSecretVariableDto> secrets;
         private JsonField<String> serviceAccount = JsonField.missing();
@@ -418,6 +419,17 @@ public final class UpsertCodeProfileRequest {
         }
 
         /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
          * The {@code idle_timeout_minutes} property.
          *
          * @param idleTimeoutMinutes the value, null to send an explicit {@code null}
@@ -436,17 +448,6 @@ public final class UpsertCodeProfileRequest {
          */
         public Builder name(String name) {
             this.name = JsonField.ofNullable(name);
-            return this;
-        }
-
-        /**
-         * The {@code network} property.
-         *
-         * @param network the value
-         * @return this builder
-         */
-        public Builder network(CodeNetworkDto network) {
-            this.network = network;
             return this;
         }
 
@@ -625,7 +626,6 @@ public final class UpsertCodeProfileRequest {
          */
         public UpsertCodeProfileRequest build() {
             Utils.checkRequired(displayName, "display_name");
-            Utils.checkRequired(network, "network");
             Utils.checkRequired(sharing, "sharing");
             return new UpsertCodeProfileRequest(this);
         }

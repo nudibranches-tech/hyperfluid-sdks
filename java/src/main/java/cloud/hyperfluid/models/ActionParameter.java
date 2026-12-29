@@ -19,7 +19,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * One declared parameter of an [<code>ActionType</code>] — a named input mapped to a backing column
+ * One declared parameter of an <code>ActionType</code> — a named input mapped to a backing column
  * *through* a property of the target object type (<code>property_api_name</code>), never a raw
  * column. At execution the property resolves to its <code>source_column</code> + <code>data_type
  * </code>, and the caller-supplied value is rendered to a typed SQL literal — the only way a value

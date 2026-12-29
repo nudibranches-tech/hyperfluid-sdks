@@ -155,8 +155,8 @@ public final class UpdateRefRequest {
     /**
      * Lock-ownership guard: when set, the update only applies if the ref is still locked by this
      * run. Protects against a run whose refs were reclaimed (dangling-lock janitor) clobbering the
-     * state written by the run that re-claimed them. When <code>None</code> the update is
-     * unconditional (console/manual actions).
+     * state written by the run that re-claimed them. When absent the update is unconditional
+     * (console/manual actions).
      *
      * @return the value, empty when unset or null
      */
@@ -359,8 +359,8 @@ public final class UpdateRefRequest {
         /**
          * Lock-ownership guard: when set, the update only applies if the ref is still locked by
          * this run. Protects against a run whose refs were reclaimed (dangling-lock janitor)
-         * clobbering the state written by the run that re-claimed them. When <code>None</code> the
-         * update is unconditional (console/manual actions).
+         * clobbering the state written by the run that re-claimed them. When absent the update is
+         * unconditional (console/manual actions).
          *
          * @param lockedBy the value, null to send an explicit {@code null}
          * @return this builder

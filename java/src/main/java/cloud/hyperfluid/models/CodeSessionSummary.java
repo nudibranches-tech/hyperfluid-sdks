@@ -236,8 +236,8 @@ public final class CodeSessionSummary {
     }
 
     /**
-     * The console id. For an <code>unregistered</code> session, the CR's uid: no per-session route
-     * takes it.
+     * The console id. For an <code>unregistered</code> session, an id that no per-session route
+     * accepts.
      *
      * @return the value, never null
      */
@@ -264,7 +264,7 @@ public final class CodeSessionSummary {
     }
 
     /**
-     * The CR name (<code>cs-…</code>).
+     * The session's name (<code>cs-…</code>).
      *
      * @return the value, never null
      */
@@ -611,8 +611,8 @@ public final class CodeSessionSummary {
         }
 
         /**
-         * The console id. For an <code>unregistered</code> session, the CR's uid: no per-session
-         * route takes it.
+         * The console id. For an <code>unregistered</code> session, an id that no per-session route
+         * accepts.
          *
          * @param id the value
          * @return this builder
@@ -645,7 +645,7 @@ public final class CodeSessionSummary {
         }
 
         /**
-         * The CR name (<code>cs-…</code>).
+         * The session's name (<code>cs-…</code>).
          *
          * @param name the value
          * @return this builder

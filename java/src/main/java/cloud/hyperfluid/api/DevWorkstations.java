@@ -377,7 +377,7 @@ public final class DevWorkstations {
     }
 
     /**
-     * The skill registries this workstation attaches, read straight off its CR.
+     * The skill registries this workstation attaches.
      *
      * @param id the {@code id} path parameter
      * @return the response body
@@ -387,7 +387,7 @@ public final class DevWorkstations {
     }
 
     /**
-     * The skill registries this workstation attaches, read straight off its CR.
+     * The skill registries this workstation attaches.
      *
      * @param id the {@code id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -420,12 +420,7 @@ public final class DevWorkstations {
      * Replace the workstation's attached skill registries.
      *
      * <p>A replace, not a merge: the request carries the complete list, so an empty one detaches
-     * everything. The operator watches the registry CRs and fans a change out onto the workstations
-     * referencing them, so this patch is all the console has to do — no pod restart, no ConfigMap
-     * written from here.
-     *
-     * <p>Follows [<code>update_dev_workstation_network</code>]: owner-scoped, validate, patch the
-     * CR, read the result back so the response reflects what the cluster now holds.
+     * everything.
      *
      * @param id the {@code id} path parameter
      * @param updateWorkstationSkillRegistriesRequest the request body
@@ -442,12 +437,7 @@ public final class DevWorkstations {
      * Replace the workstation's attached skill registries.
      *
      * <p>A replace, not a merge: the request carries the complete list, so an empty one detaches
-     * everything. The operator watches the registry CRs and fans a change out onto the workstations
-     * referencing them, so this patch is all the console has to do — no pod restart, no ConfigMap
-     * written from here.
-     *
-     * <p>Follows [<code>update_dev_workstation_network</code>]: owner-scoped, validate, patch the
-     * CR, read the result back so the response reflects what the cluster now holds.
+     * everything.
      *
      * @param id the {@code id} path parameter
      * @param updateWorkstationSkillRegistriesRequest the request body
@@ -709,7 +699,7 @@ public final class DevWorkstations {
         }
 
         /**
-         * The skill registries this workstation attaches, read straight off its CR.
+         * The skill registries this workstation attaches.
          *
          * @param id the {@code id} path parameter
          * @return the status, headers and body
@@ -720,7 +710,7 @@ public final class DevWorkstations {
         }
 
         /**
-         * The skill registries this workstation attaches, read straight off its CR.
+         * The skill registries this workstation attaches.
          *
          * @param id the {@code id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -737,12 +727,7 @@ public final class DevWorkstations {
          * Replace the workstation's attached skill registries.
          *
          * <p>A replace, not a merge: the request carries the complete list, so an empty one
-         * detaches everything. The operator watches the registry CRs and fans a change out onto the
-         * workstations referencing them, so this patch is all the console has to do — no pod
-         * restart, no ConfigMap written from here.
-         *
-         * <p>Follows [<code>update_dev_workstation_network</code>]: owner-scoped, validate, patch
-         * the CR, read the result back so the response reflects what the cluster now holds.
+         * detaches everything.
          *
          * @param id the {@code id} path parameter
          * @param updateWorkstationSkillRegistriesRequest the request body
@@ -760,12 +745,7 @@ public final class DevWorkstations {
          * Replace the workstation's attached skill registries.
          *
          * <p>A replace, not a merge: the request carries the complete list, so an empty one
-         * detaches everything. The operator watches the registry CRs and fans a change out onto the
-         * workstations referencing them, so this patch is all the console has to do — no pod
-         * restart, no ConfigMap written from here.
-         *
-         * <p>Follows [<code>update_dev_workstation_network</code>]: owner-scoped, validate, patch
-         * the CR, read the result back so the response reflects what the cluster now holds.
+         * detaches everything.
          *
          * @param id the {@code id} path parameter
          * @param updateWorkstationSkillRegistriesRequest the request body

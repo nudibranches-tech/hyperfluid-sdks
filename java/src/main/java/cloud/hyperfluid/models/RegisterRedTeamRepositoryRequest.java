@@ -117,7 +117,7 @@ public final class RegisterRedTeamRepositoryRequest {
     }
 
     /**
-     * The branch whose runs build the environment's findings (D9).
+     * The branch whose runs build the environment's findings.
      *
      * @return the value, never null
      */
@@ -243,7 +243,7 @@ public final class RegisterRedTeamRepositoryRequest {
         }
 
         /**
-         * The branch whose runs build the environment's findings (D9).
+         * The branch whose runs build the environment's findings.
          *
          * @param trackedRef the value
          * @return this builder

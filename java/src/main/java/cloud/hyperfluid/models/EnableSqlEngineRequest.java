@@ -22,10 +22,6 @@ import java.util.Optional;
 /**
  * Request body for <code>POST /api/v1/harbors/{harbor_id}/sql-engine/enable</code>.
  *
- * <p>Creates a TrinoInternal DataDock CRD and (optionally) a demo Iceberg catalog + backing
- * HFBucket in one declarative shot. Returns immediately; the operator reconciles all three CRDs in
- * dependency order without any synchronous wait from the console.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -129,16 +125,8 @@ public final class EnableSqlEngineRequest {
     }
 
     /**
-     * Whether the operator publishes an internet-facing Ingress in front of the new cluster's Trino
-     * coordinator.
-     *
-     * <p>Absent (the default) leaves <code>spec.config.expose_to_internet</code> out of the
-     * DataDock CR entirely, so the operator resolves the platform default — exposed — at reconcile
-     * time and the resolved value is never frozen into the spec (CLAUDE.md). <code>false</code>
-     * creates the cluster private: Trino is reachable in-cluster only (Bifrost, Petite Requête,
-     * pipelines), with no public route ever published, which is why this belongs on the create call
-     * rather than a follow-up <code>PUT .../internet-exposure</code> that would race the first
-     * reconcile. Flippable afterwards from that same endpoint.
+     * Whether the new cluster's Trino endpoint is reachable from the internet. Absent takes the
+     * platform default (exposed); <code>false</code> creates it private.
      *
      * @return the value, empty when unset or null
      */
@@ -166,8 +154,7 @@ public final class EnableSqlEngineRequest {
     }
 
     /**
-     * K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock CRD name and as the
-     * <code>data_dock_ref</code> in the TrinoCatalog.
+     * K8s-safe slug (lowercase alphanumeric + hyphens).
      *
      * @return the value, never null
      */
@@ -176,11 +163,10 @@ public final class EnableSqlEngineRequest {
     }
 
     /**
-     * Volume backend (a <code>VolumeBackend</code> id, from <code>
-     * GET /organizations/{id}/volume-backends?product=Trino</code>) the cluster's Trino volume sits
-     * on. Absent, the platform resolves the default when the cluster is reconciled and nothing is
-     * stored in the DataDock spec. <code>403</code> when the backend is not granted to the
-     * environment, <code>422</code> when it is not ready or cannot serve a <code>ReadWriteOnce
+     * Volume backend (a <code>VolumeBackend</code> id, from <code>GET
+     * /organizations/{id}/volume-backends?product=Trino</code>) the cluster's Trino volume sits on.
+     * Absent, the platform chooses the default. <code>403</code> when the backend is not granted to
+     * the environment, <code>422</code> when it is not ready or cannot serve a <code>ReadWriteOnce
      * </code> filesystem volume.
      *
      * @return the value, empty when unset or null
@@ -316,16 +302,8 @@ public final class EnableSqlEngineRequest {
         }
 
         /**
-         * Whether the operator publishes an internet-facing Ingress in front of the new cluster's
-         * Trino coordinator.
-         *
-         * <p>Absent (the default) leaves <code>spec.config.expose_to_internet</code> out of the
-         * DataDock CR entirely, so the operator resolves the platform default — exposed — at
-         * reconcile time and the resolved value is never frozen into the spec (CLAUDE.md). <code>
-         * false</code> creates the cluster private: Trino is reachable in-cluster only (Bifrost,
-         * Petite Requête, pipelines), with no public route ever published, which is why this
-         * belongs on the create call rather than a follow-up <code>PUT .../internet-exposure</code>
-         * that would race the first reconcile. Flippable afterwards from that same endpoint.
+         * Whether the new cluster's Trino endpoint is reachable from the internet. Absent takes the
+         * platform default (exposed); <code>false</code> creates it private.
          *
          * @param exposeToInternet the value, null to send an explicit {@code null}
          * @return this builder
@@ -360,8 +338,7 @@ public final class EnableSqlEngineRequest {
         }
 
         /**
-         * K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock CRD name and as
-         * the <code>data_dock_ref</code> in the TrinoCatalog.
+         * K8s-safe slug (lowercase alphanumeric + hyphens).
          *
          * @param slug the value
          * @return this builder
@@ -372,12 +349,11 @@ public final class EnableSqlEngineRequest {
         }
 
         /**
-         * Volume backend (a <code>VolumeBackend</code> id, from <code>
-         * GET /organizations/{id}/volume-backends?product=Trino</code>) the cluster's Trino volume
-         * sits on. Absent, the platform resolves the default when the cluster is reconciled and
-         * nothing is stored in the DataDock spec. <code>403</code> when the backend is not granted
-         * to the environment, <code>422</code> when it is not ready or cannot serve a <code>
-         * ReadWriteOnce</code> filesystem volume.
+         * Volume backend (a <code>VolumeBackend</code> id, from <code>GET
+         * /organizations/{id}/volume-backends?product=Trino</code>) the cluster's Trino volume sits
+         * on. Absent, the platform chooses the default. <code>403</code> when the backend is not
+         * granted to the environment, <code>422</code> when it is not ready or cannot serve a
+         * <code>ReadWriteOnce</code> filesystem volume.
          *
          * @param volumeBackend the value, null to send an explicit {@code null}
          * @return this builder

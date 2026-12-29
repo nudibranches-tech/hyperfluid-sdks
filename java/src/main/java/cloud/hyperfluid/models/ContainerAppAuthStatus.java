@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Records the OIDC client the operator provisioned for a container app.
+ * Records the OIDC client the platform provisioned for a container app.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -76,9 +76,7 @@ public final class ContainerAppAuthStatus {
     }
 
     /**
-     * <code>client_id</code> of the Keycloak client this app uses: <code>
-     * ca_&lt;harbor&gt;_&lt;app&gt;</code>, or a recorded <code>ca-&lt;app&gt;</code>, kept while
-     * no older app of another harbor records it.
+     * <code>client_id</code> of the OIDC client this app signs users in with.
      *
      * @return the value, never null
      */
@@ -97,8 +95,7 @@ public final class ContainerAppAuthStatus {
     }
 
     /**
-     * The <code>UserPool</code> the app signs in through; absent for the organization realm. Its
-     * client is the app's owned <code>UserPoolClient</code>, not a Keycloak client of the platform.
+     * The <code>UserPool</code> the app signs in through; absent for the organization realm.
      *
      * @return the value, empty when unset or null
      */
@@ -169,9 +166,7 @@ public final class ContainerAppAuthStatus {
         private Builder() {}
 
         /**
-         * <code>client_id</code> of the Keycloak client this app uses: <code>
-         * ca_&lt;harbor&gt;_&lt;app&gt;</code>, or a recorded <code>ca-&lt;app&gt;</code>, kept
-         * while no older app of another harbor records it.
+         * <code>client_id</code> of the OIDC client this app signs users in with.
          *
          * @param clientId the value
          * @return this builder
@@ -195,8 +190,6 @@ public final class ContainerAppAuthStatus {
 
         /**
          * The <code>UserPool</code> the app signs in through; absent for the organization realm.
-         * Its client is the app's owned <code>UserPoolClient</code>, not a Keycloak client of the
-         * platform.
          *
          * @param userPool the value, null to send an explicit {@code null}
          * @return this builder

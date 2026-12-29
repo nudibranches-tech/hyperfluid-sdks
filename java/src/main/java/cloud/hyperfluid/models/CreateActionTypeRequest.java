@@ -126,7 +126,7 @@ public final class CreateActionTypeRequest {
     }
 
     /**
-     * One of [<code>ACTION_OPERATIONS</code>] (validated by the service).
+     * <code>create</code>, <code>modify</code> or <code>delete</code>.
      *
      * @return the value, never null
      */
@@ -269,7 +269,7 @@ public final class CreateActionTypeRequest {
         }
 
         /**
-         * One of [<code>ACTION_OPERATIONS</code>] (validated by the service).
+         * <code>create</code>, <code>modify</code> or <code>delete</code>.
          *
          * @param operation the value
          * @return this builder

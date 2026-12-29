@@ -22,8 +22,7 @@ import java.util.UUID;
 
 /**
  * Allowed reads or lists of one platform service account, one session and one operation on one
- * bucket, that the S3 gateway folded into one record (s0 ADR-011, hyperfluid ADR-0047 D6). It names
- * the volume, not the objects.
+ * bucket, folded into one record. It names the volume, not the objects.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

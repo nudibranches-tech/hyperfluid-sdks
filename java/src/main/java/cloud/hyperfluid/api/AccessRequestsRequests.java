@@ -710,11 +710,6 @@ public final class AccessRequestsRequests {
      * counts once (<code>ALREADY_APPROVED</code>). Once the number of approvers the rule asks for
      * is reached, the request is applied within seconds.
      *
-     * <p>A decision needs a recent login (<code>STEP_UP_REQUIRED</code> when the token's <code>
-     * auth_time</code> is older than the window the impact states) and, for a request for access,
-     * the <code>impact_hash</code> of the impact the caller read (<code>IMPACT_CHANGED</code> when
-     * it is stale).
-     *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestId the {@code request_id} path parameter
      * @param decideAccessRequestBody the request body
@@ -734,11 +729,6 @@ public final class AccessRequestsRequests {
      * </code> otherwise) and cannot be the requester (<code>SELF_APPROVAL</code>). Each approver
      * counts once (<code>ALREADY_APPROVED</code>). Once the number of approvers the rule asks for
      * is reached, the request is applied within seconds.
-     *
-     * <p>A decision needs a recent login (<code>STEP_UP_REQUIRED</code> when the token's <code>
-     * auth_time</code> is older than the window the impact states) and, for a request for access,
-     * the <code>impact_hash</code> of the impact the caller read (<code>IMPACT_CHANGED</code> when
-     * it is stale).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestId the {@code request_id} path parameter
@@ -1851,11 +1841,6 @@ public final class AccessRequestsRequests {
          * approver counts once (<code>ALREADY_APPROVED</code>). Once the number of approvers the
          * rule asks for is reached, the request is applied within seconds.
          *
-         * <p>A decision needs a recent login (<code>STEP_UP_REQUIRED</code> when the token's <code>
-         * auth_time</code> is older than the window the impact states) and, for a request for
-         * access, the <code>impact_hash</code> of the impact the caller read (<code>IMPACT_CHANGED
-         * </code> when it is stale).
-         *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestId the {@code request_id} path parameter
          * @param decideAccessRequestBody the request body
@@ -1876,11 +1861,6 @@ public final class AccessRequestsRequests {
          * </code> otherwise) and cannot be the requester (<code>SELF_APPROVAL</code>). Each
          * approver counts once (<code>ALREADY_APPROVED</code>). Once the number of approvers the
          * rule asks for is reached, the request is applied within seconds.
-         *
-         * <p>A decision needs a recent login (<code>STEP_UP_REQUIRED</code> when the token's <code>
-         * auth_time</code> is older than the window the impact states) and, for a request for
-         * access, the <code>impact_hash</code> of the impact the caller read (<code>IMPACT_CHANGED
-         * </code> when it is stale).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestId the {@code request_id} path parameter

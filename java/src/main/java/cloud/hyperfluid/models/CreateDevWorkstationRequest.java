@@ -33,15 +33,9 @@ public final class CreateDevWorkstationRequest {
     @JsonProperty("additional_repositories")
     private List<WorkstationRepositoryInput> additionalRepositories;
 
-    @JsonProperty("allowlists")
-    private List<String> allowlists;
-
-    @JsonProperty("egress_profile")
+    @JsonProperty("egress")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<String> egressProfile = JsonField.missing();
-
-    @JsonProperty("extra_fqdns")
-    private List<String> extraFqdns;
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
 
     @JsonProperty("harbor_id")
     private UUID harborId;
@@ -53,10 +47,6 @@ public final class CreateDevWorkstationRequest {
     @JsonProperty("inference_provider")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> inferenceProvider = JsonField.missing();
-
-    @JsonProperty("llm_providers")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<List<String>> llmProviders = JsonField.missing();
 
     @JsonProperty("name")
     private String name;
@@ -121,13 +111,10 @@ public final class CreateDevWorkstationRequest {
 
     private CreateDevWorkstationRequest(Builder builder) {
         this.additionalRepositories = Utils.copyList(builder.additionalRepositories);
-        this.allowlists = Utils.copyList(builder.allowlists);
-        this.egressProfile = builder.egressProfile;
-        this.extraFqdns = Utils.copyList(builder.extraFqdns);
+        this.egress = builder.egress;
         this.harborId = builder.harborId;
         this.inferenceModel = builder.inferenceModel;
         this.inferenceProvider = builder.inferenceProvider;
-        this.llmProviders = builder.llmProviders.map(Utils::copyList);
         this.name = builder.name;
         this.ociEnabled = builder.ociEnabled;
         this.ociStoreSize = builder.ociStoreSize;
@@ -163,13 +150,10 @@ public final class CreateDevWorkstationRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.additionalRepositories = Utils.mutableList(additionalRepositories);
-        builder.allowlists = Utils.mutableList(allowlists);
-        builder.egressProfile = egressProfile;
-        builder.extraFqdns = Utils.mutableList(extraFqdns);
+        builder.egress = egress;
         builder.harborId = harborId;
         builder.inferenceModel = inferenceModel;
         builder.inferenceProvider = inferenceProvider;
-        builder.llmProviders = llmProviders.map(Utils::mutableList);
         builder.name = name;
         builder.ociEnabled = ociEnabled;
         builder.ociStoreSize = ociStoreSize;
@@ -201,33 +185,12 @@ public final class CreateDevWorkstationRequest {
     }
 
     /**
-     * Names of <code>EgressAllowlist</code> CRs (created via the harbor-scoped egress-allowlists
-     * API) this workstation may reach on top of <code>extra_fqdns</code>. Each must already exist
-     * in the harbor's workstation namespace.
-     *
-     * @return the value, empty when unset
-     */
-    public Optional<List<String>> allowlists() {
-        return Optional.ofNullable(allowlists);
-    }
-
-    /**
-     * Egress allow-list profile: <code>default</code> | <code>restricted</code> | <code>extended
-     * </code>.
+     * The {@code egress} property.
      *
      * @return the value, empty when unset or null
      */
-    public Optional<String> egressProfile() {
-        return egressProfile.asOptional();
-    }
-
-    /**
-     * Extra FQDNs this workstation may reach, on top of the profile.
-     *
-     * @return the value, empty when unset
-     */
-    public Optional<List<String>> extraFqdns() {
-        return Optional.ofNullable(extraFqdns);
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -262,16 +225,6 @@ public final class CreateDevWorkstationRequest {
     }
 
     /**
-     * Managed external LLM providers the agent may reach (openrouter, anthropic, openai, gemini).
-     * Defaults to [openrouter] when omitted.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<List<String>> llmProviders() {
-        return llmProviders.asOptional();
-    }
-
-    /**
      * The {@code name} property.
      *
      * @return the value, never null
@@ -281,14 +234,8 @@ public final class CreateDevWorkstationRequest {
     }
 
     /**
-     * OCI container runtime (Docker engine sidecar + Block-mode PVC store per ADR-0019, amended;
-     * requires the Kata runtime class). When enabled, the operator provisions a privileged dockerd
-     * sidecar whose privilege is confined to the workstation microVM.
-     *
-     * <p>Omitted takes the platform default, which is ON wherever workstations run under Kata
-     * (ADR-0019 amendment 2) — pass <code>false</code> to opt this workstation out. A template that
-     * declares it needs the runtime turns containers on regardless, since its image and setup
-     * script assume an engine.
+     * Run a Docker engine in the workstation. Omitted takes the platform default; <code>false
+     * </code> opts this workstation out.
      *
      * @return the value, empty when unset or null
      */
@@ -362,10 +309,10 @@ public final class CreateDevWorkstationRequest {
 
     /**
      * A restore point (<code>GET /volume-backups</code>) of a workspace to start the new
-     * workstation's <code>/workspace</code> volume from (ADR-0063 D9). The restore is started
-     * before the workstation and holds the volume until it is done. The caller must own the point,
-     * or hold <code>volume_backup:manage_workspaces</code> (audited), and hold <code>
-     * volume_backup:restore</code>. <code>409</code> when the point is not complete.
+     * workstation's <code>/workspace</code> volume from. The restore is started before the
+     * workstation and holds the volume until it is done. The caller must own the point, or hold
+     * <code>volume_backup:manage_workspaces</code> (audited), and hold <code>volume_backup:restore
+     * </code>. <code>409</code> when the point is not complete.
      *
      * @return the value, empty when unset or null
      */
@@ -377,7 +324,7 @@ public final class CreateDevWorkstationRequest {
      * Id of a Passe Partout secret of type <code>scm_credential</code> holding the git token.
      * Required for <code>github</code> and <code>gitlab</code>, where it also carries the instance
      * URL that identifies a self-managed GitLab; omit for an in-cluster <code>forgejo</code>
-     * workstation — the operator mints a token from the owner's OIDC identity (ADR-0016 phase 2).
+     * workstation — the platform mints a token from the owner's OIDC identity.
      *
      * @return the value, empty when unset or null
      */
@@ -387,7 +334,7 @@ public final class CreateDevWorkstationRequest {
 
     /**
      * Id of a Hyperfluid Service-Account to authenticate hfctl with inside the workstation pod.
-     * When set, the operator resolves the SA credentials and mounts them at
+     * When set, the platform resolves the SA credentials and mounts them at
      * /run/secrets/hfctl/sa.json. Optional.
      *
      * @return the value, empty when unset or null
@@ -397,13 +344,8 @@ public final class CreateDevWorkstationRequest {
     }
 
     /**
-     * Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped entries must already
-     * exist in this harbor; platform ones are the stock registries the chart installs.
-     *
-     * <p>Empty is the wire default. Attach-by-default (the wizard pre-checking the platform
-     * essentials registry and any <code>auto_attach</code> harbor registry) is console policy
-     * applied by the caller, never a default filled in here. Capped at <code>
-     * MAX_SKILL_REGISTRIES_PER_WORKSTATION</code>.
+     * Skill registries to attach, by name + scope. Harbor-scoped entries must already exist in this
+     * harbor; platform ones are the stock registries the chart installs.
      *
      * @return the value, empty when unset
      */
@@ -412,10 +354,9 @@ public final class CreateDevWorkstationRequest {
     }
 
     /**
-     * CRD name of a [<code>WorkstationTemplate</code>] to resolve as the workstation's environment
-     * (ADR-0015). When set, the template is resolved at create time and the resulting base image +
-     * setup script are embedded in the CR spec. When absent, the workstation uses the platform
-     * default base, no extra setup.
+     * Name of a workstation template to build the environment from. The template is read at
+     * creation: its base image and setup script are copied into the workstation. When absent, the
+     * workstation uses the platform default base, no extra setup.
      *
      * @return the value, empty when unset or null
      */
@@ -472,13 +413,10 @@ public final class CreateDevWorkstationRequest {
         }
         CreateDevWorkstationRequest that = (CreateDevWorkstationRequest) o;
         return Objects.equals(additionalRepositories, that.additionalRepositories)
-                && Objects.equals(allowlists, that.allowlists)
-                && Objects.equals(egressProfile, that.egressProfile)
-                && Objects.equals(extraFqdns, that.extraFqdns)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(inferenceModel, that.inferenceModel)
                 && Objects.equals(inferenceProvider, that.inferenceProvider)
-                && Objects.equals(llmProviders, that.llmProviders)
                 && Objects.equals(name, that.name)
                 && Objects.equals(ociEnabled, that.ociEnabled)
                 && Objects.equals(ociStoreSize, that.ociStoreSize)
@@ -501,13 +439,10 @@ public final class CreateDevWorkstationRequest {
     public int hashCode() {
         return Objects.hash(
                 additionalRepositories,
-                allowlists,
-                egressProfile,
-                extraFqdns,
+                egress,
                 harborId,
                 inferenceModel,
                 inferenceProvider,
-                llmProviders,
                 name,
                 ociEnabled,
                 ociStoreSize,
@@ -531,20 +466,14 @@ public final class CreateDevWorkstationRequest {
         return "CreateDevWorkstationRequest{"
                 + "additionalRepositories="
                 + additionalRepositories
-                + ", allowlists="
-                + allowlists
-                + ", egressProfile="
-                + egressProfile
-                + ", extraFqdns="
-                + extraFqdns
+                + ", egress="
+                + egress
                 + ", harborId="
                 + harborId
                 + ", inferenceModel="
                 + inferenceModel
                 + ", inferenceProvider="
                 + inferenceProvider
-                + ", llmProviders="
-                + llmProviders
                 + ", name="
                 + name
                 + ", ociEnabled="
@@ -583,13 +512,10 @@ public final class CreateDevWorkstationRequest {
     /** Builds {@link CreateDevWorkstationRequest}. */
     public static final class Builder {
         private List<WorkstationRepositoryInput> additionalRepositories;
-        private List<String> allowlists;
-        private JsonField<String> egressProfile = JsonField.missing();
-        private List<String> extraFqdns;
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private UUID harborId;
         private JsonField<String> inferenceModel = JsonField.missing();
         private JsonField<String> inferenceProvider = JsonField.missing();
-        private JsonField<List<String>> llmProviders = JsonField.missing();
         private String name;
         private JsonField<Boolean> ociEnabled = JsonField.missing();
         private JsonField<String> ociStoreSize = JsonField.missing();
@@ -638,66 +564,13 @@ public final class CreateDevWorkstationRequest {
         }
 
         /**
-         * Names of <code>EgressAllowlist</code> CRs (created via the harbor-scoped
-         * egress-allowlists API) this workstation may reach on top of <code>extra_fqdns</code>.
-         * Each must already exist in the harbor's workstation namespace.
+         * The {@code egress} property.
          *
-         * @param allowlists the value
+         * @param egress the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder allowlists(List<String> allowlists) {
-            this.allowlists = Utils.mutableList(allowlists);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code allowlists}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addAllowlistsItem(String item) {
-            if (this.allowlists == null) {
-                this.allowlists = new ArrayList<>();
-            }
-            this.allowlists.add(item);
-            return this;
-        }
-
-        /**
-         * Egress allow-list profile: <code>default</code> | <code>restricted</code> | <code>
-         * extended</code>.
-         *
-         * @param egressProfile the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder egressProfile(String egressProfile) {
-            this.egressProfile = JsonField.ofNullable(egressProfile);
-            return this;
-        }
-
-        /**
-         * Extra FQDNs this workstation may reach, on top of the profile.
-         *
-         * @param extraFqdns the value
-         * @return this builder
-         */
-        public Builder extraFqdns(List<String> extraFqdns) {
-            this.extraFqdns = Utils.mutableList(extraFqdns);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code extra_fqdns}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addExtraFqdnsItem(String item) {
-            if (this.extraFqdns == null) {
-                this.extraFqdns = new ArrayList<>();
-            }
-            this.extraFqdns.add(item);
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -739,34 +612,6 @@ public final class CreateDevWorkstationRequest {
         }
 
         /**
-         * Managed external LLM providers the agent may reach (openrouter, anthropic, openai,
-         * gemini). Defaults to [openrouter] when omitted.
-         *
-         * @param llmProviders the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder llmProviders(List<String> llmProviders) {
-            this.llmProviders = JsonField.ofNullable(Utils.mutableList(llmProviders));
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code llm_providers}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addLlmProvidersItem(String item) {
-            List<String> items = this.llmProviders.orNull();
-            if (items == null) {
-                items = new ArrayList<>();
-                this.llmProviders = JsonField.ofNullable(items);
-            }
-            items.add(item);
-            return this;
-        }
-
-        /**
          * The {@code name} property.
          *
          * @param name the value
@@ -778,14 +623,8 @@ public final class CreateDevWorkstationRequest {
         }
 
         /**
-         * OCI container runtime (Docker engine sidecar + Block-mode PVC store per ADR-0019,
-         * amended; requires the Kata runtime class). When enabled, the operator provisions a
-         * privileged dockerd sidecar whose privilege is confined to the workstation microVM.
-         *
-         * <p>Omitted takes the platform default, which is ON wherever workstations run under Kata
-         * (ADR-0019 amendment 2) — pass <code>false</code> to opt this workstation out. A template
-         * that declares it needs the runtime turns containers on regardless, since its image and
-         * setup script assume an engine.
+         * Run a Docker engine in the workstation. Omitted takes the platform default; <code>false
+         * </code> opts this workstation out.
          *
          * @param ociEnabled the value, null to send an explicit {@code null}
          * @return this builder
@@ -873,9 +712,9 @@ public final class CreateDevWorkstationRequest {
 
         /**
          * A restore point (<code>GET /volume-backups</code>) of a workspace to start the new
-         * workstation's <code>/workspace</code> volume from (ADR-0063 D9). The restore is started
-         * before the workstation and holds the volume until it is done. The caller must own the
-         * point, or hold <code>volume_backup:manage_workspaces</code> (audited), and hold <code>
+         * workstation's <code>/workspace</code> volume from. The restore is started before the
+         * workstation and holds the volume until it is done. The caller must own the point, or hold
+         * <code>volume_backup:manage_workspaces</code> (audited), and hold <code>
          * volume_backup:restore</code>. <code>409</code> when the point is not complete.
          *
          * @param restoreWorkspaceFrom the value, null to send an explicit {@code null}
@@ -890,8 +729,7 @@ public final class CreateDevWorkstationRequest {
          * Id of a Passe Partout secret of type <code>scm_credential</code> holding the git token.
          * Required for <code>github</code> and <code>gitlab</code>, where it also carries the
          * instance URL that identifies a self-managed GitLab; omit for an in-cluster <code>forgejo
-         * </code> workstation — the operator mints a token from the owner's OIDC identity (ADR-0016
-         * phase 2).
+         * </code> workstation — the platform mints a token from the owner's OIDC identity.
          *
          * @param scmSecretId the value, null to send an explicit {@code null}
          * @return this builder
@@ -903,7 +741,7 @@ public final class CreateDevWorkstationRequest {
 
         /**
          * Id of a Hyperfluid Service-Account to authenticate hfctl with inside the workstation pod.
-         * When set, the operator resolves the SA credentials and mounts them at
+         * When set, the platform resolves the SA credentials and mounts them at
          * /run/secrets/hfctl/sa.json. Optional.
          *
          * @param serviceAccountId the value, null to send an explicit {@code null}
@@ -915,13 +753,8 @@ public final class CreateDevWorkstationRequest {
         }
 
         /**
-         * Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped entries must
-         * already exist in this harbor; platform ones are the stock registries the chart installs.
-         *
-         * <p>Empty is the wire default. Attach-by-default (the wizard pre-checking the platform
-         * essentials registry and any <code>auto_attach</code> harbor registry) is console policy
-         * applied by the caller, never a default filled in here. Capped at <code>
-         * MAX_SKILL_REGISTRIES_PER_WORKSTATION</code>.
+         * Skill registries to attach, by name + scope. Harbor-scoped entries must already exist in
+         * this harbor; platform ones are the stock registries the chart installs.
          *
          * @param skillRegistries the value
          * @return this builder
@@ -946,10 +779,9 @@ public final class CreateDevWorkstationRequest {
         }
 
         /**
-         * CRD name of a [<code>WorkstationTemplate</code>] to resolve as the workstation's
-         * environment (ADR-0015). When set, the template is resolved at create time and the
-         * resulting base image + setup script are embedded in the CR spec. When absent, the
-         * workstation uses the platform default base, no extra setup.
+         * Name of a workstation template to build the environment from. The template is read at
+         * creation: its base image and setup script are copied into the workstation. When absent,
+         * the workstation uses the platform default base, no extra setup.
          *
          * @param templateRef the value, null to send an explicit {@code null}
          * @return this builder

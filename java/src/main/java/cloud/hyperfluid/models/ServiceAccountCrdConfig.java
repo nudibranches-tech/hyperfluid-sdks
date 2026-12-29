@@ -22,9 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Keycloak-client settings read back from the <code>ServiceAccount</code> CRD, for the console's
- * configuration screen. These live only on the CRD — the console database row carries identity and
- * credentials, not client settings.
+ * Client settings of a service account.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -161,7 +159,7 @@ public final class ServiceAccountCrdConfig {
     }
 
     /**
-     * <code>true</code> once the operator has reconciled the spec into Keycloak.
+     * <code>true</code> once the platform has applied the settings.
      *
      * @return the value, never null
      */
@@ -363,7 +361,7 @@ public final class ServiceAccountCrdConfig {
         }
 
         /**
-         * <code>true</code> once the operator has reconciled the spec into Keycloak.
+         * <code>true</code> once the platform has applied the settings.
          *
          * @param ready the value
          * @return this builder

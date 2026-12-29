@@ -98,8 +98,7 @@ public final class LocalCheck {
     }
 
     /**
-     * Always <code>null</code> in v1 (<code>method: "source"</code>); serialized as <code>null
-     * </code>.
+     * Always <code>null</code> in v1 (<code>method: "source"</code>).
      *
      * @return the value, empty when unset or null
      */
@@ -230,8 +229,7 @@ public final class LocalCheck {
         }
 
         /**
-         * Always <code>null</code> in v1 (<code>method: "source"</code>); serialized as <code>null
-         * </code>.
+         * Always <code>null</code> in v1 (<code>method: "source"</code>).
          *
          * @param artifact the value, null to send an explicit {@code null}
          * @return this builder

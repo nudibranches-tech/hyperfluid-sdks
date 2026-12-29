@@ -83,7 +83,7 @@ public final class PatchHfBucketRequest {
     }
 
     /**
-     * New per-bucket quota in GB. <code>Some(0)</code> clears the quota (admins only).
+     * New per-bucket quota in GB. <code>0</code> clears the quota (admins only).
      *
      * @return the value, empty when unset or null
      */
@@ -92,9 +92,9 @@ public final class PatchHfBucketRequest {
     }
 
     /**
-     * Raise or lower the data classification (ADR-0048 D3, decision 13). Raising to <code>High
-     * </code> is refused when the bucket's zone resolves to a backend whose perimeter is <code>
-     * Outside</code> the customer's certified perimeter.
+     * Raise or lower the data classification. Raising to <code>High</code> is refused when the
+     * bucket's zone resolves to a backend whose perimeter is <code>Outside</code> the customer's
+     * certified perimeter.
      *
      * @return the value, empty when unset or null
      */
@@ -176,7 +176,7 @@ public final class PatchHfBucketRequest {
         }
 
         /**
-         * New per-bucket quota in GB. <code>Some(0)</code> clears the quota (admins only).
+         * New per-bucket quota in GB. <code>0</code> clears the quota (admins only).
          *
          * @param quotaGb the value, null to send an explicit {@code null}
          * @return this builder
@@ -187,9 +187,9 @@ public final class PatchHfBucketRequest {
         }
 
         /**
-         * Raise or lower the data classification (ADR-0048 D3, decision 13). Raising to <code>High
-         * </code> is refused when the bucket's zone resolves to a backend whose perimeter is <code>
-         * Outside</code> the customer's certified perimeter.
+         * Raise or lower the data classification. Raising to <code>High</code> is refused when the
+         * bucket's zone resolves to a backend whose perimeter is <code>Outside</code> the
+         * customer's certified perimeter.
          *
          * @param sensitivity the value, null to send an explicit {@code null}
          * @return this builder

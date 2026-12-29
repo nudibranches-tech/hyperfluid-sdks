@@ -20,8 +20,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The last sync of IAM grants onto the environment's Keycloak roles. The operator re-runs it on
- * every reconcile (at least every 5 minutes), so a grant change reaches Airflow within that delay.
+ * The last sync of access grants onto the environment's Airflow roles. It runs again at least every
+ * 5 minutes, so a grant change reaches Airflow within that delay.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -84,8 +84,7 @@ public final class AirflowUiPermissionsResponse {
     }
 
     /**
-     * Revision of the grants now applied in Keycloak — equal to the <code>revision</code> of the
-     * internal <code>ui-permissions</code> read at that time.
+     * Revision of the grants Airflow now applies.
      *
      * @return the value, empty when unset or null
      */
@@ -189,8 +188,7 @@ public final class AirflowUiPermissionsResponse {
         private Builder() {}
 
         /**
-         * Revision of the grants now applied in Keycloak — equal to the <code>revision</code> of
-         * the internal <code>ui-permissions</code> read at that time.
+         * Revision of the grants Airflow now applies.
          *
          * @param appliedRevision the value, null to send an explicit {@code null}
          * @return this builder

@@ -20,9 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * When a columns-mode scan raises the table's sensitivity. <code>PartialEq</code> only, like the
- * <code>f64</code> it holds; the executor's step arguments write their <code>Eq</code> by hand,
- * which holds because [<code>validate_decide_questions</code>] refuses a non-finite threshold.
+ * When a columns-mode scan raises the table's sensitivity.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

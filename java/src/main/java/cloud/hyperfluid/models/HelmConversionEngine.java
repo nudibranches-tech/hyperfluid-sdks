@@ -10,13 +10,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Who converts (plan README, V6). <code>openCode</code> is the opencode v2 runner with an
- * OpenRouter key behind the key proxy. <code>local</code> is reserved: the console and the operator
- * both refuse it (<code>engine_not_available</code>). <code>claudeCode</code> (the Claude Code CLI)
- * is retired with the <code>ws-base/default</code> image (ADR-0074, #6032). It is read and never
- * written: a request naming it is refused, and a CR an earlier release created still parses, so the
- * controller keeps watching it and fails it at its next reconcile. It is in no schema, the CRD's
- * and the API's alike.
+ * Who converts. <code>openCode</code> is the opencode v2 runner with an OpenRouter key behind the
+ * key proxy. <code>local</code> is reserved: the console and the platform both refuse it (<code>
+ * engine_not_available</code>).
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

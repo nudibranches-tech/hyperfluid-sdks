@@ -125,8 +125,7 @@ public final class IcebergSchemaMetadata {
     }
 
     /**
-     * Annotations mirrored from the <code>TrinoSchema</code> CRD metadata when <code>source = Crd
-     * </code>. Empty otherwise.
+     * Annotations of the schema when <code>source = Crd</code>. Empty otherwise.
      *
      * @return the value, empty when unset
      */
@@ -359,8 +358,7 @@ public final class IcebergSchemaMetadata {
         private Builder() {}
 
         /**
-         * Annotations mirrored from the <code>TrinoSchema</code> CRD metadata when <code>
-         * source = Crd</code>. Empty otherwise.
+         * Annotations of the schema when <code>source = Crd</code>. Empty otherwise.
          *
          * @param annotations the value
          * @return this builder

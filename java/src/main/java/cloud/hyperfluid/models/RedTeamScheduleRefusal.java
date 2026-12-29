@@ -53,6 +53,10 @@ public final class RedTeamScheduleRefusal implements ToQueryParam {
     public static final RedTeamScheduleRefusal INTERNAL_ERROR =
             new RedTeamScheduleRefusal("internal_error", Value.INTERNAL_ERROR);
 
+    /** The value {@code "organization_suspended"}. */
+    public static final RedTeamScheduleRefusal ORGANIZATION_SUSPENDED =
+            new RedTeamScheduleRefusal("organization_suspended", Value.ORGANIZATION_SUSPENDED);
+
     private static final Map<String, RedTeamScheduleRefusal> constants =
             Map.ofEntries(
                     Map.entry("owner_lost_permission", OWNER_LOST_PERMISSION),
@@ -63,7 +67,8 @@ public final class RedTeamScheduleRefusal implements ToQueryParam {
                     Map.entry("run_in_flight", RUN_IN_FLIGHT),
                     Map.entry("invalid_request", INVALID_REQUEST),
                     Map.entry("repository_missing", REPOSITORY_MISSING),
-                    Map.entry("internal_error", INTERNAL_ERROR));
+                    Map.entry("internal_error", INTERNAL_ERROR),
+                    Map.entry("organization_suspended", ORGANIZATION_SUSPENDED));
 
     private final String value;
     private final Value variant;
@@ -168,7 +173,9 @@ public final class RedTeamScheduleRefusal implements ToQueryParam {
         /** The {@code REPOSITORY_MISSING} constant. */
         REPOSITORY_MISSING,
         /** The {@code INTERNAL_ERROR} constant. */
-        INTERNAL_ERROR
+        INTERNAL_ERROR,
+        /** The {@code ORGANIZATION_SUSPENDED} constant. */
+        ORGANIZATION_SUSPENDED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -191,6 +198,8 @@ public final class RedTeamScheduleRefusal implements ToQueryParam {
         REPOSITORY_MISSING,
         /** The {@code INTERNAL_ERROR} constant. */
         INTERNAL_ERROR,
+        /** The {@code ORGANIZATION_SUSPENDED} constant. */
+        ORGANIZATION_SUSPENDED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

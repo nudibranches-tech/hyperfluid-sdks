@@ -42,8 +42,8 @@ public final class ContainerAppsCrdDeleteOptions {
     }
 
     /**
-     * Delete the app without taking the final restore point of its volumes (ADR-0063 D9). The
-     * volumes are lost with the app. Audited. Defaults to <code>false</code>.
+     * Delete the app without taking the final restore point of its volumes. The volumes are lost
+     * with the app. Audited. Defaults to <code>false</code>.
      *
      * @return the value, empty when unset
      */
@@ -80,8 +80,8 @@ public final class ContainerAppsCrdDeleteOptions {
         private Builder() {}
 
         /**
-         * Delete the app without taking the final restore point of its volumes (ADR-0063 D9). The
-         * volumes are lost with the app. Audited. Defaults to <code>false</code>.
+         * Delete the app without taking the final restore point of its volumes. The volumes are
+         * lost with the app. Audited. Defaults to <code>false</code>.
          *
          * @param skipFinalBackup the value, null to leave it out
          * @return this builder

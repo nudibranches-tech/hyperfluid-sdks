@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A repository was registered for Helm Conversion (ADR-0072), with the registrant's attestation.
- * Ids, the default ref and the token-scope verdict only.
+ * A repository was registered for Helm Conversion, with the registrant's attestation. Ids, the
+ * default ref and the token-scope verdict only.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

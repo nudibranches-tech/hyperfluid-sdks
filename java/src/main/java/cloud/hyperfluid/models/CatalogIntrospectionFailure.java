@@ -82,10 +82,8 @@ public final class CatalogIntrospectionFailure {
     }
 
     /**
-     * Operator-facing explanation. Already enriched by the time it leaves the console for the kinds
-     * that have an actionable remedy — see [<code>kind</code>].
-     *
-     * <p>[<code>kind</code>]: CatalogIntrospectionFailure::kind
+     * Explanation of the failure, with the remedy when there is one. The code is in <code>kind
+     * </code>.
      *
      * @return the value, never null
      */
@@ -176,10 +174,8 @@ public final class CatalogIntrospectionFailure {
         }
 
         /**
-         * Operator-facing explanation. Already enriched by the time it leaves the console for the
-         * kinds that have an actionable remedy — see [<code>kind</code>].
-         *
-         * <p>[<code>kind</code>]: CatalogIntrospectionFailure::kind
+         * Explanation of the failure, with the remedy when there is one. The code is in <code>kind
+         * </code>.
          *
          * @param error the value
          * @return this builder

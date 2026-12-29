@@ -23,10 +23,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * An org-global authorization guardrail (the restrictive counterpart to a per-principal [<code>
- * Grant</code>]). For any request matching <code>(action, resource)</code>, access is denied unless
- * every requirement holds — evaluated for *all* principals, ANDed into the decision after the
- * identity allow/deny pass.
+ * An org-global authorization guardrail (the restrictive counterpart to a per-principal <code>Grant
+ * </code>). For any request matching <code>(action, resource)</code>, access is denied unless every
+ * requirement holds — evaluated for *all* principals, ANDed into the decision after the identity
+ * allow/deny pass.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -173,9 +173,8 @@ public final class OrganizationPolicy {
     }
 
     /**
-     * Two-tier key — see <code>Grant::resource_uuid</code>. <code>Some</code> = attached (the
-     * bucket-policy analogue, immune to slug-reuse snap-back); <code>None</code> = the org-global
-     * SCP pattern.
+     * The resource the policy is attached to; absent for a policy that applies to the whole
+     * organization.
      *
      * @return the value, empty when unset or null
      */
@@ -368,9 +367,8 @@ public final class OrganizationPolicy {
         }
 
         /**
-         * Two-tier key — see <code>Grant::resource_uuid</code>. <code>Some</code> = attached (the
-         * bucket-policy analogue, immune to slug-reuse snap-back); <code>None</code> = the
-         * org-global SCP pattern.
+         * The resource the policy is attached to; absent for a policy that applies to the whole
+         * organization.
          *
          * @param resourceUuid the value, null to send an explicit {@code null}
          * @return this builder

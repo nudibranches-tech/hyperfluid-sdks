@@ -15,12 +15,6 @@ import java.util.Objects;
  * case-sensitively, while <code>principal</code> compares them case-insensitively, so the two can
  * differ where only the case of a name's first letters tells principals apart.
  *
- * <p>The server does not know the screen's translated labels, so the columns whose cell is a
- * sentence sort on what the sentence is built from: <code>what</code> on the role's name or the
- * permission key, <code>through</code> and <code>origin</code> on their kind. Empty values (an
- * organization-wide line under <code>where</code>, access without an end under <code>until</code>,
- * an unrecorded date or origin) come last in both directions.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

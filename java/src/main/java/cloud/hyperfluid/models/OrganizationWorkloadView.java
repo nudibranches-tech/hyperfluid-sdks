@@ -114,9 +114,8 @@ public final class OrganizationWorkloadView {
     }
 
     /**
-     * Org/bucket-scoped: <code>%</code> of THIS view's own distinct digests currently <code>Fresh
-     * </code> under the org's effective interval (mirrors the platform-wide <code>
-     * WorkloadSecurityTiles::scanned_within_schedule_pct</code>, narrowed to this view).
+     * Percentage of the images in this view whose last scan is recent enough for the organization's
+     * scan interval.
      *
      * @return the value, never null
      */
@@ -273,9 +272,8 @@ public final class OrganizationWorkloadView {
         }
 
         /**
-         * Org/bucket-scoped: <code>%</code> of THIS view's own distinct digests currently <code>
-         * Fresh</code> under the org's effective interval (mirrors the platform-wide <code>
-         * WorkloadSecurityTiles::scanned_within_schedule_pct</code>, narrowed to this view).
+         * Percentage of the images in this view whose last scan is recent enough for the
+         * organization's scan interval.
          *
          * @param scannedWithinSchedulePct the value
          * @return this builder

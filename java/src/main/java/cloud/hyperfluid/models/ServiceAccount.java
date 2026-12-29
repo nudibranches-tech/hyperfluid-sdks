@@ -150,7 +150,7 @@ public final class ServiceAccount {
     }
 
     /**
-     * Mirrored from the CRD. <code>false</code> means the account cannot obtain new tokens.
+     * <code>false</code> means the account cannot obtain new tokens.
      *
      * @return the value, never null
      */
@@ -159,7 +159,7 @@ public final class ServiceAccount {
     }
 
     /**
-     * The client_id of the Keycloak client.
+     * The client id the service account signs in with.
      *
      * @return the value, never null
      */
@@ -177,7 +177,7 @@ public final class ServiceAccount {
     }
 
     /**
-     * This is the storage ID of the Keycloak client NOT the client_id.
+     * Internal id of the service account's client. It is NOT the client id.
      *
      * @return the value, never null
      */
@@ -186,12 +186,8 @@ public final class ServiceAccount {
     }
 
     /**
-     * Keycloak's id for the client's service-account user — equal to the <code>sub</code> claim on
-     * tokens the client mints via <code>client_credentials</code>. <code>None</code> for a public
-     * client (which has no service-account user) or a row not yet reconciled by the operator or
-     * authenticated since this column was added. Read-time actor enrichment resolves an audited
-     * <code>oauth_id</code> against this column so a service account's name shows up in the audit
-     * trail without querying Keycloak.
+     * Identity subject of the service account: the <code>sub</code> claim of its tokens. Absent for
+     * a public client, and until the platform has recorded it.
      *
      * @return the value, empty when unset or null
      */
@@ -218,7 +214,7 @@ public final class ServiceAccount {
     }
 
     /**
-     * [<code>ResourceType</code>] key of the owning resource (<code>backup_target</code> | <code>
+     * <code>ResourceType</code> key of the owning resource (<code>backup_target</code> | <code>
      * registry</code> | <code>airflow</code> | <code>data_dock</code>), <code>null</code> when
      * customer-owned.
      *
@@ -247,8 +243,7 @@ public final class ServiceAccount {
     }
 
     /**
-     * Mirrored from the <code>ServiceAccount</code> CRD by the operator. Kept on the row so the
-     * list screen can show and filter the client type without reading custom resources.
+     * Whether the service account's client is public (it has no secret).
      *
      * @return the value, never null
      */
@@ -409,7 +404,7 @@ public final class ServiceAccount {
         }
 
         /**
-         * Mirrored from the CRD. <code>false</code> means the account cannot obtain new tokens.
+         * <code>false</code> means the account cannot obtain new tokens.
          *
          * @param enabled the value
          * @return this builder
@@ -420,7 +415,7 @@ public final class ServiceAccount {
         }
 
         /**
-         * The client_id of the Keycloak client.
+         * The client id the service account signs in with.
          *
          * @param iamSaClientId the value
          * @return this builder
@@ -442,7 +437,7 @@ public final class ServiceAccount {
         }
 
         /**
-         * This is the storage ID of the Keycloak client NOT the client_id.
+         * Internal id of the service account's client. It is NOT the client id.
          *
          * @param iamSaId the value
          * @return this builder
@@ -453,12 +448,8 @@ public final class ServiceAccount {
         }
 
         /**
-         * Keycloak's id for the client's service-account user — equal to the <code>sub</code> claim
-         * on tokens the client mints via <code>client_credentials</code>. <code>None</code> for a
-         * public client (which has no service-account user) or a row not yet reconciled by the
-         * operator or authenticated since this column was added. Read-time actor enrichment
-         * resolves an audited <code>oauth_id</code> against this column so a service account's name
-         * shows up in the audit trail without querying Keycloak.
+         * Identity subject of the service account: the <code>sub</code> claim of its tokens. Absent
+         * for a public client, and until the platform has recorded it.
          *
          * @param iamSaSubject the value, null to send an explicit {@code null}
          * @return this builder
@@ -491,9 +482,9 @@ public final class ServiceAccount {
         }
 
         /**
-         * [<code>ResourceType</code>] key of the owning resource (<code>backup_target</code> |
-         * <code>registry</code> | <code>airflow</code> | <code>data_dock</code>), <code>null</code>
-         * when customer-owned.
+         * <code>ResourceType</code> key of the owning resource (<code>backup_target</code> | <code>
+         * registry</code> | <code>airflow</code> | <code>data_dock</code>), <code>null</code> when
+         * customer-owned.
          *
          * @param managedByResourceType the value, null to send an explicit {@code null}
          * @return this builder
@@ -526,8 +517,7 @@ public final class ServiceAccount {
         }
 
         /**
-         * Mirrored from the <code>ServiceAccount</code> CRD by the operator. Kept on the row so the
-         * list screen can show and filter the client type without reading custom resources.
+         * Whether the service account's client is public (it has no secret).
          *
          * @param publicClient the value
          * @return this builder

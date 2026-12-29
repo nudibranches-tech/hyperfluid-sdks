@@ -33,6 +33,10 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("image")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> image = JsonField.missing();
@@ -63,6 +67,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
 
     private PatchHfKeyValueCacheCrdRequestBody(Builder builder) {
         this.description = builder.description;
+        this.egress = builder.egress;
         this.image = builder.image;
         this.maxmemory = builder.maxmemory;
         this.maxmemoryPolicy = builder.maxmemoryPolicy;
@@ -89,6 +94,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.description = description;
+        builder.egress = egress;
         builder.image = image;
         builder.maxmemory = maxmemory;
         builder.maxmemoryPolicy = maxmemoryPolicy;
@@ -100,12 +106,21 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only, not in CRD).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
     public Optional<String> description() {
         return description.asOptional();
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -136,10 +151,10 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
     }
 
     /**
-     * Port forwarding (ADR-0062). <code>Some(v)</code> sets <code>spec.portForward</code> to <code>
-     * v</code> (<code>false</code> is written, not dropped); absent leaves it as it is. <code>true
-     * </code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the platform
-     * administrator keeps the <code>key_value_caches_port_forward</code> rule off.
+     * Port forwarding. <code>v</code> sets <code>spec.portForward</code> to <code>v</code> (<code>
+     * false</code> is written, not dropped); absent leaves it as it is. <code>true</code> is
+     * refused with 403 <code>PORT_FORWARD_DISABLED</code> while the platform administrator keeps
+     * the <code>key_value_caches_port_forward</code> rule off.
      *
      * @return the value, empty when unset or null
      */
@@ -157,7 +172,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only, not in CRD).
+     * User-defined tags.
      *
      * @return the value, empty when unset or null
      */
@@ -194,6 +209,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
         }
         PatchHfKeyValueCacheCrdRequestBody that = (PatchHfKeyValueCacheCrdRequestBody) o;
         return Objects.equals(description, that.description)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(image, that.image)
                 && Objects.equals(maxmemory, that.maxmemory)
                 && Objects.equals(maxmemoryPolicy, that.maxmemoryPolicy)
@@ -207,6 +223,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
     public int hashCode() {
         return Objects.hash(
                 description,
+                egress,
                 image,
                 maxmemory,
                 maxmemoryPolicy,
@@ -221,6 +238,8 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
         return "PatchHfKeyValueCacheCrdRequestBody{"
                 + "description="
                 + description
+                + ", egress="
+                + egress
                 + ", image="
                 + image
                 + ", maxmemory="
@@ -241,6 +260,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
     /** Builds {@link PatchHfKeyValueCacheCrdRequestBody}. */
     public static final class Builder {
         private JsonField<String> description = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<String> image = JsonField.missing();
         private JsonField<String> maxmemory = JsonField.missing();
         private JsonField<String> maxmemoryPolicy = JsonField.missing();
@@ -252,13 +272,24 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
         private Builder() {}
 
         /**
-         * Optional description (DB-only, not in CRD).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder description(String description) {
             this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -296,10 +327,10 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
         }
 
         /**
-         * Port forwarding (ADR-0062). <code>Some(v)</code> sets <code>spec.portForward</code> to
-         * <code>v</code> (<code>false</code> is written, not dropped); absent leaves it as it is.
-         * <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the
-         * platform administrator keeps the <code>key_value_caches_port_forward</code> rule off.
+         * Port forwarding. <code>v</code> sets <code>spec.portForward</code> to <code>v</code> (
+         * <code>false</code> is written, not dropped); absent leaves it as it is. <code>true</code>
+         * is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the platform administrator
+         * keeps the <code>key_value_caches_port_forward</code> rule off.
          *
          * @param portForward the value, null to send an explicit {@code null}
          * @return this builder
@@ -321,7 +352,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only, not in CRD).
+         * User-defined tags.
          *
          * @param tags the value, null to send an explicit {@code null}
          * @return this builder

@@ -68,13 +68,8 @@ public final class RegistryViews {
     }
 
     /**
-     * List the repositories under the harbor's registry, **filtered by the caller's Hyperfluid org
-     * role**.
-     *
-     * <p>Any org member (viewer / editor / owner) can see ALL projects in the org's registry
-     * (access is now determined solely by org role, not per-project membership). A caller with no
-     * org role sees an empty list. This mirrors how caas / dbaas / buckets are gated — a single
-     * org-level role, no per-project membership table.
+     * List the repositories of the harbor's registry, every project included. Requires <code>
+     * registry:read</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -87,13 +82,8 @@ public final class RegistryViews {
     }
 
     /**
-     * List the repositories under the harbor's registry, **filtered by the caller's Hyperfluid org
-     * role**.
-     *
-     * <p>Any org member (viewer / editor / owner) can see ALL projects in the org's registry
-     * (access is now determined solely by org role, not per-project membership). A caller with no
-     * org role sees an empty list. This mirrors how caas / dbaas / buckets are gated — a single
-     * org-level role, no per-project membership table.
+     * List the repositories of the harbor's registry, every project included. Requires <code>
+     * registry:read</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -140,8 +130,8 @@ public final class RegistryViews {
     }
 
     /**
-     * Get the GC schedule and last-run status for the harbor's registry. Reads the Registry CR
-     * directly (no DB). Member role.
+     * Get the GC schedule and last-run status for the harbor's registry. Requires <code>
+     * registry:read</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -153,8 +143,8 @@ public final class RegistryViews {
     }
 
     /**
-     * Get the GC schedule and last-run status for the harbor's registry. Reads the Registry CR
-     * directly (no DB). Member role.
+     * Get the GC schedule and last-run status for the harbor's registry. Requires <code>
+     * registry:read</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -197,9 +187,8 @@ public final class RegistryViews {
     }
 
     /**
-     * Trigger a manual GC run on the harbor's registry. Patches the Registry CR annotation <code>
-     * hyperfluid.nudibranches.tech/gc-requested-at</code> to the current RFC3339 time; the operator
-     * reconciler creates a one-shot Job. Editor role.
+     * Trigger a manual GC run on the harbor's registry. Requires <code>registry:manage</code> on
+     * the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -209,9 +198,8 @@ public final class RegistryViews {
     }
 
     /**
-     * Trigger a manual GC run on the harbor's registry. Patches the Registry CR annotation <code>
-     * hyperfluid.nudibranches.tech/gc-requested-at</code> to the current RFC3339 time; the operator
-     * reconciler creates a one-shot Job. Editor role.
+     * Trigger a manual GC run on the harbor's registry. Requires <code>registry:manage</code> on
+     * the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -254,9 +242,7 @@ public final class RegistryViews {
     /**
      * The usage / quota read view for the harbor's registry.
      *
-     * <p>Any org member (viewer / editor / owner) can see all project usage. A caller with no org
-     * role receives an empty usage response. This mirrors how caas / dbaas / buckets are gated — a
-     * single org-level role, no per-project membership table.
+     * <p>Covers every project. Requires <code>registry:read</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -271,9 +257,7 @@ public final class RegistryViews {
     /**
      * The usage / quota read view for the harbor's registry.
      *
-     * <p>Any org member (viewer / editor / owner) can see all project usage. A caller with no org
-     * role receives an empty usage response. This mirrors how caas / dbaas / buckets are gated — a
-     * single org-level role, no per-project membership table.
+     * <p>Covers every project. Requires <code>registry:read</code> on the harbor.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -342,13 +326,8 @@ public final class RegistryViews {
         }
 
         /**
-         * List the repositories under the harbor's registry, **filtered by the caller's Hyperfluid
-         * org role**.
-         *
-         * <p>Any org member (viewer / editor / owner) can see ALL projects in the org's registry
-         * (access is now determined solely by org role, not per-project membership). A caller with
-         * no org role sees an empty list. This mirrors how caas / dbaas / buckets are gated — a
-         * single org-level role, no per-project membership table.
+         * List the repositories of the harbor's registry, every project included. Requires <code>
+         * registry:read</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -361,13 +340,8 @@ public final class RegistryViews {
         }
 
         /**
-         * List the repositories under the harbor's registry, **filtered by the caller's Hyperfluid
-         * org role**.
-         *
-         * <p>Any org member (viewer / editor / owner) can see ALL projects in the org's registry
-         * (access is now determined solely by org role, not per-project membership). A caller with
-         * no org role sees an empty list. This mirrors how caas / dbaas / buckets are gated — a
-         * single org-level role, no per-project membership table.
+         * List the repositories of the harbor's registry, every project included. Requires <code>
+         * registry:read</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -385,8 +359,8 @@ public final class RegistryViews {
         }
 
         /**
-         * Get the GC schedule and last-run status for the harbor's registry. Reads the Registry CR
-         * directly (no DB). Member role.
+         * Get the GC schedule and last-run status for the harbor's registry. Requires <code>
+         * registry:read</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -399,8 +373,8 @@ public final class RegistryViews {
         }
 
         /**
-         * Get the GC schedule and last-run status for the harbor's registry. Reads the Registry CR
-         * directly (no DB). Member role.
+         * Get the GC schedule and last-run status for the harbor's registry. Requires <code>
+         * registry:read</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -418,9 +392,8 @@ public final class RegistryViews {
         }
 
         /**
-         * Trigger a manual GC run on the harbor's registry. Patches the Registry CR annotation
-         * <code>hyperfluid.nudibranches.tech/gc-requested-at</code> to the current RFC3339 time;
-         * the operator reconciler creates a one-shot Job. Editor role.
+         * Trigger a manual GC run on the harbor's registry. Requires <code>registry:manage</code>
+         * on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -432,9 +405,8 @@ public final class RegistryViews {
         }
 
         /**
-         * Trigger a manual GC run on the harbor's registry. Patches the Registry CR annotation
-         * <code>hyperfluid.nudibranches.tech/gc-requested-at</code> to the current RFC3339 time;
-         * the operator reconciler creates a one-shot Job. Editor role.
+         * Trigger a manual GC run on the harbor's registry. Requires <code>registry:manage</code>
+         * on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -453,9 +425,7 @@ public final class RegistryViews {
         /**
          * The usage / quota read view for the harbor's registry.
          *
-         * <p>Any org member (viewer / editor / owner) can see all project usage. A caller with no
-         * org role receives an empty usage response. This mirrors how caas / dbaas / buckets are
-         * gated — a single org-level role, no per-project membership table.
+         * <p>Covers every project. Requires <code>registry:read</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -470,9 +440,7 @@ public final class RegistryViews {
         /**
          * The usage / quota read view for the harbor's registry.
          *
-         * <p>Any org member (viewer / editor / owner) can see all project usage. A caller with no
-         * org role receives an empty usage response. This mirrors how caas / dbaas / buckets are
-         * gated — a single org-level role, no per-project membership table.
+         * <p>Covers every project. Requires <code>registry:read</code> on the harbor.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter

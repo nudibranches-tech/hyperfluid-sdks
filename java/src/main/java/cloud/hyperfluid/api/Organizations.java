@@ -263,16 +263,11 @@ public final class Organizations {
     }
 
     /**
-     * Set (or clear) the org's per-org logs retention (ADR-0020).
+     * Set (or clear) the org's per-org logs retention.
      *
      * <p>This is a query-time visibility clamp: the console never surfaces logs older than <code>
-     * logs_retention_days</code> to the org's members. Disk retention stays global (30d) —
-     * VictoriaLogs OSS has no per-tenant disk retention. <code>null</code> clears the clamp; a
-     * value must be within <code>1..=30</code>.
-     *
-     * <p>Gated by <code>Permission::OrganizationUpdate</code> ("Change organization settings") —
-     * the same permission any org-settings mutation requires — plus the org member guard, mirroring
-     * the org detail route's scope.
+     * logs_retention_days</code> to the org's members. <code>null</code> clears the clamp; a value
+     * must be within <code>1..=30</code>.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param setOrganizationLogsRetentionRequestBody the request body
@@ -286,16 +281,11 @@ public final class Organizations {
     }
 
     /**
-     * Set (or clear) the org's per-org logs retention (ADR-0020).
+     * Set (or clear) the org's per-org logs retention.
      *
      * <p>This is a query-time visibility clamp: the console never surfaces logs older than <code>
-     * logs_retention_days</code> to the org's members. Disk retention stays global (30d) —
-     * VictoriaLogs OSS has no per-tenant disk retention. <code>null</code> clears the clamp; a
-     * value must be within <code>1..=30</code>.
-     *
-     * <p>Gated by <code>Permission::OrganizationUpdate</code> ("Change organization settings") —
-     * the same permission any org-settings mutation requires — plus the org member guard, mirroring
-     * the org detail route's scope.
+     * logs_retention_days</code> to the org's members. <code>null</code> clears the clamp; a value
+     * must be within <code>1..=30</code>.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param setOrganizationLogsRetentionRequestBody the request body
@@ -476,16 +466,11 @@ public final class Organizations {
         }
 
         /**
-         * Set (or clear) the org's per-org logs retention (ADR-0020).
+         * Set (or clear) the org's per-org logs retention.
          *
          * <p>This is a query-time visibility clamp: the console never surfaces logs older than
-         * <code>logs_retention_days</code> to the org's members. Disk retention stays global (30d)
-         * — VictoriaLogs OSS has no per-tenant disk retention. <code>null</code> clears the clamp;
-         * a value must be within <code>1..=30</code>.
-         *
-         * <p>Gated by <code>Permission::OrganizationUpdate</code> ("Change organization settings")
-         * — the same permission any org-settings mutation requires — plus the org member guard,
-         * mirroring the org detail route's scope.
+         * <code>logs_retention_days</code> to the org's members. <code>null</code> clears the
+         * clamp; a value must be within <code>1..=30</code>.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param setOrganizationLogsRetentionRequestBody the request body
@@ -500,16 +485,11 @@ public final class Organizations {
         }
 
         /**
-         * Set (or clear) the org's per-org logs retention (ADR-0020).
+         * Set (or clear) the org's per-org logs retention.
          *
          * <p>This is a query-time visibility clamp: the console never surfaces logs older than
-         * <code>logs_retention_days</code> to the org's members. Disk retention stays global (30d)
-         * — VictoriaLogs OSS has no per-tenant disk retention. <code>null</code> clears the clamp;
-         * a value must be within <code>1..=30</code>.
-         *
-         * <p>Gated by <code>Permission::OrganizationUpdate</code> ("Change organization settings")
-         * — the same permission any org-settings mutation requires — plus the org member guard,
-         * mirroring the org detail route's scope.
+         * <code>logs_retention_days</code> to the org's members. <code>null</code> clears the
+         * clamp; a value must be within <code>1..=30</code>.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param setOrganizationLogsRetentionRequestBody the request body

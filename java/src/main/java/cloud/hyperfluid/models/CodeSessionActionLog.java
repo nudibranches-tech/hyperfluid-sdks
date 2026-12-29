@@ -19,7 +19,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Audit payload for a write on a Code session by someone other than its owner (ADR-0074).
+ * Audit payload for a write on a Code session by someone other than its owner.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

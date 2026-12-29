@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A locked bucket's default retention was set, changed or cleared, through the console or s0's
- * delegated <code>PutObjectLockConfiguration</code>.
+ * A locked bucket's default retention was set, changed or cleared, through the console or the S3
+ * endpoint.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Where a Change stands (ADR-0060 D13.2). The UI words are Draft, In review, Applied, Closed.
+ * Where a Change stands. The UI words are Draft, In review, Applied, Closed.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

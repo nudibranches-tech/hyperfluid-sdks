@@ -21,7 +21,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * ADR-0008 path: resolve via Harbor-scoped HFBucket CRD.
+ * A bucket of the environment, by its name.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -82,7 +82,7 @@ public final class InboundEmailDestinationConfigHarborBucketVariant {
     }
 
     /**
-     * HFBucket CRD name (must be Ready)
+     * Name of the destination bucket (must be Ready)
      *
      * @return the value, never null
      */
@@ -185,7 +185,7 @@ public final class InboundEmailDestinationConfigHarborBucketVariant {
         private Builder() {}
 
         /**
-         * HFBucket CRD name (must be Ready)
+         * Name of the destination bucket (must be Ready)
          *
          * @param bucketName the value
          * @return this builder

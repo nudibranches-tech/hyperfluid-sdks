@@ -39,7 +39,7 @@ public final class DevWorkstationsSkillRegistriesSkillsAsync {
 
     /**
      * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-     * operator composes it when rendering the file into the pod.
+     * platform composes it when rendering the file into the pod.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param registryId the {@code registry_id} path parameter
@@ -55,7 +55,7 @@ public final class DevWorkstationsSkillRegistriesSkillsAsync {
 
     /**
      * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-     * operator composes it when rendering the file into the pod.
+     * platform composes it when rendering the file into the pod.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param registryId the {@code registry_id} path parameter
@@ -73,8 +73,7 @@ public final class DevWorkstationsSkillRegistriesSkillsAsync {
     }
 
     /**
-     * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill stops
-     * reaching attached pods on the operator's next pass.
+     * Delete a skill.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param registryId the {@code registry_id} path parameter
@@ -87,8 +86,7 @@ public final class DevWorkstationsSkillRegistriesSkillsAsync {
     }
 
     /**
-     * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill stops
-     * reaching attached pods on the operator's next pass.
+     * Delete a skill.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param registryId the {@code registry_id} path parameter
@@ -148,7 +146,7 @@ public final class DevWorkstationsSkillRegistriesSkillsAsync {
 
         /**
          * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-         * operator composes it when rendering the file into the pod.
+         * platform composes it when rendering the file into the pod.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param registryId the {@code registry_id} path parameter
@@ -164,7 +162,7 @@ public final class DevWorkstationsSkillRegistriesSkillsAsync {
 
         /**
          * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-         * operator composes it when rendering the file into the pod.
+         * platform composes it when rendering the file into the pod.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param registryId the {@code registry_id} path parameter
@@ -182,8 +180,7 @@ public final class DevWorkstationsSkillRegistriesSkillsAsync {
         }
 
         /**
-         * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill
-         * stops reaching attached pods on the operator's next pass.
+         * Delete a skill.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param registryId the {@code registry_id} path parameter
@@ -196,8 +193,7 @@ public final class DevWorkstationsSkillRegistriesSkillsAsync {
         }
 
         /**
-         * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill
-         * stops reaching attached pods on the operator's next pass.
+         * Delete a skill.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param registryId the {@code registry_id} path parameter

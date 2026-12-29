@@ -241,9 +241,7 @@ public final class ContainerAppResponse {
 
     /**
      * Every public URL this app answers on: the platform endpoint when it is still advertised, plus
-     * each custom domain that is serving. Empty when the app has no public route. Populated on
-     * list/get; the <code>From</code> impl leaves it empty because the DB row alone does not know
-     * about custom domains.
+     * each custom domain that is serving. Empty when the app has no public route.
      *
      * @return the value, empty when unset
      */
@@ -270,10 +268,9 @@ public final class ContainerAppResponse {
     }
 
     /**
-     * The image reference the app runs, from its CRD: <code>spec.image</code>, or the image its Git
-     * source resolved. Populated on list only. Absent when the CRD could not be read, when a Git
-     * source has resolved nothing yet, and for a freshly created app until the operator has written
-     * its console id back to the CRD status (that id is what the CRD is matched on).
+     * The image reference the app runs: <code>spec.image</code>, or the image its Git source
+     * resolved. Populated on list only. Absent when it could not be read, when a Git source has
+     * resolved nothing yet, and for an app that was just created.
      *
      * @return the value, empty when unset or null
      */
@@ -647,8 +644,6 @@ public final class ContainerAppResponse {
         /**
          * Every public URL this app answers on: the platform endpoint when it is still advertised,
          * plus each custom domain that is serving. Empty when the app has no public route.
-         * Populated on list/get; the <code>From</code> impl leaves it empty because the DB row
-         * alone does not know about custom domains.
          *
          * @param endpoints the value
          * @return this builder
@@ -695,11 +690,9 @@ public final class ContainerAppResponse {
         }
 
         /**
-         * The image reference the app runs, from its CRD: <code>spec.image</code>, or the image its
-         * Git source resolved. Populated on list only. Absent when the CRD could not be read, when
-         * a Git source has resolved nothing yet, and for a freshly created app until the operator
-         * has written its console id back to the CRD status (that id is what the CRD is matched
-         * on).
+         * The image reference the app runs: <code>spec.image</code>, or the image its Git source
+         * resolved. Populated on list only. Absent when it could not be read, when a Git source has
+         * resolved nothing yet, and for an app that was just created.
          *
          * @param image the value, null to send an explicit {@code null}
          * @return this builder

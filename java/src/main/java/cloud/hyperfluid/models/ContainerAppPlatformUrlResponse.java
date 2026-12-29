@@ -77,9 +77,9 @@ public final class ContainerAppPlatformUrlResponse {
     }
 
     /**
-     * The hostname under the platform apps base domain. <code>None</code> when the platform has not
-     * published its apps base domain to the console: the app still gets a platform route, but its
-     * name is only known once the operator reports it in <code>status.endpoint</code>.
+     * The hostname under the platform apps base domain. Absent when the platform has not published
+     * its apps base domain to the console: the app still gets a platform route, but its name is
+     * only known once <code>status.endpoint</code> reports it.
      *
      * @return the value, empty when unset or null
      */
@@ -97,8 +97,8 @@ public final class ContainerAppPlatformUrlResponse {
     }
 
     /**
-     * <code>https://&lt;fqdn&gt;</code> — the URL the app answers on with no custom domain. <code>
-     * None</code> iff <code>fqdn</code> is.
+     * <code>https://&lt;fqdn&gt;</code> — the URL the app answers on with no custom domain. Absent
+     * iff <code>fqdn</code> is.
      *
      * @return the value, empty when unset or null
      */
@@ -169,9 +169,9 @@ public final class ContainerAppPlatformUrlResponse {
         private Builder() {}
 
         /**
-         * The hostname under the platform apps base domain. <code>None</code> when the platform has
-         * not published its apps base domain to the console: the app still gets a platform route,
-         * but its name is only known once the operator reports it in <code>status.endpoint</code>.
+         * The hostname under the platform apps base domain. Absent when the platform has not
+         * published its apps base domain to the console: the app still gets a platform route, but
+         * its name is only known once <code>status.endpoint</code> reports it.
          *
          * @param fqdn the value, null to send an explicit {@code null}
          * @return this builder
@@ -194,7 +194,7 @@ public final class ContainerAppPlatformUrlResponse {
 
         /**
          * <code>https://&lt;fqdn&gt;</code> — the URL the app answers on with no custom domain.
-         * <code>None</code> iff <code>fqdn</code> is.
+         * Absent iff <code>fqdn</code> is.
          *
          * @param url the value, null to send an explicit {@code null}
          * @return this builder

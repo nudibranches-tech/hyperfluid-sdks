@@ -100,11 +100,6 @@ public final class GDriveSourceConfig {
     /**
      * The service account's PEM-encoded private key, as a literal.
      *
-     * <p>Optional since #4002: a caller may send <code>private_key_secret</code> instead, and
-     * exactly one of the two is required. It stays a plain string so every client written before
-     * the secret form keeps working unchanged — and it remains the only form an already-created
-     * pipeline has.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> privateKey() {
@@ -227,11 +222,6 @@ public final class GDriveSourceConfig {
 
         /**
          * The service account's PEM-encoded private key, as a literal.
-         *
-         * <p>Optional since #4002: a caller may send <code>private_key_secret</code> instead, and
-         * exactly one of the two is required. It stays a plain string so every client written
-         * before the secret form keeps working unchanged — and it remains the only form an
-         * already-created pipeline has.
          *
          * @param privateKey the value, null to send an explicit {@code null}
          * @return this builder

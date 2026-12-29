@@ -232,7 +232,7 @@ public final class AccessBinding {
 
     /**
      * Attached-tier anchor: the concrete resource id when bound from the resource itself (survives
-     * a slug rename). <code>None</code> = pattern-tier.
+     * a slug rename). Absent = pattern-tier.
      *
      * @return the value, empty when unset or null
      */
@@ -268,7 +268,7 @@ public final class AccessBinding {
     }
 
     /**
-     * The access request (ADR-0077) that produced the binding, if any.
+     * The access request that produced the binding, if any.
      *
      * @return the value, empty when unset or null
      */
@@ -504,7 +504,7 @@ public final class AccessBinding {
 
         /**
          * Attached-tier anchor: the concrete resource id when bound from the resource itself
-         * (survives a slug rename). <code>None</code> = pattern-tier.
+         * (survives a slug rename). Absent = pattern-tier.
          *
          * @param resourceUuid the value, null to send an explicit {@code null}
          * @return this builder
@@ -548,7 +548,7 @@ public final class AccessBinding {
         }
 
         /**
-         * The access request (ADR-0077) that produced the binding, if any.
+         * The access request that produced the binding, if any.
          *
          * @param sourceRequestId the value, null to send an explicit {@code null}
          * @return this builder

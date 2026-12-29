@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Server-side status filter for <code>GET .../pipelines</code>, over the <code>suspended</code>
- * column (persisted from the CRD — see the <code>pipelines.suspended</code> migration).
+ * Status filter for <code>GET .../pipelines</code>.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

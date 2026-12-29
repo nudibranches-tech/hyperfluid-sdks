@@ -158,8 +158,7 @@ public final class DesignView {
     }
 
     /**
-     * Pages the last crawl of the app found (Describe what's built); <code>None</code>: never
-     * crawled.
+     * Pages the last crawl of the app found (Describe what's built); absent: never crawled.
      *
      * @return the value, empty when unset or null
      */
@@ -412,8 +411,7 @@ public final class DesignView {
         }
 
         /**
-         * Pages the last crawl of the app found (Describe what's built); <code>None</code>: never
-         * crawled.
+         * Pages the last crawl of the app found (Describe what's built); absent: never crawled.
          *
          * @param discoveredPages the value, null to send an explicit {@code null}
          * @return this builder

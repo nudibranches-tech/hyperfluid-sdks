@@ -66,11 +66,7 @@ public final class SetUserAttributesRequest {
 
     /**
      * List of attributes in <code>namespace::value</code> format. Example: <code>
-     * ["region::occitanie", "department::sales"]</code> Repeats are collapsed, so the limit applies
-     * to distinct attributes. The namespaces <code>role</code>, <code>email</code>, <code>
-     * email_domain</code> and <code>client_id</code> are reserved — the authorization bundles
-     * derive keys of those names from the principal's own identity and roles, so an attribute using
-     * one is refused.
+     * ["region::occitanie", "department::sales"]</code>
      *
      * @return the value, never null
      */
@@ -134,11 +130,7 @@ public final class SetUserAttributesRequest {
 
         /**
          * List of attributes in <code>namespace::value</code> format. Example: <code>
-         * ["region::occitanie", "department::sales"]</code> Repeats are collapsed, so the limit
-         * applies to distinct attributes. The namespaces <code>role</code>, <code>email</code>,
-         * <code>email_domain</code> and <code>client_id</code> are reserved — the authorization
-         * bundles derive keys of those names from the principal's own identity and roles, so an
-         * attribute using one is refused.
+         * ["region::occitanie", "department::sales"]</code>
          *
          * @param attributes the value
          * @return this builder

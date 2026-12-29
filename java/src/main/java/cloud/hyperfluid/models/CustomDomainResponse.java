@@ -125,7 +125,7 @@ public final class CustomDomainResponse {
     }
 
     /**
-     * Operator-supplied explanation for every non-<code>ready</code> state.
+     * Platform-supplied explanation for every non-<code>ready</code> state.
      *
      * @return the value, empty when unset or null
      */
@@ -134,7 +134,7 @@ public final class CustomDomainResponse {
     }
 
     /**
-     * Addresses this FQDN currently resolves to, as last observed by the operator. Populated when
+     * Addresses this FQDN currently resolves to, as last observed by the platform. Populated when
      * the entry is stuck in <code>pendingDns</code>.
      *
      * @return the value, empty when unset
@@ -146,8 +146,8 @@ public final class CustomDomainResponse {
     /**
      * Per-domain lifecycle from <code>status.customDomains[]</code>. One of <code>
      * pendingVerification</code>, <code>conflict</code>, <code>pendingDns</code>, <code>
-     * provisioning</code>, <code>ready</code>, <code>error</code>. <code>None</code> until the
-     * operator has reconciled this entry.
+     * provisioning</code>, <code>ready</code>, <code>error</code>. Absent until the platform has
+     * handled this entry.
      *
      * @return the value, empty when unset or null
      */
@@ -296,7 +296,7 @@ public final class CustomDomainResponse {
         }
 
         /**
-         * Operator-supplied explanation for every non-<code>ready</code> state.
+         * Platform-supplied explanation for every non-<code>ready</code> state.
          *
          * @param message the value, null to send an explicit {@code null}
          * @return this builder
@@ -307,7 +307,7 @@ public final class CustomDomainResponse {
         }
 
         /**
-         * Addresses this FQDN currently resolves to, as last observed by the operator. Populated
+         * Addresses this FQDN currently resolves to, as last observed by the platform. Populated
          * when the entry is stuck in <code>pendingDns</code>.
          *
          * @param observedAddresses the value
@@ -335,8 +335,8 @@ public final class CustomDomainResponse {
         /**
          * Per-domain lifecycle from <code>status.customDomains[]</code>. One of <code>
          * pendingVerification</code>, <code>conflict</code>, <code>pendingDns</code>, <code>
-         * provisioning</code>, <code>ready</code>, <code>error</code>. <code>None</code> until the
-         * operator has reconciled this entry.
+         * provisioning</code>, <code>ready</code>, <code>error</code>. Absent until the platform
+         * has handled this entry.
          *
          * @param state the value, null to send an explicit {@code null}
          * @return this builder

@@ -22,7 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Wire shape of [<code>ModelSite</code>] with the share as a percentage, so the console does not
+ * Wire shape of <code>ModelSite</code> with the share as a percentage, so the console does not
  * format a fraction.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
@@ -39,6 +39,10 @@ public final class ModelSiteView {
 
     @JsonProperty("backends_total")
     private Integer backendsTotal;
+
+    @JsonProperty("cache_isolated")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> cacheIsolated = JsonField.missing();
 
     @JsonProperty("certifications")
     private List<String> certifications;
@@ -75,6 +79,7 @@ public final class ModelSiteView {
     private ModelSiteView(Builder builder) {
         this.backendsReady = builder.backendsReady;
         this.backendsTotal = builder.backendsTotal;
+        this.cacheIsolated = builder.cacheIsolated;
         this.certifications = Utils.copyList(builder.certifications);
         this.country = builder.country;
         this.displayName = builder.displayName;
@@ -104,6 +109,7 @@ public final class ModelSiteView {
         Builder builder = new Builder();
         builder.backendsReady = backendsReady;
         builder.backendsTotal = backendsTotal;
+        builder.cacheIsolated = cacheIsolated;
         builder.certifications = Utils.mutableList(certifications);
         builder.country = country;
         builder.displayName = displayName;
@@ -132,6 +138,19 @@ public final class ModelSiteView {
      */
     public Integer backendsTotal() {
         return Utils.required(backendsTotal, "backends_total");
+    }
+
+    /**
+     * Whether every backend of the site for this model partitions its prompt cache per
+     * organization, as a probe verified: <code>true</code> when all are verified, <code>false
+     * </code> when one is not, <code>null</code> when the console cannot tell (the gateway did not
+     * answer, or lists no backend of the site for the model). Read from the gateway's cache
+     * isolation state. Carries no endpoint and no backend name.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> cacheIsolated() {
+        return cacheIsolated.asOptional();
     }
 
     /**
@@ -236,6 +255,7 @@ public final class ModelSiteView {
         ModelSiteView that = (ModelSiteView) o;
         return Objects.equals(backendsReady, that.backendsReady)
                 && Objects.equals(backendsTotal, that.backendsTotal)
+                && Objects.equals(cacheIsolated, that.cacheIsolated)
                 && Objects.equals(certifications, that.certifications)
                 && Objects.equals(country, that.country)
                 && Objects.equals(displayName, that.displayName)
@@ -252,6 +272,7 @@ public final class ModelSiteView {
         return Objects.hash(
                 backendsReady,
                 backendsTotal,
+                cacheIsolated,
                 certifications,
                 country,
                 displayName,
@@ -270,6 +291,8 @@ public final class ModelSiteView {
                 + backendsReady
                 + ", backendsTotal="
                 + backendsTotal
+                + ", cacheIsolated="
+                + cacheIsolated
                 + ", certifications="
                 + certifications
                 + ", country="
@@ -295,6 +318,7 @@ public final class ModelSiteView {
     public static final class Builder {
         private Integer backendsReady;
         private Integer backendsTotal;
+        private JsonField<Boolean> cacheIsolated = JsonField.missing();
         private List<String> certifications;
         private JsonField<String> country = JsonField.missing();
         private JsonField<String> displayName = JsonField.missing();
@@ -326,6 +350,21 @@ public final class ModelSiteView {
          */
         public Builder backendsTotal(Integer backendsTotal) {
             this.backendsTotal = backendsTotal;
+            return this;
+        }
+
+        /**
+         * Whether every backend of the site for this model partitions its prompt cache per
+         * organization, as a probe verified: <code>true</code> when all are verified, <code>false
+         * </code> when one is not, <code>null</code> when the console cannot tell (the gateway did
+         * not answer, or lists no backend of the site for the model). Read from the gateway's cache
+         * isolation state. Carries no endpoint and no backend name.
+         *
+         * @param cacheIsolated the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cacheIsolated(Boolean cacheIsolated) {
+            this.cacheIsolated = JsonField.ofNullable(cacheIsolated);
             return this;
         }
 

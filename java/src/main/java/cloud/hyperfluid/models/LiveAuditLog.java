@@ -75,8 +75,8 @@ public final class LiveAuditLog {
 
     /**
      * The durable log's watermark; rows start one rollup overlap before it, so the newest few
-     * minutes of the durable log also appear here. <code>None</code> when no rollup has run yet, in
-     * which case the tail is bounded to the last hour instead.
+     * minutes of the durable log also appear here. Absent when no rollup has run yet, in which case
+     * the tail is bounded to the last hour instead.
      *
      * @return the value, empty when unset or null
      */
@@ -153,8 +153,8 @@ public final class LiveAuditLog {
 
         /**
          * The durable log's watermark; rows start one rollup overlap before it, so the newest few
-         * minutes of the durable log also appear here. <code>None</code> when no rollup has run
-         * yet, in which case the tail is bounded to the last hour instead.
+         * minutes of the durable log also appear here. Absent when no rollup has run yet, in which
+         * case the tail is bounded to the last hour instead.
          *
          * @param completeAsOf the value, null to send an explicit {@code null}
          * @return this builder

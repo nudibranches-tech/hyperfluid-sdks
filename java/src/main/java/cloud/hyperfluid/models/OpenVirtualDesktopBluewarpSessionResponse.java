@@ -36,6 +36,9 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class OpenVirtualDesktopBluewarpSessionResponse {
+    @JsonProperty("channels")
+    private ChannelsSummary channels;
+
     @JsonProperty("expires_at")
     private OffsetDateTime expiresAt;
 
@@ -74,6 +77,7 @@ public final class OpenVirtualDesktopBluewarpSessionResponse {
     private OpenVirtualDesktopBluewarpSessionResponse() {}
 
     private OpenVirtualDesktopBluewarpSessionResponse(Builder builder) {
+        this.channels = builder.channels;
         this.expiresAt = builder.expiresAt;
         this.grants = Utils.copyList(builder.grants);
         this.hostCertificateHashes = Utils.copyList(builder.hostCertificateHashes);
@@ -104,6 +108,7 @@ public final class OpenVirtualDesktopBluewarpSessionResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.channels = channels;
         builder.expiresAt = expiresAt;
         builder.grants = Utils.mutableList(grants);
         builder.hostCertificateHashes = Utils.mutableList(hostCertificateHashes);
@@ -117,6 +122,15 @@ public final class OpenVirtualDesktopBluewarpSessionResponse {
         builder.token = token;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code channels} property.
+     *
+     * @return the value, never null
+     */
+    public ChannelsSummary channels() {
+        return Utils.required(channels, "channels");
     }
 
     /**
@@ -247,7 +261,8 @@ public final class OpenVirtualDesktopBluewarpSessionResponse {
         }
         OpenVirtualDesktopBluewarpSessionResponse that =
                 (OpenVirtualDesktopBluewarpSessionResponse) o;
-        return Objects.equals(expiresAt, that.expiresAt)
+        return Objects.equals(channels, that.channels)
+                && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(grants, that.grants)
                 && Objects.equals(hostCertificateHashes, that.hostCertificateHashes)
                 && Objects.equals(hostIdentitySha256, that.hostIdentitySha256)
@@ -264,6 +279,7 @@ public final class OpenVirtualDesktopBluewarpSessionResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
+                channels,
                 expiresAt,
                 grants,
                 hostCertificateHashes,
@@ -281,7 +297,9 @@ public final class OpenVirtualDesktopBluewarpSessionResponse {
     @Override
     public String toString() {
         return "OpenVirtualDesktopBluewarpSessionResponse{"
-                + "expiresAt="
+                + "channels="
+                + channels
+                + ", expiresAt="
                 + expiresAt
                 + ", grants="
                 + grants
@@ -310,6 +328,7 @@ public final class OpenVirtualDesktopBluewarpSessionResponse {
 
     /** Builds {@link OpenVirtualDesktopBluewarpSessionResponse}. */
     public static final class Builder {
+        private ChannelsSummary channels;
         private OffsetDateTime expiresAt;
         private List<BluewarpGrant> grants;
         private List<String> hostCertificateHashes;
@@ -324,6 +343,17 @@ public final class OpenVirtualDesktopBluewarpSessionResponse {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code channels} property.
+         *
+         * @param channels the value
+         * @return this builder
+         */
+        public Builder channels(ChannelsSummary channels) {
+            this.channels = channels;
+            return this;
+        }
 
         /**
          * The {@code expires_at} property.
@@ -516,6 +546,7 @@ public final class OpenVirtualDesktopBluewarpSessionResponse {
          * @throws IllegalStateException when a required property is not set
          */
         public OpenVirtualDesktopBluewarpSessionResponse build() {
+            Utils.checkRequired(channels, "channels");
             Utils.checkRequired(expiresAt, "expires_at");
             Utils.checkRequired(grants, "grants");
             Utils.checkRequired(hostCertificateHashes, "host_certificate_hashes");

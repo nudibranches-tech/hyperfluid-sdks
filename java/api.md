@@ -14,7 +14,7 @@ item from that page on, and `pages()` every page, fetching the next ones on dema
 the response body as received. The async client's pages have `nextPage()`, `forEach(...)`,
 `forEachPage(...)` and `toList()`, returning `CompletableFuture`s.
 
-[Accept invitation](#accept-invitation) · [Access requests](#access-requests) · [Access requests access](#access-requests-access) · [Access requests access direct changes](#access-requests-access-direct-changes) · [Access requests approval rules](#access-requests-approval-rules) · [Access requests requests](#access-requests-requests) · [Account](#account) · [Agent verdicts](#agent-verdicts) · [Ai agents](#ai-agents) · [Ai agents channel limits](#ai-agents-channel-limits) · [Ai agents channels](#ai-agents-channels) · [Ai agents channels matrix](#ai-agents-channels-matrix) · [Ai agents channels slack](#ai-agents-channels-slack) · [Ai agents sessions](#ai-agents-sessions) · [Ai agents widget](#ai-agents-widget) · [Airflow connections](#airflow-connections) · [Airflow connections connections](#airflow-connections-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting matrix bots](#alerting-matrix-bots) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Argo cd](#argo-cd) · [Argo cd applications](#argo-cd-applications) · [Argo cd applications revisions](#argo-cd-applications-revisions) · [Argo cd connection](#argo-cd-connection) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Buckets objects versions](#buckets-objects-versions) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Code](#code) · [Code profiles](#code-profiles) · [Code sessions](#code-sessions) · [Code sessions access asks](#code-sessions-access-asks) · [Code sessions by name](#code-sessions-by-name) · [Code sessions files](#code-sessions-files) · [Code sessions messages](#code-sessions-messages) · [Code sessions permissions](#code-sessions-permissions) · [Code sessions questions](#code-sessions-questions) · [Code sessions queue](#code-sessions-queue) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create invitation link](#create-invitation-link) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decisions](#decisions) · [Decline invitation](#decline-invitation) · [Deferred inference](#deferred-inference) · [Deferred inference async files](#deferred-inference-async-files) · [Deferred inference async jobs](#deferred-inference-async-jobs) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat files](#dev-workstations-agent-chat-files) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress allowlists](#dev-workstations-egress-allowlists) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations files file](#dev-workstations-files-file) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations scm credential](#dev-workstations-scm-credential) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation access](#get-invitation-access) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Get signup page settings](#get-signup-page-settings) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Helm conversion](#helm-conversion) · [Helm conversion repositories](#helm-conversion-repositories) · [Helm conversion runs](#helm-conversion-runs) · [Helm conversion settings](#helm-conversion-settings) · [Hf key value caches](#hf-key-value-caches) · [Hf rabbit mqs](#hf-rabbit-mqs) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Image trust](#image-trust) · [Inventory](#inventory) · [Kafka services](#kafka-services) · [Kafka topics](#kafka-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Llm token budgets](#llm-token-budgets) · [Llm token budgets budgets](#llm-token-budgets-budgets) · [Llm token budgets budgets limits](#llm-token-budgets-budgets-limits) · [Log investigations](#log-investigations) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sq ls managed postgresqls crd](#managed-postgre-sq-ls-managed-postgresqls-crd) · [Managed postgre sq ls managed postgresqls extensions](#managed-postgre-sq-ls-managed-postgresqls-extensions) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql imports](#managed-postgresql-imports) · [Manifests](#manifests) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring hf rabbitmqs](#monitoring-hf-rabbitmqs) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Network map](#network-map) · [Network map edges](#network-map-edges) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Placement groups](#placement-groups) · [Placement groups defaults](#placement-groups-defaults) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Red team](#red-team) · [Red team findings](#red-team-findings) · [Red team repositories](#red-team-repositories) · [Red team runs](#red-team-runs) · [Red team runs coverage](#red-team-runs-coverage) · [Red team runs findings](#red-team-runs-findings) · [Red team schedules](#red-team-schedules) · [Red team settings](#red-team-settings) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Registry views proxies](#registry-views-proxies) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security](#security) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Sftp](#sftp) · [Shared models](#shared-models) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [Update invitation access](#update-invitation-access) · [User attributes](#user-attributes) · [User pools](#user-pools) · [User pools clients](#user-pools-clients) · [User pools organizations](#user-pools-organizations) · [User pools organizations invitations](#user-pools-organizations-invitations) · [User pools organizations members](#user-pools-organizations-members) · [User pools users](#user-pools-users) · [Verify signup request](#verify-signup-request) · [Virtual desktops](#virtual-desktops) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Virtual machines disks](#virtual-machines-disks) · [Volume backends](#volume-backends) · [Volume backups](#volume-backups) · [Volumes](#volumes) · [Workload security](#workload-security) · [Workload security cve policies](#workload-security-cve-policies) · [Workload security cve policies rules](#workload-security-cve-policies-rules) · [Workload security settings](#workload-security-settings) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates) · [Yggdrasil](#yggdrasil) · [Yggdrasil approval rules](#yggdrasil-approval-rules) · [Yggdrasil assist](#yggdrasil-assist) · [Yggdrasil builds](#yggdrasil-builds) · [Yggdrasil changes](#yggdrasil-changes) · [Yggdrasil changes build](#yggdrasil-changes-build) · [Yggdrasil changes describe](#yggdrasil-changes-describe) · [Yggdrasil changes instructions](#yggdrasil-changes-instructions) · [Yggdrasil changes plan](#yggdrasil-changes-plan) · [Yggdrasil changes proposal](#yggdrasil-changes-proposal) · [Yggdrasil drafts](#yggdrasil-drafts) · [Yggdrasil nodes](#yggdrasil-nodes) · [Yggdrasil products](#yggdrasil-products) · [Yggdrasil products code](#yggdrasil-products-code) · [Yggdrasil products design](#yggdrasil-products-design) · [Yggdrasil products environments](#yggdrasil-products-environments) · [Yggdrasil products releases](#yggdrasil-products-releases) · [Yggdrasil products style](#yggdrasil-products-style) · [Yggdrasil releases](#yggdrasil-releases) · [Yggdrasil runs](#yggdrasil-runs) · [Yggdrasil settings](#yggdrasil-settings) · [Yggdrasil style](#yggdrasil-style) · [Yggdrasil style versions](#yggdrasil-style-versions)
+[Accept invitation](#accept-invitation) · [Access requests](#access-requests) · [Access requests access](#access-requests-access) · [Access requests access direct changes](#access-requests-access-direct-changes) · [Access requests approval rules](#access-requests-approval-rules) · [Access requests requests](#access-requests-requests) · [Account](#account) · [Agent verdicts](#agent-verdicts) · [Ai agents](#ai-agents) · [Ai agents channel limits](#ai-agents-channel-limits) · [Ai agents channels](#ai-agents-channels) · [Ai agents channels matrix](#ai-agents-channels-matrix) · [Ai agents channels slack](#ai-agents-channels-slack) · [Ai agents sessions](#ai-agents-sessions) · [Ai agents widget](#ai-agents-widget) · [Airflow connections](#airflow-connections) · [Airflow connections connections](#airflow-connections-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rule templates](#alert-rule-templates) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting matrix bots](#alerting-matrix-bots) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Argo cd](#argo-cd) · [Argo cd applications](#argo-cd-applications) · [Argo cd applications revisions](#argo-cd-applications-revisions) · [Argo cd connection](#argo-cd-connection) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Buckets objects versions](#buckets-objects-versions) · [Buckets tags](#buckets-tags) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Code](#code) · [Code profiles](#code-profiles) · [Code sessions](#code-sessions) · [Code sessions access asks](#code-sessions-access-asks) · [Code sessions background](#code-sessions-background) · [Code sessions by name](#code-sessions-by-name) · [Code sessions files](#code-sessions-files) · [Code sessions messages](#code-sessions-messages) · [Code sessions permissions](#code-sessions-permissions) · [Code sessions questions](#code-sessions-questions) · [Code sessions queue](#code-sessions-queue) · [Code sessions subagents](#code-sessions-subagents) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create invitation link](#create-invitation-link) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decisions](#decisions) · [Decline invitation](#decline-invitation) · [Deferred inference](#deferred-inference) · [Deferred inference async files](#deferred-inference-async-files) · [Deferred inference async jobs](#deferred-inference-async-jobs) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat files](#dev-workstations-agent-chat-files) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations files file](#dev-workstations-files-file) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations scm credential](#dev-workstations-scm-credential) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Egress](#egress) · [Egress lists](#egress-lists) · [Egress lists items](#egress-lists-items) · [Egress reviews](#egress-reviews) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Flink artifacts](#flink-artifacts) · [Flink deployments](#flink-deployments) · [Flink jobs](#flink-jobs) · [Flink savepoints](#flink-savepoints) · [Flink sql](#flink-sql) · [Flink sql sessions](#flink-sql-sessions) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation access](#get-invitation-access) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Get signup page settings](#get-signup-page-settings) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Helm conversion](#helm-conversion) · [Helm conversion repositories](#helm-conversion-repositories) · [Helm conversion runs](#helm-conversion-runs) · [Helm conversion settings](#helm-conversion-settings) · [Hf key value caches](#hf-key-value-caches) · [Hf rabbit mqs](#hf-rabbit-mqs) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Image trust](#image-trust) · [Inventory](#inventory) · [Kafka accesses](#kafka-accesses) · [Kafka clients](#kafka-clients) · [Kafka clients secret](#kafka-clients-secret) · [Kafka consumer groups](#kafka-consumer-groups) · [Kafka messages](#kafka-messages) · [Kafka replication](#kafka-replication) · [Kafka schemas](#kafka-schemas) · [Kafka schemas schemas](#kafka-schemas-schemas) · [Kafka schemas schemas subjects](#kafka-schemas-schemas-subjects) · [Kafka services](#kafka-services) · [Kafka services rebalance](#kafka-services-rebalance) · [Kafka topics](#kafka-topics) · [Kafka topics live topics](#kafka-topics-live-topics) · [Kafka topics topics](#kafka-topics-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Llm token budgets](#llm-token-budgets) · [Llm token budgets budgets](#llm-token-budgets-budgets) · [Llm token budgets budgets limits](#llm-token-budgets-budgets-limits) · [Log investigations](#log-investigations) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sq ls managed postgresqls crd](#managed-postgre-sq-ls-managed-postgresqls-crd) · [Managed postgre sq ls managed postgresqls extensions](#managed-postgre-sq-ls-managed-postgresqls-extensions) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql identity login](#managed-postgresql-identity-login) · [Managed postgresql imports](#managed-postgresql-imports) · [Manifests](#manifests) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring hf rabbitmqs](#monitoring-hf-rabbitmqs) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Network map](#network-map) · [Network map edges](#network-map-edges) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Placement groups](#placement-groups) · [Placement groups defaults](#placement-groups-defaults) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Red team](#red-team) · [Red team findings](#red-team-findings) · [Red team repositories](#red-team-repositories) · [Red team runs](#red-team-runs) · [Red team runs coverage](#red-team-runs-coverage) · [Red team runs findings](#red-team-runs-findings) · [Red team schedules](#red-team-schedules) · [Red team settings](#red-team-settings) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Registry views proxies](#registry-views-proxies) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security](#security) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Security policies inference rules](#security-policies-inference-rules) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Sftp](#sftp) · [Shared models](#shared-models) · [Stream connectors](#stream-connectors) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Tags](#tags) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Tool servers](#tool-servers) · [Tool servers servers](#tool-servers-servers) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [Update invitation access](#update-invitation-access) · [User attributes](#user-attributes) · [User pools](#user-pools) · [User pools clients](#user-pools-clients) · [User pools organizations](#user-pools-organizations) · [User pools organizations invitations](#user-pools-organizations-invitations) · [User pools organizations members](#user-pools-organizations-members) · [User pools users](#user-pools-users) · [Verify signup request](#verify-signup-request) · [Virtual desktops](#virtual-desktops) · [Virtual desktops channel rules](#virtual-desktops-channel-rules) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Virtual machines disks](#virtual-machines-disks) · [Volume backends](#volume-backends) · [Volume backups](#volume-backups) · [Volumes](#volumes) · [Workload security](#workload-security) · [Workload security cve policies](#workload-security-cve-policies) · [Workload security cve policies rules](#workload-security-cve-policies-rules) · [Workload security settings](#workload-security-settings) · [Workload security vulnerabilities](#workload-security-vulnerabilities) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates) · [Yggdrasil](#yggdrasil) · [Yggdrasil approval rules](#yggdrasil-approval-rules) · [Yggdrasil assist](#yggdrasil-assist) · [Yggdrasil builds](#yggdrasil-builds) · [Yggdrasil changes](#yggdrasil-changes) · [Yggdrasil changes build](#yggdrasil-changes-build) · [Yggdrasil changes describe](#yggdrasil-changes-describe) · [Yggdrasil changes instructions](#yggdrasil-changes-instructions) · [Yggdrasil changes plan](#yggdrasil-changes-plan) · [Yggdrasil changes proposal](#yggdrasil-changes-proposal) · [Yggdrasil drafts](#yggdrasil-drafts) · [Yggdrasil nodes](#yggdrasil-nodes) · [Yggdrasil products](#yggdrasil-products) · [Yggdrasil products code](#yggdrasil-products-code) · [Yggdrasil products design](#yggdrasil-products-design) · [Yggdrasil products environments](#yggdrasil-products-environments) · [Yggdrasil products releases](#yggdrasil-products-releases) · [Yggdrasil products style](#yggdrasil-products-style) · [Yggdrasil releases](#yggdrasil-releases) · [Yggdrasil runs](#yggdrasil-runs) · [Yggdrasil settings](#yggdrasil-settings) · [Yggdrasil style](#yggdrasil-style) · [Yggdrasil style versions](#yggdrasil-style-versions)
 
 ## Accept invitation
 
@@ -92,6 +92,9 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | Method | Request | Returns |
 | --- | --- | --- |
 | `AccountOverview client.account().retrieve()` | `GET /api/v1/users/me/account` | [`AccountOverview`](src/main/java/cloud/hyperfluid/models/AccountOverview.java) |
+| `List<ConnectedApp> client.account().listUsersConnectedApps()` | `GET /api/v1/users/me/connected-apps` | [`ConnectedApp`](src/main/java/cloud/hyperfluid/models/ConnectedApp.java) list |
+| `void client.account().disconnectMyApp(String appId)` | `DELETE /api/v1/users/me/connected-apps/{app_id}` | nothing |
+| `void client.account().deleteUserConnectedAppSession(String appId, String sessionId)` | `DELETE /api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}` | nothing |
 | `void client.account().unlinkMyIdentityProvider(String alias)` | `DELETE /api/v1/users/me/identity-providers/{alias}` | nothing |
 | `void client.account().updateUsersProfile(UpdateAccountProfile updateAccountProfile)` | `PUT /api/v1/users/me/profile` | nothing |
 | `List<AccountSession> client.account().listUsersSessions()` | `GET /api/v1/users/me/sessions` | [`AccountSession`](src/main/java/cloud/hyperfluid/models/AccountSession.java) list |
@@ -218,7 +221,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `RefreshAirflowDagsResponse client.airflows().refreshDags(UUID organizationId, UUID instanceId)` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh` | [`RefreshAirflowDagsResponse`](src/main/java/cloud/hyperfluid/models/RefreshAirflowDagsResponse.java) |
 | `EventStream<SseEvent> client.airflows().listLogs(UUID organizationId, UUID instanceId, [AirflowsListLogsOptions options])` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs` | event stream |
 | `void client.airflows().restart(UUID organizationId, UUID instanceId)` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart` | nothing |
-| `List<AirflowResponse> client.airflows().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](src/main/java/cloud/hyperfluid/models/AirflowResponse.java) list |
+| `List<AirflowResponse> client.airflows().list(UUID organizationId, UUID harborId, [AirflowsListOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](src/main/java/cloud/hyperfluid/models/AirflowResponse.java) list |
 | `AirflowResponse client.airflows().createCrd(UUID organizationId, UUID harborId, CreateAirflowCrdRequestBody createAirflowCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows/crd` | [`AirflowResponse`](src/main/java/cloud/hyperfluid/models/AirflowResponse.java) |
 
 ### Airflows pods
@@ -229,6 +232,15 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | --- | --- | --- |
 | `List<AirflowPodResponse> client.airflows().pods().list(UUID organizationId, UUID instanceId)` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods` | [`AirflowPodResponse`](src/main/java/cloud/hyperfluid/models/AirflowPodResponse.java) list |
 | `EventStream<SseEvent> client.airflows().pods().listLogs(UUID organizationId, UUID instanceId, String podName, [AirflowsPodsListLogsOptions options])` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs` | event stream |
+
+## Alert rule templates
+
+[`client.alertRuleTemplates()`](src/main/java/cloud/hyperfluid/api/AlertRuleTemplates.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `AlertRuleTemplatesResponse client.alertRuleTemplates().list(UUID organizationId, [AlertRuleTemplatesListOptions options])` | `GET /api/v1/organizations/{organization_id}/alert-rule-templates` | [`AlertRuleTemplatesResponse`](src/main/java/cloud/hyperfluid/models/AlertRuleTemplatesResponse.java) |
+| `AlertRuleDto client.alertRuleTemplates().instantiate(UUID organizationId, String templateId, InstantiateAlertRuleTemplateBody instantiateAlertRuleTemplateBody)` | `POST /api/v1/organizations/{organization_id}/alert-rule-templates/{template_id}/instantiate` | [`AlertRuleDto`](src/main/java/cloud/hyperfluid/models/AlertRuleDto.java) |
 
 ## Alert rules
 
@@ -318,7 +330,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `List<AppInstanceResponse> client.appInstances().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances` | [`AppInstanceResponse`](src/main/java/cloud/hyperfluid/models/AppInstanceResponse.java) list |
+| `List<AppInstanceResponse> client.appInstances().list(UUID organizationId, UUID harborId, [AppInstancesListOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances` | [`AppInstanceResponse`](src/main/java/cloud/hyperfluid/models/AppInstanceResponse.java) list |
 | `AppInstanceResponse client.appInstances().createCrd(UUID organizationId, UUID harborId, CreateAppInstanceCrdRequestBody createAppInstanceCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/crd` | [`AppInstanceResponse`](src/main/java/cloud/hyperfluid/models/AppInstanceResponse.java) |
 | `AppInstanceResponse client.appInstances().retrieve(UUID organizationId, UUID harborId, String slug)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}` | [`AppInstanceResponse`](src/main/java/cloud/hyperfluid/models/AppInstanceResponse.java) |
 | `AppInstanceResponse client.appInstances().update(UUID organizationId, UUID harborId, String slug, PatchAppInstanceRequestBody patchAppInstanceRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/{slug}` | [`AppInstanceResponse`](src/main/java/cloud/hyperfluid/models/AppInstanceResponse.java) |
@@ -480,7 +492,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `void client.backupTargets().deleteCrd(UUID organizationId, UUID backupTargetId)` | `DELETE /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd` | nothing |
 | `void client.backupTargets().updateCrd(UUID organizationId, UUID backupTargetId, PatchBackupTargetCrdRequestBody patchBackupTargetCrdRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd` | nothing |
 | `BackupTargetVolumePointsResponse client.backupTargets().listVolumePoints(UUID organizationId, UUID backupTargetId)` | `GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points` | [`BackupTargetVolumePointsResponse`](src/main/java/cloud/hyperfluid/models/BackupTargetVolumePointsResponse.java) |
-| `List<BackupTargetResponse> client.backupTargets().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets` | [`BackupTargetResponse`](src/main/java/cloud/hyperfluid/models/BackupTargetResponse.java) list |
+| `List<BackupTargetResponse> client.backupTargets().list(UUID organizationId, UUID harborId, [BackupTargetsListOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets` | [`BackupTargetResponse`](src/main/java/cloud/hyperfluid/models/BackupTargetResponse.java) list |
 | `BackupTargetResponse client.backupTargets().createCrd(UUID organizationId, UUID harborId, CreateBackupTargetCrdRequestBody createBackupTargetCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets/crd` | [`BackupTargetResponse`](src/main/java/cloud/hyperfluid/models/BackupTargetResponse.java) |
 
 ## Bifrost
@@ -501,20 +513,23 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `List<HfBucketView> client.buckets().list(UUID harborId, [BucketsListOptions options])` | `GET /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](src/main/java/cloud/hyperfluid/models/HfBucketView.java) list |
 | `HfBucketView client.buckets().create(UUID harborId, CreateHfBucketRequest createHfBucketRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](src/main/java/cloud/hyperfluid/models/HfBucketView.java) |
 | `HfBucketDetail client.buckets().retrieve(UUID harborId, String bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketDetail`](src/main/java/cloud/hyperfluid/models/HfBucketDetail.java) |
-| `void client.buckets().delete(UUID harborId, String bucketName)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | nothing |
+| `void client.buckets().delete(UUID harborId, String bucketName, [BucketsDeleteOptions options])` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | nothing |
 | `HfBucketView client.buckets().update(UUID harborId, String bucketName, PatchHfBucketRequest patchHfBucketRequest)` | `PATCH /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketView`](src/main/java/cloud/hyperfluid/models/HfBucketView.java) |
 | `BucketArchiveOperation client.buckets().archiveExport(UUID harborId, String bucketName, ArchiveExportRequest archiveExportRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-export` | [`BucketArchiveOperation`](src/main/java/cloud/hyperfluid/models/BucketArchiveOperation.java) |
 | `BucketArchiveOperation client.buckets().archiveImport(UUID harborId, String bucketName, ArchiveImportRequest archiveImportRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import` | [`BucketArchiveOperation`](src/main/java/cloud/hyperfluid/models/BucketArchiveOperation.java) |
 | `void client.buckets().archiveImportAbortMultipart(UUID harborId, String bucketName, AbortMultipartUploadRequest abortMultipartUploadRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/abort-multipart` | nothing |
 | `void client.buckets().archiveImportCompleteMultipart(UUID harborId, String bucketName, CompleteMultipartUploadRequest completeMultipartUploadRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/complete-multipart` | nothing |
+| `ArchivePartUrls client.buckets().archiveImportPartUrls(UUID harborId, String bucketName, SignArchivePartUrlsRequest signArchivePartUrlsRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/part-urls` | [`ArchivePartUrls`](src/main/java/cloud/hyperfluid/models/ArchivePartUrls.java) |
 | `PrepareArchiveImportResponse client.buckets().archiveImportPrepare(UUID harborId, String bucketName, PrepareArchiveImportRequest prepareArchiveImportRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare` | [`PrepareArchiveImportResponse`](src/main/java/cloud/hyperfluid/models/PrepareArchiveImportResponse.java) |
+| `void client.buckets().deleteArchiveImportUpload(UUID harborId, String bucketName, UUID uploadOperationId)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/uploads/{upload_operation_id}` | nothing |
+| `ArchiveTransitInfo client.buckets().archiveTransit(UUID harborId, String bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-transit` | [`ArchiveTransitInfo`](src/main/java/cloud/hyperfluid/models/ArchiveTransitInfo.java) |
 | `BucketCredentials client.buckets().listCredentials(UUID harborId, String bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials` | [`BucketCredentials`](src/main/java/cloud/hyperfluid/models/BucketCredentials.java) |
 | `BucketLifecycleResponse client.buckets().retrieveLifecycle(UUID harborId, String bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](src/main/java/cloud/hyperfluid/models/BucketLifecycleResponse.java) |
 | `BucketLifecycleResponse client.buckets().updateLifecycle(UUID harborId, String bucketName, SetBucketLifecycleRequest setBucketLifecycleRequest)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](src/main/java/cloud/hyperfluid/models/BucketLifecycleResponse.java) |
 | `BucketLifecycleResponse client.buckets().deleteLifecycle(UUID harborId, String bucketName)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle` | [`BucketLifecycleResponse`](src/main/java/cloud/hyperfluid/models/BucketLifecycleResponse.java) |
 | `BucketObjectLockResponse client.buckets().retrieveObjectLock(UUID harborId, String bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock` | [`BucketObjectLockResponse`](src/main/java/cloud/hyperfluid/models/BucketObjectLockResponse.java) |
 | `BucketObjectLockResponse client.buckets().updateObjectLock(UUID harborId, String bucketName, SetBucketObjectLockRequest setBucketObjectLockRequest)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock` | [`BucketObjectLockResponse`](src/main/java/cloud/hyperfluid/models/BucketObjectLockResponse.java) |
-| `void client.buckets().deleteTags(UUID harborId, String bucketName)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | nothing |
+| `BucketArchiveOperation client.buckets().createObjectTransfer(UUID harborId, String bucketName, TransferObjectsRequest transferObjectsRequest)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-transfers` | [`BucketArchiveOperation`](src/main/java/cloud/hyperfluid/models/BucketArchiveOperation.java) |
 | `BucketVersioningResponse client.buckets().retrieveVersioning(UUID harborId, String bucketName)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning` | [`BucketVersioningResponse`](src/main/java/cloud/hyperfluid/models/BucketVersioningResponse.java) |
 | `BucketVersioningResponse client.buckets().updateVersioning(UUID harborId, String bucketName, SetBucketVersioningRequest setBucketVersioningRequest)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning` | [`BucketVersioningResponse`](src/main/java/cloud/hyperfluid/models/BucketVersioningResponse.java) |
 
@@ -536,6 +551,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | --- | --- | --- |
 | `BucketObjectListing client.buckets().objects().list(UUID harborId, String bucketName, [BucketsObjectsListOptions options])` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | [`BucketObjectListing`](src/main/java/cloud/hyperfluid/models/BucketObjectListing.java) |
 | `void client.buckets().objects().delete(UUID harborId, String bucketName, String key)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | nothing |
+| `BucketObjectDetails client.buckets().objects().listDetails(UUID harborId, String bucketName, String key)` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details` | [`BucketObjectDetails`](src/main/java/cloud/hyperfluid/models/BucketObjectDetails.java) |
 | `BinaryResponse client.buckets().objects().download(UUID harborId, String bucketName, String key, [BucketsObjectsDownloadOptions options])` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download` | streamed bytes |
 | `DeletePrefixResult client.buckets().objects().deletePrefix(UUID harborId, String bucketName, String prefix)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/prefix` | [`DeletePrefixResult`](src/main/java/cloud/hyperfluid/models/DeletePrefixResult.java) |
 | `void client.buckets().objects().upload(UUID harborId, String bucketName, String key, Upload body)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload` | nothing |
@@ -549,6 +565,15 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `BucketObjectVersionListing client.buckets().objects().versions().list(UUID harborId, String bucketName, [BucketsObjectsVersionsListOptions options])` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions` | [`BucketObjectVersionListing`](src/main/java/cloud/hyperfluid/models/BucketObjectVersionListing.java) |
 | `void client.buckets().objects().versions().delete(UUID harborId, String bucketName, String key, String versionId)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions` | nothing |
 | `void client.buckets().objects().versions().restore(UUID harborId, String bucketName, String key, String versionId)` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions/restore` | nothing |
+
+### Buckets tags
+
+[`client.buckets().tags()`](src/main/java/cloud/hyperfluid/api/BucketsTags.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `BucketTagsView client.buckets().tags().update(UUID harborId, String bucketName, SetBucketTagsRequest setBucketTagsRequest)` | `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | [`BucketTagsView`](src/main/java/cloud/hyperfluid/models/BucketTagsView.java) |
+| `void client.buckets().tags().delete(UUID harborId, String bucketName)` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags` | nothing |
 
 ## Changelogs
 
@@ -616,6 +641,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `CodeSessionResponse client.code().sessions().update(UUID organizationId, UUID harborId, UUID sessionId, UpdateCodeSessionRequest updateCodeSessionRequest)` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}` | [`CodeSessionResponse`](src/main/java/cloud/hyperfluid/models/CodeSessionResponse.java) |
 | `CodeAbortResponse client.code().sessions().abort(UUID organizationId, UUID harborId, UUID sessionId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/abort` | [`CodeAbortResponse`](src/main/java/cloud/hyperfluid/models/CodeAbortResponse.java) |
 | `List<AgentMode> client.code().sessions().listAgents(UUID organizationId, UUID harborId, UUID sessionId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/agents` | [`AgentMode`](src/main/java/cloud/hyperfluid/models/AgentMode.java) list |
+| `AttachmentRef client.code().sessions().createAttachment(UUID organizationId, UUID harborId, UUID sessionId, String name, Upload body)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments` | [`AttachmentRef`](src/main/java/cloud/hyperfluid/models/AttachmentRef.java) |
 | `CodeChanges client.code().sessions().listChanges(UUID organizationId, UUID harborId, UUID sessionId, [CodeSessionsListChangesOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/changes` | [`CodeChanges`](src/main/java/cloud/hyperfluid/models/CodeChanges.java) |
 | `List<CodeSlashCommand> client.code().sessions().listCommands(UUID organizationId, UUID harborId, UUID sessionId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/commands` | [`CodeSlashCommand`](src/main/java/cloud/hyperfluid/models/CodeSlashCommand.java) list |
 | `void client.code().sessions().compact(UUID organizationId, UUID harborId, UUID sessionId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/compact` | nothing |
@@ -627,6 +653,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `CodePullRequestResponse client.code().sessions().pullRequest(UUID organizationId, UUID harborId, UUID sessionId, CodePullRequestRequest codePullRequestRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/pull-request` | [`CodePullRequestResponse`](src/main/java/cloud/hyperfluid/models/CodePullRequestResponse.java) |
 | `CodeSessionResources client.code().sessions().listResources(UUID organizationId, UUID harborId, UUID sessionId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources` | [`CodeSessionResources`](src/main/java/cloud/hyperfluid/models/CodeSessionResources.java) |
 | `CodeSessionResponse client.code().sessions().retry(UUID organizationId, UUID harborId, UUID sessionId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry` | [`CodeSessionResponse`](src/main/java/cloud/hyperfluid/models/CodeSessionResponse.java) |
+| `CodeCommandOutput client.code().sessions().retrieveShellOutput(UUID organizationId, UUID harborId, UUID sessionId, String commandId, [CodeSessionsRetrieveShellOutputOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output` | [`CodeCommandOutput`](src/main/java/cloud/hyperfluid/models/CodeCommandOutput.java) |
 
 #### Code sessions access asks
 
@@ -639,6 +666,15 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `void client.code().sessions().accessAsks().acknowledge(UUID organizationId, UUID harborId, UUID sessionId, AcknowledgeCodeAccessAsksRequest acknowledgeCodeAccessAsksRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/acknowledge` | nothing |
 | `CodeAccessAsk client.code().sessions().accessAsks().approve(UUID organizationId, UUID harborId, UUID sessionId, UUID askId, ApproveCodeAccessAskRequest approveCodeAccessAskRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/approve` | [`CodeAccessAsk`](src/main/java/cloud/hyperfluid/models/CodeAccessAsk.java) |
 | `CodeAccessAsk client.code().sessions().accessAsks().deny(UUID organizationId, UUID harborId, UUID sessionId, UUID askId, DenyCodeAccessAskRequest denyCodeAccessAskRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/access-asks/{ask_id}/deny` | [`CodeAccessAsk`](src/main/java/cloud/hyperfluid/models/CodeAccessAsk.java) |
+
+#### Code sessions background
+
+[`client.code().sessions().background()`](src/main/java/cloud/hyperfluid/api/CodeSessionsBackground.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `void client.code().sessions().background().create(UUID organizationId, UUID harborId, UUID sessionId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/background` | nothing |
+| `void client.code().sessions().background().abort(UUID organizationId, UUID harborId, UUID sessionId, String commandId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/background/{command_id}/abort` | nothing |
 
 #### Code sessions by name
 
@@ -699,6 +735,15 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `void client.code().sessions().queue().next(UUID organizationId, UUID harborId, UUID sessionId, UUID queueId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/next` | nothing |
 | `void client.code().sessions().queue().steer(UUID organizationId, UUID harborId, UUID sessionId, UUID queueId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/steer` | nothing |
 
+#### Code sessions subagents
+
+[`client.code().sessions().subagents()`](src/main/java/cloud/hyperfluid/api/CodeSessionsSubagents.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `void client.code().sessions().subagents().abort(UUID organizationId, UUID harborId, UUID sessionId, String subagentId)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/subagents/{subagent_id}/abort` | nothing |
+| `List<CodeMessage> client.code().sessions().subagents().listMessages(UUID organizationId, UUID harborId, UUID sessionId, String subagentId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/subagents/{subagent_id}/messages` | [`CodeMessage`](src/main/java/cloud/hyperfluid/models/CodeMessage.java) list |
+
 ## Compute docks
 
 [`client.computeDocks()`](src/main/java/cloud/hyperfluid/api/ComputeDocks.java)
@@ -710,7 +755,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `ComputeDockCrdSpecResponse client.computeDocks().retrieveCrd(UUID organizationId, UUID instanceId)` | `GET /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | [`ComputeDockCrdSpecResponse`](src/main/java/cloud/hyperfluid/models/ComputeDockCrdSpecResponse.java) |
 | `void client.computeDocks().deleteCrd(UUID organizationId, UUID instanceId)` | `DELETE /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | nothing |
 | `PatchComputeDockCrdResponse client.computeDocks().updateCrd(UUID organizationId, UUID instanceId, PatchComputeDockCrdRequestBody patchComputeDockCrdRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd` | [`PatchComputeDockCrdResponse`](src/main/java/cloud/hyperfluid/models/PatchComputeDockCrdResponse.java) |
-| `List<ComputeDockResponse> client.computeDocks().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks` | [`ComputeDockResponse`](src/main/java/cloud/hyperfluid/models/ComputeDockResponse.java) list |
+| `List<ComputeDockResponse> client.computeDocks().list(UUID organizationId, UUID harborId, [ComputeDocksListOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks` | [`ComputeDockResponse`](src/main/java/cloud/hyperfluid/models/ComputeDockResponse.java) list |
 | `ComputeDockResponse client.computeDocks().createCrd(UUID organizationId, UUID harborId, CreateComputeDockCrdRequestBody createComputeDockCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks/crd` | [`ComputeDockResponse`](src/main/java/cloud/hyperfluid/models/ComputeDockResponse.java) |
 
 ## Console config
@@ -733,7 +778,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `ContainerAppResponse client.containerApps().update(UUID organizationId, UUID appId, PatchContainerAppRequestBody patchContainerAppRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}` | [`ContainerAppResponse`](src/main/java/cloud/hyperfluid/models/ContainerAppResponse.java) |
 | `EventStream<SseEvent> client.containerApps().listLogs(UUID organizationId, UUID appId)` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs` | event stream |
 | `CustomDomainAvailabilityResponse client.containerApps().checkCustomDomainAvailability(UUID organizationId, String fqdn, [ContainerAppsCheckCustomDomainAvailabilityOptions options])` | `GET /api/v1/organizations/{organization_id}/custom-domains/availability` | [`CustomDomainAvailabilityResponse`](src/main/java/cloud/hyperfluid/models/CustomDomainAvailabilityResponse.java) |
-| `List<ContainerAppResponse> client.containerApps().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](src/main/java/cloud/hyperfluid/models/ContainerAppResponse.java) list |
+| `List<ContainerAppResponse> client.containerApps().list(UUID organizationId, UUID harborId, [ContainerAppsListOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](src/main/java/cloud/hyperfluid/models/ContainerAppResponse.java) list |
 | `ContainerAppPlatformUrlResponse client.containerApps().retrievePlatformUrl(UUID organizationId, UUID harborId, String name)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformUrlResponse`](src/main/java/cloud/hyperfluid/models/ContainerAppPlatformUrlResponse.java) |
 | `TestImagePullResponse client.containerApps().testImagePull(UUID organizationId, UUID harborId, TestImagePullRequestBody testImagePullRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](src/main/java/cloud/hyperfluid/models/TestImagePullResponse.java) |
 | `ListExternalNetworksResponse client.containerApps().listOrgHarborExternalNetworks(UUID organizationId, UUID harborId)` | `GET /api/v1/orgs/{organization_id}/harbors/{harbor_id}/external-networks` | [`ListExternalNetworksResponse`](src/main/java/cloud/hyperfluid/models/ListExternalNetworksResponse.java) |
@@ -1060,18 +1105,6 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `DevWorkstationAuditStatus client.devWorkstationsAudit().retrieveDevWorkstationAudit(UUID id)` | `GET /api/dev/workstations/{id}/audit` | [`DevWorkstationAuditStatus`](src/main/java/cloud/hyperfluid/models/DevWorkstationAuditStatus.java) |
 | `List<DevWorkstationTranscriptEntry> client.devWorkstationsAudit().listDevWorkstationAuditTranscript(UUID id, [DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions options])` | `GET /api/dev/workstations/{id}/audit/transcript` | [`DevWorkstationTranscriptEntry`](src/main/java/cloud/hyperfluid/models/DevWorkstationTranscriptEntry.java) list |
 
-## Dev workstations egress allowlists
-
-[`client.devWorkstationsEgressAllowlists()`](src/main/java/cloud/hyperfluid/api/DevWorkstationsEgressAllowlists.java)
-
-| Method | Request | Returns |
-| --- | --- | --- |
-| `List<EgressAllowlistResponse> client.devWorkstationsEgressAllowlists().listDevHarborEgressAllowlists(UUID harborId)` | `GET /api/dev/harbors/{harbor_id}/egress-allowlists` | [`EgressAllowlistResponse`](src/main/java/cloud/hyperfluid/models/EgressAllowlistResponse.java) list |
-| `EgressAllowlistResponse client.devWorkstationsEgressAllowlists().createDevHarborEgressAllowlist(UUID harborId, CreateOrUpdateEgressAllowlistRequest createOrUpdateEgressAllowlistRequest)` | `POST /api/dev/harbors/{harbor_id}/egress-allowlists` | [`EgressAllowlistResponse`](src/main/java/cloud/hyperfluid/models/EgressAllowlistResponse.java) |
-| `EgressAllowlistResponse client.devWorkstationsEgressAllowlists().retrieveDevHarborEgressAllowlist(UUID harborId, String name)` | `GET /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | [`EgressAllowlistResponse`](src/main/java/cloud/hyperfluid/models/EgressAllowlistResponse.java) |
-| `EgressAllowlistResponse client.devWorkstationsEgressAllowlists().updateDevHarborEgressAllowlist(UUID harborId, String name, CreateOrUpdateEgressAllowlistRequest createOrUpdateEgressAllowlistRequest)` | `PUT /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | [`EgressAllowlistResponse`](src/main/java/cloud/hyperfluid/models/EgressAllowlistResponse.java) |
-| `void client.devWorkstationsEgressAllowlists().deleteDevHarborEgressAllowlist(UUID harborId, String name)` | `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}` | nothing |
-
 ## Dev workstations egress flows
 
 [`client.devWorkstationsEgressFlows()`](src/main/java/cloud/hyperfluid/api/DevWorkstationsEgressFlows.java)
@@ -1219,6 +1252,55 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `DomainVerificationResponse client.domainVerifications().rotateTokenOrganizationDomain(UUID organizationId, UUID id)` | `POST /api/v1/organizations/{organization_id}/domains/{id}/rotate-token` | [`DomainVerificationResponse`](src/main/java/cloud/hyperfluid/models/DomainVerificationResponse.java) |
 | `DomainVerificationResponse client.domainVerifications().verifyNowOrganizationDomain(UUID organizationId, UUID id)` | `POST /api/v1/organizations/{organization_id}/domains/{id}/verify-now` | [`DomainVerificationResponse`](src/main/java/cloud/hyperfluid/models/DomainVerificationResponse.java) |
 
+## Egress
+
+[`client.egress()`](src/main/java/cloud/hyperfluid/api/Egress.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `OrganizationEgressResponse client.egress().getOrganizationEgress(UUID organizationId)` | `GET /api/v1/organizations/{organization_id}/egress` | [`OrganizationEgressResponse`](src/main/java/cloud/hyperfluid/models/OrganizationEgressResponse.java) |
+| `OrganizationEgressResponse client.egress().setOrganizationEgress(UUID organizationId, SetOrganizationEgressRequest setOrganizationEgressRequest)` | `PUT /api/v1/organizations/{organization_id}/egress` | [`OrganizationEgressResponse`](src/main/java/cloud/hyperfluid/models/OrganizationEgressResponse.java) |
+| `ExplainEgressResponse client.egress().retrieveExplain(UUID organizationId, [EgressRetrieveExplainOptions options])` | `GET /api/v1/organizations/{organization_id}/egress/explain` | [`ExplainEgressResponse`](src/main/java/cloud/hyperfluid/models/ExplainEgressResponse.java) |
+| `EgressModeResponse client.egress().retrieveMode(UUID organizationId)` | `GET /api/v1/organizations/{organization_id}/egress/mode` | [`EgressModeResponse`](src/main/java/cloud/hyperfluid/models/EgressModeResponse.java) |
+| `OrganizationEgressResponse client.egress().acceptOffer(UUID organizationId, String platformRule, AcceptEgressOfferRequest acceptEgressOfferRequest)` | `POST /api/v1/organizations/{organization_id}/egress/offers/{platform_rule}/accept` | [`OrganizationEgressResponse`](src/main/java/cloud/hyperfluid/models/OrganizationEgressResponse.java) |
+| `HarborEgressResponse client.egress().getHarborEgress(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress` | [`HarborEgressResponse`](src/main/java/cloud/hyperfluid/models/HarborEgressResponse.java) |
+| `HarborEgressResponse client.egress().setHarborEgress(UUID organizationId, UUID harborId, SetHarborEgressRequest setHarborEgressRequest)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress` | [`HarborEgressResponse`](src/main/java/cloud/hyperfluid/models/HarborEgressResponse.java) |
+| `List<DroppedDestinationDto> client.egress().listDropped(UUID organizationId, UUID harborId, [EgressListDroppedOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/dropped` | [`DroppedDestinationDto`](src/main/java/cloud/hyperfluid/models/DroppedDestinationDto.java) list |
+| `List<EgressManagerDto> client.egress().listManagers(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/managers` | [`EgressManagerDto`](src/main/java/cloud/hyperfluid/models/EgressManagerDto.java) list |
+
+### Egress lists
+
+[`client.egress().lists()`](src/main/java/cloud/hyperfluid/api/EgressLists.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `List<EgressListDto> client.egress().lists().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists` | [`EgressListDto`](src/main/java/cloud/hyperfluid/models/EgressListDto.java) list |
+| `EgressListDto client.egress().lists().create(UUID organizationId, UUID harborId, CreateEgressListRequest createEgressListRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists` | [`EgressListDto`](src/main/java/cloud/hyperfluid/models/EgressListDto.java) |
+| `EgressListDto client.egress().lists().retrieve(UUID organizationId, UUID harborId, String listName)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | [`EgressListDto`](src/main/java/cloud/hyperfluid/models/EgressListDto.java) |
+| `EgressListDto client.egress().lists().update(UUID organizationId, UUID harborId, String listName, UpdateEgressListRequest updateEgressListRequest)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | [`EgressListDto`](src/main/java/cloud/hyperfluid/models/EgressListDto.java) |
+| `void client.egress().lists().delete(UUID organizationId, UUID harborId, String listName)` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}` | nothing |
+| `EgressListImpactResponse client.egress().lists().retrieveImpact(UUID organizationId, UUID harborId, String listName)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/impact` | [`EgressListImpactResponse`](src/main/java/cloud/hyperfluid/models/EgressListImpactResponse.java) |
+
+#### Egress lists items
+
+[`client.egress().lists().items()`](src/main/java/cloud/hyperfluid/api/EgressListsItems.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `EgressItemDto client.egress().lists().items().create(UUID organizationId, UUID harborId, String listName, AddEgressItemRequest addEgressItemRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/items` | [`EgressItemDto`](src/main/java/cloud/hyperfluid/models/EgressItemDto.java) |
+| `void client.egress().lists().items().delete(UUID organizationId, UUID harborId, String listName, String itemKey)` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/egress/lists/{list_name}/items/{item_key}` | nothing |
+
+### Egress reviews
+
+[`client.egress().reviews()`](src/main/java/cloud/hyperfluid/api/EgressReviews.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `List<EgressReviewItemDto> client.egress().reviews().list(UUID organizationId, [EgressReviewsListOptions options])` | `GET /api/v1/organizations/{organization_id}/egress/reviews` | [`EgressReviewItemDto`](src/main/java/cloud/hyperfluid/models/EgressReviewItemDto.java) list |
+| `EgressItemDto client.egress().reviews().accept(UUID organizationId, UUID harborId, String listName, String itemKey, AcceptEgressItemRequest acceptEgressItemRequest)` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/accept` | [`EgressItemDto`](src/main/java/cloud/hyperfluid/models/EgressItemDto.java) |
+| `EgressItemDto client.egress().reviews().escalate(UUID organizationId, UUID harborId, String listName, String itemKey, EscalateEgressItemRequest escalateEgressItemRequest)` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/escalate` | [`EgressItemDto`](src/main/java/cloud/hyperfluid/models/EgressItemDto.java) |
+| `EgressItemDto client.egress().reviews().refuse(UUID organizationId, UUID harborId, String listName, String itemKey, RefuseEgressItemRequest refuseEgressItemRequest)` | `POST /api/v1/organizations/{organization_id}/egress/reviews/{harbor_id}/{list_name}/{item_key}/refuse` | [`EgressItemDto`](src/main/java/cloud/hyperfluid/models/EgressItemDto.java) |
+
 ## Faker create schema
 
 [`client.fakerCreateSchema()`](src/main/java/cloud/hyperfluid/api/FakerCreateSchema.java)
@@ -1314,6 +1396,70 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | Method | Request | Returns |
 | --- | --- | --- |
 | `FakerTableOverview client.fakerUpdateTable().updateDataContainerFakerTable(UUID dataContainerId, UUID tableId, UpdateFakerTableRequest updateFakerTableRequest)` | `PUT /api/v1/data-containers/faker/{data_container_id}/tables/{table_id}` | [`FakerTableOverview`](src/main/java/cloud/hyperfluid/models/FakerTableOverview.java) |
+
+## Flink artifacts
+
+[`client.flinkArtifacts()`](src/main/java/cloud/hyperfluid/api/FlinkArtifacts.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `void client.flinkArtifacts().delete(UUID artifactId)` | `DELETE /api/v1/flink-artifacts/{artifact_id}` | nothing |
+| `FlinkArtifactsListPage client.flinkArtifacts().list(UUID orgId, UUID harborId, [FlinkArtifactsListOptions options])` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-artifacts` | [page](src/main/java/cloud/hyperfluid/api/FlinkArtifactsListPage.java) of [`FlinkArtifactResponse`](src/main/java/cloud/hyperfluid/models/FlinkArtifactResponse.java), with the properties of [`FlinkArtifactsPage`](src/main/java/cloud/hyperfluid/models/FlinkArtifactsPage.java) |
+| `FlinkArtifactResponse client.flinkArtifacts().upload(UUID orgId, UUID harborId, FlinkArtifacts.UploadBody body)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-artifacts` | [`FlinkArtifactResponse`](src/main/java/cloud/hyperfluid/models/FlinkArtifactResponse.java) |
+
+## Flink deployments
+
+[`client.flinkDeployments()`](src/main/java/cloud/hyperfluid/api/FlinkDeployments.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `FlinkHfDeploymentResponse client.flinkDeployments().retrieve(UUID deploymentId)` | `GET /api/v1/flink-deployments/{deployment_id}` | [`FlinkHfDeploymentResponse`](src/main/java/cloud/hyperfluid/models/FlinkHfDeploymentResponse.java) |
+| `void client.flinkDeployments().delete(UUID deploymentId)` | `DELETE /api/v1/flink-deployments/{deployment_id}` | nothing |
+| `FlinkHfDeploymentResponse client.flinkDeployments().update(UUID deploymentId, UpdateFlinkHfDeploymentRequest updateFlinkHfDeploymentRequest)` | `PATCH /api/v1/flink-deployments/{deployment_id}` | [`FlinkHfDeploymentResponse`](src/main/java/cloud/hyperfluid/models/FlinkHfDeploymentResponse.java) |
+| `FlinkHfDeploymentResponse client.flinkDeployments().createAction(UUID deploymentId, FlinkDeploymentActionRequest flinkDeploymentActionRequest)` | `POST /api/v1/flink-deployments/{deployment_id}/actions` | [`FlinkHfDeploymentResponse`](src/main/java/cloud/hyperfluid/models/FlinkHfDeploymentResponse.java) |
+| `FlinkDeploymentsListPage client.flinkDeployments().list(UUID orgId, UUID harborId, [FlinkDeploymentsListOptions options])` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-deployments` | [page](src/main/java/cloud/hyperfluid/api/FlinkDeploymentsListPage.java) of [`FlinkHfDeploymentResponse`](src/main/java/cloud/hyperfluid/models/FlinkHfDeploymentResponse.java), with the properties of [`FlinkHfDeploymentsPage`](src/main/java/cloud/hyperfluid/models/FlinkHfDeploymentsPage.java) |
+| `FlinkHfDeploymentResponse client.flinkDeployments().create(UUID orgId, UUID harborId, CreateFlinkHfDeploymentRequest createFlinkHfDeploymentRequest)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/flink-deployments` | [`FlinkHfDeploymentResponse`](src/main/java/cloud/hyperfluid/models/FlinkHfDeploymentResponse.java) |
+
+## Flink jobs
+
+[`client.flinkJobs()`](src/main/java/cloud/hyperfluid/api/FlinkJobs.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `FlinkJobResponse client.flinkJobs().retrieveFlinkDeploymentJob(UUID deploymentId)` | `GET /api/v1/flink-deployments/{deployment_id}/job` | [`FlinkJobResponse`](src/main/java/cloud/hyperfluid/models/FlinkJobResponse.java) |
+| `FlinkCheckpointsResponse client.flinkJobs().listFlinkDeploymentJobCheckpoints(UUID deploymentId)` | `GET /api/v1/flink-deployments/{deployment_id}/job/checkpoints` | [`FlinkCheckpointsResponse`](src/main/java/cloud/hyperfluid/models/FlinkCheckpointsResponse.java) |
+| `FlinkJobGraph client.flinkJobs().retrieveFlinkDeploymentJobGraph(UUID deploymentId)` | `GET /api/v1/flink-deployments/{deployment_id}/job/graph` | [`FlinkJobGraph`](src/main/java/cloud/hyperfluid/models/FlinkJobGraph.java) |
+
+## Flink savepoints
+
+[`client.flinkSavepoints()`](src/main/java/cloud/hyperfluid/api/FlinkSavepoints.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `FlinkHfDeploymentResponse client.flinkSavepoints().restoreFlinkDeployment(UUID deploymentId, RestoreFlinkHfDeploymentRequest restoreFlinkHfDeploymentRequest)` | `POST /api/v1/flink-deployments/{deployment_id}/restore` | [`FlinkHfDeploymentResponse`](src/main/java/cloud/hyperfluid/models/FlinkHfDeploymentResponse.java) |
+| `FlinkSavepointsListFlinkDeploymentSavepointsPage client.flinkSavepoints().listFlinkDeploymentSavepoints(UUID deploymentId, [FlinkSavepointsListFlinkDeploymentSavepointsOptions options])` | `GET /api/v1/flink-deployments/{deployment_id}/savepoints` | [page](src/main/java/cloud/hyperfluid/api/FlinkSavepointsListFlinkDeploymentSavepointsPage.java) of [`FlinkHfSavepointResponse`](src/main/java/cloud/hyperfluid/models/FlinkHfSavepointResponse.java), with the properties of [`FlinkHfSavepointsPage`](src/main/java/cloud/hyperfluid/models/FlinkHfSavepointsPage.java) |
+| `FlinkHfSavepointResponse client.flinkSavepoints().createFlinkDeploymentSavepoint(UUID deploymentId, TriggerFlinkHfSavepointRequest triggerFlinkHfSavepointRequest)` | `POST /api/v1/flink-deployments/{deployment_id}/savepoints` | [`FlinkHfSavepointResponse`](src/main/java/cloud/hyperfluid/models/FlinkHfSavepointResponse.java) |
+| `void client.flinkSavepoints().delete(UUID savepointId)` | `DELETE /api/v1/flink-savepoints/{savepoint_id}` | nothing |
+
+## Flink sql
+
+[`client.flinkSql()`](src/main/java/cloud/hyperfluid/api/FlinkSql.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `FlinkSqlCatalogsResponse client.flinkSql().listFlinkDeploymentSqlCatalogs(UUID deploymentId)` | `GET /api/v1/flink-deployments/{deployment_id}/sql/catalogs` | [`FlinkSqlCatalogsResponse`](src/main/java/cloud/hyperfluid/models/FlinkSqlCatalogsResponse.java) |
+| `FlinkHfDeploymentResponse client.flinkSql().sqlDeployFlinkDeployment(UUID deploymentId, DeployFlinkSqlJobRequest deployFlinkSqlJobRequest)` | `POST /api/v1/flink-deployments/{deployment_id}/sql/deploy` | [`FlinkHfDeploymentResponse`](src/main/java/cloud/hyperfluid/models/FlinkHfDeploymentResponse.java) |
+
+### Flink sql sessions
+
+[`client.flinkSql().sessions()`](src/main/java/cloud/hyperfluid/api/FlinkSqlSessions.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `OpenFlinkSqlSessionResponse client.flinkSql().sessions().create(UUID deploymentId)` | `POST /api/v1/flink-deployments/{deployment_id}/sql/sessions` | [`OpenFlinkSqlSessionResponse`](src/main/java/cloud/hyperfluid/models/OpenFlinkSqlSessionResponse.java) |
+| `void client.flinkSql().sessions().close(UUID deploymentId, UUID sessionId)` | `DELETE /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}` | nothing |
+| `FlinkSqlResultsResponse client.flinkSql().sessions().listOperationResults(UUID deploymentId, UUID sessionId, UUID operationId, [FlinkSqlSessionsListOperationResultsOptions options])` | `GET /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}/operations/{operation_id}/results` | [`FlinkSqlResultsResponse`](src/main/java/cloud/hyperfluid/models/FlinkSqlResultsResponse.java) |
+| `ExecuteFlinkSqlStatementResponse client.flinkSql().sessions().createStatement(UUID deploymentId, UUID sessionId, ExecuteFlinkSqlStatementRequest executeFlinkSqlStatementRequest)` | `POST /api/v1/flink-deployments/{deployment_id}/sql/sessions/{session_id}/statements` | [`ExecuteFlinkSqlStatementResponse`](src/main/java/cloud/hyperfluid/models/ExecuteFlinkSqlStatementResponse.java) |
 
 ## Forgejo runners
 
@@ -1465,7 +1611,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `List<HfKeyValueCacheResponse> client.hfKeyValueCaches().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](src/main/java/cloud/hyperfluid/models/HfKeyValueCacheResponse.java) list |
+| `List<HfKeyValueCacheResponse> client.hfKeyValueCaches().list(UUID organizationId, UUID harborId, [HfKeyValueCachesListOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](src/main/java/cloud/hyperfluid/models/HfKeyValueCacheResponse.java) list |
 | `HfKeyValueCacheResponse client.hfKeyValueCaches().createCrd(UUID organizationId, UUID harborId, CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](src/main/java/cloud/hyperfluid/models/HfKeyValueCacheResponse.java) |
 | `HfKeyValueCacheResponse client.hfKeyValueCaches().retrieve(UUID organizationId, UUID cacheId)` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}` | [`HfKeyValueCacheResponse`](src/main/java/cloud/hyperfluid/models/HfKeyValueCacheResponse.java) |
 | `HfKeyValueCacheCrdSpecResponse client.hfKeyValueCaches().retrieveCrd(UUID organizationId, UUID cacheId)` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | [`HfKeyValueCacheCrdSpecResponse`](src/main/java/cloud/hyperfluid/models/HfKeyValueCacheCrdSpecResponse.java) |
@@ -1478,7 +1624,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `List<HfRabbitMqResponse> client.hfRabbitMqs().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs` | [`HfRabbitMqResponse`](src/main/java/cloud/hyperfluid/models/HfRabbitMqResponse.java) list |
+| `List<HfRabbitMqResponse> client.hfRabbitMqs().list(UUID organizationId, UUID harborId, [HfRabbitMqsListOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs` | [`HfRabbitMqResponse`](src/main/java/cloud/hyperfluid/models/HfRabbitMqResponse.java) list |
 | `HfRabbitMqResponse client.hfRabbitMqs().createCrd(UUID organizationId, UUID harborId, CreateHfRabbitMqCrdRequestBody createHfRabbitMqCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs/crd` | [`HfRabbitMqResponse`](src/main/java/cloud/hyperfluid/models/HfRabbitMqResponse.java) |
 | `HfRabbitMqResponse client.hfRabbitMqs().retrieve(UUID organizationId, UUID rabbitmqId)` | `GET /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}` | [`HfRabbitMqResponse`](src/main/java/cloud/hyperfluid/models/HfRabbitMqResponse.java) |
 | `HfRabbitMqCrdSpecResponse client.hfRabbitMqs().retrieveCrd(UUID organizationId, UUID rabbitmqId)` | `GET /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/crd` | [`HfRabbitMqCrdSpecResponse`](src/main/java/cloud/hyperfluid/models/HfRabbitMqCrdSpecResponse.java) |
@@ -1492,7 +1638,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `DataContainerOverview client.icebergCreateIcebergDataContainer().createIcebergDataContainer(CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody)` | `POST /api/v1/data-containers/iceberg` | [`DataContainerOverview`](src/main/java/cloud/hyperfluid/models/DataContainerOverview.java) |
+| `DataContainerOverview client.icebergCreateIcebergDataContainer().createIcebergDataContainer(CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody)` (deprecated) | `POST /api/v1/data-containers/iceberg` | [`DataContainerOverview`](src/main/java/cloud/hyperfluid/models/DataContainerOverview.java) |
 
 ## Iceberg create schema
 
@@ -1628,6 +1774,100 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `OrgHomeResponse client.inventory().retrieveOrganizationOverview(UUID organizationId, [InventoryRetrieveOrganizationOverviewOptions options])` | `GET /api/v1/organizations/{organization_id}/overview` | [`OrgHomeResponse`](src/main/java/cloud/hyperfluid/models/OrgHomeResponse.java) |
 | `OrgResourcesResponse client.inventory().listOrganizationResources(UUID organizationId, [InventoryListOrganizationResourcesOptions options])` | `GET /api/v1/organizations/{organization_id}/resources` | [`OrgResourcesResponse`](src/main/java/cloud/hyperfluid/models/OrgResourcesResponse.java) |
 
+## Kafka accesses
+
+[`client.kafkaAccesses()`](src/main/java/cloud/hyperfluid/api/KafkaAccesses.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `KafkaHfAccessResponse client.kafkaAccesses().retrieve(UUID accessId)` | `GET /api/v1/kafka-accesses/{access_id}` | [`KafkaHfAccessResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfAccessResponse.java) |
+| `void client.kafkaAccesses().delete(UUID accessId)` | `DELETE /api/v1/kafka-accesses/{access_id}` | nothing |
+| `KafkaHfAccessResponse client.kafkaAccesses().update(UUID accessId, UpdateKafkaHfAccessRequest updateKafkaHfAccessRequest)` | `PATCH /api/v1/kafka-accesses/{access_id}` | [`KafkaHfAccessResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfAccessResponse.java) |
+| `KafkaAccessesListKafkaServiceAccessesPage client.kafkaAccesses().listKafkaServiceAccesses(UUID kafkaServiceId, [KafkaAccessesListKafkaServiceAccessesOptions options])` | `GET /api/v1/kafka-services/{kafka_service_id}/accesses` | [page](src/main/java/cloud/hyperfluid/api/KafkaAccessesListKafkaServiceAccessesPage.java) of [`KafkaHfAccessResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfAccessResponse.java), with the properties of [`KafkaHfAccessesPage`](src/main/java/cloud/hyperfluid/models/KafkaHfAccessesPage.java) |
+| `KafkaHfAccessResponse client.kafkaAccesses().createKafkaServiceAccess(UUID kafkaServiceId, CreateKafkaHfAccessRequest createKafkaHfAccessRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/accesses` | [`KafkaHfAccessResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfAccessResponse.java) |
+
+## Kafka clients
+
+[`client.kafkaClients()`](src/main/java/cloud/hyperfluid/api/KafkaClients.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `KafkaHfClientResponse client.kafkaClients().retrieve(UUID clientId)` | `GET /api/v1/kafka-clients/{client_id}` | [`KafkaHfClientResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfClientResponse.java) |
+| `void client.kafkaClients().delete(UUID clientId)` | `DELETE /api/v1/kafka-clients/{client_id}` | nothing |
+| `KafkaHfClientResponse client.kafkaClients().update(UUID clientId, UpdateKafkaHfClientRequest updateKafkaHfClientRequest)` | `PATCH /api/v1/kafka-clients/{client_id}` | [`KafkaHfClientResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfClientResponse.java) |
+| `KafkaClientConnectionInfo client.kafkaClients().retrieveConnectionInfo(UUID clientId)` | `GET /api/v1/kafka-clients/{client_id}/connection-info` | [`KafkaClientConnectionInfo`](src/main/java/cloud/hyperfluid/models/KafkaClientConnectionInfo.java) |
+| `KafkaClientsListKafkaServiceClientsPage client.kafkaClients().listKafkaServiceClients(UUID kafkaServiceId, [KafkaClientsListKafkaServiceClientsOptions options])` | `GET /api/v1/kafka-services/{kafka_service_id}/clients` | [page](src/main/java/cloud/hyperfluid/api/KafkaClientsListKafkaServiceClientsPage.java) of [`KafkaHfClientResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfClientResponse.java), with the properties of [`KafkaHfClientsPage`](src/main/java/cloud/hyperfluid/models/KafkaHfClientsPage.java) |
+| `KafkaHfClientResponse client.kafkaClients().createKafkaServiceClient(UUID kafkaServiceId, CreateKafkaHfClientRequest createKafkaHfClientRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/clients` | [`KafkaHfClientResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfClientResponse.java) |
+
+### Kafka clients secret
+
+[`client.kafkaClients().secret()`](src/main/java/cloud/hyperfluid/api/KafkaClientsSecret.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `KafkaHfClientSecretResponse client.kafkaClients().secret().reveal(UUID clientId)` | `POST /api/v1/kafka-clients/{client_id}/secret/reveal` | [`KafkaHfClientSecretResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfClientSecretResponse.java) |
+| `void client.kafkaClients().secret().rotate(UUID clientId)` | `POST /api/v1/kafka-clients/{client_id}/secret/rotate` | nothing |
+
+## Kafka consumer groups
+
+[`client.kafkaConsumerGroups()`](src/main/java/cloud/hyperfluid/api/KafkaConsumerGroups.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `KafkaConsumerGroupsListKafkaServiceConsumerGroupsPage client.kafkaConsumerGroups().listKafkaServiceConsumerGroups(UUID kafkaServiceId, [KafkaConsumerGroupsListKafkaServiceConsumerGroupsOptions options])` | `GET /api/v1/kafka-services/{kafka_service_id}/consumer-groups` | [page](src/main/java/cloud/hyperfluid/api/KafkaConsumerGroupsListKafkaServiceConsumerGroupsPage.java) of [`KafkaConsumerGroupSummary`](src/main/java/cloud/hyperfluid/models/KafkaConsumerGroupSummary.java), with the properties of [`KafkaConsumerGroupsPage`](src/main/java/cloud/hyperfluid/models/KafkaConsumerGroupsPage.java) |
+| `KafkaConsumerGroupDetail client.kafkaConsumerGroups().retrieveKafkaServiceConsumerGroup(UUID kafkaServiceId, String groupId)` | `GET /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}` | [`KafkaConsumerGroupDetail`](src/main/java/cloud/hyperfluid/models/KafkaConsumerGroupDetail.java) |
+| `void client.kafkaConsumerGroups().deleteKafkaServiceConsumerGroup(UUID kafkaServiceId, String groupId)` | `DELETE /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}` | nothing |
+| `ResetKafkaConsumerGroupOffsetsResponse client.kafkaConsumerGroups().offsetsResetKafkaServiceConsumerGroup(UUID kafkaServiceId, String groupId, ResetKafkaConsumerGroupOffsetsRequest resetKafkaConsumerGroupOffsetsRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/consumer-groups/{group_id}/offsets/reset` | [`ResetKafkaConsumerGroupOffsetsResponse`](src/main/java/cloud/hyperfluid/models/ResetKafkaConsumerGroupOffsetsResponse.java) |
+
+## Kafka messages
+
+[`client.kafkaMessages()`](src/main/java/cloud/hyperfluid/api/KafkaMessages.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `KafkaMessagesListKafkaServiceLiveTopicMessagesPage client.kafkaMessages().listKafkaServiceLiveTopicMessages(UUID kafkaServiceId, String topicName, KafkaReadFrom from, [KafkaMessagesListKafkaServiceLiveTopicMessagesOptions options])` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/messages` | [page](src/main/java/cloud/hyperfluid/api/KafkaMessagesListKafkaServiceLiveTopicMessagesPage.java) of [`KafkaMessage`](src/main/java/cloud/hyperfluid/models/KafkaMessage.java), with the properties of [`KafkaMessagesPage`](src/main/java/cloud/hyperfluid/models/KafkaMessagesPage.java) |
+| `ProduceKafkaMessageResponse client.kafkaMessages().createKafkaServiceLiveTopicMessage(UUID kafkaServiceId, String topicName, ProduceKafkaMessageRequest produceKafkaMessageRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/messages` | [`ProduceKafkaMessageResponse`](src/main/java/cloud/hyperfluid/models/ProduceKafkaMessageResponse.java) |
+
+## Kafka replication
+
+[`client.kafkaReplication()`](src/main/java/cloud/hyperfluid/api/KafkaReplication.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `KafkaHfReplicationResponse client.kafkaReplication().retrieve(UUID replicationId)` | `GET /api/v1/kafka-replications/{replication_id}` | [`KafkaHfReplicationResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfReplicationResponse.java) |
+| `void client.kafkaReplication().delete(UUID replicationId)` | `DELETE /api/v1/kafka-replications/{replication_id}` | nothing |
+| `KafkaHfReplicationResponse client.kafkaReplication().update(UUID replicationId, UpdateKafkaHfReplicationRequest updateKafkaHfReplicationRequest)` | `PATCH /api/v1/kafka-replications/{replication_id}` | [`KafkaHfReplicationResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfReplicationResponse.java) |
+| `KafkaReplicationListPage client.kafkaReplication().list(UUID orgId, UUID harborId, [KafkaReplicationListOptions options])` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-replications` | [page](src/main/java/cloud/hyperfluid/api/KafkaReplicationListPage.java) of [`KafkaHfReplicationResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfReplicationResponse.java), with the properties of [`KafkaHfReplicationsPage`](src/main/java/cloud/hyperfluid/models/KafkaHfReplicationsPage.java) |
+| `KafkaHfReplicationResponse client.kafkaReplication().create(UUID orgId, UUID harborId, CreateKafkaHfReplicationRequest createKafkaHfReplicationRequest)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-replications` | [`KafkaHfReplicationResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfReplicationResponse.java) |
+
+## Kafka schemas
+
+[`client.kafkaSchemas()`](src/main/java/cloud/hyperfluid/api/KafkaSchemas.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `KafkaTopicSchemasResponse client.kafkaSchemas().listKafkaServiceLiveTopicSchemas(UUID kafkaServiceId, String topicName)` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/schemas` | [`KafkaTopicSchemasResponse`](src/main/java/cloud/hyperfluid/models/KafkaTopicSchemasResponse.java) |
+
+### Kafka schemas schemas
+
+[`client.kafkaSchemas().schemas()`](src/main/java/cloud/hyperfluid/api/KafkaSchemasSchemas.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Kafka schemas schemas subjects
+
+[`client.kafkaSchemas().schemas().subjects()`](src/main/java/cloud/hyperfluid/api/KafkaSchemasSchemasSubjects.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `KafkaSchemaSubjectsResponse client.kafkaSchemas().schemas().subjects().list(UUID kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects` | [`KafkaSchemaSubjectsResponse`](src/main/java/cloud/hyperfluid/models/KafkaSchemaSubjectsResponse.java) |
+| `KafkaSchemaCompatibilityResponse client.kafkaSchemas().schemas().subjects().updateCompatibility(UUID kafkaServiceId, String subject, SetKafkaSchemaCompatibilityRequest setKafkaSchemaCompatibilityRequest)` | `PUT /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/compatibility` | [`KafkaSchemaCompatibilityResponse`](src/main/java/cloud/hyperfluid/models/KafkaSchemaCompatibilityResponse.java) |
+| `KafkaSchemaCompatibilityCheckResponse client.kafkaSchemas().schemas().subjects().checkKafkaCompatibility(UUID kafkaServiceId, String subject, CheckKafkaSchemaCompatibilityRequest checkKafkaSchemaCompatibilityRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/compatibility-check` | [`KafkaSchemaCompatibilityCheckResponse`](src/main/java/cloud/hyperfluid/models/KafkaSchemaCompatibilityCheckResponse.java) |
+| `KafkaSchemaVersionsResponse client.kafkaSchemas().schemas().subjects().listVersions(UUID kafkaServiceId, String subject)` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions` | [`KafkaSchemaVersionsResponse`](src/main/java/cloud/hyperfluid/models/KafkaSchemaVersionsResponse.java) |
+| `RegisterKafkaSchemaResponse client.kafkaSchemas().schemas().subjects().createVersion(UUID kafkaServiceId, String subject, RegisterKafkaSchemaRequest registerKafkaSchemaRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions` | [`RegisterKafkaSchemaResponse`](src/main/java/cloud/hyperfluid/models/RegisterKafkaSchemaResponse.java) |
+| `KafkaSchemaResponse client.kafkaSchemas().schemas().subjects().retrieveVersion(UUID kafkaServiceId, String subject, String version)` | `GET /api/v1/kafka-services/{kafka_service_id}/schemas/subjects/{subject}/versions/{version}` | [`KafkaSchemaResponse`](src/main/java/cloud/hyperfluid/models/KafkaSchemaResponse.java) |
+
 ## Kafka services
 
 [`client.kafkaServices()`](src/main/java/cloud/hyperfluid/api/KafkaServices.java)
@@ -1637,11 +1877,22 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `KafkaHfServiceResponse client.kafkaServices().retrieve(UUID kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}` | [`KafkaHfServiceResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfServiceResponse.java) |
 | `void client.kafkaServices().deleteKafkaHfService(UUID kafkaServiceId)` | `DELETE /api/v1/kafka-services/{kafka_service_id}` | nothing |
 | `KafkaHfServiceResponse client.kafkaServices().update(UUID kafkaServiceId, UpdateKafkaHfServiceRequest updateKafkaHfServiceRequest)` | `PATCH /api/v1/kafka-services/{kafka_service_id}` | [`KafkaHfServiceResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfServiceResponse.java) |
-| `BinaryResponse client.kafkaServices().retrieveLastBundle(UUID kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/last-bundle` | streamed bytes |
-| `KafkaMetadata client.kafkaServices().retrieveMetadata(UUID kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/metadata` | [`KafkaMetadata`](src/main/java/cloud/hyperfluid/models/KafkaMetadata.java) |
-| `List<KafkaHfServiceResponse> client.kafkaServices().list(UUID orgId, UUID harborId, [KafkaServicesListOptions options])` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServiceResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfServiceResponse.java) list |
+| `KafkaClusterCaResponse client.kafkaServices().retrieveClusterCa(UUID kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/cluster-ca` | [`KafkaClusterCaResponse`](src/main/java/cloud/hyperfluid/models/KafkaClusterCaResponse.java) |
+| `KafkaMetadata client.kafkaServices().retrieveMetadata(UUID kafkaServiceId)` (deprecated) | `GET /api/v1/kafka-services/{kafka_service_id}/metadata` | [`KafkaMetadata`](src/main/java/cloud/hyperfluid/models/KafkaMetadata.java) |
+| `KafkaNodePoolMigrationResponse client.kafkaServices().nodePoolMigration(UUID kafkaServiceId)` | `POST /api/v1/kafka-services/{kafka_service_id}/node-pool-migration` | [`KafkaNodePoolMigrationResponse`](src/main/java/cloud/hyperfluid/models/KafkaNodePoolMigrationResponse.java) |
+| `KafkaServicesListPage client.kafkaServices().list(UUID orgId, UUID harborId, [KafkaServicesListOptions options])` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [page](src/main/java/cloud/hyperfluid/api/KafkaServicesListPage.java) of [`KafkaHfServiceResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfServiceResponse.java), with the properties of [`KafkaHfServicesPage`](src/main/java/cloud/hyperfluid/models/KafkaHfServicesPage.java) |
 | `KafkaHfServiceResponse client.kafkaServices().create(UUID orgId, UUID harborId, CreateKafkaHfServiceRequest createKafkaHfServiceRequest)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services` | [`KafkaHfServiceResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfServiceResponse.java) |
 | `void client.kafkaServices().deleteKafkaHfServiceByHarbor(UUID orgId, UUID harborId, UUID kafkaServiceId)` | `DELETE /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services/{kafka_service_id}` | nothing |
+
+### Kafka services rebalance
+
+[`client.kafkaServices().rebalance()`](src/main/java/cloud/hyperfluid/api/KafkaServicesRebalance.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `KafkaRebalanceResponse client.kafkaServices().rebalance().retrieve(UUID kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/rebalance` | [`KafkaRebalanceResponse`](src/main/java/cloud/hyperfluid/models/KafkaRebalanceResponse.java) |
+| `KafkaRebalanceResponse client.kafkaServices().rebalance().create(UUID kafkaServiceId)` | `POST /api/v1/kafka-services/{kafka_service_id}/rebalance` | [`KafkaRebalanceResponse`](src/main/java/cloud/hyperfluid/models/KafkaRebalanceResponse.java) |
+| `KafkaRebalanceResponse client.kafkaServices().rebalance().approve(UUID kafkaServiceId, ApproveKafkaRebalanceRequest approveKafkaRebalanceRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/rebalance/approve` | [`KafkaRebalanceResponse`](src/main/java/cloud/hyperfluid/models/KafkaRebalanceResponse.java) |
 
 ## Kafka topics
 
@@ -1649,11 +1900,29 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `List<KafkaHfTopicResponse> client.kafkaTopics().listKafkaServiceTopics(UUID kafkaServiceId, [KafkaTopicsListKafkaServiceTopicsOptions options])` | `GET /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfTopicResponse.java) list |
-| `KafkaHfTopicResponse client.kafkaTopics().createKafkaServiceTopic(UUID kafkaServiceId, CreateKafkaHfTopicRequest createKafkaHfTopicRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfTopicResponse.java) |
-| `KafkaHfTopicResponse client.kafkaTopics().retrieveKafkaServiceTopic(UUID kafkaServiceId, UUID topicId)` | `GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfTopicResponse.java) |
-| `void client.kafkaTopics().deleteKafkaServiceTopic(UUID kafkaServiceId, UUID topicId)` | `DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | nothing |
-| `KafkaHfTopicResponse client.kafkaTopics().updateKafkaServiceTopic(UUID kafkaServiceId, UUID topicId, UpdateKafkaHfTopicRequest updateKafkaHfTopicRequest)` | `PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfTopicResponse.java) |
+| `KafkaBrokerOverview client.kafkaTopics().retrieveKafkaServiceBroker(UUID kafkaServiceId)` | `GET /api/v1/kafka-services/{kafka_service_id}/broker` | [`KafkaBrokerOverview`](src/main/java/cloud/hyperfluid/models/KafkaBrokerOverview.java) |
+
+### Kafka topics live topics
+
+[`client.kafkaTopics().liveTopics()`](src/main/java/cloud/hyperfluid/api/KafkaTopicsLiveTopics.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `KafkaTopicsLiveTopicsListPage client.kafkaTopics().liveTopics().list(UUID kafkaServiceId, [KafkaTopicsLiveTopicsListOptions options])` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics` | [page](src/main/java/cloud/hyperfluid/api/KafkaTopicsLiveTopicsListPage.java) of [`KafkaLiveTopic`](src/main/java/cloud/hyperfluid/models/KafkaLiveTopic.java), with the properties of [`KafkaLiveTopicsPage`](src/main/java/cloud/hyperfluid/models/KafkaLiveTopicsPage.java) |
+| `KafkaHfTopicResponse client.kafkaTopics().liveTopics().adopt(UUID kafkaServiceId, String topicName)` | `POST /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/adopt` | [`KafkaHfTopicResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfTopicResponse.java) |
+| `KafkaTopicConfigsResponse client.kafkaTopics().liveTopics().listConfigs(UUID kafkaServiceId, String topicName)` | `GET /api/v1/kafka-services/{kafka_service_id}/live-topics/{topic_name}/configs` | [`KafkaTopicConfigsResponse`](src/main/java/cloud/hyperfluid/models/KafkaTopicConfigsResponse.java) |
+
+### Kafka topics topics
+
+[`client.kafkaTopics().topics()`](src/main/java/cloud/hyperfluid/api/KafkaTopicsTopics.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `List<KafkaHfTopicResponse> client.kafkaTopics().topics().list(UUID kafkaServiceId, [KafkaTopicsTopicsListOptions options])` | `GET /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfTopicResponse.java) list |
+| `KafkaHfTopicResponse client.kafkaTopics().topics().create(UUID kafkaServiceId, CreateKafkaHfTopicRequest createKafkaHfTopicRequest)` | `POST /api/v1/kafka-services/{kafka_service_id}/topics` | [`KafkaHfTopicResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfTopicResponse.java) |
+| `KafkaHfTopicResponse client.kafkaTopics().topics().retrieve(UUID kafkaServiceId, UUID topicId)` | `GET /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfTopicResponse.java) |
+| `void client.kafkaTopics().topics().delete(UUID kafkaServiceId, UUID topicId)` | `DELETE /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | nothing |
+| `KafkaHfTopicResponse client.kafkaTopics().topics().update(UUID kafkaServiceId, UUID topicId, UpdateKafkaHfTopicRequest updateKafkaHfTopicRequest)` | `PATCH /api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}` | [`KafkaHfTopicResponse`](src/main/java/cloud/hyperfluid/models/KafkaHfTopicResponse.java) |
 
 ## List identity providers
 
@@ -1755,7 +2024,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `List<ManagedPostgresqlResponse> client.managedPostgreSqLs().harbors().managedPostgresqls().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](src/main/java/cloud/hyperfluid/models/ManagedPostgresqlResponse.java) list |
+| `List<ManagedPostgresqlResponse> client.managedPostgreSqLs().harbors().managedPostgresqls().list(UUID organizationId, UUID harborId, [ManagedPostgreSqLsHarborsManagedPostgresqlsListOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](src/main/java/cloud/hyperfluid/models/ManagedPostgresqlResponse.java) list |
 | `ManagedPostgresqlResponse client.managedPostgreSqLs().harbors().managedPostgresqls().createCrd(UUID organizationId, UUID harborId, CreateManagedPostgresqlCrdRequestBody createManagedPostgresqlCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](src/main/java/cloud/hyperfluid/models/ManagedPostgresqlResponse.java) |
 
 ### Managed postgre sq ls managed postgresqls
@@ -1812,6 +2081,18 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage client.managedPostgresqlBackups().listOrganizationManagedPostgresqlBackups(UUID organizationId, UUID managedPostgresqlId, [ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions options])` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups` | [page](src/main/java/cloud/hyperfluid/api/ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage.java) of [`ManagedPostgresqlBackupResponse`](src/main/java/cloud/hyperfluid/models/ManagedPostgresqlBackupResponse.java), with the properties of [`ManagedPostgresqlBackupsPage`](src/main/java/cloud/hyperfluid/models/ManagedPostgresqlBackupsPage.java) |
 | `ManagedPostgresqlBackupResponse client.managedPostgresqlBackups().createCrd(UUID organizationId, UUID managedPostgresqlId, CreateManagedPostgresqlBackupCrdRequestBody createManagedPostgresqlBackupCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd` | [`ManagedPostgresqlBackupResponse`](src/main/java/cloud/hyperfluid/models/ManagedPostgresqlBackupResponse.java) |
 
+## Managed postgresql identity login
+
+[`client.managedPostgresqlIdentityLogin()`](src/main/java/cloud/hyperfluid/api/ManagedPostgresqlIdentityLogin.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `IdentityLoginInfo client.managedPostgresqlIdentityLogin().retrieveOrganizationManagedPostgresqlIdentityLogin(UUID organizationId, UUID instanceId)` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login` | [`IdentityLoginInfo`](src/main/java/cloud/hyperfluid/models/IdentityLoginInfo.java) |
+| `IdentityLoginInfo client.managedPostgresqlIdentityLogin().updateOrganizationManagedPostgresqlIdentityLoginEnrollment(UUID organizationId, UUID instanceId, EnrollIdentityLoginRequest enrollIdentityLoginRequest)` | `PUT /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/enrollment` | [`IdentityLoginInfo`](src/main/java/cloud/hyperfluid/models/IdentityLoginInfo.java) |
+| `void client.managedPostgresqlIdentityLogin().deleteOrganizationManagedPostgresqlIdentityLoginEnrollment(UUID organizationId, UUID instanceId)` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/enrollment` | nothing |
+| `IdentityLoginInfo client.managedPostgresqlIdentityLogin().updateOrganizationManagedPostgresqlIdentityLoginPassword(UUID organizationId, UUID instanceId, IssueTemporaryPasswordRequest issueTemporaryPasswordRequest)` | `PUT /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/password` | [`IdentityLoginInfo`](src/main/java/cloud/hyperfluid/models/IdentityLoginInfo.java) |
+| `void client.managedPostgresqlIdentityLogin().revokeManagedPostgresqlTemporaryPassword(UUID organizationId, UUID instanceId, [ManagedPostgresqlIdentityLoginRevokeManagedPostgresqlTemporaryPasswordOptions options])` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/identity-login/password` | nothing |
+
 ## Managed postgresql imports
 
 [`client.managedPostgresqlImports()`](src/main/java/cloud/hyperfluid/api/ManagedPostgresqlImports.java)
@@ -1864,6 +2145,9 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 
 | Method | Request | Returns |
 | --- | --- | --- |
+| `ResourceLogsResponse client.monitoring().listFlinkDeploymentLogs(UUID deploymentId, [MonitoringListFlinkDeploymentLogsOptions options])` | `GET /api/v1/flink-deployments/{deployment_id}/logs` | [`ResourceLogsResponse`](src/main/java/cloud/hyperfluid/models/ResourceLogsResponse.java) |
+| `ResourceMetricsResponse client.monitoring().listFlinkDeploymentMetrics(UUID deploymentId, [MonitoringListFlinkDeploymentMetricsOptions options])` | `GET /api/v1/flink-deployments/{deployment_id}/metrics` | [`ResourceMetricsResponse`](src/main/java/cloud/hyperfluid/models/ResourceMetricsResponse.java) |
+| `ResourceMetricsResponse client.monitoring().listKafkaReplicationMetrics(UUID replicationId, [MonitoringListKafkaReplicationMetricsOptions options])` | `GET /api/v1/kafka-replications/{replication_id}/metrics` | [`ResourceMetricsResponse`](src/main/java/cloud/hyperfluid/models/ResourceMetricsResponse.java) |
 | `ResourceMetricsResponse client.monitoring().listAiAgentMetrics(UUID organizationId, UUID agentId, [MonitoringListAiAgentMetricsOptions options])` | `GET /api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics` | [`ResourceMetricsResponse`](src/main/java/cloud/hyperfluid/models/ResourceMetricsResponse.java) |
 | `ResourceLogsResponse client.monitoring().listAirflowLogs(UUID organizationId, UUID instanceId, [MonitoringListAirflowLogsOptions options])` | `GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs` | [`ResourceLogsResponse`](src/main/java/cloud/hyperfluid/models/ResourceLogsResponse.java) |
 | `ResourceLogsResponse client.monitoring().listLogs(UUID organizationId, [MonitoringListLogsOptions options])` | `GET /api/v1/organizations/{organization_id}/monitoring/logs` | [`ResourceLogsResponse`](src/main/java/cloud/hyperfluid/models/ResourceLogsResponse.java) |
@@ -2018,7 +2302,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `List<NextflowResponse> client.nextflow().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows` | [`NextflowResponse`](src/main/java/cloud/hyperfluid/models/NextflowResponse.java) list |
+| `List<NextflowResponse> client.nextflow().list(UUID organizationId, UUID harborId, [NextflowListOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows` | [`NextflowResponse`](src/main/java/cloud/hyperfluid/models/NextflowResponse.java) list |
 | `NextflowResponse client.nextflow().createCrd(UUID organizationId, UUID harborId, CreateNextflowCrdRequestBody createNextflowCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/crd` | [`NextflowResponse`](src/main/java/cloud/hyperfluid/models/NextflowResponse.java) |
 | `NextflowDefaultsResponse client.nextflow().listDefaults(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/defaults` | [`NextflowDefaultsResponse`](src/main/java/cloud/hyperfluid/models/NextflowDefaultsResponse.java) |
 | `NextflowResponse client.nextflow().retrieve(UUID organizationId, UUID nextflowId)` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}` | [`NextflowResponse`](src/main/java/cloud/hyperfluid/models/NextflowResponse.java) |
@@ -2231,6 +2515,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `void client.pipelines().update(UUID organizationId, UUID pipelineId, UpdatePipelineRequest updatePipelineRequest)` | `PATCH /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | nothing |
 | `PipelineEditableConfig client.pipelines().retrieveConfig(UUID organizationId, UUID pipelineId)` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config` | [`PipelineEditableConfig`](src/main/java/cloud/hyperfluid/models/PipelineEditableConfig.java) |
 | `void client.pipelines().updateConfig(UUID organizationId, UUID pipelineId, UpdatePipelineConfigRequest updatePipelineConfigRequest)` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config` | nothing |
+| `void client.pipelines().updateEgress(UUID organizationId, UUID pipelineId, SetPipelineEgressRequest setPipelineEgressRequest)` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/egress` | nothing |
 | `void client.pipelines().updateOffPeak(UUID organizationId, UUID pipelineId, SetPipelineOffPeakRequest setPipelineOffPeakRequest)` | `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak` | nothing |
 | `RefreshCredentialsSummary client.pipelines().refreshCredentials(UUID organizationId, UUID pipelineId)` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials` | [`RefreshCredentialsSummary`](src/main/java/cloud/hyperfluid/models/RefreshCredentialsSummary.java) |
 | `String client.pipelines().countPipelineRefs(UUID organizationId, UUID pipelineId, [PipelinesCountPipelineRefsOptions options])` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refs` | text |
@@ -2285,7 +2570,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `DataContainerOverview client.postgresqlCreatePostgresqlDataContainer().createPostgresqlDataContainer(CreatePostgresqlDataContainerRequestBody createPostgresqlDataContainerRequestBody)` | `POST /api/v1/data-containers/postgresql` | [`DataContainerOverview`](src/main/java/cloud/hyperfluid/models/DataContainerOverview.java) |
+| `DataContainerOverview client.postgresqlCreatePostgresqlDataContainer().createPostgresqlDataContainer(CreatePostgresqlDataContainerRequestBody createPostgresqlDataContainerRequestBody)` (deprecated) | `POST /api/v1/data-containers/postgresql` | [`DataContainerOverview`](src/main/java/cloud/hyperfluid/models/DataContainerOverview.java) |
 
 ## Postgresql get postgresql data container
 
@@ -2468,6 +2753,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `RegistryProxiesResponse client.registryViews().proxies().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies` | [`RegistryProxiesResponse`](src/main/java/cloud/hyperfluid/models/RegistryProxiesResponse.java) |
 | `RegistryProxyResponse client.registryViews().proxies().create(UUID organizationId, UUID harborId, CreateRegistryProxyRequestBody createRegistryProxyRequestBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies` | [`RegistryProxyResponse`](src/main/java/cloud/hyperfluid/models/RegistryProxyResponse.java) |
 | `void client.registryViews().proxies().delete(UUID organizationId, UUID harborId, String upstream)` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}` | nothing |
+| `RegistryProxyResponse client.registryViews().proxies().update(UUID organizationId, UUID harborId, String upstream, PatchRegistryProxyRequestBody patchRegistryProxyRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}` | [`RegistryProxyResponse`](src/main/java/cloud/hyperfluid/models/RegistryProxyResponse.java) |
 | `RegistryProxyImagesResponse client.registryViews().proxies().listImages(UUID organizationId, UUID harborId, String upstream)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}/images` | [`RegistryProxyImagesResponse`](src/main/java/cloud/hyperfluid/models/RegistryProxyImagesResponse.java) |
 
 ## Resend invitation
@@ -2575,6 +2861,15 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | --- | --- | --- |
 | `OrgSecurityPoliciesResponse client.securityPolicies().list(UUID organizationId)` | `GET /api/v1/orgs/{organization_id}/security-policies` | [`OrgSecurityPoliciesResponse`](src/main/java/cloud/hyperfluid/models/OrgSecurityPoliciesResponse.java) |
 
+### Security policies inference rules
+
+[`client.securityPolicies().inferenceRules()`](src/main/java/cloud/hyperfluid/api/SecurityPoliciesInferenceRules.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `InferenceRulesView client.securityPolicies().inferenceRules().retrieve(UUID organizationId)` | `GET /api/v1/orgs/{organization_id}/security-policies/inference-rules` | [`InferenceRulesView`](src/main/java/cloud/hyperfluid/models/InferenceRulesView.java) |
+| `InferenceRulesView client.securityPolicies().inferenceRules().update(UUID organizationId, SetInferenceRulesBody setInferenceRulesBody)` | `PUT /api/v1/orgs/{organization_id}/security-policies/inference-rules` | [`InferenceRulesView`](src/main/java/cloud/hyperfluid/models/InferenceRulesView.java) |
+
 ## Service accounts
 
 [`client.serviceAccounts()`](src/main/java/cloud/hyperfluid/api/ServiceAccounts.java)
@@ -2646,6 +2941,20 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `List<SharedModelResponse> client.sharedModels().list()` | `GET /api/v1/shared-models` | [`SharedModelResponse`](src/main/java/cloud/hyperfluid/models/SharedModelResponse.java) list |
 | `SharedModelResponse client.sharedModels().retrieve(String name)` | `GET /api/v1/shared-models/{name}` | [`SharedModelResponse`](src/main/java/cloud/hyperfluid/models/SharedModelResponse.java) |
 
+## Stream connectors
+
+[`client.streamConnectors()`](src/main/java/cloud/hyperfluid/api/StreamConnectors.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `StreamConnectorsListPage client.streamConnectors().list(UUID orgId, UUID harborId, [StreamConnectorsListOptions options])` | `GET /api/v1/organizations/{org_id}/harbors/{harbor_id}/stream-connectors` | [page](src/main/java/cloud/hyperfluid/api/StreamConnectorsListPage.java) of [`StreamConnectorResponse`](src/main/java/cloud/hyperfluid/models/StreamConnectorResponse.java), with the properties of [`StreamConnectorsPage`](src/main/java/cloud/hyperfluid/models/StreamConnectorsPage.java) |
+| `StreamConnectorResponse client.streamConnectors().create(UUID orgId, UUID harborId, CreateStreamConnectorRequest createStreamConnectorRequest)` | `POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/stream-connectors` | [`StreamConnectorResponse`](src/main/java/cloud/hyperfluid/models/StreamConnectorResponse.java) |
+| `List<StreamConnectorKindResponse> client.streamConnectors().listCatalog(UUID orgId)` | `GET /api/v1/organizations/{org_id}/stream-connectors/catalog` | [`StreamConnectorKindResponse`](src/main/java/cloud/hyperfluid/models/StreamConnectorKindResponse.java) list |
+| `StreamConnectorResponse client.streamConnectors().retrieve(UUID connectorId)` | `GET /api/v1/stream-connectors/{connector_id}` | [`StreamConnectorResponse`](src/main/java/cloud/hyperfluid/models/StreamConnectorResponse.java) |
+| `void client.streamConnectors().delete(UUID connectorId)` | `DELETE /api/v1/stream-connectors/{connector_id}` | nothing |
+| `StreamConnectorResponse client.streamConnectors().update(UUID connectorId, UpdateStreamConnectorRequest updateStreamConnectorRequest)` | `PATCH /api/v1/stream-connectors/{connector_id}` | [`StreamConnectorResponse`](src/main/java/cloud/hyperfluid/models/StreamConnectorResponse.java) |
+| `StreamConnectorResponse client.streamConnectors().createAction(UUID connectorId, StreamConnectorActionRequest streamConnectorActionRequest)` | `POST /api/v1/stream-connectors/{connector_id}/actions` | [`StreamConnectorResponse`](src/main/java/cloud/hyperfluid/models/StreamConnectorResponse.java) |
+
 ## Super catalog exposure handlers
 
 [`client.superCatalogExposureHandlers()`](src/main/java/cloud/hyperfluid/api/SuperCatalogExposureHandlers.java)
@@ -2664,6 +2973,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `List<DataDockCatalogInfo> client.superCatalogHandlers().listDataDockCatalogs(UUID dataDockId)` | `GET /api/v1/data-docks/{data_dock_id}/catalogs` | [`DataDockCatalogInfo`](src/main/java/cloud/hyperfluid/models/DataDockCatalogInfo.java) list |
 | `CreateDataDockCatalogResponse client.superCatalogHandlers().createDataDockCatalog(UUID dataDockId, CreateDataDockCatalogRequest createDataDockCatalogRequest)` | `POST /api/v1/data-docks/{data_dock_id}/catalogs` | [`CreateDataDockCatalogResponse`](src/main/java/cloud/hyperfluid/models/CreateDataDockCatalogResponse.java) |
 | `void client.superCatalogHandlers().deleteDataDockCatalog(UUID dataDockId, String catalogName)` | `DELETE /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | nothing |
+| `DataDockCatalogInfo client.superCatalogHandlers().updateDataDockCatalog(UUID dataDockId, String catalogName, PatchDataDockCatalogRequest patchDataDockCatalogRequest)` | `PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | [`DataDockCatalogInfo`](src/main/java/cloud/hyperfluid/models/DataDockCatalogInfo.java) |
 
 ## Super data access handlers
 
@@ -2748,6 +3058,16 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `void client.tableClassifications().delete(UUID organizationId, UUID classificationId)` | `DELETE /api/v1/orgs/{organization_id}/table-classifications/{classification_id}` | nothing |
 | `TableClassificationResponse client.tableClassifications().update(UUID organizationId, UUID classificationId, UpdateTableClassificationBody updateTableClassificationBody)` | `PATCH /api/v1/orgs/{organization_id}/table-classifications/{classification_id}` | [`TableClassificationResponse`](src/main/java/cloud/hyperfluid/models/TableClassificationResponse.java) |
 
+## Tags
+
+[`client.tags()`](src/main/java/cloud/hyperfluid/api/Tags.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `OrgTagsResponse client.tags().list(UUID organizationId, [TagsListOptions options])` | `GET /api/v1/organizations/{organization_id}/tags` | [`OrgTagsResponse`](src/main/java/cloud/hyperfluid/models/OrgTagsResponse.java) |
+| `TagsListResourcesPage client.tags().listResources(UUID organizationId, [TagsListResourcesOptions options])` | `GET /api/v1/organizations/{organization_id}/tags/resources` | [page](src/main/java/cloud/hyperfluid/api/TagsListResourcesPage.java) of [`TaggedResource`](src/main/java/cloud/hyperfluid/models/TaggedResource.java), with the properties of [`TaggedResourcesResponse`](src/main/java/cloud/hyperfluid/models/TaggedResourcesResponse.java) |
+| `TagRewriteResponse client.tags().rewrite(UUID organizationId, TagRewriteRequest tagRewriteRequest)` | `POST /api/v1/organizations/{organization_id}/tags/rewrite` | [`TagRewriteResponse`](src/main/java/cloud/hyperfluid/models/TagRewriteResponse.java) |
+
 ## Terraform registry
 
 [`client.terraformRegistry()`](src/main/java/cloud/hyperfluid/api/TerraformRegistry.java)
@@ -2779,6 +3099,31 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | --- | --- | --- |
 | `List<ModelUsageTimePoint> client.tokenUsage().timeseries().listByModel(UUID organizationId, [TokenUsageTimeseriesListByModelOptions options])` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model` | [`ModelUsageTimePoint`](src/main/java/cloud/hyperfluid/models/ModelUsageTimePoint.java) list |
 | `List<PrincipalUsageTimePoint> client.tokenUsage().timeseries().listByPrincipal(UUID organizationId, [TokenUsageTimeseriesListByPrincipalOptions options])` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal` | [`PrincipalUsageTimePoint`](src/main/java/cloud/hyperfluid/models/PrincipalUsageTimePoint.java) list |
+
+## Tool servers
+
+[`client.toolServers()`](src/main/java/cloud/hyperfluid/api/ToolServers.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `McpUsageView client.toolServers().retrieveOrganizationMcpGatewayUsage(UUID organizationId, [ToolServersRetrieveOrganizationMcpGatewayUsageOptions options])` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/usage` | [`McpUsageView`](src/main/java/cloud/hyperfluid/models/McpUsageView.java) |
+
+### Tool servers servers
+
+[`client.toolServers().servers()`](src/main/java/cloud/hyperfluid/api/ToolServersServers.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `McpServersView client.toolServers().servers().list(UUID organizationId)` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers` | [`McpServersView`](src/main/java/cloud/hyperfluid/models/McpServersView.java) |
+| `McpServerDetail client.toolServers().servers().enableMcp(UUID organizationId, EnableMcpServerBody enableMcpServerBody)` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers` | [`McpServerDetail`](src/main/java/cloud/hyperfluid/models/McpServerDetail.java) |
+| `McpServerDetail client.toolServers().servers().retrieve(UUID organizationId, String name)` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | [`McpServerDetail`](src/main/java/cloud/hyperfluid/models/McpServerDetail.java) |
+| `McpServerDetail client.toolServers().servers().update(UUID organizationId, String name, UpdateMcpServerBody updateMcpServerBody)` | `PUT /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | [`McpServerDetail`](src/main/java/cloud/hyperfluid/models/McpServerDetail.java) |
+| `void client.toolServers().servers().delete(UUID organizationId, String name)` | `DELETE /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}` | nothing |
+| `ToolServersServersListCallsPage client.toolServers().servers().listCalls(UUID organizationId, String name, [ToolServersServersListCallsOptions options])` | `GET /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/calls` | [page](src/main/java/cloud/hyperfluid/api/ToolServersServersListCallsPage.java) of [`McpServerCall`](src/main/java/cloud/hyperfluid/models/McpServerCall.java), with the properties of [`McpServerCallsView`](src/main/java/cloud/hyperfluid/models/McpServerCallsView.java) |
+| `McpServerDetail client.toolServers().servers().updateCredential(UUID organizationId, String name, SetMcpCredentialBody setMcpCredentialBody)` | `PUT /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/credential` | [`McpServerDetail`](src/main/java/cloud/hyperfluid/models/McpServerDetail.java) |
+| `McpServerDetail client.toolServers().servers().deleteCredential(UUID organizationId, String name)` | `DELETE /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/credential` | [`McpServerDetail`](src/main/java/cloud/hyperfluid/models/McpServerDetail.java) |
+| `McpServerDetail client.toolServers().servers().resume(UUID organizationId, String name)` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/resume` | [`McpServerDetail`](src/main/java/cloud/hyperfluid/models/McpServerDetail.java) |
+| `McpServerDetail client.toolServers().servers().suspend(UUID organizationId, String name)` | `POST /api/v1/organizations/{organization_id}/mcp-gateway/servers/{name}/suspend` | [`McpServerDetail`](src/main/java/cloud/hyperfluid/models/McpServerDetail.java) |
 
 ## Trino connectors
 
@@ -2909,6 +3254,16 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `ListMyVirtualDesktopsResponse client.virtualDesktops().list(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops` | [`ListMyVirtualDesktopsResponse`](src/main/java/cloud/hyperfluid/models/ListMyVirtualDesktopsResponse.java) |
 | `OpenVirtualDesktopBluewarpSessionResponse client.virtualDesktops().createOrganizationVirtualMachineBluewarpSession(UUID organizationId, UUID instanceId, OpenVirtualDesktopBluewarpSessionBody openVirtualDesktopBluewarpSessionBody)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions` | [`OpenVirtualDesktopBluewarpSessionResponse`](src/main/java/cloud/hyperfluid/models/OpenVirtualDesktopBluewarpSessionResponse.java) |
 | `RenewVirtualDesktopBluewarpSessionResponse client.virtualDesktops().renewOrganizationVirtualMachineBluewarpSession(UUID organizationId, UUID instanceId, UUID sessionId)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions/{session_id}/renew` | [`RenewVirtualDesktopBluewarpSessionResponse`](src/main/java/cloud/hyperfluid/models/RenewVirtualDesktopBluewarpSessionResponse.java) |
+| `VirtualMachineDesktopResponse client.virtualDesktops().updateOrganizationVirtualMachineDesktopChannels(UUID organizationId, UUID instanceId, OptOutOfDesktopChannelsBody optOutOfDesktopChannelsBody)` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop/channels` | [`VirtualMachineDesktopResponse`](src/main/java/cloud/hyperfluid/models/VirtualMachineDesktopResponse.java) |
+
+### Virtual desktops channel rules
+
+[`client.virtualDesktops().channelRules()`](src/main/java/cloud/hyperfluid/api/VirtualDesktopsChannelRules.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `VirtualDesktopChannelRulesResponse client.virtualDesktops().channelRules().list(UUID organizationId)` | `GET /api/v1/orgs/{organization_id}/virtual-desktops/channel-rules` | [`VirtualDesktopChannelRulesResponse`](src/main/java/cloud/hyperfluid/models/VirtualDesktopChannelRulesResponse.java) |
+| `VirtualDesktopChannelRulesResponse client.virtualDesktops().channelRules().update(UUID organizationId, PutVirtualDesktopChannelRulesBody putVirtualDesktopChannelRulesBody)` | `PUT /api/v1/orgs/{organization_id}/virtual-desktops/channel-rules` | [`VirtualDesktopChannelRulesResponse`](src/main/java/cloud/hyperfluid/models/VirtualDesktopChannelRulesResponse.java) |
 
 ## Virtual machine users
 
@@ -2920,6 +3275,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `VirtualMachineUserResponse client.virtualMachineUsers().createCrd(UUID organizationId, UUID vmId, CreateVirtualMachineUserCrdRequestBody createVirtualMachineUserCrdRequestBody)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/crd` | [`VirtualMachineUserResponse`](src/main/java/cloud/hyperfluid/models/VirtualMachineUserResponse.java) |
 | `TagOptions client.virtualMachineUsers().listOrganizationVirtualMachineUsersTags(UUID organizationId, UUID vmId)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags` | [`TagOptions`](src/main/java/cloud/hyperfluid/models/TagOptions.java) |
 | `VirtualMachineUserResponse client.virtualMachineUsers().retrieveOrganizationVirtualMachineUser(UUID organizationId, UUID vmId, UUID userId)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](src/main/java/cloud/hyperfluid/models/VirtualMachineUserResponse.java) |
+| `VirtualMachineUserResponse client.virtualMachineUsers().updateOrganizationVirtualMachineUser(UUID organizationId, UUID vmId, UUID userId, PatchVirtualMachineUserRequestBody patchVirtualMachineUserRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](src/main/java/cloud/hyperfluid/models/VirtualMachineUserResponse.java) |
 | `void client.virtualMachineUsers().deleteOrganizationVirtualMachineUserCrd(UUID organizationId, UUID vmId, UUID userId)` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd` | nothing |
 
 ## Virtual machines
@@ -3030,6 +3386,16 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | --- | --- | --- |
 | `OrgWorkloadScanSettingsResponse client.workloadSecurity().settings().list(UUID organizationId)` | `GET /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/main/java/cloud/hyperfluid/models/OrgWorkloadScanSettingsResponse.java) |
 | `OrgWorkloadScanSettingsResponse client.workloadSecurity().settings().update(UUID organizationId, SetOrgSettingsBody setOrgSettingsBody)` | `PUT /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/main/java/cloud/hyperfluid/models/OrgWorkloadScanSettingsResponse.java) |
+
+### Workload security vulnerabilities
+
+[`client.workloadSecurity().vulnerabilities()`](src/main/java/cloud/hyperfluid/api/WorkloadSecurityVulnerabilities.java)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `VulnerabilityExport client.workloadSecurity().vulnerabilities().exportHarborVulnerabilities(UUID organizationId, UUID harborId, [WorkloadSecurityVulnerabilitiesExportHarborVulnerabilitiesOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](src/main/java/cloud/hyperfluid/models/VulnerabilityExport.java) |
+| `VulnerabilityExport client.workloadSecurity().vulnerabilities().exportSelectedVulnerabilities(UUID organizationId, UUID harborId, VulnerabilityExportRequest vulnerabilityExportRequest)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](src/main/java/cloud/hyperfluid/models/VulnerabilityExport.java) |
+| `VulnerabilityExport client.workloadSecurity().vulnerabilities().exportOrgVulnerabilities(UUID organizationId, [WorkloadSecurityVulnerabilitiesExportOrgVulnerabilitiesOptions options])` | `GET /api/v1/organizations/{organization_id}/workload-security/vulnerabilities/export` | [`VulnerabilityExport`](src/main/java/cloud/hyperfluid/models/VulnerabilityExport.java) |
 
 ### Workload security workloads
 

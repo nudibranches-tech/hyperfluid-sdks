@@ -20,10 +20,10 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A dashboard-level filter (issue #2948). Its value is substituted into widget SQL wherever <code>
- * {{name}}</code> appears; substitution happens client-side with typed escaping, and Bifrost's
- * SELECT-only validator is the security backstop (a value that tries to inject non-SELECT is
- * rejected at execution).
+ * A dashboard-level filter. Its value is substituted into widget SQL wherever <code>{{name}}</code>
+ * appears; substitution happens client-side with typed escaping, and Bifrost's SELECT-only
+ * validator is the security backstop (a value that tries to inject non-SELECT is rejected at
+ * execution).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

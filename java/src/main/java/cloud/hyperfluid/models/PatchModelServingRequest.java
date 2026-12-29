@@ -68,11 +68,7 @@ public final class PatchModelServingRequest {
     }
 
     /**
-     * Start (<code>true</code>) or stop (<code>false</code>) the workload (#3712).
-     *
-     * <p>Stopping releases the GPUs and keeps the resource listed, inspectable and deletable.
-     * Starting re-runs the FULL admission preflight — a workload the platform stopped for going
-     * over budget cannot be started back into that state by flipping a flag.
+     * Start (<code>true</code>) or stop (<code>false</code>) the workload.
      *
      * @return the value, empty when unset or null
      */
@@ -148,11 +144,7 @@ public final class PatchModelServingRequest {
         private Builder() {}
 
         /**
-         * Start (<code>true</code>) or stop (<code>false</code>) the workload (#3712).
-         *
-         * <p>Stopping releases the GPUs and keeps the resource listed, inspectable and deletable.
-         * Starting re-runs the FULL admission preflight — a workload the platform stopped for going
-         * over budget cannot be started back into that state by flipping a flag.
+         * Start (<code>true</code>) or stop (<code>false</code>) the workload.
          *
          * @param enabled the value, null to send an explicit {@code null}
          * @return this builder

@@ -23,8 +23,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Audit payload of the platform uplink (ADR-0071). Rows carry no organization and the nil <code>
- * oauth_id</code>: the actor is here.
+ * Audit payload of the platform uplink. Rows carry no organization and the nil <code>oauth_id
+ * </code>: the actor is here.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -310,7 +310,7 @@ public final class PlatformUplinkEventLog {
     }
 
     /**
-     * <code>UplinkFailure::as_str()</code>.
+     * Why the link failed.
      *
      * @return the value, empty when unset or null
      */
@@ -673,7 +673,7 @@ public final class PlatformUplinkEventLog {
         }
 
         /**
-         * <code>UplinkFailure::as_str()</code>.
+         * Why the link failed.
          *
          * @param reason the value, null to send an explicit {@code null}
          * @return this builder

@@ -20,10 +20,9 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Managed agent-mail availability (ADR-0027 / PRD-006). Contract with the console wizard — keep
- * this exact shape: <code>enabled</code> is always present, <code>domain</code> is the platform
- * mail domain (e.g. <code>"agents.acme-cloud.eu"</code>) and <code>null</code> when managed mail is
- * disabled.
+ * Managed agent-mail availability. Contract with the console wizard — keep this exact shape: <code>
+ * enabled</code> is always present, <code>domain</code> is the platform mail domain (e.g. <code>
+ * "agents.acme-cloud.eu"</code>) and <code>null</code> when managed mail is disabled.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

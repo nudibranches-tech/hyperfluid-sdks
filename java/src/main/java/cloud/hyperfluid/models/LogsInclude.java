@@ -10,10 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Which parts of a logs answer the caller wants computed (ADR-0064 §4.1). <code>all</code>
- * (default) is the historical behaviour: entries, sources and histogram in one answer. <code>
- * entries</code> sends one query, <code>facets</code> sends the two facet queries and never the
- * entries query.
+ * Which parts of a logs answer the caller wants computed.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

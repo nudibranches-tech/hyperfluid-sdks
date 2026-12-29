@@ -240,8 +240,8 @@ public final class InstructionEntry {
     }
 
     /**
-     * The kept instruction (W4-E1); absent for one given before instructions were kept, or for a
-     * run started without one.
+     * The kept instruction; absent for one given before instructions were kept, or for a run
+     * started without one.
      *
      * @return the value, empty when unset or null
      */
@@ -577,8 +577,8 @@ public final class InstructionEntry {
         }
 
         /**
-         * The kept instruction (W4-E1); absent for one given before instructions were kept, or for
-         * a run started without one.
+         * The kept instruction; absent for one given before instructions were kept, or for a run
+         * started without one.
          *
          * @param id the value, null to send an explicit {@code null}
          * @return this builder

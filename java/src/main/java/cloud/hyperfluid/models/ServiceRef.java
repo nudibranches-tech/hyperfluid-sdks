@@ -98,7 +98,7 @@ public final class ServiceRef {
      * Immutable UID of the endpoint object this link was authorised for. The console stamps it for
      * an <code>HfVirtualMachine</code> or <code>DevWorkstation</code> endpoint, so a later object
      * that reuses the name never inherits the link (<code>EndpointReplaced</code>). Absent on a
-     * link created by hand: the operator then pins the UID it first resolves in <code>
+     * link created by hand: the platform then pins the UID it first resolves in <code>
      * status.resolved*Uid</code>.
      *
      * @return the value, empty when unset or null
@@ -195,7 +195,7 @@ public final class ServiceRef {
          * Immutable UID of the endpoint object this link was authorised for. The console stamps it
          * for an <code>HfVirtualMachine</code> or <code>DevWorkstation</code> endpoint, so a later
          * object that reuses the name never inherits the link (<code>EndpointReplaced</code>).
-         * Absent on a link created by hand: the operator then pins the UID it first resolves in
+         * Absent on a link created by hand: the platform then pins the UID it first resolves in
          * <code>status.resolved*Uid</code>.
          *
          * @param uid the value, null to send an explicit {@code null}

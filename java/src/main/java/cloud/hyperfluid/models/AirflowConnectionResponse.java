@@ -210,11 +210,6 @@ public final class AirflowConnectionResponse {
      * Name of the <code>HFBucket</code> a <code>Bucket</code> connection targets, and nothing else
      * about it.
      *
-     * <p>The endpoint, the access key id and the region of the scoped identity behind it are
-     * deliberately absent: they are <code>PlatformS3Identity</code> internals, and the frozen
-     * contract §7 keeps host- and login-shaped fields out of the projection precisely so that a
-     * read of the console API can never assemble half a credential.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> bucketRef() {
@@ -224,15 +219,6 @@ public final class AirflowConnectionResponse {
     /**
      * The Trino catalog this connection opens against. Present only for a <code>Trino</code>
      * connection, where it is always set (it is required for the type).
-     *
-     * <p>Projected after reading §7's actual list — "environment UID, ownership nonce, collision
-     * observation digest, secret references, secret IDs/names, host, port, schema, login, password,
-     * URI, raw <code>extra</code>" — and it is none of them. It is not the row's <code>schema
-     * </code> column either: that is Airflow's default-schema field, which the reconciler writes as
-     * <code>None</code> for this type. What it is is the second half of the target the USER named,
-     * sitting beside <code>trino_ref</code> for the same reason §7 admits the "target display
-     * name": a console that could not read it back could not render the edit form for a connection
-     * it just created, and would have to ask the user to retype the catalog to change the dock.
      *
      * @return the value, empty when unset or null
      */
@@ -287,13 +273,7 @@ public final class AirflowConnectionResponse {
 
     /**
      * Whether Airflow's own <code>POST /connections/test</code> can say anything true about this
-     * connection's type (D8). <code>false</code> for a bucket connection, permanently and on every
-     * environment: the AWS provider tests <code>sts:GetCallerIdentity</code> and discards the
-     * endpoint override while doing it, so it would report <code>Failed</code> for a bucket a DAG
-     * reads and writes perfectly well. The reconciler does not ask, which is why <code>
-     * last_connection_test</code> above stays empty — and a console that read that emptiness as
-     * "never tried" would offer an action that can only disappoint. Sourced from <code>
-     * AirflowConnectionType</code>'s own predicate so the rule has one home.
+     * connection's type.
      *
      * @return the value, never null
      */
@@ -311,7 +291,7 @@ public final class AirflowConnectionResponse {
     }
 
     /**
-     * Kubernetes UID of this CR only. It is not the environment UID.
+     * Unique id of this connection. It is not the environment's id.
      *
      * @return the value, empty when unset or null
      */
@@ -367,11 +347,6 @@ public final class AirflowConnectionResponse {
     /**
      * The level the user PINNED, absent when they said nothing.
      *
-     * <p>Absent is not "viewer": the two are distinguishable on purpose (the platform default is
-     * resolved on every reconcile and never written into the spec), so the console can say "the
-     * platform's default" rather than claiming a choice the user never made. What that default
-     * currently resolves to is <code>resolved_permission_level</code> below.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> permissionLevel() {
@@ -379,14 +354,7 @@ public final class AirflowConnectionResponse {
     }
 
     /**
-     * Whether <code>permission_level</code> means anything for this connection's type (D2). <code>
-     * false</code> for a Trino connection, permanently: it carries the environment's own service
-     * account, whose grants are the customer's to assign, so the platform grants the connection no
-     * authority for a level to scale — the API refuses a level on this type with a <code>400</code>
-     * and the reconciler refuses the spec with <code>PermissionLevelNotApplicable</code>. When this
-     * is <code>false</code>, <code>resolved_permission_level</code> below describes nothing the
-     * platform granted and must not be rendered. Sourced from a total match on the type, so a
-     * fourth type has to answer the question.
+     * Whether <code>permission_level</code> means anything for this connection's type.
      *
      * @return the value, never null
      */
@@ -406,14 +374,6 @@ public final class AirflowConnectionResponse {
     /**
      * The level actually in force: the pin above, or the platform's default when there is none.
      *
-     * <p>Resolved through <code>PermissionLevel</code>'s own <code>Default</code>, which is the
-     * same <code>unwrap_or_default()</code> both sources apply at reconcile time — a second literal
-     * here would let the console display one level while the platform granted another.
-     *
-     * <p>Only meaningful where the knob applies: read <code>permission_level_applies</code> above
-     * first. For a type the platform grants no authority to, this field describes nothing — it is
-     * kept non-optional because it predates that type and every existing client requires it.
-     *
      * @return the value, never null
      */
     public String resolvedPermissionLevel() {
@@ -430,7 +390,7 @@ public final class AirflowConnectionResponse {
     }
 
     /**
-     * <code>status.observedGeneration == metadata.generation</code>. Without it a spec the operator
+     * <code>status.observedGeneration == metadata.generation</code>. Without it a spec the platform
      * has not looked at yet and one it has looked at and cannot satisfy render identically, and the
      * console cannot tell the user which of the two it is looking at.
      *
@@ -452,11 +412,6 @@ public final class AirflowConnectionResponse {
     /**
      * Name of the Trino <code>DataDock</code> a <code>Trino</code> connection targets, and nothing
      * else about it.
-     *
-     * <p>The dock's address is what is missing here, deliberately: it is resolved at reconcile time
-     * from the dock's own resource, and the frozen contract §7 keeps <code>host</code>, <code>port
-     * </code> and <code>URI</code> out of this response. The name is the whole of what the
-     * declaration says, and it is the same value a <code>PATCH</code> sends back to retarget.
      *
      * @return the value, empty when unset or null
      */
@@ -665,11 +620,6 @@ public final class AirflowConnectionResponse {
          * Name of the <code>HFBucket</code> a <code>Bucket</code> connection targets, and nothing
          * else about it.
          *
-         * <p>The endpoint, the access key id and the region of the scoped identity behind it are
-         * deliberately absent: they are <code>PlatformS3Identity</code> internals, and the frozen
-         * contract §7 keeps host- and login-shaped fields out of the projection precisely so that a
-         * read of the console API can never assemble half a credential.
-         *
          * @param bucketRef the value, null to send an explicit {@code null}
          * @return this builder
          */
@@ -681,16 +631,6 @@ public final class AirflowConnectionResponse {
         /**
          * The Trino catalog this connection opens against. Present only for a <code>Trino</code>
          * connection, where it is always set (it is required for the type).
-         *
-         * <p>Projected after reading §7's actual list — "environment UID, ownership nonce,
-         * collision observation digest, secret references, secret IDs/names, host, port, schema,
-         * login, password, URI, raw <code>extra</code>" — and it is none of them. It is not the
-         * row's <code>schema</code> column either: that is Airflow's default-schema field, which
-         * the reconciler writes as <code>None</code> for this type. What it is is the second half
-         * of the target the USER named, sitting beside <code>trino_ref</code> for the same reason
-         * §7 admits the "target display name": a console that could not read it back could not
-         * render the edit form for a connection it just created, and would have to ask the user to
-         * retype the catalog to change the dock.
          *
          * @param catalog the value, null to send an explicit {@code null}
          * @return this builder
@@ -772,13 +712,7 @@ public final class AirflowConnectionResponse {
 
         /**
          * Whether Airflow's own <code>POST /connections/test</code> can say anything true about
-         * this connection's type (D8). <code>false</code> for a bucket connection, permanently and
-         * on every environment: the AWS provider tests <code>sts:GetCallerIdentity</code> and
-         * discards the endpoint override while doing it, so it would report <code>Failed</code> for
-         * a bucket a DAG reads and writes perfectly well. The reconciler does not ask, which is why
-         * <code>last_connection_test</code> above stays empty — and a console that read that
-         * emptiness as "never tried" would offer an action that can only disappoint. Sourced from
-         * <code>AirflowConnectionType</code>'s own predicate so the rule has one home.
+         * this connection's type.
          *
          * @param connectivityTestable the value
          * @return this builder
@@ -800,7 +734,7 @@ public final class AirflowConnectionResponse {
         }
 
         /**
-         * Kubernetes UID of this CR only. It is not the environment UID.
+         * Unique id of this connection. It is not the environment's id.
          *
          * @param id the value, null to send an explicit {@code null}
          * @return this builder
@@ -868,11 +802,6 @@ public final class AirflowConnectionResponse {
         /**
          * The level the user PINNED, absent when they said nothing.
          *
-         * <p>Absent is not "viewer": the two are distinguishable on purpose (the platform default
-         * is resolved on every reconcile and never written into the spec), so the console can say
-         * "the platform's default" rather than claiming a choice the user never made. What that
-         * default currently resolves to is <code>resolved_permission_level</code> below.
-         *
          * @param permissionLevel the value, null to send an explicit {@code null}
          * @return this builder
          */
@@ -882,15 +811,7 @@ public final class AirflowConnectionResponse {
         }
 
         /**
-         * Whether <code>permission_level</code> means anything for this connection's type (D2).
-         * <code>false</code> for a Trino connection, permanently: it carries the environment's own
-         * service account, whose grants are the customer's to assign, so the platform grants the
-         * connection no authority for a level to scale — the API refuses a level on this type with
-         * a <code>400</code> and the reconciler refuses the spec with <code>
-         * PermissionLevelNotApplicable</code>. When this is <code>false</code>, <code>
-         * resolved_permission_level</code> below describes nothing the platform granted and must
-         * not be rendered. Sourced from a total match on the type, so a fourth type has to answer
-         * the question.
+         * Whether <code>permission_level</code> means anything for this connection's type.
          *
          * @param permissionLevelApplies the value
          * @return this builder
@@ -914,15 +835,6 @@ public final class AirflowConnectionResponse {
         /**
          * The level actually in force: the pin above, or the platform's default when there is none.
          *
-         * <p>Resolved through <code>PermissionLevel</code>'s own <code>Default</code>, which is the
-         * same <code>unwrap_or_default()</code> both sources apply at reconcile time — a second
-         * literal here would let the console display one level while the platform granted another.
-         *
-         * <p>Only meaningful where the knob applies: read <code>permission_level_applies</code>
-         * above first. For a type the platform grants no authority to, this field describes nothing
-         * — it is kept non-optional because it predates that type and every existing client
-         * requires it.
-         *
          * @param resolvedPermissionLevel the value
          * @return this builder
          */
@@ -944,7 +856,7 @@ public final class AirflowConnectionResponse {
 
         /**
          * <code>status.observedGeneration == metadata.generation</code>. Without it a spec the
-         * operator has not looked at yet and one it has looked at and cannot satisfy render
+         * platform has not looked at yet and one it has looked at and cannot satisfy render
          * identically, and the console cannot tell the user which of the two it is looking at.
          *
          * @param specObserved the value
@@ -969,12 +881,6 @@ public final class AirflowConnectionResponse {
         /**
          * Name of the Trino <code>DataDock</code> a <code>Trino</code> connection targets, and
          * nothing else about it.
-         *
-         * <p>The dock's address is what is missing here, deliberately: it is resolved at reconcile
-         * time from the dock's own resource, and the frozen contract §7 keeps <code>host</code>,
-         * <code>port</code> and <code>URI</code> out of this response. The name is the whole of
-         * what the declaration says, and it is the same value a <code>PATCH</code> sends back to
-         * retarget.
          *
          * @param trinoRef the value, null to send an explicit {@code null}
          * @return this builder

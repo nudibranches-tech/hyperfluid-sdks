@@ -115,7 +115,7 @@ public final class PatchComputeDockCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only, not stored in CRD).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -124,8 +124,8 @@ public final class PatchComputeDockCrdRequestBody {
     }
 
     /**
-     * Suspend (<code>false</code>) or resume (<code>true</code>) the cluster. <code>None</code>
-     * leaves it as-is.
+     * Suspend (<code>false</code>) or resume (<code>true</code>) the cluster. Absent leaves it
+     * as-is.
      *
      * @return the value, empty when unset or null
      */
@@ -134,8 +134,8 @@ public final class PatchComputeDockCrdRequestBody {
     }
 
     /**
-     * Replace the shared <code>/home</code> size (K8s <code>Quantity</code>). <code>None</code>
-     * leaves it as-is.
+     * Replace the shared <code>/home</code> size (K8s <code>Quantity</code>). Absent leaves it
+     * as-is.
      *
      * @return the value, empty when unset or null
      */
@@ -144,13 +144,8 @@ public final class PatchComputeDockCrdRequestBody {
     }
 
     /**
-     * Replace the partition set (full replace). <code>None</code> leaves it as-is; an empty array
-     * is rejected — a dock must keep at least one partition.
-     *
-     * <p>Note: dropping a name does NOT delete its NodeSet — the compute nodes keep running (and
-     * billing) until the operator prunes the now- unreferenced NodeSet on its own schedule. The
-     * response's <code>orphaned_partitions</code> lists every name this call dropped so the caller
-     * never mistakes "removed from spec" for "torn down".
+     * Replace the partition set (full replace). Absent leaves it as-is; an empty array is rejected
+     * — a dock must keep at least one partition.
      *
      * @return the value, empty when unset or null
      */
@@ -159,7 +154,8 @@ public final class PatchComputeDockCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only, not stored in CRD).
+     * User-defined tags, under the platform tag rule; a tag already stored on the dock is accepted
+     * as it is.
      *
      * @return the value, empty when unset or null
      */
@@ -168,7 +164,7 @@ public final class PatchComputeDockCrdRequestBody {
     }
 
     /**
-     * Replace the Slinky image tag. <code>None</code> leaves it as-is.
+     * Replace the Slurm image tag. Absent leaves it as-is.
      *
      * @return the value, empty when unset or null
      */
@@ -288,7 +284,7 @@ public final class PatchComputeDockCrdRequestBody {
         }
 
         /**
-         * Optional description (DB-only, not stored in CRD).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -299,8 +295,8 @@ public final class PatchComputeDockCrdRequestBody {
         }
 
         /**
-         * Suspend (<code>false</code>) or resume (<code>true</code>) the cluster. <code>None</code>
-         * leaves it as-is.
+         * Suspend (<code>false</code>) or resume (<code>true</code>) the cluster. Absent leaves it
+         * as-is.
          *
          * @param enabled the value, null to send an explicit {@code null}
          * @return this builder
@@ -311,8 +307,8 @@ public final class PatchComputeDockCrdRequestBody {
         }
 
         /**
-         * Replace the shared <code>/home</code> size (K8s <code>Quantity</code>). <code>None</code>
-         * leaves it as-is.
+         * Replace the shared <code>/home</code> size (K8s <code>Quantity</code>). Absent leaves it
+         * as-is.
          *
          * @param homeSize the value, null to send an explicit {@code null}
          * @return this builder
@@ -323,13 +319,8 @@ public final class PatchComputeDockCrdRequestBody {
         }
 
         /**
-         * Replace the partition set (full replace). <code>None</code> leaves it as-is; an empty
-         * array is rejected — a dock must keep at least one partition.
-         *
-         * <p>Note: dropping a name does NOT delete its NodeSet — the compute nodes keep running
-         * (and billing) until the operator prunes the now- unreferenced NodeSet on its own
-         * schedule. The response's <code>orphaned_partitions</code> lists every name this call
-         * dropped so the caller never mistakes "removed from spec" for "torn down".
+         * Replace the partition set (full replace). Absent leaves it as-is; an empty array is
+         * rejected — a dock must keep at least one partition.
          *
          * @param partitions the value, null to send an explicit {@code null}
          * @return this builder
@@ -356,7 +347,8 @@ public final class PatchComputeDockCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only, not stored in CRD).
+         * User-defined tags, under the platform tag rule; a tag already stored on the dock is
+         * accepted as it is.
          *
          * @param tags the value, null to send an explicit {@code null}
          * @return this builder
@@ -383,7 +375,7 @@ public final class PatchComputeDockCrdRequestBody {
         }
 
         /**
-         * Replace the Slinky image tag. <code>None</code> leaves it as-is.
+         * Replace the Slurm image tag. Absent leaves it as-is.
          *
          * @param version the value, null to send an explicit {@code null}
          * @return this builder

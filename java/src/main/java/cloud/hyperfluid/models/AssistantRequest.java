@@ -20,11 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A natural-language question about the org's ontology. The assistant is grounded ONLY on the
- * semantic definitions (object types, properties, links, actions) — pure console-DB metadata, no
- * Trino — so it can answer "how do Patient and Encounter relate?" or "what can I do to an
- * Encounter?" and point the user at the right object type / action to open next. It resolves no
- * instances itself; navigating to real rows stays the (JWT-governed) instance layer's job.
+ * A natural-language question about the org's ontology.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -75,8 +71,8 @@ public final class AssistantRequest {
     }
 
     /**
-     * Model override, same contract as [<code>GenerateOntologyRequest::model</code>]; <code>None
-     * </code> uses the deployment's configured copilot model.
+     * Model override, same contract as <code>model</code>; absent uses the deployment's configured
+     * copilot model.
      *
      * @return the value, empty when unset or null
      */
@@ -152,8 +148,8 @@ public final class AssistantRequest {
         private Builder() {}
 
         /**
-         * Model override, same contract as [<code>GenerateOntologyRequest::model</code>]; <code>
-         * None</code> uses the deployment's configured copilot model.
+         * Model override, same contract as <code>model</code>; absent uses the deployment's
+         * configured copilot model.
          *
          * @param model the value, null to send an explicit {@code null}
          * @return this builder

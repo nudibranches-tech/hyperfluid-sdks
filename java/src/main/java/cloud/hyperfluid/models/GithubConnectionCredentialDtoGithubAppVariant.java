@@ -93,12 +93,6 @@ public final class GithubConnectionCredentialDtoGithubAppVariant {
     /**
      * **Optional.** The installation this connection is pinned to.
      *
-     * <p>Left out, Hyperfluid asks GitHub (<code>GET /app/installations</code>, signed with the key
-     * below) and fills it in — which is the whole point: the installation id is otherwise a number
-     * the user has to dig out of the tail of a <code>…/settings/installations/&lt;id&gt;</code>
-     * URL. It is only required when the App is installed on more than one account, and the 400 in
-     * that case names every candidate with its id.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<String> installationId() {
@@ -203,12 +197,6 @@ public final class GithubConnectionCredentialDtoGithubAppVariant {
 
         /**
          * **Optional.** The installation this connection is pinned to.
-         *
-         * <p>Left out, Hyperfluid asks GitHub (<code>GET /app/installations</code>, signed with the
-         * key below) and fills it in — which is the whole point: the installation id is otherwise a
-         * number the user has to dig out of the tail of a <code>…/settings/installations/&lt;id&gt;
-         * </code> URL. It is only required when the App is installed on more than one account, and
-         * the 400 in that case names every candidate with its id.
          *
          * @param installationId the value, null to send an explicit {@code null}
          * @return this builder

@@ -25,9 +25,7 @@ import java.util.UUID;
 
 /**
  * A governed, parameterized write-back to an object type's backing Iceberg table — the Kinetic
- * layer's unit. Declares WHAT a write may do (target, operation, parameter shape); executing it
- * builds ONE constrained DML statement run through the caller's JWT (Vauban/OPA + Trino authorize
- * the actual write, and it is recorded in query history). Never arbitrary DML.
+ * layer's unit. Never arbitrary DML.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -123,8 +121,7 @@ public final class ActionType {
     }
 
     /**
-     * Stable machine name, unique per org. Immutable after creation (same rationale as [<code>
-     * ObjectType::api_name</code>]).
+     * Stable machine name, unique per org. Immutable after creation.
      *
      * @return the value, never null
      */
@@ -187,7 +184,7 @@ public final class ActionType {
     }
 
     /**
-     * One of [<code>ACTION_OPERATIONS</code>].
+     * <code>create</code>, <code>modify</code> or <code>delete</code>.
      *
      * @return the value, never null
      */
@@ -329,8 +326,7 @@ public final class ActionType {
         private Builder() {}
 
         /**
-         * Stable machine name, unique per org. Immutable after creation (same rationale as [<code>
-         * ObjectType::api_name</code>]).
+         * Stable machine name, unique per org. Immutable after creation.
          *
          * @param apiName the value
          * @return this builder
@@ -407,7 +403,7 @@ public final class ActionType {
         }
 
         /**
-         * One of [<code>ACTION_OPERATIONS</code>].
+         * <code>create</code>, <code>modify</code> or <code>delete</code>.
          *
          * @param operation the value
          * @return this builder

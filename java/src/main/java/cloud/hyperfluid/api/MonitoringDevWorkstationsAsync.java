@@ -108,9 +108,8 @@ public final class MonitoringDevWorkstationsAsync {
     /**
      * Get historical resource metrics for a dev workstation.
      *
-     * <p>Distinct from the owner-only live <code>/api/dev/workstations/{id}/metrics</code>
-     * endpoint: this serves the same PromQL-backed panel set as every other monitoring resource,
-     * scoped to the workstation's single pod.
+     * <p>Returns the same panels as the other monitoring resources. The owner's live view is <code>
+     * /api/dev/workstations/{id}/metrics</code>.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param workstationId the {@code workstation_id} path parameter
@@ -128,9 +127,8 @@ public final class MonitoringDevWorkstationsAsync {
     /**
      * Get historical resource metrics for a dev workstation.
      *
-     * <p>Distinct from the owner-only live <code>/api/dev/workstations/{id}/metrics</code>
-     * endpoint: this serves the same PromQL-backed panel set as every other monitoring resource,
-     * scoped to the workstation's single pod.
+     * <p>Returns the same panels as the other monitoring resources. The owner's live view is <code>
+     * /api/dev/workstations/{id}/metrics</code>.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param workstationId the {@code workstation_id} path parameter
@@ -147,9 +145,8 @@ public final class MonitoringDevWorkstationsAsync {
     /**
      * Get historical resource metrics for a dev workstation.
      *
-     * <p>Distinct from the owner-only live <code>/api/dev/workstations/{id}/metrics</code>
-     * endpoint: this serves the same PromQL-backed panel set as every other monitoring resource,
-     * scoped to the workstation's single pod.
+     * <p>Returns the same panels as the other monitoring resources. The owner's live view is <code>
+     * /api/dev/workstations/{id}/metrics</code>.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param workstationId the {@code workstation_id} path parameter
@@ -170,9 +167,8 @@ public final class MonitoringDevWorkstationsAsync {
     /**
      * Get historical resource metrics for a dev workstation.
      *
-     * <p>Distinct from the owner-only live <code>/api/dev/workstations/{id}/metrics</code>
-     * endpoint: this serves the same PromQL-backed panel set as every other monitoring resource,
-     * scoped to the workstation's single pod.
+     * <p>Returns the same panels as the other monitoring resources. The owner's live view is <code>
+     * /api/dev/workstations/{id}/metrics</code>.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param workstationId the {@code workstation_id} path parameter
@@ -292,9 +288,8 @@ public final class MonitoringDevWorkstationsAsync {
         /**
          * Get historical resource metrics for a dev workstation.
          *
-         * <p>Distinct from the owner-only live <code>/api/dev/workstations/{id}/metrics</code>
-         * endpoint: this serves the same PromQL-backed panel set as every other monitoring
-         * resource, scoped to the workstation's single pod.
+         * <p>Returns the same panels as the other monitoring resources. The owner's live view is
+         * <code>/api/dev/workstations/{id}/metrics</code>.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param workstationId the {@code workstation_id} path parameter
@@ -312,9 +307,8 @@ public final class MonitoringDevWorkstationsAsync {
         /**
          * Get historical resource metrics for a dev workstation.
          *
-         * <p>Distinct from the owner-only live <code>/api/dev/workstations/{id}/metrics</code>
-         * endpoint: this serves the same PromQL-backed panel set as every other monitoring
-         * resource, scoped to the workstation's single pod.
+         * <p>Returns the same panels as the other monitoring resources. The owner's live view is
+         * <code>/api/dev/workstations/{id}/metrics</code>.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param workstationId the {@code workstation_id} path parameter
@@ -331,9 +325,8 @@ public final class MonitoringDevWorkstationsAsync {
         /**
          * Get historical resource metrics for a dev workstation.
          *
-         * <p>Distinct from the owner-only live <code>/api/dev/workstations/{id}/metrics</code>
-         * endpoint: this serves the same PromQL-backed panel set as every other monitoring
-         * resource, scoped to the workstation's single pod.
+         * <p>Returns the same panels as the other monitoring resources. The owner's live view is
+         * <code>/api/dev/workstations/{id}/metrics</code>.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param workstationId the {@code workstation_id} path parameter
@@ -354,9 +347,8 @@ public final class MonitoringDevWorkstationsAsync {
         /**
          * Get historical resource metrics for a dev workstation.
          *
-         * <p>Distinct from the owner-only live <code>/api/dev/workstations/{id}/metrics</code>
-         * endpoint: this serves the same PromQL-backed panel set as every other monitoring
-         * resource, scoped to the workstation's single pod.
+         * <p>Returns the same panels as the other monitoring resources. The owner's live view is
+         * <code>/api/dev/workstations/{id}/metrics</code>.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param workstationId the {@code workstation_id} path parameter

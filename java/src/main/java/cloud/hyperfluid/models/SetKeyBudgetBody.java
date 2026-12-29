@@ -21,9 +21,6 @@ import java.util.UUID;
 /**
  * Set one ceiling on one API key.
  *
- * <p>Organization-wide ceilings are deliberately NOT settable here: they bound the platform's
- * exposure and are the cockpit's to set. An org admin allocates inside what was sold.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

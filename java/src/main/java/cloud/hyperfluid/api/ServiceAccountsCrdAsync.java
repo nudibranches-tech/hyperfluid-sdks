@@ -69,11 +69,7 @@ public final class ServiceAccountsCrdAsync {
     }
 
     /**
-     * Read the Keycloak-client settings of a service account.
-     *
-     * <p>These live on the <code>ServiceAccount</code> CRD, not in the console database: the
-     * database row holds identity and credential location, the CRD holds the desired client
-     * configuration the operator reconciles into Keycloak.
+     * Read the client settings of a service account.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param clientId the {@code client_id} path parameter
@@ -85,11 +81,7 @@ public final class ServiceAccountsCrdAsync {
     }
 
     /**
-     * Read the Keycloak-client settings of a service account.
-     *
-     * <p>These live on the <code>ServiceAccount</code> CRD, not in the console database: the
-     * database row holds identity and credential location, the CRD holds the desired client
-     * configuration the operator reconciles into Keycloak.
+     * Read the client settings of a service account.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param clientId the {@code client_id} path parameter
@@ -167,15 +159,11 @@ public final class ServiceAccountsCrdAsync {
     }
 
     /**
-     * Request a new Keycloak client secret for a service account.
+     * Request a new client secret for a service account.
      *
-     * <p>Records the request on the CRD and returns immediately — the operator does the rotation
-     * and republishes the credentials to the secret store. Poll the client configuration endpoint
-     * and wait for <code>secret_rotation_pending</code> to clear before downloading the new
-     * credentials.
-     *
-     * <p>The previous secret stops working as soon as the operator applies this, so every consumer
-     * has to be handed the new one.
+     * <p>Returns immediately: poll the client configuration endpoint until <code>
+     * secret_rotation_pending</code> clears, then download the new credentials. The previous secret
+     * stops working as soon as the rotation is applied.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param clientId the {@code client_id} path parameter
@@ -187,15 +175,11 @@ public final class ServiceAccountsCrdAsync {
     }
 
     /**
-     * Request a new Keycloak client secret for a service account.
+     * Request a new client secret for a service account.
      *
-     * <p>Records the request on the CRD and returns immediately — the operator does the rotation
-     * and republishes the credentials to the secret store. Poll the client configuration endpoint
-     * and wait for <code>secret_rotation_pending</code> to clear before downloading the new
-     * credentials.
-     *
-     * <p>The previous secret stops working as soon as the operator applies this, so every consumer
-     * has to be handed the new one.
+     * <p>Returns immediately: poll the client configuration endpoint until <code>
+     * secret_rotation_pending</code> clears, then download the new credentials. The previous secret
+     * stops working as soon as the rotation is applied.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param clientId the {@code client_id} path parameter
@@ -243,11 +227,7 @@ public final class ServiceAccountsCrdAsync {
         }
 
         /**
-         * Read the Keycloak-client settings of a service account.
-         *
-         * <p>These live on the <code>ServiceAccount</code> CRD, not in the console database: the
-         * database row holds identity and credential location, the CRD holds the desired client
-         * configuration the operator reconciles into Keycloak.
+         * Read the client settings of a service account.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param clientId the {@code client_id} path parameter
@@ -259,11 +239,7 @@ public final class ServiceAccountsCrdAsync {
         }
 
         /**
-         * Read the Keycloak-client settings of a service account.
-         *
-         * <p>These live on the <code>ServiceAccount</code> CRD, not in the console database: the
-         * database row holds identity and credential location, the CRD holds the desired client
-         * configuration the operator reconciles into Keycloak.
+         * Read the client settings of a service account.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param clientId the {@code client_id} path parameter
@@ -346,15 +322,11 @@ public final class ServiceAccountsCrdAsync {
         }
 
         /**
-         * Request a new Keycloak client secret for a service account.
+         * Request a new client secret for a service account.
          *
-         * <p>Records the request on the CRD and returns immediately — the operator does the
-         * rotation and republishes the credentials to the secret store. Poll the client
-         * configuration endpoint and wait for <code>secret_rotation_pending</code> to clear before
-         * downloading the new credentials.
-         *
-         * <p>The previous secret stops working as soon as the operator applies this, so every
-         * consumer has to be handed the new one.
+         * <p>Returns immediately: poll the client configuration endpoint until <code>
+         * secret_rotation_pending</code> clears, then download the new credentials. The previous
+         * secret stops working as soon as the rotation is applied.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param clientId the {@code client_id} path parameter
@@ -366,15 +338,11 @@ public final class ServiceAccountsCrdAsync {
         }
 
         /**
-         * Request a new Keycloak client secret for a service account.
+         * Request a new client secret for a service account.
          *
-         * <p>Records the request on the CRD and returns immediately — the operator does the
-         * rotation and republishes the credentials to the secret store. Poll the client
-         * configuration endpoint and wait for <code>secret_rotation_pending</code> to clear before
-         * downloading the new credentials.
-         *
-         * <p>The previous secret stops working as soon as the operator applies this, so every
-         * consumer has to be handed the new one.
+         * <p>Returns immediately: poll the client configuration endpoint until <code>
+         * secret_rotation_pending</code> clears, then download the new credentials. The previous
+         * secret stops working as soon as the rotation is applied.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param clientId the {@code client_id} path parameter

@@ -20,9 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The live <code>Airflow</code> CRD spec (source of truth in K8s), including fields the DB does not
- * cache (<code>sleep_mode</code>, the raw <code>dag_source</code> reference, egress, config
- * overrides, task quota) plus the operator-owned <code>status</code>.
+ * The live configuration of an Airflow environment, with its runtime <code>status</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -143,8 +141,7 @@ public final class AirflowCrdSpecResponse {
     }
 
     /**
-     * <code>airflow.cfg</code> overrides (<code>section.key</code> → value); <code>None</code> =
-     * none set.
+     * <code>airflow.cfg</code> overrides (<code>section.key</code> → value); absent = none set.
      *
      * @return the value, empty when unset or null
      */
@@ -171,9 +168,9 @@ public final class AirflowCrdSpecResponse {
     }
 
     /**
-     * User-supplied bucket reference from <code>dag_source</code>, if any. <code>None</code> means
-     * either "not yet resolved" or "controller-provisioned" — the resolved name is available on the
-     * instance's <code>dag_bucket</code> (DB-cached status).
+     * User-supplied bucket reference from <code>dag_source</code>, if any. Absent when the platform
+     * created the bucket itself, or has not resolved it yet: the resolved name is in the instance's
+     * <code>dag_bucket</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -191,9 +188,9 @@ public final class AirflowCrdSpecResponse {
     }
 
     /**
-     * The CR's <code>metadata.generation</code> this spec was read at. Send it back as <code>
-     * egress_generation</code> on an egress <code>PATCH</code> to have it refused with a <code>409
-     * </code> if the spec changed in between (C30).
+     * Generation of the spec this response was read at. Send it back as <code>egress_generation
+     * </code> on an egress <code>PATCH</code> to have it refused with a <code>409</code> if the
+     * spec changed in between.
      *
      * @return the value, empty when unset or null
      */
@@ -256,7 +253,7 @@ public final class AirflowCrdSpecResponse {
     }
 
     /**
-     * <code>count/pods</code> ceiling of the task namespace; <code>None</code> = platform default.
+     * <code>count/pods</code> ceiling of the task namespace; absent = platform default.
      *
      * @return the value, empty when unset or null
      */
@@ -395,8 +392,7 @@ public final class AirflowCrdSpecResponse {
         private Builder() {}
 
         /**
-         * <code>airflow.cfg</code> overrides (<code>section.key</code> → value); <code>None</code>
-         * = none set.
+         * <code>airflow.cfg</code> overrides (<code>section.key</code> → value); absent = none set.
          *
          * @param config the value, null to send an explicit {@code null}
          * @return this builder
@@ -446,9 +442,9 @@ public final class AirflowCrdSpecResponse {
         }
 
         /**
-         * User-supplied bucket reference from <code>dag_source</code>, if any. <code>None</code>
-         * means either "not yet resolved" or "controller-provisioned" — the resolved name is
-         * available on the instance's <code>dag_bucket</code> (DB-cached status).
+         * User-supplied bucket reference from <code>dag_source</code>, if any. Absent when the
+         * platform created the bucket itself, or has not resolved it yet: the resolved name is in
+         * the instance's <code>dag_bucket</code>.
          *
          * @param dagBucketRef the value, null to send an explicit {@code null}
          * @return this builder
@@ -470,9 +466,9 @@ public final class AirflowCrdSpecResponse {
         }
 
         /**
-         * The CR's <code>metadata.generation</code> this spec was read at. Send it back as <code>
-         * egress_generation</code> on an egress <code>PATCH</code> to have it refused with a <code>
-         * 409</code> if the spec changed in between (C30).
+         * Generation of the spec this response was read at. Send it back as <code>egress_generation
+         * </code> on an egress <code>PATCH</code> to have it refused with a <code>409</code> if the
+         * spec changed in between.
          *
          * @param generation the value, null to send an explicit {@code null}
          * @return this builder
@@ -549,8 +545,7 @@ public final class AirflowCrdSpecResponse {
         }
 
         /**
-         * <code>count/pods</code> ceiling of the task namespace; <code>None</code> = platform
-         * default.
+         * <code>count/pods</code> ceiling of the task namespace; absent = platform default.
          *
          * @param taskQuotaMaxPods the value, null to send an explicit {@code null}
          * @return this builder

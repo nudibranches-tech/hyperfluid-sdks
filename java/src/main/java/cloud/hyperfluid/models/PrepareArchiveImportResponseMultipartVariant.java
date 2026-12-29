@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -18,6 +19,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Multipart upload for large files.
@@ -32,7 +35,8 @@ import java.util.Objects;
         setterVisibility = Visibility.NONE)
 public final class PrepareArchiveImportResponseMultipartVariant {
     @JsonProperty("bucket")
-    private String bucket;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> bucket = JsonField.missing();
 
     @JsonProperty("file_path")
     private String filePath;
@@ -49,6 +53,10 @@ public final class PrepareArchiveImportResponseMultipartVariant {
     @JsonProperty("upload_id")
     private String uploadId;
 
+    @JsonProperty("upload_operation_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> uploadOperationId = JsonField.missing();
+
     @JsonProperty("upload_type")
     private String uploadType = "multipart";
 
@@ -63,6 +71,7 @@ public final class PrepareArchiveImportResponseMultipartVariant {
         this.partSize = builder.partSize;
         this.partUrls = Utils.copyList(builder.partUrls);
         this.uploadId = builder.uploadId;
+        this.uploadOperationId = builder.uploadOperationId;
         this.uploadType = builder.uploadType;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -89,18 +98,20 @@ public final class PrepareArchiveImportResponseMultipartVariant {
         builder.partSize = partSize;
         builder.partUrls = Utils.mutableList(partUrls);
         builder.uploadId = uploadId;
+        builder.uploadOperationId = uploadOperationId;
         builder.uploadType = uploadType;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * The {@code bucket} property.
+     * The explicit staging bucket; absent for a transit upload, in which case complete and abort
+     * omit it too.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String bucket() {
-        return Utils.required(bucket, "bucket");
+    public Optional<String> bucket() {
+        return bucket.asOptional();
     }
 
     /**
@@ -149,6 +160,15 @@ public final class PrepareArchiveImportResponseMultipartVariant {
     }
 
     /**
+     * The transit upload reservation <code>archive-import</code> names.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> uploadOperationId() {
+        return uploadOperationId.asOptional();
+    }
+
+    /**
      * The {@code upload_type} property.
      *
      * @return the value, never null
@@ -192,6 +212,7 @@ public final class PrepareArchiveImportResponseMultipartVariant {
                 && Objects.equals(partSize, that.partSize)
                 && Objects.equals(partUrls, that.partUrls)
                 && Objects.equals(uploadId, that.uploadId)
+                && Objects.equals(uploadOperationId, that.uploadOperationId)
                 && Objects.equals(uploadType, that.uploadType)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -205,6 +226,7 @@ public final class PrepareArchiveImportResponseMultipartVariant {
                 partSize,
                 partUrls,
                 uploadId,
+                uploadOperationId,
                 uploadType,
                 additionalProperties);
     }
@@ -224,6 +246,8 @@ public final class PrepareArchiveImportResponseMultipartVariant {
                 + partUrls
                 + ", uploadId="
                 + uploadId
+                + ", uploadOperationId="
+                + uploadOperationId
                 + ", uploadType="
                 + uploadType
                 + ", additionalProperties="
@@ -233,25 +257,27 @@ public final class PrepareArchiveImportResponseMultipartVariant {
 
     /** Builds {@link PrepareArchiveImportResponseMultipartVariant}. */
     public static final class Builder {
-        private String bucket;
+        private JsonField<String> bucket = JsonField.missing();
         private String filePath;
         private String key;
         private Long partSize;
         private List<MultipartPartUrl> partUrls;
         private String uploadId;
+        private JsonField<UUID> uploadOperationId = JsonField.missing();
         private String uploadType = "multipart";
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * The {@code bucket} property.
+         * The explicit staging bucket; absent for a transit upload, in which case complete and
+         * abort omit it too.
          *
-         * @param bucket the value
+         * @param bucket the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder bucket(String bucket) {
-            this.bucket = bucket;
+            this.bucket = JsonField.ofNullable(bucket);
             return this;
         }
 
@@ -325,6 +351,17 @@ public final class PrepareArchiveImportResponseMultipartVariant {
         }
 
         /**
+         * The transit upload reservation <code>archive-import</code> names.
+         *
+         * @param uploadOperationId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder uploadOperationId(UUID uploadOperationId) {
+            this.uploadOperationId = JsonField.ofNullable(uploadOperationId);
+            return this;
+        }
+
+        /**
          * The {@code upload_type} property.
          *
          * @param uploadType the value
@@ -376,7 +413,6 @@ public final class PrepareArchiveImportResponseMultipartVariant {
          * @throws IllegalStateException when a required property is not set
          */
         public PrepareArchiveImportResponseMultipartVariant build() {
-            Utils.checkRequired(bucket, "bucket");
             Utils.checkRequired(filePath, "file_path");
             Utils.checkRequired(key, "key");
             Utils.checkRequired(partSize, "part_size");

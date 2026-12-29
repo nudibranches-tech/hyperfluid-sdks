@@ -38,6 +38,14 @@ public final class PipelineDetailResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> destinationPrefix = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
+    @JsonProperty("egress_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
+
     @JsonProperty("groups")
     private List<PipelineDetailGroup> groups;
 
@@ -73,6 +81,8 @@ public final class PipelineDetailResponse {
     private PipelineDetailResponse(Builder builder) {
         this.createdAt = builder.createdAt;
         this.destinationPrefix = builder.destinationPrefix;
+        this.egress = builder.egress;
+        this.egressStatus = builder.egressStatus;
         this.groups = Utils.copyList(builder.groups);
         this.harborId = builder.harborId;
         this.id = builder.id;
@@ -103,6 +113,8 @@ public final class PipelineDetailResponse {
         Builder builder = new Builder();
         builder.createdAt = createdAt;
         builder.destinationPrefix = destinationPrefix;
+        builder.egress = egress;
+        builder.egressStatus = egressStatus;
         builder.groups = Utils.mutableList(groups);
         builder.harborId = harborId;
         builder.id = id;
@@ -133,6 +145,24 @@ public final class PipelineDetailResponse {
      */
     public Optional<String> destinationPrefix() {
         return destinationPrefix.asOptional();
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * The {@code egress_status} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egressStatus() {
+        return egressStatus.asOptional();
     }
 
     /**
@@ -246,6 +276,8 @@ public final class PipelineDetailResponse {
         PipelineDetailResponse that = (PipelineDetailResponse) o;
         return Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(destinationPrefix, that.destinationPrefix)
+                && Objects.equals(egress, that.egress)
+                && Objects.equals(egressStatus, that.egressStatus)
                 && Objects.equals(groups, that.groups)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(id, that.id)
@@ -263,6 +295,8 @@ public final class PipelineDetailResponse {
         return Objects.hash(
                 createdAt,
                 destinationPrefix,
+                egress,
+                egressStatus,
                 groups,
                 harborId,
                 id,
@@ -282,6 +316,10 @@ public final class PipelineDetailResponse {
                 + createdAt
                 + ", destinationPrefix="
                 + destinationPrefix
+                + ", egress="
+                + egress
+                + ", egressStatus="
+                + egressStatus
                 + ", groups="
                 + groups
                 + ", harborId="
@@ -309,6 +347,8 @@ public final class PipelineDetailResponse {
     public static final class Builder {
         private OffsetDateTime createdAt;
         private JsonField<String> destinationPrefix = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
+        private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
         private List<PipelineDetailGroup> groups;
         private UUID harborId;
         private UUID id;
@@ -342,6 +382,28 @@ public final class PipelineDetailResponse {
          */
         public Builder destinationPrefix(String destinationPrefix) {
             this.destinationPrefix = JsonField.ofNullable(destinationPrefix);
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The {@code egress_status} property.
+         *
+         * @param egressStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egressStatus(WorkloadEgressStatus egressStatus) {
+            this.egressStatus = JsonField.ofNullable(egressStatus);
             return this;
         }
 

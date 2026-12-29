@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Whether a grant confers or withdraws access. Deny is evaluated with strict precedence: any
- * matching deny overrides every allow (see the Rego).
+ * Whether a grant confers or withdraws access. Deny takes precedence: any matching deny overrides
+ * every allow.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

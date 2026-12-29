@@ -6,6 +6,7 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateDataDockCatalogRequest;
 import cloud.hyperfluid.models.CreateDataDockCatalogResponse;
 import cloud.hyperfluid.models.DataDockCatalogInfo;
+import cloud.hyperfluid.models.PatchDataDockCatalogRequest;
 
 import java.util.List;
 import java.util.UUID;
@@ -118,6 +119,41 @@ public final class SuperCatalogHandlersAsync {
                 .sendAsync();
     }
 
+    /**
+     * {@code PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}}.
+     *
+     * @param dataDockId the {@code data_dock_id} path parameter
+     * @param catalogName the {@code catalog_name} path parameter
+     * @param patchDataDockCatalogRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<DataDockCatalogInfo> updateDataDockCatalog(
+            final UUID dataDockId,
+            final String catalogName,
+            final PatchDataDockCatalogRequest patchDataDockCatalogRequest) {
+        return updateDataDockCatalog(
+                dataDockId, catalogName, patchDataDockCatalogRequest, RequestOptions.none());
+    }
+
+    /**
+     * {@code PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}}.
+     *
+     * @param dataDockId the {@code data_dock_id} path parameter
+     * @param catalogName the {@code catalog_name} path parameter
+     * @param patchDataDockCatalogRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<DataDockCatalogInfo> updateDataDockCatalog(
+            final UUID dataDockId,
+            final String catalogName,
+            final PatchDataDockCatalogRequest patchDataDockCatalogRequest,
+            final RequestOptions requestOptions) {
+        return sync.exchangeUpdateDataDockCatalog(
+                        dataDockId, catalogName, patchDataDockCatalogRequest, requestOptions)
+                .sendAsync();
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -201,6 +237,41 @@ public final class SuperCatalogHandlersAsync {
                 final String catalogName,
                 final RequestOptions requestOptions) {
             return sync.exchangeDeleteDataDockCatalog(dataDockId, catalogName, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}}.
+         *
+         * @param dataDockId the {@code data_dock_id} path parameter
+         * @param catalogName the {@code catalog_name} path parameter
+         * @param patchDataDockCatalogRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<DataDockCatalogInfo>> updateDataDockCatalog(
+                final UUID dataDockId,
+                final String catalogName,
+                final PatchDataDockCatalogRequest patchDataDockCatalogRequest) {
+            return updateDataDockCatalog(
+                    dataDockId, catalogName, patchDataDockCatalogRequest, RequestOptions.none());
+        }
+
+        /**
+         * {@code PATCH /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}}.
+         *
+         * @param dataDockId the {@code data_dock_id} path parameter
+         * @param catalogName the {@code catalog_name} path parameter
+         * @param patchDataDockCatalogRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<DataDockCatalogInfo>> updateDataDockCatalog(
+                final UUID dataDockId,
+                final String catalogName,
+                final PatchDataDockCatalogRequest patchDataDockCatalogRequest,
+                final RequestOptions requestOptions) {
+            return sync.exchangeUpdateDataDockCatalog(
+                            dataDockId, catalogName, patchDataDockCatalogRequest, requestOptions)
                     .sendRawAsync();
         }
     }

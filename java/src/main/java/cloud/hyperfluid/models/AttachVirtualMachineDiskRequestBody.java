@@ -89,7 +89,7 @@ public final class AttachVirtualMachineDiskRequestBody {
     /**
      * Why the disk of a desktop that is not yours is changed (1 to 500 characters). Required when
      * the virtual machine is a desktop and the caller is not its owner, where the change is
-     * break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise.
+     * break-glass and is audited with it; ignored otherwise.
      *
      * @return the value, empty when unset or null
      */
@@ -197,7 +197,7 @@ public final class AttachVirtualMachineDiskRequestBody {
         /**
          * Why the disk of a desktop that is not yours is changed (1 to 500 characters). Required
          * when the virtual machine is a desktop and the caller is not its owner, where the change
-         * is break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise.
+         * is break-glass and is audited with it; ignored otherwise.
          *
          * @param reason the value, null to send an explicit {@code null}
          * @return this builder

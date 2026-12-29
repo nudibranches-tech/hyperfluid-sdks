@@ -24,9 +24,6 @@ import java.util.Optional;
 /**
  * PATCH body for updating a container app's display metadata.
  *
- * <p>All fields are optional; omitting a field leaves the stored value unchanged. To explicitly
- * clear <code>description</code>, pass <code>"description": null</code>.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -102,8 +99,9 @@ public final class PatchContainerAppRequestBody {
     }
 
     /**
-     * Replacement tag list: at most 20, none blank, each at most 64 characters. Pass an empty array
-     * to clear all tags.
+     * Replacement tag list, under the platform tag rule: at most 20, none blank, each at most 64
+     * bytes, none reserved for the platform. A tag already stored on the app is accepted as it is.
+     * Pass an empty array to clear all tags.
      *
      * @return the value, empty when unset or null
      */
@@ -197,8 +195,9 @@ public final class PatchContainerAppRequestBody {
         }
 
         /**
-         * Replacement tag list: at most 20, none blank, each at most 64 characters. Pass an empty
-         * array to clear all tags.
+         * Replacement tag list, under the platform tag rule: at most 20, none blank, each at most
+         * 64 bytes, none reserved for the platform. A tag already stored on the app is accepted as
+         * it is. Pass an empty array to clear all tags.
          *
          * @param tags the value, null to send an explicit {@code null}
          * @return this builder

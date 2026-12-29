@@ -22,9 +22,6 @@ import java.util.Optional;
 /**
  * Request body for creating a <code>GithubConnection</code>.
  *
- * <p>Not <code>Serialize</code> for the same reason as [<code>GithubConnectionCredentialDto</code>
- * ]: it carries one.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

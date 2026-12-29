@@ -22,10 +22,6 @@ import java.util.Optional;
 /**
  * Response for <code>POST /api/v1/harbors/{harbor_id}/sql-engine/enable</code>.
  *
- * <p>Returned immediately after the CRDs are applied; the operator reconciles asynchronously.
- * <code>catalog_name</code> is <code>null</code> when <code>seed_demo_catalog</code> was <code>
- * false</code>.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -81,7 +77,7 @@ public final class EnableSqlEngineResponse {
     }
 
     /**
-     * Name of the Iceberg catalog CRD that was created, or <code>null</code> when <code>
+     * Name of the Iceberg catalog that was created, or <code>null</code> when <code>
      * seed_demo_catalog</code> was <code>false</code>.
      *
      * @return the value, empty when unset or null
@@ -91,7 +87,7 @@ public final class EnableSqlEngineResponse {
     }
 
     /**
-     * Slug of the DataDock CRD that was created.
+     * Slug of the data dock that was created.
      *
      * @return the value, never null
      */
@@ -100,11 +96,10 @@ public final class EnableSqlEngineResponse {
     }
 
     /**
-     * ADR-0048 D6/P10: set when the demo bucket name is already taken by a DIFFERENT (harbor, zone)
-     * — the slug of the harbor that actually owns it. The demo catalog is skipped (no catalog,
-     * best-effort), but the <code>/enable</code> call itself still succeeds. <code>null</code> on a
-     * clean create, or on an idempotent re-run of this harbor's own <code>default</code>-zone demo
-     * bucket.
+     * Set when the demo bucket name is already taken by a DIFFERENT (harbor, zone) — the slug of
+     * the harbor that actually owns it. The demo catalog is skipped (no catalog, best-effort), but
+     * the <code>/enable</code> call itself still succeeds. <code>null</code> on a clean create, or
+     * on an idempotent re-run of this harbor's own <code>default</code>-zone demo bucket.
      *
      * @return the value, empty when unset or null
      */
@@ -175,7 +170,7 @@ public final class EnableSqlEngineResponse {
         private Builder() {}
 
         /**
-         * Name of the Iceberg catalog CRD that was created, or <code>null</code> when <code>
+         * Name of the Iceberg catalog that was created, or <code>null</code> when <code>
          * seed_demo_catalog</code> was <code>false</code>.
          *
          * @param catalogName the value, null to send an explicit {@code null}
@@ -187,7 +182,7 @@ public final class EnableSqlEngineResponse {
         }
 
         /**
-         * Slug of the DataDock CRD that was created.
+         * Slug of the data dock that was created.
          *
          * @param dataDockSlug the value
          * @return this builder
@@ -198,11 +193,11 @@ public final class EnableSqlEngineResponse {
         }
 
         /**
-         * ADR-0048 D6/P10: set when the demo bucket name is already taken by a DIFFERENT (harbor,
-         * zone) — the slug of the harbor that actually owns it. The demo catalog is skipped (no
-         * catalog, best-effort), but the <code>/enable</code> call itself still succeeds. <code>
-         * null</code> on a clean create, or on an idempotent re-run of this harbor's own <code>
-         * default</code>-zone demo bucket.
+         * Set when the demo bucket name is already taken by a DIFFERENT (harbor, zone) — the slug
+         * of the harbor that actually owns it. The demo catalog is skipped (no catalog,
+         * best-effort), but the <code>/enable</code> call itself still succeeds. <code>null</code>
+         * on a clean create, or on an idempotent re-run of this harbor's own <code>default</code>
+         * -zone demo bucket.
          *
          * @param demoBucketConflict the value, null to send an explicit {@code null}
          * @return this builder

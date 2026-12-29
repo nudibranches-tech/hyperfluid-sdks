@@ -77,7 +77,7 @@ public final class OrgFeatureState {
      * Whether this deployment ships the product at all: its own Helm switch and every switch of
      * what it requires, transitively, are on. A product that is not <code>available</code> cannot
      * be requested (<code>FEATURE_UNAVAILABLE</code>); one that is <code>available</code> but not
-     * <code>enabled</code> can (ADR-0077).
+     * <code>enabled</code> can.
      *
      * @return the value, never null
      */
@@ -104,9 +104,9 @@ public final class OrgFeatureState {
     }
 
     /**
-     * Whether the organization may ask for the product through an access request (ADR-0077): false
-     * for a product only a platform admin turns on from the cockpit, or one that needs such a
-     * product the org lacks. The console shows no request form and no locked entry for it.
+     * Whether the organization may ask for the product through an access request: false for a
+     * product only a platform admin turns on from the cockpit, or one that needs such a product the
+     * org lacks. The console shows no request form and no locked entry for it.
      *
      * @return the value, never null
      */
@@ -184,7 +184,7 @@ public final class OrgFeatureState {
          * Whether this deployment ships the product at all: its own Helm switch and every switch of
          * what it requires, transitively, are on. A product that is not <code>available</code>
          * cannot be requested (<code>FEATURE_UNAVAILABLE</code>); one that is <code>available
-         * </code> but not <code>enabled</code> can (ADR-0077).
+         * </code> but not <code>enabled</code> can.
          *
          * @param available the value
          * @return this builder
@@ -217,10 +217,9 @@ public final class OrgFeatureState {
         }
 
         /**
-         * Whether the organization may ask for the product through an access request (ADR-0077):
-         * false for a product only a platform admin turns on from the cockpit, or one that needs
-         * such a product the org lacks. The console shows no request form and no locked entry for
-         * it.
+         * Whether the organization may ask for the product through an access request: false for a
+         * product only a platform admin turns on from the cockpit, or one that needs such a product
+         * the org lacks. The console shows no request form and no locked entry for it.
          *
          * @param requestable the value
          * @return this builder

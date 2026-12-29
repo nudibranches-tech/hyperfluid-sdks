@@ -189,7 +189,7 @@ public final class IcebergHealthScan {
     }
 
     /**
-     * <code>None</code> until the sweep has finished listing the catalog.
+     * Absent until the sweep has finished listing the catalog.
      *
      * @return the value, empty when unset or null
      */
@@ -397,7 +397,7 @@ public final class IcebergHealthScan {
         }
 
         /**
-         * <code>None</code> until the sweep has finished listing the catalog.
+         * Absent until the sweep has finished listing the catalog.
          *
          * @param tablesTotal the value, null to send an explicit {@code null}
          * @return this builder

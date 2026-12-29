@@ -79,7 +79,7 @@ public final class CreateManagedPostgresqlUserCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -97,7 +97,7 @@ public final class CreateManagedPostgresqlUserCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only).
+     * User-defined tags.
      *
      * @return the value, empty when unset
      */
@@ -107,9 +107,7 @@ public final class CreateManagedPostgresqlUserCrdRequestBody {
 
     /**
      * Postgres role name. Lowercase letters, digits and underscores; must start with a letter or
-     * underscore. The CRD <code>metadata.name</code> is derived by replacing <code>_</code> with
-     * <code>-</code>, so the same identifier shows up in the UI, the Postgres cluster, and
-     * Kubernetes.
+     * underscore.
      *
      * @return the value, never null
      */
@@ -185,7 +183,7 @@ public final class CreateManagedPostgresqlUserCrdRequestBody {
         private Builder() {}
 
         /**
-         * Optional description (DB-only).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -207,7 +205,7 @@ public final class CreateManagedPostgresqlUserCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only).
+         * User-defined tags.
          *
          * @param tags the value
          * @return this builder
@@ -233,9 +231,7 @@ public final class CreateManagedPostgresqlUserCrdRequestBody {
 
         /**
          * Postgres role name. Lowercase letters, digits and underscores; must start with a letter
-         * or underscore. The CRD <code>metadata.name</code> is derived by replacing <code>_</code>
-         * with <code>-</code>, so the same identifier shows up in the UI, the Postgres cluster, and
-         * Kubernetes.
+         * or underscore.
          *
          * @param username the value
          * @return this builder

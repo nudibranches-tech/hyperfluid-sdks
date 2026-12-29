@@ -12,17 +12,6 @@ import java.util.Objects;
 /**
  * How to interpret the free-text <code>search</code> term (logs explorer).
  *
- * <p>- <code>Text</code> (default): a case-insensitive SUBSTRING match. The term is RE2-escaped so
- * every metacharacter is literal — <code>health</code> matches <code>GET /healthz</code>, <code>a.b
- * </code> matches only a literal <code>a.b</code>. - <code>Regex</code>: the term is a
- * user-authored RE2 pattern, validated to compile before it is embedded. Still forced
- * case-insensitive (a power user can override with an inline <code>(?-i)</code>).
- *
- * <p>Both modes render to the same <code>~"(?i)…"</code> LogsQL regex filter on <code>_msg</code>;
- * the only difference is whether the term is escaped (Text) or passed through (Regex). The term is
- * always wrapped in a length-capped, quote/backslash escaped LogsQL string — never raw query
- * syntax.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

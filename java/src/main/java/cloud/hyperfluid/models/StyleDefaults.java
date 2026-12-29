@@ -18,8 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What the Yggdrasil UI ships, parsed from its <code>tokens.css</code> ([<code>
- * values::StyleDefaults::shipped</code>]).
+ * What the Yggdrasil UI ships, parsed from its <code>tokens.css</code> (<code>shipped</code>).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

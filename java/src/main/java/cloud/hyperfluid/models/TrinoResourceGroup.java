@@ -20,9 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * One resource group. <code>hard_concurrency_limit</code> and <code>max_queued</code> are required
- * by Trino itself, so they are required here rather than defaulted — a default would be a number
- * the platform invented and then froze into the user's configuration.
+ * One resource group.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -379,9 +379,8 @@ public final class S3GatewayDecisionLog {
 
     /**
      * The Object Lock state the request asked for (<code>mode</code>, <code>retain_until</code>,
-     * <code>retain_days</code>, <code>legal_hold</code>), as s0 put it in the input: present on a
-     * retention or legal-hold request and on a write carrying the inline lock headers, so the
-     * record names the hold or the period.
+     * <code>retain_days</code>, <code>legal_hold</code>): present on a retention or legal-hold
+     * request and on a write carrying the inline lock headers.
      *
      * @return the value, empty when unset or null
      */
@@ -390,8 +389,8 @@ public final class S3GatewayDecisionLog {
     }
 
     /**
-     * <code>gateway.session.session_id</code>: joins the decision to its [<code>SftpSessionEventLog
-     * </code>] rows.
+     * <code>gateway.session.session_id</code>: joins the decision to its <code>SftpSessionEventLog
+     * </code> rows.
      *
      * @return the value, empty when unset or null
      */
@@ -929,9 +928,8 @@ public final class S3GatewayDecisionLog {
 
         /**
          * The Object Lock state the request asked for (<code>mode</code>, <code>retain_until</code>
-         * , <code>retain_days</code>, <code>legal_hold</code>), as s0 put it in the input: present
-         * on a retention or legal-hold request and on a write carrying the inline lock headers, so
-         * the record names the hold or the period.
+         * , <code>retain_days</code>, <code>legal_hold</code>): present on a retention or
+         * legal-hold request and on a write carrying the inline lock headers.
          *
          * @param requestedRetention the value, null to send an explicit {@code null}
          * @return this builder
@@ -959,8 +957,8 @@ public final class S3GatewayDecisionLog {
         }
 
         /**
-         * <code>gateway.session.session_id</code>: joins the decision to its [<code>
-         * SftpSessionEventLog</code>] rows.
+         * <code>gateway.session.session_id</code>: joins the decision to its <code>
+         * SftpSessionEventLog</code> rows.
          *
          * @param sessionId the value, null to send an explicit {@code null}
          * @return this builder

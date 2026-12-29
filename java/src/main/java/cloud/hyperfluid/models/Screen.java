@@ -22,9 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A page of the product with its states (<code>s&lt;n&gt;</code>, shown S-n). The fields after
- * <code>actions</code> came with ADR-0060 D14: each is skipped when empty, so a v1 Screen keeps its
- * hash and its approvals.
+ * A page of the product with its states (<code>s&lt;n&gt;</code>, shown S-n).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

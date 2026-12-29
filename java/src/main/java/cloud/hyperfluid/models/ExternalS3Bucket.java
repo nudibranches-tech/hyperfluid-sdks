@@ -22,13 +22,6 @@ import java.util.Optional;
 /**
  * A bucket on an S3-compatible server outside this environment.
  *
- * <p>Shared by every bucket enum's <code>ExternalS3</code> variant and flattened into it, so the
- * wire shape is one flat object whose prefix field keeps the name its enum already uses. The access
- * key is never carried here: <code>credentials_secret</code> names a <code>json</code> secret of
- * the pipeline's own organization holding <code>
- * {"access_key_id": "...", "secret_access_key": "..."}</code>, which the operator resolves at
- * reconcile time.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)

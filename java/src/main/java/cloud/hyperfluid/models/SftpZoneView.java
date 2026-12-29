@@ -136,7 +136,7 @@ public final class SftpZoneView {
     }
 
     /**
-     * <code>SftpReady</code> and <code>SftpExposed</code>, when the operator has set them.
+     * <code>SftpReady</code> and <code>SftpExposed</code>, when the platform has set them.
      *
      * @return the value, never null
      */
@@ -145,10 +145,9 @@ public final class SftpZoneView {
     }
 
     /**
-     * Whether the partner's client must pin 32 KiB reads (<code>sftp -B 32768</code>): an SFTP s0
-     * below 0.8.0 stalls a download past about 25 MB at OpenSSH's default read size. True while the
-     * operator has not stamped the zone's SFTP release (<code>status.sftpRelease</code>), since the
-     * console cannot tell.
+     * Whether the partner's client must pin 32 KiB reads (<code>sftp -B 32768</code>): without it,
+     * a download past about 25 MB stalls. True while the platform does not know the zone's SFTP
+     * release.
      *
      * @return the value, never null
      */
@@ -194,8 +193,8 @@ public final class SftpZoneView {
     }
 
     /**
-     * Whether <code>ssh-keyscan</code> reads this zone's host keys: an SFTP s0 below 0.8.0 closes
-     * its connection before sending one. False while the release is not stamped.
+     * Whether <code>ssh-keyscan</code> reads this zone's host keys. False while the zone's SFTP
+     * release is not known.
      *
      * @return the value, never null
      */
@@ -363,7 +362,7 @@ public final class SftpZoneView {
         }
 
         /**
-         * <code>SftpReady</code> and <code>SftpExposed</code>, when the operator has set them.
+         * <code>SftpReady</code> and <code>SftpExposed</code>, when the platform has set them.
          *
          * @param conditions the value
          * @return this builder
@@ -388,10 +387,9 @@ public final class SftpZoneView {
         }
 
         /**
-         * Whether the partner's client must pin 32 KiB reads (<code>sftp -B 32768</code>): an SFTP
-         * s0 below 0.8.0 stalls a download past about 25 MB at OpenSSH's default read size. True
-         * while the operator has not stamped the zone's SFTP release (<code>status.sftpRelease
-         * </code>), since the console cannot tell.
+         * Whether the partner's client must pin 32 KiB reads (<code>sftp -B 32768</code>): without
+         * it, a download past about 25 MB stalls. True while the platform does not know the zone's
+         * SFTP release.
          *
          * @param downloadsNeedSmallReads the value
          * @return this builder
@@ -461,8 +459,8 @@ public final class SftpZoneView {
         }
 
         /**
-         * Whether <code>ssh-keyscan</code> reads this zone's host keys: an SFTP s0 below 0.8.0
-         * closes its connection before sending one. False while the release is not stamped.
+         * Whether <code>ssh-keyscan</code> reads this zone's host keys. False while the zone's SFTP
+         * release is not known.
          *
          * @param hostKeysScannable the value
          * @return this builder

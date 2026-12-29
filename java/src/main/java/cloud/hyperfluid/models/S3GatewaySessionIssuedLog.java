@@ -20,8 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Never add <code>SecretAccessKey</code> or <code>SessionToken</code> here — the same line <code>
- * outbound::sts_service::redact::SECRET_ELEMENTS</code> draws.
+ * S3 session credentials were issued. The secret and the session token are never recorded.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -145,8 +144,8 @@ public final class S3GatewaySessionIssuedLog {
     }
 
     /**
-     * The prefixed bundle subject key (<code>user:&lt;oidc sub&gt;</code> / <code>
-     * sa:&lt;keycloak client id&gt;</code>), as the gateway's decision records key it.
+     * The subject the session was issued to: <code>user:&lt;oidc sub&gt;</code> or <code>
+     * sa:&lt;client id&gt;</code>.
      *
      * @return the value, never null
      */
@@ -308,8 +307,8 @@ public final class S3GatewaySessionIssuedLog {
         }
 
         /**
-         * The prefixed bundle subject key (<code>user:&lt;oidc sub&gt;</code> / <code>
-         * sa:&lt;keycloak client id&gt;</code>), as the gateway's decision records key it.
+         * The subject the session was issued to: <code>user:&lt;oidc sub&gt;</code> or <code>
+         * sa:&lt;client id&gt;</code>.
          *
          * @param subjectKey the value
          * @return this builder

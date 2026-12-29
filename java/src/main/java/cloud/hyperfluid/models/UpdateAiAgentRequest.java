@@ -67,6 +67,10 @@ public final class UpdateAiAgentRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> detachServiceAccount = JsonField.missing();
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("inference")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<AiAgentInferenceDto> inference = JsonField.missing();
@@ -120,6 +124,7 @@ public final class UpdateAiAgentRequest {
         this.description = builder.description;
         this.desiredState = builder.desiredState;
         this.detachServiceAccount = builder.detachServiceAccount;
+        this.egress = builder.egress;
         this.inference = builder.inference;
         this.interfaces = builder.interfaces.map(Utils::copyList);
         this.mail = builder.mail;
@@ -157,6 +162,7 @@ public final class UpdateAiAgentRequest {
         builder.description = description;
         builder.desiredState = desiredState;
         builder.detachServiceAccount = detachServiceAccount;
+        builder.egress = egress;
         builder.inference = inference;
         builder.interfaces = interfaces.map(Utils::mutableList);
         builder.mail = mail;
@@ -173,8 +179,8 @@ public final class UpdateAiAgentRequest {
 
     /**
      * Let the chat channels (Matrix, Slack, Discord) drive this agent although its tools include
-     * general <code>hfctl</code> (or every tool), i.e. the organization's service account (ADR-0058
-     * §3). <code>false</code> removes the override; a channel that needs it is then refused.
+     * general <code>hfctl</code> (or every tool), i.e. the organization's service account. <code>
+     * false</code> removes the override; a channel that needs it is then refused.
      *
      * @return the value, empty when unset or null
      */
@@ -243,6 +249,15 @@ public final class UpdateAiAgentRequest {
      */
     public Optional<Boolean> detachServiceAccount() {
         return detachServiceAccount.asOptional();
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -371,6 +386,7 @@ public final class UpdateAiAgentRequest {
                 && Objects.equals(description, that.description)
                 && Objects.equals(desiredState, that.desiredState)
                 && Objects.equals(detachServiceAccount, that.detachServiceAccount)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(inference, that.inference)
                 && Objects.equals(interfaces, that.interfaces)
                 && Objects.equals(mail, that.mail)
@@ -395,6 +411,7 @@ public final class UpdateAiAgentRequest {
                 description,
                 desiredState,
                 detachServiceAccount,
+                egress,
                 inference,
                 interfaces,
                 mail,
@@ -427,6 +444,8 @@ public final class UpdateAiAgentRequest {
                 + desiredState
                 + ", detachServiceAccount="
                 + detachServiceAccount
+                + ", egress="
+                + egress
                 + ", inference="
                 + inference
                 + ", interfaces="
@@ -462,6 +481,7 @@ public final class UpdateAiAgentRequest {
         private JsonField<String> description = JsonField.missing();
         private JsonField<AiAgentDesiredStateDto> desiredState = JsonField.missing();
         private JsonField<Boolean> detachServiceAccount = JsonField.missing();
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private JsonField<AiAgentInferenceDto> inference = JsonField.missing();
         private JsonField<List<String>> interfaces = JsonField.missing();
         private JsonField<AiAgentMailDto> mail = JsonField.missing();
@@ -479,8 +499,8 @@ public final class UpdateAiAgentRequest {
         /**
          * Let the chat channels (Matrix, Slack, Discord) drive this agent although its tools
          * include general <code>hfctl</code> (or every tool), i.e. the organization's service
-         * account (ADR-0058 §3). <code>false</code> removes the override; a channel that needs it
-         * is then refused.
+         * account. <code>false</code> removes the override; a channel that needs it is then
+         * refused.
          *
          * @param allowPlatformTools the value, null to send an explicit {@code null}
          * @return this builder
@@ -580,6 +600,17 @@ public final class UpdateAiAgentRequest {
          */
         public Builder detachServiceAccount(Boolean detachServiceAccount) {
             this.detachServiceAccount = JsonField.ofNullable(detachServiceAccount);
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 

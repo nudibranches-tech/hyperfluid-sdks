@@ -52,7 +52,21 @@ public final class AppInstances {
      * @return the response body
      */
     public List<AppInstanceResponse> list(final UUID organizationId, final UUID harborId) {
-        return list(organizationId, harborId, RequestOptions.none());
+        return list(
+                organizationId, harborId, AppInstancesListOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public List<AppInstanceResponse> list(
+            final UUID organizationId, final UUID harborId, final AppInstancesListOptions options) {
+        return list(organizationId, harborId, options, RequestOptions.none());
     }
 
     /**
@@ -65,14 +79,35 @@ public final class AppInstances {
      */
     public List<AppInstanceResponse> list(
             final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
-        return exchangeList(organizationId, harborId, requestOptions).send();
+        return list(organizationId, harborId, AppInstancesListOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<AppInstanceResponse> list(
+            final UUID organizationId,
+            final UUID harborId,
+            final AppInstancesListOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeList(organizationId, harborId, options, requestOptions).send();
     }
 
     HyperfluidHttpClient.Exchange<List<AppInstanceResponse>> exchangeList(
-            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+            final UUID organizationId,
+            final UUID harborId,
+            final AppInstancesListOptions options,
+            final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         Objects.requireNonNull(harborId, "harbor_id");
-        HttpUrl url =
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/organizations")
                         .addEncodedPathSegment(
@@ -89,9 +124,12 @@ public final class AppInstances {
                                         "harbor_id",
                                         Utils.encodePathParam(
                                                 "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("app-instances")
-                        .build();
-        return client.call("GET", url)
+                        .addPathSegments("app-instances");
+        String value1 = options.slug().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("slug", value1);
+        }
+        return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
                 .returning(new TypeReference<List<AppInstanceResponse>>() {});
@@ -392,7 +430,26 @@ public final class AppInstances {
          */
         public ApiResponse<List<AppInstanceResponse>> list(
                 final UUID organizationId, final UUID harborId) {
-            return list(organizationId, harborId, RequestOptions.none());
+            return list(
+                    organizationId,
+                    harborId,
+                    AppInstancesListOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<AppInstanceResponse>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final AppInstancesListOptions options) {
+            return list(organizationId, harborId, options, RequestOptions.none());
         }
 
         /**
@@ -407,8 +464,25 @@ public final class AppInstances {
                 final UUID organizationId,
                 final UUID harborId,
                 final RequestOptions requestOptions) {
+            return list(organizationId, harborId, AppInstancesListOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<AppInstanceResponse>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final AppInstancesListOptions options,
+                final RequestOptions requestOptions) {
             return AppInstances.this
-                    .exchangeList(organizationId, harborId, requestOptions)
+                    .exchangeList(organizationId, harborId, options, requestOptions)
                     .sendRaw();
         }
 

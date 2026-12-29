@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * [<code>ImapTransportConfig</code>] for an edit: leaving both <code>password</code> and <code>
+ * <code>ImapTransportConfig</code> for an edit: leaving both <code>password</code> and <code>
  * password_secret</code> unset keeps the mailbox password the connector has.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.

@@ -20,8 +20,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Aggregated egress flows for a workstation pod. Best-effort: Hubble Relay's ring buffer, not a
- * complete historical record — see the module doc.
+ * Aggregated egress flows for a workstation pod. Best-effort: recent flows only, not a complete
+ * historical record.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

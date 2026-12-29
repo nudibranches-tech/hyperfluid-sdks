@@ -70,8 +70,8 @@ public final class SkillRegistryRefDto {
     }
 
     /**
-     * Registry name (the CR name, and the directory it is mounted at inside the pod: <code>
-     * /run/skills/&lt;name&gt;</code>).
+     * Registry name, and the directory it is mounted at inside the workstation: <code>
+     * /run/skills/&lt;name&gt;</code>.
      *
      * @return the value, never null
      */
@@ -147,8 +147,8 @@ public final class SkillRegistryRefDto {
         private Builder() {}
 
         /**
-         * Registry name (the CR name, and the directory it is mounted at inside the pod: <code>
-         * /run/skills/&lt;name&gt;</code>).
+         * Registry name, and the directory it is mounted at inside the workstation: <code>
+         * /run/skills/&lt;name&gt;</code>.
          *
          * @param name the value
          * @return this builder

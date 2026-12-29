@@ -10,10 +10,10 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * How the client address reaches the zone's SFTP front, as the operator published it (<code>
- * OrgStorage.status.sftpClientAddress</code>). Source restrictions are checked under <code>
- * preserved</code> and <code>proxy_protocol</code>; under <code>untrusted</code> s0 refuses every
- * login of a source-restricted account.
+ * How the client address reaches the zone's SFTP front, as the platform published it (<code>
+ * OrgStorage.status.sftpClientAddress</code>). Source restrictions work under <code>preserved
+ * </code> and <code>proxy_protocol</code>; under <code>untrusted</code>, every login of a
+ * source-restricted account is refused.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

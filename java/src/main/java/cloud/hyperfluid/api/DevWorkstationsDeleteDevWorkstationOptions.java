@@ -45,8 +45,8 @@ public final class DevWorkstationsDeleteDevWorkstationOptions {
     }
 
     /**
-     * Delete the workstation without taking the final restore point of its workspace (ADR-0063 D9).
-     * The workspace is lost with the workstation. Audited. Defaults to <code>false</code>.
+     * Delete the workstation without taking the final restore point of its workspace. The workspace
+     * is lost with the workstation. Audited. Defaults to <code>false</code>.
      *
      * @return the value, empty when unset
      */
@@ -87,8 +87,8 @@ public final class DevWorkstationsDeleteDevWorkstationOptions {
         private Builder() {}
 
         /**
-         * Delete the workstation without taking the final restore point of its workspace (ADR-0063
-         * D9). The workspace is lost with the workstation. Audited. Defaults to <code>false</code>.
+         * Delete the workstation without taking the final restore point of its workspace. The
+         * workspace is lost with the workstation. Audited. Defaults to <code>false</code>.
          *
          * @param skipFinalBackup the value, null to leave it out
          * @return this builder

@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * The lifecycle of a scanned digest as the UI should read it — derived, not stored (see [<code>
- * crate::hf_console::domain::workload_security::risk::scan_state</code>]).
+ * Where the scan of an image stands.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

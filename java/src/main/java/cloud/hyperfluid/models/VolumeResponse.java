@@ -163,7 +163,7 @@ public final class VolumeResponse {
     }
 
     /**
-     * The conditions the operator last reported.
+     * The conditions the platform last reported.
      *
      * @return the value, never null
      */
@@ -199,7 +199,7 @@ public final class VolumeResponse {
     }
 
     /**
-     * Whether the volume's storage class can grow a bound claim. Absent until the operator has
+     * Whether the volume's storage class can grow a bound claim. Absent until the platform has
      * found out.
      *
      * @return the value, empty when unset or null
@@ -444,7 +444,7 @@ public final class VolumeResponse {
         }
 
         /**
-         * The conditions the operator last reported.
+         * The conditions the platform last reported.
          *
          * @param conditions the value
          * @return this builder
@@ -488,7 +488,7 @@ public final class VolumeResponse {
         }
 
         /**
-         * Whether the volume's storage class can grow a bound claim. Absent until the operator has
+         * Whether the volume's storage class can grow a bound claim. Absent until the platform has
          * found out.
          *
          * @param expandable the value, null to send an explicit {@code null}

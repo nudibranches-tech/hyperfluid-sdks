@@ -10,15 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * The service kinds an environment may be granted egress to — exactly the kinds the ServiceLink
- * controller's <code>pod_selector_labels</code> can resolve into a pod selector + port (<code>
- * Pipeline</code> is deliberately absent: nothing connects *to* a pipeline). Serialised PascalCase
- * like <code>ServiceLinkKind</code> so the operator maps 1:1. <code>Trino</code> is the door a
- * managed Trino connection needs. It is not the governed-SQL path from DAG code — that one goes
- * through Bifrost and is part of the task-egress baseline, which is why this kind used to be absent
- * — but a connection that hands <code>TrinoHook</code> a coordinator address needs the coordinator
- * reachable, and a connection implies its own link so the path opens with the connection and closes
- * when it is withdrawn.
+ * The service kinds an environment may be granted egress to.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

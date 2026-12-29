@@ -12,12 +12,6 @@ import java.util.Objects;
 /**
  * What a ceiling is measured over.
  *
- * <p>Three of the four are rolling. A calendar window lets a caller spend its whole day in the last
- * minute of one and again in the first minute of the next, which is exactly the burst a ceiling
- * exists to prevent. <code>Monthly</code> is the calendar month anyway, because that is what an
- * invoice is and a monthly ceiling that straddles two invoices explains nothing to the person
- * reading them.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

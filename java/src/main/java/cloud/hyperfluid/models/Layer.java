@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What an approval covers (ADR-0060 D7): the Spec layers bind to the hash of the items a Change
- * touches in a node, <code>code</code> to the commit, <code>plan</code> to the Plan's hash.
+ * What an approval covers: the Spec layers bind to the hash of the items a Change touches in a
+ * node, <code>code</code> to the commit, <code>plan</code> to the Plan's hash.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

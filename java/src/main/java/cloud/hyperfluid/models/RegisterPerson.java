@@ -110,7 +110,7 @@ public final class RegisterPerson {
     }
 
     /**
-     * <code>None</code> once the account was deleted.
+     * Absent once the account was deleted.
      *
      * @return the value, empty when unset or null
      */
@@ -219,7 +219,7 @@ public final class RegisterPerson {
         }
 
         /**
-         * <code>None</code> once the account was deleted.
+         * Absent once the account was deleted.
          *
          * @param userId the value, null to send an explicit {@code null}
          * @return this builder

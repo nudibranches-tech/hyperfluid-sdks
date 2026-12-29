@@ -103,7 +103,7 @@ public final class AuditLogPageListAuditLogItem {
     }
 
     /**
-     * Pass back as <code>cursor</code> for the next page; <code>None</code> on the last page.
+     * Pass back as <code>cursor</code> for the next page; absent on the last page.
      *
      * @return the value, empty when unset or null
      */
@@ -224,7 +224,7 @@ public final class AuditLogPageListAuditLogItem {
         }
 
         /**
-         * Pass back as <code>cursor</code> for the next page; <code>None</code> on the last page.
+         * Pass back as <code>cursor</code> for the next page; absent on the last page.
          *
          * @param nextCursor the value, null to send an explicit {@code null}
          * @return this builder

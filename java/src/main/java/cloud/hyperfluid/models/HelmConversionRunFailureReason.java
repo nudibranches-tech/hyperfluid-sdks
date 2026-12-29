@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Why a run ended <code>Failed</code> (§1.9). Stored on the console row as <code>failure_reason
- * </code>, and the key of the console's <code>failure.&lt;reason&gt;</code> copy.
+ * Why a run ended <code>Failed</code>.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

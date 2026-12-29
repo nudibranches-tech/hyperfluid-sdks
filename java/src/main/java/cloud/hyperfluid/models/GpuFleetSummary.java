@@ -20,8 +20,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Fleet-wide GPU aggregates — always visible to any authenticated org member (shared physical
- * infra, ADR-0023 §5).
+ * GPU totals of the whole platform, visible to every member of an organization.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

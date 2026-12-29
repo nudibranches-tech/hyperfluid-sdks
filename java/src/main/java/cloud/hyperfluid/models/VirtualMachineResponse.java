@@ -69,6 +69,14 @@ public final class VirtualMachineResponse {
     @JsonProperty("disks")
     private List<VirtualMachineDiskDto> disks;
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
+    @JsonProperty("egress_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
+
     @JsonProperty("harbor_id")
     private UUID harborId;
 
@@ -175,6 +183,8 @@ public final class VirtualMachineResponse {
         this.desktop = builder.desktop;
         this.disk = builder.disk;
         this.disks = Utils.copyList(builder.disks);
+        this.egress = builder.egress;
+        this.egressStatus = builder.egressStatus;
         this.harborId = builder.harborId;
         this.id = builder.id;
         this.imageKey = builder.imageKey;
@@ -231,6 +241,8 @@ public final class VirtualMachineResponse {
         builder.desktop = desktop;
         builder.disk = disk;
         builder.disks = Utils.mutableList(disks);
+        builder.egress = egress;
+        builder.egressStatus = egressStatus;
         builder.harborId = harborId;
         builder.id = id;
         builder.imageKey = imageKey;
@@ -272,8 +284,8 @@ public final class VirtualMachineResponse {
 
     /**
      * The volume the virtual machine asks to boot from instead of its root disk (<code>
-     * spec.bootDisk</code>, ADR-0079 D6), applied at the next restart. Set by the single-VM read
-     * only; absent means the root disk.
+     * spec.bootDisk</code>), applied at the next restart. Set by the single-VM read only; absent
+     * means the root disk.
      *
      * @return the value, empty when unset or null
      */
@@ -293,8 +305,8 @@ public final class VirtualMachineResponse {
 
     /**
      * Observed guest capabilities: which consoles are attached, whether the guest agent is
-     * connected, and the guest OS when it reports one. <code>None</code> until the operator has
-     * seen a <code>VirtualMachineInstance</code>.
+     * connected, and the guest OS when it reports one. Absent until the platform has seen a <code>
+     * VirtualMachineInstance</code>.
      *
      * @return the value, empty when unset
      */
@@ -357,13 +369,31 @@ public final class VirtualMachineResponse {
     }
 
     /**
-     * The volumes attached as extra disks, in the order the operator reports them. Always present:
+     * The volumes attached as extra disks, in the order the platform reports them. Always present:
      * a VM with no data disk has an empty list.
      *
      * @return the value, never null
      */
     public List<VirtualMachineDiskDto> disks() {
         return Utils.required(disks, "disks");
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * The {@code egress_status} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egressStatus() {
+        return egressStatus.asOptional();
     }
 
     /**
@@ -504,9 +534,9 @@ public final class VirtualMachineResponse {
     }
 
     /**
-     * Whether the owner turned port forwarding on for this VM (<code>spec.portForward</code>,
-     * ADR-0062), as the operator last reported it. Tunnels open only while the platform's rules
-     * allow them too. Absent (an older console) reads as off.
+     * Whether the owner turned port forwarding on for this VM (<code>spec.portForward</code>), as
+     * the platform last reported it. Tunnels open only while the platform's rules allow them too.
+     * Absent reads as off.
      *
      * @return the value, empty when unset
      */
@@ -528,9 +558,8 @@ public final class VirtualMachineResponse {
     }
 
     /**
-     * Whether the root disk was handed over to a volume (<code>spec.rootDisk.released</code>,
-     * ADR-0079 D7). Set by the single-VM read only; absent means the virtual machine still owns its
-     * root disk.
+     * Whether the root disk was handed over to a volume (<code>spec.rootDisk.released</code>). Set
+     * by the single-VM read only; absent means the virtual machine still owns its root disk.
      *
      * @return the value, empty when unset or null
      */
@@ -651,6 +680,8 @@ public final class VirtualMachineResponse {
                 && Objects.equals(desktop, that.desktop)
                 && Objects.equals(disk, that.disk)
                 && Objects.equals(disks, that.disks)
+                && Objects.equals(egress, that.egress)
+                && Objects.equals(egressStatus, that.egressStatus)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(id, that.id)
                 && Objects.equals(imageKey, that.imageKey)
@@ -694,6 +725,8 @@ public final class VirtualMachineResponse {
                 desktop,
                 disk,
                 disks,
+                egress,
+                egressStatus,
                 harborId,
                 id,
                 imageKey,
@@ -748,6 +781,10 @@ public final class VirtualMachineResponse {
                 + disk
                 + ", disks="
                 + disks
+                + ", egress="
+                + egress
+                + ", egressStatus="
+                + egressStatus
                 + ", harborId="
                 + harborId
                 + ", id="
@@ -818,6 +855,8 @@ public final class VirtualMachineResponse {
         private JsonField<VirtualMachineDesktopResponse> desktop = JsonField.missing();
         private String disk;
         private List<VirtualMachineDiskDto> disks;
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
+        private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
         private UUID harborId;
         private UUID id;
         private String imageKey;
@@ -861,8 +900,8 @@ public final class VirtualMachineResponse {
 
         /**
          * The volume the virtual machine asks to boot from instead of its root disk (<code>
-         * spec.bootDisk</code>, ADR-0079 D6), applied at the next restart. Set by the single-VM
-         * read only; absent means the root disk.
+         * spec.bootDisk</code>), applied at the next restart. Set by the single-VM read only;
+         * absent means the root disk.
          *
          * @param bootDisk the value, null to send an explicit {@code null}
          * @return this builder
@@ -902,8 +941,8 @@ public final class VirtualMachineResponse {
 
         /**
          * Observed guest capabilities: which consoles are attached, whether the guest agent is
-         * connected, and the guest OS when it reports one. <code>None</code> until the operator has
-         * seen a <code>VirtualMachineInstance</code>.
+         * connected, and the guest OS when it reports one. Absent until the platform has seen a
+         * <code>VirtualMachineInstance</code>.
          *
          * @param capabilities the value
          * @return this builder
@@ -980,7 +1019,7 @@ public final class VirtualMachineResponse {
         }
 
         /**
-         * The volumes attached as extra disks, in the order the operator reports them. Always
+         * The volumes attached as extra disks, in the order the platform reports them. Always
          * present: a VM with no data disk has an empty list.
          *
          * @param disks the value
@@ -1002,6 +1041,28 @@ public final class VirtualMachineResponse {
                 this.disks = new ArrayList<>();
             }
             this.disks.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The {@code egress_status} property.
+         *
+         * @param egressStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egressStatus(WorkloadEgressStatus egressStatus) {
+            this.egressStatus = JsonField.ofNullable(egressStatus);
             return this;
         }
 
@@ -1189,9 +1250,9 @@ public final class VirtualMachineResponse {
         }
 
         /**
-         * Whether the owner turned port forwarding on for this VM (<code>spec.portForward</code>,
-         * ADR-0062), as the operator last reported it. Tunnels open only while the platform's rules
-         * allow them too. Absent (an older console) reads as off.
+         * Whether the owner turned port forwarding on for this VM (<code>spec.portForward</code>),
+         * as the platform last reported it. Tunnels open only while the platform's rules allow them
+         * too. Absent reads as off.
          *
          * @param portForward the value
          * @return this builder
@@ -1217,9 +1278,9 @@ public final class VirtualMachineResponse {
         }
 
         /**
-         * Whether the root disk was handed over to a volume (<code>spec.rootDisk.released</code>,
-         * ADR-0079 D7). Set by the single-VM read only; absent means the virtual machine still owns
-         * its root disk.
+         * Whether the root disk was handed over to a volume (<code>spec.rootDisk.released</code>).
+         * Set by the single-VM read only; absent means the virtual machine still owns its root
+         * disk.
          *
          * @param rootDiskReleased the value, null to send an explicit {@code null}
          * @return this builder

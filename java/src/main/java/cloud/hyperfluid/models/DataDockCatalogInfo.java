@@ -20,12 +20,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * CRD status summary for a single <code>TrinoCatalog</code>, as returned by <code>
- * GET /api/v1/data-docks/{data_dock_id}/catalogs</code>.
- *
- * <p>Carries the connector <code>kind</code> and the current operator reconcile <code>phase</code>
- * that the Trino metadata endpoint (<code>/catalog</code>) does not expose, letting the SQL Engine
- * Catalogs UI show type + status badges.
+ * Status of one catalog, as returned by <code>GET /api/v1/data-docks/{data_dock_id}/catalogs</code>
+ * .
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -36,6 +32,14 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class DataDockCatalogInfo {
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
+    @JsonProperty("egress_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
+
     @JsonProperty("kind")
     private String kind;
 
@@ -55,6 +59,8 @@ public final class DataDockCatalogInfo {
     private DataDockCatalogInfo() {}
 
     private DataDockCatalogInfo(Builder builder) {
+        this.egress = builder.egress;
+        this.egressStatus = builder.egressStatus;
         this.kind = builder.kind;
         this.message = builder.message;
         this.name = builder.name;
@@ -78,6 +84,8 @@ public final class DataDockCatalogInfo {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.egress = egress;
+        builder.egressStatus = egressStatus;
         builder.kind = kind;
         builder.message = message;
         builder.name = name;
@@ -87,9 +95,27 @@ public final class DataDockCatalogInfo {
     }
 
     /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
+    }
+
+    /**
+     * The {@code egress_status} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egressStatus() {
+        return egressStatus.asOptional();
+    }
+
+    /**
      * Connector kind as a lowercase string (e.g. <code>"iceberg"</code>, <code>"tpch"</code>).
-     * Derived from <code>spec.type</code> via [<code>TrinoCatalogType</code>]'s <code>Display
-     * </code> impl.
+     * Derived from <code>spec.type</code> via <code>TrinoCatalogType</code>'s <code>Display</code>
+     * impl.
      *
      * @return the value, never null
      */
@@ -107,7 +133,7 @@ public final class DataDockCatalogInfo {
     }
 
     /**
-     * Catalog name (<code>spec.name</code> on the <code>TrinoCatalog</code> CR).
+     * Catalog name.
      *
      * @return the value, never null
      */
@@ -116,8 +142,8 @@ public final class DataDockCatalogInfo {
     }
 
     /**
-     * Current reconcile phase (<code>status.phase</code>), or <code>null</code> if the operator has
-     * not yet written a status (CR just applied, no reconcile yet).
+     * Current phase of the catalog, or <code>null</code> when the platform has not reported one
+     * yet.
      *
      * @return the value, empty when unset or null
      */
@@ -153,7 +179,9 @@ public final class DataDockCatalogInfo {
             return false;
         }
         DataDockCatalogInfo that = (DataDockCatalogInfo) o;
-        return Objects.equals(kind, that.kind)
+        return Objects.equals(egress, that.egress)
+                && Objects.equals(egressStatus, that.egressStatus)
+                && Objects.equals(kind, that.kind)
                 && Objects.equals(message, that.message)
                 && Objects.equals(name, that.name)
                 && Objects.equals(phase, that.phase)
@@ -162,13 +190,17 @@ public final class DataDockCatalogInfo {
 
     @Override
     public int hashCode() {
-        return Objects.hash(kind, message, name, phase, additionalProperties);
+        return Objects.hash(egress, egressStatus, kind, message, name, phase, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "DataDockCatalogInfo{"
-                + "kind="
+                + "egress="
+                + egress
+                + ", egressStatus="
+                + egressStatus
+                + ", kind="
                 + kind
                 + ", message="
                 + message
@@ -183,6 +215,8 @@ public final class DataDockCatalogInfo {
 
     /** Builds {@link DataDockCatalogInfo}. */
     public static final class Builder {
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
+        private JsonField<WorkloadEgressStatus> egressStatus = JsonField.missing();
         private String kind;
         private JsonField<String> message = JsonField.missing();
         private String name;
@@ -192,8 +226,30 @@ public final class DataDockCatalogInfo {
         private Builder() {}
 
         /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The {@code egress_status} property.
+         *
+         * @param egressStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egressStatus(WorkloadEgressStatus egressStatus) {
+            this.egressStatus = JsonField.ofNullable(egressStatus);
+            return this;
+        }
+
+        /**
          * Connector kind as a lowercase string (e.g. <code>"iceberg"</code>, <code>"tpch"</code>).
-         * Derived from <code>spec.type</code> via [<code>TrinoCatalogType</code>]'s <code>Display
+         * Derived from <code>spec.type</code> via <code>TrinoCatalogType</code>'s <code>Display
          * </code> impl.
          *
          * @param kind the value
@@ -216,7 +272,7 @@ public final class DataDockCatalogInfo {
         }
 
         /**
-         * Catalog name (<code>spec.name</code> on the <code>TrinoCatalog</code> CR).
+         * Catalog name.
          *
          * @param name the value
          * @return this builder
@@ -227,8 +283,8 @@ public final class DataDockCatalogInfo {
         }
 
         /**
-         * Current reconcile phase (<code>status.phase</code>), or <code>null</code> if the operator
-         * has not yet written a status (CR just applied, no reconcile yet).
+         * Current phase of the catalog, or <code>null</code> when the platform has not reported one
+         * yet.
          *
          * @param phase the value, null to send an explicit {@code null}
          * @return this builder

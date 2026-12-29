@@ -90,8 +90,9 @@ public final class ManifestResult {
     }
 
     /**
-     * Why a document is refused: a lint rule (<code>HC001</code> to <code>HC011</code>), the create
-     * handler's own code, or a guard's (<code>forbidden</code>, <code>feature_disabled</code>).
+     * Why a document is refused: a lint rule (<code>HC001</code> to <code>HC011</code>), the code
+     * the resource's own create route answers, or an access refusal (<code>forbidden</code>, <code>
+     * feature_disabled</code>).
      *
      * @return the value, empty when unset or null
      */
@@ -220,8 +221,8 @@ public final class ManifestResult {
 
         /**
          * Why a document is refused: a lint rule (<code>HC001</code> to <code>HC011</code>), the
-         * create handler's own code, or a guard's (<code>forbidden</code>, <code>feature_disabled
-         * </code>).
+         * code the resource's own create route answers, or an access refusal (<code>forbidden
+         * </code>, <code>feature_disabled</code>).
          *
          * @param code the value, null to send an explicit {@code null}
          * @return this builder

@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Lifecycle status of the pool, derived from the CR <code>.status</code> subresource.
+ * Lifecycle status of the pool.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -33,6 +33,10 @@ import java.util.Optional;
 public final class GithubRunnerStatusResponse {
     @JsonProperty("current_runners")
     private Integer currentRunners;
+
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgressStatus> egress = JsonField.missing();
 
     @JsonProperty("failed_runners")
     private Integer failedRunners;
@@ -61,6 +65,7 @@ public final class GithubRunnerStatusResponse {
 
     private GithubRunnerStatusResponse(Builder builder) {
         this.currentRunners = builder.currentRunners;
+        this.egress = builder.egress;
         this.failedRunners = builder.failedRunners;
         this.message = builder.message;
         this.pendingRunners = builder.pendingRunners;
@@ -87,6 +92,7 @@ public final class GithubRunnerStatusResponse {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.currentRunners = currentRunners;
+        builder.egress = egress;
         builder.failedRunners = failedRunners;
         builder.message = message;
         builder.pendingRunners = pendingRunners;
@@ -104,6 +110,15 @@ public final class GithubRunnerStatusResponse {
      */
     public Integer currentRunners() {
         return Utils.required(currentRunners, "current_runners");
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgressStatus> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -135,12 +150,7 @@ public final class GithubRunnerStatusResponse {
 
     /**
      * <code>"Pending"</code>, <code>"Provisioning"</code>, <code>"Running"</code>, <code>"Failed"
-     * </code>; <code>null</code> before the operator acts on the CR.
-     *
-     * <p>Also <code>"Terminating"</code> — not a CR phase, but derived from <code>
-     * metadata.deletionTimestamp</code>: a deleted pool stays listable until the operator's
-     * finalizer releases, and reporting the phase it had before the delete would render it as a
-     * healthy pool.
+     * </code>; <code>null</code> until the platform has reported it.
      *
      * @return the value, empty when unset or null
      */
@@ -151,9 +161,9 @@ public final class GithubRunnerStatusResponse {
     /**
      * The scale-set name this pool is registered under with GitHub — the exact value a workflow
      * must put in <code>runs-on:</code>. Either the pool's <code>runs_on</code> or, when that is
-     * unset, the name the operator derives (it is namespace-scoped, so two harbors of one org can
-     * both run a pool called <code>ci</code>). Published by the operator, so it is <code>null
-     * </code> until it has reconciled the CR.
+     * unset, the name the platform derives (it is namespace-scoped, so two harbors of one org can
+     * both run a pool called <code>ci</code>). <code>null</code> until the platform has published
+     * it.
      *
      * @return the value, empty when unset or null
      */
@@ -199,6 +209,7 @@ public final class GithubRunnerStatusResponse {
         }
         GithubRunnerStatusResponse that = (GithubRunnerStatusResponse) o;
         return Objects.equals(currentRunners, that.currentRunners)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(failedRunners, that.failedRunners)
                 && Objects.equals(message, that.message)
                 && Objects.equals(pendingRunners, that.pendingRunners)
@@ -212,6 +223,7 @@ public final class GithubRunnerStatusResponse {
     public int hashCode() {
         return Objects.hash(
                 currentRunners,
+                egress,
                 failedRunners,
                 message,
                 pendingRunners,
@@ -226,6 +238,8 @@ public final class GithubRunnerStatusResponse {
         return "GithubRunnerStatusResponse{"
                 + "currentRunners="
                 + currentRunners
+                + ", egress="
+                + egress
                 + ", failedRunners="
                 + failedRunners
                 + ", message="
@@ -246,6 +260,7 @@ public final class GithubRunnerStatusResponse {
     /** Builds {@link GithubRunnerStatusResponse}. */
     public static final class Builder {
         private Integer currentRunners;
+        private JsonField<WorkloadEgressStatus> egress = JsonField.missing();
         private Integer failedRunners;
         private JsonField<String> message = JsonField.missing();
         private Integer pendingRunners;
@@ -264,6 +279,17 @@ public final class GithubRunnerStatusResponse {
          */
         public Builder currentRunners(Integer currentRunners) {
             this.currentRunners = currentRunners;
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgressStatus egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 
@@ -302,12 +328,7 @@ public final class GithubRunnerStatusResponse {
 
         /**
          * <code>"Pending"</code>, <code>"Provisioning"</code>, <code>"Running"</code>, <code>
-         * "Failed"</code>; <code>null</code> before the operator acts on the CR.
-         *
-         * <p>Also <code>"Terminating"</code> — not a CR phase, but derived from <code>
-         * metadata.deletionTimestamp</code>: a deleted pool stays listable until the operator's
-         * finalizer releases, and reporting the phase it had before the delete would render it as a
-         * healthy pool.
+         * "Failed"</code>; <code>null</code> until the platform has reported it.
          *
          * @param phase the value, null to send an explicit {@code null}
          * @return this builder
@@ -320,9 +341,9 @@ public final class GithubRunnerStatusResponse {
         /**
          * The scale-set name this pool is registered under with GitHub — the exact value a workflow
          * must put in <code>runs-on:</code>. Either the pool's <code>runs_on</code> or, when that
-         * is unset, the name the operator derives (it is namespace-scoped, so two harbors of one
-         * org can both run a pool called <code>ci</code>). Published by the operator, so it is
-         * <code>null</code> until it has reconciled the CR.
+         * is unset, the name the platform derives (it is namespace-scoped, so two harbors of one
+         * org can both run a pool called <code>ci</code>). <code>null</code> until the platform has
+         * published it.
          *
          * @param runnerScaleSetName the value, null to send an explicit {@code null}
          * @return this builder

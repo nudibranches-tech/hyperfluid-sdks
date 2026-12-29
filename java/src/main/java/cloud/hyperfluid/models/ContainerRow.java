@@ -179,8 +179,8 @@ public final class ContainerRow {
 
     /**
      * Platform machinery rather than the organization's own container. Always <code>false</code> in
-     * an organization-facing response (those rows are filtered out, see [<code>Audience</code>]);
-     * the cockpit renders it as a badge.
+     * an organization-facing response (those rows are filtered out, see <code>Audience</code>); the
+     * cockpit renders it as a badge.
      *
      * @return the value, never null
      */
@@ -450,8 +450,8 @@ public final class ContainerRow {
 
         /**
          * Platform machinery rather than the organization's own container. Always <code>false
-         * </code> in an organization-facing response (those rows are filtered out, see [<code>
-         * Audience</code>]); the cockpit renders it as a badge.
+         * </code> in an organization-facing response (those rows are filtered out, see <code>
+         * Audience</code>); the cockpit renders it as a badge.
          *
          * @param internal the value
          * @return this builder

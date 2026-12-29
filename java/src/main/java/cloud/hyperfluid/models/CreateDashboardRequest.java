@@ -92,7 +92,7 @@ public final class CreateDashboardRequest {
     }
 
     /**
-     * Attach the dashboard to a Container App of the same organization and Harbor (issue #4727).
+     * Attach the dashboard to a Container App of the same organization and Harbor.
      *
      * @return the value, empty when unset or null
      */
@@ -227,8 +227,7 @@ public final class CreateDashboardRequest {
         private Builder() {}
 
         /**
-         * Attach the dashboard to a Container App of the same organization and Harbor (issue
-         * #4727).
+         * Attach the dashboard to a Container App of the same organization and Harbor.
          *
          * @param containerAppId the value, null to send an explicit {@code null}
          * @return this builder

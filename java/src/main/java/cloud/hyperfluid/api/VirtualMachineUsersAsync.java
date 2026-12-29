@@ -4,6 +4,7 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateVirtualMachineUserCrdRequestBody;
+import cloud.hyperfluid.models.PatchVirtualMachineUserRequestBody;
 import cloud.hyperfluid.models.TagOptions;
 import cloud.hyperfluid.models.VirtualMachineUserResponse;
 import cloud.hyperfluid.models.VirtualMachineUsersPage;
@@ -243,6 +244,55 @@ public final class VirtualMachineUsersAsync {
     }
 
     /**
+     * {@code PATCH
+     * /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param vmId the {@code vm_id} path parameter
+     * @param userId the {@code user_id} path parameter
+     * @param patchVirtualMachineUserRequestBody the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<VirtualMachineUserResponse> updateOrganizationVirtualMachineUser(
+            final UUID organizationId,
+            final UUID vmId,
+            final UUID userId,
+            final PatchVirtualMachineUserRequestBody patchVirtualMachineUserRequestBody) {
+        return updateOrganizationVirtualMachineUser(
+                organizationId,
+                vmId,
+                userId,
+                patchVirtualMachineUserRequestBody,
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code PATCH
+     * /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param vmId the {@code vm_id} path parameter
+     * @param userId the {@code user_id} path parameter
+     * @param patchVirtualMachineUserRequestBody the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<VirtualMachineUserResponse> updateOrganizationVirtualMachineUser(
+            final UUID organizationId,
+            final UUID vmId,
+            final UUID userId,
+            final PatchVirtualMachineUserRequestBody patchVirtualMachineUserRequestBody,
+            final RequestOptions requestOptions) {
+        return sync.exchangeUpdateOrganizationVirtualMachineUser(
+                        organizationId,
+                        vmId,
+                        userId,
+                        patchVirtualMachineUserRequestBody,
+                        requestOptions)
+                .sendAsync();
+    }
+
+    /**
      * {@code DELETE
      * /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd}.
      *
@@ -478,6 +528,58 @@ public final class VirtualMachineUsersAsync {
                         final RequestOptions requestOptions) {
             return sync.exchangeRetrieveOrganizationVirtualMachineUser(
                             organizationId, vmId, userId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code PATCH
+         * /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param vmId the {@code vm_id} path parameter
+         * @param userId the {@code user_id} path parameter
+         * @param patchVirtualMachineUserRequestBody the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VirtualMachineUserResponse>>
+                updateOrganizationVirtualMachineUser(
+                        final UUID organizationId,
+                        final UUID vmId,
+                        final UUID userId,
+                        final PatchVirtualMachineUserRequestBody
+                                patchVirtualMachineUserRequestBody) {
+            return updateOrganizationVirtualMachineUser(
+                    organizationId,
+                    vmId,
+                    userId,
+                    patchVirtualMachineUserRequestBody,
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code PATCH
+         * /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param vmId the {@code vm_id} path parameter
+         * @param userId the {@code user_id} path parameter
+         * @param patchVirtualMachineUserRequestBody the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VirtualMachineUserResponse>>
+                updateOrganizationVirtualMachineUser(
+                        final UUID organizationId,
+                        final UUID vmId,
+                        final UUID userId,
+                        final PatchVirtualMachineUserRequestBody patchVirtualMachineUserRequestBody,
+                        final RequestOptions requestOptions) {
+            return sync.exchangeUpdateOrganizationVirtualMachineUser(
+                            organizationId,
+                            vmId,
+                            userId,
+                            patchVirtualMachineUserRequestBody,
+                            requestOptions)
                     .sendRawAsync();
         }
 

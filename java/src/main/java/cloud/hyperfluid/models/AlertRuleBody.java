@@ -23,7 +23,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Write payload; maps 1:1 to [<code>AlertRuleInput</code>].
+ * Write payload; maps 1:1 to <code>AlertRuleInput</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -163,8 +163,9 @@ public final class AlertRuleBody {
     }
 
     /**
-     * <code>PanelSpec::id</code> from the catalog, e.g. <code>trino_queued_queries</code> — see
-     * <code>GET /alertable-panels</code>.
+     * Id of the panel in the catalog, e.g. <code>trino_queued_queries</code>. The list comes from
+     * <code>GET
+     * /alertable-panels</code>.
      *
      * @return the value, never null
      */
@@ -384,8 +385,9 @@ public final class AlertRuleBody {
         }
 
         /**
-         * <code>PanelSpec::id</code> from the catalog, e.g. <code>trino_queued_queries</code> — see
-         * <code>GET /alertable-panels</code>.
+         * Id of the panel in the catalog, e.g. <code>trino_queued_queries</code>. The list comes
+         * from <code>GET
+         * /alertable-panels</code>.
          *
          * @param panelId the value
          * @return this builder

@@ -18,10 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Platform defaults an absent environment/run field resolves to at reconcile (ADR-0050 §5) - read
- * straight off <code>hf_lib_domain_nextflow</code>'s constants, so this is the single source of
- * truth the frontend's placeholders follow instead of a hand-copied TypeScript duplicate that can
- * drift.
+ * The platform defaults that apply to a field an environment or a run leaves absent.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -148,7 +148,7 @@ public final class LogInvestigationLog {
     }
 
     /**
-     * <code>None</code> for a purge, which names no single run.
+     * Absent for a purge, which names no single run.
      *
      * @return the value, empty when unset or null
      */
@@ -309,7 +309,7 @@ public final class LogInvestigationLog {
         }
 
         /**
-         * <code>None</code> for a purge, which names no single run.
+         * Absent for a purge, which names no single run.
          *
          * @param runId the value, null to send an explicit {@code null}
          * @return this builder

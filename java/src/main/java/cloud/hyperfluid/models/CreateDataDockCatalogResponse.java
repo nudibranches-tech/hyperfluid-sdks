@@ -20,8 +20,6 @@ import java.util.Objects;
 /**
  * Response for <code>POST /api/v1/data-docks/{data_dock_id}/catalogs</code>.
  *
- * <p>Returned immediately after the <code>TrinoCatalog</code> CRD is applied.
- *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -70,7 +68,7 @@ public final class CreateDataDockCatalogResponse {
     }
 
     /**
-     * Name of the <code>TrinoCatalog</code> CR that was created.
+     * Name of the catalog that was created.
      *
      * @return the value, never null
      */
@@ -146,7 +144,7 @@ public final class CreateDataDockCatalogResponse {
         private Builder() {}
 
         /**
-         * Name of the <code>TrinoCatalog</code> CR that was created.
+         * Name of the catalog that was created.
          *
          * @param catalogName the value
          * @return this builder

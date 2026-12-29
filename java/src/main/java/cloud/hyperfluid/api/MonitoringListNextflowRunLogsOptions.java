@@ -94,8 +94,7 @@ public final class MonitoringListNextflowRunLogsOptions {
     }
 
     /**
-     * Optional free-text search term, matched against the log message. Embedded as an escaped,
-     * case-insensitive LogsQL regex filter — never raw query syntax. Interpreted according to
+     * Optional free-text search term, matched against the log message. Interpreted according to
      * <code>search_mode</code>.
      *
      * @return the value, empty when unset
@@ -137,8 +136,7 @@ public final class MonitoringListNextflowRunLogsOptions {
     }
 
     /**
-     * Optional CRI stream filter (<code>stdout</code> | <code>stderr</code>). Maps to a static
-     * exact <code>stream:="…"</code> LogsQL filter.
+     * Optional CRI stream filter (<code>stdout</code> | <code>stderr</code>).
      *
      * @return the value, empty when unset
      */
@@ -147,8 +145,7 @@ public final class MonitoringListNextflowRunLogsOptions {
     }
 
     /**
-     * Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over
-     * the unstructured message text (heuristic — see ADR-0020; false positives accepted).
+     * Optional severity filter.
      *
      * @return the value, empty when unset
      */
@@ -192,7 +189,7 @@ public final class MonitoringListNextflowRunLogsOptions {
      * Which parts of the answer to compute: <code>all</code> (default), <code>entries</code> (one
      * query; <code>sources</code> and <code>histogram</code> are empty and <code>skipped</code>) or
      * <code>facets</code> (the two facet queries; <code>entries</code> is empty and <code>skipped
-     * </code>). The answer's <code>parts</code> field says what each part holds (ADR-0064 §4.1).
+     * </code>). The answer's <code>parts</code> field says what each part holds.
      *
      * @return the value, empty when unset
      */
@@ -309,8 +306,7 @@ public final class MonitoringListNextflowRunLogsOptions {
         }
 
         /**
-         * Optional free-text search term, matched against the log message. Embedded as an escaped,
-         * case-insensitive LogsQL regex filter — never raw query syntax. Interpreted according to
+         * Optional free-text search term, matched against the log message. Interpreted according to
          * <code>search_mode</code>.
          *
          * @param search the value, null to leave it out
@@ -361,8 +357,7 @@ public final class MonitoringListNextflowRunLogsOptions {
         }
 
         /**
-         * Optional CRI stream filter (<code>stdout</code> | <code>stderr</code>). Maps to a static
-         * exact <code>stream:="…"</code> LogsQL filter.
+         * Optional CRI stream filter (<code>stdout</code> | <code>stderr</code>).
          *
          * @param stream the value, null to leave it out
          * @return this builder
@@ -373,8 +368,7 @@ public final class MonitoringListNextflowRunLogsOptions {
         }
 
         /**
-         * Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause
-         * over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
+         * Optional severity filter.
          *
          * @param level the value, null to leave it out
          * @return this builder
@@ -426,8 +420,7 @@ public final class MonitoringListNextflowRunLogsOptions {
          * Which parts of the answer to compute: <code>all</code> (default), <code>entries</code>
          * (one query; <code>sources</code> and <code>histogram</code> are empty and <code>skipped
          * </code>) or <code>facets</code> (the two facet queries; <code>entries</code> is empty and
-         * <code>skipped</code>). The answer's <code>parts</code> field says what each part holds
-         * (ADR-0064 §4.1).
+         * <code>skipped</code>). The answer's <code>parts</code> field says what each part holds.
          *
          * @param include the value, null to leave it out
          * @return this builder

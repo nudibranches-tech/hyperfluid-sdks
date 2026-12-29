@@ -193,7 +193,7 @@ public final class DraftCapability {
     }
 
     /**
-     * The pages of the feature, with their states (ADR-0060 D14).
+     * The pages of the feature, with their states.
      *
      * @return the value, empty when unset
      */
@@ -527,7 +527,7 @@ public final class DraftCapability {
         }
 
         /**
-         * The pages of the feature, with their states (ADR-0060 D14).
+         * The pages of the feature, with their states.
          *
          * @param screens the value
          * @return this builder

@@ -129,7 +129,7 @@ public final class UpdateProductRequest {
 
     /**
      * Preview's harbor: only the catalog's own, the one every environment is in. Any other is
-     * refused with 409 <code>harbor_not_in_catalog</code> (ADR-0060 D12).
+     * refused with 409 <code>harbor_not_in_catalog</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -273,7 +273,7 @@ public final class UpdateProductRequest {
 
         /**
          * Preview's harbor: only the catalog's own, the one every environment is in. Any other is
-         * refused with 409 <code>harbor_not_in_catalog</code> (ADR-0060 D12).
+         * refused with 409 <code>harbor_not_in_catalog</code>.
          *
          * @param stagingHarborId the value, null to send an explicit {@code null}
          * @return this builder

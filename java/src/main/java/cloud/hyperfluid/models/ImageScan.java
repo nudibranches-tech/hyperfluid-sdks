@@ -22,9 +22,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * A persisted image scan — one row per <code>(registry_id, digest)</code>. The <code>report</code>
- * is the full Trivy JSON; the read-views and the API surface only the summary projection ([<code>
- * ScanSummary</code>]).
+ * A persisted image scan — one row per <code>(registry_id, digest)</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -192,7 +190,7 @@ public final class ImageScan {
     }
 
     /**
-     * Full Trivy JSON report; <code>None</code> until published / on failure.
+     * Full JSON report of the last scan that succeeded; absent until one does.
      *
      * @return the value, empty when unset
      */
@@ -229,7 +227,7 @@ public final class ImageScan {
 
     /**
      * Most severe non-empty bucket as the canonical UPPERCASE token (<code>CRITICAL</code>/<code>
-     * HIGH</code>/…); <code>None</code> when clean or not yet scanned.
+     * HIGH</code>/…); absent when clean or not yet scanned.
      *
      * @return the value, empty when unset or null
      */
@@ -452,7 +450,7 @@ public final class ImageScan {
         }
 
         /**
-         * Full Trivy JSON report; <code>None</code> until published / on failure.
+         * Full JSON report of the last scan that succeeded; absent until one does.
          *
          * @param report the value
          * @return this builder
@@ -497,7 +495,7 @@ public final class ImageScan {
 
         /**
          * Most severe non-empty bucket as the canonical UPPERCASE token (<code>CRITICAL</code>/
-         * <code>HIGH</code>/…); <code>None</code> when clean or not yet scanned.
+         * <code>HIGH</code>/…); absent when clean or not yet scanned.
          *
          * @param severityMax the value, null to send an explicit {@code null}
          * @return this builder

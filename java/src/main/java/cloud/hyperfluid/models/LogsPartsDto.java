@@ -18,9 +18,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Which parts of a logs answer were computed (ADR-0064 §4.1). A part that is <code>skipped</code>,
- * <code>failed</code>, <code>timeout</code> or <code>busy</code> is empty on purpose: the status is
- * what tells "nothing matched" from "not answered".
+ * Which parts of a logs answer were computed. A part that is <code>skipped</code>, <code>failed
+ * </code>, <code>timeout</code> or <code>busy</code> is empty on purpose: the status is what tells
+ * "nothing matched" from "not answered".
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

@@ -104,7 +104,7 @@ class GitHubRunnersTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"connection\":\"sample\",\"egress_mode\":\"allowlist\",\"flavor\":{\"kind\":\"s\"},\"github_config_url\":\"sample\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"max_runners\":-123456789,\"min_runners\":123456789,\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"current_runners\":-2147483648,\"failed_runners\":123456789,\"pending_runners\":-2147483648,\"running_runners\":-2147483648}}]");
+                        "[{\"connection\":\"sample\",\"flavor\":{\"kind\":\"s\"},\"github_config_url\":\"sample\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"max_runners\":2147483647,\"min_runners\":-123456789,\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"current_runners\":2147483647,\"failed_runners\":2147483647,\"pending_runners\":2147483647,\"running_runners\":2147483647}}]");
         mock.client
                 .gitHubRunners()
                 .list(
@@ -122,7 +122,7 @@ class GitHubRunnersTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"connection\":\"sample\",\"egress_mode\":\"allowlist\",\"flavor\":{\"kind\":\"s\"},\"github_config_url\":\"sample\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"max_runners\":-123456789,\"min_runners\":123456789,\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"current_runners\":-2147483648,\"failed_runners\":123456789,\"pending_runners\":-2147483648,\"running_runners\":-2147483648}}");
+                        "{\"connection\":\"sample\",\"flavor\":{\"kind\":\"s\"},\"github_config_url\":\"sample\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"max_runners\":2147483647,\"min_runners\":-123456789,\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"current_runners\":2147483647,\"failed_runners\":2147483647,\"pending_runners\":2147483647,\"running_runners\":2147483647}}");
         mock.client
                 .gitHubRunners()
                 .create(
@@ -143,7 +143,7 @@ class GitHubRunnersTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"connection\":\"sample\",\"egress_mode\":\"allowlist\",\"flavor\":{\"kind\":\"s\"},\"github_config_url\":\"sample\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"max_runners\":-123456789,\"min_runners\":123456789,\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"current_runners\":-2147483648,\"failed_runners\":123456789,\"pending_runners\":-2147483648,\"running_runners\":-2147483648}}");
+                        "{\"connection\":\"sample\",\"flavor\":{\"kind\":\"s\"},\"github_config_url\":\"sample\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"max_runners\":2147483647,\"min_runners\":-123456789,\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"current_runners\":2147483647,\"failed_runners\":2147483647,\"pending_runners\":2147483647,\"running_runners\":2147483647}}");
         mock.client
                 .gitHubRunners()
                 .retrieve(
@@ -178,7 +178,7 @@ class GitHubRunnersTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"connection\":\"sample\",\"egress_mode\":\"allowlist\",\"flavor\":{\"kind\":\"s\"},\"github_config_url\":\"sample\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"max_runners\":-123456789,\"min_runners\":123456789,\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"current_runners\":-2147483648,\"failed_runners\":123456789,\"pending_runners\":-2147483648,\"running_runners\":-2147483648}}");
+                        "{\"connection\":\"sample\",\"flavor\":{\"kind\":\"s\"},\"github_config_url\":\"sample\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"max_runners\":2147483647,\"min_runners\":-123456789,\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"resources\":{\"dind_cpu\":\"sample\",\"dind_memory\":\"sample\",\"disk\":\"sample\",\"runner_cpu\":\"sample\",\"runner_memory\":\"sample\"},\"status\":{\"current_runners\":2147483647,\"failed_runners\":2147483647,\"pending_runners\":2147483647,\"running_runners\":2147483647}}");
         mock.client
                 .gitHubRunners()
                 .update(

@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Ceiling on the task namespace. <code>None</code> fields resolve to the platform defaults.
+ * Ceiling on the task namespace. Absent fields resolve to the platform defaults.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

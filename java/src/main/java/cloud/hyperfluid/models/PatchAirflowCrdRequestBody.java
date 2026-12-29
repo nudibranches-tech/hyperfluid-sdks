@@ -128,7 +128,7 @@ public final class PatchAirflowCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only, not stored in the CRD).
+     * Optional description.
      *
      * @return the value, empty when unset or null
      */
@@ -188,7 +188,7 @@ public final class PatchAirflowCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only, not stored in the CRD).
+     * User-defined tags.
      *
      * @return the value, empty when unset or null
      */
@@ -346,7 +346,7 @@ public final class PatchAirflowCrdRequestBody {
         }
 
         /**
-         * Optional description (DB-only, not stored in the CRD).
+         * Optional description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -418,7 +418,7 @@ public final class PatchAirflowCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only, not stored in the CRD).
+         * User-defined tags.
          *
          * @param tags the value, null to send an explicit {@code null}
          * @return this builder

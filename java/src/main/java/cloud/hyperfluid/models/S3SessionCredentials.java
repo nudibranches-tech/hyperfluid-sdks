@@ -134,8 +134,8 @@ public final class S3SessionCredentials {
     }
 
     /**
-     * SigV4 signs over the region: ours is the RGW zonegroup <code>api_name</code> (<code>default
-     * </code>), not <code>us-east-1</code>. Wrong value fails every signature check.
+     * Region to sign the requests for: <code>default</code>, not <code>us-east-1</code>. Wrong
+     * value fails every signature check.
      *
      * @return the value, never null
      */
@@ -306,8 +306,8 @@ public final class S3SessionCredentials {
         }
 
         /**
-         * SigV4 signs over the region: ours is the RGW zonegroup <code>api_name</code> (<code>
-         * default</code>), not <code>us-east-1</code>. Wrong value fails every signature check.
+         * Region to sign the requests for: <code>default</code>, not <code>us-east-1</code>. Wrong
+         * value fails every signature check.
          *
          * @param region the value
          * @return this builder

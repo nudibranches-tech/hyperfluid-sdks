@@ -35,6 +35,10 @@ public final class StartHelmConversionRunRequest {
     @JsonProperty("chart_path")
     private String chartPath;
 
+    @JsonProperty("egress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadEgress> egress = JsonField.missing();
+
     @JsonProperty("engine")
     private HelmConversionEngine engine;
 
@@ -55,6 +59,7 @@ public final class StartHelmConversionRunRequest {
 
     private StartHelmConversionRunRequest(Builder builder) {
         this.chartPath = builder.chartPath;
+        this.egress = builder.egress;
         this.engine = builder.engine;
         this.ref = builder.ref;
         this.repositoryId = builder.repositoryId;
@@ -79,6 +84,7 @@ public final class StartHelmConversionRunRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.chartPath = chartPath;
+        builder.egress = egress;
         builder.engine = engine;
         builder.ref = ref;
         builder.repositoryId = repositoryId;
@@ -94,6 +100,15 @@ public final class StartHelmConversionRunRequest {
      */
     public String chartPath() {
         return Utils.required(chartPath, "chart_path");
+    }
+
+    /**
+     * The {@code egress} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadEgress> egress() {
+        return egress.asOptional();
     }
 
     /**
@@ -161,6 +176,7 @@ public final class StartHelmConversionRunRequest {
         }
         StartHelmConversionRunRequest that = (StartHelmConversionRunRequest) o;
         return Objects.equals(chartPath, that.chartPath)
+                && Objects.equals(egress, that.egress)
                 && Objects.equals(engine, that.engine)
                 && Objects.equals(ref, that.ref)
                 && Objects.equals(repositoryId, that.repositoryId)
@@ -170,7 +186,8 @@ public final class StartHelmConversionRunRequest {
 
     @Override
     public int hashCode() {
-        return Objects.hash(chartPath, engine, ref, repositoryId, valuesFile, additionalProperties);
+        return Objects.hash(
+                chartPath, egress, engine, ref, repositoryId, valuesFile, additionalProperties);
     }
 
     @Override
@@ -178,6 +195,8 @@ public final class StartHelmConversionRunRequest {
         return "StartHelmConversionRunRequest{"
                 + "chartPath="
                 + chartPath
+                + ", egress="
+                + egress
                 + ", engine="
                 + engine
                 + ", ref="
@@ -194,6 +213,7 @@ public final class StartHelmConversionRunRequest {
     /** Builds {@link StartHelmConversionRunRequest}. */
     public static final class Builder {
         private String chartPath;
+        private JsonField<WorkloadEgress> egress = JsonField.missing();
         private HelmConversionEngine engine;
         private JsonField<String> ref = JsonField.missing();
         private UUID repositoryId;
@@ -210,6 +230,17 @@ public final class StartHelmConversionRunRequest {
          */
         public Builder chartPath(String chartPath) {
             this.chartPath = chartPath;
+            return this;
+        }
+
+        /**
+         * The {@code egress} property.
+         *
+         * @param egress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egress(WorkloadEgress egress) {
+            this.egress = JsonField.ofNullable(egress);
             return this;
         }
 

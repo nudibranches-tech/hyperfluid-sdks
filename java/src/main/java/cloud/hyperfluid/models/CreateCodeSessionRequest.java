@@ -33,9 +33,6 @@ public final class CreateCodeSessionRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> agent = JsonField.missing();
 
-    @JsonProperty("attachments")
-    private List<MessageAttachment> attachments;
-
     @JsonProperty("effort")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> effort = JsonField.missing();
@@ -59,6 +56,9 @@ public final class CreateCodeSessionRequest {
     @JsonProperty("prompt")
     private String prompt;
 
+    @JsonProperty("prompt_follows")
+    private Boolean promptFollows;
+
     @JsonProperty("repositories")
     private List<CodeRepositoryInput> repositories;
 
@@ -72,13 +72,13 @@ public final class CreateCodeSessionRequest {
 
     private CreateCodeSessionRequest(Builder builder) {
         this.agent = builder.agent;
-        this.attachments = Utils.copyList(builder.attachments);
         this.effort = builder.effort;
         this.handoff = builder.handoff;
         this.model = builder.model;
         this.permissionMode = builder.permissionMode;
         this.profile = builder.profile;
         this.prompt = builder.prompt;
+        this.promptFollows = builder.promptFollows;
         this.repositories = Utils.copyList(builder.repositories);
         this.visibility = builder.visibility;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -101,13 +101,13 @@ public final class CreateCodeSessionRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.agent = agent;
-        builder.attachments = Utils.mutableList(attachments);
         builder.effort = effort;
         builder.handoff = handoff;
         builder.model = model;
         builder.permissionMode = permissionMode;
         builder.profile = profile;
         builder.prompt = prompt;
+        builder.promptFollows = promptFollows;
         builder.repositories = Utils.mutableList(repositories);
         builder.visibility = visibility;
         builder.additionalProperties.putAll(additionalProperties);
@@ -121,15 +121,6 @@ public final class CreateCodeSessionRequest {
      */
     public Optional<String> agent() {
         return agent.asOptional();
-    }
-
-    /**
-     * The {@code attachments} property.
-     *
-     * @return the value, empty when unset
-     */
-    public Optional<List<MessageAttachment>> attachments() {
-        return Optional.ofNullable(attachments);
     }
 
     /**
@@ -179,12 +170,23 @@ public final class CreateCodeSessionRequest {
 
     /**
      * The first prompt; it also names the session and its working branch. Empty with <code>handoff
-     * </code>, which brings its own.
+     * </code>, which brings its own, or with <code>prompt_follows</code>.
      *
      * @return the value, empty when unset
      */
     public Optional<String> prompt() {
         return Optional.ofNullable(prompt);
+    }
+
+    /**
+     * The first prompt carries files, which can only be uploaded to a session that exists: <code>
+     * prompt</code> still names the session, but is not queued or recorded here, and the caller
+     * sends it (with the files' references) to the new session once they are uploaded.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> promptFollows() {
+        return Optional.ofNullable(promptFollows);
     }
 
     /**
@@ -235,13 +237,13 @@ public final class CreateCodeSessionRequest {
         }
         CreateCodeSessionRequest that = (CreateCodeSessionRequest) o;
         return Objects.equals(agent, that.agent)
-                && Objects.equals(attachments, that.attachments)
                 && Objects.equals(effort, that.effort)
                 && Objects.equals(handoff, that.handoff)
                 && Objects.equals(model, that.model)
                 && Objects.equals(permissionMode, that.permissionMode)
                 && Objects.equals(profile, that.profile)
                 && Objects.equals(prompt, that.prompt)
+                && Objects.equals(promptFollows, that.promptFollows)
                 && Objects.equals(repositories, that.repositories)
                 && Objects.equals(visibility, that.visibility)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -251,13 +253,13 @@ public final class CreateCodeSessionRequest {
     public int hashCode() {
         return Objects.hash(
                 agent,
-                attachments,
                 effort,
                 handoff,
                 model,
                 permissionMode,
                 profile,
                 prompt,
+                promptFollows,
                 repositories,
                 visibility,
                 additionalProperties);
@@ -268,8 +270,6 @@ public final class CreateCodeSessionRequest {
         return "CreateCodeSessionRequest{"
                 + "agent="
                 + agent
-                + ", attachments="
-                + attachments
                 + ", effort="
                 + effort
                 + ", handoff="
@@ -282,6 +282,8 @@ public final class CreateCodeSessionRequest {
                 + profile
                 + ", prompt="
                 + prompt
+                + ", promptFollows="
+                + promptFollows
                 + ", repositories="
                 + repositories
                 + ", visibility="
@@ -294,13 +296,13 @@ public final class CreateCodeSessionRequest {
     /** Builds {@link CreateCodeSessionRequest}. */
     public static final class Builder {
         private JsonField<String> agent = JsonField.missing();
-        private List<MessageAttachment> attachments;
         private JsonField<String> effort = JsonField.missing();
         private JsonField<CodeHandoffInput> handoff = JsonField.missing();
         private JsonField<String> model = JsonField.missing();
         private JsonField<CodePermissionModeDto> permissionMode = JsonField.missing();
         private JsonField<String> profile = JsonField.missing();
         private String prompt;
+        private Boolean promptFollows;
         private List<CodeRepositoryInput> repositories;
         private JsonField<CodeVisibilityDto> visibility = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -315,31 +317,6 @@ public final class CreateCodeSessionRequest {
          */
         public Builder agent(String agent) {
             this.agent = JsonField.ofNullable(agent);
-            return this;
-        }
-
-        /**
-         * The {@code attachments} property.
-         *
-         * @param attachments the value
-         * @return this builder
-         */
-        public Builder attachments(List<MessageAttachment> attachments) {
-            this.attachments = Utils.mutableList(attachments);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code attachments}.
-         *
-         * @param item the item
-         * @return this builder
-         */
-        public Builder addAttachmentsItem(MessageAttachment item) {
-            if (this.attachments == null) {
-                this.attachments = new ArrayList<>();
-            }
-            this.attachments.add(item);
             return this;
         }
 
@@ -400,13 +377,26 @@ public final class CreateCodeSessionRequest {
 
         /**
          * The first prompt; it also names the session and its working branch. Empty with <code>
-         * handoff</code>, which brings its own.
+         * handoff</code>, which brings its own, or with <code>prompt_follows</code>.
          *
          * @param prompt the value
          * @return this builder
          */
         public Builder prompt(String prompt) {
             this.prompt = prompt;
+            return this;
+        }
+
+        /**
+         * The first prompt carries files, which can only be uploaded to a session that exists:
+         * <code>prompt</code> still names the session, but is not queued or recorded here, and the
+         * caller sends it (with the files' references) to the new session once they are uploaded.
+         *
+         * @param promptFollows the value
+         * @return this builder
+         */
+        public Builder promptFollows(Boolean promptFollows) {
+            this.promptFollows = promptFollows;
             return this;
         }
 

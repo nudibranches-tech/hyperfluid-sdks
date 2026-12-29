@@ -13,10 +13,6 @@ import java.util.Objects;
  * L7 protocol of a <code>ContainerApp</code> port, mapping to <code>ServicePort.appProtocol</code>
  * using the values gateways recognise.
  *
- * <p>Only HTTP for now: the platform ingress terminates HTTP(S) and there is no listener for
- * anything else. <code>TCPRoute</code>/<code>UDPRoute</code> exposure arrives with the Cilium 1.20
- * upgrade (#3769), which is when this enum grows.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

@@ -73,7 +73,7 @@ public final class ConfigAppliedView {
     }
 
     /**
-     * The operator's message, in its own words.
+     * The platform's message, in its own words.
      *
      * @return the value, empty when unset or null
      */
@@ -82,7 +82,7 @@ public final class ConfigAppliedView {
     }
 
     /**
-     * The operator's reason code (<code>CapabilityMissing</code>, <code>VersioningNotOpen</code>,
+     * The platform's reason code (<code>CapabilityMissing</code>, <code>VersioningNotOpen</code>,
      * <code>InvalidConfig</code>, <code>UnknownStorageClass</code>, <code>ObjectLockNotOpen</code>,
      * <code>ObjectLockNotEnabledAtCreation</code>, <code>&lt;Kind&gt;NotApplied</code>, <code>
      * QuotaNotApplied</code>, <code>BackendNotReady</code>...). Absent when nothing names one.
@@ -165,7 +165,7 @@ public final class ConfigAppliedView {
         private Builder() {}
 
         /**
-         * The operator's message, in its own words.
+         * The platform's message, in its own words.
          *
          * @param message the value, null to send an explicit {@code null}
          * @return this builder
@@ -176,7 +176,7 @@ public final class ConfigAppliedView {
         }
 
         /**
-         * The operator's reason code (<code>CapabilityMissing</code>, <code>VersioningNotOpen
+         * The platform's reason code (<code>CapabilityMissing</code>, <code>VersioningNotOpen
          * </code>, <code>InvalidConfig</code>, <code>UnknownStorageClass</code>, <code>
          * ObjectLockNotOpen</code>, <code>ObjectLockNotEnabledAtCreation</code>, <code>
          * &lt;Kind&gt;NotApplied</code>, <code>QuotaNotApplied</code>, <code>BackendNotReady</code>

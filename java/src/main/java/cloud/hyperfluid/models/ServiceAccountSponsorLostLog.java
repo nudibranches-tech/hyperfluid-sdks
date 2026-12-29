@@ -22,8 +22,8 @@ import java.util.UUID;
 
 /**
  * The sponsor of a service account is gone (no user, no longer a member) or no longer holds <code>
- * service_account:update</code> on it (ADR-0077 cycle 2, B20). One record per account, when the
- * sponsor watch first notices.
+ * service_account:update</code> on it. One record per account, when the sponsor watch first
+ * notices.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

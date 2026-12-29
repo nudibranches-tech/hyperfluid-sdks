@@ -20,8 +20,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * How the instances of a workload are spread over the machines of its placement (ADR-0070 D12), as
- * the operator observed it. Never names a machine.
+ * How the instances of a workload are spread over the machines of its placement, as the platform
+ * observed it. Never names a machine.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

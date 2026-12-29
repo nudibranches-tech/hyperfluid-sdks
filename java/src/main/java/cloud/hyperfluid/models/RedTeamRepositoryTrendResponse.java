@@ -22,7 +22,7 @@ import java.util.UUID;
 
 /**
  * A repository's history: its tracked runs that stored results, newest first. Ad hoc runs never
- * count (D9).
+ * count.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

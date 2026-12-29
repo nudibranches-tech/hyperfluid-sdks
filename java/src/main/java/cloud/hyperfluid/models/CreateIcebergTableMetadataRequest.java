@@ -23,9 +23,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Request to create an Iceberg table. The backend renders the DDL from <code>columns</code>, saves
- * the metadata and materializes the TrinoTable CRD from the same input. <code>columns</code> is
- * required: a request without it gets a 400.
+ * Request to create an Iceberg table. <code>columns</code> is required: a request without it gets a
+ * 400.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -62,6 +61,10 @@ public final class CreateIcebergTableMetadataRequest {
     @JsonProperty("schema_id")
     private UUID schemaId;
 
+    @JsonProperty("schema_name")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> schemaName = JsonField.missing();
+
     @JsonProperty("sort_order")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<List<String>> sortOrder = JsonField.missing();
@@ -85,6 +88,7 @@ public final class CreateIcebergTableMetadataRequest {
         this.partitionBy = builder.partitionBy.map(Utils::copyList);
         this.primaryKey = builder.primaryKey.map(Utils::copyList);
         this.schemaId = builder.schemaId;
+        this.schemaName = builder.schemaName;
         this.sortOrder = builder.sortOrder.map(Utils::copyList);
         this.tableName = builder.tableName;
         this.tableProperties = builder.tableProperties;
@@ -114,6 +118,7 @@ public final class CreateIcebergTableMetadataRequest {
         builder.partitionBy = partitionBy.map(Utils::mutableList);
         builder.primaryKey = primaryKey.map(Utils::mutableList);
         builder.schemaId = schemaId;
+        builder.schemaName = schemaName;
         builder.sortOrder = sortOrder.map(Utils::mutableList);
         builder.tableName = tableName;
         builder.tableProperties = tableProperties;
@@ -178,12 +183,22 @@ public final class CreateIcebergTableMetadataRequest {
     }
 
     /**
-     * The {@code schema_id} property.
+     * The schema's <code>id</code> as listed. The nil id listed for a schema the console never
+     * registered is accepted along with <code>schema_name</code>.
      *
      * @return the value, never null
      */
     public UUID schemaId() {
         return Utils.required(schemaId, "schema_id");
+    }
+
+    /**
+     * Required when <code>schema_id</code> is nil, ignored otherwise.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> schemaName() {
+        return schemaName.asOptional();
     }
 
     /**
@@ -248,6 +263,7 @@ public final class CreateIcebergTableMetadataRequest {
                 && Objects.equals(partitionBy, that.partitionBy)
                 && Objects.equals(primaryKey, that.primaryKey)
                 && Objects.equals(schemaId, that.schemaId)
+                && Objects.equals(schemaName, that.schemaName)
                 && Objects.equals(sortOrder, that.sortOrder)
                 && Objects.equals(tableName, that.tableName)
                 && Objects.equals(tableProperties, that.tableProperties)
@@ -264,6 +280,7 @@ public final class CreateIcebergTableMetadataRequest {
                 partitionBy,
                 primaryKey,
                 schemaId,
+                schemaName,
                 sortOrder,
                 tableName,
                 tableProperties,
@@ -287,6 +304,8 @@ public final class CreateIcebergTableMetadataRequest {
                 + primaryKey
                 + ", schemaId="
                 + schemaId
+                + ", schemaName="
+                + schemaName
                 + ", sortOrder="
                 + sortOrder
                 + ", tableName="
@@ -307,6 +326,7 @@ public final class CreateIcebergTableMetadataRequest {
         private JsonField<List<String>> partitionBy = JsonField.missing();
         private JsonField<List<String>> primaryKey = JsonField.missing();
         private UUID schemaId;
+        private JsonField<String> schemaName = JsonField.missing();
         private JsonField<List<String>> sortOrder = JsonField.missing();
         private String tableName;
         private JsonField<Object> tableProperties = JsonField.missing();
@@ -431,13 +451,25 @@ public final class CreateIcebergTableMetadataRequest {
         }
 
         /**
-         * The {@code schema_id} property.
+         * The schema's <code>id</code> as listed. The nil id listed for a schema the console never
+         * registered is accepted along with <code>schema_name</code>.
          *
          * @param schemaId the value
          * @return this builder
          */
         public Builder schemaId(UUID schemaId) {
             this.schemaId = schemaId;
+            return this;
+        }
+
+        /**
+         * Required when <code>schema_id</code> is nil, ignored otherwise.
+         *
+         * @param schemaName the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder schemaName(String schemaName) {
+            this.schemaName = JsonField.ofNullable(schemaName);
             return this;
         }
 

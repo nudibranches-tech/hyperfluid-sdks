@@ -247,12 +247,6 @@ public final class ManagedPostgresqlResponse {
      * How long this database may go without shipping a WAL segment, in seconds — its worst-case
      * recovery point objective while idle.
      *
-     * <p>This is the value the running cluster is configured with, not the one its spec asks for,
-     * so it bounds a point-in-time restore picker on a fact rather than on an assumption. <code>0
-     * </code> means no forced segment switch, so nothing bounds the lag on an idle database; <code>
-     * null</code> means the platform has nothing to say — the database archives nowhere, or the
-     * operator has not reported on it yet.
-     *
      * @return the value, empty when unset or null
      */
     public Optional<Integer> archiveIntervalSeconds() {
@@ -786,12 +780,6 @@ public final class ManagedPostgresqlResponse {
         /**
          * How long this database may go without shipping a WAL segment, in seconds — its worst-case
          * recovery point objective while idle.
-         *
-         * <p>This is the value the running cluster is configured with, not the one its spec asks
-         * for, so it bounds a point-in-time restore picker on a fact rather than on an assumption.
-         * <code>0</code> means no forced segment switch, so nothing bounds the lag on an idle
-         * database; <code>null</code> means the platform has nothing to say — the database archives
-         * nowhere, or the operator has not reported on it yet.
          *
          * @param archiveIntervalSeconds the value, null to send an explicit {@code null}
          * @return this builder

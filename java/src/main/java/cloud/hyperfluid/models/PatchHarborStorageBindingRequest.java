@@ -62,8 +62,7 @@ public final class PatchHarborStorageBindingRequest {
     }
 
     /**
-     * New per-tenant storage quota in GB. Enforced by RGW on the tenant owner. Omit to leave the
-     * quota unchanged.
+     * New per-tenant storage quota in GB. Omit to leave the quota unchanged.
      *
      * @return the value, empty when unset or null
      */
@@ -126,8 +125,7 @@ public final class PatchHarborStorageBindingRequest {
         private Builder() {}
 
         /**
-         * New per-tenant storage quota in GB. Enforced by RGW on the tenant owner. Omit to leave
-         * the quota unchanged.
+         * New per-tenant storage quota in GB. Omit to leave the quota unchanged.
          *
          * @param quotaGb the value, null to send an explicit {@code null}
          * @return this builder

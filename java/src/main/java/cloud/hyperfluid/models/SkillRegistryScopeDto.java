@@ -10,9 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Where a registry comes from. Same two values as the CRD's <code>WorkstationSkillRegistryScope
- * </code>, re-declared here because the CRD type is a <code>schemars</code> type and the API
- * surface is a <code>utoipa</code> one.
+ * Where a registry comes from.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

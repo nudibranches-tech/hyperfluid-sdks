@@ -23,7 +23,7 @@ import java.util.UUID;
 
 /**
  * One step of an item's history: the Spec version that added, rewrote or removed it, the Change
- * that made that version, who applied it and when (UX revision P1-2).
+ * that made that version, who applied it and when.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

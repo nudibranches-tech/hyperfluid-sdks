@@ -83,7 +83,7 @@ public final class AccountCredential {
     }
 
     /**
-     * Keycloak credential id, the argument of its <code>delete_credential</code> action.
+     * Id of the credential, the argument of the <code>delete_credential</code> account action.
      *
      * @return the value, never null
      */
@@ -174,7 +174,7 @@ public final class AccountCredential {
         }
 
         /**
-         * Keycloak credential id, the argument of its <code>delete_credential</code> action.
+         * Id of the credential, the argument of the <code>delete_credential</code> account action.
          *
          * @param id the value
          * @return this builder

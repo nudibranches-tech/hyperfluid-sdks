@@ -34,6 +34,9 @@ public final class AppTemplateResponse {
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
 
+    @JsonProperty("deprecated")
+    private Boolean deprecated;
+
     @JsonProperty("description")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
@@ -85,6 +88,7 @@ public final class AppTemplateResponse {
 
     private AppTemplateResponse(Builder builder) {
         this.createdAt = builder.createdAt;
+        this.deprecated = builder.deprecated;
         this.description = builder.description;
         this.displayName = builder.displayName;
         this.icon = builder.icon;
@@ -118,6 +122,7 @@ public final class AppTemplateResponse {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.createdAt = createdAt;
+        builder.deprecated = deprecated;
         builder.description = description;
         builder.displayName = displayName;
         builder.icon = icon;
@@ -142,6 +147,15 @@ public final class AppTemplateResponse {
      */
     public OffsetDateTime createdAt() {
         return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * Retired version: existing instances keep it, new ones are refused.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> deprecated() {
+        return Optional.ofNullable(deprecated);
     }
 
     /**
@@ -290,6 +304,7 @@ public final class AppTemplateResponse {
         }
         AppTemplateResponse that = (AppTemplateResponse) o;
         return Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(deprecated, that.deprecated)
                 && Objects.equals(description, that.description)
                 && Objects.equals(displayName, that.displayName)
                 && Objects.equals(icon, that.icon)
@@ -310,6 +325,7 @@ public final class AppTemplateResponse {
     public int hashCode() {
         return Objects.hash(
                 createdAt,
+                deprecated,
                 description,
                 displayName,
                 icon,
@@ -331,6 +347,8 @@ public final class AppTemplateResponse {
         return "AppTemplateResponse{"
                 + "createdAt="
                 + createdAt
+                + ", deprecated="
+                + deprecated
                 + ", description="
                 + description
                 + ", displayName="
@@ -365,6 +383,7 @@ public final class AppTemplateResponse {
     /** Builds {@link AppTemplateResponse}. */
     public static final class Builder {
         private OffsetDateTime createdAt;
+        private Boolean deprecated;
         private JsonField<String> description = JsonField.missing();
         private JsonField<String> displayName = JsonField.missing();
         private JsonField<String> icon = JsonField.missing();
@@ -390,6 +409,17 @@ public final class AppTemplateResponse {
          */
         public Builder createdAt(OffsetDateTime createdAt) {
             this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * Retired version: existing instances keep it, new ones are refused.
+         *
+         * @param deprecated the value
+         * @return this builder
+         */
+        public Builder deprecated(Boolean deprecated) {
+            this.deprecated = deprecated;
             return this;
         }
 

@@ -12,10 +12,6 @@ import java.util.Objects;
 /**
  * Where a ticket stands, from the point of view of who owes the next move.
  *
- * <p>Not settable by a tenant and not settable by an admin except through the explicit transitions:
- * the value is otherwise derived from who wrote last (see [<code>super::service</code>]). A
- * hand-maintained status column stops describing anything within a month.
- *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.

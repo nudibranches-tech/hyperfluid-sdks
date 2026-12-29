@@ -117,7 +117,7 @@ public final class WorkstationTemplatesAsync {
     }
 
     /**
-     * Get a single workstation template by its CRD name.
+     * Get a workstation template by name.
      *
      * @param name the {@code name} path parameter
      * @return the response body, once received
@@ -127,7 +127,7 @@ public final class WorkstationTemplatesAsync {
     }
 
     /**
-     * Get a single workstation template by its CRD name.
+     * Get a workstation template by name.
      *
      * @param name the {@code name} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -274,7 +274,7 @@ public final class WorkstationTemplatesAsync {
         }
 
         /**
-         * Get a single workstation template by its CRD name.
+         * Get a workstation template by name.
          *
          * @param name the {@code name} path parameter
          * @return the status, headers and body, once received
@@ -285,7 +285,7 @@ public final class WorkstationTemplatesAsync {
         }
 
         /**
-         * Get a single workstation template by its CRD name.
+         * Get a workstation template by name.
          *
          * @param name the {@code name} path parameter
          * @param requestOptions headers, timeout and retries of this call

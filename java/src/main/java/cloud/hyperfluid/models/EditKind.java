@@ -11,7 +11,7 @@ import java.util.Objects;
 
 /**
  * The kinds an in-place edit writes: the functional items the drafted Spec carries, and on the
- * technical half the entities (with their fields) and the decisions (UX revision W3-E).
+ * technical half the entities (with their fields) and the decisions.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

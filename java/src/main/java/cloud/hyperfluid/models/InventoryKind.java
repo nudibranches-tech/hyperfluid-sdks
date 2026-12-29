@@ -110,6 +110,14 @@ public final class InventoryKind implements ToQueryParam {
     /** The value {@code "user_pool"}. */
     public static final InventoryKind USER_POOL = new InventoryKind("user_pool", Value.USER_POOL);
 
+    /** The value {@code "flink_deployment"}. */
+    public static final InventoryKind FLINK_DEPLOYMENT =
+            new InventoryKind("flink_deployment", Value.FLINK_DEPLOYMENT);
+
+    /** The value {@code "stream_connector"}. */
+    public static final InventoryKind STREAM_CONNECTOR =
+            new InventoryKind("stream_connector", Value.STREAM_CONNECTOR);
+
     private static final Map<String, InventoryKind> constants =
             Map.ofEntries(
                     Map.entry("container_app", CONTAINER_APP),
@@ -138,7 +146,9 @@ public final class InventoryKind implements ToQueryParam {
                     Map.entry("volume_backup_schedule", VOLUME_BACKUP_SCHEDULE),
                     Map.entry("github_runner", GITHUB_RUNNER),
                     Map.entry("forgejo_runner", FORGEJO_RUNNER),
-                    Map.entry("user_pool", USER_POOL));
+                    Map.entry("user_pool", USER_POOL),
+                    Map.entry("flink_deployment", FLINK_DEPLOYMENT),
+                    Map.entry("stream_connector", STREAM_CONNECTOR));
 
     private final String value;
     private final Value variant;
@@ -278,7 +288,11 @@ public final class InventoryKind implements ToQueryParam {
         /** The {@code FORGEJO_RUNNER} constant. */
         FORGEJO_RUNNER,
         /** The {@code USER_POOL} constant. */
-        USER_POOL
+        USER_POOL,
+        /** The {@code FLINK_DEPLOYMENT} constant. */
+        FLINK_DEPLOYMENT,
+        /** The {@code STREAM_CONNECTOR} constant. */
+        STREAM_CONNECTOR
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -337,6 +351,10 @@ public final class InventoryKind implements ToQueryParam {
         FORGEJO_RUNNER,
         /** The {@code USER_POOL} constant. */
         USER_POOL,
+        /** The {@code FLINK_DEPLOYMENT} constant. */
+        FLINK_DEPLOYMENT,
+        /** The {@code STREAM_CONNECTOR} constant. */
+        STREAM_CONNECTOR,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

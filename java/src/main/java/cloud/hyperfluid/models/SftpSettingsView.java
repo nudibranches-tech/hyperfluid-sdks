@@ -70,10 +70,10 @@ public final class SftpSettingsView {
     }
 
     /**
-     * Whether this platform has a public Gateway for SFTP (ADR-0067 D9). While false, endpoints are
-     * reachable from inside the platform only and a move to <code>tcp_route</code> is refused; a
-     * zone already on <code>tcp_route</code> keeps it, unpublished. It says the Gateway is
-     * configured, not that it works: the zone's <code>SftpExposed</code> condition says that.
+     * Whether this platform has a public Gateway for SFTP. While false, endpoints are reachable
+     * from inside the platform only and a move to <code>tcp_route</code> is refused; a zone already
+     * on <code>tcp_route</code> keeps it, unpublished. It says the Gateway is configured, not that
+     * it works: the zone's <code>SftpExposed</code> condition says that.
      *
      * @return the value, never null
      */
@@ -149,11 +149,10 @@ public final class SftpSettingsView {
         private Builder() {}
 
         /**
-         * Whether this platform has a public Gateway for SFTP (ADR-0067 D9). While false, endpoints
-         * are reachable from inside the platform only and a move to <code>tcp_route</code> is
-         * refused; a zone already on <code>tcp_route</code> keeps it, unpublished. It says the
-         * Gateway is configured, not that it works: the zone's <code>SftpExposed</code> condition
-         * says that.
+         * Whether this platform has a public Gateway for SFTP. While false, endpoints are reachable
+         * from inside the platform only and a move to <code>tcp_route</code> is refused; a zone
+         * already on <code>tcp_route</code> keeps it, unpublished. It says the Gateway is
+         * configured, not that it works: the zone's <code>SftpExposed</code> condition says that.
          *
          * @param publicExposureAvailable the value
          * @return this builder

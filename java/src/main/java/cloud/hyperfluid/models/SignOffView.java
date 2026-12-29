@@ -24,9 +24,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * The release sign-off (ADR-0060 D13.5, "Validation" on the canvas): an approval of layer <code>
- * release</code> on its <code>content_hash</code>, given while it runs on Staging. It may accept
- * known failures.
+ * The release sign-off: an approval of layer <code>release</code> on its <code>content_hash</code>,
+ * given while it runs on Staging. It may accept known failures.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -117,8 +116,7 @@ public final class SignOffView {
     }
 
     /**
-     * The Examples no Staging check ran, accepted explicitly by the person who signed off (decision
-     * D9 of the UX revision).
+     * The Examples no Staging check ran, accepted explicitly by the person who signed off.
      *
      * @return the value, empty when unset
      */
@@ -297,8 +295,7 @@ public final class SignOffView {
         }
 
         /**
-         * The Examples no Staging check ran, accepted explicitly by the person who signed off
-         * (decision D9 of the UX revision).
+         * The Examples no Staging check ran, accepted explicitly by the person who signed off.
          *
          * @param acceptedUnchecked the value
          * @return this builder

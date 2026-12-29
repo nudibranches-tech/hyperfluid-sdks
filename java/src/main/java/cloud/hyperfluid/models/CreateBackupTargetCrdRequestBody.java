@@ -90,7 +90,7 @@ public final class CreateBackupTargetCrdRequestBody {
     }
 
     /**
-     * Optional description (DB-only, not stored in CRD)
+     * Optional description
      *
      * @return the value, empty when unset or null
      */
@@ -139,7 +139,7 @@ public final class CreateBackupTargetCrdRequestBody {
     }
 
     /**
-     * User-defined tags (DB-only, not stored in CRD)
+     * User-defined tags
      *
      * @return the value, empty when unset
      */
@@ -223,7 +223,7 @@ public final class CreateBackupTargetCrdRequestBody {
         private Builder() {}
 
         /**
-         * Optional description (DB-only, not stored in CRD)
+         * Optional description
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -282,7 +282,7 @@ public final class CreateBackupTargetCrdRequestBody {
         }
 
         /**
-         * User-defined tags (DB-only, not stored in CRD)
+         * User-defined tags
          *
          * @param tags the value
          * @return this builder
