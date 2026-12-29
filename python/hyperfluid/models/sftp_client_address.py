@@ -5,10 +5,9 @@ from ..serialization import StrEnum
 
 
 class SftpClientAddress(StrEnum):
-    """How the client address reaches the zone's SFTP front, as the operator
-    published it (`OrgStorage.status.sftpClientAddress`). Source restrictions
-    are checked under `preserved` and `proxy_protocol`; under `untrusted` s0
-    refuses every login of a source-restricted account."""
+    """How the client address reaches the zone's SFTP front, as the platform published it
+    (`OrgStorage.status.sftpClientAddress`). Source restrictions work under `preserved` and
+    `proxy_protocol`; under `untrusted`, every login of a source-restricted account is refused."""
 
     PRESERVED = "preserved"
     PROXY_PROTOCOL = "proxy_protocol"

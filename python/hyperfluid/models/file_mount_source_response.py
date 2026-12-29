@@ -25,8 +25,4 @@ FileMountSourceResponse: t.TypeAlias = t.Annotated[
 ]
 """Source for a file mount entry in the GET response.
 
-Mirrors `FileMountSource` in the CRD model but uses a strongly-typed
-discriminated-union shape so the UI can branch on `type` without string
-matching on optional fields.
-
 Told apart by `type`; a variant this SDK version does not know is an `UnknownVariant`."""

@@ -70,8 +70,7 @@ class AsyncLlmCredits(ApiBaseAsync):
     ) -> CreditBalance:
         """What the organization holds.
 
-        An organization that has never been granted anything gets a zero balance
-        rather than a 404: holding nothing is a state, not an absence."""
+        An organization that was never granted credits gets a zero balance, not a 404."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -237,8 +236,7 @@ class LlmCredits(ApiBaseSync):
     ) -> CreditBalance:
         """What the organization holds.
 
-        An organization that has never been granted anything gets a zero balance
-        rather than a 404: holding nothing is a state, not an absence."""
+        An organization that was never granted credits gets a zero balance, not a 404."""
         response = self._request(
             ApiRequest(
                 method="get",

@@ -13,7 +13,7 @@ class ManagedPostgreSqLsManagedPostgresqlsCrdTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"enable_superuser_access":true,"engine":"sample","expose_to_internet":true,"has_backup":false,"has_backup_target":true,"has_pooler":false,"instances":2147483647,"platform_placed":false,"storage_size":"sample","version":"sample"}',
+            '{"enable_superuser_access":true,"engine":"sample","expose_to_internet":true,"has_backup":false,"has_backup_target":true,"has_pooler":false,"instances":-2147483648,"platform_placed":true,"storage_size":"sample","version":"sample"}',
         )
         call(
             client.managed_postgre_sq_ls.managed_postgresqls.crd.retrieve,

@@ -8,7 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class CodeQueuedAttachment(BaseModel):
-    """An attachment of a queued message: its type and name, never its bytes."""
+    """An attachment of a queued message: its type and name."""
 
     mime: str
 

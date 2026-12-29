@@ -25,7 +25,7 @@ class GetConsoleConfigResponse(BaseModel):
     bifrost_sql_endpoint: str
 
     ceph_zones: list[CephZoneResponse]
-    """Available Ceph zones for DataDock creation."""
+    """Storage zones a data dock can be created in."""
 
     console_base_domain: str
     """The base domain for the console (e.g., "localhost" for dev, "hyperfluid.app" for prod)."""
@@ -54,19 +54,12 @@ class GetConsoleConfigResponse(BaseModel):
 
     apps_base_domain: str | None = None
     """Base domain under which ContainerApp workloads are served
-    (e.g. `"apps.192.168.121.100.nip.io"` in dev). `None` when the platform
-    has not configured a CaaS apps domain.
-
-    Platform information only: a client cannot derive a ContainerApp URL
-    from it, because the operator scopes the app's bare `network.host` label
-    with the org and harbor per a platform-wide host naming mode the client
-    never sees. The serving URL is `ContainerApp.status.endpoint`, or
-    `status.customDomains[]` for a bring-your-own domain."""
+    (e.g. `"apps.example.com"`). Absent when the platform
+    has not configured a CaaS apps domain."""
 
     cli_public_client_id: str | None = None
-    """Keycloak client id `hfctl` signs a user in with (ADR-0082), in the
-    organization's realm under `oidc_base_url`. Absent when the platform
-    does not accept user login from the CLI."""
+    """Client id `hfctl` signs a user in with, in the organization's realm under `oidc_base_url`.
+    Absent when the platform does not accept user login from the CLI."""
 
     custom_domain_target: CustomDomainTargetResponse | None = None
 
@@ -79,14 +72,14 @@ class GetConsoleConfigResponse(BaseModel):
     `window.location.host` there."""
 
     tunnel_base_url: str | None = None
-    """Public base URL of the port-forward relay (ADR-0062), e.g.
+    """Public base URL of the port-forward relay, e.g.
     `"https://console.example.com"`: `hfctl port-forward` opens
     `<tunnel_base_url>/tunnel/v1/...` on it, as `wss://`. Absent when port
     forwarding is unavailable (the body is then unchanged); a client
     that finds none uses the console origin."""
 
     volume_backups_enabled: bool | None = None
-    """The volume backup engine runs (ADR-0063): the console shows the environment's Backups
+    """The volume backup engine runs: the console shows the environment's Backups
     page. Absent means `false`."""
 
     volume_storage_catalogue: CatalogueMode | None = None

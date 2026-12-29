@@ -9,17 +9,13 @@ from ..serialization import BaseModel
 if t.TYPE_CHECKING:
     from .code_always_allowed_dto import CodeAlwaysAllowedDto
     from .code_blocked_destination import CodeBlockedDestination
-    from .code_network_access_dto import CodeNetworkAccessDto
+    from .workload_egress_status import WorkloadEgressStatus
 
 
 @dataclasses.dataclass(kw_only=True)
 class CodeSessionNetwork(BaseModel):
-    """The sandbox's network: what its profile opens and what was refused."""
-
-    access: CodeNetworkAccessDto
-
-    allowed: list[str]
-    """Internet hosts the policy allows, as the operator applied it."""
+    """The sandbox's network: the egress lists its profile attaches, what the
+    platform resolved for them, and what was refused."""
 
     always_allowed: list[CodeAlwaysAllowedDto]
 
@@ -27,10 +23,12 @@ class CodeSessionNetwork(BaseModel):
     """Refused destinations over the last `window_secs`, most recent first."""
 
     blocked_available: bool
-    """`false` when flow visibility (Cilium Hubble) is off or did not
-    answer: `blocked` is then empty without meaning nothing was refused."""
+    """`false` when flow visibility is off or did not answer: `blocked` is then empty without
+    meaning nothing was refused."""
 
-    package_managers: bool
-    """The curated package registries are reachable."""
+    lists: list[str]
+    """The egress lists of the environment the session's profile attaches."""
 
     window_secs: int
+
+    egress: WorkloadEgressStatus | None = None

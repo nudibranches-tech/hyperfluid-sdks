@@ -42,10 +42,9 @@ class AsyncIcebergGetTableColumns(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> list[IcebergColumnDefinition]:
-        """Returns the live column definitions for a Trino table, formatted so the
-        "Adopt as CRD" UI flow can prefill its editor and POST straight into the
-        structured `create_table` endpoint. Lives separately from `get_tables` so
-        the expensive per-column introspection isn't paid on every list refresh."""
+        """Returns the live column definitions of a table.
+
+        The answer has the shape the create-table endpoint takes."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -101,10 +100,9 @@ class IcebergGetTableColumns(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> list[IcebergColumnDefinition]:
-        """Returns the live column definitions for a Trino table, formatted so the
-        "Adopt as CRD" UI flow can prefill its editor and POST straight into the
-        structured `create_table` endpoint. Lives separately from `get_tables` so
-        the expensive per-column introspection isn't paid on every list refresh."""
+        """Returns the live column definitions of a table.
+
+        The answer has the shape the create-table endpoint takes."""
         response = self._request(
             ApiRequest(
                 method="get",

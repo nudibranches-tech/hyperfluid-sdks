@@ -96,7 +96,7 @@ class AsyncWorkstationTemplates(ApiBaseAsync):
         :param display_name: Human-facing catalog name.
         :param icon: URL of the icon shown on the catalog card.
         :param language: Facet badge for catalog filtering (e.g. `"python"`, `"rust"`).
-        :param name: Desired CRD name (ASCII, slugified by the server). When absent, the server generates a name from `displayName`.
+        :param name: Desired name (ASCII, slugified by the server). When absent, the server generates a name from `displayName`.
         :param organization_id: Organization the template is created in. Required for `org` and `user` scopes.
         :param script: Raw, idempotent bash setup script. When non-empty, takes precedence over the `tooling`-generated script.
         :param tooling: High-level tool declarations. Resolved into a setup script by the server when `script` is absent or empty.
@@ -173,7 +173,7 @@ class AsyncWorkstationTemplates(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> WorkstationTemplateResponse:
-        """Get a single workstation template by its CRD name."""
+        """Get a workstation template by name."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -357,7 +357,7 @@ class WorkstationTemplates(ApiBaseSync):
         :param display_name: Human-facing catalog name.
         :param icon: URL of the icon shown on the catalog card.
         :param language: Facet badge for catalog filtering (e.g. `"python"`, `"rust"`).
-        :param name: Desired CRD name (ASCII, slugified by the server). When absent, the server generates a name from `displayName`.
+        :param name: Desired name (ASCII, slugified by the server). When absent, the server generates a name from `displayName`.
         :param organization_id: Organization the template is created in. Required for `org` and `user` scopes.
         :param script: Raw, idempotent bash setup script. When non-empty, takes precedence over the `tooling`-generated script.
         :param tooling: High-level tool declarations. Resolved into a setup script by the server when `script` is absent or empty.
@@ -434,7 +434,7 @@ class WorkstationTemplates(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> WorkstationTemplateResponse:
-        """Get a single workstation template by its CRD name."""
+        """Get a workstation template by name."""
         response = self._request(
             ApiRequest(
                 method="get",

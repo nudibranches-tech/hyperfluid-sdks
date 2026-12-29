@@ -49,7 +49,7 @@ class AccessBinding(BaseModel):
 
     resource_uuid: UUID | None = None
     """Attached-tier anchor: the concrete resource id when bound from the
-    resource itself (survives a slug rename). `None` = pattern-tier."""
+    resource itself (survives a slug rename). Absent = pattern-tier."""
 
     role_id: UUID | None = None
     """Set when the binding confers a whole role bundle; `role_name` is its label."""
@@ -60,4 +60,4 @@ class AccessBinding(BaseModel):
     """The resource path the binding is scoped to (matches the query `scope_path`)."""
 
     source_request_id: UUID | None = None
-    """The access request (ADR-0077) that produced the binding, if any."""
+    """The access request that produced the binding, if any."""

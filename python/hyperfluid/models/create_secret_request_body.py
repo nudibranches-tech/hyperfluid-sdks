@@ -17,12 +17,7 @@ class CreateSecretRequestBody(BaseModel):
 
     name: str
     """Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10
-    segments of at least 3 characters each.
-
-    With `scope: user` this is a **leaf**: the stored name becomes
-    `users/<your oidc sub>/<name>`, so the budget left for it is 212
-    characters and 8 segments. `users` is a reserved top-level segment and is
-    refused in either scope. Every response echoes the full stored name."""
+    segments of at least 3 characters each."""
 
     secret_type: SecretType | SecretTypeLiteral
 
@@ -45,12 +40,7 @@ class CreateSecretRequestBody(BaseModel):
 class _CreateSecretRequestBodyParamRequired(t.TypedDict):
     name: str
     """Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10
-    segments of at least 3 characters each.
-
-    With `scope: user` this is a **leaf**: the stored name becomes
-    `users/<your oidc sub>/<name>`, so the budget left for it is 212
-    characters and 8 segments. `users` is a reserved top-level segment and is
-    refused in either scope. Every response echoes the full stored name."""
+    segments of at least 3 characters each."""
 
     secret_type: SecretType | SecretTypeLiteral
 

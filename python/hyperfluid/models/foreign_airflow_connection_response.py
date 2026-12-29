@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class ForeignAirflowConnectionResponse(BaseModel):
-    """One foreign row: exactly what the operator publishes (D8), plus the verdict."""
+    """One foreign row: exactly what the platform publishes, plus the verdict."""
 
     conn_id: str
 

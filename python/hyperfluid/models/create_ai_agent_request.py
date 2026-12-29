@@ -20,6 +20,7 @@ if t.TYPE_CHECKING:
     )
     from .ai_agent_inference_dto import AiAgentInferenceDto, AiAgentInferenceDtoParam
     from .ai_agent_mail_dto import AiAgentMailDto, AiAgentMailDtoParam
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -49,6 +50,8 @@ class CreateAiAgentRequest(BaseModel):
         AiAgentDesiredStateDto | AiAgentDesiredStateDtoLiteral | None | Unset
     ) = UNSET
 
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
+
     interfaces: list[str] | None | Unset = UNSET
     """Interfaces the agent is reachable from. Defaults to ["web"]."""
 
@@ -58,15 +61,10 @@ class CreateAiAgentRequest(BaseModel):
     """The user's own instructions for a CAPABILITY, layered on top of the catalogue
     preamble in `system_prompt` — which, for a capability, is the console's rather
     than the user's. Kept separate so the runtime composes the two in a fixed order
-    and user text cannot contradict the tool subset the capability was given (#3477)."""
+    and user text cannot contradict the tool subset the capability was given."""
 
     name: str | None | Unset = UNSET
-    """Agent name (unique within the organization; slugified for the CR name).
-
-    Optional for a CAPABILITY: a request naming `subagent_of` and a `speciality`
-    the platform offers is named `"<agent name> <capability name>"`, so what a
-    capability is called does not depend on which client created it. Required for
-    anything else."""
+    """Agent name, unique within the organization."""
 
     question_set: list[str] | None = None
     """Intent-extraction question set."""
@@ -81,25 +79,15 @@ class CreateAiAgentRequest(BaseModel):
     your own. Omit for an unspecialized agent."""
 
     subagent_of: str | None | Unset = UNSET
-    """The routing agent this one answers for, by CR name. Omit for a standalone
+    """The routing agent this one answers for, by its slug. Omit for a standalone
     agent. A subagent must declare a speciality and cannot have a mailbox."""
 
     system_prompt: str | None | Unset = UNSET
-    """System prompt injected at the start of every agent run.
-
-    Optional when `speciality` names a capability the platform offers: it is then
-    filled from that capability's catalogue preamble. A preamble is deliberately
-    not a client's to send — it is measured against the runtime, and a second copy
-    in a client is a second copy to keep in step. `routing` still requires one:
-    a router's prompt IS the user's own mission."""
+    """System prompt injected at the start of every agent run."""
 
     tools: list[str] | None | Unset = UNSET
     """Tools the agent may use: `ask_sender`, `hfctl` (all commands) or
-    `hfctl:<command>`. An empty array means every tool and command.
-
-    Omitting the field — which is not the same as sending `[]` — takes the subset
-    the `speciality` comes with: the capability's own from the catalogue, or
-    `ask_sender` + `ask_subagent` for `routing`."""
+    `hfctl:<command>`. An empty array means every tool and command."""
 
 
 class _CreateAiAgentRequestParamRequired(t.TypedDict):
@@ -126,6 +114,8 @@ class CreateAiAgentRequestParam(_CreateAiAgentRequestParamRequired, total=False)
 
     desired_state: AiAgentDesiredStateDto | AiAgentDesiredStateDtoLiteral | None
 
+    egress: WorkloadEgress | WorkloadEgressParam | None
+
     interfaces: list[str] | None
     """Interfaces the agent is reachable from. Defaults to ["web"]."""
 
@@ -135,15 +125,10 @@ class CreateAiAgentRequestParam(_CreateAiAgentRequestParamRequired, total=False)
     """The user's own instructions for a CAPABILITY, layered on top of the catalogue
     preamble in `system_prompt` — which, for a capability, is the console's rather
     than the user's. Kept separate so the runtime composes the two in a fixed order
-    and user text cannot contradict the tool subset the capability was given (#3477)."""
+    and user text cannot contradict the tool subset the capability was given."""
 
     name: str | None
-    """Agent name (unique within the organization; slugified for the CR name).
-
-    Optional for a CAPABILITY: a request naming `subagent_of` and a `speciality`
-    the platform offers is named `"<agent name> <capability name>"`, so what a
-    capability is called does not depend on which client created it. Required for
-    anything else."""
+    """Agent name, unique within the organization."""
 
     question_set: list[str]
     """Intent-extraction question set."""
@@ -158,22 +143,12 @@ class CreateAiAgentRequestParam(_CreateAiAgentRequestParamRequired, total=False)
     your own. Omit for an unspecialized agent."""
 
     subagent_of: str | None
-    """The routing agent this one answers for, by CR name. Omit for a standalone
+    """The routing agent this one answers for, by its slug. Omit for a standalone
     agent. A subagent must declare a speciality and cannot have a mailbox."""
 
     system_prompt: str | None
-    """System prompt injected at the start of every agent run.
-
-    Optional when `speciality` names a capability the platform offers: it is then
-    filled from that capability's catalogue preamble. A preamble is deliberately
-    not a client's to send — it is measured against the runtime, and a second copy
-    in a client is a second copy to keep in step. `routing` still requires one:
-    a router's prompt IS the user's own mission."""
+    """System prompt injected at the start of every agent run."""
 
     tools: list[str] | None
     """Tools the agent may use: `ask_sender`, `hfctl` (all commands) or
-    `hfctl:<command>`. An empty array means every tool and command.
-
-    Omitting the field — which is not the same as sending `[]` — takes the subset
-    the `speciality` comes with: the capability's own from the catalogue, or
-    `ask_sender` + `ask_subagent` for `routing`."""
+    `hfctl:<command>`. An empty array means every tool and command."""

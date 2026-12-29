@@ -57,9 +57,8 @@ class AsyncMonitoringContainerAppsCustomMetrics(ApiBaseAsync):
     ) -> CustomMetricNamesResponse:
         """List the metric names a container app exposes.
 
-        Names come from the app's own `spec.metrics` endpoint, as collected by the
-        `tenant-apps` scrape job. Empty when the app declares no metrics endpoint or
-        has not been scraped in the window.
+        The names come from the metrics endpoint the app declares. Empty when it declares
+        none, or when nothing was collected in the window.
 
         :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
         :param from_: Start of an explicit window, RFC 3339. Given with `to`.
@@ -110,10 +109,8 @@ class AsyncMonitoringContainerAppsCustomMetrics(ApiBaseAsync):
     ) -> CustomMetricsQueryResponse:
         """Run a PromQL query over a container app's own custom metrics.
 
-        This is the one place a caller-written PromQL expression reaches the metrics
-        store (ADR-0051). It cannot read anything but this app's series: the store
-        applies `{job="tenant-apps",namespace=…,container_app=…}` to every selector
-        of the query. Malformed PromQL is a 400 carrying the store's message.
+        The query reads only this app's series. Malformed PromQL is a 400 that carries the
+        metrics store's message.
 
         :param from_: Start of an explicit window, RFC 3339. Given with `to`.
         :param query: A PromQL expression, at most 2000 characters. Every series selector in it is confined, server-side, to this app's own series.
@@ -182,9 +179,8 @@ class MonitoringContainerAppsCustomMetrics(ApiBaseSync):
     ) -> CustomMetricNamesResponse:
         """List the metric names a container app exposes.
 
-        Names come from the app's own `spec.metrics` endpoint, as collected by the
-        `tenant-apps` scrape job. Empty when the app declares no metrics endpoint or
-        has not been scraped in the window.
+        The names come from the metrics endpoint the app declares. Empty when it declares
+        none, or when nothing was collected in the window.
 
         :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
         :param from_: Start of an explicit window, RFC 3339. Given with `to`.
@@ -235,10 +231,8 @@ class MonitoringContainerAppsCustomMetrics(ApiBaseSync):
     ) -> CustomMetricsQueryResponse:
         """Run a PromQL query over a container app's own custom metrics.
 
-        This is the one place a caller-written PromQL expression reaches the metrics
-        store (ADR-0051). It cannot read anything but this app's series: the store
-        applies `{job="tenant-apps",namespace=…,container_app=…}` to every selector
-        of the query. Malformed PromQL is a 400 carrying the store's message.
+        The query reads only this app's series. Malformed PromQL is a 400 that carries the
+        metrics store's message.
 
         :param from_: Start of an explicit window, RFC 3339. Given with `to`.
         :param query: A PromQL expression, at most 2000 characters. Every series selector in it is confined, server-side, to this app's own series.

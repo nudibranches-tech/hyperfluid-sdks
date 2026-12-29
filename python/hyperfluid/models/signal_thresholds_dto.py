@@ -17,8 +17,8 @@ class SignalThresholdsDto(BaseModel):
     critical_pct: int
 
     signal: str
-    """`pvc_disk` | `bucket_quota` | `storage_limit`. `cfs_throttling` never appears here — its
-    threshold is fixed platform-wide (see `AlertSignal::is_overridable`)."""
+    """`pvc_disk` | `bucket_quota` | `storage_limit`. `cfs_throttling` never appears here: its
+    threshold is the same for the whole platform."""
 
     warning_is_override: bool
 

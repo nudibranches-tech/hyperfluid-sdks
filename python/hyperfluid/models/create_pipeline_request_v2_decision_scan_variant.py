@@ -19,7 +19,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class CreatePipelineRequestV2DecisionScanVariant(BaseModel):
     """DecisionScan: label an Iceberg table's columns with a decision model and
-    raise its sensitivity level (#5186)"""
+    raise its sensitivity level"""
 
     pipeline: PipelineMetadata | PipelineMetadataParam
 
@@ -29,7 +29,7 @@ class CreatePipelineRequestV2DecisionScanVariant(BaseModel):
     source: MetadataStorageConfig | MetadataStorageConfigParam
 
     url: str
-    """Per-model gateway URL, as in [`DecideStepConfig::url`]."""
+    """Per-model gateway URL, as in `url`."""
 
     type: t.Literal["decision_scan"] = "decision_scan"
 
@@ -48,7 +48,7 @@ class _CreatePipelineRequestV2DecisionScanVariantParamRequired(t.TypedDict):
     source: MetadataStorageConfig | MetadataStorageConfigParam
 
     url: str
-    """Per-model gateway URL, as in [`DecideStepConfig::url`]."""
+    """Per-model gateway URL, as in `url`."""
 
     type: t.Literal["decision_scan"]
 

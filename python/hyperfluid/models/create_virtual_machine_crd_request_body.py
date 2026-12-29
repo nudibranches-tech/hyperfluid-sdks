@@ -16,6 +16,7 @@ if t.TYPE_CHECKING:
         VirtualMachinePortDtoParam,
     )
     from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -38,12 +39,11 @@ class CreateVirtualMachineCrdRequestBody(BaseModel):
     """Guest memory, e.g. "4Gi"."""
 
     name: str
-    """VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the
-    name of its in-environment Service. Must be a DNS label of at most 60
-    characters."""
+    """VM name, a DNS label of at most 60 characters. With a `vm-` prefix, it is
+    also the name the VM is reached by inside its environment."""
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only)."""
+    """Optional description."""
 
     desktop: (
         CreateVirtualMachineDesktopBody
@@ -51,6 +51,8 @@ class CreateVirtualMachineCrdRequestBody(BaseModel):
         | None
         | Unset
     ) = UNSET
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     network_ports: (
         t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam] | None | Unset
@@ -61,7 +63,7 @@ class CreateVirtualMachineCrdRequestBody(BaseModel):
     environment until ports are declared."""
 
     placement_group: str | None | Unset = UNSET
-    """The placement group to run in (ADR-0070), `shared-pool` included.
+    """The placement group to run in, `shared-pool` included.
     Absent takes the defaults, resolved by the platform when the VM is
     created and never written into the VM. A group that does not exist or
     that the organization may not use is refused with 422
@@ -69,7 +71,7 @@ class CreateVirtualMachineCrdRequestBody(BaseModel):
     storage not serving the group with 422 `STORAGE_NOT_SERVING`."""
 
     port_forward: bool | None | Unset = UNSET
-    """Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
+    """Turn port forwarding on for this VM. Absent writes nothing
     into the spec, which reads as off. `true` is refused with 403
     `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off."""
 
@@ -82,7 +84,7 @@ class CreateVirtualMachineCrdRequestBody(BaseModel):
     """Whether the VM should be running after creation."""
 
     tags: list[str] | None = None
-    """User-defined tags (DB-only)."""
+    """User-defined tags."""
 
     user_data_secret_name: str | None | Unset = UNSET
     """Name of a secret-manager entry holding cloud-init user-data. Consumed
@@ -108,9 +110,8 @@ class _CreateVirtualMachineCrdRequestBodyParamRequired(t.TypedDict):
     """Guest memory, e.g. "4Gi"."""
 
     name: str
-    """VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the
-    name of its in-environment Service. Must be a DNS label of at most 60
-    characters."""
+    """VM name, a DNS label of at most 60 characters. With a `vm-` prefix, it is
+    also the name the VM is reached by inside its environment."""
 
 
 class CreateVirtualMachineCrdRequestBodyParam(
@@ -119,11 +120,13 @@ class CreateVirtualMachineCrdRequestBodyParam(
     """The JSON of :class:`CreateVirtualMachineCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
     description: str | None
-    """Optional description (DB-only)."""
+    """Optional description."""
 
     desktop: (
         CreateVirtualMachineDesktopBody | CreateVirtualMachineDesktopBodyParam | None
     )
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam] | None
     """The ports the guest serves. Only declared ports are reachable from the
@@ -132,7 +135,7 @@ class CreateVirtualMachineCrdRequestBodyParam(
     environment until ports are declared."""
 
     placement_group: str | None
-    """The placement group to run in (ADR-0070), `shared-pool` included.
+    """The placement group to run in, `shared-pool` included.
     Absent takes the defaults, resolved by the platform when the VM is
     created and never written into the VM. A group that does not exist or
     that the organization may not use is refused with 422
@@ -140,7 +143,7 @@ class CreateVirtualMachineCrdRequestBodyParam(
     storage not serving the group with 422 `STORAGE_NOT_SERVING`."""
 
     port_forward: bool | None
-    """Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
+    """Turn port forwarding on for this VM. Absent writes nothing
     into the spec, which reads as off. `true` is refused with 403
     `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off."""
 
@@ -153,7 +156,7 @@ class CreateVirtualMachineCrdRequestBodyParam(
     """Whether the VM should be running after creation."""
 
     tags: list[str]
-    """User-defined tags (DB-only)."""
+    """User-defined tags."""
 
     user_data_secret_name: str | None
     """Name of a secret-manager entry holding cloud-init user-data. Consumed

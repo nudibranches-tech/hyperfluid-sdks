@@ -23,7 +23,7 @@ class AuditLogsTest(unittest.TestCase):
         )
 
     def test_retrieve_freshness(self) -> None:
-        client, requests = mock(200, "application/json", "{}")
+        client, requests = mock(200, "application/json", '{"collection_enabled":false}')
         call(
             client.audit_logs.retrieve_freshness,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class RenderFinding(BaseModel):
-    """One check's finding on one render (UX revision 9.5 "Checks")."""
+    """One check's finding on one render."""
 
     check: str
     """`contrast`, `keyboard`, `tokens`, `translations`, `vocabulary`."""

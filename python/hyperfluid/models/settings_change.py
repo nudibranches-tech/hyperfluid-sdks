@@ -16,7 +16,7 @@ class SettingsChange(BaseModel):
     }
 
     field: str
-    """A key of [`rule`]."""
+    """A key of `rule`."""
 
     from_: str | None = None
 

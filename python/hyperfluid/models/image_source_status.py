@@ -13,8 +13,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class ImageSourceStatus(BaseModel):
-    """Current state of a Git image source. History lives in the console
-    database, never here."""
+    """Current state of a Git image source."""
 
     _JSON_KEYS: t.ClassVar[t.Mapping[str, str]] = {
         "entry_hash": "entryHash",
@@ -49,12 +48,10 @@ class ImageSourceStatus(BaseModel):
     """Last check attempt (RFC 3339), successful or not."""
 
     last_observed_check_requested_at: str | None = None
-    """`hyperfluid.nudibranches.tech/check-requested-at` annotation the
-    operator last acted on."""
+    """The last check request the platform handled."""
 
     last_observed_sync_requested_at: str | None = None
-    """`hyperfluid.nudibranches.tech/sync-requested-at` annotation the
-    operator last acted on."""
+    """The last sync request the platform handled."""
 
     last_synced_at: str | None = None
     """Last successful check (RFC 3339), changed or not."""

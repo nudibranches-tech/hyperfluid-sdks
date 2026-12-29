@@ -14,12 +14,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class SkillResponse(BaseModel):
-    """One skill of a registry, with its markdown body.
-
-    `content` is the body **only**: the YAML front matter (including the skill's
-    `name` and `description`) is composed by the operator when it renders the
-    file into the workstation, so a body that starts with `---` is rejected on
-    write."""
+    """One skill of a registry, with its markdown body."""
 
     content: str
 

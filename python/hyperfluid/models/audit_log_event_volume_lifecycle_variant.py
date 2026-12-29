@@ -13,7 +13,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventVolumeLifecycleVariant(BaseModel):
     """A tenant volume was created, resized, attached to or detached from a
-    virtual machine, or deleted (ADR-0060 D-K). The decision log records
+    virtual machine, or deleted. The decision log records
     who called which route; this records what happened to the data."""
 
     data: VolumeLifecycleLog

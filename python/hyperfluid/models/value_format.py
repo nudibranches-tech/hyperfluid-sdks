@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class ValueFormat(StrEnum):
-    """How a numeric cell is displayed (issue #2959)."""
+    """How a numeric cell is displayed."""
 
     NUMBER = "number"
     CURRENCY = "currency"

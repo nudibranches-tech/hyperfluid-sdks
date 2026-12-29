@@ -9,16 +9,14 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class ProposedLinkType(BaseModel):
-    """One proposed [`LinkType`], with its endpoints named by `api_name` (not
+    """One proposed `LinkType`, with its endpoints named by `api_name` (not
     `Uuid` — those don't exist yet) so it can only ever reference an object
     type present in the same proposal."""
 
     api_name: str
 
     cardinality: str
-    """One of [`LINK_CARDINALITIES`] — re-validated by both
-    `OntologyCopilotService::generate` and `apply_proposal`; an invalid
-    value is dropped, never trusted as-is."""
+    """`one_to_one`, `one_to_many` or `many_to_many`. An invalid value is dropped."""
 
     display_name: str
 
@@ -37,9 +35,7 @@ class _ProposedLinkTypeParamRequired(t.TypedDict):
     api_name: str
 
     cardinality: str
-    """One of [`LINK_CARDINALITIES`] — re-validated by both
-    `OntologyCopilotService::generate` and `apply_proposal`; an invalid
-    value is dropped, never trusted as-is."""
+    """`one_to_one`, `one_to_many` or `many_to_many`. An invalid value is dropped."""
 
     display_name: str
 

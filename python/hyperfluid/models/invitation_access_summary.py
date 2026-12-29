@@ -22,4 +22,4 @@ class InvitationAccessSummary(BaseModel):
     roles: list[SummaryRole]
 
     group_names: list[str] | None = None
-    """Every group, by name: at most `MAX_GROUPS`. Empty on the public preview."""
+    """Every group, by name: at most 20. Empty on the public preview."""

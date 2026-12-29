@@ -9,6 +9,7 @@ from .. import models as _models
 from ..models import (
     AccountOverview,
     AccountSession,
+    ConnectedApp,
     RevokeSessionsResponse,
     UpdateAccountProfile,
 )
@@ -60,6 +61,94 @@ class AsyncAccount(ApiBaseAsync):
         )
         return decode_response(response, AccountOverview)
 
+    async def list_users_connected_apps(
+        self,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> list[ConnectedApp]:
+        """List the apps signed in as the caller or approved by them: `hfctl` and AI agents."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/users/me/connected-apps",
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[ConnectedApp])
+
+    async def disconnect_my_app(
+        self,
+        app_id: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """Disconnect an app everywhere it is signed in as the caller. Browsers stay
+        signed in, and the app has to be approved again at its next sign-in."""
+        await self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/users/me/connected-apps/{app_id}",
+                path_params={
+                    "app_id": app_id,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    async def delete_user_connected_app_session(
+        self,
+        app_id: str,
+        session_id: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """Sign an app out of one of the caller's sessions, unless something else is
+        signed in through that session."""
+        await self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}",
+                path_params={
+                    "app_id": app_id,
+                    "session_id": session_id,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
     async def unlink_my_identity_provider(
         self,
         alias: str,
@@ -70,8 +159,7 @@ class AsyncAccount(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """Unlink one of the caller's identity providers. Linking goes through Keycloak's
-        `idp_link` action, which signs the user in at the provider."""
+        """Unlink one of the caller's identity providers."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -213,6 +301,15 @@ class AsyncAccountWithRawResponse:
 
     def __init__(self, resource: AsyncAccount) -> None:
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
+        self.list_users_connected_apps = async_to_raw_response_wrapper(
+            resource.list_users_connected_apps
+        )
+        self.disconnect_my_app = async_to_raw_response_wrapper(
+            resource.disconnect_my_app
+        )
+        self.delete_user_connected_app_session = async_to_raw_response_wrapper(
+            resource.delete_user_connected_app_session
+        )
         self.unlink_my_identity_provider = async_to_raw_response_wrapper(
             resource.unlink_my_identity_provider
         )
@@ -264,6 +361,94 @@ class Account(ApiBaseSync):
         )
         return decode_response(response, AccountOverview)
 
+    def list_users_connected_apps(
+        self,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> list[ConnectedApp]:
+        """List the apps signed in as the caller or approved by them: `hfctl` and AI agents."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/users/me/connected-apps",
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[ConnectedApp])
+
+    def disconnect_my_app(
+        self,
+        app_id: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """Disconnect an app everywhere it is signed in as the caller. Browsers stay
+        signed in, and the app has to be approved again at its next sign-in."""
+        self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/users/me/connected-apps/{app_id}",
+                path_params={
+                    "app_id": app_id,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    def delete_user_connected_app_session(
+        self,
+        app_id: str,
+        session_id: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """Sign an app out of one of the caller's sessions, unless something else is
+        signed in through that session."""
+        self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/users/me/connected-apps/{app_id}/sessions/{session_id}",
+                path_params={
+                    "app_id": app_id,
+                    "session_id": session_id,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
     def unlink_my_identity_provider(
         self,
         alias: str,
@@ -274,8 +459,7 @@ class Account(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """Unlink one of the caller's identity providers. Linking goes through Keycloak's
-        `idp_link` action, which signs the user in at the provider."""
+        """Unlink one of the caller's identity providers."""
         self._request(
             ApiRequest(
                 method="delete",
@@ -417,6 +601,13 @@ class AccountWithRawResponse:
 
     def __init__(self, resource: Account) -> None:
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
+        self.list_users_connected_apps = to_raw_response_wrapper(
+            resource.list_users_connected_apps
+        )
+        self.disconnect_my_app = to_raw_response_wrapper(resource.disconnect_my_app)
+        self.delete_user_connected_app_session = to_raw_response_wrapper(
+            resource.delete_user_connected_app_session
+        )
         self.unlink_my_identity_provider = to_raw_response_wrapper(
             resource.unlink_my_identity_provider
         )

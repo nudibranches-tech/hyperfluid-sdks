@@ -21,7 +21,7 @@ class BucketCreatedLog(BaseModel):
     object_lock: bool
 
     origin: str
-    """`console` (REST) or `s3` (s0's delegated `CreateBucket`)."""
+    """`console` (the console and its API) or `s3` (the S3 endpoint)."""
 
     resource_id: str
     """What every grant on the bucket names: `<environment slug>/<object

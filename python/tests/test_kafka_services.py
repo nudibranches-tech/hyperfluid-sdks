@@ -13,7 +13,7 @@ class KafkaServicesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"authorization":"grants","broker_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":-2147483648,"schema_registry_enabled":false,"slug":"sample","status":"sample","storage_size_gb":-2147483648,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.kafka_services.retrieve, UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6")
@@ -38,7 +38,7 @@ class KafkaServicesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"authorization":"grants","broker_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":-2147483648,"schema_registry_enabled":false,"slug":"sample","status":"sample","storage_size_gb":-2147483648,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.kafka_services.update,
@@ -50,17 +50,16 @@ class KafkaServicesTest(unittest.TestCase):
             ["PATCH /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6"],
         )
 
-    def test_retrieve_last_bundle(self) -> None:
-        client, requests = mock(200, "application/octet-stream", "sample")
-        with call(
-            client.kafka_services.retrieve_last_bundle,
+    def test_retrieve_cluster_ca(self) -> None:
+        client, requests = mock(200, "application/json", '{"pem":"sample"}')
+        call(
+            client.kafka_services.retrieve_cluster_ca,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        ) as response:
-            self.assertEqual(response.read(), b"sample")
+        )
         self.assertEqual(
             requests,
             [
-                "GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/last-bundle"
+                "GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/cluster-ca"
             ],
         )
 
@@ -77,11 +76,24 @@ class KafkaServicesTest(unittest.TestCase):
             ],
         )
 
+    def test_node_pool_migration(self) -> None:
+        client, requests = mock(200, "application/json", '{"phase":"sample"}')
+        call(
+            client.kafka_services.node_pool_migration,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "POST /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/node-pool-migration"
+            ],
+        )
+
     def test_list(self) -> None:
         client, requests = mock(
             200,
             "application/json",
-            '[{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}]',
+            '{"data":[{"authorization":"grants","broker_replicas":2147483647,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":2147483647,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":-123456789,"updated_at":"2024-03-15T10:30:45.123+02:00"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}',
         )
         call(
             client.kafka_services.list,
@@ -99,7 +111,7 @@ class KafkaServicesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"authorization":"grants","broker_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":-2147483648,"schema_registry_enabled":false,"slug":"sample","status":"sample","storage_size_gb":-2147483648,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.kafka_services.create,

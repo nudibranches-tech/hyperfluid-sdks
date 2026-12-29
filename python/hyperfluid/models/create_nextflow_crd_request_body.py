@@ -29,35 +29,32 @@ class CreateNextflowCrdRequestBody(BaseModel):
 
     name: str
     """Must be a valid slug: lowercase letters, digits, and hyphens only;
-    cannot start or end with a hyphen. Also the environment's CR name, so
-    it must compose into a task namespace under 63 characters."""
+    cannot start or end with a hyphen."""
 
     buckets: list[str] | None = None
-    """Harbor buckets the head may read and write (ADR-0050 §6)."""
+    """Harbor buckets the head may read and write."""
 
     config: str | None = None
-    """Nextflow configuration applied to every run of the environment.
-    Capped at `validation::MAX_CONFIG_BYTES`."""
+    """Nextflow configuration applied to every run of the environment. At most 64 KiB."""
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only, not stored in the CRD)."""
+    """Optional description."""
 
     egress: NextflowEgressRequest | NextflowEgressRequestParam | None | Unset = UNSET
 
     head: NextflowHeadRequest | NextflowHeadRequestParam | None | Unset = UNSET
 
     runtime_image: str | None | Unset = UNSET
-    """Override the platform Nextflow runtime image. When omitted, the
-    operator-default image is used. Replaces the platform image wholesale,
-    including its launch wrapper and plugin allowlist."""
+    """Override the platform Nextflow runtime image. When omitted, the platform's image is used.
+    Replaces the platform image wholesale, including its launch wrapper and plugin allowlist."""
 
     scm: NextflowScmRequest | NextflowScmRequestParam | None | Unset = UNSET
 
     storage: NextflowStorageRequest | NextflowStorageRequestParam | None | Unset = UNSET
 
     tags: list[str] | None = None
-    """User-defined tags (DB-only, not stored in the CRD). At most 20, each
-    at most 64 characters."""
+    """User-defined tags, under the platform
+    tag rule: at most 20, each 1 to 64 bytes."""
 
     task_quota: (
         NextflowTaskQuotaRequest | NextflowTaskQuotaRequestParam | None | Unset
@@ -67,8 +64,7 @@ class CreateNextflowCrdRequestBody(BaseModel):
 class _CreateNextflowCrdRequestBodyParamRequired(t.TypedDict):
     name: str
     """Must be a valid slug: lowercase letters, digits, and hyphens only;
-    cannot start or end with a hyphen. Also the environment's CR name, so
-    it must compose into a task namespace under 63 characters."""
+    cannot start or end with a hyphen."""
 
 
 class CreateNextflowCrdRequestBodyParam(
@@ -77,30 +73,28 @@ class CreateNextflowCrdRequestBodyParam(
     """The JSON of :class:`CreateNextflowCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
     buckets: list[str]
-    """Harbor buckets the head may read and write (ADR-0050 §6)."""
+    """Harbor buckets the head may read and write."""
 
     config: str
-    """Nextflow configuration applied to every run of the environment.
-    Capped at `validation::MAX_CONFIG_BYTES`."""
+    """Nextflow configuration applied to every run of the environment. At most 64 KiB."""
 
     description: str | None
-    """Optional description (DB-only, not stored in the CRD)."""
+    """Optional description."""
 
     egress: NextflowEgressRequest | NextflowEgressRequestParam | None
 
     head: NextflowHeadRequest | NextflowHeadRequestParam | None
 
     runtime_image: str | None
-    """Override the platform Nextflow runtime image. When omitted, the
-    operator-default image is used. Replaces the platform image wholesale,
-    including its launch wrapper and plugin allowlist."""
+    """Override the platform Nextflow runtime image. When omitted, the platform's image is used.
+    Replaces the platform image wholesale, including its launch wrapper and plugin allowlist."""
 
     scm: NextflowScmRequest | NextflowScmRequestParam | None
 
     storage: NextflowStorageRequest | NextflowStorageRequestParam | None
 
     tags: list[str]
-    """User-defined tags (DB-only, not stored in the CRD). At most 20, each
-    at most 64 characters."""
+    """User-defined tags, under the platform
+    tag rule: at most 20, each 1 to 64 bytes."""
 
     task_quota: NextflowTaskQuotaRequest | NextflowTaskQuotaRequestParam | None

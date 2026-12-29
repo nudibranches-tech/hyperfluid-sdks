@@ -9,6 +9,7 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     CreateVirtualMachineUserCrdRequestBody,
+    PatchVirtualMachineUserRequestBody,
     SortDir,
     SortDirLiteral,
     TagOptions,
@@ -140,7 +141,7 @@ class AsyncVirtualMachineUsers(ApiBaseAsync):
 
         :param generate_password: Generate a password for the account and store it in the secret manager.
         :param ssh_public_key_secret_name: Name of a plaintext secret holding the SSH public key to authorize on the account.
-        :param tags: User-defined tags (DB-only).
+        :param tags: User-defined tags, under the platform tag rule.
         :param username: Guest OS account name. Lowercase letters, digits, hyphens, underscores."""
         response = await self._request(
             ApiRequest(
@@ -243,6 +244,51 @@ class AsyncVirtualMachineUsers(ApiBaseAsync):
         )
         return decode_response(response, VirtualMachineUserResponse)
 
+    async def update_organization_virtual_machine_user(
+        self,
+        organization_id: UUID,
+        vm_id: UUID,
+        user_id: UUID,
+        *,
+        tags: list[str] | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachineUserResponse:
+        """`PATCH /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}`.
+
+        :param tags: Replacement tag list, under the platform tag rule. A tag already stored on the user is accepted as it is. Absent leaves the tags unchanged; an empty array clears them."""
+        response = await self._request(
+            ApiRequest(
+                method="patch",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "vm_id": encode_path_param("vm_id", vm_id, "simple", False),
+                    "user_id": encode_path_param("user_id", user_id, "simple", False),
+                },
+                json_body=to_json_value(
+                    PatchVirtualMachineUserRequestBody(
+                        tags=tags,
+                    ),
+                    PatchVirtualMachineUserRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachineUserResponse)
+
     async def delete_organization_virtual_machine_user_crd(
         self,
         organization_id: UUID,
@@ -294,6 +340,9 @@ class AsyncVirtualMachineUsersWithRawResponse:
         )
         self.retrieve_organization_virtual_machine_user = async_to_raw_response_wrapper(
             resource.retrieve_organization_virtual_machine_user
+        )
+        self.update_organization_virtual_machine_user = async_to_raw_response_wrapper(
+            resource.update_organization_virtual_machine_user
         )
         self.delete_organization_virtual_machine_user_crd = (
             async_to_raw_response_wrapper(
@@ -396,7 +445,7 @@ class VirtualMachineUsers(ApiBaseSync):
 
         :param generate_password: Generate a password for the account and store it in the secret manager.
         :param ssh_public_key_secret_name: Name of a plaintext secret holding the SSH public key to authorize on the account.
-        :param tags: User-defined tags (DB-only).
+        :param tags: User-defined tags, under the platform tag rule.
         :param username: Guest OS account name. Lowercase letters, digits, hyphens, underscores."""
         response = self._request(
             ApiRequest(
@@ -499,6 +548,51 @@ class VirtualMachineUsers(ApiBaseSync):
         )
         return decode_response(response, VirtualMachineUserResponse)
 
+    def update_organization_virtual_machine_user(
+        self,
+        organization_id: UUID,
+        vm_id: UUID,
+        user_id: UUID,
+        *,
+        tags: list[str] | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachineUserResponse:
+        """`PATCH /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}`.
+
+        :param tags: Replacement tag list, under the platform tag rule. A tag already stored on the user is accepted as it is. Absent leaves the tags unchanged; an empty array clears them."""
+        response = self._request(
+            ApiRequest(
+                method="patch",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "vm_id": encode_path_param("vm_id", vm_id, "simple", False),
+                    "user_id": encode_path_param("user_id", user_id, "simple", False),
+                },
+                json_body=to_json_value(
+                    PatchVirtualMachineUserRequestBody(
+                        tags=tags,
+                    ),
+                    PatchVirtualMachineUserRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachineUserResponse)
+
     def delete_organization_virtual_machine_user_crd(
         self,
         organization_id: UUID,
@@ -548,6 +642,9 @@ class VirtualMachineUsersWithRawResponse:
         )
         self.retrieve_organization_virtual_machine_user = to_raw_response_wrapper(
             resource.retrieve_organization_virtual_machine_user
+        )
+        self.update_organization_virtual_machine_user = to_raw_response_wrapper(
+            resource.update_organization_virtual_machine_user
         )
         self.delete_organization_virtual_machine_user_crd = to_raw_response_wrapper(
             resource.delete_organization_virtual_machine_user_crd

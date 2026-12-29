@@ -14,6 +14,7 @@ from ..models import (
     HelmConversionRunFileResponse,
     HelmConversionRunResponse,
     StartHelmConversionRunRequest,
+    WorkloadEgress,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -32,7 +33,9 @@ from .common import (
 )
 
 if t.TYPE_CHECKING:
-    pass
+    from ..models import (
+        WorkloadEgressParam,
+    )
 
 
 class AsyncHelmConversionRuns(ApiBaseAsync):
@@ -95,6 +98,7 @@ class AsyncHelmConversionRuns(ApiBaseAsync):
         chart_path: str,
         engine: HelmConversionEngine | HelmConversionEngineLiteral,
         repository_id: UUID,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         ref: str | None | Unset = UNSET,
         values_file: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -123,6 +127,7 @@ class AsyncHelmConversionRuns(ApiBaseAsync):
                 json_body=to_json_value(
                     StartHelmConversionRunRequest(
                         chart_path=chart_path,
+                        egress=egress,
                         engine=engine,
                         ref=ref,
                         repository_id=repository_id,
@@ -368,6 +373,7 @@ class HelmConversionRuns(ApiBaseSync):
         chart_path: str,
         engine: HelmConversionEngine | HelmConversionEngineLiteral,
         repository_id: UUID,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         ref: str | None | Unset = UNSET,
         values_file: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -396,6 +402,7 @@ class HelmConversionRuns(ApiBaseSync):
                 json_body=to_json_value(
                     StartHelmConversionRunRequest(
                         chart_path=chart_path,
+                        egress=egress,
                         engine=engine,
                         ref=ref,
                         repository_id=repository_id,

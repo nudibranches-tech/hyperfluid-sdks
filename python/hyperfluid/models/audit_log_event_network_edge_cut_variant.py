@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventNetworkEdgeCutVariant(BaseModel):
-    """A principal cut an edge of the network map (#5723): the declaration that
+    """A principal cut an edge of the network map: the declaration that
     allowed the path now revokes it."""
 
     data: NetworkEdgeAuditLog

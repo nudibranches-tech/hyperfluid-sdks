@@ -20,12 +20,12 @@ class EdgeLink(BaseModel):
     before it predates the link."""
 
     ports: list[LinkPort]
-    """The `(port, protocol)` pairs the link opens; empty until the operator
+    """The `(port, protocol)` pairs the link opens; empty until the platform
     resolved them."""
 
     ready: bool
-    """The operator reports the link ready."""
+    """The platform reports the link ready."""
 
     name: str | None = None
-    """`None` when an end of the link is hidden from the caller: the name would
+    """Absent when an end of the link is hidden from the caller: the name would
     spell it."""

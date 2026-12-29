@@ -90,11 +90,7 @@ class AsyncDevWorkstationsAgentChatFiles(ApiBaseAsync):
         query's characters in order (`git ls-files -co --exclude-standard`, so
         `.gitignore` is honoured).
 
-        The browser ranks the listing it already holds and calls this only for a
-        root whose listing came back truncated (D10.4). The query is data: it is
-        turned into a case-insensitive subsequence pattern here, every character
-        escaped, so nothing the user types is ever a regex. The permit, the origin
-        check and the hardened git are the listing's.
+        The query is plain text matched case-insensitively, never a pattern.
 
         :param q: What the user typed: its characters must appear in this order in the path, case-insensitively (VS Code's fuzzy file match). Never a regex: 1 to 128 characters, no control character.
         :param repo: Clone directory of the repository to search, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary one.
@@ -199,11 +195,7 @@ class DevWorkstationsAgentChatFiles(ApiBaseSync):
         query's characters in order (`git ls-files -co --exclude-standard`, so
         `.gitignore` is honoured).
 
-        The browser ranks the listing it already holds and calls this only for a
-        root whose listing came back truncated (D10.4). The query is data: it is
-        turned into a case-insensitive subsequence pattern here, every character
-        escaped, so nothing the user types is ever a regex. The permit, the origin
-        check and the hardened git are the listing's.
+        The query is plain text matched case-insensitively, never a pattern.
 
         :param q: What the user typed: its characters must appear in this order in the path, case-insensitively (VS Code's fuzzy file match). Never a regex: 1 to 128 characters, no control character.
         :param repo: Clone directory of the repository to search, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary one.

@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventPlatformUplinkEventVariant(BaseModel):
-    """A platform-level record of the platform uplink (ADR-0071): an admin
+    """A platform-level record of the platform uplink: an admin
     changed an uplink, or the uplink acted. Carries no organization."""
 
     data: PlatformUplinkEventLog

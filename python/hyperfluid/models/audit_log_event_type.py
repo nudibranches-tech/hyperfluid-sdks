@@ -42,9 +42,13 @@ class AuditLogEventType(StrEnum):
     NETWORK_EDGE_RESTORED = "network_edge_restored"
     VOLUME_LIFECYCLE = "volume_lifecycle"
     VIRTUAL_MACHINE_CHANGE = "virtual_machine_change"
+    ARCHIVE_TRANSFER = "archive_transfer"
+    BUCKET_OBJECTS_COPY = "bucket_objects_copy"
+    BUCKET_OBJECTS_MOVE = "bucket_objects_move"
     PORT_FORWARD = "port_forward"
     PLATFORM_UPLINK_EVENT = "platform_uplink_event"
     SERVICE_ACCOUNT_CREDENTIALS_ISSUED = "service_account_credentials_issued"
+    KAFKA_DATA_PLANE = "kafka_data_plane"
     RED_TEAM_REPOSITORY_REGISTERED = "red_team_repository_registered"
     RED_TEAM_RUN_REQUESTED = "red_team_run_requested"
     RED_TEAM_RUN_CANCELLED = "red_team_run_cancelled"
@@ -73,9 +77,26 @@ class AuditLogEventType(StrEnum):
     SFTP_ACCOUNT_UPDATED = "sftp_account_updated"
     SFTP_KEY_ADDED = "sftp_key_added"
     SFTP_KEY_REVOKED = "sftp_key_revoked"
+    MANAGED_POSTGRESQL_IDENTITY_LOGIN_ENROLLED = (
+        "managed_postgresql_identity_login_enrolled"
+    )
+    MANAGED_POSTGRESQL_IDENTITY_LOGIN_UNENROLLED = (
+        "managed_postgresql_identity_login_unenrolled"
+    )
+    MANAGED_POSTGRESQL_IDENTITY_ROLE_PASSWORD_CLEARED = (
+        "managed_postgresql_identity_role_password_cleared"
+    )
+    MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_ISSUED = (
+        "managed_postgresql_temporary_password_issued"
+    )
+    MANAGED_POSTGRESQL_TEMPORARY_PASSWORD_REVOKED = (
+        "managed_postgresql_temporary_password_revoked"
+    )
     YGGDRASIL_PROCESS = "yggdrasil_process"
     VIRTUAL_DESKTOP_SESSION = "virtual_desktop_session"
     VIRTUAL_DESKTOP_TRANSPORT = "virtual_desktop_transport"
+    VIRTUAL_DESKTOP_CHANNEL_RULES = "virtual_desktop_channel_rules"
+    VIRTUAL_DESKTOP_CHANNEL = "virtual_desktop_channel"
     ACCESS_REQUEST_CREATED = "access_request_created"
     ACCESS_REQUEST_APPROVED = "access_request_approved"
     ACCESS_REQUEST_APPROVAL_INVALIDATED = "access_request_approval_invalidated"
@@ -109,7 +130,20 @@ class AuditLogEventType(StrEnum):
     ARGOCD_REVISION_CHANGED = "argocd_revision_changed"
     ARGOCD_APPLICATION_DELETED = "argocd_application_deleted"
     MCP_TOOL_CALL = "mcp_tool_call"
+    MCP_GATEWAY_CALL = "mcp_gateway_call"
+    FEDERATION_PEER_CALL = "federation_peer_call"
     SECURITY_RULE_CHANGED = "security_rule_changed"
+    CVE_RULE_CHANGED = "cve_rule_changed"
+    WORKLOAD_VULNERABILITIES_EXPORTED = "workload_vulnerabilities_exported"
+    MCP_SERVER_CHANGED = "mcp_server_changed"
+    TAGS_REWRITE = "tags_rewrite"
+    EGRESS_LIST_CHANGED = "egress_list_changed"
+    EGRESS_ITEM_REVIEWED = "egress_item_reviewed"
+    EGRESS_ORGANIZATION_LIST_CHANGED = "egress_organization_list_changed"
+    EGRESS_ENVIRONMENT_LIST_CHANGED = "egress_environment_list_changed"
+    EGRESS_OFFER_ACCEPTED = "egress_offer_accepted"
+    EGRESS_ENTRY_EXPIRING = "egress_entry_expiring"
+    EGRESS_ENTRY_EXPIRED = "egress_entry_expired"
 
 
 AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
@@ -148,9 +182,13 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "network_edge_restored",
     "volume_lifecycle",
     "virtual_machine_change",
+    "archive_transfer",
+    "bucket_objects_copy",
+    "bucket_objects_move",
     "port_forward",
     "platform_uplink_event",
     "service_account_credentials_issued",
+    "kafka_data_plane",
     "red_team_repository_registered",
     "red_team_run_requested",
     "red_team_run_cancelled",
@@ -179,9 +217,16 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "sftp_account_updated",
     "sftp_key_added",
     "sftp_key_revoked",
+    "managed_postgresql_identity_login_enrolled",
+    "managed_postgresql_identity_login_unenrolled",
+    "managed_postgresql_identity_role_password_cleared",
+    "managed_postgresql_temporary_password_issued",
+    "managed_postgresql_temporary_password_revoked",
     "yggdrasil_process",
     "virtual_desktop_session",
     "virtual_desktop_transport",
+    "virtual_desktop_channel_rules",
+    "virtual_desktop_channel",
     "access_request_created",
     "access_request_approved",
     "access_request_approval_invalidated",
@@ -215,6 +260,19 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "argocd_revision_changed",
     "argocd_application_deleted",
     "mcp_tool_call",
+    "mcp_gateway_call",
+    "federation_peer_call",
     "security_rule_changed",
+    "cve_rule_changed",
+    "workload_vulnerabilities_exported",
+    "mcp_server_changed",
+    "tags_rewrite",
+    "egress_list_changed",
+    "egress_item_reviewed",
+    "egress_organization_list_changed",
+    "egress_environment_list_changed",
+    "egress_offer_accepted",
+    "egress_entry_expiring",
+    "egress_entry_expired",
 ]
 """The values of :class:`AuditLogEventType`, which arguments take as plain strings too."""

@@ -13,11 +13,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class SetKeyBudgetBody(BaseModel):
-    """Set one ceiling on one API key.
-
-    Organization-wide ceilings are deliberately NOT settable here: they bound
-    the platform's exposure and are the cockpit's to set. An org admin
-    allocates inside what was sold."""
+    """Set one ceiling on one API key."""
 
     api_key_id: UUID
 

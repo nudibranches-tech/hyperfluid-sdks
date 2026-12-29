@@ -11,19 +11,12 @@ if t.TYPE_CHECKING:
     from .forgejo_runner_status_response import ForgejoRunnerStatusResponse
     from .runner_flavor_dto import RunnerFlavorDto
     from .runner_resources_dto import RunnerResourcesDto
+    from .workload_egress import WorkloadEgress
 
 
 @dataclasses.dataclass(kw_only=True)
 class ForgejoRunnerResponse(BaseModel):
-    """Response DTO for a `ForgejoRunner` CR, including live status fields for
-    polling in the UI."""
-
-    allowlists: list[str]
-    """Names of the egress allow-lists attached to this runner."""
-
-    extra_egress_fqdns: list[str]
-    """Extra egress FQDNs as stored on the CR, including the platform registry
-    host the console injects at creation."""
+    """A Forgejo runner, with its live status."""
 
     flavor: RunnerFlavorDto
 
@@ -31,7 +24,7 @@ class ForgejoRunnerResponse(BaseModel):
     """Owning harbor UUID (from `spec.harbor_id`)."""
 
     name: str
-    """CR `metadata.name`."""
+    """Name of the runner."""
 
     organization_id: UUID
     """Owning organization UUID (from `spec.organization_id`)."""
@@ -43,9 +36,11 @@ class ForgejoRunnerResponse(BaseModel):
 
     status: ForgejoRunnerStatusResponse
 
+    egress: WorkloadEgress | None = None
+
     generation: int | None = None
-    """`metadata.generation` of the CR; compare with
-    `status.egress_observed_generation` to detect a pending network change."""
+    """Generation of the runner's spec; compare it with `status.egress.observedGeneration` to
+    detect a pending network change."""
 
     labels: list[str] | None = None
     """Runner registration labels (from `spec.labels`)."""

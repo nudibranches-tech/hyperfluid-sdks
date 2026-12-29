@@ -18,8 +18,8 @@ class S3SessionCredentials(BaseModel):
     internal_endpoint: str
 
     region: str
-    """SigV4 signs over the region: ours is the RGW zonegroup `api_name`
-    (`default`), not `us-east-1`. Wrong value fails every signature check."""
+    """Region to sign the requests for: `default`, not `us-east-1`. Wrong value fails every
+    signature check."""
 
     secret_access_key: str
 

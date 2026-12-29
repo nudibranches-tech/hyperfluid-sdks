@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class AiAgentMailboxPhaseDto(StrEnum):
-    """Managed-mode mailbox phase (PRD-006 FR7), mirroring the owned
-    `MailAccount`'s status."""
+    """Phase of the agent's mailbox, in managed mode."""
 
     PROVISIONING = "provisioning"
     READY = "ready"

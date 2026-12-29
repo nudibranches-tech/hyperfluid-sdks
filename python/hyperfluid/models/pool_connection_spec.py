@@ -31,11 +31,11 @@ class PoolConnectionSpec(BaseModel):
     """`HyperfluidOrganization` only: groups allowed in. Empty = every member."""
 
     client_id: str | None = None
-    """Not used by `HyperfluidOrganization`, whose client the operator manages."""
+    """Not used by `HyperfluidOrganization`, whose client the platform manages."""
 
     client_secret_name: str | None = None
     """Secret Manager secret of the organization holding the client secret,
-    resolved by the operator like a container app's env secret reference."""
+    resolved by the platform like a container app's env secret reference."""
 
     display_name: str | None = None
     """Label of the sign-in button. Absent = the preset's name."""
@@ -61,11 +61,11 @@ class PoolConnectionSpecParam(_PoolConnectionSpecParamRequired, total=False):
     """`HyperfluidOrganization` only: groups allowed in. Empty = every member."""
 
     clientId: str | None
-    """Not used by `HyperfluidOrganization`, whose client the operator manages."""
+    """Not used by `HyperfluidOrganization`, whose client the platform manages."""
 
     clientSecretName: str | None
     """Secret Manager secret of the organization holding the client secret,
-    resolved by the operator like a container app's env secret reference."""
+    resolved by the platform like a container app's env secret reference."""
 
     displayName: str | None
     """Label of the sign-in button. Absent = the preset's name."""

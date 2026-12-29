@@ -227,7 +227,7 @@ class AsyncYggdrasilProducts(ApiBaseAsync):
         name its Preview and Production harbor, which must be the catalog's own.
 
         :param production_harbor_id: Production's harbor, under the same rule.
-        :param staging_harbor_id: Preview's harbor: only the catalog's own, the one every environment is in. Any other is refused with 409 `harbor_not_in_catalog` (ADR-0060 D12)."""
+        :param staging_harbor_id: Preview's harbor: only the catalog's own, the one every environment is in. Any other is refused with 409 `harbor_not_in_catalog`."""
         response = await self._request(
             ApiRequest(
                 method="patch",
@@ -1284,7 +1284,7 @@ class YggdrasilProducts(ApiBaseSync):
         name its Preview and Production harbor, which must be the catalog's own.
 
         :param production_harbor_id: Production's harbor, under the same rule.
-        :param staging_harbor_id: Preview's harbor: only the catalog's own, the one every environment is in. Any other is refused with 409 `harbor_not_in_catalog` (ADR-0060 D12)."""
+        :param staging_harbor_id: Preview's harbor: only the catalog's own, the one every environment is in. Any other is refused with 409 `harbor_not_in_catalog`."""
         response = self._request(
             ApiRequest(
                 method="patch",

@@ -52,6 +52,9 @@ from .audit_log_event_ai_agent_matrix_relogin_requested_variant import (
 from .audit_log_event_approval_rule_changed_variant import (
     AuditLogEventApprovalRuleChangedVariant,
 )
+from .audit_log_event_archive_transfer_variant import (
+    AuditLogEventArchiveTransferVariant,
+)
 from .audit_log_event_argocd_application_deleted_variant import (
     AuditLogEventArgocdApplicationDeletedVariant,
 )
@@ -83,6 +86,12 @@ from .audit_log_event_bucket_lifecycle_updated_variant import (
 from .audit_log_event_bucket_object_lock_updated_variant import (
     AuditLogEventBucketObjectLockUpdatedVariant,
 )
+from .audit_log_event_bucket_objects_copy_variant import (
+    AuditLogEventBucketObjectsCopyVariant,
+)
+from .audit_log_event_bucket_objects_move_variant import (
+    AuditLogEventBucketObjectsMoveVariant,
+)
 from .audit_log_event_code_session_action_variant import (
     AuditLogEventCodeSessionActionVariant,
 )
@@ -92,6 +101,7 @@ from .audit_log_event_console_authz_decision_variant import (
 from .audit_log_event_container_app_image_synced_variant import (
     AuditLogEventContainerAppImageSyncedVariant,
 )
+from .audit_log_event_cve_rule_changed_variant import AuditLogEventCveRuleChangedVariant
 from .audit_log_event_data_dock_opa_evaluation_variant import (
     AuditLogEventDataDockOpaEvaluationVariant,
 )
@@ -104,8 +114,32 @@ from .audit_log_event_direct_access_change_bypassed_rule_variant import (
 from .audit_log_event_direct_access_changed_variant import (
     AuditLogEventDirectAccessChangedVariant,
 )
+from .audit_log_event_egress_entry_expired_variant import (
+    AuditLogEventEgressEntryExpiredVariant,
+)
+from .audit_log_event_egress_entry_expiring_variant import (
+    AuditLogEventEgressEntryExpiringVariant,
+)
+from .audit_log_event_egress_environment_list_changed_variant import (
+    AuditLogEventEgressEnvironmentListChangedVariant,
+)
+from .audit_log_event_egress_item_reviewed_variant import (
+    AuditLogEventEgressItemReviewedVariant,
+)
+from .audit_log_event_egress_list_changed_variant import (
+    AuditLogEventEgressListChangedVariant,
+)
+from .audit_log_event_egress_offer_accepted_variant import (
+    AuditLogEventEgressOfferAcceptedVariant,
+)
+from .audit_log_event_egress_organization_list_changed_variant import (
+    AuditLogEventEgressOrganizationListChangedVariant,
+)
 from .audit_log_event_environment_classified_variant import (
     AuditLogEventEnvironmentClassifiedVariant,
+)
+from .audit_log_event_federation_peer_call_variant import (
+    AuditLogEventFederationPeerCallVariant,
 )
 from .audit_log_event_helm_conversion_branch_pushed_variant import (
     AuditLogEventHelmConversionBranchPushedVariant,
@@ -137,17 +171,37 @@ from .audit_log_event_helm_conversion_run_started_variant import (
 from .audit_log_event_helm_conversion_settings_updated_variant import (
     AuditLogEventHelmConversionSettingsUpdatedVariant,
 )
+from .audit_log_event_kafka_data_plane_variant import AuditLogEventKafkaDataPlaneVariant
 from .audit_log_event_log_investigation_variant import (
     AuditLogEventLogInvestigationVariant,
 )
+from .audit_log_event_managed_postgresql_identity_login_enrolled_variant import (
+    AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant,
+)
+from .audit_log_event_managed_postgresql_identity_login_unenrolled_variant import (
+    AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant,
+)
+from .audit_log_event_managed_postgresql_identity_role_password_cleared_variant import (
+    AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant,
+)
 from .audit_log_event_managed_postgresql_import_created_variant import (
     AuditLogEventManagedPostgresqlImportCreatedVariant,
+)
+from .audit_log_event_managed_postgresql_temporary_password_issued_variant import (
+    AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant,
+)
+from .audit_log_event_managed_postgresql_temporary_password_revoked_variant import (
+    AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant,
 )
 from .audit_log_event_manifests_applied_variant import (
     AuditLogEventManifestsAppliedVariant,
 )
 from .audit_log_event_matrix_bot_relogin_requested_variant import (
     AuditLogEventMatrixBotReloginRequestedVariant,
+)
+from .audit_log_event_mcp_gateway_call_variant import AuditLogEventMcpGatewayCallVariant
+from .audit_log_event_mcp_server_changed_variant import (
+    AuditLogEventMcpServerChangedVariant,
 )
 from .audit_log_event_mcp_tool_call_variant import AuditLogEventMcpToolCallVariant
 from .audit_log_event_network_edge_cut_variant import AuditLogEventNetworkEdgeCutVariant
@@ -257,11 +311,18 @@ from .audit_log_event_sftp_session_variant import AuditLogEventSftpSessionVarian
 from .audit_log_event_sponsored_access_removed_variant import (
     AuditLogEventSponsoredAccessRemovedVariant,
 )
+from .audit_log_event_tags_rewrite_variant import AuditLogEventTagsRewriteVariant
 from .audit_log_event_temporary_grant_expired_variant import (
     AuditLogEventTemporaryGrantExpiredVariant,
 )
 from .audit_log_event_trino_query_completed_variant import (
     AuditLogEventTrinoQueryCompletedVariant,
+)
+from .audit_log_event_virtual_desktop_channel_rules_variant import (
+    AuditLogEventVirtualDesktopChannelRulesVariant,
+)
+from .audit_log_event_virtual_desktop_channel_variant import (
+    AuditLogEventVirtualDesktopChannelVariant,
 )
 from .audit_log_event_virtual_desktop_session_variant import (
     AuditLogEventVirtualDesktopSessionVariant,
@@ -283,6 +344,9 @@ from .audit_log_event_volume_backup_workspace_accessed_variant import (
 )
 from .audit_log_event_volume_lifecycle_variant import (
     AuditLogEventVolumeLifecycleVariant,
+)
+from .audit_log_event_workload_vulnerabilities_exported_variant import (
+    AuditLogEventWorkloadVulnerabilitiesExportedVariant,
 )
 from .audit_log_event_workstation_agent_request_variant import (
     AuditLogEventWorkstationAgentRequestVariant,
@@ -336,9 +400,13 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventNetworkEdgeRestoredVariant
     | AuditLogEventVolumeLifecycleVariant
     | AuditLogEventVirtualMachineChangeVariant
+    | AuditLogEventArchiveTransferVariant
+    | AuditLogEventBucketObjectsCopyVariant
+    | AuditLogEventBucketObjectsMoveVariant
     | AuditLogEventPortForwardVariant
     | AuditLogEventPlatformUplinkEventVariant
     | AuditLogEventServiceAccountCredentialsIssuedVariant
+    | AuditLogEventKafkaDataPlaneVariant
     | AuditLogEventRedTeamRepositoryRegisteredVariant
     | AuditLogEventRedTeamRunRequestedVariant
     | AuditLogEventRedTeamRunCancelledVariant
@@ -367,9 +435,16 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventSftpAccountUpdatedVariant
     | AuditLogEventSftpKeyAddedVariant
     | AuditLogEventSftpKeyRevokedVariant
+    | AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant
+    | AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant
+    | AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant
+    | AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant
+    | AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant
     | AuditLogEventYggdrasilProcessVariant
     | AuditLogEventVirtualDesktopSessionVariant
     | AuditLogEventVirtualDesktopTransportVariant
+    | AuditLogEventVirtualDesktopChannelRulesVariant
+    | AuditLogEventVirtualDesktopChannelVariant
     | AuditLogEventAccessRequestCreatedVariant
     | AuditLogEventAccessRequestApprovedVariant
     | AuditLogEventAccessRequestApprovalInvalidatedVariant
@@ -403,7 +478,20 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventArgocdRevisionChangedVariant
     | AuditLogEventArgocdApplicationDeletedVariant
     | AuditLogEventMcpToolCallVariant
+    | AuditLogEventMcpGatewayCallVariant
+    | AuditLogEventFederationPeerCallVariant
     | AuditLogEventSecurityRuleChangedVariant
+    | AuditLogEventCveRuleChangedVariant
+    | AuditLogEventWorkloadVulnerabilitiesExportedVariant
+    | AuditLogEventMcpServerChangedVariant
+    | AuditLogEventTagsRewriteVariant
+    | AuditLogEventEgressListChangedVariant
+    | AuditLogEventEgressItemReviewedVariant
+    | AuditLogEventEgressOrganizationListChangedVariant
+    | AuditLogEventEgressEnvironmentListChangedVariant
+    | AuditLogEventEgressOfferAcceptedVariant
+    | AuditLogEventEgressEntryExpiringVariant
+    | AuditLogEventEgressEntryExpiredVariant
     | UnknownVariant,
     Discriminator(
         "type",
@@ -443,9 +531,13 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "network_edge_restored": AuditLogEventNetworkEdgeRestoredVariant,
             "volume_lifecycle": AuditLogEventVolumeLifecycleVariant,
             "virtual_machine_change": AuditLogEventVirtualMachineChangeVariant,
+            "archive_transfer": AuditLogEventArchiveTransferVariant,
+            "bucket_objects_copy": AuditLogEventBucketObjectsCopyVariant,
+            "bucket_objects_move": AuditLogEventBucketObjectsMoveVariant,
             "port_forward": AuditLogEventPortForwardVariant,
             "platform_uplink_event": AuditLogEventPlatformUplinkEventVariant,
             "service_account_credentials_issued": AuditLogEventServiceAccountCredentialsIssuedVariant,
+            "kafka_data_plane": AuditLogEventKafkaDataPlaneVariant,
             "red_team_repository_registered": AuditLogEventRedTeamRepositoryRegisteredVariant,
             "red_team_run_requested": AuditLogEventRedTeamRunRequestedVariant,
             "red_team_run_cancelled": AuditLogEventRedTeamRunCancelledVariant,
@@ -474,9 +566,16 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "sftp_account_updated": AuditLogEventSftpAccountUpdatedVariant,
             "sftp_key_added": AuditLogEventSftpKeyAddedVariant,
             "sftp_key_revoked": AuditLogEventSftpKeyRevokedVariant,
+            "managed_postgresql_identity_login_enrolled": AuditLogEventManagedPostgresqlIdentityLoginEnrolledVariant,
+            "managed_postgresql_identity_login_unenrolled": AuditLogEventManagedPostgresqlIdentityLoginUnenrolledVariant,
+            "managed_postgresql_identity_role_password_cleared": AuditLogEventManagedPostgresqlIdentityRolePasswordClearedVariant,
+            "managed_postgresql_temporary_password_issued": AuditLogEventManagedPostgresqlTemporaryPasswordIssuedVariant,
+            "managed_postgresql_temporary_password_revoked": AuditLogEventManagedPostgresqlTemporaryPasswordRevokedVariant,
             "yggdrasil_process": AuditLogEventYggdrasilProcessVariant,
             "virtual_desktop_session": AuditLogEventVirtualDesktopSessionVariant,
             "virtual_desktop_transport": AuditLogEventVirtualDesktopTransportVariant,
+            "virtual_desktop_channel_rules": AuditLogEventVirtualDesktopChannelRulesVariant,
+            "virtual_desktop_channel": AuditLogEventVirtualDesktopChannelVariant,
             "access_request_created": AuditLogEventAccessRequestCreatedVariant,
             "access_request_approved": AuditLogEventAccessRequestApprovedVariant,
             "access_request_approval_invalidated": AuditLogEventAccessRequestApprovalInvalidatedVariant,
@@ -510,7 +609,20 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "argocd_revision_changed": AuditLogEventArgocdRevisionChangedVariant,
             "argocd_application_deleted": AuditLogEventArgocdApplicationDeletedVariant,
             "mcp_tool_call": AuditLogEventMcpToolCallVariant,
+            "mcp_gateway_call": AuditLogEventMcpGatewayCallVariant,
+            "federation_peer_call": AuditLogEventFederationPeerCallVariant,
             "security_rule_changed": AuditLogEventSecurityRuleChangedVariant,
+            "cve_rule_changed": AuditLogEventCveRuleChangedVariant,
+            "workload_vulnerabilities_exported": AuditLogEventWorkloadVulnerabilitiesExportedVariant,
+            "mcp_server_changed": AuditLogEventMcpServerChangedVariant,
+            "tags_rewrite": AuditLogEventTagsRewriteVariant,
+            "egress_list_changed": AuditLogEventEgressListChangedVariant,
+            "egress_item_reviewed": AuditLogEventEgressItemReviewedVariant,
+            "egress_organization_list_changed": AuditLogEventEgressOrganizationListChangedVariant,
+            "egress_environment_list_changed": AuditLogEventEgressEnvironmentListChangedVariant,
+            "egress_offer_accepted": AuditLogEventEgressOfferAcceptedVariant,
+            "egress_entry_expiring": AuditLogEventEgressEntryExpiringVariant,
+            "egress_entry_expired": AuditLogEventEgressEntryExpiredVariant,
         },
     ),
 ]

@@ -27,5 +27,5 @@ class CatalogItem(BaseModel):
     name: str
 
     scan_prompt: str | None = None
-    """Optional one-click scan prompt the dashboard layouts send. `None` for
+    """Optional one-click scan prompt the dashboard layouts send. Absent for
     the built-ins (they use their own baked-in prompt)."""

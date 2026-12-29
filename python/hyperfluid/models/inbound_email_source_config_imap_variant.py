@@ -35,12 +35,7 @@ class InboundEmailSourceConfigImapVariant(BaseModel):
     """Whether to process all messages (true) or only those with attachments (false)"""
 
     password: str | None = None
-    """The mailbox password, as a literal.
-
-    Optional since #4237: a caller may send `password_secret` instead, and
-    exactly one of the two is required. It stays a plain string so every
-    client written before the secret form keeps working unchanged — and it
-    remains the only form an already-created connector has."""
+    """The mailbox password, as a literal."""
 
     password_secret: SecretRef | None = None
 
@@ -76,12 +71,7 @@ class InboundEmailSourceConfigImapVariantParam(
     """Whether to process all messages (true) or only those with attachments (false)"""
 
     password: str | None
-    """The mailbox password, as a literal.
-
-    Optional since #4237: a caller may send `password_secret` instead, and
-    exactly one of the two is required. It stays a plain string so every
-    client written before the secret form keeps working unchanged — and it
-    remains the only form an already-created connector has."""
+    """The mailbox password, as a literal."""
 
     password_secret: SecretRef | SecretRefParam | None
 

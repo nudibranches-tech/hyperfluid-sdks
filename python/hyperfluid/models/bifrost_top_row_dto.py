@@ -11,9 +11,8 @@ class BifrostTopRowDto(BaseModel):
     """The `BifrostTopRowDto` object."""
 
     key: str
-    """The dimension's key. For `dimension=table`/`tier`, a blank/"unclassified"
-    key means the underlying events had no captured `table` (raw-SQL paths
-    — ADR-0022 non-goal, no SQL parser yet)."""
+    """The dimension's key. For `dimension=table` or `tier`, a blank or "unclassified" key means
+    that the table of these queries is not known."""
 
     queries: int
 

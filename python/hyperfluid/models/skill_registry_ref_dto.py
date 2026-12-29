@@ -20,16 +20,16 @@ class SkillRegistryRefDto(BaseModel):
     of it."""
 
     name: str
-    """Registry name (the CR name, and the directory it is mounted at inside the
-    pod: `/run/skills/<name>`)."""
+    """Registry name, and the directory it is mounted at inside the workstation:
+    `/run/skills/<name>`."""
 
     scope: SkillRegistryScopeDto | None = None
 
 
 class _SkillRegistryRefDtoParamRequired(t.TypedDict):
     name: str
-    """Registry name (the CR name, and the directory it is mounted at inside the
-    pod: `/run/skills/<name>`)."""
+    """Registry name, and the directory it is mounted at inside the workstation:
+    `/run/skills/<name>`."""
 
 
 class SkillRegistryRefDtoParam(_SkillRegistryRefDtoParamRequired, total=False):

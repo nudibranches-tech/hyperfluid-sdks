@@ -28,8 +28,8 @@ class CreateIdentityProviderRequest(BaseModel):
     """Required for `github`, `google` and `oidc`; must be absent for `saml`."""
 
     client_secret: str | None | Unset = UNSET
-    """Required for `github`, `google` and `oidc`; pushed to Keycloak and never
-    stored console-side. Must be absent for `saml`."""
+    """Required for `github`, `google` and `oidc`; never stored by the console.
+    Must be absent for `saml`."""
 
     enabled: bool | None = None
 
@@ -56,8 +56,8 @@ class CreateIdentityProviderRequestParam(
     """Required for `github`, `google` and `oidc`; must be absent for `saml`."""
 
     client_secret: str | None
-    """Required for `github`, `google` and `oidc`; pushed to Keycloak and never
-    stored console-side. Must be absent for `saml`."""
+    """Required for `github`, `google` and `oidc`; never stored by the console.
+    Must be absent for `saml`."""
 
     enabled: bool
 

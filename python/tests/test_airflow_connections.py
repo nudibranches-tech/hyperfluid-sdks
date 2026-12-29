@@ -11,7 +11,7 @@ class AirflowConnectionsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"connections":[{"conn_id":"sample","conn_type":"sample","reachability":"disabled_by_rule"}],"truncated":false}',
+            '{"connections":[{"conn_id":"sample","conn_type":"sample","reachability":"unknown"}],"truncated":false}',
         )
         call(
             client.airflow_connections.list_organization_airflow_foreign_connections,

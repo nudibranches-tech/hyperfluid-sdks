@@ -153,11 +153,7 @@ class AsyncModelServing(ApiBaseAsync):
     ) -> GpuAvailabilityResponse:
         """The three admission inputs, read once, for the console's deploy surface.
 
-        Deliberately open with the entitlement OFF and the budget at 0 — an org
-        that may not deploy still gets a 200 here describing exactly that, so the
-        surface can explain itself instead of rendering a dead form. Nothing here
-        leaks another tenant's data: it is this org's own grant plus the fleet
-        aggregates the Resources tab already shows."""
+        Answers 200 even when the organization may not deploy: the body says so."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -261,7 +257,7 @@ class AsyncModelServing(ApiBaseAsync):
     ) -> ModelServingResponse:
         """`PATCH /api/v1/organizations/{organization_id}/model-servings/{name}`.
 
-        :param enabled: Start (`true`) or stop (`false`) the workload (#3712).  Stopping releases the GPUs and keeps the resource listed, inspectable and deletable. Starting re-runs the FULL admission preflight — a workload the platform stopped for going over budget cannot be started back into that state by flipping a flag.
+        :param enabled: Start (`true`) or stop (`false`) the workload.
         :param replicas: Target replica count for scaling"""
         response = await self._request(
             ApiRequest(
@@ -424,11 +420,7 @@ class ModelServing(ApiBaseSync):
     ) -> GpuAvailabilityResponse:
         """The three admission inputs, read once, for the console's deploy surface.
 
-        Deliberately open with the entitlement OFF and the budget at 0 — an org
-        that may not deploy still gets a 200 here describing exactly that, so the
-        surface can explain itself instead of rendering a dead form. Nothing here
-        leaks another tenant's data: it is this org's own grant plus the fleet
-        aggregates the Resources tab already shows."""
+        Answers 200 even when the organization may not deploy: the body says so."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -532,7 +524,7 @@ class ModelServing(ApiBaseSync):
     ) -> ModelServingResponse:
         """`PATCH /api/v1/organizations/{organization_id}/model-servings/{name}`.
 
-        :param enabled: Start (`true`) or stop (`false`) the workload (#3712).  Stopping releases the GPUs and keeps the resource listed, inspectable and deletable. Starting re-runs the FULL admission preflight — a workload the platform stopped for going over budget cannot be started back into that state by flipping a flag.
+        :param enabled: Start (`true`) or stop (`false`) the workload.
         :param replicas: Target replica count for scaling"""
         response = self._request(
             ApiRequest(

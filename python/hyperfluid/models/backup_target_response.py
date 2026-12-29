@@ -8,6 +8,9 @@ from uuid import UUID
 
 from ..serialization import BaseModel
 
+if t.TYPE_CHECKING:
+    from .backup_target_source_type import BackupTargetSourceType
+
 
 @dataclasses.dataclass(kw_only=True)
 class BackupTargetResponse(BaseModel):
@@ -42,6 +45,10 @@ class BackupTargetResponse(BaseModel):
 
     access_key_secret_name: str | None = None
 
+    bucket_name: str | None = None
+    """The bucket an `internal` target was created with (`source.bucket_name`).
+    `null` for any other source, or when `source_type` is."""
+
     conditions: t.Any = None
 
     description: str | None = None
@@ -51,3 +58,5 @@ class BackupTargetResponse(BaseModel):
     party must configure there (Object Lock). Required, not verified."""
 
     secret_access_key_secret_name: str | None = None
+
+    source_type: BackupTargetSourceType | None = None

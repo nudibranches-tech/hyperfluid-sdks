@@ -8,7 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class RunnerResourcesDto(BaseModel):
-    """What a flavor resolves to on the pod, as the operator renders it —
+    """What a flavor resolves to on the pod, as the platform renders it —
     request = limit on each container, and the data-root PVC size."""
 
     dind_cpu: str

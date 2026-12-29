@@ -13,7 +13,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class ModelServiceClass(BaseModel):
-    """The service class the organization gets on one model (D8)."""
+    """The service class the organization gets on one model."""
 
     class_applies: bool
     """The model's policy has a `priority` block, so classes are in force on

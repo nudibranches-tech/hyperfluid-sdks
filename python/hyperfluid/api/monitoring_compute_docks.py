@@ -67,20 +67,18 @@ class AsyncMonitoringComputeDocks(ApiBaseAsync):
     ) -> ResourceLogsResponse:
         """Get historical logs for a Compute Dock (all its pods in the org namespace).
 
-        Ownership check is copied verbatim from the metrics twin; scoping filters by
-        the harbor's workload namespace and the
-        `hyperfluid.nudibranches.tech/compute-dock` pod label.
+        Covers every pod of the compute dock.
 
-        :param search: Optional free-text search term, matched against the log message. Embedded as an escaped, case-insensitive LogsQL regex filter — never raw query syntax. Interpreted according to `search_mode`.
+        :param search: Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
         :param search_mode: How to interpret `search`: `text` (default, case-insensitive substring) or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
         :param pod: Optional exact `kubernetes.pod_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
         :param container: Optional exact `kubernetes.container_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
-        :param stream: Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact `stream:="…"` LogsQL filter.
-        :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
+        :param stream: Optional CRI stream filter (`stdout` | `stderr`).
+        :param level: Optional severity filter.
         :param start: Optional custom window start (unix epoch SECONDS, 1970 to the year 3000). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
         :param end: Optional custom window end (unix epoch SECONDS). See `start`. The window is fitted: read up to now, to its newest 30 days, at least a minute.
         :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500).
-        :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds (ADR-0064 §4.1)."""
+        :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -136,9 +134,7 @@ class AsyncMonitoringComputeDocks(ApiBaseAsync):
     ) -> ResourceMetricsResponse:
         """Get historical resource metrics for a Compute Dock.
 
-        A dock spans many pods (login, REST API, slurmctld, worker `slurmd`), all
-        stamped with the `hyperfluid.nudibranches.tech/compute-dock` pod label; the
-        PromQL panels join series against that label in the org namespace.
+        Covers every pod of the compute dock: login, REST API, controller and workers.
 
         :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
         :param from_: Start of an explicit window, RFC 3339. Given with `to`.
@@ -215,20 +211,18 @@ class MonitoringComputeDocks(ApiBaseSync):
     ) -> ResourceLogsResponse:
         """Get historical logs for a Compute Dock (all its pods in the org namespace).
 
-        Ownership check is copied verbatim from the metrics twin; scoping filters by
-        the harbor's workload namespace and the
-        `hyperfluid.nudibranches.tech/compute-dock` pod label.
+        Covers every pod of the compute dock.
 
-        :param search: Optional free-text search term, matched against the log message. Embedded as an escaped, case-insensitive LogsQL regex filter — never raw query syntax. Interpreted according to `search_mode`.
+        :param search: Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
         :param search_mode: How to interpret `search`: `text` (default, case-insensitive substring) or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
         :param pod: Optional exact `kubernetes.pod_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
         :param container: Optional exact `kubernetes.container_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
-        :param stream: Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact `stream:="…"` LogsQL filter.
-        :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
+        :param stream: Optional CRI stream filter (`stdout` | `stderr`).
+        :param level: Optional severity filter.
         :param start: Optional custom window start (unix epoch SECONDS, 1970 to the year 3000). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
         :param end: Optional custom window end (unix epoch SECONDS). See `start`. The window is fitted: read up to now, to its newest 30 days, at least a minute.
         :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500).
-        :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds (ADR-0064 §4.1)."""
+        :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -284,9 +278,7 @@ class MonitoringComputeDocks(ApiBaseSync):
     ) -> ResourceMetricsResponse:
         """Get historical resource metrics for a Compute Dock.
 
-        A dock spans many pods (login, REST API, slurmctld, worker `slurmd`), all
-        stamped with the `hyperfluid.nudibranches.tech/compute-dock` pod label; the
-        PromQL panels join series against that label in the org namespace.
+        Covers every pod of the compute dock: login, REST API, controller and workers.
 
         :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
         :param from_: Start of an explicit window, RFC 3339. Given with `to`.

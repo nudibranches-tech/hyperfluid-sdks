@@ -14,7 +14,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventHelmConversionRepositoryRegisteredVariant(BaseModel):
-    """A repository was registered for Helm Conversion (ADR-0072), with the registrant's attestation. Ids, the default ref and the token-scope verdict only."""
+    """A repository was registered for Helm Conversion, with the registrant's attestation. Ids, the default ref and the token-scope verdict only."""
 
     data: HelmConversionRepositoryRegisteredLog
 

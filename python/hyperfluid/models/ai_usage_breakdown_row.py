@@ -28,6 +28,10 @@ class AiUsageBreakdownRow(BaseModel):
 
     request_count: int
 
+    cached_input_tokens: int | None = None
+    """Prompt tokens served from cache. `null` when nothing
+    reported in the window, and on the hourly source."""
+
     client_error_count: int | None = None
     """4xx answers, guardrail blocks included. `null` on the hourly source."""
 

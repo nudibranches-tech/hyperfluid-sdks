@@ -6,38 +6,20 @@ import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
+if t.TYPE_CHECKING:
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
+
 
 @dataclasses.dataclass(kw_only=True)
 class UpdateDevWorkstationNetworkRequest(BaseModel):
-    """Partial update of a workstation's egress network settings. Every field is
-    optional; only present fields are applied to the CR `spec.network`."""
+    """Update of a workstation's egress settings: the egress lists of its
+    environment attached to it. `egress` absent leaves them
+    unchanged; present replaces them (an empty list detaches every list)."""
 
-    allowlists: list[str] | None | Unset = UNSET
-    """Replaces the workstation's referenced `EgressAllowlist` names when
-    present. Each must exist in the workstation's harbor namespace."""
-
-    egress_profile: str | None | Unset = UNSET
-    """Egress allow-list profile: `default` | `restricted` | `extended`."""
-
-    extra_fqdns: list[str] | None | Unset = UNSET
-    """Replaces the workstation's extra FQDNs when present."""
-
-    llm_providers: list[str] | None | Unset = UNSET
-    """Replaces the workstation's selected managed LLM providers when present."""
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
 
 class UpdateDevWorkstationNetworkRequestParam(t.TypedDict, total=False):
     """The JSON of :class:`UpdateDevWorkstationNetworkRequest` as a dict, keyed by its JSON names: methods take either."""
 
-    allowlists: list[str] | None
-    """Replaces the workstation's referenced `EgressAllowlist` names when
-    present. Each must exist in the workstation's harbor namespace."""
-
-    egress_profile: str | None
-    """Egress allow-list profile: `default` | `restricted` | `extended`."""
-
-    extra_fqdns: list[str] | None
-    """Replaces the workstation's extra FQDNs when present."""
-
-    llm_providers: list[str] | None
-    """Replaces the workstation's selected managed LLM providers when present."""
+    egress: WorkloadEgress | WorkloadEgressParam | None

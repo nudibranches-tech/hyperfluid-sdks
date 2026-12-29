@@ -9,6 +9,7 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
+    BucketObjectDetails,
     BucketObjectListing,
     DeletePrefixResult,
 )
@@ -132,6 +133,46 @@ class AsyncBucketsObjects(ApiBaseAsync):
             )
         )
 
+    async def list_details(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        key: str,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketObjectDetails:
+        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                query_params=serialize_query_params(
+                    {
+                        "key": key,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketObjectDetails)
+
     async def download(
         self,
         harbor_id: UUID,
@@ -145,7 +186,7 @@ class AsyncBucketsObjects(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> AsyncBinaryResponse:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`.
+        """Streams an object. A `Range` header (`bytes=0-1023`) reads only these bytes.
 
         :param version_id: One version of the object rather than the current one."""
         response = await self._request(
@@ -268,6 +309,7 @@ class AsyncBucketsObjectsWithRawResponse:
         self._resource = resource
         self.list = async_to_raw_response_wrapper(resource.list)
         self.delete = async_to_raw_response_wrapper(resource.delete)
+        self.list_details = async_to_raw_response_wrapper(resource.list_details)
         self.download = async_to_raw_response_wrapper(resource.download)
         self.delete_prefix = async_to_raw_response_wrapper(resource.delete_prefix)
         self.upload = async_to_raw_response_wrapper(resource.upload)
@@ -374,6 +416,46 @@ class BucketsObjects(ApiBaseSync):
             )
         )
 
+    def list_details(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        key: str,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketObjectDetails:
+        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/details",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                query_params=serialize_query_params(
+                    {
+                        "key": key,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketObjectDetails)
+
     def download(
         self,
         harbor_id: UUID,
@@ -387,7 +469,7 @@ class BucketsObjects(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BinaryResponse:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`.
+        """Streams an object. A `Range` header (`bytes=0-1023`) reads only these bytes.
 
         :param version_id: One version of the object rather than the current one."""
         response = self._request(
@@ -510,6 +592,7 @@ class BucketsObjectsWithRawResponse:
         self._resource = resource
         self.list = to_raw_response_wrapper(resource.list)
         self.delete = to_raw_response_wrapper(resource.delete)
+        self.list_details = to_raw_response_wrapper(resource.list_details)
         self.download = to_raw_response_wrapper(resource.download)
         self.delete_prefix = to_raw_response_wrapper(resource.delete_prefix)
         self.upload = to_raw_response_wrapper(resource.upload)

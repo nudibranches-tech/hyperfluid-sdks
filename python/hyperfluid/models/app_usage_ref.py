@@ -10,10 +10,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class AppUsageRef(BaseModel):
-    """Reference to a ContainerApp that has a custom domain under this apex.
-
-    Populated by walking the org namespace's ContainerApps and matching FQDNs that
-    fall under the apex. Empty in list responses; populated on detail."""
+    """Reference to a ContainerApp that has a custom domain under this apex."""
 
     _JSON_KEYS: t.ClassVar[t.Mapping[str, str]] = {
         "container_app_id": "containerAppId",
@@ -23,7 +20,7 @@ class AppUsageRef(BaseModel):
     """Specific FQDN under this apex declared on the ContainerApp's `customDomains`."""
 
     name: str
-    """Container app slug (also the CRD name in the org namespace)."""
+    """Slug of the container app."""
 
     container_app_id: UUID | None = None
-    """Console DB id of the ContainerApp. `None` before the operator's first reconcile."""
+    """Console id of the container app. Absent until the platform has registered it."""

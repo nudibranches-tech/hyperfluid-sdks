@@ -25,7 +25,7 @@ class VolumeBackendView(BaseModel):
     """The backend is the `default` below."""
 
     ready: bool
-    """The operator declared the backend `Ready`. A backend that is not is
+    """The platform declared the backend `Ready`. A backend that is not is
     listed, but a create naming it is refused."""
 
     volume_modes: list[VolumeMode]

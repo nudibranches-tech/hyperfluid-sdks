@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventArgocdConnectionChangedVariant(BaseModel):
-    """The organization's Argo CD connection was created, changed or removed (ADR-0081)."""
+    """The organization's Argo CD connection was created, changed or removed."""
 
     data: ArgocdConnectionChangedLog
 

@@ -13,8 +13,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class UpdateDevWorkstationRequest(BaseModel):
-    """Partial update of a workstation's inference settings. Every field is
-    optional; only present fields are applied to the CR `spec.inference`."""
+    """Partial update of a workstation's inference settings. Every field is optional; only present
+    fields are applied."""
 
     inference_model: str | None | Unset = UNSET
     """Provider-qualified opencode model id to default to. When present (even

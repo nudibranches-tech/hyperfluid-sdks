@@ -26,16 +26,23 @@ class QuotaProfileResponse(BaseModel):
 
     max_data_docks: int
 
+    max_flink_deployments: int
+
     max_gpus: int
-    """GPUs the org may hold at once, across every workload kind (#3708)."""
+    """GPUs the org may hold at once, across every workload kind."""
 
     max_harbors: int
+
+    max_kafka_clients: int
+
+    max_kafka_gateway_ports: int
+
+    max_kafka_replications: int
 
     max_kafka_services: int
 
     max_llm_rpm: int
-    """Inference requests per minute allowed through the LLM gateway
-    (ADR-0039). `-1` = unlimited, in which case the platform's
+    """Inference requests per minute allowed through the LLM gateway. `-1` = unlimited, in which case the platform's
     `InferencePolicy` defaults apply instead."""
 
     max_llm_tokens_monthly: int
@@ -59,6 +66,8 @@ class QuotaProfileResponse(BaseModel):
 
     max_storage_gb: int
 
+    max_stream_connectors: int
+
     max_users: int
 
     max_vcpu: int
@@ -79,7 +88,7 @@ class QuotaProfileResponse(BaseModel):
     """Whether the org may use off-peak-only keys and earn the discount."""
 
     max_llm_tokens_per_slot: int | None = None
-    """Counted tokens per 2h slot (ADR-0084). `-1` = unlimited. Optional in the
+    """Counted tokens per 2h slot. `-1` = unlimited. Optional in the
     schema so a client generated from this spec still reads a console that
     predates the field."""
 

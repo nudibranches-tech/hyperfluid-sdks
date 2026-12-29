@@ -12,10 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class VirtualMachineImageCatalogSource(BaseModel):
-    """An image source and the images it offers.
-
-    Carries no endpoint, bucket or credential: where the platform keeps its
-    images is not a tenant's business."""
+    """An image source and the images it offers."""
 
     images: list[VirtualMachineImageCatalogImage]
 

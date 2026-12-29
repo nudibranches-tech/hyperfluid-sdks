@@ -5,10 +5,7 @@ from ..serialization import StrEnum
 
 
 class InvitationEmailStatus(StrEnum):
-    """Outcome of the latest attempt to e-mail an invitation.
-
-    Records *our* attempt only: `sent` means the SMTP relay accepted the
-    message, not that it reached the mailbox (bounces are not tracked)."""
+    """Outcome of the latest attempt to e-mail an invitation."""
 
     PENDING = "pending"
     SENT = "sent"

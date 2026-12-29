@@ -9,9 +9,8 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class S3GatewayAccessSummaryLog(BaseModel):
-    """Allowed reads or lists of one platform service account, one session and one
-    operation on one bucket, that the S3 gateway folded into one record
-    (s0 ADR-011, hyperfluid ADR-0047 D6). It names the volume, not the objects."""
+    """Allowed reads or lists of one platform service account, one session and one operation on one
+    bucket, folded into one record. It names the volume, not the objects."""
 
     action: str
     """`read_objects` | `list_objects` | `read`."""

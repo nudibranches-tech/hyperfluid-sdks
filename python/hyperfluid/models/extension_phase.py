@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class ExtensionPhase(StrEnum):
-    """Where an extension is, as the operator last observed it."""
+    """Where an extension is, as the platform last observed it."""
 
     INSTALLING = "installing"
     INSTALLED = "installed"

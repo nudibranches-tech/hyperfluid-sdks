@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import dataclasses
 import typing as t
+from uuid import UUID
 
 from ..serialization import BaseModel
 
@@ -13,8 +14,6 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class PrepareArchiveImportResponseMultipartVariant(BaseModel):
     """Multipart upload for large files."""
-
-    bucket: str
 
     file_path: str
 
@@ -27,3 +26,10 @@ class PrepareArchiveImportResponseMultipartVariant(BaseModel):
     upload_id: str
 
     upload_type: t.Literal["multipart"] = "multipart"
+
+    bucket: str | None = None
+    """The explicit staging bucket; absent for a transit upload, in which
+    case complete and abort omit it too."""
+
+    upload_operation_id: UUID | None = None
+    """The transit upload reservation `archive-import` names."""

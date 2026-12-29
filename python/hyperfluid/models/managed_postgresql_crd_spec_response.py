@@ -8,6 +8,8 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .effective_volume_backend import EffectiveVolumeBackend
+    from .workload_egress import WorkloadEgress
+    from .workload_egress_status import WorkloadEgressStatus
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -48,17 +50,21 @@ class ManagedPostgresqlCrdSpecResponse(BaseModel):
 
     effective_volume_backend: EffectiveVolumeBackend | None = None
 
+    egress: WorkloadEgress | None = None
+
+    egress_status: WorkloadEgressStatus | None = None
+
     memory_limit: str | None = None
 
     memory_request: str | None = None
 
     placement_group: str | None = None
-    """The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
-    `None`: the database takes the defaults (where it runs is in the
+    """The placement group the owner chose, `spec.placementGroup`.
+    Absent: the database takes the defaults (where it runs is in the
     instance's `placement`)."""
 
     port_forward: bool | None = None
-    """ADR-0062: `spec.portForward` is on, so principals holding
+    """`spec.portForward` is on, so principals holding
     `managed_postgresql:port_forward` on this database may open
     `hfctl port-forward` tunnels to its PostgreSQL port. `false` when the
     owner never set it. Absent (an older console) reads as off."""

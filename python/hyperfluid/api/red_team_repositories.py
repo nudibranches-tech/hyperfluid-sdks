@@ -95,7 +95,7 @@ class AsyncRedTeamRepositories(ApiBaseAsync):
 
         :param attestation: The registrant attests the organization is authorised to audit this repository. Must be `true`; recorded in the audit log.
         :param scm_secret_id: An organization-scoped `scm_credential` secret that reads the repository. Required unless the `red_team_public_repositories` rule allows an anonymous clone; always required on the in-cluster forge.
-        :param tracked_ref: The branch whose runs build the environment's findings (D9).
+        :param tracked_ref: The branch whose runs build the environment's findings.
         :param url: The clone URL: `https://…` with no userinfo, query or fragment (`http://` only for the in-cluster forge)."""
         response = await self._request(
             ApiRequest(
@@ -293,7 +293,7 @@ class RedTeamRepositories(ApiBaseSync):
 
         :param attestation: The registrant attests the organization is authorised to audit this repository. Must be `true`; recorded in the audit log.
         :param scm_secret_id: An organization-scoped `scm_credential` secret that reads the repository. Required unless the `red_team_public_repositories` rule allows an anonymous clone; always required on the in-cluster forge.
-        :param tracked_ref: The branch whose runs build the environment's findings (D9).
+        :param tracked_ref: The branch whose runs build the environment's findings.
         :param url: The clone URL: `https://…` with no userinfo, query or fragment (`http://` only for the in-cluster forge)."""
         response = self._request(
             ApiRequest(

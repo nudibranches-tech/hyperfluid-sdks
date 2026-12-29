@@ -10,10 +10,7 @@ from ..serialization import BaseModel
 @dataclasses.dataclass(kw_only=True)
 class ManagedPostgresqlImportCreatedLog(BaseModel):
     """Audit payload for an import started into a managed PostgreSQL instance.
-    The actor is the enclosing request's `oauth_id`.
-
-    Identifies what was loaded and as whom; never the object's contents or a
-    presigned URL."""
+    The actor is the enclosing request's `oauth_id`."""
 
     bucket_name: str
 

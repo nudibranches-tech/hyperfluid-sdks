@@ -32,7 +32,7 @@ class ServiceLinkAuditLog(BaseModel):
     ports: list[str]
     """The ports the link names, as the creator asked for them: port names
     (`ssh`) for a virtual machine target, `<port>/<protocol>` pairs
-    otherwise. Empty when the operator resolves the default."""
+    otherwise. Empty when the platform resolves the default."""
 
     resource_id: str
     """`<harbor_slug>/<link_name>`, named `resource_id` so the audit-log API's

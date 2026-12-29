@@ -21,7 +21,7 @@ class CreateSkillRequest(BaseModel):
     """Slug, same rules as a registry name."""
 
     description: str | None | Unset = UNSET
-    """One-line summary. The operator puts it in the rendered front matter, so
+    """One-line summary. The platform puts it in the rendered front matter, so
     it is what an agent reads when deciding whether to load the skill."""
 
     files: t.Sequence[SkillFileDto | SkillFileDtoParam] | None = None
@@ -40,7 +40,7 @@ class CreateSkillRequestParam(_CreateSkillRequestParamRequired, total=False):
     """The JSON of :class:`CreateSkillRequest` as a dict, keyed by its JSON names: methods take either."""
 
     description: str | None
-    """One-line summary. The operator puts it in the rendered front matter, so
+    """One-line summary. The platform puts it in the rendered front matter, so
     it is what an agent reads when deciding whether to load the skill."""
 
     files: t.Sequence[SkillFileDto | SkillFileDtoParam]

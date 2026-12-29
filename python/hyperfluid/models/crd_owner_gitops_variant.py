@@ -9,9 +9,8 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class CrdOwnerGitopsVariant(BaseModel):
-    """Any ArgoCD/Flux/Helm marker detected. Deleting here is almost
-    always pointless — the GitOps reconciler will recreate the CRD
-    on its next sync."""
+    """Any ArgoCD/Flux/Helm marker detected. Deleting it here is almost always pointless: the
+    GitOps tool creates it again at its next sync."""
 
     kind: t.Literal["gitops"] = "gitops"
 
@@ -19,5 +18,5 @@ class CrdOwnerGitopsVariant(BaseModel):
 
     reference: str | None = None
     """Best-effort app / release identifier (ArgoCD app name, Helm
-    release name, Flux kustomization). `None` if the marker is a
+    release name, Flux kustomization). Absent if the marker is a
     bare `managed-by` label without a qualifying annotation."""

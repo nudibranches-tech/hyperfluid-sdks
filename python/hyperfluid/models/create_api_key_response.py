@@ -25,6 +25,6 @@ class CreateApiKeyResponse(BaseModel):
     scopes: list[str]
 
     data_tags: list[str] | None = None
-    """The data tags bound to the key (ADR-0098)."""
+    """The data tags bound to the key."""
 
     expires_at: datetime | None = None

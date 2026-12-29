@@ -14,6 +14,7 @@ if t.TYPE_CHECKING:
     from .node_tier import NodeTier, NodeTierLiteral
     from .pitr_request import PitrRequest, PitrRequestParam
     from .placement_edit_dto import PlacementEditDto, PlacementEditDtoParam
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -28,16 +29,27 @@ class PatchManagedPostgresqlCrdRequestBody(BaseModel):
     """Attach a backup target (by id) to a database that has none yet, which
     enables its backups. Refused with 409 once it archives somewhere: moving
     it would strand its backups on the old target. Re-sending the current
-    target is a no-op. `None` leaves the current target unchanged."""
+    target is a no-op. Absent leaves the current target unchanged."""
 
     configuration: ConfigurationModel | ConfigurationModelLiteral | None | Unset = UNSET
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only, not stored in CRD)"""
+    """Optional description"""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     expose_to_internet: bool | None | Unset = UNSET
     """When false, no external NodePort Service is created and no public endpoint
     is published. Flippable after creation."""
+
+    identity_login: bool | None | Unset = UNSET
+    """`true` lets the organization's members who hold
+    `managed_postgresql:sql_read` or `managed_postgresql:sql_write` on this
+    database sign in to it with their own account; `false` takes the field
+    off the resource. Either way the instances restart one at a time.
+    Absent leaves it unchanged. `true` needs PostgreSQL or PostGIS 18 and
+    the organization's `managed_postgresql_identity_login` security rule;
+    `false` is always accepted."""
 
     node_tier: NodeTier | NodeTierLiteral | None | Unset = UNSET
 
@@ -46,10 +58,10 @@ class PatchManagedPostgresqlCrdRequestBody(BaseModel):
     placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET
 
     port_forward: bool | None | Unset = UNSET
-    """ADR-0062: `true` lets principals holding
+    """`true` lets principals holding
     `managed_postgresql:port_forward` on this database open
     `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it
-    off (written to the resource as `false`). `None` leaves it unchanged.
+    off (written to the resource as `false`). Absent leaves it unchanged.
     `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform
     administrator keeps the `managed_postgresql_port_forward` security rule
     off; `false` is always accepted."""
@@ -58,7 +70,7 @@ class PatchManagedPostgresqlCrdRequestBody(BaseModel):
     """Storage capacity in GB (1-30)"""
 
     tags: list[str] | None | Unset = UNSET
-    """User-defined tags (DB-only, not stored in CRD)"""
+    """User-defined tags"""
 
 
 class PatchManagedPostgresqlCrdRequestBodyParam(t.TypedDict, total=False):
@@ -72,16 +84,27 @@ class PatchManagedPostgresqlCrdRequestBodyParam(t.TypedDict, total=False):
     """Attach a backup target (by id) to a database that has none yet, which
     enables its backups. Refused with 409 once it archives somewhere: moving
     it would strand its backups on the old target. Re-sending the current
-    target is a no-op. `None` leaves the current target unchanged."""
+    target is a no-op. Absent leaves the current target unchanged."""
 
     configuration: ConfigurationModel | ConfigurationModelLiteral | None
 
     description: str | None
-    """Optional description (DB-only, not stored in CRD)"""
+    """Optional description"""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     expose_to_internet: bool | None
     """When false, no external NodePort Service is created and no public endpoint
     is published. Flippable after creation."""
+
+    identity_login: bool | None
+    """`true` lets the organization's members who hold
+    `managed_postgresql:sql_read` or `managed_postgresql:sql_write` on this
+    database sign in to it with their own account; `false` takes the field
+    off the resource. Either way the instances restart one at a time.
+    Absent leaves it unchanged. `true` needs PostgreSQL or PostGIS 18 and
+    the organization's `managed_postgresql_identity_login` security rule;
+    `false` is always accepted."""
 
     node_tier: NodeTier | NodeTierLiteral | None
 
@@ -90,10 +113,10 @@ class PatchManagedPostgresqlCrdRequestBodyParam(t.TypedDict, total=False):
     placement: PlacementEditDto | PlacementEditDtoParam | None
 
     port_forward: bool | None
-    """ADR-0062: `true` lets principals holding
+    """`true` lets principals holding
     `managed_postgresql:port_forward` on this database open
     `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it
-    off (written to the resource as `false`). `None` leaves it unchanged.
+    off (written to the resource as `false`). Absent leaves it unchanged.
     `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform
     administrator keeps the `managed_postgresql_port_forward` security rule
     off; `false` is always accepted."""
@@ -102,4 +125,4 @@ class PatchManagedPostgresqlCrdRequestBodyParam(t.TypedDict, total=False):
     """Storage capacity in GB (1-30)"""
 
     tags: list[str] | None
-    """User-defined tags (DB-only, not stored in CRD)"""
+    """User-defined tags"""

@@ -45,7 +45,7 @@ class DraftCapability(BaseModel):
     rules: list[YggRule] | None = None
 
     screens: list[Screen] | None = None
-    """The pages of the feature, with their states (ADR-0060 D14)."""
+    """The pages of the feature, with their states."""
 
     state_machines: list[StateMachine] | None = None
     """The states the records of its entities go through, at most one per entity."""
@@ -80,7 +80,7 @@ class DraftCapabilityParam(_DraftCapabilityParamRequired, total=False):
     rules: t.Sequence[YggRule | YggRuleParam]
 
     screens: t.Sequence[Screen | ScreenParam]
-    """The pages of the feature, with their states (ADR-0060 D14)."""
+    """The pages of the feature, with their states."""
 
     state_machines: t.Sequence[StateMachine | StateMachineParam]
     """The states the records of its entities go through, at most one per entity."""

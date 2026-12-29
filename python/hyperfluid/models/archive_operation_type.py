@@ -9,7 +9,9 @@ class ArchiveOperationType(StrEnum):
 
     IMPORT = "import"
     EXPORT = "export"
+    COPY = "copy"
+    MOVE = "move"
 
 
-ArchiveOperationTypeLiteral: t.TypeAlias = t.Literal["import", "export"]
+ArchiveOperationTypeLiteral: t.TypeAlias = t.Literal["import", "export", "copy", "move"]
 """The values of :class:`ArchiveOperationType`, which arguments take as plain strings too."""

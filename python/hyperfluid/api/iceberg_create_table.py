@@ -53,6 +53,7 @@ class AsyncIcebergCreateTable(ApiBaseAsync):
         medallion_tier: MedallionTier | MedallionTierLiteral | None | Unset = UNSET,
         partition_by: list[str] | None | Unset = UNSET,
         primary_key: list[str] | None | Unset = UNSET,
+        schema_name: str | None | Unset = UNSET,
         sort_order: list[str] | None | Unset = UNSET,
         table_properties: t.Any = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -63,7 +64,9 @@ class AsyncIcebergCreateTable(ApiBaseAsync):
     ) -> IcebergTableMetadata:
         """`POST /api/v1/data-containers/iceberg/{data_container_id}/tables`.
 
-        :param ddl_statement: Ignored: the DDL is rendered from `columns`."""
+        :param ddl_statement: Ignored: the DDL is rendered from `columns`.
+        :param schema_id: The schema's `id` as listed. The nil id listed for a schema the console never registered is accepted along with `schema_name`.
+        :param schema_name: Required when `schema_id` is nil, ignored otherwise."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -82,6 +85,7 @@ class AsyncIcebergCreateTable(ApiBaseAsync):
                         partition_by=partition_by,
                         primary_key=primary_key,
                         schema_id=schema_id,
+                        schema_name=schema_name,
                         sort_order=sort_order,
                         table_name=table_name,
                         table_properties=table_properties,
@@ -132,6 +136,7 @@ class IcebergCreateTable(ApiBaseSync):
         medallion_tier: MedallionTier | MedallionTierLiteral | None | Unset = UNSET,
         partition_by: list[str] | None | Unset = UNSET,
         primary_key: list[str] | None | Unset = UNSET,
+        schema_name: str | None | Unset = UNSET,
         sort_order: list[str] | None | Unset = UNSET,
         table_properties: t.Any = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -142,7 +147,9 @@ class IcebergCreateTable(ApiBaseSync):
     ) -> IcebergTableMetadata:
         """`POST /api/v1/data-containers/iceberg/{data_container_id}/tables`.
 
-        :param ddl_statement: Ignored: the DDL is rendered from `columns`."""
+        :param ddl_statement: Ignored: the DDL is rendered from `columns`.
+        :param schema_id: The schema's `id` as listed. The nil id listed for a schema the console never registered is accepted along with `schema_name`.
+        :param schema_name: Required when `schema_id` is nil, ignored otherwise."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -161,6 +168,7 @@ class IcebergCreateTable(ApiBaseSync):
                         partition_by=partition_by,
                         primary_key=primary_key,
                         schema_id=schema_id,
+                        schema_name=schema_name,
                         sort_order=sort_order,
                         table_name=table_name,
                         table_properties=table_properties,

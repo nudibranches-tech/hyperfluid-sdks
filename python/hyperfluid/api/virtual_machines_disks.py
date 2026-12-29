@@ -54,7 +54,7 @@ class AsyncVirtualMachinesDisks(ApiBaseAsync):
     ) -> VirtualMachineResponse:
         """`POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks`.
 
-        :param reason: Why the disk of a desktop that is not yours is changed (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise.
+        :param reason: Why the disk of a desktop that is not yours is changed (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass and is audited with it; ignored otherwise.
         :param serial: What the guest finds the disk by, `/dev/disk/by-id/virtio-<serial>`: 1 to 20 characters of letters, digits, `_`, `.`, `+` and `-`, unique on the virtual machine. It belongs to the attachment, not to the volume.
         :param volume_name: Name of a volume of the virtual machine's environment."""
         response = await self._request(
@@ -106,7 +106,7 @@ class AsyncVirtualMachinesDisks(ApiBaseAsync):
     ) -> VirtualMachineResponse:
         """`DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}`.
 
-        :param reason: Why the disk of a desktop that is not yours is detached (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise.
+        :param reason: Why the disk of a desktop that is not yours is detached (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass and is audited with it; ignored otherwise.
         :param apply: `restart` (absent) stages the detach until the next restart; `now` detaches it from a running guest at once and applies every other pending data-disk change with it."""
         response = await self._request(
             ApiRequest(
@@ -173,7 +173,7 @@ class VirtualMachinesDisks(ApiBaseSync):
     ) -> VirtualMachineResponse:
         """`POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks`.
 
-        :param reason: Why the disk of a desktop that is not yours is changed (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise.
+        :param reason: Why the disk of a desktop that is not yours is changed (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass and is audited with it; ignored otherwise.
         :param serial: What the guest finds the disk by, `/dev/disk/by-id/virtio-<serial>`: 1 to 20 characters of letters, digits, `_`, `.`, `+` and `-`, unique on the virtual machine. It belongs to the attachment, not to the volume.
         :param volume_name: Name of a volume of the virtual machine's environment."""
         response = self._request(
@@ -225,7 +225,7 @@ class VirtualMachinesDisks(ApiBaseSync):
     ) -> VirtualMachineResponse:
         """`DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}`.
 
-        :param reason: Why the disk of a desktop that is not yours is detached (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise.
+        :param reason: Why the disk of a desktop that is not yours is detached (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass and is audited with it; ignored otherwise.
         :param apply: `restart` (absent) stages the detach until the next restart; `now` detaches it from a running guest at once and applies every other pending data-disk change with it."""
         response = self._request(
             ApiRequest(

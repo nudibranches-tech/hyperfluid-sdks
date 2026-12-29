@@ -9,17 +9,16 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .desktop_transport import DesktopTransport
+    from .virtual_desktop_channel_limits import VirtualDesktopChannelLimits
     from .virtual_desktop_end_reason import VirtualDesktopEndReason
     from .virtual_desktop_session_phase import VirtualDesktopSessionPhase
 
 
 @dataclasses.dataclass(kw_only=True)
 class VirtualDesktopSessionLog(BaseModel):
-    """Audit payload for one step of a virtual desktop session (ADR-0078). The
+    """Audit payload for one step of a virtual desktop session. The
     actor is the enclosing request's `oauth_id`, or the console job's identity
-    for the steps it observes.
-
-    It never carries the guest password, a token or what the session shows."""
+    for the steps it observes."""
 
     clipboard: bool
     """The clipboard channel was allowed for this session."""
@@ -45,6 +44,8 @@ class VirtualDesktopSessionLog(BaseModel):
     break_glass_reason: str | None = None
     """The reason the caller gave. `break_glass` only."""
 
+    channel_limits: VirtualDesktopChannelLimits | None = None
+
     client: str | None = None
     """The client kind of a Bluewarp session (`web`). Absent on RDP."""
 
@@ -52,6 +53,10 @@ class VirtualDesktopSessionLog(BaseModel):
     """Seconds the session ran. `ended` only."""
 
     end_reason: VirtualDesktopEndReason | None = None
+
+    grants: list[str] | None = None
+    """The session's grants: `view`, `control` and the channel grants (`clipboard_to_host`,
+    `file_from_host`, `audio_out`, `drive_to_host`…). Absent on older entries and on RDP."""
 
     host_reason: str | None = None
     """The host's own end reason, from its events (`client_closed`,

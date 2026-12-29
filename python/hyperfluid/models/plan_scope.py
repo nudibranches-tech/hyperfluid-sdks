@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class PlanScope(StrEnum):
-    """How far a Plan reaches (ADR-0060 D13.3). A contained Plan is made and run in one action ("Build
+    """How far a Plan reaches. A contained Plan is made and run in one action ("Build
     it") by the author; a cross-boundary one is made by the product's architect first, then built.
     Neither is approved: approvals are the catalog's rules', on the version."""
 

@@ -20,7 +20,7 @@ class PatchAirflowCrdRequestBody(BaseModel):
     clears them. Platform-owned keys are refused with a 400 listing them."""
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only, not stored in the CRD)."""
+    """Optional description."""
 
     egress: AirflowEgressRequest | AirflowEgressRequestParam | None | Unset = UNSET
 
@@ -41,7 +41,7 @@ class PatchAirflowCrdRequestBody(BaseModel):
     """Sleep mode: scale all components to 0."""
 
     tags: list[str] | None | Unset = UNSET
-    """User-defined tags (DB-only, not stored in the CRD)."""
+    """User-defined tags."""
 
     task_quota_max_pods: int | None | Unset = UNSET
     """Replace the task namespace's `count/pods` ceiling. Omitted = unchanged;
@@ -59,7 +59,7 @@ class PatchAirflowCrdRequestBodyParam(t.TypedDict, total=False):
     clears them. Platform-owned keys are refused with a 400 listing them."""
 
     description: str | None
-    """Optional description (DB-only, not stored in the CRD)."""
+    """Optional description."""
 
     egress: AirflowEgressRequest | AirflowEgressRequestParam | None
 
@@ -80,7 +80,7 @@ class PatchAirflowCrdRequestBodyParam(t.TypedDict, total=False):
     """Sleep mode: scale all components to 0."""
 
     tags: list[str] | None
-    """User-defined tags (DB-only, not stored in the CRD)."""
+    """User-defined tags."""
 
     task_quota_max_pods: int | None
     """Replace the task namespace's `count/pods` ceiling. Omitted = unchanged;

@@ -12,12 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class PersistenceInput(BaseModel):
-    """One persistent volume attached to the container.
-
-    Lifecycle is coupled to the `ContainerApp` — deleting the app deletes the
-    PVC, which in turn releases the PV per its StorageClass `reclaimPolicy`.
-    `size`, `storageClass` and `access` are immutable after creation (volume
-    expansion is out of scope for v1)."""
+    """One persistent volume attached to the container."""
 
     mount_path: str
     """Absolute filesystem path inside the container, e.g. `/data`."""
@@ -46,12 +41,10 @@ class PersistenceInput(BaseModel):
     Mutually exclusive with `volume_backend`."""
 
     volume_backend: str | None | Unset = UNSET
-    """Volume backend (a `VolumeBackend` id, from
-    `GET /organizations/{id}/volume-backends`) to place the volume on.
-    Omitted, the platform resolves the default at reconcile time and
-    nothing is stored. Mutually exclusive with `storage_class`; `403` when
-    the backend is not granted to the environment, `422` when it is not
-    ready or does not serve this volume's access mode."""
+    """Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends`) to
+    place the volume on. Omitted, the platform chooses the default. Mutually exclusive with
+    `storage_class`; `403` when the backend is not granted to the environment, `422` when it is
+    not ready or does not serve this volume's access mode."""
 
 
 class _PersistenceInputParamRequired(t.TypedDict):
@@ -86,9 +79,7 @@ class PersistenceInputParam(_PersistenceInputParamRequired, total=False):
     Mutually exclusive with `volume_backend`."""
 
     volume_backend: str | None
-    """Volume backend (a `VolumeBackend` id, from
-    `GET /organizations/{id}/volume-backends`) to place the volume on.
-    Omitted, the platform resolves the default at reconcile time and
-    nothing is stored. Mutually exclusive with `storage_class`; `403` when
-    the backend is not granted to the environment, `422` when it is not
-    ready or does not serve this volume's access mode."""
+    """Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends`) to
+    place the volume on. Omitted, the platform chooses the default. Mutually exclusive with
+    `storage_class`; `403` when the backend is not granted to the environment, `422` when it is
+    not ready or does not serve this volume's access mode."""

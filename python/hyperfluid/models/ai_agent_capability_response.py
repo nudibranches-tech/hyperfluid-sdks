@@ -12,8 +12,7 @@ class AiAgentCapabilityResponse(BaseModel):
 
     capability: str
     """The word a user and the CLI use for it (`documents`, `platform-ops`), and the
-    value to send as `speciality` when creating it. Named for what a user is
-    choosing rather than for the CR field it lands in."""
+    value to send as `speciality` when creating it."""
 
     default_enabled: bool
     """Whether a client should offer it pre-selected: an agent with no capability
@@ -25,7 +24,7 @@ class AiAgentCapabilityResponse(BaseModel):
 
     name: str
     """What the capability is called, and what a correspondent sees when it answers
-    their mail (#3479). Not translated, on purpose — a name that changed with the
+    their mail. Not translated, on purpose — a name that changed with the
     locale of whoever created the agent would make that attribution unstable."""
 
     needs_data_source: bool

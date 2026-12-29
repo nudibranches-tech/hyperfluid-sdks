@@ -36,8 +36,7 @@ class IcebergSchemaMetadata(BaseModel):
     updated_at: datetime
 
     annotations: dict[str, str] | None = None
-    """Annotations mirrored from the `TrinoSchema` CRD metadata when
-    `source = Crd`. Empty otherwise."""
+    """Annotations of the schema when `source = Crd`. Empty otherwise."""
 
     description: str | None = None
 

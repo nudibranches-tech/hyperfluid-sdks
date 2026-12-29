@@ -9,7 +9,8 @@ class PermissionLevel(StrEnum):
 
     VIEWER = "viewer"
     EDITOR = "editor"
+    WRITER = "writer"
 
 
-PermissionLevelLiteral: t.TypeAlias = t.Literal["viewer", "editor"]
+PermissionLevelLiteral: t.TypeAlias = t.Literal["viewer", "editor", "writer"]
 """The values of :class:`PermissionLevel`, which arguments take as plain strings too."""

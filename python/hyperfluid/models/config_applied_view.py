@@ -17,10 +17,10 @@ class ConfigAppliedView(BaseModel):
     state: ConfigAppliedState
 
     message: str | None = None
-    """The operator's message, in its own words."""
+    """The platform's message, in its own words."""
 
     reason: str | None = None
-    """The operator's reason code (`CapabilityMissing`, `VersioningNotOpen`,
+    """The platform's reason code (`CapabilityMissing`, `VersioningNotOpen`,
     `InvalidConfig`, `UnknownStorageClass`, `ObjectLockNotOpen`,
     `ObjectLockNotEnabledAtCreation`, `<Kind>NotApplied`, `QuotaNotApplied`,
     `BackendNotReady`...). Absent when nothing names one."""

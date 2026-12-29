@@ -13,8 +13,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class DecisionServingConfig(BaseModel):
-    """Decision-specific serving options. Every field is an explicit override:
-    absent means "the platform resolves it at reconcile"."""
+    """Decision-specific serving options. Every field is an explicit override: an absent one takes the
+    platform default."""
 
     runner: DecisionRunner | None = None
 

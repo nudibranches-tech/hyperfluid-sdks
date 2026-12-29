@@ -91,9 +91,9 @@ class AsyncManagedPostgreSqlUsers(ApiBaseAsync):
     ) -> ManagedPostgresqlUserResponse:
         """`POST /api/v1/organizations/{organization_id}/managed-postgresqls/{cluster_id}/users/crd`.
 
-        :param description: Optional description (DB-only).
-        :param tags: User-defined tags (DB-only).
-        :param username: Postgres role name. Lowercase letters, digits and underscores; must start with a letter or underscore. The CRD `metadata.name` is derived by replacing `_` with `-`, so the same identifier shows up in the UI, the Postgres cluster, and Kubernetes."""
+        :param description: Optional description.
+        :param tags: User-defined tags.
+        :param username: Postgres role name. Lowercase letters, digits and underscores; must start with a letter or underscore."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -260,8 +260,8 @@ class AsyncManagedPostgreSqlUsers(ApiBaseAsync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{cluster_id}/users/{user_id}/crd`.
 
-        :param description: Optional description (DB-only).
-        :param tags: User-defined tags (DB-only)."""
+        :param description: Optional description.
+        :param tags: User-defined tags."""
         await self._request(
             ApiRequest(
                 method="patch",
@@ -386,9 +386,9 @@ class ManagedPostgreSqlUsers(ApiBaseSync):
     ) -> ManagedPostgresqlUserResponse:
         """`POST /api/v1/organizations/{organization_id}/managed-postgresqls/{cluster_id}/users/crd`.
 
-        :param description: Optional description (DB-only).
-        :param tags: User-defined tags (DB-only).
-        :param username: Postgres role name. Lowercase letters, digits and underscores; must start with a letter or underscore. The CRD `metadata.name` is derived by replacing `_` with `-`, so the same identifier shows up in the UI, the Postgres cluster, and Kubernetes."""
+        :param description: Optional description.
+        :param tags: User-defined tags.
+        :param username: Postgres role name. Lowercase letters, digits and underscores; must start with a letter or underscore."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -555,8 +555,8 @@ class ManagedPostgreSqlUsers(ApiBaseSync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{cluster_id}/users/{user_id}/crd`.
 
-        :param description: Optional description (DB-only).
-        :param tags: User-defined tags (DB-only)."""
+        :param description: Optional description.
+        :param tags: User-defined tags."""
         self._request(
             ApiRequest(
                 method="patch",

@@ -7,7 +7,7 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .message_attachment import MessageAttachment, MessageAttachmentParam
+    from .attachment_ref import AttachmentRef, AttachmentRefParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -16,7 +16,12 @@ class CodeSendMessageRequest(BaseModel):
 
     agent: str | None | Unset = UNSET
 
-    attachments: t.Sequence[MessageAttachment | MessageAttachmentParam] | None = None
+    attachments: t.Sequence[AttachmentRef | AttachmentRefParam] | None = None
+    """Files of any type already uploaded to the session's sandbox (see
+    `code_upload_attachment`), at most 8, 25 MiB each and 50 MiB together.
+    A file the turn's model reads natively (an image to an image model) is
+    read back and sent to it; any other stays where it is, and the prompt
+    names its path."""
 
     command: str | None | Unset = UNSET
     """A `command`-kind slash command to run with `content` as arguments."""
@@ -39,7 +44,12 @@ class CodeSendMessageRequestParam(t.TypedDict, total=False):
 
     agent: str | None
 
-    attachments: t.Sequence[MessageAttachment | MessageAttachmentParam]
+    attachments: t.Sequence[AttachmentRef | AttachmentRefParam]
+    """Files of any type already uploaded to the session's sandbox (see
+    `code_upload_attachment`), at most 8, 25 MiB each and 50 MiB together.
+    A file the turn's model reads natively (an image to an image model) is
+    read back and sent to it; any other stays where it is, and the prompt
+    names its path."""
 
     command: str | None
     """A `command`-kind slash command to run with `content` as arguments."""

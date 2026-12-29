@@ -9,14 +9,13 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class ProposedProperty(BaseModel):
-    """One proposed [`PropertyDefinition`] on a [`ProposedObjectType`]."""
+    """One proposed `PropertyDefinition` on a `ProposedObjectType`."""
 
     api_name: str
 
     data_type: str
-    """One of string|integer|double|boolean|date|timestamp (open-ended like
-    [`PropertyDefinition::data_type`] — not validated against a closed
-    set, since the vocabulary is free-form by design)."""
+    """One of string|integer|double|boolean|date|timestamp. Other values are accepted: the list is
+    not closed."""
 
     display_name: str
 
@@ -33,9 +32,8 @@ class _ProposedPropertyParamRequired(t.TypedDict):
     api_name: str
 
     data_type: str
-    """One of string|integer|double|boolean|date|timestamp (open-ended like
-    [`PropertyDefinition::data_type`] — not validated against a closed
-    set, since the vocabulary is free-form by design)."""
+    """One of string|integer|double|boolean|date|timestamp. Other values are accepted: the list is
+    not closed."""
 
     display_name: str
 

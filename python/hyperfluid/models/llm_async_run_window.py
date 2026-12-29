@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class LlmAsyncRunWindow(StrEnum):
-    """When a job's items may run: any time, or only inside the off-peak windows (ADR-0084)."""
+    """When a job's items may run: any time, or only inside the off-peak windows."""
 
     ANY = "any"
     OFF_PEAK = "off_peak"

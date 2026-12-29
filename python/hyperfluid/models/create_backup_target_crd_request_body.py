@@ -23,7 +23,7 @@ class CreateBackupTargetCrdRequestBody(BaseModel):
     source: BackupTargetSourceRequest | BackupTargetSourceRequestParam
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only, not stored in CRD)"""
+    """Optional description"""
 
     insecure: bool | None = None
     """Skip TLS certificate verification when probing the S3 endpoint.
@@ -36,7 +36,7 @@ class CreateBackupTargetCrdRequestBody(BaseModel):
     Omitted means the platform default (7 days)."""
 
     tags: list[str] | None = None
-    """User-defined tags (DB-only, not stored in CRD)"""
+    """User-defined tags"""
 
 
 class _CreateBackupTargetCrdRequestBodyParamRequired(t.TypedDict):
@@ -52,7 +52,7 @@ class CreateBackupTargetCrdRequestBodyParam(
     """The JSON of :class:`CreateBackupTargetCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
     description: str | None
-    """Optional description (DB-only, not stored in CRD)"""
+    """Optional description"""
 
     insecure: bool
     """Skip TLS certificate verification when probing the S3 endpoint.
@@ -65,4 +65,4 @@ class CreateBackupTargetCrdRequestBodyParam(
     Omitted means the platform default (7 days)."""
 
     tags: list[str]
-    """User-defined tags (DB-only, not stored in CRD)"""
+    """User-defined tags"""

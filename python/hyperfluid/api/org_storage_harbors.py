@@ -93,7 +93,7 @@ class AsyncOrgStorageHarbors(ApiBaseAsync):
     ) -> HarborStorageBindingView:
         """`PATCH /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}`.
 
-        :param quota_gb: New per-tenant storage quota in GB. Enforced by RGW on the tenant owner. Omit to leave the quota unchanged."""
+        :param quota_gb: New per-tenant storage quota in GB. Omit to leave the quota unchanged."""
         response = await self._request(
             ApiRequest(
                 method="patch",
@@ -196,7 +196,7 @@ class OrgStorageHarbors(ApiBaseSync):
     ) -> HarborStorageBindingView:
         """`PATCH /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}`.
 
-        :param quota_gb: New per-tenant storage quota in GB. Enforced by RGW on the tenant owner. Omit to leave the quota unchanged."""
+        :param quota_gb: New per-tenant storage quota in GB. Omit to leave the quota unchanged."""
         response = self._request(
             ApiRequest(
                 method="patch",

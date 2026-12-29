@@ -24,9 +24,7 @@ class CollectorStatus(BaseModel):
     state: CollectorState
 
     uncovered_secs: int
-    """Seconds at the start of the last pass's window that a node's Hubble
-    ring buffer had already overwritten: traffic of those seconds on that
-    node is missing. Any of these three above 0 means the map may be
-    incomplete."""
+    """Seconds at the start of the last pass whose traffic was lost on a node before it was read.
+    Any of these three above 0 means the map may be incomplete."""
 
     last_success_at: datetime | None = None

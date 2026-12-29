@@ -14,8 +14,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class EdgeCut(BaseModel):
-    """A cut declaration (#5723): the object the cut was written to, who owns the
-    cut, and why. The cut is what the operator reconciles into a closed path."""
+    """A cut declaration: the object the cut was written to, who owns the
+    cut, and why."""
 
     cut_at: datetime
 

@@ -23,7 +23,7 @@ class Node(BaseModel):
     created_by: UUID
 
     harbor_id: UUID
-    """The harbor of the catalog the node belongs to (ADR-0060 D12)."""
+    """The harbor of the catalog the node belongs to."""
 
     id: UUID
 

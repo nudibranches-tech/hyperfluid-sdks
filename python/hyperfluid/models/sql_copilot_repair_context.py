@@ -9,21 +9,21 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class SqlCopilotRepairContext(BaseModel):
-    """Carries a previously-generated SQL statement back to the model along with
-    why it didn't validate, so the copilot can fix it instead of starting
-    over. Constructed by the handler (not the frontend) when a first
-    generation fails `TinyQueryService::validate_sql` — there is no
-    user-facing "fix it" trigger yet, unlike the dashboards copilot's repair
-    mode, but the shape mirrors it so one is a small addition later."""
+    """A SQL statement that failed and why, for the copilot to explain and fix
+    instead of starting over."""
 
     error: str
+    """The engine's error. Only its beginning is given to the model."""
 
     sql: str
+    """The statement that failed, at most 6000 characters."""
 
 
 class SqlCopilotRepairContextParam(t.TypedDict):
     """The JSON of :class:`SqlCopilotRepairContext` as a dict, keyed by its JSON names: methods take either."""
 
     error: str
+    """The engine's error. Only its beginning is given to the model."""
 
     sql: str
+    """The statement that failed, at most 6000 characters."""

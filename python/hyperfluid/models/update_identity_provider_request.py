@@ -20,8 +20,8 @@ class UpdateIdentityProviderRequest(BaseModel):
     """Required for `github`, `google` and `oidc`; must be absent for `saml`."""
 
     client_secret: str | None | Unset = UNSET
-    """Optional on update — when omitted or empty, the secret already stored in
-    Keycloak is left untouched."""
+    """Optional on update: when omitted or empty, the stored secret is left
+    untouched."""
 
     enabled: bool | None = None
 
@@ -43,8 +43,8 @@ class UpdateIdentityProviderRequestParam(
     """Required for `github`, `google` and `oidc`; must be absent for `saml`."""
 
     client_secret: str | None
-    """Optional on update — when omitted or empty, the secret already stored in
-    Keycloak is left untouched."""
+    """Optional on update: when omitted or empty, the stored secret is left
+    untouched."""
 
     enabled: bool
 

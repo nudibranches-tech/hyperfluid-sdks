@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventVirtualDesktopSessionVariant(BaseModel):
-    """A step of a virtual desktop session (ADR-0078): its authorization,
+    """A step of a virtual desktop session: its authorization,
     its start and end on the gateway, or a break-glass use of the VNC
     console of someone else's desktop. Never carries a credential or a
     token."""

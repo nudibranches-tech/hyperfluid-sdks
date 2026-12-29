@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class UpdateImapTransportConfig(BaseModel):
-    """[`ImapTransportConfig`] for an edit: leaving both `password` and
+    """`ImapTransportConfig` for an edit: leaving both `password` and
     `password_secret` unset keeps the mailbox password the connector has."""
 
     folder: str

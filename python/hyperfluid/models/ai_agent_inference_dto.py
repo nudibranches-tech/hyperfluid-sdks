@@ -20,7 +20,7 @@ class AiAgentInferenceDto(BaseModel):
     API key. Required when `provider` is `openrouter`."""
 
     endpoint_url: str | None = None
-    """TEST-ONLY (#3021): OpenAI-compatible base URL for the `custom` provider."""
+    """TEST-ONLY: OpenAI-compatible base URL for the `custom` provider."""
 
     model: str | None = None
     """Model selection. For `sapience`: `sapience:shared/<name>` or
@@ -41,7 +41,7 @@ class AiAgentInferenceDtoParam(_AiAgentInferenceDtoParamRequired, total=False):
     API key. Required when `provider` is `openrouter`."""
 
     endpoint_url: str | None
-    """TEST-ONLY (#3021): OpenAI-compatible base URL for the `custom` provider."""
+    """TEST-ONLY: OpenAI-compatible base URL for the `custom` provider."""
 
     model: str | None
     """Model selection. For `sapience`: `sapience:shared/<name>` or

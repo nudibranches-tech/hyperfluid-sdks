@@ -14,12 +14,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class SupportTicketMessageResponse(BaseModel):
-    """One message in a thread.
-
-    There is no `internal_note` field, and that is deliberate: the tenant read
-    filters internal notes out in SQL, so a flag here could only ever be
-    `false` — and publishing it would invite a future caller to trust it
-    instead of the query."""
+    """One message in a thread."""
 
     author_display: str
 

@@ -59,7 +59,7 @@ class RegistryViewsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"approximate_size_bytes":-9007199254740993,"byte_usage_pending":true,"projects":[{"approximate_size_bytes":9007199254740993,"project":"sample","repository_count":9007199254740993,"tag_count":-9007199254740993}],"repository_count":-9007199254740993,"tag_count":9007199254740993}',
+            '{"approximate_size_bytes":-9007199254740993,"byte_usage_pending":true,"projects":[{"approximate_size_bytes":-9007199254740993,"project":"sample","repository_count":9007199254740993,"tag_count":9007199254740993}],"repository_count":-9007199254740993,"tag_count":-9007199254740993}',
         )
         call(
             client.registry_views.retrieve_organization_harbor_registry_usage,

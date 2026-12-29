@@ -110,10 +110,9 @@ class AsyncOpenData(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> PipelineResponseData:
-        """Triggers an opendata connector ingestion by creating a Pipeline CRD.
-        The connector identified by `connector_slug` fetches data and writes a
-        Parquet object to the per-org Ceph RGW bucket resolved from
-        `data_container_id`.  Requires org-editor role on the pipeline's org.
+        """Starts an open-data ingestion: the connector `connector_slug` fetches its
+        data and writes a Parquet object to the bucket of `data_container_id`.
+        Requires the org-editor role on the pipeline's organization.
 
         :param connector_slug: Connector slug, e.g. `"world_bank"` or `"overture_places"`.
         :param data_container_id: Destination Iceberg data container UUID; its Trino catalog receives the table the connector data is loaded into.
@@ -237,10 +236,9 @@ class OpenData(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> PipelineResponseData:
-        """Triggers an opendata connector ingestion by creating a Pipeline CRD.
-        The connector identified by `connector_slug` fetches data and writes a
-        Parquet object to the per-org Ceph RGW bucket resolved from
-        `data_container_id`.  Requires org-editor role on the pipeline's org.
+        """Starts an open-data ingestion: the connector `connector_slug` fetches its
+        data and writes a Parquet object to the bucket of `data_container_id`.
+        Requires the org-editor role on the pipeline's organization.
 
         :param connector_slug: Connector slug, e.g. `"world_bank"` or `"overture_places"`.
         :param data_container_id: Destination Iceberg data container UUID; its Trino catalog receives the table the connector data is loaded into.

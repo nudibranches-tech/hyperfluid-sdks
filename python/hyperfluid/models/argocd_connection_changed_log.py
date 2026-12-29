@@ -22,7 +22,7 @@ class ArgocdConnectionChangedLog(BaseModel):
     action: ArgocdConnectionAction
 
     actor: UUID
-    """The caller's validated Keycloak subject."""
+    """The caller's validated identity subject."""
 
     organization_id: UUID
 

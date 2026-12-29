@@ -105,9 +105,11 @@ class AsyncSupportTickets(ApiBaseAsync):
         category: TicketCategory | TicketCategoryLiteral | None | Unset = UNSET,
         harbor_id: UUID | None | Unset = UNSET,
         hyperfluid_version: str | None | Unset = UNSET,
+        locale: str | None | Unset = UNSET,
         priority: TicketPriority | TicketPriorityLiteral | None | Unset = UNSET,
         resource_id: str | None | Unset = UNSET,
         resource_kind: str | None | Unset = UNSET,
+        route: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -116,7 +118,9 @@ class AsyncSupportTickets(ApiBaseAsync):
     ) -> SupportTicketResponse:
         """`POST /api/v1/organizations/{organization_id}/support/tickets`.
 
-        :param harbor_id: Context carried from the page the reporter was on. Everything here is shown to them on the form before the ticket is sent — the console collects nothing the customer has not seen."""
+        :param harbor_id: Context carried from the page the reporter was on. Everything here is shown to them on the form before the ticket is sent — the console collects nothing the customer has not seen.
+        :param locale: Locale of the reporter's browser, as a language tag (`fr-FR`).
+        :param route: Path of the console page the reporter came from."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -132,9 +136,11 @@ class AsyncSupportTickets(ApiBaseAsync):
                         category=category,
                         harbor_id=harbor_id,
                         hyperfluid_version=hyperfluid_version,
+                        locale=locale,
                         priority=priority,
                         resource_id=resource_id,
                         resource_kind=resource_kind,
+                        route=route,
                         subject=subject,
                     ),
                     CreateSupportTicketRequest,
@@ -346,9 +352,11 @@ class SupportTickets(ApiBaseSync):
         category: TicketCategory | TicketCategoryLiteral | None | Unset = UNSET,
         harbor_id: UUID | None | Unset = UNSET,
         hyperfluid_version: str | None | Unset = UNSET,
+        locale: str | None | Unset = UNSET,
         priority: TicketPriority | TicketPriorityLiteral | None | Unset = UNSET,
         resource_id: str | None | Unset = UNSET,
         resource_kind: str | None | Unset = UNSET,
+        route: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -357,7 +365,9 @@ class SupportTickets(ApiBaseSync):
     ) -> SupportTicketResponse:
         """`POST /api/v1/organizations/{organization_id}/support/tickets`.
 
-        :param harbor_id: Context carried from the page the reporter was on. Everything here is shown to them on the form before the ticket is sent — the console collects nothing the customer has not seen."""
+        :param harbor_id: Context carried from the page the reporter was on. Everything here is shown to them on the form before the ticket is sent — the console collects nothing the customer has not seen.
+        :param locale: Locale of the reporter's browser, as a language tag (`fr-FR`).
+        :param route: Path of the console page the reporter came from."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -373,9 +383,11 @@ class SupportTickets(ApiBaseSync):
                         category=category,
                         harbor_id=harbor_id,
                         hyperfluid_version=hyperfluid_version,
+                        locale=locale,
                         priority=priority,
                         resource_id=resource_id,
                         resource_kind=resource_kind,
+                        route=route,
                         subject=subject,
                     ),
                     CreateSupportTicketRequest,

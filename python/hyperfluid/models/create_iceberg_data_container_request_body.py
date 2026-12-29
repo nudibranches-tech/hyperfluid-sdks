@@ -15,9 +15,9 @@ class CreateIcebergDataContainerRequestBody(BaseModel):
     data_dock_id: UUID
 
     name: str
-    """Becomes the `metadata.name` of the `TrinoCatalog` CR and the Trino
-    catalog name: lowercase letters, digits and `-`, starting and ending
-    with a letter or digit (e.g. `open-data-catalog`)."""
+    """Name of the container and of its Trino catalog: lowercase letters, digits
+    and `-`, starting and ending with a letter or digit (e.g.
+    `open-data-catalog`)."""
 
     s3_bucket: str
 
@@ -28,8 +28,8 @@ class CreateIcebergDataContainerRequestBodyParam(t.TypedDict):
     data_dock_id: UUID
 
     name: str
-    """Becomes the `metadata.name` of the `TrinoCatalog` CR and the Trino
-    catalog name: lowercase letters, digits and `-`, starting and ending
-    with a letter or digit (e.g. `open-data-catalog`)."""
+    """Name of the container and of its Trino catalog: lowercase letters, digits
+    and `-`, starting and ending with a letter or digit (e.g.
+    `open-data-catalog`)."""
 
     s3_bucket: str

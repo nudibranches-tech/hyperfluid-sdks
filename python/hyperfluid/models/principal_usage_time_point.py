@@ -8,12 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class PrincipalUsageTimePoint(BaseModel):
-    """One point of the consumption-over-time series, for a single principal.
-
-    Bucket geometry matches [`ModelUsageTimePoint`]. The principal fields carry
-    the same identity and name-resolution semantics as [`PrincipalUsage`]:
-    `name` is `None` for the unknown sentinel or a since-deleted principal, and
-    `key_prefix` is populated for API keys only."""
+    """One point of the consumption-over-time series, for a single principal."""
 
     input_tokens: int
 

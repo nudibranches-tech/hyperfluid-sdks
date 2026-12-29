@@ -21,7 +21,7 @@ class BudgetsOverview(BaseModel):
     """The class the organization gets on a model whose policy does not list it."""
 
     enforce_monthly: bool
-    """Month budgets are enforced (D7). Month limits are listed either way."""
+    """Month budgets are enforced. Month limits are listed either way."""
 
     models: list[ModelServiceClass]
 

@@ -15,7 +15,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class ItemDelta(BaseModel):
     """One item that differs between two Specs read from git: its hash before and after, which is what
-    approvals bind to (ADR-0060 D7). Edges are items."""
+    approvals bind to. Edges are items."""
 
     key: str
 

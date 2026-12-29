@@ -22,7 +22,7 @@ class RegisterRedTeamRepositoryRequest(BaseModel):
     provider: RedTeamScmProvider | RedTeamScmProviderLiteral
 
     tracked_ref: str
-    """The branch whose runs build the environment's findings (D9)."""
+    """The branch whose runs build the environment's findings."""
 
     url: str
     """The clone URL: `https://…` with no userinfo, query or fragment
@@ -42,7 +42,7 @@ class _RegisterRedTeamRepositoryRequestParamRequired(t.TypedDict):
     provider: RedTeamScmProvider | RedTeamScmProviderLiteral
 
     tracked_ref: str
-    """The branch whose runs build the environment's findings (D9)."""
+    """The branch whose runs build the environment's findings."""
 
     url: str
     """The clone URL: `https://…` with no userinfo, query or fragment

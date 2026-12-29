@@ -38,7 +38,7 @@ class AsyncBifrost(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BifrostFeatureStatusResponse:
-        """Handler to get the current Bifrost feature configuration"""
+        """The current Bifrost feature configuration"""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -65,7 +65,7 @@ class AsyncBifrost(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BifrostInfoResponse:
-        """Handler to get Bifrost connection endpoints (REST / pgwire / GraphQL)."""
+        """The Bifrost connection endpoints (REST / pgwire / GraphQL)."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -109,7 +109,7 @@ class Bifrost(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BifrostFeatureStatusResponse:
-        """Handler to get the current Bifrost feature configuration"""
+        """The current Bifrost feature configuration"""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -136,7 +136,7 @@ class Bifrost(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BifrostInfoResponse:
-        """Handler to get Bifrost connection endpoints (REST / pgwire / GraphQL)."""
+        """The Bifrost connection endpoints (REST / pgwire / GraphQL)."""
         response = self._request(
             ApiRequest(
                 method="get",

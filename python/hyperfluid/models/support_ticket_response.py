@@ -16,12 +16,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class SupportTicketResponse(BaseModel):
-    """One ticket as the tenant sees it.
-
-    Carries no `assigned_admin_sub`: which member of the platform team owns a
-    ticket is internal routing, and a customer learning the team's structure
-    from a ticket payload is a detail nobody asked to publish. The display name
-    on a reply is all the attribution the thread needs."""
+    """One ticket as the tenant sees it."""
 
     category: TicketCategory
 
@@ -52,6 +47,10 @@ class SupportTicketResponse(BaseModel):
 
     hyperfluid_version: str | None = None
 
+    locale: str | None = None
+
     resource_id: str | None = None
 
     resource_kind: str | None = None
+
+    route: str | None = None

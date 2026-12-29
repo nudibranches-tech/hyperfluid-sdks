@@ -14,6 +14,5 @@ class HarborRef(BaseModel):
     """Name of the harbor."""
 
     namespace: str | None = None
-    """Namespace of the referenced Harbor CR, the organization control plane
-    `hf-{org}`. The console always sets it; the operator refuses to reconcile
-    a CR without it."""
+    """Namespace of the referenced Harbor, the organization's `hf-{org}` namespace. The console
+    always sets it, and it is required: a resource without it is refused."""

@@ -11,5 +11,5 @@ class CheckImageSourceResponse(BaseModel):
     """The `CheckImageSourceResponse` object."""
 
     requested_at: str
-    """The `hyperfluid.nudibranches.tech/check-requested-at` annotation
-    written on the ContainerApp."""
+    """Identifies the check request, compared with `lastObservedCheckRequestedAt` to know that it
+    was handled."""

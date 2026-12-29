@@ -19,6 +19,7 @@ from ..models import (
     RedTeamRunStateLiteral,
     RedTeamValidationErrorsResponse,
     StartRedTeamRunRequest,
+    WorkloadEgress,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -45,7 +46,9 @@ from .red_team_runs_findings import (
 )
 
 if t.TYPE_CHECKING:
-    pass
+    from ..models import (
+        WorkloadEgressParam,
+    )
 
 
 class AsyncRedTeamRuns(ApiBaseAsync):
@@ -123,6 +126,7 @@ class AsyncRedTeamRuns(ApiBaseAsync):
         repository_id: UUID,
         budget: int | None | Unset = UNSET,
         diff_base: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         model: str | None | Unset = UNSET,
         ref: str | None | Unset = UNSET,
         scope_paths: builtins.list[str] | None | Unset = UNSET,
@@ -153,6 +157,7 @@ class AsyncRedTeamRuns(ApiBaseAsync):
                     StartRedTeamRunRequest(
                         budget=budget,
                         diff_base=diff_base,
+                        egress=egress,
                         model=model,
                         profile=profile,
                         ref=ref,
@@ -508,6 +513,7 @@ class RedTeamRuns(ApiBaseSync):
         repository_id: UUID,
         budget: int | None | Unset = UNSET,
         diff_base: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         model: str | None | Unset = UNSET,
         ref: str | None | Unset = UNSET,
         scope_paths: builtins.list[str] | None | Unset = UNSET,
@@ -538,6 +544,7 @@ class RedTeamRuns(ApiBaseSync):
                     StartRedTeamRunRequest(
                         budget=budget,
                         diff_base=diff_base,
+                        egress=egress,
                         model=model,
                         profile=profile,
                         ref=ref,

@@ -48,18 +48,16 @@ class DevWorkstationResponse(BaseModel):
     status: DevWorkstationStatusResponse
 
     inference_provider: str | None = None
-    """Inference provider from the live CR (`sapience` | `openrouter` |
-    `claude`). Populated on the detail GET only (the CR read is per-resource);
-    `null` in list responses. Drives provider-dependent UI such as the
-    Agents tab surface (opencode chat vs Claude Code terminals)."""
+    """Inference provider of the workstation (`sapience` | `openrouter` | `claude`). Populated on
+    the detail GET only; `null` in list responses."""
 
     scm_secret_id: UUID | None = None
     """Secret reference used to browse repositories with the workstation's
     SCM credential. The credential value is never exposed."""
 
     volume_backup_enabled: bool | None = None
-    """Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the
-    detail GET and the PATCH only; `null` in list responses."""
+    """Whether the workspace is backed up. Populated on the detail GET and the PATCH only; `null`
+    in list responses."""
 
     volume_backup_target: str | None = None
     """The backup target (its name) the workspace points go to, `null` for the platform's

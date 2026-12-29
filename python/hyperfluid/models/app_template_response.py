@@ -30,6 +30,9 @@ class AppTemplateResponse(BaseModel):
 
     version: str
 
+    deprecated: bool | None = None
+    """Retired version: existing instances keep it, new ones are refused."""
+
     description: str | None = None
 
     display_name: str | None = None

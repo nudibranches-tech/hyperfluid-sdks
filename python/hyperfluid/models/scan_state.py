@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class ScanState(StrEnum):
-    """The lifecycle of a scanned digest as the UI should read it — derived, not
-    stored (see [`crate::hf_console::domain::workload_security::risk::scan_state`])."""
+    """Where the scan of an image stands."""
 
     NEVER_SCANNED = "never_scanned"
     QUEUED = "queued"

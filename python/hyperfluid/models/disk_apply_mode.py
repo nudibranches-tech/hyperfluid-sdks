@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class DiskApplyMode(StrEnum):
-    """When a disk change reaches the guest (ADR-0079 D5)."""
+    """When a disk change reaches the guest."""
 
     RESTART = "restart"
     NOW = "now"

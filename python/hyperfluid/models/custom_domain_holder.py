@@ -15,11 +15,11 @@ class CustomDomainHolder(BaseModel):
     """True when the holding app belongs to the caller's organization."""
 
     app_slug: str | None = None
-    """Slug of the holding app. `None` for holders in another organization."""
+    """Slug of the holding app. Absent for holders in another organization."""
 
     container_app_id: UUID | None = None
-    """Console id of the holding app. `None` for holders in another organization."""
+    """Console id of the holding app. Absent for holders in another organization."""
 
     harbor_slug: str | None = None
-    """Harbor the holding app lives in, needed to link to it. `None` for holders in
+    """Harbor the holding app lives in, needed to link to it. Absent for holders in
     another organization."""

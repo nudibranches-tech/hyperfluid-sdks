@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class LogStream(StrEnum):
-    """CRI log stream a line was emitted on. Maps to a STATIC exact `stream:="…"`
-    LogsQL filter (the value comes from this closed enum, never user text)."""
+    """CRI log stream a line was emitted on."""
 
     STDOUT = "stdout"
     STDERR = "stderr"

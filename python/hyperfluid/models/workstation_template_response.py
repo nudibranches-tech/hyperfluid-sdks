@@ -30,7 +30,7 @@ class WorkstationTemplateResponse(BaseModel):
     display_name: str
 
     name: str
-    """Kubernetes CRD name — the stable identifier for subsequent API calls."""
+    """Name of the template, its stable identifier for subsequent API calls."""
 
     scope: WorkstationTemplateScopeDto
 
@@ -52,5 +52,5 @@ class WorkstationTemplateResponse(BaseModel):
     owner_user_id: str | None = None
 
     setup_script: str | None = None
-    """The resolved setup script that the operator runs at provisioning.
+    """The resolved setup script that the platform runs at provisioning.
     `null` when neither tooling nor an explicit script is declared."""

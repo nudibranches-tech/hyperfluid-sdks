@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class BifrostEventStatus(StrEnum):
-    """Bifrost event outcome (ADR-0022 event contract `status` field)."""
+    """Bifrost event outcome."""
 
     OK = "ok"
     ERROR = "error"

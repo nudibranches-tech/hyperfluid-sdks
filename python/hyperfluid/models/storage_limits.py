@@ -10,11 +10,7 @@ from ..serialization import BaseModel
 class StorageLimits(BaseModel):
     """Granular volume limits of an organization: on a plan
     (`quota_profiles.storage_limits`) and, merged per key on top of it, in the
-    org's `custom_limits.storage_limits`. GiB values, `-1` = unlimited.
-
-    Backend keys are backend ids (DNS-1123 labels). A key naming no backend of
-    this cluster is inert: a plan is platform-wide. Product keys are the D5
-    product names; only [`VolumeProduct::COUNTED`] products are accepted."""
+    org's `custom_limits.storage_limits`. GiB values, `-1` = unlimited."""
 
     by_backend: dict[str, int] | None = None
     """GiB per backend id, every counted product together."""

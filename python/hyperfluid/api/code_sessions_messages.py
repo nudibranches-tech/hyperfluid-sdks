@@ -9,10 +9,10 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
+    AttachmentRef,
     CodeMessage,
     CodeSendMessageRequest,
     CodeSendMessageResponse,
-    MessageAttachment,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -31,7 +31,7 @@ from .common import (
 
 if t.TYPE_CHECKING:
     from ..models import (
-        MessageAttachmentParam,
+        AttachmentRefParam,
     )
 
 
@@ -90,8 +90,7 @@ class AsyncCodeSessionsMessages(ApiBaseAsync):
         session_id: UUID,
         *,
         agent: str | None | Unset = UNSET,
-        attachments: t.Sequence[MessageAttachment | MessageAttachmentParam]
-        | None = None,
+        attachments: t.Sequence[AttachmentRef | AttachmentRefParam] | None = None,
         command: str | None | Unset = UNSET,
         content: str | None = None,
         effort: str | None | Unset = UNSET,
@@ -105,6 +104,7 @@ class AsyncCodeSessionsMessages(ApiBaseAsync):
     ) -> CodeSendMessageResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/messages`.
 
+        :param attachments: Files of any type already uploaded to the session's sandbox (see `code_upload_attachment`), at most 8, 25 MiB each and 50 MiB together. A file the turn's model reads natively (an image to an image model) is read back and sent to it; any other stays where it is, and the prompt names its path.
         :param command: A `command`-kind slash command to run with `content` as arguments.
         :param content: The prompt, or the arguments of `command`. May be empty when attachments are present.
         :param handed_back: The composer sends again a message Stop handed back to it. Sent to an idle agent, it goes before the messages still waiting in the queue."""
@@ -259,8 +259,7 @@ class CodeSessionsMessages(ApiBaseSync):
         session_id: UUID,
         *,
         agent: str | None | Unset = UNSET,
-        attachments: t.Sequence[MessageAttachment | MessageAttachmentParam]
-        | None = None,
+        attachments: t.Sequence[AttachmentRef | AttachmentRefParam] | None = None,
         command: str | None | Unset = UNSET,
         content: str | None = None,
         effort: str | None | Unset = UNSET,
@@ -274,6 +273,7 @@ class CodeSessionsMessages(ApiBaseSync):
     ) -> CodeSendMessageResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/messages`.
 
+        :param attachments: Files of any type already uploaded to the session's sandbox (see `code_upload_attachment`), at most 8, 25 MiB each and 50 MiB together. A file the turn's model reads natively (an image to an image model) is read back and sent to it; any other stays where it is, and the prompt names its path.
         :param command: A `command`-kind slash command to run with `content` as arguments.
         :param content: The prompt, or the arguments of `command`. May be empty when attachments are present.
         :param handed_back: The composer sends again a message Stop handed back to it. Sent to an idle agent, it goes before the messages still waiting in the queue."""

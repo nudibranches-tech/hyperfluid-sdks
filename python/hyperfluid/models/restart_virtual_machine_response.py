@@ -12,4 +12,4 @@ class RestartVirtualMachineResponse(BaseModel):
 
     restart_request: str
     """The token written to `spec.restartRequest`. The restart is handled
-    once the operator stamps it on the virtual machine it runs."""
+    once the platform stamps it on the virtual machine it runs."""

@@ -18,10 +18,9 @@ class PlacementGroupListing(BaseModel):
     """The placements an organization may choose, for one harbor and product."""
 
     choice_allowed: bool
-    """The asked product takes a tenant choice (D8: virtual machines do,
-    dev workstations take their defaults only). `false` without a
+    """The asked product takes a tenant choice. `false` without a
     product. The console shows its picker only when this is `true` and
-    there is more than one option (D5)."""
+    there is more than one option."""
 
     items: list[PlacementGroupOption]
     """The shared pool first, then the groups by id."""

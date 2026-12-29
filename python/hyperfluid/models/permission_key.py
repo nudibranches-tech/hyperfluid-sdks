@@ -10,6 +10,7 @@ class PermissionKey(StrEnum):
     ORGANIZATION_READ = "organization:read"
     ORGANIZATION_UPDATE = "organization:update"
     ORGANIZATION_DELETE = "organization:delete"
+    ORGANIZATION_SET_INFERENCE_RULES = "organization:set_inference_rules"
     HARBOR_CREATE = "harbor:create"
     HARBOR_READ = "harbor:read"
     HARBOR_DELETE = "harbor:delete"
@@ -69,11 +70,48 @@ class PermissionKey(StrEnum):
     KAFKA_HF_SERVICE_READ = "kafka_hf_service:read"
     KAFKA_HF_SERVICE_UPDATE = "kafka_hf_service:update"
     KAFKA_HF_SERVICE_DELETE = "kafka_hf_service:delete"
+    KAFKA_HF_SERVICE_REBALANCE = "kafka_hf_service:rebalance"
+    KAFKA_HF_TOPIC_READ_MESSAGES = "kafka_hf_topic:read_messages"
+    KAFKA_HF_TOPIC_PRODUCE = "kafka_hf_topic:produce"
+    KAFKA_HF_CONSUMER_GROUP_READ = "kafka_hf_consumer_group:read"
+    KAFKA_HF_CONSUMER_GROUP_RESET_OFFSETS = "kafka_hf_consumer_group:reset_offsets"
+    KAFKA_HF_CONSUMER_GROUP_DELETE = "kafka_hf_consumer_group:delete"
+    KAFKA_HF_CLIENT_READ = "kafka_hf_client:read"
+    KAFKA_HF_CLIENT_CREATE = "kafka_hf_client:create"
+    KAFKA_HF_CLIENT_UPDATE = "kafka_hf_client:update"
+    KAFKA_HF_CLIENT_DELETE = "kafka_hf_client:delete"
+    KAFKA_HF_CLIENT_ROTATE_SECRET = "kafka_hf_client:rotate_secret"
+    KAFKA_HF_ACCESS_READ = "kafka_hf_access:read"
+    KAFKA_HF_ACCESS_CREATE = "kafka_hf_access:create"
+    KAFKA_HF_ACCESS_UPDATE = "kafka_hf_access:update"
+    KAFKA_HF_ACCESS_DELETE = "kafka_hf_access:delete"
+    KAFKA_HF_SCHEMA_READ = "kafka_hf_schema:read"
+    KAFKA_HF_SCHEMA_WRITE = "kafka_hf_schema:write"
+    KAFKA_HF_REPLICATION_READ = "kafka_hf_replication:read"
+    KAFKA_HF_REPLICATION_CREATE = "kafka_hf_replication:create"
+    KAFKA_HF_REPLICATION_UPDATE = "kafka_hf_replication:update"
+    KAFKA_HF_REPLICATION_DELETE = "kafka_hf_replication:delete"
+    STREAM_CONNECTOR_READ = "stream_connector:read"
+    STREAM_CONNECTOR_CREATE = "stream_connector:create"
+    STREAM_CONNECTOR_UPDATE = "stream_connector:update"
+    STREAM_CONNECTOR_DELETE = "stream_connector:delete"
+    FLINK_HF_DEPLOYMENT_READ = "flink_hf_deployment:read"
+    FLINK_HF_DEPLOYMENT_CREATE = "flink_hf_deployment:create"
+    FLINK_HF_DEPLOYMENT_UPDATE = "flink_hf_deployment:update"
+    FLINK_HF_DEPLOYMENT_DELETE = "flink_hf_deployment:delete"
+    STREAM_CONNECTOR_OPERATE = "stream_connector:operate"
+    FLINK_HF_DEPLOYMENT_OPERATE = "flink_hf_deployment:operate"
+    FLINK_HF_DEPLOYMENT_EXECUTE_SQL = "flink_hf_deployment:execute_sql"
+    FLINK_ARTIFACT_READ = "flink_artifact:read"
+    FLINK_ARTIFACT_CREATE = "flink_artifact:create"
+    FLINK_ARTIFACT_DELETE = "flink_artifact:delete"
     MANAGED_POSTGRESQL_CREATE = "managed_postgresql:create"
     MANAGED_POSTGRESQL_READ = "managed_postgresql:read"
     MANAGED_POSTGRESQL_UPDATE = "managed_postgresql:update"
     MANAGED_POSTGRESQL_DELETE = "managed_postgresql:delete"
     MANAGED_POSTGRESQL_PORT_FORWARD = "managed_postgresql:port_forward"
+    MANAGED_POSTGRESQL_SQL_READ = "managed_postgresql:sql_read"
+    MANAGED_POSTGRESQL_SQL_WRITE = "managed_postgresql:sql_write"
     MANAGED_POSTGRESQL_USER_CREATE = "managed_postgresql_user:create"
     MANAGED_POSTGRESQL_USER_READ = "managed_postgresql_user:read"
     MANAGED_POSTGRESQL_USER_UPDATE = "managed_postgresql_user:update"
@@ -176,6 +214,9 @@ class PermissionKey(StrEnum):
     LLM_ASYNC_JOB_READ = "llm_async_job:read"
     LLM_ASYNC_JOB_CANCEL = "llm_async_job:cancel"
     LLM_ASYNC_JOB_SET_RETENTION = "llm_async_job:set_retention"
+    MCP_SERVER_READ = "mcp_server:read"
+    MCP_SERVER_MANAGE = "mcp_server:manage"
+    MCP_SERVER_INVOKE = "mcp_server:invoke"
     USER_INVITE = "user:invite"
     USER_READ = "user:read"
     USER_UPDATE = "user:update"
@@ -271,12 +312,17 @@ class PermissionKey(StrEnum):
     ARGOCD_OPERATE = "argocd:operate"
     ARGOCD_DELETE = "argocd:delete"
     EXTERNAL_NETWORK_ATTACH = "external_network:attach"
+    EGRESS_POLICY_READ = "egress_policy:read"
+    EGRESS_POLICY_MANAGE = "egress_policy:manage"
+    ORGANIZATION_EGRESS_MANAGE = "organization_egress:manage"
+    ORGANIZATION_EGRESS_REVIEW = "organization_egress:review"
 
 
 PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "organization:read",
     "organization:update",
     "organization:delete",
+    "organization:set_inference_rules",
     "harbor:create",
     "harbor:read",
     "harbor:delete",
@@ -336,11 +382,48 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "kafka_hf_service:read",
     "kafka_hf_service:update",
     "kafka_hf_service:delete",
+    "kafka_hf_service:rebalance",
+    "kafka_hf_topic:read_messages",
+    "kafka_hf_topic:produce",
+    "kafka_hf_consumer_group:read",
+    "kafka_hf_consumer_group:reset_offsets",
+    "kafka_hf_consumer_group:delete",
+    "kafka_hf_client:read",
+    "kafka_hf_client:create",
+    "kafka_hf_client:update",
+    "kafka_hf_client:delete",
+    "kafka_hf_client:rotate_secret",
+    "kafka_hf_access:read",
+    "kafka_hf_access:create",
+    "kafka_hf_access:update",
+    "kafka_hf_access:delete",
+    "kafka_hf_schema:read",
+    "kafka_hf_schema:write",
+    "kafka_hf_replication:read",
+    "kafka_hf_replication:create",
+    "kafka_hf_replication:update",
+    "kafka_hf_replication:delete",
+    "stream_connector:read",
+    "stream_connector:create",
+    "stream_connector:update",
+    "stream_connector:delete",
+    "flink_hf_deployment:read",
+    "flink_hf_deployment:create",
+    "flink_hf_deployment:update",
+    "flink_hf_deployment:delete",
+    "stream_connector:operate",
+    "flink_hf_deployment:operate",
+    "flink_hf_deployment:execute_sql",
+    "flink_artifact:read",
+    "flink_artifact:create",
+    "flink_artifact:delete",
     "managed_postgresql:create",
     "managed_postgresql:read",
     "managed_postgresql:update",
     "managed_postgresql:delete",
     "managed_postgresql:port_forward",
+    "managed_postgresql:sql_read",
+    "managed_postgresql:sql_write",
     "managed_postgresql_user:create",
     "managed_postgresql_user:read",
     "managed_postgresql_user:update",
@@ -443,6 +526,9 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "llm_async_job:read",
     "llm_async_job:cancel",
     "llm_async_job:set_retention",
+    "mcp_server:read",
+    "mcp_server:manage",
+    "mcp_server:invoke",
     "user:invite",
     "user:read",
     "user:update",
@@ -538,5 +624,9 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "argocd:operate",
     "argocd:delete",
     "external_network:attach",
+    "egress_policy:read",
+    "egress_policy:manage",
+    "organization_egress:manage",
+    "organization_egress:review",
 ]
 """The values of :class:`PermissionKey`, which arguments take as plain strings too."""

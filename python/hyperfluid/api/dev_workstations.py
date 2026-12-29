@@ -17,6 +17,7 @@ from ..models import (
     UpdateDevWorkstationRequest,
     UpdateWorkstationSkillRegistriesRequest,
     VolumeBackupInput,
+    WorkloadEgress,
     WorkstationRepositoryInput,
     WorkstationSkillRegistriesResponse,
 )
@@ -42,6 +43,7 @@ if t.TYPE_CHECKING:
     from ..models import (
         SkillRegistryRefDtoParam,
         VolumeBackupInputParam,
+        WorkloadEgressParam,
         WorkstationRepositoryInputParam,
     )
 
@@ -95,12 +97,9 @@ class AsyncDevWorkstations(ApiBaseAsync):
             WorkstationRepositoryInput | WorkstationRepositoryInputParam
         ]
         | None = None,
-        allowlists: list[str] | None = None,
-        egress_profile: str | None | Unset = UNSET,
-        extra_fqdns: list[str] | None = None,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         inference_model: str | None | Unset = UNSET,
         inference_provider: str | None | Unset = UNSET,
-        llm_providers: list[str] | None | Unset = UNSET,
         oci_enabled: bool | None | Unset = UNSET,
         oci_store_size: str | None | Unset = UNSET,
         opencode_anthropic: bool | None | Unset = UNSET,
@@ -127,22 +126,18 @@ class AsyncDevWorkstations(ApiBaseAsync):
         """`POST /api/dev/workstations`.
 
         :param additional_repositories: Repositories cloned alongside the primary one, each into its own directory under `/workspace`. Every entry must use the same `repo_provider` as the primary: one SCM credential covers the whole workstation.
-        :param allowlists: Names of `EgressAllowlist` CRs (created via the harbor-scoped egress-allowlists API) this workstation may reach on top of `extra_fqdns`. Each must already exist in the harbor's workstation namespace.
-        :param egress_profile: Egress allow-list profile: `default` | `restricted` | `extended`.
-        :param extra_fqdns: Extra FQDNs this workstation may reach, on top of the profile.
         :param inference_model: Provider-qualified opencode model id the agent defaults to, e.g. `<provider>/<model>`. When omitted, the workstation entrypoint's curated default for the provider applies.
         :param inference_provider: Inference provider for the agent: `sapience` (in-cluster LLMaaS, default), `openrouter` (external), or `claude` (Claude Code as the workstation agent, Anthropic API). Omitted/empty falls back to `sapience`.
-        :param llm_providers: Managed external LLM providers the agent may reach (openrouter, anthropic, openai, gemini). Defaults to [openrouter] when omitted.
-        :param oci_enabled: OCI container runtime (Docker engine sidecar + Block-mode PVC store per ADR-0019, amended; requires the Kata runtime class). When enabled, the operator provisions a privileged dockerd sidecar whose privilege is confined to the workstation microVM.  Omitted takes the platform default, which is ON wherever workstations run under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation out. A template that declares it needs the runtime turns containers on regardless, since its image and setup script assume an engine.
+        :param oci_enabled: Run a Docker engine in the workstation. Omitted takes the platform default; `false` opts this workstation out.
         :param oci_store_size: Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to "20Gi" when oci_enabled is true and size is unset. Only used when enabled.
         :param opencode_anthropic: With `inference_provider: claude` and a key: the workstation's opencode (the agent chat) also answers, through opencode's native `anthropic` provider, on that key; `inference_model` is then an Anthropic model id. Refused with any other provider or without a key. Omitted is off.
         :param openrouter_key_secret_id: Id of a Passe Partout secret of type `plaintext` holding the external provider API key (`sk-or-...` for OpenRouter, `sk-ant-...` for Claude). Required when `inference_provider` is `openrouter`; optional for `claude` (without it the user signs in interactively in the TUI).
         :param repo_provider: SCM provider: `github` (external, default), `gitlab` (external) or `forgejo` (in-cluster forge). `gitlab` covers gitlab.com and a self-managed instance alike; which one is decided by the instance URL on the `scm_secret_id` credential, not here.
-        :param restore_workspace_from: A restore point (`GET /volume-backups`) of a workspace to start the new workstation's `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation and holds the volume until it is done. The caller must own the point, or hold `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409` when the point is not complete.
-        :param scm_secret_id: Id of a Passe Partout secret of type `scm_credential` holding the git token. Required for `github` and `gitlab`, where it also carries the instance URL that identifies a self-managed GitLab; omit for an in-cluster `forgejo` workstation — the operator mints a token from the owner's OIDC identity (ADR-0016 phase 2).
-        :param service_account_id: Id of a Hyperfluid Service-Account to authenticate hfctl with inside the workstation pod. When set, the operator resolves the SA credentials and mounts them at /run/secrets/hfctl/sa.json. Optional.
-        :param skill_registries: Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped entries must already exist in this harbor; platform ones are the stock registries the chart installs.  Empty is the wire default. Attach-by-default (the wizard pre-checking the platform essentials registry and any `auto_attach` harbor registry) is console policy applied by the caller, never a default filled in here. Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
-        :param template_ref: CRD name of a [`WorkstationTemplate`] to resolve as the workstation's environment (ADR-0015). When set, the template is resolved at create time and the resulting base image + setup script are embedded in the CR spec. When absent, the workstation uses the platform default base, no extra setup.
+        :param restore_workspace_from: A restore point (`GET /volume-backups`) of a workspace to start the new workstation's `/workspace` volume from. The restore is started before the workstation and holds the volume until it is done. The caller must own the point, or hold `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409` when the point is not complete.
+        :param scm_secret_id: Id of a Passe Partout secret of type `scm_credential` holding the git token. Required for `github` and `gitlab`, where it also carries the instance URL that identifies a self-managed GitLab; omit for an in-cluster `forgejo` workstation — the platform mints a token from the owner's OIDC identity.
+        :param service_account_id: Id of a Hyperfluid Service-Account to authenticate hfctl with inside the workstation pod. When set, the platform resolves the SA credentials and mounts them at /run/secrets/hfctl/sa.json. Optional.
+        :param skill_registries: Skill registries to attach, by name + scope. Harbor-scoped entries must already exist in this harbor; platform ones are the stock registries the chart installs.
+        :param template_ref: Name of a workstation template to build the environment from. The template is read at creation: its base image and setup script are copied into the workstation. When absent, the workstation uses the platform default base, no extra setup.
         :param template_version: Template version to pin. When set alongside `template_ref`, the resolve step checks that the template's version matches this value. When absent, the current version is used and recorded."""
         response = await self._request(
             ApiRequest(
@@ -151,13 +146,10 @@ class AsyncDevWorkstations(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateDevWorkstationRequest(
                         additional_repositories=additional_repositories,
-                        allowlists=allowlists,
-                        egress_profile=egress_profile,
-                        extra_fqdns=extra_fqdns,
+                        egress=egress,
                         harbor_id=harbor_id,
                         inference_model=inference_model,
                         inference_provider=inference_provider,
-                        llm_providers=llm_providers,
                         name=name,
                         oci_enabled=oci_enabled,
                         oci_store_size=oci_store_size,
@@ -231,7 +223,7 @@ class AsyncDevWorkstations(ApiBaseAsync):
     ) -> None:
         """`DELETE /api/dev/workstations/{id}`.
 
-        :param skip_final_backup: Delete the workstation without taking the final restore point of its workspace (ADR-0063 D9). The workspace is lost with the workstation. Audited. Defaults to `false`."""
+        :param skip_final_backup: Delete the workstation without taking the final restore point of its workspace. The workspace is lost with the workstation. Audited. Defaults to `false`."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -339,22 +331,14 @@ class AsyncDevWorkstations(ApiBaseAsync):
         self,
         id: UUID,
         *,
-        allowlists: list[str] | None | Unset = UNSET,
-        egress_profile: str | None | Unset = UNSET,
-        extra_fqdns: list[str] | None | Unset = UNSET,
-        llm_providers: list[str] | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> DevWorkstationEgressResponse:
-        """`PATCH /api/dev/workstations/{id}/network`.
-
-        :param allowlists: Replaces the workstation's referenced `EgressAllowlist` names when present. Each must exist in the workstation's harbor namespace.
-        :param egress_profile: Egress allow-list profile: `default` | `restricted` | `extended`.
-        :param extra_fqdns: Replaces the workstation's extra FQDNs when present.
-        :param llm_providers: Replaces the workstation's selected managed LLM providers when present."""
+        """`PATCH /api/dev/workstations/{id}/network`."""
         response = await self._request(
             ApiRequest(
                 method="patch",
@@ -364,10 +348,7 @@ class AsyncDevWorkstations(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     UpdateDevWorkstationNetworkRequest(
-                        allowlists=allowlists,
-                        egress_profile=egress_profile,
-                        extra_fqdns=extra_fqdns,
-                        llm_providers=llm_providers,
+                        egress=egress,
                     ),
                     UpdateDevWorkstationNetworkRequest,
                 ),
@@ -393,7 +374,7 @@ class AsyncDevWorkstations(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> WorkstationSkillRegistriesResponse:
-        """The skill registries this workstation attaches, read straight off its CR."""
+        """The skill registries this workstation attaches."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -427,14 +408,9 @@ class AsyncDevWorkstations(ApiBaseAsync):
         """Replace the workstation's attached skill registries.
 
         A replace, not a merge: the request carries the complete list, so an empty
-        one detaches everything. The operator watches the registry CRs and fans a
-        change out onto the workstations referencing them, so this patch is all the
-        console has to do — no pod restart, no ConfigMap written from here.
+        one detaches everything.
 
-        Follows [`update_dev_workstation_network`]: owner-scoped, validate, patch the
-        CR, read the result back so the response reflects what the cluster now holds.
-
-        :param skill_registries: The complete new list — this is a replace, not a merge, so an empty list detaches everything. Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`."""
+        :param skill_registries: The complete new list — this is a replace, not a merge, so an empty list detaches everything."""
         response = await self._request(
             ApiRequest(
                 method="patch",
@@ -549,12 +525,9 @@ class DevWorkstations(ApiBaseSync):
             WorkstationRepositoryInput | WorkstationRepositoryInputParam
         ]
         | None = None,
-        allowlists: list[str] | None = None,
-        egress_profile: str | None | Unset = UNSET,
-        extra_fqdns: list[str] | None = None,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         inference_model: str | None | Unset = UNSET,
         inference_provider: str | None | Unset = UNSET,
-        llm_providers: list[str] | None | Unset = UNSET,
         oci_enabled: bool | None | Unset = UNSET,
         oci_store_size: str | None | Unset = UNSET,
         opencode_anthropic: bool | None | Unset = UNSET,
@@ -581,22 +554,18 @@ class DevWorkstations(ApiBaseSync):
         """`POST /api/dev/workstations`.
 
         :param additional_repositories: Repositories cloned alongside the primary one, each into its own directory under `/workspace`. Every entry must use the same `repo_provider` as the primary: one SCM credential covers the whole workstation.
-        :param allowlists: Names of `EgressAllowlist` CRs (created via the harbor-scoped egress-allowlists API) this workstation may reach on top of `extra_fqdns`. Each must already exist in the harbor's workstation namespace.
-        :param egress_profile: Egress allow-list profile: `default` | `restricted` | `extended`.
-        :param extra_fqdns: Extra FQDNs this workstation may reach, on top of the profile.
         :param inference_model: Provider-qualified opencode model id the agent defaults to, e.g. `<provider>/<model>`. When omitted, the workstation entrypoint's curated default for the provider applies.
         :param inference_provider: Inference provider for the agent: `sapience` (in-cluster LLMaaS, default), `openrouter` (external), or `claude` (Claude Code as the workstation agent, Anthropic API). Omitted/empty falls back to `sapience`.
-        :param llm_providers: Managed external LLM providers the agent may reach (openrouter, anthropic, openai, gemini). Defaults to [openrouter] when omitted.
-        :param oci_enabled: OCI container runtime (Docker engine sidecar + Block-mode PVC store per ADR-0019, amended; requires the Kata runtime class). When enabled, the operator provisions a privileged dockerd sidecar whose privilege is confined to the workstation microVM.  Omitted takes the platform default, which is ON wherever workstations run under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation out. A template that declares it needs the runtime turns containers on regardless, since its image and setup script assume an engine.
+        :param oci_enabled: Run a Docker engine in the workstation. Omitted takes the platform default; `false` opts this workstation out.
         :param oci_store_size: Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to "20Gi" when oci_enabled is true and size is unset. Only used when enabled.
         :param opencode_anthropic: With `inference_provider: claude` and a key: the workstation's opencode (the agent chat) also answers, through opencode's native `anthropic` provider, on that key; `inference_model` is then an Anthropic model id. Refused with any other provider or without a key. Omitted is off.
         :param openrouter_key_secret_id: Id of a Passe Partout secret of type `plaintext` holding the external provider API key (`sk-or-...` for OpenRouter, `sk-ant-...` for Claude). Required when `inference_provider` is `openrouter`; optional for `claude` (without it the user signs in interactively in the TUI).
         :param repo_provider: SCM provider: `github` (external, default), `gitlab` (external) or `forgejo` (in-cluster forge). `gitlab` covers gitlab.com and a self-managed instance alike; which one is decided by the instance URL on the `scm_secret_id` credential, not here.
-        :param restore_workspace_from: A restore point (`GET /volume-backups`) of a workspace to start the new workstation's `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation and holds the volume until it is done. The caller must own the point, or hold `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409` when the point is not complete.
-        :param scm_secret_id: Id of a Passe Partout secret of type `scm_credential` holding the git token. Required for `github` and `gitlab`, where it also carries the instance URL that identifies a self-managed GitLab; omit for an in-cluster `forgejo` workstation — the operator mints a token from the owner's OIDC identity (ADR-0016 phase 2).
-        :param service_account_id: Id of a Hyperfluid Service-Account to authenticate hfctl with inside the workstation pod. When set, the operator resolves the SA credentials and mounts them at /run/secrets/hfctl/sa.json. Optional.
-        :param skill_registries: Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped entries must already exist in this harbor; platform ones are the stock registries the chart installs.  Empty is the wire default. Attach-by-default (the wizard pre-checking the platform essentials registry and any `auto_attach` harbor registry) is console policy applied by the caller, never a default filled in here. Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
-        :param template_ref: CRD name of a [`WorkstationTemplate`] to resolve as the workstation's environment (ADR-0015). When set, the template is resolved at create time and the resulting base image + setup script are embedded in the CR spec. When absent, the workstation uses the platform default base, no extra setup.
+        :param restore_workspace_from: A restore point (`GET /volume-backups`) of a workspace to start the new workstation's `/workspace` volume from. The restore is started before the workstation and holds the volume until it is done. The caller must own the point, or hold `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409` when the point is not complete.
+        :param scm_secret_id: Id of a Passe Partout secret of type `scm_credential` holding the git token. Required for `github` and `gitlab`, where it also carries the instance URL that identifies a self-managed GitLab; omit for an in-cluster `forgejo` workstation — the platform mints a token from the owner's OIDC identity.
+        :param service_account_id: Id of a Hyperfluid Service-Account to authenticate hfctl with inside the workstation pod. When set, the platform resolves the SA credentials and mounts them at /run/secrets/hfctl/sa.json. Optional.
+        :param skill_registries: Skill registries to attach, by name + scope. Harbor-scoped entries must already exist in this harbor; platform ones are the stock registries the chart installs.
+        :param template_ref: Name of a workstation template to build the environment from. The template is read at creation: its base image and setup script are copied into the workstation. When absent, the workstation uses the platform default base, no extra setup.
         :param template_version: Template version to pin. When set alongside `template_ref`, the resolve step checks that the template's version matches this value. When absent, the current version is used and recorded."""
         response = self._request(
             ApiRequest(
@@ -605,13 +574,10 @@ class DevWorkstations(ApiBaseSync):
                 json_body=to_json_value(
                     CreateDevWorkstationRequest(
                         additional_repositories=additional_repositories,
-                        allowlists=allowlists,
-                        egress_profile=egress_profile,
-                        extra_fqdns=extra_fqdns,
+                        egress=egress,
                         harbor_id=harbor_id,
                         inference_model=inference_model,
                         inference_provider=inference_provider,
-                        llm_providers=llm_providers,
                         name=name,
                         oci_enabled=oci_enabled,
                         oci_store_size=oci_store_size,
@@ -685,7 +651,7 @@ class DevWorkstations(ApiBaseSync):
     ) -> None:
         """`DELETE /api/dev/workstations/{id}`.
 
-        :param skip_final_backup: Delete the workstation without taking the final restore point of its workspace (ADR-0063 D9). The workspace is lost with the workstation. Audited. Defaults to `false`."""
+        :param skip_final_backup: Delete the workstation without taking the final restore point of its workspace. The workspace is lost with the workstation. Audited. Defaults to `false`."""
         self._request(
             ApiRequest(
                 method="delete",
@@ -793,22 +759,14 @@ class DevWorkstations(ApiBaseSync):
         self,
         id: UUID,
         *,
-        allowlists: list[str] | None | Unset = UNSET,
-        egress_profile: str | None | Unset = UNSET,
-        extra_fqdns: list[str] | None | Unset = UNSET,
-        llm_providers: list[str] | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> DevWorkstationEgressResponse:
-        """`PATCH /api/dev/workstations/{id}/network`.
-
-        :param allowlists: Replaces the workstation's referenced `EgressAllowlist` names when present. Each must exist in the workstation's harbor namespace.
-        :param egress_profile: Egress allow-list profile: `default` | `restricted` | `extended`.
-        :param extra_fqdns: Replaces the workstation's extra FQDNs when present.
-        :param llm_providers: Replaces the workstation's selected managed LLM providers when present."""
+        """`PATCH /api/dev/workstations/{id}/network`."""
         response = self._request(
             ApiRequest(
                 method="patch",
@@ -818,10 +776,7 @@ class DevWorkstations(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     UpdateDevWorkstationNetworkRequest(
-                        allowlists=allowlists,
-                        egress_profile=egress_profile,
-                        extra_fqdns=extra_fqdns,
-                        llm_providers=llm_providers,
+                        egress=egress,
                     ),
                     UpdateDevWorkstationNetworkRequest,
                 ),
@@ -847,7 +802,7 @@ class DevWorkstations(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> WorkstationSkillRegistriesResponse:
-        """The skill registries this workstation attaches, read straight off its CR."""
+        """The skill registries this workstation attaches."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -881,14 +836,9 @@ class DevWorkstations(ApiBaseSync):
         """Replace the workstation's attached skill registries.
 
         A replace, not a merge: the request carries the complete list, so an empty
-        one detaches everything. The operator watches the registry CRs and fans a
-        change out onto the workstations referencing them, so this patch is all the
-        console has to do — no pod restart, no ConfigMap written from here.
+        one detaches everything.
 
-        Follows [`update_dev_workstation_network`]: owner-scoped, validate, patch the
-        CR, read the result back so the response reflects what the cluster now holds.
-
-        :param skill_registries: The complete new list — this is a replace, not a merge, so an empty list detaches everything. Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`."""
+        :param skill_registries: The complete new list — this is a replace, not a merge, so an empty list detaches everything."""
         response = self._request(
             ApiRequest(
                 method="patch",

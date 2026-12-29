@@ -11,9 +11,8 @@ class RegistryProjectUsageResponse(BaseModel):
     """Per-project usage rollup within the registry (counts + best-effort size)."""
 
     approximate_size_bytes: int
-    """Best-effort sum of manifest sizes (`config + layers`) across this
-    project's tags, in bytes. **Approximate** — see
-    [`byte_usage_pending`](RegistryUsageResponse::byte_usage_pending)."""
+    """Best-effort sum of manifest sizes (`config + layers`) across this project's tags, in bytes.
+    **Approximate** while the usage's `byte_usage_pending` is `true`."""
 
     project: str
     """The `<project-name>` segment."""

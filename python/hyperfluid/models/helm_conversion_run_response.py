@@ -22,7 +22,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class HelmConversionRunResponse(BaseModel):
     """A run, as the console reports it. Ids, enums, timestamps, counts and what
-    the operator reported; the ledger and the validation errors are the two
+    the platform reported; the ledger and the validation errors are the two
     pieces of text that came from the pod."""
 
     branch: str
@@ -52,7 +52,8 @@ class HelmConversionRunResponse(BaseModel):
     status: HelmConversionRunState
 
     crd_skew: bool | None = None
-    """The bundle was converted against another CRD copy than this console's."""
+    """The bundle was converted against another version of the platform's resource definitions than
+    this console's."""
 
     delivery: HelmConversionDeliveryResponse | None = None
 
@@ -68,10 +69,10 @@ class HelmConversionRunResponse(BaseModel):
     """The model the environment chose, if it did."""
 
     model_resolved: str | None = None
-    """The concrete model the operator resolved."""
+    """The concrete model the platform resolved."""
 
     phase: str | None = None
-    """The operator's last reported phase."""
+    """The platform's last reported phase."""
 
     render: HelmConversionRenderResponse | None = None
 

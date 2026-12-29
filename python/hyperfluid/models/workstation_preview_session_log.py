@@ -9,19 +9,13 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class WorkstationPreviewSessionLog(BaseModel):
-    """Audit payload for a preview session opened while the organization is in
-    audit mode with `PreviewPosture::Record`.
-
-    The preview forwards arbitrary HTTP and WebSocket traffic to a port the
-    user chose, so its contents are outside every tap this feature installs.
-    What is recordable, and what a reviewer needs, is that the channel was
-    opened at all."""
+    """Audit payload for a preview session opened while the organization is in audit mode."""
 
     port: int
     """Port the preview was authorized for."""
 
     resource_id: str
-    """See [`WorkstationAgentRequestLog::resource_id`]."""
+    """Id of the workstation."""
 
     ttl_seconds: int
     """Lifetime of the capability minted, in seconds. The preview cookie is

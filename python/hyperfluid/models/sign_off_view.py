@@ -10,7 +10,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class SignOffView(BaseModel):
-    """The release sign-off (ADR-0060 D13.5, "Validation" on the canvas): an approval of layer
+    """The release sign-off: an approval of layer
     `release` on its `content_hash`, given while it runs on Staging. It may accept known failures."""
 
     accepted_failing: list[str]
@@ -26,8 +26,7 @@ class SignOffView(BaseModel):
     """Given under Solo: no second person was asked for."""
 
     accepted_unchecked: list[str] | None = None
-    """The Examples no Staging check ran, accepted explicitly by the person who signed off
-    (decision D9 of the UX revision)."""
+    """The Examples no Staging check ran, accepted explicitly by the person who signed off."""
 
     checked: int | None = None
 

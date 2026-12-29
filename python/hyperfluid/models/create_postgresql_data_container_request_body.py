@@ -15,10 +15,8 @@ class CreatePostgresqlDataContainerRequestBody(BaseModel):
     data_dock_id: UUID
 
     managed_postgresql_user_id: UUID
-    """Managed PostgreSQL user whose credentials back the catalog. Must be a
-    read-only (`viewer`) user of a DBaaS cluster in the same organization
-    — the console derives the connection secret from the user's CRD
-    status, so arbitrary secrets can no longer be linked."""
+    """Managed PostgreSQL user whose credentials back the catalog. Must be a read-only (`viewer`)
+    user of a managed database of the same organization."""
 
     name: str
     """Trino catalog name."""
@@ -30,10 +28,8 @@ class CreatePostgresqlDataContainerRequestBodyParam(t.TypedDict):
     data_dock_id: UUID
 
     managed_postgresql_user_id: UUID
-    """Managed PostgreSQL user whose credentials back the catalog. Must be a
-    read-only (`viewer`) user of a DBaaS cluster in the same organization
-    — the console derives the connection secret from the user's CRD
-    status, so arbitrary secrets can no longer be linked."""
+    """Managed PostgreSQL user whose credentials back the catalog. Must be a read-only (`viewer`)
+    user of a managed database of the same organization."""
 
     name: str
     """Trino catalog name."""

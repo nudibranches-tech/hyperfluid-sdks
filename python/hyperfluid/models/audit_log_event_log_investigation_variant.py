@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventLogInvestigationVariant(BaseModel):
-    """A log investigation run was started, ended, deleted or purged, or called the model (ADR-0080). Ids and counts only."""
+    """A log investigation run was started, ended, deleted or purged, or called the model. Ids and counts only."""
 
     data: LogInvestigationLog
 

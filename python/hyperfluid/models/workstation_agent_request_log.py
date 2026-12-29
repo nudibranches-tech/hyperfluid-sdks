@@ -13,12 +13,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class WorkstationAgentRequestLog(BaseModel):
-    """Audit payload for a request made of the agent inside a dev workstation.
-
-    The prompt is stored verbatim. Unlike terminal input there is no echo to
-    correlate and no password prompt to protect against: this text was typed
-    into a chat box and sent to a third-party model, so recording it discloses
-    nothing to the organization that the model provider was not already given."""
+    """Audit payload for a request made of the agent inside a dev workstation."""
 
     attachment_count: int
     """Images attached to the turn. The count is audit signal; the bytes are
@@ -26,7 +21,7 @@ class WorkstationAgentRequestLog(BaseModel):
     would dwarf everything else in the table."""
 
     content: str
-    """What the user asked, truncated to [`MAX_RECORDED_PROMPT_CHARS`]."""
+    """What the user asked, truncated to 8000 characters."""
 
     content_truncated: bool
 
@@ -47,5 +42,5 @@ class WorkstationAgentRequestLog(BaseModel):
     """`providerID/modelID` the turn was sent to."""
 
     session_id: str | None = None
-    """opencode session the turn belongs to. `None` for a request that is not
+    """opencode session the turn belongs to. Absent for a request that is not
     session-scoped."""

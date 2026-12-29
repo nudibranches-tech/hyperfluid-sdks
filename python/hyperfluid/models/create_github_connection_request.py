@@ -15,10 +15,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class CreateGithubConnectionRequest(BaseModel):
-    """Request body for creating a `GithubConnection`.
-
-    Not `Serialize` for the same reason as [`GithubConnectionCredentialDto`]:
-    it carries one."""
+    """Request body for creating a `GithubConnection`."""
 
     credential: GithubConnectionCredentialDto | GithubConnectionCredentialDtoParam
 

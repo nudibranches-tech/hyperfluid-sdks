@@ -15,12 +15,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class PortForwardLog(BaseModel):
-    """Audit payload for one row of a port-forward session (ADR-0062). The actor
-    is the enclosing request's `oauth_id` (the caller's Keycloak subject).
-
-    The bytes relayed are never captured, only counted. `invocation_id` and
-    `user_agent` come from the client and are untrusted: grouping and display
-    only."""
+    """Audit payload for one row of a port-forward session. The actor is the enclosing
+    request's `oauth_id`."""
 
     container_port: int
 
@@ -56,7 +52,7 @@ class PortForwardLog(BaseModel):
     bytes_to_guest: int | None = None
 
     client_id: str | None = None
-    """The service account's Keycloak client id, for a service account."""
+    """The service account's client id, for a service account."""
 
     duration_seconds: int | None = None
     """`active` (so far) and `closed`."""

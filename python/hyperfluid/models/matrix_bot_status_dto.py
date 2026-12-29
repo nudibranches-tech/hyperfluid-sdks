@@ -14,7 +14,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class MatrixBotStatusDto(BaseModel):
-    """What the operator reports about the bot's notifier, read live from its custom resource."""
+    """What the platform reports about the bot's notifier, read live from its custom resource."""
 
     phase: MatrixBotPhase
 

@@ -23,9 +23,7 @@ class EnvironmentMapNode(BaseModel):
     kind: ServiceLinkKind
 
     name: str
-    """The resource's slug (matches the operator's pod selector)."""
+    """The resource's slug (matches the platform's pod selector)."""
 
     id: UUID | None = None
-    """The resource's console id, so the UI can deep-link to its detail page.
-    `null` for a workstation the caller does not own: its name is public to
-    the environment (the link's own name carries it), the page is not."""
+    """The resource's console id, so the UI can deep-link to its detail page."""

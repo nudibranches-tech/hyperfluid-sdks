@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class ChangeKind(StrEnum):
-    """What a Change does (ADR-0060 D13.1): it sorts the release notes and the board; the gates are the
+    """What a Change does: it sorts the release notes and the board; the gates are the
     same for every kind."""
 
     FEATURE = "feature"

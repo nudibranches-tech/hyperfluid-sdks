@@ -56,10 +56,10 @@ class AsyncDevWorkstationsSkillRegistriesSkills(ApiBaseAsync):
         max_retries: int | None = None,
     ) -> SkillResponse:
         """Add a skill to a harbor registry. The body is markdown **without** front
-        matter — the operator composes it when rendering the file into the pod.
+        matter — the platform composes it when rendering the file into the pod.
 
         :param content: Markdown body, without YAML front matter.
-        :param description: One-line summary. The operator puts it in the rendered front matter, so it is what an agent reads when deciding whether to load the skill.
+        :param description: One-line summary. The platform puts it in the rendered front matter, so it is what an agent reads when deciding whether to load the skill.
         :param files: Supporting files created with the skill. Defaults to none.
         :param name: Slug, same rules as a registry name."""
         response = await self._request(
@@ -107,8 +107,7 @@ class AsyncDevWorkstationsSkillRegistriesSkills(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """Delete a skill. The registry's revision is bumped and the CR re-applied, so
-        the skill stops reaching attached pods on the operator's next pass."""
+        """Delete a skill."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -224,10 +223,10 @@ class DevWorkstationsSkillRegistriesSkills(ApiBaseSync):
         max_retries: int | None = None,
     ) -> SkillResponse:
         """Add a skill to a harbor registry. The body is markdown **without** front
-        matter — the operator composes it when rendering the file into the pod.
+        matter — the platform composes it when rendering the file into the pod.
 
         :param content: Markdown body, without YAML front matter.
-        :param description: One-line summary. The operator puts it in the rendered front matter, so it is what an agent reads when deciding whether to load the skill.
+        :param description: One-line summary. The platform puts it in the rendered front matter, so it is what an agent reads when deciding whether to load the skill.
         :param files: Supporting files created with the skill. Defaults to none.
         :param name: Slug, same rules as a registry name."""
         response = self._request(
@@ -275,8 +274,7 @@ class DevWorkstationsSkillRegistriesSkills(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """Delete a skill. The registry's revision is bumped and the CR re-applied, so
-        the skill stops reaching attached pods on the operator's next pass."""
+        """Delete a skill."""
         self._request(
             ApiRequest(
                 method="delete",

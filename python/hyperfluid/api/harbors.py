@@ -120,11 +120,11 @@ class AsyncHarbors(ApiBaseAsync):
 
         :param bucket_name: Name of the HFBucket to create/reuse for the Iceberg warehouse (only used when `seed_demo_catalog = true`). Defaults to the environment's own `"<environment slug>-demo-iceberg"`, under the organization prefix on an `s3` zone.
         :param catalog_name: Name of the Iceberg catalog to create (only used when `seed_demo_catalog = true`). Defaults to `"demo_iceberg"`.
-        :param expose_to_internet: Whether the operator publishes an internet-facing Ingress in front of the new cluster's Trino coordinator.  Absent (the default) leaves `spec.config.expose_to_internet` out of the DataDock CR entirely, so the operator resolves the platform default — exposed — at reconcile time and the resolved value is never frozen into the spec (CLAUDE.md). `false` creates the cluster private: Trino is reachable in-cluster only (Bifrost, Petite Requête, pipelines), with no public route ever published, which is why this belongs on the create call rather than a follow-up `PUT .../internet-exposure` that would race the first reconcile. Flippable afterwards from that same endpoint.
+        :param expose_to_internet: Whether the new cluster's Trino endpoint is reachable from the internet. Absent takes the platform default (exposed); `false` creates it private.
         :param name: Display name for the Trino cluster.
         :param seed_demo_catalog: When true, also creates a demo HFBucket and an Iceberg TrinoCatalog with medallion scaffold enabled. Both are idempotent (409 = already exists is treated as success). Defaults to false.
-        :param slug: K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock CRD name and as the `data_dock_ref` in the TrinoCatalog.
-        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's Trino volume sits on. Absent, the platform resolves the default when the cluster is reconciled and nothing is stored in the DataDock spec. `403` when the backend is not granted to the environment, `422` when it is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
+        :param slug: K8s-safe slug (lowercase alphanumeric + hyphens).
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's Trino volume sits on. Absent, the platform chooses the default. `403` when the backend is not granted to the environment, `422` when it is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
         :param worker_replicas: Number of Trino worker replicas. Clamped to ≥1. Defaults to 2."""
         response = await self._request(
             ApiRequest(
@@ -387,8 +387,7 @@ class AsyncHarbors(ApiBaseAsync):
     ) -> HarborNetworkIsolationResponse:
         """Switch a harbor between `lenient` and `strict` east-west isolation.
 
-        Writes `spec.networkIsolation` on the Harbor CR; the operator re-renders
-        the network policies of the harbor's workloads on its next reconcile."""
+        The network policies of the environment's workloads follow shortly after."""
         response = await self._request(
             ApiRequest(
                 method="put",
@@ -527,11 +526,11 @@ class Harbors(ApiBaseSync):
 
         :param bucket_name: Name of the HFBucket to create/reuse for the Iceberg warehouse (only used when `seed_demo_catalog = true`). Defaults to the environment's own `"<environment slug>-demo-iceberg"`, under the organization prefix on an `s3` zone.
         :param catalog_name: Name of the Iceberg catalog to create (only used when `seed_demo_catalog = true`). Defaults to `"demo_iceberg"`.
-        :param expose_to_internet: Whether the operator publishes an internet-facing Ingress in front of the new cluster's Trino coordinator.  Absent (the default) leaves `spec.config.expose_to_internet` out of the DataDock CR entirely, so the operator resolves the platform default — exposed — at reconcile time and the resolved value is never frozen into the spec (CLAUDE.md). `false` creates the cluster private: Trino is reachable in-cluster only (Bifrost, Petite Requête, pipelines), with no public route ever published, which is why this belongs on the create call rather than a follow-up `PUT .../internet-exposure` that would race the first reconcile. Flippable afterwards from that same endpoint.
+        :param expose_to_internet: Whether the new cluster's Trino endpoint is reachable from the internet. Absent takes the platform default (exposed); `false` creates it private.
         :param name: Display name for the Trino cluster.
         :param seed_demo_catalog: When true, also creates a demo HFBucket and an Iceberg TrinoCatalog with medallion scaffold enabled. Both are idempotent (409 = already exists is treated as success). Defaults to false.
-        :param slug: K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock CRD name and as the `data_dock_ref` in the TrinoCatalog.
-        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's Trino volume sits on. Absent, the platform resolves the default when the cluster is reconciled and nothing is stored in the DataDock spec. `403` when the backend is not granted to the environment, `422` when it is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
+        :param slug: K8s-safe slug (lowercase alphanumeric + hyphens).
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's Trino volume sits on. Absent, the platform chooses the default. `403` when the backend is not granted to the environment, `422` when it is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
         :param worker_replicas: Number of Trino worker replicas. Clamped to ≥1. Defaults to 2."""
         response = self._request(
             ApiRequest(
@@ -794,8 +793,7 @@ class Harbors(ApiBaseSync):
     ) -> HarborNetworkIsolationResponse:
         """Switch a harbor between `lenient` and `strict` east-west isolation.
 
-        Writes `spec.networkIsolation` on the Harbor CR; the operator re-renders
-        the network policies of the harbor's workloads on its next reconcile."""
+        The network policies of the environment's workloads follow shortly after."""
         response = self._request(
             ApiRequest(
                 method="put",

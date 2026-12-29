@@ -30,14 +30,14 @@ class WorkstationScmCredentialHealth(BaseModel):
     """`github` | `gitlab` | `forgejo`."""
 
     refresh_observed: bool
-    """The operator applied the last refresh request."""
+    """The platform applied the last refresh request."""
 
     remint_observed: bool
-    """The operator handled the last re-mint request (it may have failed: see
+    """The platform handled the last re-mint request (it may have failed: see
     `remint_error`)."""
 
     restart_observed: bool
-    """The operator recreated the pod for the last restart request."""
+    """The platform recreated the pod for the last restart request."""
 
     source: ScmCredentialSource
 

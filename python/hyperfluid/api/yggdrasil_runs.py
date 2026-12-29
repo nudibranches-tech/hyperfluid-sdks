@@ -173,7 +173,7 @@ class AsyncYggdrasilRuns(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> RunTranscriptView:
-        """What the Builder did in a run, as kept (UX revision 9.9 F3): its messages, the commands it ran
+        """What the Builder did in a run, as kept: its messages, the commands it ran
         with their output, the files it edited with their diff. Kept every 10 seconds while the run works and
         at its end, so it reads after the workstation is gone. Empty, with no `kept_at`, while nothing
         was kept. Answers with an `ETag`; a matching `If-None-Match` gets a 304."""
@@ -362,7 +362,7 @@ class YggdrasilRuns(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> RunTranscriptView:
-        """What the Builder did in a run, as kept (UX revision 9.9 F3): its messages, the commands it ran
+        """What the Builder did in a run, as kept: its messages, the commands it ran
         with their output, the files it edited with their diff. Kept every 10 seconds while the run works and
         at its end, so it reads after the workstation is gone. Empty, with no `kept_at`, while nothing
         was kept. Answers with an `ETag`; a matching `If-None-Match` gets a 304."""

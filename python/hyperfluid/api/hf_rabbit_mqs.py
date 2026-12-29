@@ -16,6 +16,7 @@ from ..models import (
     RabbitMqPlugin,
     RabbitMqPluginLiteral,
     ResourceRequirementsSpec,
+    WorkloadEgress,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -26,11 +27,13 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
+    serialize_query_params,
 )
 
 if t.TYPE_CHECKING:
     from ..models import (
         ResourceRequirementsSpecParam,
+        WorkloadEgressParam,
     )
 
 
@@ -47,13 +50,16 @@ class AsyncHfRabbitMqs(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[HfRabbitMqResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -66,6 +72,11 @@ class AsyncHfRabbitMqs(ApiBaseAsync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -85,6 +96,7 @@ class AsyncHfRabbitMqs(ApiBaseAsync):
         *,
         name: str,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         image: str | None | Unset = UNSET,
         plugins: t.Sequence[RabbitMqPlugin | RabbitMqPluginLiteral]
         | None
@@ -104,13 +116,13 @@ class AsyncHfRabbitMqs(ApiBaseAsync):
     ) -> HfRabbitMqResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs/crd`.
 
-        :param description: Optional description (DB-only).
-        :param image: RabbitMQ container image. Omit to track the platform default, which is resolved at reconcile time. Do NOT materialise it here, or the value is persisted into the CRD spec and frozen (see CLAUDE.md).
+        :param description: Optional description.
+        :param image: RabbitMQ container image. Omit to use the platform's image, and to follow it when it changes.
         :param name: Must be a valid RFC 1035 label: lowercase, starts with a letter, ends with a letter or digit, only letters/digits/hyphens in between.
         :param plugins: Optional plugins to enable, from the fixed allowlist.
-        :param replicas: Number of broker nodes: 1, 3 or 5. Omit to track the platform default, which is resolved at reconcile time (never materialised here).
+        :param replicas: Number of broker nodes: 1, 3 or 5. Omit to use the platform default, and to follow it when it changes.
         :param storage: Volume size per node, a whole Kubernetes quantity such as "20Gi". Omit to track the platform default.
-        :param tags: User-defined tags (DB-only)."""
+        :param tags: User-defined tags."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -126,6 +138,7 @@ class AsyncHfRabbitMqs(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateHfRabbitMqCrdRequestBody(
                         description=description,
+                        egress=egress,
                         image=image,
                         name=name,
                         plugins=plugins,
@@ -261,6 +274,7 @@ class AsyncHfRabbitMqs(ApiBaseAsync):
         rabbitmq_id: UUID,
         *,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         image: str | None | Unset = UNSET,
         plugins: t.Sequence[RabbitMqPlugin | RabbitMqPluginLiteral]
         | None
@@ -280,12 +294,12 @@ class AsyncHfRabbitMqs(ApiBaseAsync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/crd`.
 
-        :param description: Optional description (DB-only, not in CRD).
+        :param description: Optional description.
         :param image: RabbitMQ container image.
         :param plugins: Plugins to enable, from the fixed allowlist. Replaces the current list.
         :param replicas: Number of broker nodes: 1, 3 or 5. Can only grow: a RabbitMQ cluster cannot be scaled down, and a lower value is rejected with a 400.
         :param storage: Volume size per node (e.g. "20Gi"). Can only grow: a smaller value is rejected with a 400.
-        :param tags: User-defined tags (DB-only, not in CRD)."""
+        :param tags: User-defined tags."""
         await self._request(
             ApiRequest(
                 method="patch",
@@ -301,6 +315,7 @@ class AsyncHfRabbitMqs(ApiBaseAsync):
                 json_body=to_json_value(
                     PatchHfRabbitMqCrdRequestBody(
                         description=description,
+                        egress=egress,
                         image=image,
                         plugins=plugins,
                         replicas=replicas,
@@ -334,7 +349,7 @@ class AsyncHfRabbitMqs(ApiBaseAsync):
     ) -> None:
         """Rotate the broker's admin password.
 
-        The request is asynchronous: the operator changes the password on the
+        The request is asynchronous: the platform changes the password on the
         running broker, then updates the connection secrets in place. The broker
         stays available; clients holding the old password must reconnect with the
         new one."""
@@ -390,13 +405,16 @@ class HfRabbitMqs(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        slug: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[HfRabbitMqResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs`.
+
+        :param slug: Keep only the resource with this exact slug (case-sensitive). Absent: no slug filter."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -409,6 +427,11 @@ class HfRabbitMqs(ApiBaseSync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "slug": slug,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -428,6 +451,7 @@ class HfRabbitMqs(ApiBaseSync):
         *,
         name: str,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         image: str | None | Unset = UNSET,
         plugins: t.Sequence[RabbitMqPlugin | RabbitMqPluginLiteral]
         | None
@@ -447,13 +471,13 @@ class HfRabbitMqs(ApiBaseSync):
     ) -> HfRabbitMqResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs/crd`.
 
-        :param description: Optional description (DB-only).
-        :param image: RabbitMQ container image. Omit to track the platform default, which is resolved at reconcile time. Do NOT materialise it here, or the value is persisted into the CRD spec and frozen (see CLAUDE.md).
+        :param description: Optional description.
+        :param image: RabbitMQ container image. Omit to use the platform's image, and to follow it when it changes.
         :param name: Must be a valid RFC 1035 label: lowercase, starts with a letter, ends with a letter or digit, only letters/digits/hyphens in between.
         :param plugins: Optional plugins to enable, from the fixed allowlist.
-        :param replicas: Number of broker nodes: 1, 3 or 5. Omit to track the platform default, which is resolved at reconcile time (never materialised here).
+        :param replicas: Number of broker nodes: 1, 3 or 5. Omit to use the platform default, and to follow it when it changes.
         :param storage: Volume size per node, a whole Kubernetes quantity such as "20Gi". Omit to track the platform default.
-        :param tags: User-defined tags (DB-only)."""
+        :param tags: User-defined tags."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -469,6 +493,7 @@ class HfRabbitMqs(ApiBaseSync):
                 json_body=to_json_value(
                     CreateHfRabbitMqCrdRequestBody(
                         description=description,
+                        egress=egress,
                         image=image,
                         name=name,
                         plugins=plugins,
@@ -604,6 +629,7 @@ class HfRabbitMqs(ApiBaseSync):
         rabbitmq_id: UUID,
         *,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         image: str | None | Unset = UNSET,
         plugins: t.Sequence[RabbitMqPlugin | RabbitMqPluginLiteral]
         | None
@@ -623,12 +649,12 @@ class HfRabbitMqs(ApiBaseSync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/crd`.
 
-        :param description: Optional description (DB-only, not in CRD).
+        :param description: Optional description.
         :param image: RabbitMQ container image.
         :param plugins: Plugins to enable, from the fixed allowlist. Replaces the current list.
         :param replicas: Number of broker nodes: 1, 3 or 5. Can only grow: a RabbitMQ cluster cannot be scaled down, and a lower value is rejected with a 400.
         :param storage: Volume size per node (e.g. "20Gi"). Can only grow: a smaller value is rejected with a 400.
-        :param tags: User-defined tags (DB-only, not in CRD)."""
+        :param tags: User-defined tags."""
         self._request(
             ApiRequest(
                 method="patch",
@@ -644,6 +670,7 @@ class HfRabbitMqs(ApiBaseSync):
                 json_body=to_json_value(
                     PatchHfRabbitMqCrdRequestBody(
                         description=description,
+                        egress=egress,
                         image=image,
                         plugins=plugins,
                         replicas=replicas,
@@ -677,7 +704,7 @@ class HfRabbitMqs(ApiBaseSync):
     ) -> None:
         """Rotate the broker's admin password.
 
-        The request is asynchronous: the operator changes the password on the
+        The request is asynchronous: the platform changes the password on the
         running broker, then updates the connection secrets in place. The broker
         stays available; clients holding the old password must reconnect with the
         new one."""

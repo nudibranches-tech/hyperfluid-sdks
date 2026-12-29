@@ -128,7 +128,7 @@ class AsyncUserAttributes(ApiBaseAsync):
         All attributes must be in valid `namespace::value` format.
         Only organization owners can perform this operation.
 
-        :param attributes: List of attributes in `namespace::value` format. Example: `["region::occitanie", "department::sales"]`  Repeats are collapsed, so the limit applies to distinct attributes. The namespaces `role`, `email`, `email_domain` and `client_id` are reserved — the authorization bundles derive keys of those names from the principal's own identity and roles, so an attribute using one is refused."""
+        :param attributes: List of attributes in `namespace::value` format. Example: `["region::occitanie", "department::sales"]`"""
         await self._request(
             ApiRequest(
                 method="put",
@@ -361,7 +361,7 @@ class UserAttributes(ApiBaseSync):
         All attributes must be in valid `namespace::value` format.
         Only organization owners can perform this operation.
 
-        :param attributes: List of attributes in `namespace::value` format. Example: `["region::occitanie", "department::sales"]`  Repeats are collapsed, so the limit applies to distinct attributes. The namespaces `role`, `email`, `email_domain` and `client_id` are reserved — the authorization bundles derive keys of those names from the principal's own identity and roles, so an attribute using one is refused."""
+        :param attributes: List of attributes in `namespace::value` format. Example: `["region::occitanie", "department::sales"]`"""
         self._request(
             ApiRequest(
                 method="put",

@@ -12,6 +12,7 @@ if t.TYPE_CHECKING:
         HelmConversionEngine,
         HelmConversionEngineLiteral,
     )
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -24,6 +25,8 @@ class StartHelmConversionRunRequest(BaseModel):
     engine: HelmConversionEngine | HelmConversionEngineLiteral
 
     repository_id: UUID
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     ref: str | None | Unset = UNSET
     """What is converted, never what is pushed. Absent: the repository's
@@ -46,6 +49,8 @@ class StartHelmConversionRunRequestParam(
     _StartHelmConversionRunRequestParamRequired, total=False
 ):
     """The JSON of :class:`StartHelmConversionRunRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     ref: str | None
     """What is converted, never what is pushed. Absent: the repository's

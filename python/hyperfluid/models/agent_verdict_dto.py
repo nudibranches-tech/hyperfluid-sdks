@@ -37,7 +37,7 @@ class AgentVerdictDto(BaseModel):
     lifted_at: datetime | None = None
 
     lifted_by: str | None = None
-    """The Keycloak subject of the human who lifted it."""
+    """The identity subject of the human who lifted it."""
 
     lifted_by_name: str | None = None
     """The name of the human who lifted it, when it can be resolved."""

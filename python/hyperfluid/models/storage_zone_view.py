@@ -31,7 +31,7 @@ class StorageZoneView(BaseModel):
 
     granted: bool
     """Always `true`: this listing already excludes every zone the
-    organization's grant does not cover (ADR-0048 D4). Kept explicit so a
+    organization's grant does not cover. Kept explicit so a
     client never has to infer "granted" from list membership alone."""
 
     name: str
@@ -57,17 +57,15 @@ class StorageZoneView(BaseModel):
     enabled its per-organization endpoint is `external_endpoint`."""
 
     external_endpoint: str | None = None
-    """External S3 endpoint of the zone's OrgStorage, once provisioned. s0's
-    own external endpoint (ADR-0048 Amendment 1 / decommission PR 7,
-    decision 7, 2026-09-30: RGW no longer has one at all)."""
+    """External S3 endpoint of the zone's OrgStorage, once provisioned."""
 
     s3_name_prefix: str | None = None
     """The fixed prefix every bucket's S3 name gets on this zone, present only
-    when its driver is `s3` (ADR-0048 D6): the console always prepends it,
+    when its driver is `s3`: the console always prepends it,
     so the create form shows it as a non-editable part of the name instead
     of letting the tenant type a name the backend would refuse."""
 
     tier: str | None = None
     """The backend's free-form tier label (`standard`, `archive`, `nvme-hot`,
-    ...), presentation only (ADR-0048 decision 43). Absent when the backend
+    ...), presentation only. Absent when the backend
     declares none: no default is resolved, and no tier is shown."""

@@ -62,13 +62,12 @@ class S3GatewayDecisionLog(BaseModel):
     record `s3`, or absent from a gateway that predates the SFTP front."""
 
     requested_retention: dict[str, t.Any] | None = None
-    """The Object Lock state the request asked for (`mode`, `retain_until`,
-    `retain_days`, `legal_hold`), as s0 put it in the input: present on a
-    retention or legal-hold request and on a write carrying the inline
-    lock headers, so the record names the hold or the period."""
+    """The Object Lock state the request asked for (`mode`, `retain_until`, `retain_days`,
+    `legal_hold`): present on a retention or legal-hold request and on a write carrying the
+    inline lock headers."""
 
     session_id: str | None = None
-    """`gateway.session.session_id`: joins the decision to its [`SftpSessionEventLog`] rows."""
+    """`gateway.session.session_id`: joins the decision to its `SftpSessionEventLog` rows."""
 
     sftp_op: str | None = None
     """`gateway.session.sftp_op`: the SFTP request (`OPEN`, `RENAME`…)."""

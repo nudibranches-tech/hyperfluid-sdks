@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class FileMountResponse(BaseModel):
-    """A single file-mount entry returned as part of the CRD GET response."""
+    """A file mounted in the app's container."""
 
     mount_path: str
     """Absolute filesystem path inside the container."""
@@ -20,5 +20,5 @@ class FileMountResponse(BaseModel):
     source: FileMountSourceResponse
 
     mode: str | None = None
-    """Octal file mode, e.g. `"0644"`. `None` means the platform default will
+    """Octal file mode, e.g. `"0644"`. Absent means the platform default will
     be used (`0644` for inline, `0400` for secret-backed)."""

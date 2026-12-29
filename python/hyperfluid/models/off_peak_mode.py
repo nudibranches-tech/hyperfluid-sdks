@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class OffPeakMode(StrEnum):
-    """How a pipeline relates to the platform's off-peak windows (ADR-0084 D17)."""
+    """How a pipeline relates to the platform's off-peak windows."""
 
     ONLY = "only"
 

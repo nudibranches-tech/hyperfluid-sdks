@@ -31,5 +31,10 @@ class MessagePartFileVariant(BaseModel):
     id: str | None = None
     """opencode part id (`prt_...`); also the `{pid}` of the content endpoint."""
 
+    path: str | None = None
+    """Where the console wrote the file in the sandbox, for a file the
+    turn's model could not read natively. Its content is then served
+    from the sandbox while it runs."""
+
     size: int | None = None
     """Decoded size in bytes, when the content is embedded."""

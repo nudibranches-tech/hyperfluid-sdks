@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class PlacementSource(StrEnum):
-    """The level of the D5 chain that chose the group."""
+    """What chose the group: the workload's own spec, or one of the defaults."""
 
     EXPLICIT = "Explicit"
     HARBOR_DEFAULT = "HarborDefault"

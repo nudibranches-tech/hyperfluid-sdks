@@ -200,7 +200,7 @@ class AsyncVolumeBackups(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> VolumeBackupResponse:
-        """Back up a volume now. `202`: the operator takes the point; poll it until it is no longer
+        """Back up a volume now. `202`: the platform takes the point; poll it until it is no longer
         `in_flight`. `409` while a point of the volume is in flight or the volume is not backed up.
         A workstation's volume needs its owner, or `volume_backup:manage_workspaces` (audited).
 
@@ -341,7 +341,7 @@ class AsyncVolumeBackups(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> VolumeRestoreResponse:
-        """Restores a restore point. `202`: the operator does the work; poll the restore until it is
+        """Restores a restore point. `202`: the platform does the work; poll the restore until it is
         no longer `in_flight`.
 
         `InPlace` replaces the volume of the stopped app the point was taken from (`409` while it
@@ -451,7 +451,7 @@ class AsyncVolumeBackups(ApiBaseAsync):
     ) -> None:
         """Releases the hold of a failed restore: "start with an empty volume". Only a restore that
         failed after the old volume was deleted, and kept the volume held, can be released (`409`
-        otherwise); the operator then lets the app create the volume empty. The release is audited."""
+        otherwise); the platform then lets the app create the volume empty. The release is audited."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -674,7 +674,7 @@ class VolumeBackups(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> VolumeBackupResponse:
-        """Back up a volume now. `202`: the operator takes the point; poll it until it is no longer
+        """Back up a volume now. `202`: the platform takes the point; poll it until it is no longer
         `in_flight`. `409` while a point of the volume is in flight or the volume is not backed up.
         A workstation's volume needs its owner, or `volume_backup:manage_workspaces` (audited).
 
@@ -815,7 +815,7 @@ class VolumeBackups(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> VolumeRestoreResponse:
-        """Restores a restore point. `202`: the operator does the work; poll the restore until it is
+        """Restores a restore point. `202`: the platform does the work; poll the restore until it is
         no longer `in_flight`.
 
         `InPlace` replaces the volume of the stopped app the point was taken from (`409` while it
@@ -925,7 +925,7 @@ class VolumeBackups(ApiBaseSync):
     ) -> None:
         """Releases the hold of a failed restore: "start with an empty volume". Only a restore that
         failed after the old volume was deleted, and kept the volume held, can be released (`409`
-        otherwise); the operator then lets the app create the volume empty. The release is audited."""
+        otherwise); the platform then lets the app create the volume empty. The release is audited."""
         self._request(
             ApiRequest(
                 method="delete",

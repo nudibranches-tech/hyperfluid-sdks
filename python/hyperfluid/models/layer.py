@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class Layer(StrEnum):
-    """What an approval covers (ADR-0060 D7): the Spec layers bind to the hash of the items a Change
+    """What an approval covers: the Spec layers bind to the hash of the items a Change
     touches in a node, `code` to the commit, `plan` to the Plan's hash."""
 
     FUNCTIONAL = "functional"

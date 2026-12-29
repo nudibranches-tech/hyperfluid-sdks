@@ -16,6 +16,6 @@ class GpuResourcesResponse(BaseModel):
     """Cluster GPU inventory + allocation for the AI Gateway Resources tab."""
 
     nodes: list[GpuNodeView]
-    """Per-node inventory + allocation, one entry per `GpuNode` CR."""
+    """Inventory and allocation, one entry per GPU node."""
 
     summary: GpuFleetSummary

@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class ProposedObjectType(BaseModel):
-    """One proposed [`ObjectType`], ungrounded (no `id`/`organization_id` — those
+    """One proposed `ObjectType`, ungrounded (no `id`/`organization_id` — those
     only exist once `apply_proposal` persists it)."""
 
     api_name: str

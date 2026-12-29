@@ -16,7 +16,7 @@ class DevWorkstationTranscriptEntry(BaseModel):
     server flattening them into strings first."""
 
     actor: UUID
-    """Keycloak subject of the person who did this."""
+    """Identity subject of the person who did this."""
 
     event: dict[str, t.Any]
 

@@ -13,11 +13,11 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class IdentityProvider(BaseModel):
-    """A brokered identity provider as returned to API callers. The client secret
-    is deliberately absent — it is write-only and lives only in Keycloak."""
+    """A brokered identity provider as returned to API callers. The client secret is write-only and
+    never returned."""
 
     alias: str
-    """Stable identifier and Keycloak alias (e.g. `github`)."""
+    """Stable identifier of the provider (e.g. `github`)."""
 
     display_name: str
 

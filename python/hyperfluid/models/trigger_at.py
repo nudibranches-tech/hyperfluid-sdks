@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class TriggerAt(StrEnum):
-    """When a manual run of a pipeline starts (ADR-0084 D17)."""
+    """When a manual run of a pipeline starts."""
 
     NOW = "now"
     OFFPEAK = "offpeak"

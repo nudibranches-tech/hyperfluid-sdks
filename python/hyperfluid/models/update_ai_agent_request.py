@@ -20,6 +20,7 @@ if t.TYPE_CHECKING:
     )
     from .ai_agent_inference_dto import AiAgentInferenceDto, AiAgentInferenceDtoParam
     from .ai_agent_mail_dto import AiAgentMailDto, AiAgentMailDtoParam
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -30,7 +31,7 @@ class UpdateAiAgentRequest(BaseModel):
     allow_platform_tools: bool | None | Unset = UNSET
     """Let the chat channels (Matrix, Slack, Discord) drive this agent although its
     tools include general `hfctl` (or every tool), i.e. the organization's
-    service account (ADR-0058 §3). `false` removes the override; a channel that
+    service account. `false` removes the override; a channel that
     needs it is then refused."""
 
     budgets: AiAgentBudgetsDto | AiAgentBudgetsDtoParam | None | Unset = UNSET
@@ -51,6 +52,8 @@ class UpdateAiAgentRequest(BaseModel):
 
     detach_service_account: bool | None | Unset = UNSET
     """True detaches the current service account."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     inference: AiAgentInferenceDto | AiAgentInferenceDtoParam | None | Unset = UNSET
 
@@ -84,7 +87,7 @@ class UpdateAiAgentRequestParam(t.TypedDict, total=False):
     allow_platform_tools: bool | None
     """Let the chat channels (Matrix, Slack, Discord) drive this agent although its
     tools include general `hfctl` (or every tool), i.e. the organization's
-    service account (ADR-0058 §3). `false` removes the override; a channel that
+    service account. `false` removes the override; a channel that
     needs it is then refused."""
 
     budgets: AiAgentBudgetsDto | AiAgentBudgetsDtoParam | None
@@ -101,6 +104,8 @@ class UpdateAiAgentRequestParam(t.TypedDict, total=False):
 
     detach_service_account: bool | None
     """True detaches the current service account."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     inference: AiAgentInferenceDto | AiAgentInferenceDtoParam | None
 

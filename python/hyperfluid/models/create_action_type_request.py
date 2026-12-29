@@ -22,7 +22,7 @@ class CreateActionTypeRequest(BaseModel):
     object_type_id: UUID
 
     operation: str
-    """One of [`ACTION_OPERATIONS`] (validated by the service)."""
+    """`create`, `modify` or `delete`."""
 
     description: str | None | Unset = UNSET
 
@@ -37,7 +37,7 @@ class _CreateActionTypeRequestParamRequired(t.TypedDict):
     object_type_id: UUID
 
     operation: str
-    """One of [`ACTION_OPERATIONS`] (validated by the service)."""
+    """`create`, `modify` or `delete`."""
 
 
 class CreateActionTypeRequestParam(_CreateActionTypeRequestParamRequired, total=False):

@@ -97,7 +97,7 @@ class AsyncOrgStorage(ApiBaseAsync):
 
         :param default_per_bucket_quota_gb: New default per-bucket quota in GB. Applied to *new* buckets.
         :param freeze_writes: Org-wide kill switch. `true` denies all mutating S3 ops across the org until flipped back. Reads stay unaffected.
-        :param rgw_instances: RGW gateway replicas.
+        :param rgw_instances: Object storage gateway replicas.
         :param storage_quota_gb: Org-wide soft cap in GB. Advisory; sum-of-tenant quotas should fit."""
         response = await self._request(
             ApiRequest(
@@ -246,7 +246,7 @@ class OrgStorage(ApiBaseSync):
 
         :param default_per_bucket_quota_gb: New default per-bucket quota in GB. Applied to *new* buckets.
         :param freeze_writes: Org-wide kill switch. `true` denies all mutating S3 ops across the org until flipped back. Reads stay unaffected.
-        :param rgw_instances: RGW gateway replicas.
+        :param rgw_instances: Object storage gateway replicas.
         :param storage_quota_gb: Org-wide soft cap in GB. Advisory; sum-of-tenant quotas should fit."""
         response = self._request(
             ApiRequest(

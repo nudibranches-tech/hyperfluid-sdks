@@ -30,6 +30,6 @@ class IcebergHealthScan(BaseModel):
     error: str | None = None
 
     tables_total: int | None = None
-    """`None` until the sweep has finished listing the catalog."""
+    """Absent until the sweep has finished listing the catalog."""
 
     triggered_by: UUID | None = None

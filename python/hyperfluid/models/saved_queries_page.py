@@ -12,10 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class SavedQueriesPage(BaseModel):
-    """One page of `GET /api/v1/tiny-query/queries`.
-
-    Shape mirrors `PipelinesPage` (`data`/`total`/`page`/`limit`) — same
-    pagination contract, different resource."""
+    """One page of `GET /api/v1/tiny-query/queries`."""
 
     data: list[SavedQuery]
 

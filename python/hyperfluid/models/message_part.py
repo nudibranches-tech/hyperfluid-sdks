@@ -4,9 +4,11 @@ from __future__ import annotations
 import typing as t
 
 from ..serialization import Discriminator, UnknownVariant
+from .message_part_command_report_variant import MessagePartCommandReportVariant
 from .message_part_file_variant import MessagePartFileVariant
 from .message_part_patch_variant import MessagePartPatchVariant
 from .message_part_reasoning_variant import MessagePartReasoningVariant
+from .message_part_subagent_report_variant import MessagePartSubagentReportVariant
 from .message_part_text_variant import MessagePartTextVariant
 from .message_part_tool_variant import MessagePartToolVariant
 
@@ -14,6 +16,8 @@ MessagePart: t.TypeAlias = t.Annotated[
     MessagePartTextVariant
     | MessagePartReasoningVariant
     | MessagePartToolVariant
+    | MessagePartSubagentReportVariant
+    | MessagePartCommandReportVariant
     | MessagePartPatchVariant
     | MessagePartFileVariant
     | UnknownVariant,
@@ -23,6 +27,8 @@ MessagePart: t.TypeAlias = t.Annotated[
             "text": MessagePartTextVariant,
             "reasoning": MessagePartReasoningVariant,
             "tool": MessagePartToolVariant,
+            "subagent_report": MessagePartSubagentReportVariant,
+            "command_report": MessagePartCommandReportVariant,
             "patch": MessagePartPatchVariant,
             "file": MessagePartFileVariant,
         },

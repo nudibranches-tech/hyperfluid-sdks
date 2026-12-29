@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class PartStatus(StrEnum):
-    """What one part of a logs answer holds (ADR-0064 §4.1)."""
+    """What one part of a logs answer holds."""
 
     OK = "ok"
     SKIPPED = "skipped"

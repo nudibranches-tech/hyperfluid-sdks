@@ -9,7 +9,7 @@ from ..serialization import UNSET, BaseModel, Unset
 
 @dataclasses.dataclass(kw_only=True)
 class PartitionInput(BaseModel):
-    """A compute partition (one Slinky NodeSet + Slurm partition)."""
+    """A compute partition: a set of nodes and its Slurm partition."""
 
     name: str
     """Partition name (DNS-1123 label, unique within the dock)."""

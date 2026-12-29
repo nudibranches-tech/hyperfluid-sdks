@@ -18,7 +18,7 @@ class ProductStyle(BaseModel):
     """`theme.css` is on `main` and is no published version (edited, or its header forged)."""
 
     applied: int | None = None
-    """The version whose `theme.css` is on `main`, byte for byte (D5)."""
+    """The version whose `theme.css` is on `main`, byte for byte."""
 
     latest: int | None = None
     """The newest published version."""

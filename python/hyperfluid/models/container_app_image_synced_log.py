@@ -32,4 +32,4 @@ class ContainerAppImageSyncedLog(BaseModel):
     """Branch, or the tag the pattern selected."""
 
     previous_image: str | None = None
-    """Image reference that ran before, `None` for the first sync."""
+    """Image reference that ran before, absent for the first sync."""

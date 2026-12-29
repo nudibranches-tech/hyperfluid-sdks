@@ -481,11 +481,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
         trust boundary as the SQL editor and `execute_query_handler`). Unlike the
         dashboards copilot, the result is not restricted to SELECT — Tiny Query is
         a general SQL IDE — and it lands in the editor as a draft; running it is
-        still a separate, explicit action. One repair round if the generated SQL
-        fails schema validation (`TinyQueryService::validate_sql`, a
-        non-executing `EXPLAIN (TYPE VALIDATE)`), so a hallucinated table/column
-        name is corrected — or clearly still wrong — before the caller sees it,
-        rather than silently returned.
+        still a separate, explicit action.
 
         :param data_dock_id: Data Dock whose schema grounds the generation.
         :param model: Model override; defaults to the platform's generation model.
@@ -522,6 +518,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
         sql: str,
         limit: int | None | Unset = UNSET,
         query_id: UUID | None | Unset = UNSET,
+        read_only: bool | None = None,
         timeout_seconds: int | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -531,11 +528,11 @@ class AsyncPetiteRequete(ApiBaseAsync):
     ) -> QueryResult:
         """Run a query and wait for its result
 
-        The request stays silent for the whole run, so a gateway idle timeout
-        (300 s on Cilium) cuts off a longer one: start those with
-        `POST /api/v1/tiny-query/runs` and poll instead.
+        The answer comes only when the query ends, so a gateway may cut a query longer than 300 s: start
+        those with `POST /api/v1/tiny-query/runs` and poll instead.
 
         :param query_id: Id for the run's history entry, chosen by the caller so it can cancel the run while it executes. Generated server-side when absent.
+        :param read_only: Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`, `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then.
         :param timeout_seconds: Seconds before the statement is cancelled. Must sit inside the range `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted, the server default applies."""
         response = await self._request(
             ApiRequest(
@@ -546,6 +543,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
                         data_dock_id=data_dock_id,
                         limit=limit,
                         query_id=query_id,
+                        read_only=read_only,
                         sql=sql,
                         timeout_seconds=timeout_seconds,
                     ),
@@ -739,9 +737,9 @@ class AsyncPetiteRequete(ApiBaseAsync):
         """`PUT /api/v1/tiny-query/queries/{query_id}`.
 
         :param alert_on_failure: Omitted leaves the alert choice unchanged.
-        :param schedule: Absent = keep the current schedule; `null` = unschedule the query; a string = replace the cron.  This is a double option on purpose. With a plain `Option<String>` serde folds "absent" and "explicit null" together, and the repository's `.or(current)` fallback then writes the old cron back — which left no request at all that could stop a scheduled query.
+        :param schedule: Absent = keep the current schedule; `null` = unschedule the query; a string = replace the cron.
         :param service_account_id: Absent = keep the current account; a value = reassign the schedule to it. Deliberately *not* a double option: there is no request that detaches an account while leaving the schedule active, because that would be a schedule nothing can authorize. Clearing the `schedule` clears this alongside it.
-        :param suspended: Omitted leaves suspended state unchanged. `Some(false)` (an explicit resume) with no schedule text change also recomputes `next_run_at` fresh from now, rather than firing immediately on a stale, long-past value."""
+        :param suspended: Omitted leaves suspended state unchanged. `false` (an explicit resume) with no schedule text change also recomputes `next_run_at` fresh from now, rather than firing immediately on a stale, long-past value."""
         response = await self._request(
             ApiRequest(
                 method="put",
@@ -895,6 +893,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
         sql: str,
         limit: int | None | Unset = UNSET,
         query_id: UUID | None | Unset = UNSET,
+        read_only: bool | None = None,
         timeout_seconds: int | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -908,6 +907,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
         for its outcome. Takes the same body as `POST /api/v1/tiny-query/execute`.
 
         :param query_id: Id for the run's history entry, chosen by the caller so it can cancel the run while it executes. Generated server-side when absent.
+        :param read_only: Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`, `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then.
         :param timeout_seconds: Seconds before the statement is cancelled. Must sit inside the range `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted, the server default applies."""
         response = await self._request(
             ApiRequest(
@@ -918,6 +918,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
                         data_dock_id=data_dock_id,
                         limit=limit,
                         query_id=query_id,
+                        read_only=read_only,
                         sql=sql,
                         timeout_seconds=timeout_seconds,
                     ),
@@ -992,7 +993,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
     ) -> TrinoMetadata:
         """`GET /api/v1/tiny-query/schema/{data_dock_id}`.
 
-        :param refresh: Re-introspect the cluster instead of serving the cached schema.  This is what the schema browser's refresh button sends. Absent or `false` is the normal path and answers from cache while it is warm."""
+        :param refresh: Re-introspect the cluster instead of serving the cached schema."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -1499,11 +1500,7 @@ class PetiteRequete(ApiBaseSync):
         trust boundary as the SQL editor and `execute_query_handler`). Unlike the
         dashboards copilot, the result is not restricted to SELECT — Tiny Query is
         a general SQL IDE — and it lands in the editor as a draft; running it is
-        still a separate, explicit action. One repair round if the generated SQL
-        fails schema validation (`TinyQueryService::validate_sql`, a
-        non-executing `EXPLAIN (TYPE VALIDATE)`), so a hallucinated table/column
-        name is corrected — or clearly still wrong — before the caller sees it,
-        rather than silently returned.
+        still a separate, explicit action.
 
         :param data_dock_id: Data Dock whose schema grounds the generation.
         :param model: Model override; defaults to the platform's generation model.
@@ -1540,6 +1537,7 @@ class PetiteRequete(ApiBaseSync):
         sql: str,
         limit: int | None | Unset = UNSET,
         query_id: UUID | None | Unset = UNSET,
+        read_only: bool | None = None,
         timeout_seconds: int | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -1549,11 +1547,11 @@ class PetiteRequete(ApiBaseSync):
     ) -> QueryResult:
         """Run a query and wait for its result
 
-        The request stays silent for the whole run, so a gateway idle timeout
-        (300 s on Cilium) cuts off a longer one: start those with
-        `POST /api/v1/tiny-query/runs` and poll instead.
+        The answer comes only when the query ends, so a gateway may cut a query longer than 300 s: start
+        those with `POST /api/v1/tiny-query/runs` and poll instead.
 
         :param query_id: Id for the run's history entry, chosen by the caller so it can cancel the run while it executes. Generated server-side when absent.
+        :param read_only: Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`, `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then.
         :param timeout_seconds: Seconds before the statement is cancelled. Must sit inside the range `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted, the server default applies."""
         response = self._request(
             ApiRequest(
@@ -1564,6 +1562,7 @@ class PetiteRequete(ApiBaseSync):
                         data_dock_id=data_dock_id,
                         limit=limit,
                         query_id=query_id,
+                        read_only=read_only,
                         sql=sql,
                         timeout_seconds=timeout_seconds,
                     ),
@@ -1757,9 +1756,9 @@ class PetiteRequete(ApiBaseSync):
         """`PUT /api/v1/tiny-query/queries/{query_id}`.
 
         :param alert_on_failure: Omitted leaves the alert choice unchanged.
-        :param schedule: Absent = keep the current schedule; `null` = unschedule the query; a string = replace the cron.  This is a double option on purpose. With a plain `Option<String>` serde folds "absent" and "explicit null" together, and the repository's `.or(current)` fallback then writes the old cron back — which left no request at all that could stop a scheduled query.
+        :param schedule: Absent = keep the current schedule; `null` = unschedule the query; a string = replace the cron.
         :param service_account_id: Absent = keep the current account; a value = reassign the schedule to it. Deliberately *not* a double option: there is no request that detaches an account while leaving the schedule active, because that would be a schedule nothing can authorize. Clearing the `schedule` clears this alongside it.
-        :param suspended: Omitted leaves suspended state unchanged. `Some(false)` (an explicit resume) with no schedule text change also recomputes `next_run_at` fresh from now, rather than firing immediately on a stale, long-past value."""
+        :param suspended: Omitted leaves suspended state unchanged. `false` (an explicit resume) with no schedule text change also recomputes `next_run_at` fresh from now, rather than firing immediately on a stale, long-past value."""
         response = self._request(
             ApiRequest(
                 method="put",
@@ -1913,6 +1912,7 @@ class PetiteRequete(ApiBaseSync):
         sql: str,
         limit: int | None | Unset = UNSET,
         query_id: UUID | None | Unset = UNSET,
+        read_only: bool | None = None,
         timeout_seconds: int | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -1926,6 +1926,7 @@ class PetiteRequete(ApiBaseSync):
         for its outcome. Takes the same body as `POST /api/v1/tiny-query/execute`.
 
         :param query_id: Id for the run's history entry, chosen by the caller so it can cancel the run while it executes. Generated server-side when absent.
+        :param read_only: Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`, `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then.
         :param timeout_seconds: Seconds before the statement is cancelled. Must sit inside the range `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted, the server default applies."""
         response = self._request(
             ApiRequest(
@@ -1936,6 +1937,7 @@ class PetiteRequete(ApiBaseSync):
                         data_dock_id=data_dock_id,
                         limit=limit,
                         query_id=query_id,
+                        read_only=read_only,
                         sql=sql,
                         timeout_seconds=timeout_seconds,
                     ),
@@ -2010,7 +2012,7 @@ class PetiteRequete(ApiBaseSync):
     ) -> TrinoMetadata:
         """`GET /api/v1/tiny-query/schema/{data_dock_id}`.
 
-        :param refresh: Re-introspect the cluster instead of serving the cached schema.  This is what the schema browser's refresh button sends. Absent or `false` is the normal path and answers from cache while it is warm."""
+        :param refresh: Re-introspect the cluster instead of serving the cached schema."""
         response = self._request(
             ApiRequest(
                 method="get",

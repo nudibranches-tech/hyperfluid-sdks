@@ -12,8 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class Screen(BaseModel):
-    """A page of the product with its states (`s<n>`, shown S-n). The fields after `actions` came with
-    ADR-0060 D14: each is skipped when empty, so a v1 Screen keeps its hash and its approvals."""
+    """A page of the product with its states (`s<n>`, shown S-n)."""
 
     id: str
 

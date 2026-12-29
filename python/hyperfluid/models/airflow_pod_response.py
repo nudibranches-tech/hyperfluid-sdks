@@ -33,5 +33,5 @@ class AirflowPodResponse(BaseModel):
 
     status_detail: str | None = None
     """Why a non-ready pod is unhealthy — `"<reason>: <message>"` (e.g.
-    `CrashLoopBackOff: back-off 5m0s restarting failed container…`). `None`
+    `CrashLoopBackOff: back-off 5m0s restarting failed container…`). Absent
     when ready."""

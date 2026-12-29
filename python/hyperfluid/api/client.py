@@ -59,6 +59,12 @@ if t.TYPE_CHECKING:
         AsyncAirflows,
         AsyncAirflowsWithRawResponse,
     )
+    from .alert_rule_templates import (
+        AlertRuleTemplates,
+        AlertRuleTemplatesWithRawResponse,
+        AsyncAlertRuleTemplates,
+        AsyncAlertRuleTemplatesWithRawResponse,
+    )
     from .alert_rules import (
         AlertRules,
         AlertRulesWithRawResponse,
@@ -281,12 +287,6 @@ if t.TYPE_CHECKING:
         DevWorkstationsAudit,
         DevWorkstationsAuditWithRawResponse,
     )
-    from .dev_workstations_egress_allowlists import (
-        AsyncDevWorkstationsEgressAllowlists,
-        AsyncDevWorkstationsEgressAllowlistsWithRawResponse,
-        DevWorkstationsEgressAllowlists,
-        DevWorkstationsEgressAllowlistsWithRawResponse,
-    )
     from .dev_workstations_egress_flows import (
         AsyncDevWorkstationsEgressFlows,
         AsyncDevWorkstationsEgressFlowsWithRawResponse,
@@ -359,6 +359,12 @@ if t.TYPE_CHECKING:
         DomainVerifications,
         DomainVerificationsWithRawResponse,
     )
+    from .egress import (
+        AsyncEgress,
+        AsyncEgressWithRawResponse,
+        Egress,
+        EgressWithRawResponse,
+    )
     from .faker_create_schema import (
         AsyncFakerCreateSchema,
         AsyncFakerCreateSchemaWithRawResponse,
@@ -430,6 +436,36 @@ if t.TYPE_CHECKING:
         AsyncFakerUpdateTableWithRawResponse,
         FakerUpdateTable,
         FakerUpdateTableWithRawResponse,
+    )
+    from .flink_artifacts import (
+        AsyncFlinkArtifacts,
+        AsyncFlinkArtifactsWithRawResponse,
+        FlinkArtifacts,
+        FlinkArtifactsWithRawResponse,
+    )
+    from .flink_deployments import (
+        AsyncFlinkDeployments,
+        AsyncFlinkDeploymentsWithRawResponse,
+        FlinkDeployments,
+        FlinkDeploymentsWithRawResponse,
+    )
+    from .flink_jobs import (
+        AsyncFlinkJobs,
+        AsyncFlinkJobsWithRawResponse,
+        FlinkJobs,
+        FlinkJobsWithRawResponse,
+    )
+    from .flink_savepoints import (
+        AsyncFlinkSavepoints,
+        AsyncFlinkSavepointsWithRawResponse,
+        FlinkSavepoints,
+        FlinkSavepointsWithRawResponse,
+    )
+    from .flink_sql import (
+        AsyncFlinkSql,
+        AsyncFlinkSqlWithRawResponse,
+        FlinkSql,
+        FlinkSqlWithRawResponse,
     )
     from .forgejo_runners import (
         AsyncForgejoRunners,
@@ -587,6 +623,42 @@ if t.TYPE_CHECKING:
         Inventory,
         InventoryWithRawResponse,
     )
+    from .kafka_accesses import (
+        AsyncKafkaAccesses,
+        AsyncKafkaAccessesWithRawResponse,
+        KafkaAccesses,
+        KafkaAccessesWithRawResponse,
+    )
+    from .kafka_clients import (
+        AsyncKafkaClients,
+        AsyncKafkaClientsWithRawResponse,
+        KafkaClients,
+        KafkaClientsWithRawResponse,
+    )
+    from .kafka_consumer_groups import (
+        AsyncKafkaConsumerGroups,
+        AsyncKafkaConsumerGroupsWithRawResponse,
+        KafkaConsumerGroups,
+        KafkaConsumerGroupsWithRawResponse,
+    )
+    from .kafka_messages import (
+        AsyncKafkaMessages,
+        AsyncKafkaMessagesWithRawResponse,
+        KafkaMessages,
+        KafkaMessagesWithRawResponse,
+    )
+    from .kafka_replication import (
+        AsyncKafkaReplication,
+        AsyncKafkaReplicationWithRawResponse,
+        KafkaReplication,
+        KafkaReplicationWithRawResponse,
+    )
+    from .kafka_schemas import (
+        AsyncKafkaSchemas,
+        AsyncKafkaSchemasWithRawResponse,
+        KafkaSchemas,
+        KafkaSchemasWithRawResponse,
+    )
     from .kafka_services import (
         AsyncKafkaServices,
         AsyncKafkaServicesWithRawResponse,
@@ -646,6 +718,12 @@ if t.TYPE_CHECKING:
         AsyncManagedPostgresqlBackupsWithRawResponse,
         ManagedPostgresqlBackups,
         ManagedPostgresqlBackupsWithRawResponse,
+    )
+    from .managed_postgresql_identity_login import (
+        AsyncManagedPostgresqlIdentityLogin,
+        AsyncManagedPostgresqlIdentityLoginWithRawResponse,
+        ManagedPostgresqlIdentityLogin,
+        ManagedPostgresqlIdentityLoginWithRawResponse,
     )
     from .managed_postgresql_imports import (
         AsyncManagedPostgresqlImports,
@@ -869,6 +947,12 @@ if t.TYPE_CHECKING:
         SharedModels,
         SharedModelsWithRawResponse,
     )
+    from .stream_connectors import (
+        AsyncStreamConnectors,
+        AsyncStreamConnectorsWithRawResponse,
+        StreamConnectors,
+        StreamConnectorsWithRawResponse,
+    )
     from .super_catalog_exposure_handlers import (
         AsyncSuperCatalogExposureHandlers,
         AsyncSuperCatalogExposureHandlersWithRawResponse,
@@ -923,6 +1007,12 @@ if t.TYPE_CHECKING:
         TableClassifications,
         TableClassificationsWithRawResponse,
     )
+    from .tags import (
+        AsyncTags,
+        AsyncTagsWithRawResponse,
+        Tags,
+        TagsWithRawResponse,
+    )
     from .terraform_registry import (
         AsyncTerraformRegistry,
         AsyncTerraformRegistryWithRawResponse,
@@ -934,6 +1024,12 @@ if t.TYPE_CHECKING:
         AsyncTokenUsageWithRawResponse,
         TokenUsage,
         TokenUsageWithRawResponse,
+    )
+    from .tool_servers import (
+        AsyncToolServers,
+        AsyncToolServersWithRawResponse,
+        ToolServers,
+        ToolServersWithRawResponse,
     )
     from .trino_connectors import (
         AsyncTrinoConnectors,
@@ -1224,6 +1320,13 @@ class Hyperfluid:
         return Airflows(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def alert_rule_templates(self) -> AlertRuleTemplates:
+        """The alert rule templates API."""
+        from .alert_rule_templates import AlertRuleTemplates
+
+        return AlertRuleTemplates(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def alert_rules(self) -> AlertRules:
         """The alert rules API."""
         from .alert_rules import AlertRules
@@ -1495,13 +1598,6 @@ class Hyperfluid:
         return DevWorkstationsAudit(self._cfg, self._httpx_client)
 
     @functools.cached_property
-    def dev_workstations_egress_allowlists(self) -> DevWorkstationsEgressAllowlists:
-        """The dev workstations egress allowlists API."""
-        from .dev_workstations_egress_allowlists import DevWorkstationsEgressAllowlists
-
-        return DevWorkstationsEgressAllowlists(self._cfg, self._httpx_client)
-
-    @functools.cached_property
     def dev_workstations_egress_flows(self) -> DevWorkstationsEgressFlows:
         """The dev workstations egress flows API."""
         from .dev_workstations_egress_flows import DevWorkstationsEgressFlows
@@ -1586,6 +1682,13 @@ class Hyperfluid:
         return DomainVerifications(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def egress(self) -> Egress:
+        """The egress API."""
+        from .egress import Egress
+
+        return Egress(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def faker_create_schema(self) -> FakerCreateSchema:
         """The faker create schema API."""
         from .faker_create_schema import FakerCreateSchema
@@ -1668,6 +1771,41 @@ class Hyperfluid:
         from .faker_update_table import FakerUpdateTable
 
         return FakerUpdateTable(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def flink_artifacts(self) -> FlinkArtifacts:
+        """The flink artifacts API."""
+        from .flink_artifacts import FlinkArtifacts
+
+        return FlinkArtifacts(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def flink_deployments(self) -> FlinkDeployments:
+        """The flink deployments API."""
+        from .flink_deployments import FlinkDeployments
+
+        return FlinkDeployments(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def flink_jobs(self) -> FlinkJobs:
+        """The flink jobs API."""
+        from .flink_jobs import FlinkJobs
+
+        return FlinkJobs(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def flink_savepoints(self) -> FlinkSavepoints:
+        """The flink savepoints API."""
+        from .flink_savepoints import FlinkSavepoints
+
+        return FlinkSavepoints(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def flink_sql(self) -> FlinkSql:
+        """The flink sql API."""
+        from .flink_sql import FlinkSql
+
+        return FlinkSql(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def forgejo_runners(self) -> ForgejoRunners:
@@ -1856,6 +1994,48 @@ class Hyperfluid:
         return Inventory(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def kafka_accesses(self) -> KafkaAccesses:
+        """The kafka accesses API."""
+        from .kafka_accesses import KafkaAccesses
+
+        return KafkaAccesses(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def kafka_clients(self) -> KafkaClients:
+        """The kafka clients API."""
+        from .kafka_clients import KafkaClients
+
+        return KafkaClients(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def kafka_consumer_groups(self) -> KafkaConsumerGroups:
+        """The kafka consumer groups API."""
+        from .kafka_consumer_groups import KafkaConsumerGroups
+
+        return KafkaConsumerGroups(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def kafka_messages(self) -> KafkaMessages:
+        """The kafka messages API."""
+        from .kafka_messages import KafkaMessages
+
+        return KafkaMessages(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def kafka_replication(self) -> KafkaReplication:
+        """The kafka replication API."""
+        from .kafka_replication import KafkaReplication
+
+        return KafkaReplication(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def kafka_schemas(self) -> KafkaSchemas:
+        """The kafka schemas API."""
+        from .kafka_schemas import KafkaSchemas
+
+        return KafkaSchemas(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def kafka_services(self) -> KafkaServices:
         """The kafka services API."""
         from .kafka_services import KafkaServices
@@ -1924,6 +2104,13 @@ class Hyperfluid:
         from .managed_postgresql_backups import ManagedPostgresqlBackups
 
         return ManagedPostgresqlBackups(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def managed_postgresql_identity_login(self) -> ManagedPostgresqlIdentityLogin:
+        """The managed postgresql identity login API."""
+        from .managed_postgresql_identity_login import ManagedPostgresqlIdentityLogin
+
+        return ManagedPostgresqlIdentityLogin(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def managed_postgresql_imports(self) -> ManagedPostgresqlImports:
@@ -2193,6 +2380,13 @@ class Hyperfluid:
         return SharedModels(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def stream_connectors(self) -> StreamConnectors:
+        """The stream connectors API."""
+        from .stream_connectors import StreamConnectors
+
+        return StreamConnectors(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def super_catalog_exposure_handlers(self) -> SuperCatalogExposureHandlers:
         """The super catalog exposure handlers API."""
         from .super_catalog_exposure_handlers import SuperCatalogExposureHandlers
@@ -2256,6 +2450,13 @@ class Hyperfluid:
         return TableClassifications(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def tags(self) -> Tags:
+        """The tags API."""
+        from .tags import Tags
+
+        return Tags(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def terraform_registry(self) -> TerraformRegistry:
         """The terraform registry API."""
         from .terraform_registry import TerraformRegistry
@@ -2268,6 +2469,13 @@ class Hyperfluid:
         from .token_usage import TokenUsage
 
         return TokenUsage(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def tool_servers(self) -> ToolServers:
+        """The tool servers API."""
+        from .tool_servers import ToolServers
+
+        return ToolServers(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def trino_connectors(self) -> TrinoConnectors:
@@ -2429,6 +2637,13 @@ class HyperfluidWithRawResponse:
         from .airflows import AirflowsWithRawResponse
 
         return AirflowsWithRawResponse(self._client.airflows)
+
+    @property
+    def alert_rule_templates(self) -> AlertRuleTemplatesWithRawResponse:
+        """The alert rule templates API."""
+        from .alert_rule_templates import AlertRuleTemplatesWithRawResponse
+
+        return AlertRuleTemplatesWithRawResponse(self._client.alert_rule_templates)
 
     @property
     def alert_rules(self) -> AlertRulesWithRawResponse:
@@ -2712,19 +2927,6 @@ class HyperfluidWithRawResponse:
         return DevWorkstationsAuditWithRawResponse(self._client.dev_workstations_audit)
 
     @property
-    def dev_workstations_egress_allowlists(
-        self,
-    ) -> DevWorkstationsEgressAllowlistsWithRawResponse:
-        """The dev workstations egress allowlists API."""
-        from .dev_workstations_egress_allowlists import (
-            DevWorkstationsEgressAllowlistsWithRawResponse,
-        )
-
-        return DevWorkstationsEgressAllowlistsWithRawResponse(
-            self._client.dev_workstations_egress_allowlists
-        )
-
-    @property
     def dev_workstations_egress_flows(
         self,
     ) -> DevWorkstationsEgressFlowsWithRawResponse:
@@ -2851,6 +3053,13 @@ class HyperfluidWithRawResponse:
         return DomainVerificationsWithRawResponse(self._client.domain_verifications)
 
     @property
+    def egress(self) -> EgressWithRawResponse:
+        """The egress API."""
+        from .egress import EgressWithRawResponse
+
+        return EgressWithRawResponse(self._client.egress)
+
+    @property
     def faker_create_schema(self) -> FakerCreateSchemaWithRawResponse:
         """The faker create schema API."""
         from .faker_create_schema import FakerCreateSchemaWithRawResponse
@@ -2943,6 +3152,41 @@ class HyperfluidWithRawResponse:
         from .faker_update_table import FakerUpdateTableWithRawResponse
 
         return FakerUpdateTableWithRawResponse(self._client.faker_update_table)
+
+    @property
+    def flink_artifacts(self) -> FlinkArtifactsWithRawResponse:
+        """The flink artifacts API."""
+        from .flink_artifacts import FlinkArtifactsWithRawResponse
+
+        return FlinkArtifactsWithRawResponse(self._client.flink_artifacts)
+
+    @property
+    def flink_deployments(self) -> FlinkDeploymentsWithRawResponse:
+        """The flink deployments API."""
+        from .flink_deployments import FlinkDeploymentsWithRawResponse
+
+        return FlinkDeploymentsWithRawResponse(self._client.flink_deployments)
+
+    @property
+    def flink_jobs(self) -> FlinkJobsWithRawResponse:
+        """The flink jobs API."""
+        from .flink_jobs import FlinkJobsWithRawResponse
+
+        return FlinkJobsWithRawResponse(self._client.flink_jobs)
+
+    @property
+    def flink_savepoints(self) -> FlinkSavepointsWithRawResponse:
+        """The flink savepoints API."""
+        from .flink_savepoints import FlinkSavepointsWithRawResponse
+
+        return FlinkSavepointsWithRawResponse(self._client.flink_savepoints)
+
+    @property
+    def flink_sql(self) -> FlinkSqlWithRawResponse:
+        """The flink sql API."""
+        from .flink_sql import FlinkSqlWithRawResponse
+
+        return FlinkSqlWithRawResponse(self._client.flink_sql)
 
     @property
     def forgejo_runners(self) -> ForgejoRunnersWithRawResponse:
@@ -3143,6 +3387,48 @@ class HyperfluidWithRawResponse:
         return InventoryWithRawResponse(self._client.inventory)
 
     @property
+    def kafka_accesses(self) -> KafkaAccessesWithRawResponse:
+        """The kafka accesses API."""
+        from .kafka_accesses import KafkaAccessesWithRawResponse
+
+        return KafkaAccessesWithRawResponse(self._client.kafka_accesses)
+
+    @property
+    def kafka_clients(self) -> KafkaClientsWithRawResponse:
+        """The kafka clients API."""
+        from .kafka_clients import KafkaClientsWithRawResponse
+
+        return KafkaClientsWithRawResponse(self._client.kafka_clients)
+
+    @property
+    def kafka_consumer_groups(self) -> KafkaConsumerGroupsWithRawResponse:
+        """The kafka consumer groups API."""
+        from .kafka_consumer_groups import KafkaConsumerGroupsWithRawResponse
+
+        return KafkaConsumerGroupsWithRawResponse(self._client.kafka_consumer_groups)
+
+    @property
+    def kafka_messages(self) -> KafkaMessagesWithRawResponse:
+        """The kafka messages API."""
+        from .kafka_messages import KafkaMessagesWithRawResponse
+
+        return KafkaMessagesWithRawResponse(self._client.kafka_messages)
+
+    @property
+    def kafka_replication(self) -> KafkaReplicationWithRawResponse:
+        """The kafka replication API."""
+        from .kafka_replication import KafkaReplicationWithRawResponse
+
+        return KafkaReplicationWithRawResponse(self._client.kafka_replication)
+
+    @property
+    def kafka_schemas(self) -> KafkaSchemasWithRawResponse:
+        """The kafka schemas API."""
+        from .kafka_schemas import KafkaSchemasWithRawResponse
+
+        return KafkaSchemasWithRawResponse(self._client.kafka_schemas)
+
+    @property
     def kafka_services(self) -> KafkaServicesWithRawResponse:
         """The kafka services API."""
         from .kafka_services import KafkaServicesWithRawResponse
@@ -3216,6 +3502,19 @@ class HyperfluidWithRawResponse:
 
         return ManagedPostgresqlBackupsWithRawResponse(
             self._client.managed_postgresql_backups
+        )
+
+    @property
+    def managed_postgresql_identity_login(
+        self,
+    ) -> ManagedPostgresqlIdentityLoginWithRawResponse:
+        """The managed postgresql identity login API."""
+        from .managed_postgresql_identity_login import (
+            ManagedPostgresqlIdentityLoginWithRawResponse,
+        )
+
+        return ManagedPostgresqlIdentityLoginWithRawResponse(
+            self._client.managed_postgresql_identity_login
         )
 
     @property
@@ -3492,6 +3791,13 @@ class HyperfluidWithRawResponse:
         return SharedModelsWithRawResponse(self._client.shared_models)
 
     @property
+    def stream_connectors(self) -> StreamConnectorsWithRawResponse:
+        """The stream connectors API."""
+        from .stream_connectors import StreamConnectorsWithRawResponse
+
+        return StreamConnectorsWithRawResponse(self._client.stream_connectors)
+
+    @property
     def super_catalog_exposure_handlers(
         self,
     ) -> SuperCatalogExposureHandlersWithRawResponse:
@@ -3581,6 +3887,13 @@ class HyperfluidWithRawResponse:
         return TableClassificationsWithRawResponse(self._client.table_classifications)
 
     @property
+    def tags(self) -> TagsWithRawResponse:
+        """The tags API."""
+        from .tags import TagsWithRawResponse
+
+        return TagsWithRawResponse(self._client.tags)
+
+    @property
     def terraform_registry(self) -> TerraformRegistryWithRawResponse:
         """The terraform registry API."""
         from .terraform_registry import TerraformRegistryWithRawResponse
@@ -3593,6 +3906,13 @@ class HyperfluidWithRawResponse:
         from .token_usage import TokenUsageWithRawResponse
 
         return TokenUsageWithRawResponse(self._client.token_usage)
+
+    @property
+    def tool_servers(self) -> ToolServersWithRawResponse:
+        """The tool servers API."""
+        from .tool_servers import ToolServersWithRawResponse
+
+        return ToolServersWithRawResponse(self._client.tool_servers)
 
     @property
     def trino_connectors(self) -> TrinoConnectorsWithRawResponse:
@@ -3856,6 +4176,13 @@ class AsyncHyperfluid:
         from .airflows import AsyncAirflows
 
         return AsyncAirflows(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def alert_rule_templates(self) -> AsyncAlertRuleTemplates:
+        """The alert rule templates API."""
+        from .alert_rule_templates import AsyncAlertRuleTemplates
+
+        return AsyncAlertRuleTemplates(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def alert_rules(self) -> AsyncAlertRules:
@@ -4129,17 +4456,6 @@ class AsyncHyperfluid:
         return AsyncDevWorkstationsAudit(self._cfg, self._httpx_client)
 
     @functools.cached_property
-    def dev_workstations_egress_allowlists(
-        self,
-    ) -> AsyncDevWorkstationsEgressAllowlists:
-        """The dev workstations egress allowlists API."""
-        from .dev_workstations_egress_allowlists import (
-            AsyncDevWorkstationsEgressAllowlists,
-        )
-
-        return AsyncDevWorkstationsEgressAllowlists(self._cfg, self._httpx_client)
-
-    @functools.cached_property
     def dev_workstations_egress_flows(self) -> AsyncDevWorkstationsEgressFlows:
         """The dev workstations egress flows API."""
         from .dev_workstations_egress_flows import AsyncDevWorkstationsEgressFlows
@@ -4226,6 +4542,13 @@ class AsyncHyperfluid:
         return AsyncDomainVerifications(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def egress(self) -> AsyncEgress:
+        """The egress API."""
+        from .egress import AsyncEgress
+
+        return AsyncEgress(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def faker_create_schema(self) -> AsyncFakerCreateSchema:
         """The faker create schema API."""
         from .faker_create_schema import AsyncFakerCreateSchema
@@ -4308,6 +4631,41 @@ class AsyncHyperfluid:
         from .faker_update_table import AsyncFakerUpdateTable
 
         return AsyncFakerUpdateTable(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def flink_artifacts(self) -> AsyncFlinkArtifacts:
+        """The flink artifacts API."""
+        from .flink_artifacts import AsyncFlinkArtifacts
+
+        return AsyncFlinkArtifacts(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def flink_deployments(self) -> AsyncFlinkDeployments:
+        """The flink deployments API."""
+        from .flink_deployments import AsyncFlinkDeployments
+
+        return AsyncFlinkDeployments(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def flink_jobs(self) -> AsyncFlinkJobs:
+        """The flink jobs API."""
+        from .flink_jobs import AsyncFlinkJobs
+
+        return AsyncFlinkJobs(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def flink_savepoints(self) -> AsyncFlinkSavepoints:
+        """The flink savepoints API."""
+        from .flink_savepoints import AsyncFlinkSavepoints
+
+        return AsyncFlinkSavepoints(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def flink_sql(self) -> AsyncFlinkSql:
+        """The flink sql API."""
+        from .flink_sql import AsyncFlinkSql
+
+        return AsyncFlinkSql(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def forgejo_runners(self) -> AsyncForgejoRunners:
@@ -4498,6 +4856,48 @@ class AsyncHyperfluid:
         return AsyncInventory(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def kafka_accesses(self) -> AsyncKafkaAccesses:
+        """The kafka accesses API."""
+        from .kafka_accesses import AsyncKafkaAccesses
+
+        return AsyncKafkaAccesses(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def kafka_clients(self) -> AsyncKafkaClients:
+        """The kafka clients API."""
+        from .kafka_clients import AsyncKafkaClients
+
+        return AsyncKafkaClients(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def kafka_consumer_groups(self) -> AsyncKafkaConsumerGroups:
+        """The kafka consumer groups API."""
+        from .kafka_consumer_groups import AsyncKafkaConsumerGroups
+
+        return AsyncKafkaConsumerGroups(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def kafka_messages(self) -> AsyncKafkaMessages:
+        """The kafka messages API."""
+        from .kafka_messages import AsyncKafkaMessages
+
+        return AsyncKafkaMessages(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def kafka_replication(self) -> AsyncKafkaReplication:
+        """The kafka replication API."""
+        from .kafka_replication import AsyncKafkaReplication
+
+        return AsyncKafkaReplication(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def kafka_schemas(self) -> AsyncKafkaSchemas:
+        """The kafka schemas API."""
+        from .kafka_schemas import AsyncKafkaSchemas
+
+        return AsyncKafkaSchemas(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def kafka_services(self) -> AsyncKafkaServices:
         """The kafka services API."""
         from .kafka_services import AsyncKafkaServices
@@ -4566,6 +4966,15 @@ class AsyncHyperfluid:
         from .managed_postgresql_backups import AsyncManagedPostgresqlBackups
 
         return AsyncManagedPostgresqlBackups(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def managed_postgresql_identity_login(self) -> AsyncManagedPostgresqlIdentityLogin:
+        """The managed postgresql identity login API."""
+        from .managed_postgresql_identity_login import (
+            AsyncManagedPostgresqlIdentityLogin,
+        )
+
+        return AsyncManagedPostgresqlIdentityLogin(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def managed_postgresql_imports(self) -> AsyncManagedPostgresqlImports:
@@ -4837,6 +5246,13 @@ class AsyncHyperfluid:
         return AsyncSharedModels(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def stream_connectors(self) -> AsyncStreamConnectors:
+        """The stream connectors API."""
+        from .stream_connectors import AsyncStreamConnectors
+
+        return AsyncStreamConnectors(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def super_catalog_exposure_handlers(self) -> AsyncSuperCatalogExposureHandlers:
         """The super catalog exposure handlers API."""
         from .super_catalog_exposure_handlers import AsyncSuperCatalogExposureHandlers
@@ -4900,6 +5316,13 @@ class AsyncHyperfluid:
         return AsyncTableClassifications(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def tags(self) -> AsyncTags:
+        """The tags API."""
+        from .tags import AsyncTags
+
+        return AsyncTags(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def terraform_registry(self) -> AsyncTerraformRegistry:
         """The terraform registry API."""
         from .terraform_registry import AsyncTerraformRegistry
@@ -4912,6 +5335,13 @@ class AsyncHyperfluid:
         from .token_usage import AsyncTokenUsage
 
         return AsyncTokenUsage(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def tool_servers(self) -> AsyncToolServers:
+        """The tool servers API."""
+        from .tool_servers import AsyncToolServers
+
+        return AsyncToolServers(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def trino_connectors(self) -> AsyncTrinoConnectors:
@@ -5073,6 +5503,13 @@ class AsyncHyperfluidWithRawResponse:
         from .airflows import AsyncAirflowsWithRawResponse
 
         return AsyncAirflowsWithRawResponse(self._client.airflows)
+
+    @property
+    def alert_rule_templates(self) -> AsyncAlertRuleTemplatesWithRawResponse:
+        """The alert rule templates API."""
+        from .alert_rule_templates import AsyncAlertRuleTemplatesWithRawResponse
+
+        return AsyncAlertRuleTemplatesWithRawResponse(self._client.alert_rule_templates)
 
     @property
     def alert_rules(self) -> AsyncAlertRulesWithRawResponse:
@@ -5364,19 +5801,6 @@ class AsyncHyperfluidWithRawResponse:
         )
 
     @property
-    def dev_workstations_egress_allowlists(
-        self,
-    ) -> AsyncDevWorkstationsEgressAllowlistsWithRawResponse:
-        """The dev workstations egress allowlists API."""
-        from .dev_workstations_egress_allowlists import (
-            AsyncDevWorkstationsEgressAllowlistsWithRawResponse,
-        )
-
-        return AsyncDevWorkstationsEgressAllowlistsWithRawResponse(
-            self._client.dev_workstations_egress_allowlists
-        )
-
-    @property
     def dev_workstations_egress_flows(
         self,
     ) -> AsyncDevWorkstationsEgressFlowsWithRawResponse:
@@ -5507,6 +5931,13 @@ class AsyncHyperfluidWithRawResponse:
         )
 
     @property
+    def egress(self) -> AsyncEgressWithRawResponse:
+        """The egress API."""
+        from .egress import AsyncEgressWithRawResponse
+
+        return AsyncEgressWithRawResponse(self._client.egress)
+
+    @property
     def faker_create_schema(self) -> AsyncFakerCreateSchemaWithRawResponse:
         """The faker create schema API."""
         from .faker_create_schema import AsyncFakerCreateSchemaWithRawResponse
@@ -5607,6 +6038,41 @@ class AsyncHyperfluidWithRawResponse:
         from .faker_update_table import AsyncFakerUpdateTableWithRawResponse
 
         return AsyncFakerUpdateTableWithRawResponse(self._client.faker_update_table)
+
+    @property
+    def flink_artifacts(self) -> AsyncFlinkArtifactsWithRawResponse:
+        """The flink artifacts API."""
+        from .flink_artifacts import AsyncFlinkArtifactsWithRawResponse
+
+        return AsyncFlinkArtifactsWithRawResponse(self._client.flink_artifacts)
+
+    @property
+    def flink_deployments(self) -> AsyncFlinkDeploymentsWithRawResponse:
+        """The flink deployments API."""
+        from .flink_deployments import AsyncFlinkDeploymentsWithRawResponse
+
+        return AsyncFlinkDeploymentsWithRawResponse(self._client.flink_deployments)
+
+    @property
+    def flink_jobs(self) -> AsyncFlinkJobsWithRawResponse:
+        """The flink jobs API."""
+        from .flink_jobs import AsyncFlinkJobsWithRawResponse
+
+        return AsyncFlinkJobsWithRawResponse(self._client.flink_jobs)
+
+    @property
+    def flink_savepoints(self) -> AsyncFlinkSavepointsWithRawResponse:
+        """The flink savepoints API."""
+        from .flink_savepoints import AsyncFlinkSavepointsWithRawResponse
+
+        return AsyncFlinkSavepointsWithRawResponse(self._client.flink_savepoints)
+
+    @property
+    def flink_sql(self) -> AsyncFlinkSqlWithRawResponse:
+        """The flink sql API."""
+        from .flink_sql import AsyncFlinkSqlWithRawResponse
+
+        return AsyncFlinkSqlWithRawResponse(self._client.flink_sql)
 
     @property
     def forgejo_runners(self) -> AsyncForgejoRunnersWithRawResponse:
@@ -5817,6 +6283,50 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncInventoryWithRawResponse(self._client.inventory)
 
     @property
+    def kafka_accesses(self) -> AsyncKafkaAccessesWithRawResponse:
+        """The kafka accesses API."""
+        from .kafka_accesses import AsyncKafkaAccessesWithRawResponse
+
+        return AsyncKafkaAccessesWithRawResponse(self._client.kafka_accesses)
+
+    @property
+    def kafka_clients(self) -> AsyncKafkaClientsWithRawResponse:
+        """The kafka clients API."""
+        from .kafka_clients import AsyncKafkaClientsWithRawResponse
+
+        return AsyncKafkaClientsWithRawResponse(self._client.kafka_clients)
+
+    @property
+    def kafka_consumer_groups(self) -> AsyncKafkaConsumerGroupsWithRawResponse:
+        """The kafka consumer groups API."""
+        from .kafka_consumer_groups import AsyncKafkaConsumerGroupsWithRawResponse
+
+        return AsyncKafkaConsumerGroupsWithRawResponse(
+            self._client.kafka_consumer_groups
+        )
+
+    @property
+    def kafka_messages(self) -> AsyncKafkaMessagesWithRawResponse:
+        """The kafka messages API."""
+        from .kafka_messages import AsyncKafkaMessagesWithRawResponse
+
+        return AsyncKafkaMessagesWithRawResponse(self._client.kafka_messages)
+
+    @property
+    def kafka_replication(self) -> AsyncKafkaReplicationWithRawResponse:
+        """The kafka replication API."""
+        from .kafka_replication import AsyncKafkaReplicationWithRawResponse
+
+        return AsyncKafkaReplicationWithRawResponse(self._client.kafka_replication)
+
+    @property
+    def kafka_schemas(self) -> AsyncKafkaSchemasWithRawResponse:
+        """The kafka schemas API."""
+        from .kafka_schemas import AsyncKafkaSchemasWithRawResponse
+
+        return AsyncKafkaSchemasWithRawResponse(self._client.kafka_schemas)
+
+    @property
     def kafka_services(self) -> AsyncKafkaServicesWithRawResponse:
         """The kafka services API."""
         from .kafka_services import AsyncKafkaServicesWithRawResponse
@@ -5898,6 +6408,19 @@ class AsyncHyperfluidWithRawResponse:
 
         return AsyncManagedPostgresqlBackupsWithRawResponse(
             self._client.managed_postgresql_backups
+        )
+
+    @property
+    def managed_postgresql_identity_login(
+        self,
+    ) -> AsyncManagedPostgresqlIdentityLoginWithRawResponse:
+        """The managed postgresql identity login API."""
+        from .managed_postgresql_identity_login import (
+            AsyncManagedPostgresqlIdentityLoginWithRawResponse,
+        )
+
+        return AsyncManagedPostgresqlIdentityLoginWithRawResponse(
+            self._client.managed_postgresql_identity_login
         )
 
     @property
@@ -6180,6 +6703,13 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncSharedModelsWithRawResponse(self._client.shared_models)
 
     @property
+    def stream_connectors(self) -> AsyncStreamConnectorsWithRawResponse:
+        """The stream connectors API."""
+        from .stream_connectors import AsyncStreamConnectorsWithRawResponse
+
+        return AsyncStreamConnectorsWithRawResponse(self._client.stream_connectors)
+
+    @property
     def super_catalog_exposure_handlers(
         self,
     ) -> AsyncSuperCatalogExposureHandlersWithRawResponse:
@@ -6277,6 +6807,13 @@ class AsyncHyperfluidWithRawResponse:
         )
 
     @property
+    def tags(self) -> AsyncTagsWithRawResponse:
+        """The tags API."""
+        from .tags import AsyncTagsWithRawResponse
+
+        return AsyncTagsWithRawResponse(self._client.tags)
+
+    @property
     def terraform_registry(self) -> AsyncTerraformRegistryWithRawResponse:
         """The terraform registry API."""
         from .terraform_registry import AsyncTerraformRegistryWithRawResponse
@@ -6289,6 +6826,13 @@ class AsyncHyperfluidWithRawResponse:
         from .token_usage import AsyncTokenUsageWithRawResponse
 
         return AsyncTokenUsageWithRawResponse(self._client.token_usage)
+
+    @property
+    def tool_servers(self) -> AsyncToolServersWithRawResponse:
+        """The tool servers API."""
+        from .tool_servers import AsyncToolServersWithRawResponse
+
+        return AsyncToolServersWithRawResponse(self._client.tool_servers)
 
     @property
     def trino_connectors(self) -> AsyncTrinoConnectorsWithRawResponse:

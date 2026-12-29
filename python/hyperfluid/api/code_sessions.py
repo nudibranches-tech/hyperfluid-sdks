@@ -10,9 +10,11 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     AgentMode,
+    AttachmentRef,
     AuthorizePreviewResponse,
     CodeAbortResponse,
     CodeChanges,
+    CodeCommandOutput,
     CodeContextUsage,
     CodeHandoffInput,
     CodePermissionModeDto,
@@ -32,17 +34,25 @@ from ..models import (
     CodeVisibilityDtoLiteral,
     CreateCodeSessionRequest,
     ForkCodeSessionRequest,
-    MessageAttachment,
     PreviewPortsResponse,
     UpdateCodeSessionRequest,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from ._streaming import (
+    UploadContent,
+)
 from .code_sessions_access_asks import (
     AsyncCodeSessionsAccessAsks,
     AsyncCodeSessionsAccessAsksWithRawResponse,
     CodeSessionsAccessAsks,
     CodeSessionsAccessAsksWithRawResponse,
+)
+from .code_sessions_background import (
+    AsyncCodeSessionsBackground,
+    AsyncCodeSessionsBackgroundWithRawResponse,
+    CodeSessionsBackground,
+    CodeSessionsBackgroundWithRawResponse,
 )
 from .code_sessions_by_name import (
     AsyncCodeSessionsByName,
@@ -80,6 +90,12 @@ from .code_sessions_queue import (
     CodeSessionsQueue,
     CodeSessionsQueueWithRawResponse,
 )
+from .code_sessions_subagents import (
+    AsyncCodeSessionsSubagents,
+    AsyncCodeSessionsSubagentsWithRawResponse,
+    CodeSessionsSubagents,
+    CodeSessionsSubagentsWithRawResponse,
+)
 from .common import (
     ApiBaseAsync,
     ApiBaseSync,
@@ -95,7 +111,6 @@ if t.TYPE_CHECKING:
         CodeHandoffInputParam,
         CodeRepositoryInputParam,
         CodeSecretRefDtoParam,
-        MessageAttachmentParam,
     )
 
 
@@ -111,6 +126,11 @@ class AsyncCodeSessions(ApiBaseAsync):
     def access_asks(self) -> AsyncCodeSessionsAccessAsks:
         """The access asks API."""
         return AsyncCodeSessionsAccessAsks(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def background(self) -> AsyncCodeSessionsBackground:
+        """The background API."""
+        return AsyncCodeSessionsBackground(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def by_name(self) -> AsyncCodeSessionsByName:
@@ -141,6 +161,11 @@ class AsyncCodeSessions(ApiBaseAsync):
     def queue(self) -> AsyncCodeSessionsQueue:
         """The queue API."""
         return AsyncCodeSessionsQueue(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def subagents(self) -> AsyncCodeSessionsSubagents:
+        """The subagents API."""
+        return AsyncCodeSessionsSubagents(self._cfg, self._httpx_client)
 
     async def code_list_organization_sessions(
         self,
@@ -228,8 +253,6 @@ class AsyncCodeSessions(ApiBaseAsync):
         harbor_id: UUID,
         *,
         agent: str | None | Unset = UNSET,
-        attachments: t.Sequence[MessageAttachment | MessageAttachmentParam]
-        | None = None,
         effort: str | None | Unset = UNSET,
         handoff: CodeHandoffInput | CodeHandoffInputParam | None | Unset = UNSET,
         model: str | None | Unset = UNSET,
@@ -239,6 +262,7 @@ class AsyncCodeSessions(ApiBaseAsync):
         | Unset = UNSET,
         profile: str | None | Unset = UNSET,
         prompt: str | None = None,
+        prompt_follows: bool | None = None,
         repositories: t.Sequence[CodeRepositoryInput | CodeRepositoryInputParam]
         | None = None,
         visibility: CodeVisibilityDto | CodeVisibilityDtoLiteral | None | Unset = UNSET,
@@ -254,7 +278,8 @@ class AsyncCodeSessions(ApiBaseAsync):
         :param effort: One of the model's `efforts`.
         :param model: `<provider>/<model>` from the models list.
         :param profile: Sandbox profile name; absent = the built-in Default.
-        :param prompt: The first prompt; it also names the session and its working branch. Empty with `handoff`, which brings its own.
+        :param prompt: The first prompt; it also names the session and its working branch. Empty with `handoff`, which brings its own, or with `prompt_follows`.
+        :param prompt_follows: The first prompt carries files, which can only be uploaded to a session that exists: `prompt` still names the session, but is not queued or recorded here, and the caller sends it (with the files' references) to the new session once they are uploaded.
         :param repositories: At most 10, on any hosts; empty = a scratch sandbox with an empty workspace. The first is the primary one."""
         response = await self._request(
             ApiRequest(
@@ -271,13 +296,13 @@ class AsyncCodeSessions(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateCodeSessionRequest(
                         agent=agent,
-                        attachments=attachments,
                         effort=effort,
                         handoff=handoff,
                         model=model,
                         permission_mode=permission_mode,
                         profile=profile,
                         prompt=prompt,
+                        prompt_follows=prompt_follows,
                         repositories=repositories,
                         visibility=visibility,
                     ),
@@ -516,6 +541,60 @@ class AsyncCodeSessions(ApiBaseAsync):
             )
         )
         return decode_response(response, list[AgentMode])
+
+    async def create_attachment(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        session_id: UUID,
+        body: UploadContent,
+        *,
+        name: str,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> AttachmentRef:
+        """Upload one file into the session's sandbox, to refer to it in a prompt.
+
+        The request wakes a sleeping sandbox and waits up to two minutes for it to
+        accept prompts; a sandbox still not ready is a 409 `SESSION_NOT_READY`,
+        answered before the body is read, and the browser sends the file again.
+
+        :param name: The file's name as the user knows it. Cleaned of separators, control and invisible characters and leading dots; the response gives the name kept."""
+        response = await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "session_id": encode_path_param(
+                        "session_id", session_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "name": name,
+                    },
+                ),
+                upload_body=body,
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, AttachmentRef)
 
     async def list_changes(
         self,
@@ -1018,6 +1097,56 @@ class AsyncCodeSessions(ApiBaseAsync):
         )
         return decode_response(response, CodeSessionResponse)
 
+    async def retrieve_shell_output(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        session_id: UUID,
+        command_id: str,
+        *,
+        cursor: int | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> CodeCommandOutput:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output`.
+
+        :param cursor: Read what was printed since: the `cursor` of the previous read. Absent = from the start."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "session_id": encode_path_param(
+                        "session_id", session_id, "simple", False
+                    ),
+                    "command_id": command_id,
+                },
+                query_params=serialize_query_params(
+                    {
+                        "cursor": cursor,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, CodeCommandOutput)
+
 
 class AsyncCodeSessionsWithRawResponse:
     """The methods of :class:`AsyncCodeSessions`, returning an :class:`APIResponse`."""
@@ -1036,6 +1165,9 @@ class AsyncCodeSessionsWithRawResponse:
         self.update = async_to_raw_response_wrapper(resource.update)
         self.abort = async_to_raw_response_wrapper(resource.abort)
         self.list_agents = async_to_raw_response_wrapper(resource.list_agents)
+        self.create_attachment = async_to_raw_response_wrapper(
+            resource.create_attachment
+        )
         self.list_changes = async_to_raw_response_wrapper(resource.list_changes)
         self.list_commands = async_to_raw_response_wrapper(resource.list_commands)
         self.compact = async_to_raw_response_wrapper(resource.compact)
@@ -1049,11 +1181,19 @@ class AsyncCodeSessionsWithRawResponse:
         self.pull_request = async_to_raw_response_wrapper(resource.pull_request)
         self.list_resources = async_to_raw_response_wrapper(resource.list_resources)
         self.retry = async_to_raw_response_wrapper(resource.retry)
+        self.retrieve_shell_output = async_to_raw_response_wrapper(
+            resource.retrieve_shell_output
+        )
 
     @property
     def access_asks(self) -> AsyncCodeSessionsAccessAsksWithRawResponse:
         """The access asks API."""
         return AsyncCodeSessionsAccessAsksWithRawResponse(self._resource.access_asks)
+
+    @property
+    def background(self) -> AsyncCodeSessionsBackgroundWithRawResponse:
+        """The background API."""
+        return AsyncCodeSessionsBackgroundWithRawResponse(self._resource.background)
 
     @property
     def by_name(self) -> AsyncCodeSessionsByNameWithRawResponse:
@@ -1085,6 +1225,11 @@ class AsyncCodeSessionsWithRawResponse:
         """The queue API."""
         return AsyncCodeSessionsQueueWithRawResponse(self._resource.queue)
 
+    @property
+    def subagents(self) -> AsyncCodeSessionsSubagentsWithRawResponse:
+        """The subagents API."""
+        return AsyncCodeSessionsSubagentsWithRawResponse(self._resource.subagents)
+
 
 class CodeSessions(ApiBaseSync):
     """Code sessions API."""
@@ -1098,6 +1243,11 @@ class CodeSessions(ApiBaseSync):
     def access_asks(self) -> CodeSessionsAccessAsks:
         """The access asks API."""
         return CodeSessionsAccessAsks(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def background(self) -> CodeSessionsBackground:
+        """The background API."""
+        return CodeSessionsBackground(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def by_name(self) -> CodeSessionsByName:
@@ -1128,6 +1278,11 @@ class CodeSessions(ApiBaseSync):
     def queue(self) -> CodeSessionsQueue:
         """The queue API."""
         return CodeSessionsQueue(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def subagents(self) -> CodeSessionsSubagents:
+        """The subagents API."""
+        return CodeSessionsSubagents(self._cfg, self._httpx_client)
 
     def code_list_organization_sessions(
         self,
@@ -1215,8 +1370,6 @@ class CodeSessions(ApiBaseSync):
         harbor_id: UUID,
         *,
         agent: str | None | Unset = UNSET,
-        attachments: t.Sequence[MessageAttachment | MessageAttachmentParam]
-        | None = None,
         effort: str | None | Unset = UNSET,
         handoff: CodeHandoffInput | CodeHandoffInputParam | None | Unset = UNSET,
         model: str | None | Unset = UNSET,
@@ -1226,6 +1379,7 @@ class CodeSessions(ApiBaseSync):
         | Unset = UNSET,
         profile: str | None | Unset = UNSET,
         prompt: str | None = None,
+        prompt_follows: bool | None = None,
         repositories: t.Sequence[CodeRepositoryInput | CodeRepositoryInputParam]
         | None = None,
         visibility: CodeVisibilityDto | CodeVisibilityDtoLiteral | None | Unset = UNSET,
@@ -1241,7 +1395,8 @@ class CodeSessions(ApiBaseSync):
         :param effort: One of the model's `efforts`.
         :param model: `<provider>/<model>` from the models list.
         :param profile: Sandbox profile name; absent = the built-in Default.
-        :param prompt: The first prompt; it also names the session and its working branch. Empty with `handoff`, which brings its own.
+        :param prompt: The first prompt; it also names the session and its working branch. Empty with `handoff`, which brings its own, or with `prompt_follows`.
+        :param prompt_follows: The first prompt carries files, which can only be uploaded to a session that exists: `prompt` still names the session, but is not queued or recorded here, and the caller sends it (with the files' references) to the new session once they are uploaded.
         :param repositories: At most 10, on any hosts; empty = a scratch sandbox with an empty workspace. The first is the primary one."""
         response = self._request(
             ApiRequest(
@@ -1258,13 +1413,13 @@ class CodeSessions(ApiBaseSync):
                 json_body=to_json_value(
                     CreateCodeSessionRequest(
                         agent=agent,
-                        attachments=attachments,
                         effort=effort,
                         handoff=handoff,
                         model=model,
                         permission_mode=permission_mode,
                         profile=profile,
                         prompt=prompt,
+                        prompt_follows=prompt_follows,
                         repositories=repositories,
                         visibility=visibility,
                     ),
@@ -1503,6 +1658,60 @@ class CodeSessions(ApiBaseSync):
             )
         )
         return decode_response(response, list[AgentMode])
+
+    def create_attachment(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        session_id: UUID,
+        body: UploadContent,
+        *,
+        name: str,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> AttachmentRef:
+        """Upload one file into the session's sandbox, to refer to it in a prompt.
+
+        The request wakes a sleeping sandbox and waits up to two minutes for it to
+        accept prompts; a sandbox still not ready is a 409 `SESSION_NOT_READY`,
+        answered before the body is read, and the browser sends the file again.
+
+        :param name: The file's name as the user knows it. Cleaned of separators, control and invisible characters and leading dots; the response gives the name kept."""
+        response = self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/attachments",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "session_id": encode_path_param(
+                        "session_id", session_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "name": name,
+                    },
+                ),
+                upload_body=body,
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, AttachmentRef)
 
     def list_changes(
         self,
@@ -2005,6 +2214,56 @@ class CodeSessions(ApiBaseSync):
         )
         return decode_response(response, CodeSessionResponse)
 
+    def retrieve_shell_output(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        session_id: UUID,
+        command_id: str,
+        *,
+        cursor: int | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> CodeCommandOutput:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output`.
+
+        :param cursor: Read what was printed since: the `cursor` of the previous read. Absent = from the start."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/shell/{command_id}/output",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "session_id": encode_path_param(
+                        "session_id", session_id, "simple", False
+                    ),
+                    "command_id": command_id,
+                },
+                query_params=serialize_query_params(
+                    {
+                        "cursor": cursor,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, CodeCommandOutput)
+
 
 class CodeSessionsWithRawResponse:
     """The methods of :class:`CodeSessions`, returning an :class:`APIResponse`."""
@@ -2021,6 +2280,7 @@ class CodeSessionsWithRawResponse:
         self.update = to_raw_response_wrapper(resource.update)
         self.abort = to_raw_response_wrapper(resource.abort)
         self.list_agents = to_raw_response_wrapper(resource.list_agents)
+        self.create_attachment = to_raw_response_wrapper(resource.create_attachment)
         self.list_changes = to_raw_response_wrapper(resource.list_changes)
         self.list_commands = to_raw_response_wrapper(resource.list_commands)
         self.compact = to_raw_response_wrapper(resource.compact)
@@ -2034,11 +2294,19 @@ class CodeSessionsWithRawResponse:
         self.pull_request = to_raw_response_wrapper(resource.pull_request)
         self.list_resources = to_raw_response_wrapper(resource.list_resources)
         self.retry = to_raw_response_wrapper(resource.retry)
+        self.retrieve_shell_output = to_raw_response_wrapper(
+            resource.retrieve_shell_output
+        )
 
     @property
     def access_asks(self) -> CodeSessionsAccessAsksWithRawResponse:
         """The access asks API."""
         return CodeSessionsAccessAsksWithRawResponse(self._resource.access_asks)
+
+    @property
+    def background(self) -> CodeSessionsBackgroundWithRawResponse:
+        """The background API."""
+        return CodeSessionsBackgroundWithRawResponse(self._resource.background)
 
     @property
     def by_name(self) -> CodeSessionsByNameWithRawResponse:
@@ -2069,3 +2337,8 @@ class CodeSessionsWithRawResponse:
     def queue(self) -> CodeSessionsQueueWithRawResponse:
         """The queue API."""
         return CodeSessionsQueueWithRawResponse(self._resource.queue)
+
+    @property
+    def subagents(self) -> CodeSessionsSubagentsWithRawResponse:
+        """The subagents API."""
+        return CodeSessionsSubagentsWithRawResponse(self._resource.subagents)

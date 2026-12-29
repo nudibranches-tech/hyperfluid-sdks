@@ -8,7 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class ManagedPostgresqlImportCondition(BaseModel):
-    """Condition of the import CR, as the operator last wrote it."""
+    """Condition of the import, as the platform last reported it."""
 
     message: str
 

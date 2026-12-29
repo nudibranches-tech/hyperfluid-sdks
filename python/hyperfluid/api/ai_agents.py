@@ -25,6 +25,7 @@ from ..models import (
     AskAiAgentResponse,
     CreateAiAgentRequest,
     UpdateAiAgentRequest,
+    WorkloadEgress,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -68,6 +69,7 @@ if t.TYPE_CHECKING:
         AiAgentDecisionsDtoParam,
         AiAgentInferenceDtoParam,
         AiAgentMailDtoParam,
+        WorkloadEgressParam,
     )
 
 
@@ -150,6 +152,7 @@ class AsyncAiAgents(ApiBaseAsync):
         | AiAgentDesiredStateDtoLiteral
         | None
         | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         interfaces: builtins.list[str] | None | Unset = UNSET,
         mail: AiAgentMailDto | AiAgentMailDtoParam | None | Unset = UNSET,
         mission: str | None | Unset = UNSET,
@@ -168,24 +171,21 @@ class AsyncAiAgents(ApiBaseAsync):
     ) -> AiAgentResponse:
         """Create an agent, or one of its capabilities.
 
-        A capability is an agent too: it names its router in `subagent_of` and what it
-        answers in `speciality`, and omits everything the platform decides about that
-        capability — its preamble, its tool subset, and the name it is known by, all
-        filled in here (see `compose_from_catalogue`) so that no client carries a copy of
-        a prompt and two clients cannot create the same capability differently.
+        A capability is an agent too: it names its router in `subagent_of` and what it answers
+        in `speciality`. The platform fills in its preamble, its tools and its name.
 
         :param context: Extra context appended to the system prompt.
         :param data_sources: Data docks the agent may read.
         :param harbor_id: Harbor (environment) the agent belongs to. Must be in the path org.
         :param interfaces: Interfaces the agent is reachable from. Defaults to ["web"].
-        :param mission: The user's own instructions for a CAPABILITY, layered on top of the catalogue preamble in `system_prompt` — which, for a capability, is the console's rather than the user's. Kept separate so the runtime composes the two in a fixed order and user text cannot contradict the tool subset the capability was given (#3477).
-        :param name: Agent name (unique within the organization; slugified for the CR name).  Optional for a CAPABILITY: a request naming `subagent_of` and a `speciality` the platform offers is named `"<agent name> <capability name>"`, so what a capability is called does not depend on which client created it. Required for anything else.
+        :param mission: The user's own instructions for a CAPABILITY, layered on top of the catalogue preamble in `system_prompt` — which, for a capability, is the console's rather than the user's. Kept separate so the runtime composes the two in a fixed order and user text cannot contradict the tool subset the capability was given.
+        :param name: Agent name, unique within the organization.
         :param question_set: Intent-extraction question set.
         :param service_account_id: Hyperfluid Service-Account entity id the agent authenticates as. Must be viewer-scoped. Optional at creation.
         :param speciality: What this agent is for, and what a routing agent matches a question against: `routing`, `platform-ops`, `data-sql`, `documents`, or a value of your own. Omit for an unspecialized agent.
-        :param subagent_of: The routing agent this one answers for, by CR name. Omit for a standalone agent. A subagent must declare a speciality and cannot have a mailbox.
-        :param system_prompt: System prompt injected at the start of every agent run.  Optional when `speciality` names a capability the platform offers: it is then filled from that capability's catalogue preamble. A preamble is deliberately not a client's to send — it is measured against the runtime, and a second copy in a client is a second copy to keep in step. `routing` still requires one: a router's prompt IS the user's own mission.
-        :param tools: Tools the agent may use: `ask_sender`, `hfctl` (all commands) or `hfctl:<command>`. An empty array means every tool and command.  Omitting the field — which is not the same as sending `[]` — takes the subset the `speciality` comes with: the capability's own from the catalogue, or `ask_sender` + `ask_subagent` for `routing`."""
+        :param subagent_of: The routing agent this one answers for, by its slug. Omit for a standalone agent. A subagent must declare a speciality and cannot have a mailbox.
+        :param system_prompt: System prompt injected at the start of every agent run.
+        :param tools: Tools the agent may use: `ask_sender`, `hfctl` (all commands) or `hfctl:<command>`. An empty array means every tool and command."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -203,6 +203,7 @@ class AsyncAiAgents(ApiBaseAsync):
                         decisions=decisions,
                         description=description,
                         desired_state=desired_state,
+                        egress=egress,
                         harbor_id=harbor_id,
                         inference=inference,
                         interfaces=interfaces,
@@ -350,6 +351,7 @@ class AsyncAiAgents(ApiBaseAsync):
         | None
         | Unset = UNSET,
         detach_service_account: bool | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         inference: AiAgentInferenceDto
         | AiAgentInferenceDtoParam
         | None
@@ -371,7 +373,7 @@ class AsyncAiAgents(ApiBaseAsync):
     ) -> AiAgentResponse:
         """`PATCH /api/v1/organizations/{organization_id}/ai-agents/{id}`.
 
-        :param allow_platform_tools: Let the chat channels (Matrix, Slack, Discord) drive this agent although its tools include general `hfctl` (or every tool), i.e. the organization's service account (ADR-0058 §3). `false` removes the override; a channel that needs it is then refused.
+        :param allow_platform_tools: Let the chat channels (Matrix, Slack, Discord) drive this agent although its tools include general `hfctl` (or every tool), i.e. the organization's service account. `false` removes the override; a channel that needs it is then refused.
         :param detach_service_account: True detaches the current service account.
         :param mission: Replaces this capability's own instructions. An empty string clears them.
         :param service_account_id: Attach this service account. Ignored when `detach_service_account`.
@@ -398,6 +400,7 @@ class AsyncAiAgents(ApiBaseAsync):
                         description=description,
                         desired_state=desired_state,
                         detach_service_account=detach_service_account,
+                        egress=egress,
                         inference=inference,
                         interfaces=interfaces,
                         mail=mail,
@@ -439,7 +442,7 @@ class AsyncAiAgents(ApiBaseAsync):
         """`POST /api/v1/organizations/{organization_id}/ai-agents/{id}/ask`.
 
         :param question: Natural-language question for the agent.
-        :param session_id: Conversation this question belongs to, so the agent can answer with the history of the exchange rather than treating every message as the first.  Omit it to start a new conversation — the response carries the id that was minted, and sending it back on the next question continues the thread. Mail needs no equivalent: it derives its conversation from the message headers.  This id IS the conversation's key: the same value comes back from `GET …/sessions` and addresses the transcript and delete routes. Typed as a `Uuid` so a value the read routes could not accept is rejected here rather than reaching the agent."""
+        :param session_id: Conversation this question belongs to, so the agent can answer with the history of the exchange rather than treating every message as the first."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -655,6 +658,7 @@ class AiAgents(ApiBaseSync):
         | AiAgentDesiredStateDtoLiteral
         | None
         | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         interfaces: builtins.list[str] | None | Unset = UNSET,
         mail: AiAgentMailDto | AiAgentMailDtoParam | None | Unset = UNSET,
         mission: str | None | Unset = UNSET,
@@ -673,24 +677,21 @@ class AiAgents(ApiBaseSync):
     ) -> AiAgentResponse:
         """Create an agent, or one of its capabilities.
 
-        A capability is an agent too: it names its router in `subagent_of` and what it
-        answers in `speciality`, and omits everything the platform decides about that
-        capability — its preamble, its tool subset, and the name it is known by, all
-        filled in here (see `compose_from_catalogue`) so that no client carries a copy of
-        a prompt and two clients cannot create the same capability differently.
+        A capability is an agent too: it names its router in `subagent_of` and what it answers
+        in `speciality`. The platform fills in its preamble, its tools and its name.
 
         :param context: Extra context appended to the system prompt.
         :param data_sources: Data docks the agent may read.
         :param harbor_id: Harbor (environment) the agent belongs to. Must be in the path org.
         :param interfaces: Interfaces the agent is reachable from. Defaults to ["web"].
-        :param mission: The user's own instructions for a CAPABILITY, layered on top of the catalogue preamble in `system_prompt` — which, for a capability, is the console's rather than the user's. Kept separate so the runtime composes the two in a fixed order and user text cannot contradict the tool subset the capability was given (#3477).
-        :param name: Agent name (unique within the organization; slugified for the CR name).  Optional for a CAPABILITY: a request naming `subagent_of` and a `speciality` the platform offers is named `"<agent name> <capability name>"`, so what a capability is called does not depend on which client created it. Required for anything else.
+        :param mission: The user's own instructions for a CAPABILITY, layered on top of the catalogue preamble in `system_prompt` — which, for a capability, is the console's rather than the user's. Kept separate so the runtime composes the two in a fixed order and user text cannot contradict the tool subset the capability was given.
+        :param name: Agent name, unique within the organization.
         :param question_set: Intent-extraction question set.
         :param service_account_id: Hyperfluid Service-Account entity id the agent authenticates as. Must be viewer-scoped. Optional at creation.
         :param speciality: What this agent is for, and what a routing agent matches a question against: `routing`, `platform-ops`, `data-sql`, `documents`, or a value of your own. Omit for an unspecialized agent.
-        :param subagent_of: The routing agent this one answers for, by CR name. Omit for a standalone agent. A subagent must declare a speciality and cannot have a mailbox.
-        :param system_prompt: System prompt injected at the start of every agent run.  Optional when `speciality` names a capability the platform offers: it is then filled from that capability's catalogue preamble. A preamble is deliberately not a client's to send — it is measured against the runtime, and a second copy in a client is a second copy to keep in step. `routing` still requires one: a router's prompt IS the user's own mission.
-        :param tools: Tools the agent may use: `ask_sender`, `hfctl` (all commands) or `hfctl:<command>`. An empty array means every tool and command.  Omitting the field — which is not the same as sending `[]` — takes the subset the `speciality` comes with: the capability's own from the catalogue, or `ask_sender` + `ask_subagent` for `routing`."""
+        :param subagent_of: The routing agent this one answers for, by its slug. Omit for a standalone agent. A subagent must declare a speciality and cannot have a mailbox.
+        :param system_prompt: System prompt injected at the start of every agent run.
+        :param tools: Tools the agent may use: `ask_sender`, `hfctl` (all commands) or `hfctl:<command>`. An empty array means every tool and command."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -708,6 +709,7 @@ class AiAgents(ApiBaseSync):
                         decisions=decisions,
                         description=description,
                         desired_state=desired_state,
+                        egress=egress,
                         harbor_id=harbor_id,
                         inference=inference,
                         interfaces=interfaces,
@@ -855,6 +857,7 @@ class AiAgents(ApiBaseSync):
         | None
         | Unset = UNSET,
         detach_service_account: bool | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         inference: AiAgentInferenceDto
         | AiAgentInferenceDtoParam
         | None
@@ -876,7 +879,7 @@ class AiAgents(ApiBaseSync):
     ) -> AiAgentResponse:
         """`PATCH /api/v1/organizations/{organization_id}/ai-agents/{id}`.
 
-        :param allow_platform_tools: Let the chat channels (Matrix, Slack, Discord) drive this agent although its tools include general `hfctl` (or every tool), i.e. the organization's service account (ADR-0058 §3). `false` removes the override; a channel that needs it is then refused.
+        :param allow_platform_tools: Let the chat channels (Matrix, Slack, Discord) drive this agent although its tools include general `hfctl` (or every tool), i.e. the organization's service account. `false` removes the override; a channel that needs it is then refused.
         :param detach_service_account: True detaches the current service account.
         :param mission: Replaces this capability's own instructions. An empty string clears them.
         :param service_account_id: Attach this service account. Ignored when `detach_service_account`.
@@ -903,6 +906,7 @@ class AiAgents(ApiBaseSync):
                         description=description,
                         desired_state=desired_state,
                         detach_service_account=detach_service_account,
+                        egress=egress,
                         inference=inference,
                         interfaces=interfaces,
                         mail=mail,
@@ -944,7 +948,7 @@ class AiAgents(ApiBaseSync):
         """`POST /api/v1/organizations/{organization_id}/ai-agents/{id}/ask`.
 
         :param question: Natural-language question for the agent.
-        :param session_id: Conversation this question belongs to, so the agent can answer with the history of the exchange rather than treating every message as the first.  Omit it to start a new conversation — the response carries the id that was minted, and sending it back on the next question continues the thread. Mail needs no equivalent: it derives its conversation from the message headers.  This id IS the conversation's key: the same value comes back from `GET …/sessions` and addresses the transcript and delete routes. Typed as a `Uuid` so a value the read routes could not accept is rejected here rather than reaching the agent."""
+        :param session_id: Conversation this question belongs to, so the agent can answer with the history of the exchange rather than treating every message as the first."""
         response = self._request(
             ApiRequest(
                 method="post",

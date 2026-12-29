@@ -15,7 +15,7 @@ class SyncImageSourceResponse(BaseModel):
     """The `SyncImageSourceResponse` object."""
 
     requested_at: str
-    """The `hyperfluid.nudibranches.tech/sync-requested-at` annotation
-    written on the ContainerApp."""
+    """Identifies the sync request, compared with `lastObservedSyncRequestedAt` to know that it was
+    handled."""
 
     downgrade_available: DowngradeOffer | None = None

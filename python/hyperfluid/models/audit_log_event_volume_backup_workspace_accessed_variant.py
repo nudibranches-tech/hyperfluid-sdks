@@ -13,7 +13,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventVolumeBackupWorkspaceAccessedVariant(BaseModel):
     """A principal reached the restore points of another user's workstation through
-    `volume_backup:manage_workspaces` (ADR-0063 D11). Recorded on every such use."""
+    `volume_backup:manage_workspaces`. Recorded on every such use."""
 
     data: VolumeBackupWorkspaceAccessedLog
 

@@ -26,7 +26,7 @@ class CreateServiceLinkRequestBody(BaseModel):
     with, never every declared port and never one declared later."""
 
     target_ports: t.Sequence[ServiceLinkPort | ServiceLinkPortParam] | None = None
-    """Specific target ports to open. Empty ⇒ the operator resolves the default
+    """Specific target ports to open. Empty ⇒ the platform resolves the default
     (a ContainerApp's primary port, or a fixed-port kind's known port)."""
 
 
@@ -48,5 +48,5 @@ class CreateServiceLinkRequestBodyParam(
     with, never every declared port and never one declared later."""
 
     target_ports: t.Sequence[ServiceLinkPort | ServiceLinkPortParam]
-    """Specific target ports to open. Empty ⇒ the operator resolves the default
+    """Specific target ports to open. Empty ⇒ the platform resolves the default
     (a ContainerApp's primary port, or a fixed-port kind's known port)."""

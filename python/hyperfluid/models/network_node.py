@@ -30,8 +30,8 @@ class NetworkNode(BaseModel):
     external peer, the component's name."""
 
     address: str | None = None
-    """External peers: the IP, the CIDR Cilium matched it to, and the DNS name
-    it was seen resolving to."""
+    """External peers: the IP, the CIDR the network policy matched it to, and the DNS name it was
+    seen resolving to."""
 
     cidr: str | None = None
 
@@ -57,12 +57,12 @@ class NetworkNode(BaseModel):
 
     replicas: int | None = None
     """Platform nodes only: the distinct raw pod identities folded into this
-    node; `None` when there is one. Counts pods seen in the window, not live
+    node; absent when there is one. Counts pods seen in the window, not live
     replicas, and only rows stored under a pod name (before the write-time
     normalisation): a row stored under its workload counts no pod."""
 
     resource_id: UUID | None = None
-    """The console id of the resource, for its detail page. `None` for a kind
+    """The console id of the resource, for its detail page. Absent for a kind
     the console has no detail page for."""
 
     resource_kind: str | None = None

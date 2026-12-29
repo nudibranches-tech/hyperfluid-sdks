@@ -96,7 +96,7 @@ class AsyncIdentityProviders(ApiBaseAsync):
         """`POST /api/v1/organizations/{organization_id}/identity-providers`.
 
         :param client_id: Required for `github`, `google` and `oidc`; must be absent for `saml`.
-        :param client_secret: Required for `github`, `google` and `oidc`; pushed to Keycloak and never stored console-side. Must be absent for `saml`.
+        :param client_secret: Required for `github`, `google` and `oidc`; never stored by the console. Must be absent for `saml`.
         :param oidc_base_url: Required when `kind` is `oidc`."""
         response = await self._request(
             ApiRequest(
@@ -227,7 +227,7 @@ class AsyncIdentityProviders(ApiBaseAsync):
         """`PUT /api/v1/organizations/{organization_id}/identity-providers/{alias}`.
 
         :param client_id: Required for `github`, `google` and `oidc`; must be absent for `saml`.
-        :param client_secret: Optional on update — when omitted or empty, the secret already stored in Keycloak is left untouched."""
+        :param client_secret: Optional on update: when omitted or empty, the stored secret is left untouched."""
         response = await self._request(
             ApiRequest(
                 method="put",
@@ -368,7 +368,7 @@ class IdentityProviders(ApiBaseSync):
         """`POST /api/v1/organizations/{organization_id}/identity-providers`.
 
         :param client_id: Required for `github`, `google` and `oidc`; must be absent for `saml`.
-        :param client_secret: Required for `github`, `google` and `oidc`; pushed to Keycloak and never stored console-side. Must be absent for `saml`.
+        :param client_secret: Required for `github`, `google` and `oidc`; never stored by the console. Must be absent for `saml`.
         :param oidc_base_url: Required when `kind` is `oidc`."""
         response = self._request(
             ApiRequest(
@@ -499,7 +499,7 @@ class IdentityProviders(ApiBaseSync):
         """`PUT /api/v1/organizations/{organization_id}/identity-providers/{alias}`.
 
         :param client_id: Required for `github`, `google` and `oidc`; must be absent for `saml`.
-        :param client_secret: Optional on update — when omitted or empty, the secret already stored in Keycloak is left untouched."""
+        :param client_secret: Optional on update: when omitted or empty, the stored secret is left untouched."""
         response = self._request(
             ApiRequest(
                 method="put",

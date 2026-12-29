@@ -14,13 +14,13 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AlertRuleBody(BaseModel):
-    """Write payload; maps 1:1 to [`AlertRuleInput`]."""
+    """Write payload; maps 1:1 to `AlertRuleInput`."""
 
     comparator: Comparator | ComparatorLiteral
 
     panel_id: str
-    """`PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see
-    `GET /alertable-panels`."""
+    """Id of the panel in the catalog, e.g. `trino_queued_queries`. The list comes from `GET
+    /alertable-panels`."""
 
     resource_kind: ResourceKind | ResourceKindLiteral
 
@@ -50,8 +50,8 @@ class _AlertRuleBodyParamRequired(t.TypedDict):
     comparator: Comparator | ComparatorLiteral
 
     panel_id: str
-    """`PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see
-    `GET /alertable-panels`."""
+    """Id of the panel in the catalog, e.g. `trino_queued_queries`. The list comes from `GET
+    /alertable-panels`."""
 
     resource_kind: ResourceKind | ResourceKindLiteral
 

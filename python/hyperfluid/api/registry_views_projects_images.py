@@ -46,7 +46,8 @@ class AsyncRegistryViewsProjectsImages(ApiBaseAsync):
         max_retries: int | None = None,
     ) -> None:
         """Delete a whole image: resolve every tag's digest and delete each manifest.
-        Editor role. Idempotent in spirit — an image with no tags is a no-op `204`."""
+        Requires `registry:admin` on the harbor. Idempotent in spirit — an image with
+        no tags is a no-op `204`."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -89,7 +90,8 @@ class AsyncRegistryViewsProjectsImages(ApiBaseAsync):
         max_retries: int | None = None,
     ) -> None:
         """Delete a single manifest by digest. Every tag pointing at this digest is
-        removed with it (registry v2 deletes by digest). Editor role."""
+        removed with it (registry v2 deletes by digest).
+        Requires `registry:admin` on the harbor."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -133,7 +135,7 @@ class AsyncRegistryViewsProjectsImages(ApiBaseAsync):
         max_retries: int | None = None,
     ) -> ImageScan:
         """Fetch the stored scan report for an image reference's digest. `404` when the
-        caller has no org role or the digest has no recorded scan.
+        digest has no recorded scan.
 
         :param reference: Tag or digest to scan. A `sha256:…` value is used directly; anything else is treated as a tag and resolved to its manifest digest. Defaults to `latest`."""
         response = await self._request(
@@ -183,10 +185,8 @@ class AsyncRegistryViewsProjectsImages(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> ImageScan:
-        """Request a manual scan of an image reference. Records a `pending` row and
-        creates a `RegistryScan` CR (operator → Trivy Job → report). Editor role.
-        Idempotent: re-requesting the same digest resets the row to `pending` and the
-        CR create is a no-op on the deterministic name.
+        """Request a manual scan of an image reference. Requesting the same image again resets its scan to
+        `pending`. Requires `registry:manage` on the harbor.
 
         :param reference: Tag or digest to scan. A `sha256:…` value is used directly; anything else is treated as a tag and resolved to its manifest digest. Defaults to `latest`."""
         response = await self._request(
@@ -236,12 +236,8 @@ class AsyncRegistryViewsProjectsImages(ApiBaseAsync):
         max_retries: int | None = None,
     ) -> TagsResponse:
         """List tags for `<harbor>/<project>/<image>`, with each tag's manifest digest and
-        best-effort size, **gated on the caller's Hyperfluid org role**.
-
-        Any org member (viewer / editor / owner) can read tags for any project in
-        the harbor's registry. A caller with no org role gets `404` (indistinguishable
-        from "no such project" — no existence leak). This mirrors how caas / dbaas /
-        buckets are gated — a single org-level role, no per-project membership table."""
+        best-effort size, whatever the project. Requires `registry:read` on the
+        harbor."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -304,7 +300,8 @@ class RegistryViewsProjectsImages(ApiBaseSync):
         max_retries: int | None = None,
     ) -> None:
         """Delete a whole image: resolve every tag's digest and delete each manifest.
-        Editor role. Idempotent in spirit — an image with no tags is a no-op `204`."""
+        Requires `registry:admin` on the harbor. Idempotent in spirit — an image with
+        no tags is a no-op `204`."""
         self._request(
             ApiRequest(
                 method="delete",
@@ -347,7 +344,8 @@ class RegistryViewsProjectsImages(ApiBaseSync):
         max_retries: int | None = None,
     ) -> None:
         """Delete a single manifest by digest. Every tag pointing at this digest is
-        removed with it (registry v2 deletes by digest). Editor role."""
+        removed with it (registry v2 deletes by digest).
+        Requires `registry:admin` on the harbor."""
         self._request(
             ApiRequest(
                 method="delete",
@@ -391,7 +389,7 @@ class RegistryViewsProjectsImages(ApiBaseSync):
         max_retries: int | None = None,
     ) -> ImageScan:
         """Fetch the stored scan report for an image reference's digest. `404` when the
-        caller has no org role or the digest has no recorded scan.
+        digest has no recorded scan.
 
         :param reference: Tag or digest to scan. A `sha256:…` value is used directly; anything else is treated as a tag and resolved to its manifest digest. Defaults to `latest`."""
         response = self._request(
@@ -441,10 +439,8 @@ class RegistryViewsProjectsImages(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> ImageScan:
-        """Request a manual scan of an image reference. Records a `pending` row and
-        creates a `RegistryScan` CR (operator → Trivy Job → report). Editor role.
-        Idempotent: re-requesting the same digest resets the row to `pending` and the
-        CR create is a no-op on the deterministic name.
+        """Request a manual scan of an image reference. Requesting the same image again resets its scan to
+        `pending`. Requires `registry:manage` on the harbor.
 
         :param reference: Tag or digest to scan. A `sha256:…` value is used directly; anything else is treated as a tag and resolved to its manifest digest. Defaults to `latest`."""
         response = self._request(
@@ -494,12 +490,8 @@ class RegistryViewsProjectsImages(ApiBaseSync):
         max_retries: int | None = None,
     ) -> TagsResponse:
         """List tags for `<harbor>/<project>/<image>`, with each tag's manifest digest and
-        best-effort size, **gated on the caller's Hyperfluid org role**.
-
-        Any org member (viewer / editor / owner) can read tags for any project in
-        the harbor's registry. A caller with no org role gets `404` (indistinguishable
-        from "no such project" — no existence leak). This mirrors how caas / dbaas /
-        buckets are gated — a single org-level role, no per-project membership table."""
+        best-effort size, whatever the project. Requires `registry:read` on the
+        harbor."""
         response = self._request(
             ApiRequest(
                 method="get",

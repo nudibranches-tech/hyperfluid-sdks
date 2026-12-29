@@ -32,4 +32,4 @@ class SpendBudget(BaseModel):
     window: SpendWindow
 
     api_key_id: UUID | None = None
-    """`None` for the organization-wide ceiling."""
+    """Absent for the organization-wide ceiling."""

@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class BifrostProtocol(StrEnum):
-    """Bifrost protocol path (ADR-0022 event contract `protocol` field)."""
+    """Bifrost protocol path."""
 
     PGWIRE = "pgwire"
     SQL = "sql"

@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class VirtualDesktopSessionPhase(StrEnum):
-    """Which step of a virtual desktop session a [`VirtualDesktopSessionLog`]
+    """Which step of a virtual desktop session a `VirtualDesktopSessionLog`
     records."""
 
     AUTHORIZED = "authorized"

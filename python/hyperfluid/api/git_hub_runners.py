@@ -14,13 +14,12 @@ from ..models import (
     GithubConnectionCredentialDto,
     GithubConnectionResponse,
     GithubConnectionTarget,
-    GithubRunnerEgressModeDto,
-    GithubRunnerEgressModeDtoLiteral,
     GithubRunnerResponse,
     GithubRunnerScope,
     RunnerFlavorDto,
     UpdateGithubConnectionRequest,
     UpdateGithubRunnerRequest,
+    WorkloadEgress,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -38,6 +37,7 @@ if t.TYPE_CHECKING:
         GithubConnectionCredentialDtoParam,
         GithubRunnerScopeParam,
         RunnerFlavorDtoParam,
+        WorkloadEgressParam,
     )
 
 
@@ -97,17 +97,8 @@ class AsyncGitHubRunners(ApiBaseAsync):
         """Create a `GithubConnection`: an org-scoped user-secret holding the GitHub
         credential (PAT or App key). Write-only — no read endpoint ever returns it.
 
-        ## The credential is proved against GitHub before it is stored
-        A credential is only worth storing if GitHub accepts it, and the cost of
-        finding out later is high: an unusable credential is accepted silently
-        today, and the first symptom is a pool that never comes online, with the
-        real reason buried in an ARC listener log the user cannot see. So the
-        connection is used, once, before anything is written — and if GitHub
-        refuses it, the 400 carries GitHub's own sentence ("Bad credentials",
-        "Integration not found", …).
-
-        The same round trip is what makes `installation_id` optional for the App
-        case: `GET /app/installations` answers it. See [`resolve_app_installation`].
+        The credential is checked against GitHub before it is stored. When GitHub refuses it,
+        the 400 carries GitHub's own message ("Bad credentials", "Integration not found", …).
 
         :param base_url: GitHub base URL. Defaults to `https://github.com`; set for GHES.
         :param name: Connection name — a DNS-1123-style label (lowercase alphanumerics and hyphens), unique per organization."""
@@ -156,22 +147,9 @@ class AsyncGitHubRunners(ApiBaseAsync):
         """Update a `GithubConnection` in place: rotate the stored credential, and
         optionally move the connection to a different GitHub host.
 
-        ## Why the credential is always required
-        The stored credential is write-only — no endpoint hands one back — so there
-        is nothing here to partially edit. Requiring it also means every update
-        re-proves a working credential against the *effective* host before anything
-        is overwritten, which is what makes the failure mode "GitHub refused this,
-        nothing changed" instead of "your pools stop renewing their registration
-        token an hour from now".
-
-        The name is not editable: it is what every pool's `connection_secret_name`
-        resolves through, and renaming it would orphan them. Rename = create the new
-        one, move the pools, delete the old one.
-
-        ## Propagation
-        The operator re-projects each pool's `githubConfigSecret` from this secret
-        on every reconcile, so a rotation reaches running pools on their next tick
-        (~2 minutes for a healthy pool) with no pool edit and no restart.
+        The credential is always required, because the stored one is never returned. It is
+        checked against GitHub before anything is overwritten, so a refused credential changes
+        nothing.
 
         :param base_url: GitHub base URL. Absent keeps the stored host; changing it is refused while any runner pool still registers against the old one."""
         response = await self._request(
@@ -216,9 +194,7 @@ class AsyncGitHubRunners(ApiBaseAsync):
     ) -> None:
         """Delete a `GithubConnection` by name.
 
-        Refuses while any pool still references it (409): a pool whose connection
-        disappeared keeps its already-projected `githubConfigSecret` and then starts
-        failing token refreshes with no local signal — delete the pools first."""
+        Answers 409 while a pool still references the connection: delete its pools first."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -253,23 +229,8 @@ class AsyncGitHubRunners(ApiBaseAsync):
     ) -> builtins.list[GithubConnectionTarget]:
         """List every org/user a stored connection can register a runner pool on.
 
-        This is what makes the pool-create form fill itself in: the response carries
-        the organization login (the value `scope` needs) and, for a GitHub App, the
-        installation id — the number users were previously copying out of the tail
-        of a GitHub settings URL.
-
-        For an App connection the result is filtered to the installation the
-        connection is pinned to. Offering the App's other installations would be
-        offering pools that cannot work: ARC authenticates with one installation id,
-        and a pool registered on a different org than that installation covers fails
-        at listener startup. An empty result for an App connection therefore means
-        the installation was removed on GitHub's side — which is itself the signal
-        the user needs.
-
-        Requires `secret:read` on the backing secret in addition to
-        `forgejo_runner:read`: nothing is returned *from* the credential, but the
-        credential is used to act as the organization on GitHub, and an org that
-        denies `secret:read` to a role must not have that role drive it."""
+        Each target carries the organization login (the value `scope` needs) and, for a GitHub
+        App, the installation id."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -303,7 +264,7 @@ class AsyncGitHubRunners(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[GithubRunnerResponse]:
-        """List all `GithubRunner` pool CRs for the harbor."""
+        """List the environment's GitHub runner pools."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -336,11 +297,7 @@ class AsyncGitHubRunners(ApiBaseAsync):
         connection: str,
         name: str,
         scope: GithubRunnerScope | GithubRunnerScopeParam,
-        egress_mode: GithubRunnerEgressModeDto
-        | GithubRunnerEgressModeDtoLiteral
-        | None
-        | Unset = UNSET,
-        extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         max_runners: int | None | Unset = UNSET,
         min_runners: int | None | Unset = UNSET,
@@ -353,20 +310,18 @@ class AsyncGitHubRunners(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> GithubRunnerResponse:
-        """Create a `GithubRunner` pool CR for this harbor.
+        """Create a GitHub runner pool in the environment. 409 if a pool with that name
+        already exists.
 
-        Validates that the referenced `GithubConnection` exists before creating the
-        CR (fail fast in the UI rather than at reconcile time). Returns 201; 409 if
-        a pool with that name already exists.
+        The GitHub connection it names must exist.
 
         :param connection: Name of the `GithubConnection` holding the credential (as returned by the connections API — the leaf name, not the full secret path).
-        :param extra_egress_fqdns: Extra destinations the pool's network policy allows egress to, beyond the built-in GitHub Actions preset. `host` opens 443/TCP; `host:port` opens that port instead (`deb.debian.org:80`, `registry.corp.example:5000`).
         :param max_runners: Ceiling on concurrent runners. Defaults to 3.
         :param min_runners: Warm runners kept idle. Defaults to 0 (scale-to-zero).
-        :param name: Pool name — must be a valid DNS-1123 label, at most 45 characters (GitHub's runner scale-set name limit). The value workflows put in `runs-on:` is the registered scale-set name the operator derives from it and reports back as `status.runner_scale_set_name`.
+        :param name: Pool name — must be a valid DNS-1123 label, at most 45 characters (GitHub's runner scale-set name limit). The value workflows put in `runs-on:` is the registered scale-set name the platform derives from it and reports back as `status.runner_scale_set_name`.
         :param runner_group: GitHub runner group (org scope only). Defaults to GitHub's default group.
         :param runner_image: Runner container image override. Defaults to the platform-pinned `ghcr.io/actions/actions-runner` release.
-        :param runs_on: The name this pool registers under with GitHub — **the value workflows put in `runs-on:`**, and the only thing GitHub schedules a job on for a runner scale set.  Absent (or empty) keeps the name Hyperfluid derives, `<name>-<digest>`, which is unique across the GitHub org by construction. Setting it trades that for a name you choose (`ubuntu-latest`, `hyperfluid-linux-l`, …); the request is rejected with a 409 if another pool on the same GitHub target and runner group already claims it."""
+        :param runs_on: The name this pool registers under with GitHub — **the value workflows put in `runs-on:`**, and the only thing GitHub schedules a job on for a runner scale set."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -382,8 +337,7 @@ class AsyncGitHubRunners(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateGithubRunnerRequest(
                         connection=connection,
-                        egress_mode=egress_mode,
-                        extra_egress_fqdns=extra_egress_fqdns,
+                        egress=egress,
                         flavor=flavor,
                         max_runners=max_runners,
                         min_runners=min_runners,
@@ -419,7 +373,7 @@ class AsyncGitHubRunners(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> GithubRunnerResponse:
-        """Get a single `GithubRunner` pool CR by name (status polling)."""
+        """Get a GitHub runner pool and its status by name."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -457,16 +411,9 @@ class AsyncGitHubRunners(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """Delete a `GithubRunner` pool CR by name.
+        """Delete a GitHub runner pool by name.
 
-        Idempotent: 204 even when already absent. The operator's finalizer tears
-        down the `AutoscalingRunnerSet` (ARC deregisters the scale set from
-        GitHub), the config secret, and the network policy via ownerReference GC.
-
-        The 204 is held until the CR is observed gone (bounded — see
-        [`DELETE_SETTLE_BUDGET`]). `Api::delete` only *marks* a finalized object,
-        so returning on its acknowledgement made the client's post-delete refetch
-        race the finalizer and re-render the pool it had just deleted."""
+        Idempotent: 204 even when already absent."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -498,11 +445,7 @@ class AsyncGitHubRunners(ApiBaseAsync):
         name: str,
         *,
         connection: str | None | Unset = UNSET,
-        egress_mode: GithubRunnerEgressModeDto
-        | GithubRunnerEgressModeDtoLiteral
-        | None
-        | Unset = UNSET,
-        extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         max_runners: int | None | Unset = UNSET,
         min_runners: int | None | Unset = UNSET,
@@ -518,48 +461,15 @@ class AsyncGitHubRunners(ApiBaseAsync):
     ) -> GithubRunnerResponse:
         """Edit a `GithubRunner` pool in place.
 
-        Exists because the alternative — delete and recreate — deregisters the scale
-        set from GitHub, which drops the `runs-on:` target and interrupts whatever
-        was running. Every field below can change without that happening.
-
-        ## What the operator does with each field
-        - **`min_runners` / `max_runners`** — a live resize. ARC moves the target
-          count on the existing `AutoscalingRunnerSet`; no pod is recreated and no
-          running job is touched.
-        - **`flavor` / `runner_image`** — a template change. The runner pod spec is
-          rewritten, so jobs already executing finish on the old template and the
-          next ones start on the new one. Nothing is killed mid-job.
-        - **`runner_group`** — re-registers the scale set into another GitHub runner
-          group. Brief, and the scale-set name is unchanged, so `runs-on:` keeps
-          working.
-        - **`runs_on`** — deregisters the scale set and registers it again under a
-          new name. The one edit here that workflows can see, and the one with
-          downtime: GitHub will not move a registration's runner label in place, so
-          the `AutoscalingRunnerSet` is deleted and re-applied (its Kubernetes name
-          is unchanged, as is every other object). ARC drains in-flight runners
-          first, so no job is killed, but the pool accepts nothing until the new
-          registration is live, and a workflow still naming the old value queues
-          until it is updated. `""` hands the name back to the derived one.
-        - **`extra_egress_fqdns`** — the pool's network policy is re-rendered. It
-          replaces the previous list wholesale rather than merging into it. Entries
-          are `host` (443/TCP) or `host:port`.
-        - **`egress_mode`** — the pool's network policy is re-rendered, in place and
-          without recreating a pod. Cilium applies the new policy to the live
-          endpoints, so a job already running keeps its established connections and
-          only its *next* connect is judged by the new posture.
-        - **`connection`** — the pool's config secret is re-projected from the new
-          credential. This is the rotation path: swap in a fresh App key or PAT
-          without the scale set ever leaving GitHub.
-
-        `scope` is deliberately not editable; see [`UpdateGithubRunnerRequest`].
+        The pool stays registered with GitHub: its `runs-on:` target and its running jobs are
+        kept.
 
         :param connection: Move the pool to a different `GithubConnection` — the leaf name, same value `CreateGithubRunnerRequest.connection` takes. Used to swap in a rotated credential without deregistering the scale set. The new connection must point at the same GitHub host as the current one.
-        :param extra_egress_fqdns: Replacement egress allow-list (it replaces the previous one wholesale, it is not merged entry by entry). Send `[]` to keep only the built-in GitHub Actions preset. Entries are `host` (443/TCP) or `host:port`.
         :param max_runners: New concurrency ceiling. Live resize, same as `min_runners`.
-        :param min_runners: New warm-runner floor. Live resize — ARC changes the target without recreating pods.
+        :param min_runners: New warm-runner floor. Applied without recreating pods.
         :param runner_group: New GitHub runner group (org scope only). Send `""` to fall back to GitHub's default group.
         :param runner_image: New runner container image. Rolls the runner template, same as `flavor`. Send `""` to go back to the platform-pinned default.
-        :param runs_on: New `runs-on:` name. Send `""` to go back to the name Hyperfluid derives from the pool name.  Unlike every other field here this one is **not** transparent to running workflows: the scale set is deregistered and registered again under the new name, so a workflow still saying `runs-on: <old name>` queues until it is edited.  It is also the only edit with downtime. GitHub will not move a registration's runner label in place, so the `AutoscalingRunnerSet` is deleted and re-applied (under its unchanged Kubernetes name). ARC drains in-flight runners first — no job is killed — but the pool accepts nothing until the new registration is live. `status.message` names the old value to keep using meanwhile."""
+        :param runs_on: New `runs-on:` name. Send `""` to go back to the name Hyperfluid derives from the pool name."""
         response = await self._request(
             ApiRequest(
                 method="patch",
@@ -576,8 +486,7 @@ class AsyncGitHubRunners(ApiBaseAsync):
                 json_body=to_json_value(
                     UpdateGithubRunnerRequest(
                         connection=connection,
-                        egress_mode=egress_mode,
-                        extra_egress_fqdns=extra_egress_fqdns,
+                        egress=egress,
                         flavor=flavor,
                         max_runners=max_runners,
                         min_runners=min_runners,
@@ -685,17 +594,8 @@ class GitHubRunners(ApiBaseSync):
         """Create a `GithubConnection`: an org-scoped user-secret holding the GitHub
         credential (PAT or App key). Write-only — no read endpoint ever returns it.
 
-        ## The credential is proved against GitHub before it is stored
-        A credential is only worth storing if GitHub accepts it, and the cost of
-        finding out later is high: an unusable credential is accepted silently
-        today, and the first symptom is a pool that never comes online, with the
-        real reason buried in an ARC listener log the user cannot see. So the
-        connection is used, once, before anything is written — and if GitHub
-        refuses it, the 400 carries GitHub's own sentence ("Bad credentials",
-        "Integration not found", …).
-
-        The same round trip is what makes `installation_id` optional for the App
-        case: `GET /app/installations` answers it. See [`resolve_app_installation`].
+        The credential is checked against GitHub before it is stored. When GitHub refuses it,
+        the 400 carries GitHub's own message ("Bad credentials", "Integration not found", …).
 
         :param base_url: GitHub base URL. Defaults to `https://github.com`; set for GHES.
         :param name: Connection name — a DNS-1123-style label (lowercase alphanumerics and hyphens), unique per organization."""
@@ -744,22 +644,9 @@ class GitHubRunners(ApiBaseSync):
         """Update a `GithubConnection` in place: rotate the stored credential, and
         optionally move the connection to a different GitHub host.
 
-        ## Why the credential is always required
-        The stored credential is write-only — no endpoint hands one back — so there
-        is nothing here to partially edit. Requiring it also means every update
-        re-proves a working credential against the *effective* host before anything
-        is overwritten, which is what makes the failure mode "GitHub refused this,
-        nothing changed" instead of "your pools stop renewing their registration
-        token an hour from now".
-
-        The name is not editable: it is what every pool's `connection_secret_name`
-        resolves through, and renaming it would orphan them. Rename = create the new
-        one, move the pools, delete the old one.
-
-        ## Propagation
-        The operator re-projects each pool's `githubConfigSecret` from this secret
-        on every reconcile, so a rotation reaches running pools on their next tick
-        (~2 minutes for a healthy pool) with no pool edit and no restart.
+        The credential is always required, because the stored one is never returned. It is
+        checked against GitHub before anything is overwritten, so a refused credential changes
+        nothing.
 
         :param base_url: GitHub base URL. Absent keeps the stored host; changing it is refused while any runner pool still registers against the old one."""
         response = self._request(
@@ -804,9 +691,7 @@ class GitHubRunners(ApiBaseSync):
     ) -> None:
         """Delete a `GithubConnection` by name.
 
-        Refuses while any pool still references it (409): a pool whose connection
-        disappeared keeps its already-projected `githubConfigSecret` and then starts
-        failing token refreshes with no local signal — delete the pools first."""
+        Answers 409 while a pool still references the connection: delete its pools first."""
         self._request(
             ApiRequest(
                 method="delete",
@@ -841,23 +726,8 @@ class GitHubRunners(ApiBaseSync):
     ) -> builtins.list[GithubConnectionTarget]:
         """List every org/user a stored connection can register a runner pool on.
 
-        This is what makes the pool-create form fill itself in: the response carries
-        the organization login (the value `scope` needs) and, for a GitHub App, the
-        installation id — the number users were previously copying out of the tail
-        of a GitHub settings URL.
-
-        For an App connection the result is filtered to the installation the
-        connection is pinned to. Offering the App's other installations would be
-        offering pools that cannot work: ARC authenticates with one installation id,
-        and a pool registered on a different org than that installation covers fails
-        at listener startup. An empty result for an App connection therefore means
-        the installation was removed on GitHub's side — which is itself the signal
-        the user needs.
-
-        Requires `secret:read` on the backing secret in addition to
-        `forgejo_runner:read`: nothing is returned *from* the credential, but the
-        credential is used to act as the organization on GitHub, and an org that
-        denies `secret:read` to a role must not have that role drive it."""
+        Each target carries the organization login (the value `scope` needs) and, for a GitHub
+        App, the installation id."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -891,7 +761,7 @@ class GitHubRunners(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[GithubRunnerResponse]:
-        """List all `GithubRunner` pool CRs for the harbor."""
+        """List the environment's GitHub runner pools."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -924,11 +794,7 @@ class GitHubRunners(ApiBaseSync):
         connection: str,
         name: str,
         scope: GithubRunnerScope | GithubRunnerScopeParam,
-        egress_mode: GithubRunnerEgressModeDto
-        | GithubRunnerEgressModeDtoLiteral
-        | None
-        | Unset = UNSET,
-        extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         max_runners: int | None | Unset = UNSET,
         min_runners: int | None | Unset = UNSET,
@@ -941,20 +807,18 @@ class GitHubRunners(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> GithubRunnerResponse:
-        """Create a `GithubRunner` pool CR for this harbor.
+        """Create a GitHub runner pool in the environment. 409 if a pool with that name
+        already exists.
 
-        Validates that the referenced `GithubConnection` exists before creating the
-        CR (fail fast in the UI rather than at reconcile time). Returns 201; 409 if
-        a pool with that name already exists.
+        The GitHub connection it names must exist.
 
         :param connection: Name of the `GithubConnection` holding the credential (as returned by the connections API — the leaf name, not the full secret path).
-        :param extra_egress_fqdns: Extra destinations the pool's network policy allows egress to, beyond the built-in GitHub Actions preset. `host` opens 443/TCP; `host:port` opens that port instead (`deb.debian.org:80`, `registry.corp.example:5000`).
         :param max_runners: Ceiling on concurrent runners. Defaults to 3.
         :param min_runners: Warm runners kept idle. Defaults to 0 (scale-to-zero).
-        :param name: Pool name — must be a valid DNS-1123 label, at most 45 characters (GitHub's runner scale-set name limit). The value workflows put in `runs-on:` is the registered scale-set name the operator derives from it and reports back as `status.runner_scale_set_name`.
+        :param name: Pool name — must be a valid DNS-1123 label, at most 45 characters (GitHub's runner scale-set name limit). The value workflows put in `runs-on:` is the registered scale-set name the platform derives from it and reports back as `status.runner_scale_set_name`.
         :param runner_group: GitHub runner group (org scope only). Defaults to GitHub's default group.
         :param runner_image: Runner container image override. Defaults to the platform-pinned `ghcr.io/actions/actions-runner` release.
-        :param runs_on: The name this pool registers under with GitHub — **the value workflows put in `runs-on:`**, and the only thing GitHub schedules a job on for a runner scale set.  Absent (or empty) keeps the name Hyperfluid derives, `<name>-<digest>`, which is unique across the GitHub org by construction. Setting it trades that for a name you choose (`ubuntu-latest`, `hyperfluid-linux-l`, …); the request is rejected with a 409 if another pool on the same GitHub target and runner group already claims it."""
+        :param runs_on: The name this pool registers under with GitHub — **the value workflows put in `runs-on:`**, and the only thing GitHub schedules a job on for a runner scale set."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -970,8 +834,7 @@ class GitHubRunners(ApiBaseSync):
                 json_body=to_json_value(
                     CreateGithubRunnerRequest(
                         connection=connection,
-                        egress_mode=egress_mode,
-                        extra_egress_fqdns=extra_egress_fqdns,
+                        egress=egress,
                         flavor=flavor,
                         max_runners=max_runners,
                         min_runners=min_runners,
@@ -1007,7 +870,7 @@ class GitHubRunners(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> GithubRunnerResponse:
-        """Get a single `GithubRunner` pool CR by name (status polling)."""
+        """Get a GitHub runner pool and its status by name."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -1045,16 +908,9 @@ class GitHubRunners(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """Delete a `GithubRunner` pool CR by name.
+        """Delete a GitHub runner pool by name.
 
-        Idempotent: 204 even when already absent. The operator's finalizer tears
-        down the `AutoscalingRunnerSet` (ARC deregisters the scale set from
-        GitHub), the config secret, and the network policy via ownerReference GC.
-
-        The 204 is held until the CR is observed gone (bounded — see
-        [`DELETE_SETTLE_BUDGET`]). `Api::delete` only *marks* a finalized object,
-        so returning on its acknowledgement made the client's post-delete refetch
-        race the finalizer and re-render the pool it had just deleted."""
+        Idempotent: 204 even when already absent."""
         self._request(
             ApiRequest(
                 method="delete",
@@ -1086,11 +942,7 @@ class GitHubRunners(ApiBaseSync):
         name: str,
         *,
         connection: str | None | Unset = UNSET,
-        egress_mode: GithubRunnerEgressModeDto
-        | GithubRunnerEgressModeDtoLiteral
-        | None
-        | Unset = UNSET,
-        extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         max_runners: int | None | Unset = UNSET,
         min_runners: int | None | Unset = UNSET,
@@ -1106,48 +958,15 @@ class GitHubRunners(ApiBaseSync):
     ) -> GithubRunnerResponse:
         """Edit a `GithubRunner` pool in place.
 
-        Exists because the alternative — delete and recreate — deregisters the scale
-        set from GitHub, which drops the `runs-on:` target and interrupts whatever
-        was running. Every field below can change without that happening.
-
-        ## What the operator does with each field
-        - **`min_runners` / `max_runners`** — a live resize. ARC moves the target
-          count on the existing `AutoscalingRunnerSet`; no pod is recreated and no
-          running job is touched.
-        - **`flavor` / `runner_image`** — a template change. The runner pod spec is
-          rewritten, so jobs already executing finish on the old template and the
-          next ones start on the new one. Nothing is killed mid-job.
-        - **`runner_group`** — re-registers the scale set into another GitHub runner
-          group. Brief, and the scale-set name is unchanged, so `runs-on:` keeps
-          working.
-        - **`runs_on`** — deregisters the scale set and registers it again under a
-          new name. The one edit here that workflows can see, and the one with
-          downtime: GitHub will not move a registration's runner label in place, so
-          the `AutoscalingRunnerSet` is deleted and re-applied (its Kubernetes name
-          is unchanged, as is every other object). ARC drains in-flight runners
-          first, so no job is killed, but the pool accepts nothing until the new
-          registration is live, and a workflow still naming the old value queues
-          until it is updated. `""` hands the name back to the derived one.
-        - **`extra_egress_fqdns`** — the pool's network policy is re-rendered. It
-          replaces the previous list wholesale rather than merging into it. Entries
-          are `host` (443/TCP) or `host:port`.
-        - **`egress_mode`** — the pool's network policy is re-rendered, in place and
-          without recreating a pod. Cilium applies the new policy to the live
-          endpoints, so a job already running keeps its established connections and
-          only its *next* connect is judged by the new posture.
-        - **`connection`** — the pool's config secret is re-projected from the new
-          credential. This is the rotation path: swap in a fresh App key or PAT
-          without the scale set ever leaving GitHub.
-
-        `scope` is deliberately not editable; see [`UpdateGithubRunnerRequest`].
+        The pool stays registered with GitHub: its `runs-on:` target and its running jobs are
+        kept.
 
         :param connection: Move the pool to a different `GithubConnection` — the leaf name, same value `CreateGithubRunnerRequest.connection` takes. Used to swap in a rotated credential without deregistering the scale set. The new connection must point at the same GitHub host as the current one.
-        :param extra_egress_fqdns: Replacement egress allow-list (it replaces the previous one wholesale, it is not merged entry by entry). Send `[]` to keep only the built-in GitHub Actions preset. Entries are `host` (443/TCP) or `host:port`.
         :param max_runners: New concurrency ceiling. Live resize, same as `min_runners`.
-        :param min_runners: New warm-runner floor. Live resize — ARC changes the target without recreating pods.
+        :param min_runners: New warm-runner floor. Applied without recreating pods.
         :param runner_group: New GitHub runner group (org scope only). Send `""` to fall back to GitHub's default group.
         :param runner_image: New runner container image. Rolls the runner template, same as `flavor`. Send `""` to go back to the platform-pinned default.
-        :param runs_on: New `runs-on:` name. Send `""` to go back to the name Hyperfluid derives from the pool name.  Unlike every other field here this one is **not** transparent to running workflows: the scale set is deregistered and registered again under the new name, so a workflow still saying `runs-on: <old name>` queues until it is edited.  It is also the only edit with downtime. GitHub will not move a registration's runner label in place, so the `AutoscalingRunnerSet` is deleted and re-applied (under its unchanged Kubernetes name). ARC drains in-flight runners first — no job is killed — but the pool accepts nothing until the new registration is live. `status.message` names the old value to keep using meanwhile."""
+        :param runs_on: New `runs-on:` name. Send `""` to go back to the name Hyperfluid derives from the pool name."""
         response = self._request(
             ApiRequest(
                 method="patch",
@@ -1164,8 +983,7 @@ class GitHubRunners(ApiBaseSync):
                 json_body=to_json_value(
                     UpdateGithubRunnerRequest(
                         connection=connection,
-                        egress_mode=egress_mode,
-                        extra_egress_fqdns=extra_egress_fqdns,
+                        egress=egress,
                         flavor=flavor,
                         max_runners=max_runners,
                         min_runners=min_runners,

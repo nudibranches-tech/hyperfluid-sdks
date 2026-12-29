@@ -23,7 +23,7 @@ class UpdateProductRequest(BaseModel):
 
     staging_harbor_id: UUID | None | Unset = UNSET
     """Preview's harbor: only the catalog's own, the one every environment is in. Any other is
-    refused with 409 `harbor_not_in_catalog` (ADR-0060 D12)."""
+    refused with 409 `harbor_not_in_catalog`."""
 
     steward_group_id: UUID | None | Unset = UNSET
 
@@ -42,6 +42,6 @@ class UpdateProductRequestParam(t.TypedDict, total=False):
 
     staging_harbor_id: UUID | None
     """Preview's harbor: only the catalog's own, the one every environment is in. Any other is
-    refused with 409 `harbor_not_in_catalog` (ADR-0060 D12)."""
+    refused with 409 `harbor_not_in_catalog`."""
 
     steward_group_id: UUID | None

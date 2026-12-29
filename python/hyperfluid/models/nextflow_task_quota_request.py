@@ -9,7 +9,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class NextflowTaskQuotaRequest(BaseModel):
-    """Ceiling on the task namespace. `None` fields resolve to the platform
+    """Ceiling on the task namespace. Absent fields resolve to the platform
     defaults."""
 
     cpu: str | None = None

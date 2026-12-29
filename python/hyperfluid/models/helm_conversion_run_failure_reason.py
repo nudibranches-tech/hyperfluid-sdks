@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class HelmConversionRunFailureReason(StrEnum):
-    """Why a run ended `Failed` (§1.9). Stored on the console row as
-    `failure_reason`, and the key of the console's `failure.<reason>` copy."""
+    """Why a run ended `Failed`."""
 
     INVALID_REF = "invalid_ref"
     INVALID_CHART_PATH = "invalid_chart_path"

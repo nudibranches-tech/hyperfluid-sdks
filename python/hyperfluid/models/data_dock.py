@@ -31,7 +31,7 @@ class DataDock(BaseModel):
     name: str
 
     port: int
-    """This is i16 to match the sqlx type for port but this should never be negative (constraints are already in place in the db)"""
+    """Port of the data dock."""
 
     refresh_interval: int
 
@@ -57,16 +57,11 @@ class DataDock(BaseModel):
 
     maintenance_identity_subject: str | None = None
     """JWT `sub` of the dock's maintenance service account — the identity
-    Iceberg table maintenance authenticates as, and nothing else does.
-
-    The `sub` rather than the client id because that is what Trino makes the
-    principal, so it is what OPA matches on `input.context.identity.user`
-    and what a resource-group selector on `user` can name. `None` until the
-    operator has reconciled the dock since the identity was introduced."""
+    Iceberg table maintenance authenticates as, and nothing else does."""
 
     opa_uri: str | None = None
 
     operator_identity_subject: str | None = None
-    """JWT `sub` of the dock's `<dock>-trino-oauth-sa`, written by the operator."""
+    """JWT `sub` of the dock's `<dock>-trino-oauth-sa`, written by the platform."""
 
     refreshed_at: datetime | None = None

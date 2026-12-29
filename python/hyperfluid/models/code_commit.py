@@ -28,7 +28,7 @@ class CodeCommit(BaseModel):
     """The first line of the message."""
 
     additions: int | None = None
-    """Lines it added and removed; `None` when the forge does not count them."""
+    """Lines it added and removed; absent when the forge does not count them."""
 
     authored_at: datetime | None = None
 

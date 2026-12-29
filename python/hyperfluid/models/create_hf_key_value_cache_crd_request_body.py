@@ -11,6 +11,7 @@ if t.TYPE_CHECKING:
         ResourceRequirementsSpec,
         ResourceRequirementsSpecParam,
     )
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -22,12 +23,12 @@ class CreateHfKeyValueCacheCrdRequestBody(BaseModel):
     with a letter or digit, only letters/digits/hyphens in between."""
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only)."""
+    """Optional description."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     image: str | None | Unset = UNSET
-    """Valkey container image. Omit to track the platform default, which is
-    resolved at reconcile time — do NOT materialise it here, or the value is
-    persisted into the CRD spec and frozen (see CLAUDE.md)."""
+    """Valkey container image. Omit to use the platform's image, and to follow it when it changes."""
 
     maxmemory: str | None | Unset = UNSET
     """Valkey maxmemory setting (e.g. "256mb")."""
@@ -36,7 +37,7 @@ class CreateHfKeyValueCacheCrdRequestBody(BaseModel):
     """Valkey eviction policy."""
 
     port_forward: bool | None | Unset = UNSET
-    """Port forwarding (ADR-0062): `true` lets principals holding
+    """Port forwarding: `true` lets principals holding
     `hf_key_value_cache:port_forward` on this cache open tunnels to its
     port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to
     keep it off (it is never defaulted). `true` is refused with 403
@@ -48,7 +49,7 @@ class CreateHfKeyValueCacheCrdRequestBody(BaseModel):
     ) = UNSET
 
     tags: list[str] | None = None
-    """User-defined tags (DB-only)."""
+    """User-defined tags."""
 
 
 class _CreateHfKeyValueCacheCrdRequestBodyParamRequired(t.TypedDict):
@@ -63,12 +64,12 @@ class CreateHfKeyValueCacheCrdRequestBodyParam(
     """The JSON of :class:`CreateHfKeyValueCacheCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
     description: str | None
-    """Optional description (DB-only)."""
+    """Optional description."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     image: str | None
-    """Valkey container image. Omit to track the platform default, which is
-    resolved at reconcile time — do NOT materialise it here, or the value is
-    persisted into the CRD spec and frozen (see CLAUDE.md)."""
+    """Valkey container image. Omit to use the platform's image, and to follow it when it changes."""
 
     maxmemory: str | None
     """Valkey maxmemory setting (e.g. "256mb")."""
@@ -77,7 +78,7 @@ class CreateHfKeyValueCacheCrdRequestBodyParam(
     """Valkey eviction policy."""
 
     port_forward: bool | None
-    """Port forwarding (ADR-0062): `true` lets principals holding
+    """Port forwarding: `true` lets principals holding
     `hf_key_value_cache:port_forward` on this cache open tunnels to its
     port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to
     keep it off (it is never defaulted). `true` is refused with 403
@@ -87,4 +88,4 @@ class CreateHfKeyValueCacheCrdRequestBodyParam(
     resources: ResourceRequirementsSpec | ResourceRequirementsSpecParam | None
 
     tags: list[str]
-    """User-defined tags (DB-only)."""
+    """User-defined tags."""

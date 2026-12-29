@@ -12,10 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class PipelinesPage(BaseModel):
-    """One page of `GET /organizations/{organization_id}/pipelines`.
-
-    Shape mirrors `ManagedPostgresqlBackupsPage` (`data`/`total`/`page`/`limit`) —
-    same pagination contract, different resource."""
+    """One page of `GET /organizations/{organization_id}/pipelines`."""
 
     data: list[PipelineResponseData]
 

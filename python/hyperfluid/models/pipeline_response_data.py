@@ -26,11 +26,13 @@ class PipelineResponseData(BaseModel):
 
     status: bool
     """`true` while the pipeline is scheduling runs — the inverse of
-    [`Self::suspended`], kept as the field older clients read."""
+    `suspended`, kept as the field older clients read."""
 
     suspended: bool
-    """Whether the underlying CronJob is suspended (no new scheduled runs).
-    Read from the pipeline CRD, so it reflects what the cluster will do
-    rather than what the console last asked for."""
+    """Whether the underlying CronJob is suspended (no new scheduled runs)."""
 
     type: str
+
+    schedule: str | None = None
+    """Cron expression, `one_off` or `manual`: a manual pipeline has no
+    schedule to suspend."""

@@ -14,7 +14,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class OrganizationPolicy(BaseModel):
     """An org-global authorization guardrail (the restrictive counterpart to a
-    per-principal [`Grant`]). For any request matching `(action, resource)`,
+    per-principal `Grant`). For any request matching `(action, resource)`,
     access is denied unless every requirement holds — evaluated for *all*
     principals, ANDed into the decision after the identity allow/deny pass."""
 
@@ -37,6 +37,5 @@ class OrganizationPolicy(BaseModel):
     description: str | None = None
 
     resource_uuid: UUID | None = None
-    """Two-tier key — see `Grant::resource_uuid`. `Some` = attached (the
-    bucket-policy analogue, immune to slug-reuse snap-back); `None` = the
-    org-global SCP pattern."""
+    """The resource the policy is attached to; absent for a policy that applies to the whole
+    organization."""

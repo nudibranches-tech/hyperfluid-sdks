@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class DecisionSurface(StrEnum):
-    """A decision API a serving exposes (`docs/architecture/decision-models.md` §3)."""
+    """A decision API a serving exposes."""
 
     SYSTEMONE = "systemone"
     SCORE = "score"

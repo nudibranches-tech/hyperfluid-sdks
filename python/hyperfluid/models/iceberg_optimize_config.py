@@ -54,7 +54,7 @@ class IcebergOptimizeConfig(BaseModel):
     last_run_status: str | None = None
 
     max_duration_minutes: int | None = None
-    """Wall-clock budget for a run. `None` means unbounded, which is also what
+    """Wall-clock budget for a run. Absent means unbounded, which is also what
     every pre-existing config has."""
 
     tables_optimized: int | None = None

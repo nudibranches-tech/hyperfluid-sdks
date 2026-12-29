@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class PlacementProduct(StrEnum):
-    """A product whose workloads are placed. The wire form is the variant name
-    (PascalCase, no `rename_all`), like `VolumeProduct`."""
+    """A product whose workloads are placed."""
 
     VIRTUAL_MACHINE = "VirtualMachine"
     DEV_WORKSTATION = "DevWorkstation"

@@ -25,7 +25,7 @@ class ModelServingResponse(BaseModel):
     """Human-readable display name"""
 
     enabled: bool
-    """`false` when the workload has been stopped (#3712) — still listed,
+    """`false` when the workload has been stopped — still listed,
     still deletable, holding no GPU."""
 
     model_id: str
@@ -34,7 +34,7 @@ class ModelServingResponse(BaseModel):
     model_type: ModelType
 
     name: str
-    """CRD resource name"""
+    """Name of the model serving."""
 
     ready_replicas: int
     """Ready replicas"""
@@ -47,19 +47,19 @@ class ModelServingResponse(BaseModel):
     """Total desired replicas"""
 
     decision_surfaces: list[DecisionSurface] | None = None
-    """The decision surfaces this serving exposes, as published by the
-    operator (decision servings only; `None` otherwise)."""
+    """The decision surfaces this serving exposes (decision servings
+    only; absent otherwise)."""
 
     endpoint: str | None = None
     """OpenAI-compatible endpoint"""
 
     message: str | None = None
-    """The human sentence behind [`Self::phase`]. For an unschedulable pod
+    """The human sentence behind `phase`. For an unschedulable pod
     this is the SCHEDULER's own message, carried verbatim so the console
-    can show it without kubectl (#3711)."""
+    can show it without kubectl."""
 
     phase: ModelServingPhase | None = None
 
     reason: str | None = None
-    """Machine-readable reason behind [`Self::phase`] — `Unschedulable`,
-    `GpuBudgetExceeded`, `NotEntitled`… `None` while nothing is wrong."""
+    """Machine-readable reason behind `phase` — `Unschedulable`,
+    `GpuBudgetExceeded`, `NotEntitled`… absent while nothing is wrong."""

@@ -24,10 +24,10 @@ class CopilotGenerateRequest(BaseModel):
 
     existing_widget_titles: list[str] | None = None
     """Titles of widgets already on the dashboard, so the copilot avoids
-    duplicates and builds complementary ones (issue #2955)."""
+    duplicates and builds complementary ones."""
 
     history: t.Sequence[CopilotTurn | CopilotTurnParam] | None = None
-    """Prior conversation turns for context (issue #2955). Bounded server-side."""
+    """Prior conversation turns for context. Bounded server-side."""
 
     model: str | None | Unset = UNSET
     """Model override; defaults to the platform's generation model."""
@@ -51,10 +51,10 @@ class CopilotGenerateRequestParam(_CopilotGenerateRequestParamRequired, total=Fa
 
     existing_widget_titles: list[str]
     """Titles of widgets already on the dashboard, so the copilot avoids
-    duplicates and builds complementary ones (issue #2955)."""
+    duplicates and builds complementary ones."""
 
     history: t.Sequence[CopilotTurn | CopilotTurnParam]
-    """Prior conversation turns for context (issue #2955). Bounded server-side."""
+    """Prior conversation turns for context. Bounded server-side."""
 
     model: str | None
     """Model override; defaults to the platform's generation model."""

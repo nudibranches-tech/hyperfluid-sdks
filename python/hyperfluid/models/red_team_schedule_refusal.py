@@ -16,6 +16,7 @@ class RedTeamScheduleRefusal(StrEnum):
     INVALID_REQUEST = "invalid_request"
     REPOSITORY_MISSING = "repository_missing"
     INTERNAL_ERROR = "internal_error"
+    ORGANIZATION_SUSPENDED = "organization_suspended"
 
 
 RedTeamScheduleRefusalLiteral: t.TypeAlias = t.Literal[
@@ -28,5 +29,6 @@ RedTeamScheduleRefusalLiteral: t.TypeAlias = t.Literal[
     "invalid_request",
     "repository_missing",
     "internal_error",
+    "organization_suspended",
 ]
 """The values of :class:`RedTeamScheduleRefusal`, which arguments take as plain strings too."""

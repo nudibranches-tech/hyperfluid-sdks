@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class CredentialLocation(StrEnum):
-    """Where a credential a detail row describes actually lives — the three forms
-    `hf_lib_domain_pipeline::models::api_key::ApiKey` can take in the document."""
+    """Where a credential is stored."""
 
     SECRET = "secret"
     ENV = "env"

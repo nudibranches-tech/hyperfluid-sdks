@@ -13,7 +13,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventVolumeBackupActionVariant(BaseModel):
     """A principal released a restore's hold on a volume ("start with an empty volume") or
-    deleted an app or workstation without its final restore point (ADR-0063 D9, D11)."""
+    deleted an app or workstation without its final restore point."""
 
     data: VolumeBackupActionLog
 

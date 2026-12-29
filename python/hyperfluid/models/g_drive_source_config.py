@@ -21,12 +21,7 @@ class GDriveSourceConfig(BaseModel):
     """Optional folder prefix within the bucket"""
 
     private_key: str | None = None
-    """The service account's PEM-encoded private key, as a literal.
-
-    Optional since #4002: a caller may send `private_key_secret` instead, and
-    exactly one of the two is required. It stays a plain string so every
-    client written before the secret form keeps working unchanged — and it
-    remains the only form an already-created pipeline has."""
+    """The service account's PEM-encoded private key, as a literal."""
 
     private_key_secret: SecretRef | None = None
 
@@ -45,12 +40,7 @@ class GDriveSourceConfigParam(_GDriveSourceConfigParamRequired, total=False):
     """Optional folder prefix within the bucket"""
 
     private_key: str | None
-    """The service account's PEM-encoded private key, as a literal.
-
-    Optional since #4002: a caller may send `private_key_secret` instead, and
-    exactly one of the two is required. It stays a plain string so every
-    client written before the secret form keeps working unchanged — and it
-    remains the only form an already-created pipeline has."""
+    """The service account's PEM-encoded private key, as a literal."""
 
     private_key_secret: SecretRef | SecretRefParam | None
 

@@ -43,9 +43,12 @@ class ConsoleConfigFeatureFlag(StrEnum):
     VIRTUAL_DESKTOPS_ENABLED = "virtual_desktops_enabled"
     TRANSCRIPTION_MODELS_ENABLED = "transcription_models_enabled"
     ARGOCD_ENABLED = "argocd_enabled"
+    STREAM_CONNECT_ENABLED = "stream_connect_enabled"
+    FLINK_ENABLED = "flink_enabled"
     SHOW_SIGNUP_PAGE = "show_signup_page"
     YGGDRASIL_ENABLED = "yggdrasil_enabled"
     LLM_ASYNC_ENABLED = "llm_async_enabled"
+    MCP_GATEWAY_ENABLED = "mcp_gateway_enabled"
 
 
 ConsoleConfigFeatureFlagLiteral: t.TypeAlias = t.Literal[
@@ -85,8 +88,11 @@ ConsoleConfigFeatureFlagLiteral: t.TypeAlias = t.Literal[
     "virtual_desktops_enabled",
     "transcription_models_enabled",
     "argocd_enabled",
+    "stream_connect_enabled",
+    "flink_enabled",
     "show_signup_page",
     "yggdrasil_enabled",
     "llm_async_enabled",
+    "mcp_gateway_enabled",
 ]
 """The values of :class:`ConsoleConfigFeatureFlag`, which arguments take as plain strings too."""

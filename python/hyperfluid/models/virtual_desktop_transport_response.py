@@ -16,7 +16,7 @@ class VirtualDesktopTransportResponse(BaseModel):
     """The transport of a desktop."""
 
     bluewarp_ready: bool
-    """The operator's `DesktopReady` is `True`: a Bluewarp session can reach
+    """The platform's `DesktopReady` is `True`: a Bluewarp session can reach
     the desktop."""
 
     restart_required: bool

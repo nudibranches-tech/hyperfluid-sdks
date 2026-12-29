@@ -18,8 +18,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class NextflowCrdResponse(BaseModel):
-    """The live `Nextflow` CRD spec (source of truth in K8s) plus the
-    operator-owned `status`."""
+    """The live configuration of a Nextflow environment, with its runtime `status`."""
 
     buckets: list[str]
 

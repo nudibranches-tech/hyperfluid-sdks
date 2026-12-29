@@ -15,18 +15,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class UpdateGithubConnectionRequest(BaseModel):
-    """Request body for updating a `GithubConnection`.
-
-    Not `Serialize`, for the same reason as [`CreateGithubConnectionRequest`].
-
-    The credential is mandatory even when only the host is moving. A stored
-    credential is write-only — no endpoint hands one back — so there is nothing
-    to partially edit, and re-proving the replacement against the effective host
-    is what keeps "I updated the connection" from meaning "my pools start
-    failing at the next token refresh".
-
-    The name is not editable: it is what every pool's `connection_secret_name`
-    resolves through, so a rename is a delete plus a create, not an update."""
+    """Request body for updating a `GithubConnection`."""
 
     credential: GithubConnectionCredentialDto | GithubConnectionCredentialDtoParam
 

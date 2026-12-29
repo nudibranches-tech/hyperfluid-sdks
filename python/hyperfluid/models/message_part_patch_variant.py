@@ -16,4 +16,4 @@ class MessagePartPatchVariant(BaseModel):
     kind: t.Literal["patch"] = "patch"
 
     id: str | None = None
-    """opencode part id (`prt_...`); see `Text::id`."""
+    """Id of the part (`prt_...`)."""

@@ -29,12 +29,6 @@ Condition: t.TypeAlias = t.Annotated[
 decision time against the principal's attributes (ABAC) or the request
 context derived from the call's payload.
 
-The tagged representation lets new context sources be added without
-reshaping stored grants. Matching is membership-based: a key may carry
-multiple values (a user holding `region::occitanie` and `region::paris`, or
-a create request tagging several labels), and the condition holds when
-`value` is among them.
-
 Told apart by `kind`; a variant this SDK version does not know is an `UnknownVariant`."""
 
 ConditionParam: t.TypeAlias = (

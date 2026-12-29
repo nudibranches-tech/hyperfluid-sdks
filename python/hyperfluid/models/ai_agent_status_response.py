@@ -15,7 +15,7 @@ class AiAgentStatusResponse(BaseModel):
     """The `AiAgentStatusResponse` object."""
 
     phase: str
-    """Operator-reported phase: Pending, Provisioning, AwaitingServiceAccount,
+    """Platform-reported phase: Pending, Provisioning, AwaitingServiceAccount,
     AwaitingRuntime, Running, Failed, Terminating."""
 
     mail: AiAgentMailStatusDto | None = None

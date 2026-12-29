@@ -12,6 +12,6 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class WorkstationSkillRegistriesResponse(BaseModel):
-    """A workstation's attached registries, as read back from its CR."""
+    """The skill registries attached to a workstation."""
 
     skill_registries: list[SkillRegistryRefDto]

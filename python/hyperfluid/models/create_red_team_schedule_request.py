@@ -25,13 +25,11 @@ class CreateRedTeamScheduleRequest(BaseModel):
     repository_id: UUID
 
     budget: int | None | Unset = UNSET
-    """Agent invocations per run. Absent: the profile's default, resolved
-    when each run is reconciled."""
+    """Agent invocations per run. Absent: the profile's default."""
 
     model: str | None | Unset = UNSET
-    """The model each run requests, one the `red_team_allowed_models` rule
-    lists (checked now and at every fire). Absent: the platform default,
-    resolved when each run is reconciled."""
+    """The model each run requests, one the `red_team_allowed_models` rule lists (checked now and
+    at every fire). Absent: the platform default."""
 
     scope_paths: list[str] | None | Unset = UNSET
 
@@ -52,12 +50,10 @@ class CreateRedTeamScheduleRequestParam(
     """The JSON of :class:`CreateRedTeamScheduleRequest` as a dict, keyed by its JSON names: methods take either."""
 
     budget: int | None
-    """Agent invocations per run. Absent: the profile's default, resolved
-    when each run is reconciled."""
+    """Agent invocations per run. Absent: the profile's default."""
 
     model: str | None
-    """The model each run requests, one the `red_team_allowed_models` rule
-    lists (checked now and at every fire). Absent: the platform default,
-    resolved when each run is reconciled."""
+    """The model each run requests, one the `red_team_allowed_models` rule lists (checked now and
+    at every fire). Absent: the platform default."""
 
     scope_paths: list[str] | None

@@ -5,8 +5,8 @@ from ..serialization import StrEnum
 
 
 class PlatformUplinkAction(StrEnum):
-    """What a [`PlatformUplinkEventLog`] records. Closed: each writer accepts
-    one subset ([`Self::subset`]) and refuses the others."""
+    """What a `PlatformUplinkEventLog` records. Closed: each writer accepts
+    one subset (`subset`) and refuses the others."""
 
     UPLINK_READ = "uplink_read"
     CREATED = "created"

@@ -5,8 +5,7 @@ from ..serialization import StrEnum
 
 
 class VolumeProduct(StrEnum):
-    """A product whose volumes the catalogue places. The wire form is the variant
-    name (PascalCase, no `rename_all`)."""
+    """A product whose volumes the catalogue places."""
 
     CONTAINER_APP = "ContainerApp"
     CONTAINER_APP_SHARED = "ContainerAppShared"

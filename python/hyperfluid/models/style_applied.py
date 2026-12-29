@@ -26,4 +26,4 @@ class StyleApplied(BaseModel):
     version: int
 
     build_id: UUID | None = None
-    """The Build queued for the Change's head; `None` for an open Change that already had one."""
+    """The Build queued for the Change's head; absent for an open Change that already had one."""

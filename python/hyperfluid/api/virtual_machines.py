@@ -30,6 +30,7 @@ from ..models import (
     VirtualMachineSortLiteral,
     VirtualMachinesPage,
     VolumeBackupInput,
+    WorkloadEgress,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._pages import (
@@ -66,6 +67,7 @@ if t.TYPE_CHECKING:
         VirtualMachinePortDtoParam,
         VirtualMachineResourcesPatchParam,
         VolumeBackupInputParam,
+        WorkloadEgressParam,
     )
 
 
@@ -167,6 +169,7 @@ class AsyncVirtualMachines(ApiBaseAsync):
         | CreateVirtualMachineDesktopBodyParam
         | None
         | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
         | None
         | Unset = UNSET,
@@ -189,18 +192,18 @@ class AsyncVirtualMachines(ApiBaseAsync):
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd`.
 
         :param cpu: Number of vCPUs, e.g. "2".
-        :param description: Optional description (DB-only).
+        :param description: Optional description.
         :param disk: Root disk size, e.g. "40Gi".
         :param image_key: Object key of an enabled image of that source, from the image catalog.
         :param image_source_ref: Name of the platform image source, from the image catalog.
         :param memory: Guest memory, e.g. "4Gi".
-        :param name: VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the name of its in-environment Service. Must be a DNS label of at most 60 characters.
+        :param name: VM name, a DNS label of at most 60 characters. With a `vm-` prefix, it is also the name the VM is reached by inside its environment.
         :param network_ports: The ports the guest serves. Only declared ports are reachable from the rest of the environment, and the VM gets a stable address (`vm-<name>`). Absent or empty declares none: the VM is closed to its environment until ports are declared.
-        :param placement_group: The placement group to run in (ADR-0070), `shared-pool` included. Absent takes the defaults, resolved by the platform when the VM is created and never written into the VM. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a root disk that could only land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
-        :param port_forward: Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec, which reads as off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
+        :param placement_group: The placement group to run in, `shared-pool` included. Absent takes the defaults, resolved by the platform when the VM is created and never written into the VM. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a root disk that could only land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+        :param port_forward: Turn port forwarding on for this VM. Absent writes nothing into the spec, which reads as off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
         :param root_disk_volume_backend: The volume backend of the root disk. Absent lets the platform choose (the environment, organization or platform default, else the cluster's default storage class). Fixed at creation.
         :param running: Whether the VM should be running after creation.
-        :param tags: User-defined tags (DB-only).
+        :param tags: User-defined tags.
         :param user_data_secret_name: Name of a secret-manager entry holding cloud-init user-data. Consumed once at first boot, so it cannot be changed afterwards."""
         response = await self._request(
             ApiRequest(
@@ -220,6 +223,7 @@ class AsyncVirtualMachines(ApiBaseAsync):
                         description=description,
                         desktop=desktop,
                         disk=disk,
+                        egress=egress,
                         image_key=image_key,
                         image_source_ref=image_source_ref,
                         memory=memory,
@@ -401,6 +405,7 @@ class AsyncVirtualMachines(ApiBaseAsync):
         | Unset = UNSET,
         boot_order: builtins.list[str] | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         media: t.Sequence[VirtualMachineMediaDto | VirtualMachineMediaDtoParam]
         | None
         | Unset = UNSET,
@@ -428,14 +433,14 @@ class AsyncVirtualMachines(ApiBaseAsync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd`.
 
-        :param boot_order: The boot order, replacing the spec's (ADR-0079 D6): `rootDisk`, `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It sets the boot precedence: boot-layout devices it leaves out still boot after it, in the built-in order. Staged. `[]` returns to the built-in order; absent leaves it untouched.
-        :param description: Optional description (DB-only, not stored in CRD).
-        :param media: The ISO images attached as CD-ROMs (at most 2), replacing the spec's (ADR-0079 D6). Staged: applied at the next restart or start, each imported as soon as it is staged. `[]` removes them all; absent leaves them untouched. Images come from the media catalogue (`GET …/virtual-machines/{instance_id}/media-catalog`).
+        :param boot_order: The boot order, replacing the spec's: `rootDisk`, `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It sets the boot precedence: boot-layout devices it leaves out still boot after it, in the built-in order. Staged. `[]` returns to the built-in order; absent leaves it untouched.
+        :param description: Optional description.
+        :param media: The ISO images attached as CD-ROMs (at most 2), replacing the spec's. Staged: applied at the next restart or start, each imported as soon as it is staged. `[]` removes them all; absent leaves them untouched. Images come from the media catalogue (`GET …/virtual-machines/{instance_id}/media-catalog`).
         :param network_ports: The ports the guest serves, replacing the declared ones. Only declared ports are reachable from the rest of the environment. Absent leaves the declaration untouched; an empty list closes every port. Takes effect within seconds, without a restart.
-        :param port_forward: Turn port forwarding on (`true`) or off (`false`) for this VM (ADR-0062). Absent leaves it untouched. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
+        :param port_forward: Turn port forwarding on (`true`) or off (`false`) for this VM. Absent leaves it untouched. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
         :param remove_install_media: Set to `true` to detach the installation media of a VM installed from an installer image. Takes effect at the next restart.
         :param running: Set to `true` to start the VM, `false` to stop it.
-        :param tags: User-defined tags (DB-only, not stored in CRD)."""
+        :param tags: User-defined tags."""
         await self._request(
             ApiRequest(
                 method="patch",
@@ -453,6 +458,7 @@ class AsyncVirtualMachines(ApiBaseAsync):
                         boot_disk=boot_disk,
                         boot_order=boot_order,
                         description=description,
+                        egress=egress,
                         media=media,
                         network_ports=network_ports,
                         placement=placement,
@@ -759,6 +765,7 @@ class VirtualMachines(ApiBaseSync):
         | CreateVirtualMachineDesktopBodyParam
         | None
         | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
         | None
         | Unset = UNSET,
@@ -781,18 +788,18 @@ class VirtualMachines(ApiBaseSync):
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd`.
 
         :param cpu: Number of vCPUs, e.g. "2".
-        :param description: Optional description (DB-only).
+        :param description: Optional description.
         :param disk: Root disk size, e.g. "40Gi".
         :param image_key: Object key of an enabled image of that source, from the image catalog.
         :param image_source_ref: Name of the platform image source, from the image catalog.
         :param memory: Guest memory, e.g. "4Gi".
-        :param name: VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the name of its in-environment Service. Must be a DNS label of at most 60 characters.
+        :param name: VM name, a DNS label of at most 60 characters. With a `vm-` prefix, it is also the name the VM is reached by inside its environment.
         :param network_ports: The ports the guest serves. Only declared ports are reachable from the rest of the environment, and the VM gets a stable address (`vm-<name>`). Absent or empty declares none: the VM is closed to its environment until ports are declared.
-        :param placement_group: The placement group to run in (ADR-0070), `shared-pool` included. Absent takes the defaults, resolved by the platform when the VM is created and never written into the VM. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a root disk that could only land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
-        :param port_forward: Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec, which reads as off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
+        :param placement_group: The placement group to run in, `shared-pool` included. Absent takes the defaults, resolved by the platform when the VM is created and never written into the VM. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a root disk that could only land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+        :param port_forward: Turn port forwarding on for this VM. Absent writes nothing into the spec, which reads as off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
         :param root_disk_volume_backend: The volume backend of the root disk. Absent lets the platform choose (the environment, organization or platform default, else the cluster's default storage class). Fixed at creation.
         :param running: Whether the VM should be running after creation.
-        :param tags: User-defined tags (DB-only).
+        :param tags: User-defined tags.
         :param user_data_secret_name: Name of a secret-manager entry holding cloud-init user-data. Consumed once at first boot, so it cannot be changed afterwards."""
         response = self._request(
             ApiRequest(
@@ -812,6 +819,7 @@ class VirtualMachines(ApiBaseSync):
                         description=description,
                         desktop=desktop,
                         disk=disk,
+                        egress=egress,
                         image_key=image_key,
                         image_source_ref=image_source_ref,
                         memory=memory,
@@ -993,6 +1001,7 @@ class VirtualMachines(ApiBaseSync):
         | Unset = UNSET,
         boot_order: builtins.list[str] | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
+        egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET,
         media: t.Sequence[VirtualMachineMediaDto | VirtualMachineMediaDtoParam]
         | None
         | Unset = UNSET,
@@ -1020,14 +1029,14 @@ class VirtualMachines(ApiBaseSync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd`.
 
-        :param boot_order: The boot order, replacing the spec's (ADR-0079 D6): `rootDisk`, `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It sets the boot precedence: boot-layout devices it leaves out still boot after it, in the built-in order. Staged. `[]` returns to the built-in order; absent leaves it untouched.
-        :param description: Optional description (DB-only, not stored in CRD).
-        :param media: The ISO images attached as CD-ROMs (at most 2), replacing the spec's (ADR-0079 D6). Staged: applied at the next restart or start, each imported as soon as it is staged. `[]` removes them all; absent leaves them untouched. Images come from the media catalogue (`GET …/virtual-machines/{instance_id}/media-catalog`).
+        :param boot_order: The boot order, replacing the spec's: `rootDisk`, `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It sets the boot precedence: boot-layout devices it leaves out still boot after it, in the built-in order. Staged. `[]` returns to the built-in order; absent leaves it untouched.
+        :param description: Optional description.
+        :param media: The ISO images attached as CD-ROMs (at most 2), replacing the spec's. Staged: applied at the next restart or start, each imported as soon as it is staged. `[]` removes them all; absent leaves them untouched. Images come from the media catalogue (`GET …/virtual-machines/{instance_id}/media-catalog`).
         :param network_ports: The ports the guest serves, replacing the declared ones. Only declared ports are reachable from the rest of the environment. Absent leaves the declaration untouched; an empty list closes every port. Takes effect within seconds, without a restart.
-        :param port_forward: Turn port forwarding on (`true`) or off (`false`) for this VM (ADR-0062). Absent leaves it untouched. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
+        :param port_forward: Turn port forwarding on (`true`) or off (`false`) for this VM. Absent leaves it untouched. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
         :param remove_install_media: Set to `true` to detach the installation media of a VM installed from an installer image. Takes effect at the next restart.
         :param running: Set to `true` to start the VM, `false` to stop it.
-        :param tags: User-defined tags (DB-only, not stored in CRD)."""
+        :param tags: User-defined tags."""
         self._request(
             ApiRequest(
                 method="patch",
@@ -1045,6 +1054,7 @@ class VirtualMachines(ApiBaseSync):
                         boot_disk=boot_disk,
                         boot_order=boot_order,
                         description=description,
+                        egress=egress,
                         media=media,
                         network_ports=network_ports,
                         placement=placement,

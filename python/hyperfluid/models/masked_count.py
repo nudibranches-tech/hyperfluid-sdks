@@ -8,8 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class MaskedCount(BaseModel):
-    """What was masked before the text left the platform, per secret kind
-    (`SecretKind::as_str`)."""
+    """What was masked before the text left the platform, per kind of secret."""
 
     by_kind: dict[str, int]
 

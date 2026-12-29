@@ -41,6 +41,9 @@ class CodeMessage(BaseModel):
 
     session_id: str
 
+    completed_at: str | None = None
+    """ISO-8601 time the message was finished, once it is."""
+
     cost: float | None = None
     """Cost in USD for the turn, if reported."""
 
@@ -50,6 +53,9 @@ class CodeMessage(BaseModel):
     as an error callout in the assistant bubble — without this, a failed
     turn shows as an EMPTY assistant message and looks like a mystery
     instead of an actionable error."""
+
+    interrupted: bool | None = None
+    """The user stopped the turn while this message was written."""
 
     retry: MessageRetry | None = None
 

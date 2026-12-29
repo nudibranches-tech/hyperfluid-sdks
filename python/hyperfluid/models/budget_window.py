@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class BudgetWindow(StrEnum):
-    """Which period a budget covers: one 2h slot, or the calendar month (D1)."""
+    """Which period a budget covers: one 2h slot, or the calendar month."""
 
     SLOT = "slot"
     MONTH = "month"

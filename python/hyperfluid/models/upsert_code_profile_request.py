@@ -7,7 +7,6 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .code_network_dto import CodeNetworkDto, CodeNetworkDtoParam
     from .code_profile_sharing_dto import (
         CodeProfileSharingDto,
         CodeProfileSharingDtoLiteral,
@@ -20,6 +19,7 @@ if t.TYPE_CHECKING:
     )
     from .code_variable_dto import CodeVariableDto, CodeVariableDtoParam
     from .skill_registry_ref_dto import SkillRegistryRefDto, SkillRegistryRefDtoParam
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -28,13 +28,13 @@ class UpsertCodeProfileRequest(BaseModel):
 
     display_name: str
 
-    network: CodeNetworkDto | CodeNetworkDtoParam
-
     sharing: CodeProfileSharingDto | CodeProfileSharingDtoLiteral
 
     description: str | None | Unset = UNSET
 
     docker: bool | None | Unset = UNSET
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     idle_timeout_minutes: int | None | Unset = UNSET
 
@@ -66,8 +66,6 @@ class UpsertCodeProfileRequest(BaseModel):
 class _UpsertCodeProfileRequestParamRequired(t.TypedDict):
     display_name: str
 
-    network: CodeNetworkDto | CodeNetworkDtoParam
-
     sharing: CodeProfileSharingDto | CodeProfileSharingDtoLiteral
 
 
@@ -79,6 +77,8 @@ class UpsertCodeProfileRequestParam(
     description: str | None
 
     docker: bool | None
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     idle_timeout_minutes: int | None
 

@@ -24,7 +24,7 @@ class PlannedWrite(BaseModel):
     """The end of what the slot holds today."""
 
     ends_at: datetime | None = None
-    """When the access would end if approved now; `None` has no end."""
+    """When the access would end if approved now; absent has no end."""
 
     scope_path: str | None = None
-    """`None` is organization-wide."""
+    """Absent is organization-wide."""

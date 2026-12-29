@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class PlatformUplinkActorKind(StrEnum):
-    """Who wrote a [`PlatformUplinkEventLog`]."""
+    """Who wrote a `PlatformUplinkEventLog`."""
 
     PLATFORM_ADMIN = "platform_admin"
     UPLINK = "uplink"

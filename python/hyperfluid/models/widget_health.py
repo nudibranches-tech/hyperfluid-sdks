@@ -9,7 +9,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class WidgetHealth(BaseModel):
-    """Per-widget result of a dashboard health check (issue #2961)."""
+    """Per-widget result of a dashboard health check."""
 
     ok: bool
 

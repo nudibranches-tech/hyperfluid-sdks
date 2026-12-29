@@ -18,14 +18,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class CreateSharePointPipelineRequest(BaseModel):
     """Create a SharePoint connector: copy files from a SharePoint document library
-    into an S3 bucket, optionally extracting their text into an Iceberg table.
-
-    The extraction block is [`GDriveExtractionConfig`], reused rather than
-    copied. Nothing in it is specific to Google Drive — it is "the extraction
-    step a file connector appends", with the same two variants and the same OCR
-    configuration — and the name lags for the reason [`api_key::ApiKey`]'s does:
-    renaming it would churn the OpenAPI schema, the generated console client and
-    the CLI's progenitor types for no behavioural gain."""
+    into an S3 bucket, optionally extracting their text into an Iceberg table."""
 
     harbor_id: UUID
     """Harbor UUID that owns the destination bucket"""
@@ -35,7 +28,7 @@ class CreateSharePointPipelineRequest(BaseModel):
     source: SharePointSourceConfig
 
     bucket_name: str | None = None
-    """HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+    """Name of the destination bucket (must be Ready). Exactly one of `bucket_name` and
     `external_destination` is required."""
 
     decision: DecideStepConfig | None = None

@@ -35,8 +35,7 @@ class UserPoolStatus(BaseModel):
     """The facade's id for the pool, stable for its whole life."""
 
     restrictions: list[str] | None = None
-    """Codes of the security rules the operator applied to the spec
-    (`Restriction::code`), for the console to explain."""
+    """Codes of the security rules the platform applied to the spec."""
 
     staff_client: str | None = None
     """The pool's client in the organization's realm, deleted once the staff

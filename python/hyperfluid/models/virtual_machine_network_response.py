@@ -26,7 +26,7 @@ class VirtualMachineNetworkResponse(BaseModel):
 
     service_host: str | None = None
     """In-cluster DNS name of the Service, stable across restarts. Absent until
-    the operator has reported it."""
+    the platform has reported it."""
 
     service_name: str | None = None
     """Name of the ClusterIP Service in front of the VM (`vm-<name>`); absent

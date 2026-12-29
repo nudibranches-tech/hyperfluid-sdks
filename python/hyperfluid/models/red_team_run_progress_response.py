@@ -8,7 +8,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class RedTeamRunProgressResponse(BaseModel):
-    """Live progress, read from the CR's status while the run is active."""
+    """Live progress, while the run is active."""
 
     agents_spent: int
 

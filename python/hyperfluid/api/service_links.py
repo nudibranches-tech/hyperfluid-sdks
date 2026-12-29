@@ -131,7 +131,7 @@ class AsyncServiceLinks(ApiBaseAsync):
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/service-links`.
 
         :param target_port_names: The ports of a virtual machine target this link opens, by the names the VM declares them under. A virtual machine target needs this or a non-empty `target_ports`: a link opens the explicit list it was created with, never every declared port and never one declared later.
-        :param target_ports: Specific target ports to open. Empty ⇒ the operator resolves the default (a ContainerApp's primary port, or a fixed-port kind's known port)."""
+        :param target_ports: Specific target ports to open. Empty ⇒ the platform resolves the default (a ContainerApp's primary port, or a fixed-port kind's known port)."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -315,7 +315,7 @@ class ServiceLinks(ApiBaseSync):
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/service-links`.
 
         :param target_port_names: The ports of a virtual machine target this link opens, by the names the VM declares them under. A virtual machine target needs this or a non-empty `target_ports`: a link opens the explicit list it was created with, never every declared port and never one declared later.
-        :param target_ports: Specific target ports to open. Empty ⇒ the operator resolves the default (a ContainerApp's primary port, or a fixed-port kind's known port)."""
+        :param target_ports: Specific target ports to open. Empty ⇒ the platform resolves the default (a ContainerApp's primary port, or a fixed-port kind's known port)."""
         response = self._request(
             ApiRequest(
                 method="post",

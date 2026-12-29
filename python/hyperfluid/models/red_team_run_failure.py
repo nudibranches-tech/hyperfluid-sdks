@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class RedTeamRunFailure(StrEnum):
-    """Why a run failed: the operator's reason, or the console's own."""
+    """Why a run failed: the platform's reason, or the console's own."""
 
     INVALID_REF = "invalid_ref"
     REPOSITORY_REFUSED = "repository_refused"

@@ -12,6 +12,7 @@ if t.TYPE_CHECKING:
         ResourceRequirementsSpec,
         ResourceRequirementsSpecParam,
     )
+    from .workload_egress import WorkloadEgress, WorkloadEgressParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -23,19 +24,20 @@ class CreateHfRabbitMqCrdRequestBody(BaseModel):
     with a letter or digit, only letters/digits/hyphens in between."""
 
     description: str | None | Unset = UNSET
-    """Optional description (DB-only)."""
+    """Optional description."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None | Unset = UNSET
 
     image: str | None | Unset = UNSET
-    """RabbitMQ container image. Omit to track the platform default, which is
-    resolved at reconcile time. Do NOT materialise it here, or the value is
-    persisted into the CRD spec and frozen (see CLAUDE.md)."""
+    """RabbitMQ container image. Omit to use the platform's image, and to follow it when it
+    changes."""
 
     plugins: t.Sequence[RabbitMqPlugin | RabbitMqPluginLiteral] | None | Unset = UNSET
     """Optional plugins to enable, from the fixed allowlist."""
 
     replicas: int | None | Unset = UNSET
-    """Number of broker nodes: 1, 3 or 5. Omit to track the platform default,
-    which is resolved at reconcile time (never materialised here)."""
+    """Number of broker nodes: 1, 3 or 5. Omit to use the platform default, and to follow it when
+    it changes."""
 
     resources: (
         ResourceRequirementsSpec | ResourceRequirementsSpecParam | None | Unset
@@ -46,7 +48,7 @@ class CreateHfRabbitMqCrdRequestBody(BaseModel):
     to track the platform default."""
 
     tags: list[str] | None = None
-    """User-defined tags (DB-only)."""
+    """User-defined tags."""
 
 
 class _CreateHfRabbitMqCrdRequestBodyParamRequired(t.TypedDict):
@@ -61,19 +63,20 @@ class CreateHfRabbitMqCrdRequestBodyParam(
     """The JSON of :class:`CreateHfRabbitMqCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
     description: str | None
-    """Optional description (DB-only)."""
+    """Optional description."""
+
+    egress: WorkloadEgress | WorkloadEgressParam | None
 
     image: str | None
-    """RabbitMQ container image. Omit to track the platform default, which is
-    resolved at reconcile time. Do NOT materialise it here, or the value is
-    persisted into the CRD spec and frozen (see CLAUDE.md)."""
+    """RabbitMQ container image. Omit to use the platform's image, and to follow it when it
+    changes."""
 
     plugins: t.Sequence[RabbitMqPlugin | RabbitMqPluginLiteral] | None
     """Optional plugins to enable, from the fixed allowlist."""
 
     replicas: int | None
-    """Number of broker nodes: 1, 3 or 5. Omit to track the platform default,
-    which is resolved at reconcile time (never materialised here)."""
+    """Number of broker nodes: 1, 3 or 5. Omit to use the platform default, and to follow it when
+    it changes."""
 
     resources: ResourceRequirementsSpec | ResourceRequirementsSpecParam | None
 
@@ -82,4 +85,4 @@ class CreateHfRabbitMqCrdRequestBodyParam(
     to track the platform default."""
 
     tags: list[str]
-    """User-defined tags (DB-only)."""
+    """User-defined tags."""

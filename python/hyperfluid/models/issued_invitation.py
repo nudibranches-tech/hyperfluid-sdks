@@ -45,10 +45,10 @@ class IssuedInvitation(BaseModel):
     """Why the latest attempt failed, set only when `email_status` is `failed`."""
 
     email_last_attempt_at: datetime | None = None
-    """When the invitation e-mail was last attempted, `None` before any attempt."""
+    """When the invitation e-mail was last attempted, absent before any attempt."""
 
     invited_by: UUID | None = None
-    """`None` for invitations sent by the platform cockpit, whose admins are
+    """Absent for invitations sent by the platform cockpit, whose admins are
     not console users."""
 
     kind: InvitationKind | None = None

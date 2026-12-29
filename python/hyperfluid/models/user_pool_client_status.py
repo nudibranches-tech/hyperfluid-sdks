@@ -39,4 +39,4 @@ class UserPoolClientStatus(BaseModel):
     `issuer` (Confidential and Machine only)."""
 
     secret_rotation: str | None = None
-    """The `ROTATE_SECRET_ANNOTATION` value the current secret answers."""
+    """The last rotation request the current secret answers."""

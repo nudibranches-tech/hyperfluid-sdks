@@ -68,16 +68,16 @@ class AsyncMonitoringDevWorkstations(ApiBaseAsync):
     ) -> ResourceLogsResponse:
         """Get historical logs for a dev workstation.
 
-        :param search: Optional free-text search term, matched against the log message. Embedded as an escaped, case-insensitive LogsQL regex filter — never raw query syntax. Interpreted according to `search_mode`.
+        :param search: Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
         :param search_mode: How to interpret `search`: `text` (default, case-insensitive substring) or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
         :param pod: Optional exact `kubernetes.pod_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
         :param container: Optional exact `kubernetes.container_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
-        :param stream: Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact `stream:="…"` LogsQL filter.
-        :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
+        :param stream: Optional CRI stream filter (`stdout` | `stderr`).
+        :param level: Optional severity filter.
         :param start: Optional custom window start (unix epoch SECONDS, 1970 to the year 3000). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
         :param end: Optional custom window end (unix epoch SECONDS). See `start`. The window is fitted: read up to now, to its newest 30 days, at least a minute.
         :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500).
-        :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds (ADR-0064 §4.1)."""
+        :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -133,9 +133,8 @@ class AsyncMonitoringDevWorkstations(ApiBaseAsync):
     ) -> ResourceMetricsResponse:
         """Get historical resource metrics for a dev workstation.
 
-        Distinct from the owner-only live `/api/dev/workstations/{id}/metrics`
-        endpoint: this serves the same PromQL-backed panel set as every other
-        monitoring resource, scoped to the workstation's single pod.
+        Returns the same panels as the other monitoring resources. The owner's live view is
+        `/api/dev/workstations/{id}/metrics`.
 
         :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
         :param from_: Start of an explicit window, RFC 3339. Given with `to`.
@@ -251,16 +250,16 @@ class MonitoringDevWorkstations(ApiBaseSync):
     ) -> ResourceLogsResponse:
         """Get historical logs for a dev workstation.
 
-        :param search: Optional free-text search term, matched against the log message. Embedded as an escaped, case-insensitive LogsQL regex filter — never raw query syntax. Interpreted according to `search_mode`.
+        :param search: Optional free-text search term, matched against the log message. Interpreted according to `search_mode`.
         :param search_mode: How to interpret `search`: `text` (default, case-insensitive substring) or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
         :param pod: Optional exact `kubernetes.pod_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
         :param container: Optional exact `kubernetes.container_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
-        :param stream: Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact `stream:="…"` LogsQL filter.
-        :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
+        :param stream: Optional CRI stream filter (`stdout` | `stderr`).
+        :param level: Optional severity filter.
         :param start: Optional custom window start (unix epoch SECONDS, 1970 to the year 3000). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
         :param end: Optional custom window end (unix epoch SECONDS). See `start`. The window is fitted: read up to now, to its newest 30 days, at least a minute.
         :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500).
-        :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds (ADR-0064 §4.1)."""
+        :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -316,9 +315,8 @@ class MonitoringDevWorkstations(ApiBaseSync):
     ) -> ResourceMetricsResponse:
         """Get historical resource metrics for a dev workstation.
 
-        Distinct from the owner-only live `/api/dev/workstations/{id}/metrics`
-        endpoint: this serves the same PromQL-backed panel set as every other
-        monitoring resource, scoped to the workstation's single pod.
+        Returns the same panels as the other monitoring resources. The owner's live view is
+        `/api/dev/workstations/{id}/metrics`.
 
         :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
         :param from_: Start of an explicit window, RFC 3339. Given with `to`.

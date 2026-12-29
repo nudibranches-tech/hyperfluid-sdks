@@ -5,7 +5,7 @@ from ..serialization import StrEnum
 
 
 class PortForwardPhase(StrEnum):
-    """Which moment of a port-forward session a [`PortForwardLog`] records."""
+    """Which moment of a port-forward session a `PortForwardLog` records."""
 
     OPENED = "opened"
     ACTIVE = "active"

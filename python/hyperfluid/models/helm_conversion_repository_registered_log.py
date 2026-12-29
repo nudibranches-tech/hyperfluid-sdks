@@ -9,7 +9,7 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class HelmConversionRepositoryRegisteredLog(BaseModel):
-    """Audit payload for a Helm Conversion repository registration (ADR-0072).
+    """Audit payload for a Helm Conversion repository registration.
     The actor is the enclosing request's `oauth_id`."""
 
     clone_secret_id: UUID
