@@ -1,4 +1,3 @@
-# Written by `perseid init` or `perseid sync`, which rewrite it: delete this line to keep your edits.
 name: SDK Release
 
 on:
