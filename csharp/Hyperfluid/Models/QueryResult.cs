@@ -20,7 +20,9 @@ public sealed partial record QueryResult
     [JsonPropertyName("execution_time_ms")]
     public required long ExecutionTimeMs { get; init; }
 
-    /// <summary>The <c>has_more</c> property.</summary>
+    /// <summary>
+    /// Whether the result holds more rows than <c>rows</c> does.
+    /// </summary>
     [JsonPropertyName("has_more")]
     public required bool HasMore { get; init; }
 
@@ -32,7 +34,10 @@ public sealed partial record QueryResult
     [JsonPropertyName("rows")]
     public required IReadOnlyList<IReadOnlyList<JsonNode>> Rows { get; init; }
 
-    /// <summary>The <c>total_rows</c> property.</summary>
+    /// <summary>
+    /// Rows read from the statement. It is stopped at 10,000 rows, so 10,000
+    /// here means that it may have had more.
+    /// </summary>
     [JsonPropertyName("total_rows")]
     public required long TotalRows { get; init; }
 

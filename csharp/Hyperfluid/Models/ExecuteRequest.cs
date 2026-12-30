@@ -16,7 +16,11 @@ public sealed partial record ExecuteRequest
     [JsonPropertyName("data_dock_id")]
     public required Guid DataDockId { get; init; }
 
-    /// <summary>The <c>limit</c> property.</summary>
+    /// <summary>
+    /// Rows a <c>SELECT</c> without a <c>LIMIT</c> of its own may return, at least 1.
+    /// Omitted, the server default applies. No statement returns more than
+    /// 10,000 rows, whatever its limit.
+    /// </summary>
     [JsonPropertyName("limit")]
     public long? Limit { get; init; }
 

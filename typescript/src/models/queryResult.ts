@@ -16,9 +16,14 @@ import {
 export interface QueryResult {
   columns: QueryResultColumn[];
   executionTimeMs: number;
+  /** Whether the result holds more rows than `rows` does. */
   hasMore: boolean;
   queryId: string;
   rows: unknown[][];
+  /**
+   * Rows read from the statement. It is stopped at 10,000 rows, so 10,000
+   * here means that it may have had more.
+   */
   totalRows: number;
   trinoQueryId?: string | null | undefined;
 }
