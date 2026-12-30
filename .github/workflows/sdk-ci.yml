@@ -24,7 +24,7 @@ jobs:
         path: ["rust", "typescript", "python", "go", "java", "csharp"]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 2
@@ -45,7 +45,7 @@ jobs:
             echo "test=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.changes.outputs.test == 'true'
-        uses: meteroid-oss/perseid/test@v0
+        uses: meteroid-oss/perseid/test@eb420e6732a7a3ed3fca2e67f7ccd28678dd468d # v0.15.6
         with:
           path: ${{ matrix.path }}
 
