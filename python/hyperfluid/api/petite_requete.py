@@ -531,6 +531,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
         The answer comes only when the query ends, so a gateway may cut a query longer than 300 s: start
         those with `POST /api/v1/tiny-query/runs` and poll instead.
 
+        :param limit: Rows a `SELECT` without a `LIMIT` of its own may return, at least 1. Omitted, the server default applies. No statement returns more than 10,000 rows, whatever its limit.
         :param query_id: Id for the run's history entry, chosen by the caller so it can cancel the run while it executes. Generated server-side when absent.
         :param read_only: Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`, `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then.
         :param timeout_seconds: Seconds before the statement is cancelled. Must sit inside the range `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted, the server default applies."""
@@ -906,6 +907,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
         Answers at once with the run's id; poll `GET /api/v1/tiny-query/runs/{query_id}`
         for its outcome. Takes the same body as `POST /api/v1/tiny-query/execute`.
 
+        :param limit: Rows a `SELECT` without a `LIMIT` of its own may return, at least 1. Omitted, the server default applies. No statement returns more than 10,000 rows, whatever its limit.
         :param query_id: Id for the run's history entry, chosen by the caller so it can cancel the run while it executes. Generated server-side when absent.
         :param read_only: Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`, `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then.
         :param timeout_seconds: Seconds before the statement is cancelled. Must sit inside the range `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted, the server default applies."""
@@ -1550,6 +1552,7 @@ class PetiteRequete(ApiBaseSync):
         The answer comes only when the query ends, so a gateway may cut a query longer than 300 s: start
         those with `POST /api/v1/tiny-query/runs` and poll instead.
 
+        :param limit: Rows a `SELECT` without a `LIMIT` of its own may return, at least 1. Omitted, the server default applies. No statement returns more than 10,000 rows, whatever its limit.
         :param query_id: Id for the run's history entry, chosen by the caller so it can cancel the run while it executes. Generated server-side when absent.
         :param read_only: Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`, `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then.
         :param timeout_seconds: Seconds before the statement is cancelled. Must sit inside the range `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted, the server default applies."""
@@ -1925,6 +1928,7 @@ class PetiteRequete(ApiBaseSync):
         Answers at once with the run's id; poll `GET /api/v1/tiny-query/runs/{query_id}`
         for its outcome. Takes the same body as `POST /api/v1/tiny-query/execute`.
 
+        :param limit: Rows a `SELECT` without a `LIMIT` of its own may return, at least 1. Omitted, the server default applies. No statement returns more than 10,000 rows, whatever its limit.
         :param query_id: Id for the run's history entry, chosen by the caller so it can cancel the run while it executes. Generated server-side when absent.
         :param read_only: Refuse the statement with a 400 unless it only reads (`SELECT`, `WITH`, `VALUES`, `TABLE`, `SHOW`, `DESCRIBE`, `EXPLAIN`). Nothing runs then.
         :param timeout_seconds: Seconds before the statement is cancelled. Must sit inside the range `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted, the server default applies."""

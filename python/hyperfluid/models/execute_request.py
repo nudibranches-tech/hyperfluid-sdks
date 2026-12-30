@@ -17,6 +17,9 @@ class ExecuteRequest(BaseModel):
     sql: str
 
     limit: int | None | Unset = UNSET
+    """Rows a `SELECT` without a `LIMIT` of its own may return, at least 1.
+    Omitted, the server default applies. No statement returns more than
+    10,000 rows, whatever its limit."""
 
     query_id: UUID | None | Unset = UNSET
     """Id for the run's history entry, chosen by the caller so it can cancel
@@ -42,6 +45,9 @@ class ExecuteRequestParam(_ExecuteRequestParamRequired, total=False):
     """The JSON of :class:`ExecuteRequest` as a dict, keyed by its JSON names: methods take either."""
 
     limit: int | None
+    """Rows a `SELECT` without a `LIMIT` of its own may return, at least 1.
+    Omitted, the server default applies. No statement returns more than
+    10,000 rows, whatever its limit."""
 
     query_id: UUID | None
     """Id for the run's history entry, chosen by the caller so it can cancel

@@ -99,7 +99,9 @@ public final class ExecuteRequest {
     }
 
     /**
-     * The {@code limit} property.
+     * Rows a <code>SELECT</code> without a <code>LIMIT</code> of its own may return, at least 1.
+     * Omitted, the server default applies. No statement returns more than 10,000 rows, whatever its
+     * limit.
      *
      * @return the value, empty when unset or null
      */
@@ -235,7 +237,9 @@ public final class ExecuteRequest {
         }
 
         /**
-         * The {@code limit} property.
+         * Rows a <code>SELECT</code> without a <code>LIMIT</code> of its own may return, at least
+         * 1. Omitted, the server default applies. No statement returns more than 10,000 rows,
+         * whatever its limit.
          *
          * @param limit the value, null to send an explicit {@code null}
          * @return this builder

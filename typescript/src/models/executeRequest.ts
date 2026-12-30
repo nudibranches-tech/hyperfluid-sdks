@@ -4,6 +4,11 @@ import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../dec
 
 export interface ExecuteRequest {
   dataDockId: string;
+  /**
+   * Rows a `SELECT` without a `LIMIT` of its own may return, at least 1.
+   * Omitted, the server default applies. No statement returns more than
+   * 10,000 rows, whatever its limit.
+   */
   limit?: number | null | undefined;
   /**
    * Id for the run's history entry, chosen by the caller so it can cancel

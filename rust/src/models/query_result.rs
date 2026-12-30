@@ -8,12 +8,15 @@ pub struct QueryResult {
 
     pub execution_time_ms: i64,
 
+    /// Whether the result holds more rows than `rows` does.
     pub has_more: bool,
 
     pub query_id: uuid::Uuid,
 
     pub rows: Vec<Vec<serde_json::Value>>,
 
+    /// Rows read from the statement. It is stopped at 10,000 rows, so 10,000
+    /// here means that it may have had more.
     pub total_rows: i64,
 
     pub trino_query_id: Option<String>,

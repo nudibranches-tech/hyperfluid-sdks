@@ -14,12 +14,15 @@ type QueryResult struct {
 
 	ExecutionTimeMs int64 `json:"execution_time_ms"`
 
+	// Whether the result holds more rows than `rows` does.
 	HasMore bool `json:"has_more"`
 
 	QueryID uuid.UUID `json:"query_id"`
 
 	Rows RequiredSlice[[]json.RawMessage] `json:"rows"`
 
+	// Rows read from the statement. It is stopped at 10,000 rows, so 10,000
+	// here means that it may have had more.
 	TotalRows int64 `json:"total_rows"`
 
 	TrinoQueryID *string `json:"trino_query_id,omitempty"`

@@ -20,11 +20,14 @@ class QueryResult(BaseModel):
     execution_time_ms: int
 
     has_more: bool
+    """Whether the result holds more rows than `rows` does."""
 
     query_id: UUID
 
     rows: list[list[t.Any]]
 
     total_rows: int
+    """Rows read from the statement. It is stopped at 10,000 rows, so 10,000
+    here means that it may have had more."""
 
     trino_query_id: str | None = None

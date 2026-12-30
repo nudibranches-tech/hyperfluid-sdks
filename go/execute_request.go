@@ -12,6 +12,9 @@ import (
 type ExecuteRequest struct {
 	DataDockID uuid.UUID `json:"data_dock_id"`
 
+	// Rows a `SELECT` without a `LIMIT` of its own may return, at least 1.
+	// Omitted, the server default applies. No statement returns more than
+	// 10,000 rows, whatever its limit.
 	Limit *int64 `json:"limit,omitempty"`
 
 	// Id for the run's history entry, chosen by the caller so it can cancel

@@ -4,6 +4,9 @@
 pub struct ExecuteRequest {
     pub data_dock_id: uuid::Uuid,
 
+    /// Rows a `SELECT` without a `LIMIT` of its own may return, at least 1.
+    /// Omitted, the server default applies. No statement returns more than
+    /// 10,000 rows, whatever its limit.
     pub limit: Option<Option<i64>>,
 
     /// Id for the run's history entry, chosen by the caller so it can cancel
