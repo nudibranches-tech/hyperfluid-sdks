@@ -133989,6 +133989,7 @@
           "limit": {
             "type": "integer",
             "format": "int64",
+            "description": "Rows a `SELECT` without a `LIMIT` of its own may return, at least 1.\nOmitted, the server default applies. No statement returns more than\n10,000 rows, whatever its limit.",
             "nullable": true
           },
           "query_id": {
@@ -163357,7 +163358,8 @@
             "format": "int64"
           },
           "has_more": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the result holds more rows than `rows` does."
           },
           "query_id": {
             "type": "string",
@@ -163372,7 +163374,8 @@
           },
           "total_rows": {
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "description": "Rows read from the statement. It is stopped at 10,000 rows, so 10,000\nhere means that it may have had more."
           },
           "trino_query_id": {
             "type": "string",
