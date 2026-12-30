@@ -1,4 +1,3 @@
-# Written by `perseid init`: regenerates the SDKs when the spec changes.
 name: SDKs
 
 on:
@@ -17,9 +16,9 @@ jobs:
   sdks:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - if: hashFiles('openapi.json') != ''
-        uses: meteroid-oss/perseid@v0
+        uses: meteroid-oss/perseid@eb420e6732a7a3ed3fca2e67f7ccd28678dd468d # v0.15.6
         with:
           token: ${{ secrets.SDK_GITHUB_TOKEN }}
           app-id: ${{ vars.SDK_APP_ID }}
